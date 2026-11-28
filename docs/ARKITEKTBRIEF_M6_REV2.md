@@ -62,6 +62,7 @@ Eksisterende vest-utbygg (`2,28 × 4,07 m`) **rives helt** for enkel tilgang til
 | :--- | :--- | :--- | :--- |
 | **Alt 1: `3,20–3,30 × 5,20 m`** *(dypere tverrfløy)* | **`~24,0 m²` netto stue** *(1. etg ekskl. `30 cm` bokhylle + `120 cm` gangpassasje; `~25,0 m²` loftstue; `19,2 m²` vest for pipe)* | `4,10 \| 5,20 \| 2,36 m` | **`20°` slakt saltak** (`28 cm` fri klaring nord for pipe) eller **`10°` pulttak** (`35 cm` vest, 0 gradrenner). *NB: `32,7°` saltak krasjer i pipa!* |
 | **Alt 2 (Catrine): `2,80 × 5,02 m`** *(parallelt `32,7°` saltak)* | **`~24,1 m²` netto stue** (`4,42 × 5,58 m`, 1. etg ekskl. `30 cm` bokhylle + `120 cm` gangpassasje; `~25,5 m²` loftstue) — romslig `2,45×2,45 m` L-sofa & H2O-peis | **`3,20 \| 5,02 \| 3,44 m`** *(beholder eksist. sørvegg, +0,5 m mur vest)* | **Parallelt `32,7°` saltak** (samme takvinkel som hovedtak og nord-tilbygg!) — **`33 cm` fri klaring** nord for pipa uten takkonflikt! |
+| **Alt 3 (Høy 6 m kryssgavl): `3,00 × 6,00 m`** *(møne `-50 cm`)* | **`~28,5 m²` netto stue** *(1. etg ekskl. `30 cm` bokhylle + `120 cm` gangpassasje; `~29,5 m²` loftstue)* + **full ståhøyde på LOFT (3. etg) vest m/ eget loftsvindu!** | `4,10 \| 6,00 \| 1,56 m` *(3 symmetriske vindusakser + vest-loftsvindu)* | **Høy `37,2°` kryssgavl (`Z = 8,38 m`, `-50 cm` under hovedmønet)** — **sør-gradrenne går `31,1 cm` vinkelrett klar SØR for pipa** (`88,4 cm` klar nord); pipa kommer rent ut gjennom tverrfløytaket helt oppe ved mønet! |
 
 ---
 
@@ -74,9 +75,7 @@ Eksisterende vest-utbygg (`2,28 × 4,07 m`) **rives helt** for enkel tilgang til
 * **Sørgavl (verandadører) & Skiferterrasse (likt for BEGGE alternativer):**
   * **1. etg:** Eksisterende **sentrerte verandadør-åpning midt på sørgavlen (`x = 3,53–5,13 m`)** beholdes mellom spisestue og kjøkken ut til en **`4,00 m` dyp skiferterrasse** langs hele sørgavlen som **går rundt sørvest-hjørnet og treffer sørveggen på vest-tverrfløyen** (L-formet skiferterrasse, likt i både Alt 1 og Alt 2!). Vest-tverrfløyens sørvegg får symmetriske doble kors-sprossevinduer i både 1. og 2. etg.
   * **2. etg:** Eksisterende **sentrerte verandadør midt på sørgavlen** beholdes rett over 1. etg og kobles til en **sydbalkong på `3,80 × 2,15 m` (`8,2 m²`)** båret av **2 slanke hvite tresøyler** ned på den `4,0 m` dype skiferterrassen (ytterkantene flukter med innerkantene på flankevinduene uten å stjele sollys fra kjøkken/spisestue, gir full 4-pers spiseplass i 2. etg og lunt overbygg rett utenfor 1. etg-døra — vist med **glassrekkverk** i Alt 2 og **hvitt klassisk tre-spilerekkverk / «white picket fence»** i Alt 1 for direkte sammenligning!). Symmetriske kors-sprosse flankevinduer på begge sider + sentrert loftsvindu.
-* **Miljø/omgivelse & fargeprioritering for 3D-visualiseringer (neste render-runde):**
-  * **1. prioritet neste render-runde:** `render_4hjorner_sorvest.jpg` (**Alternativ 1 — Sørvest**) med **mørkeblå kledning** og **hvite detaljer** (hvitt listverk rundt vinduer og dører, hvite hjørnekasser, hvite vindskier og hvitt klassisk tre-spilerekkverk på 2. etg balkong).
-  * Ingen nabohus i bakgrunnen (stor tomt med god avstand til naboer — kun grønn hage, bjørk/trær, hekk og åpen himmel), `4,0 m` L-formet skiferterrasse sør/sørvest og skiferplatting i nordvest-hjørnet m/ verandadør for begge alternativer.
+* **Miljø/omgivelse for 3D-visualiseringer (neste render-runde):** Klassisk hvit trekledning (mørkeblå skrinlagt), ingen nabohus i bakgrunnen (stor tomt med god avstand til naboer — kun grønn hage, bjørk/trær, hekk og åpen himmel), `4,0 m` L-formet skiferterrasse sør/sørvest og full skiferplatting i nordvest-hjørnet m/ verandadør.
 
 ---
 
@@ -84,21 +83,24 @@ Eksisterende vest-utbygg (`2,28 × 4,07 m`) **rives helt** for enkel tilgang til
 
 * **Plantegninger 1. & 2. etg (1 px = 1 cm, ekskl. `30 cm` bokhylle + `120 cm` gangpassasje):**
   * [Alternativ 1 (`3,20 × 5,20 m` vest, `~24,0 m²` netto stue + `2,10 m` nord-tilbygg)](../assets/images/drawings/plan_alt1_dypere_vest.png)
-  * [Alternativ 2 — Catrine (`2,80 × 5,02 m` vest, `~24,1 m²` netto stue + `2,50 m` nord-tilbygg m/ `6 m² Vaskerom` & `U.04` øst-kjellertrapp)](../assets/images/drawings/plan_alt2_symmetrisk_vest.png)
+  * [Alternativ 2 — Catrine (`2,80 × 5,02 m` vest, `~24,1 m²` netto stue + `2,50 m` nord-tilbygg m/ `6 m² Vaskerom` & flyttet øst-kjellertrapp)](../assets/images/drawings/plan_alt2_symmetrisk_vest.png)
+  * [Alternativ 3 — Høy 6 m kryssgavl (`3,00 × 6,00 m` vest, møne `-50 cm`, `~28,5 m²` netto stue + full loftshøyde vest)](../assets/images/drawings/plan_alt3_6m_vest.png)
 * **Peistest (rett vest på original pipe):**
   * [Sammenligning `2,30 m` vs `2,80 m` vs `3,20 m`](../assets/images/drawings/test_peis_vest_sammenligning.png)
 * **Tekniske fasader & 3D-takplan:**
-  * [Alle 4 fasader — Alternativ 1 (`5,20×3,20 m` vest, `20°` tak, nord-verandadør, smalt `Bad 2. etg`-vindu)](../assets/images/drawings/fasader_alt1_alle4.png)
-  * [Alle 4 fasader — Alternativ 2 (`5,02×2,80 m` vest, parallelt `32,7°` tak, `2,50 m` nord-tilbygg, `12°` øst-kjellertrapp under overlys `Bad 1. etg`)](../assets/images/drawings/fasader_alt2_alle4.png)
+  * [Alle 4 fasader — Alternativ 1 (`5,20×3,20 m` vest, `20°` tak, nord-verandadør, hvitt balkongrekkverk)](../assets/images/drawings/fasader_alt1_alle4.png)
+  * [Alle 4 fasader — Alternativ 2 (`5,02×2,80 m` vest, parallelt `32,7°` tak, `2,50 m` nord-tilbygg, flyttet `12°` øst-kjellertrapp, glassrekkverk)](../assets/images/drawings/fasader_alt2_alle4.png)
+  * [Alle 4 fasader — Alternativ 3 (`6,00×3,00 m` vest, høy `37,2°` kryssgavl `-50 cm` under møne, vest-loftsvindu, `31 cm` sør-gradrenne klar av pipa)](../assets/images/drawings/fasader_alt3_alle4.png)
   * [3D-takplan & pipeklaring (`20°` saltak vs `10°` pulttak)](../assets/images/drawings/fasader_alt1_takalternativer.png)
 * **Matematisk eksakte 3D-perspektiver (null AI-forvrengning):**
+  * [Alternativ 3 — Eksakt 3D Sørvest & Nordvest + Takplan/Pipeklaring (`6,00×3,00 m`, `37,2°`, møne `-50 cm`)](../assets/images/drawings/perspektiv_3d_alt3_eksakt.png)
   * [Sørvest — direkte sammenligning Alt 1 (`3,30×5,20 m, 20°`) vs. Alt 2 (`2,80×5,02 m, 32,7°`)](../assets/images/drawings/perspektiv_3d_eksakt_dybde.png)
   * [Nordvest — direkte sammenligning Alt 1 (`3,30×5,20 m, 20°`) vs. Alt 2 (`2,80×5,02 m, 32,7°`)](../assets/images/drawings/perspektiv_3d_nordvest_eksakt.png)
   * [Nordøst & Sørøst — Alternativ 2 (`100 %` fluktende østvegg, `2,50 m` nord-tilbygg, 3 åpne kjellertrinn + lavt `12°` trappetak under overlys `Bad 1.etg`)](../assets/images/drawings/perspektiv_3d_nordost_alt2_eksakt.png)
   * [Sydbalkong-sammenligning — `3,20×1,60 m` utkraget vs. `3,80×2,15 m` på 2 slanke søyler](../assets/images/drawings/perspektiv_3d_balkong_sammenligning.png)
 * **Fotorealistiske 3D-renders (komplett 4-hjørners serie for begge alternativer — ekte 4-ruts `+` kors-sprosser, moderne `3,80 × 2,15 m` sydbalkong, fluktende østvegg & nord-trappevinduer):**
   * **Alternativ 2 (Catrine — `2,80 × 5,02 m` vest, parallelt `32,7°` saltak, `2,50 m` nord, `12°` øst-kjellertrapp):** [Sørvest](../assets/images/drawings/render_alt2_sorvest.jpg) · [Nordvest](../assets/images/drawings/render_alt2_nordvest.jpg) · [Nordøst](../assets/images/drawings/render_alt2_nordost.jpg) · [Sørøst](../assets/images/drawings/render_alt2_sorost.jpg)
-  * **Alternativ 1 (`3,30 × 5,20 m` vest, `20°` saltak, `2,10 m` nord m/ østdør, nord-verandadør, hvitt balkongrekkverk):** [Sørvest (hvit)](../assets/images/drawings/render_4hjorner_sorvest.jpg) · [Sørvest (mørkeblå fargestudie)](../assets/images/drawings/render_4hjorner_sorvest_morkbla.jpg) · [Nordvest](../assets/images/drawings/render_4hjorner_nordvest.jpg) · [Nordøst](../assets/images/drawings/render_4hjorner_nordost.jpg) · [Sørøst](../assets/images/drawings/render_4hjorner_sorost.jpg)
+  * **Alternativ 1 (`3,30 × 5,20 m` vest, `20°` saltak, `2,10 m` nord m/ østdør, nord-verandadør, hvitt balkongrekkverk):** [Sørvest](../assets/images/drawings/render_4hjorner_sorvest.jpg) · [Nordvest](../assets/images/drawings/render_4hjorner_nordvest.jpg) · [Nordøst](../assets/images/drawings/render_4hjorner_nordost.jpg) · [Sørøst](../assets/images/drawings/render_4hjorner_sorost.jpg)
 
 ---
 
