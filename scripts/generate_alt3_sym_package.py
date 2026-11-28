@@ -37,18 +37,18 @@ from generate_3d_alt3_nordvest import add_west_veranda_door, add_stately_north_d
 
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
-TOTAL_L = 1400.0     # 4,00 + 6,00 + 4,00 m = 14,00 m (+2,34 m syd)
+TOTAL_L = 1400.0     # 4,30 + 5,40 + 4,30 m = 14,00 m (+2,34 m syd • 100 % gjenbruk av 4,30 m nord!)
 WEST_D = 280.0       # 2,80 m west cross-wing!
-WY1 = 400.0          # 4,00 | 6,00 | 4,00 m -> ridge WMID = 700 = +20,0 cm NORTH of chimney (720..775)!
-WY2 = 1000.0
+WY1 = 430.0          # Existing 4,30 m north wing UNTOUCHED! 4,30 | 5,40 | 4,30 m -> ridge WMID = 700 (+20 cm N of chimney!)
+WY2 = 970.0
 WMID = 700.0
 ND = 210.0           # 2,10 m north extension (Løsning A)
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN    # 888.0 cm
-Z_RIDGE_WING = Z_RIDGE_MAIN - 50.0         # 838.0 cm (-50 cm!)
-T_WING = (Z_RIDGE_WING - Z_EAVES) / 300.0  # 0.760 -> 37.23°
-X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 355.1 cm
+Z_RIDGE_WING = Z_RIDGE_MAIN - 45.0         # 843.0 cm (-45 cm -> 40,8°!)
+T_WING = (Z_RIDGE_WING - Z_EAVES) / 270.0  # 0.863 -> 40.8°
+X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 362.9 cm
 
 
 # =============================================================================
@@ -129,9 +129,9 @@ def draw_terraces_1460(pb: PlanBuilder):
     pb.rect(604, tl + 198, 14, 14, fill="#ffffff", stroke="#334155", sw=1.8)
     pb.text(433, tl + 185, "Overbygd balkong 2.etg (2 søyler)", size=12, weight="700", fill="#475569")
     pb.text(-wd / 2, (wy2 + tl) / 2 - 8, "Lun SV-krok", size=13, weight="700", fill="#334155")
-    pb.text(-wd / 2, (wy2 + tl) / 2 + 10, "(2,80 × 4,00 m)", size=11, weight="600", fill="#475569")
+    pb.text(-wd / 2, (wy2 + tl) / 2 + 10, "(2,80 × 4,30 m)", size=11, weight="600", fill="#475569")
     pb.text(433, tl + 286, "SKIFERTERRASSE SØR — 4,00 m dyp", size=16, weight="800", fill="#334155")
-    pb.text(433, tl + 308, "(går 4,00 m rundt SV-hjørnet til 6 m tverrfløy!)", size=12, weight="600", fill="#475569")
+    pb.text(433, tl + 308, "(går 4,30 m rundt SV-hjørnet til 5,40 m tverrfløy!)", size=12, weight="600", fill="#475569")
 
 
 def build_alt3_sym_floor1(pb: PlanBuilder):
@@ -146,27 +146,27 @@ def build_alt3_sym_floor1(pb: PlanBuilder):
     pb.rect(481, -94, 79, 94, fill="#f1f5f9", opacity=0.95)      # Utebod west alcove
     pb.rect(566, -92, 270, 92, fill="#e2e8f0", opacity=0.95)     # Kjellernedgang + øst-repos
 
-    # Main 1. etg rooms (14,00 m total length -> +2,34 m south!)
+    # Main 1. etg rooms (14,00 m total length -> +2,34 m south, 100% reuse of 4,30 m north wing!)
     pb.rect(556, 30, 280, 330, fill="#eff6ff", opacity=0.85)     # Bad 1. etg (8,7 m²)
-    pb.rect(464, 264, 92, 146, fill="#eff6ff", opacity=0.88)     # WC (1,4 m², shifted south -> grand open Hall!)
-    pb.rect(464, 410, 372, 410, fill="#f0fdf4", opacity=0.72)    # Sov / Kontor (14,8 m²)
+    pb.rect(464, 264, 92, 166, fill="#eff6ff", opacity=0.88)     # WC (1,5 m², shifted south -> grand open Hall!)
+    pb.rect(464, 430, 372, 390, fill="#f0fdf4", opacity=0.72)    # Sov / Kontor (14,5 m²)
     pb.rect(464, 820, 372, 550, fill="#fef3c7", opacity=0.55)    # Stort Kjøkken (~20,0 m²)
 
-    # Grand Hall (X=256..556 in north Y=30..264, X=256..464 in Y=264..410!)
+    # Grand Hall (X=256..556 in north Y=30..264, X=256..464 in Y=264..430!)
     pb.rect(256, 30, 300, 234, fill="#f8fafc", opacity=0.92)
-    pb.rect(256, 264, 208, 146, fill="#f8fafc", opacity=0.92)
-    pb.rect(30, 256, 220, 144, fill="#eff6ff", opacity=0.85)     # Vaskerom (Alt 1, 3,2 m²)
+    pb.rect(256, 264, 208, 166, fill="#f8fafc", opacity=0.92)
+    pb.rect(30, 256, 220, 174, fill="#eff6ff", opacity=0.85)     # Vaskerom (Alt 1, 3,9 m² — urørt norddel!)
 
-    # Social zones: Stue (~27,4 m² net, excl. 30 cm bokhylle + 120 cm gangpassasje) + Stor Spisestue (~16,5 m²)
-    pb.rect(-wd + 30, 410, (wd - 30) + 308, 410, fill="#fffbeb", opacity=0.85)
-    pb.rect(-wd + 30, 820, (wd - 30) + 30, 150, fill="#fffbeb", opacity=0.85)
-    pb.rect(308, 410, 120, 410, fill="#f1f5f9", opacity=0.92)
-    pb.line(308, 410, 308, 820, stroke="#94a3b8", sw=2.0, dash="6,6")
-    pb.text(368, 615, "Gangpassasje 120 cm", size=13, weight="700", fill="#64748b", rotate=-90)
-    pb.rect(30, 820, 428, 550, fill="#fefce8", opacity=0.75)     # Stor Spisestue (~16,5 m²)
+    # Social zones: Stue (~25,6 m² net, excl. 30 cm bokhylle + 120 cm gangpassasje) + Stor Spisestue (~16,8 m²)
+    pb.rect(-wd + 30, 430, (wd - 30) + 308, 390, fill="#fffbeb", opacity=0.85)
+    pb.rect(-wd + 30, 820, (wd - 30) + 30, 120, fill="#fffbeb", opacity=0.85)
+    pb.rect(308, 430, 120, 390, fill="#f1f5f9", opacity=0.92)
+    pb.line(308, 430, 308, 820, stroke="#94a3b8", sw=2.0, dash="6,6")
+    pb.text(368, 625, "Gangpassasje 120 cm", size=13, weight="700", fill="#64748b", rotate=-90)
+    pb.rect(30, 820, 428, 550, fill="#fefce8", opacity=0.75)     # Stor Spisestue (~16,8 m²)
     # Dashed net Stue outline
-    pb.rect(-wd + 34, 414, (wd - 34) + 130, 552, fill="none", stroke="#1d4ed8", sw=3.0, dash="12,8")
-    pb.rect(134, 414, 170, 302, fill="none", stroke="#1d4ed8", sw=2.2, dash="8,6")
+    pb.rect(-wd + 34, 434, (wd - 34) + 130, 502, fill="none", stroke="#1d4ed8", sw=3.0, dash="12,8")
+    pb.rect(134, 434, 170, 282, fill="none", stroke="#1d4ed8", sw=2.2, dash="8,6")
 
     # --- INTERIOR WALLS ---
     # Existing 30 cm load-bearing north wall across closed north extension (X=451..866, Y=0..30)
@@ -175,22 +175,22 @@ def build_alt3_sym_floor1(pb: PlanBuilder):
     pb.wall_v(560, -94, 0, 12)
     pb.wall_h(560, 836, -94, 12)
 
-    # NW Trapp & Vaskerom (Alt 1)
-    pb.wall_v(256, 30, 410, 12)
+    # NW Trapp & Vaskerom (Alt 1 — 100% reused existing 4,30 m north section!)
+    pb.wall_v(256, 30, 430, 12)
     pb.wall_h(30, 256, 256, 12)
-    pb.wall_h(30, 256, 404, 14)   # TV wall north of living (aligned w/ 4,00 m cross-wing)!
+    pb.wall_h(30, 256, 424, 14)   # TV wall north of living (aligned w/ existing 4,30 m north flank)!
 
     # East-side continuous structural wall axis at X=464 (from WC southwards) + Bad at X=556
     pb.wall_v(556, 30, 360, 12)   # Bad west wall (leaves X=256..556 wide open for Grand Hall in Y=30..264!)
     pb.wall_h(556, 836, 360, 12)  # Bad south wall
-    pb.wall_v(464, 264, 410, 12)  # WC west wall (shifted south!)
+    pb.wall_v(464, 264, 430, 12)  # WC west wall (shifted south!)
     pb.wall_h(464, 556, 264, 12)  # WC north wall
-    pb.wall_h(464, 836, 410, 12)  # Sov north wall / WC+Bad-alcove south wall
-    pb.wall_v(464, 410, 820, 12)  # Sov west wall (continuous x=464)
+    pb.wall_h(464, 836, 430, 12)  # Sov north wall / WC+Bad-alcove south wall
+    pb.wall_v(464, 430, 820, 12)  # Sov west wall (continuous x=464)
     pb.wall_h(464, 836, 820, 12)  # Sov / Kjøkken wall
 
     # Bearing beam dashed lines
-    pb.line(170, 404, 170, 720, stroke="#94a3b8", sw=2.4, dash="8,8")
+    pb.line(170, 424, 170, 720, stroke="#94a3b8", sw=2.4, dash="8,8")
     pb.line(230, 756, 464, 756, stroke="#94a3b8", sw=2.4, dash="8,8")
 
     # --- DOORS (ZERO COLLISIONS!) ---
@@ -214,35 +214,35 @@ def build_alt3_sym_floor1(pb: PlanBuilder):
     pb.door(256, 162, 80, "v_down_right", wall_t=12)
     pb.door(256, 315, 76, "v_down_left", wall_t=12)
 
-    # 4. WC door (south part of west wall Y=332 -> swings completely clear of toilet north!), Bad door, Sov door
-    pb.door(464, 332, 70, "v_down_right", wall_t=12)
+    # 4. WC door (south part of west wall Y=342 -> swings completely clear of toilet north!), Bad door, Sov door
+    pb.door(464, 342, 70, "v_down_right", wall_t=12)
     pb.door(556, 174, 82, "v_down_right", wall_t=12)  # Bad 1.etg door directly from Hall (north of WC!)
-    pb.door(474, 410, 82, "h_right_down", wall_t=12)  # Sov/Kontor door from Hall (south of WC!)
+    pb.door(474, 430, 82, "h_right_down", wall_t=12)  # Sov/Kontor door from Hall (south of WC!)
 
-    # 5. Veranda doors: WEST centered (Y=630..770), SOUTH main gable (X=353..513) — cross-wing has veranda door WEST ONLY!
-    pb.rect(-wd, 630, 30, 140, fill="#ffffff", stroke="#334155", sw=2)
-    pb.line(-wd + 15, 630, -wd + 15, 770, stroke="#0284c7", sw=3)
-    pb.line(-wd, 630, -wd - 68, 630, stroke="#334155", sw=2.6)
-    pb.line(-wd, 770, -wd - 68, 770, stroke="#334155", sw=2.6)
-    px_w, py_w1 = pb.p(-wd, 630)
-    _, py_w2 = pb.p(-wd, 770)
-    pb.path(f"M {px_w - 68:.1f} {py_w1:.1f} A 68 68 0 0 0 {px_w:.1f} {py_w1 + 68:.1f}", stroke="#64748b", sw=1.6, dash="5,4")
-    pb.path(f"M {px_w - 68:.1f} {py_w2:.1f} A 68 68 0 0 1 {px_w:.1f} {py_w2 - 68:.1f}", stroke="#64748b", sw=1.6, dash="5,4")
+    # 5. Veranda doors: WEST centered (Y=635..765), SOUTH main gable (X=353..513) — cross-wing has veranda door WEST ONLY!
+    pb.rect(-wd, 635, 30, 130, fill="#ffffff", stroke="#334155", sw=2)
+    pb.line(-wd + 15, 635, -wd + 15, 765, stroke="#0284c7", sw=3)
+    pb.line(-wd, 635, -wd - 64, 635, stroke="#334155", sw=2.6)
+    pb.line(-wd, 765, -wd - 64, 765, stroke="#334155", sw=2.6)
+    px_w, py_w1 = pb.p(-wd, 635)
+    _, py_w2 = pb.p(-wd, 765)
+    pb.path(f"M {px_w - 64:.1f} {py_w1:.1f} A 64 64 0 0 0 {px_w:.1f} {py_w1 + 64:.1f}", stroke="#64748b", sw=1.6, dash="5,4")
+    pb.path(f"M {px_w - 64:.1f} {py_w2:.1f} A 64 64 0 0 1 {px_w:.1f} {py_w2 - 64:.1f}", stroke="#64748b", sw=1.6, dash="5,4")
     pb.double_terrace_door_h(433, tl - 15, 160, wall_t=30, swing_down=True)
 
     # --- WINDOWS (100% SYNCED WITH ALL 4 FACADES!) ---
     pb.window_h(128, 190, 15, 30)
     pb.window_h(519, 651, -nd + 15, 30)
     pb.window_h(736, 808, -nd + 15, 30)
-    # West facade (100% mirrored 4,00 m flanks + 6,00 m cross-wing flanking windows + symmetric north & south wing windows)
-    pb.window_v(15, 62, 178, 30)           # Trapp vest
-    pb.window_v(15, 232, 338, 30)          # Vask vest (Alt 1)
-    pb.window_v(-wd + 15, 460, 600, 30)    # Tverrfløy vest nord
-    pb.window_v(-wd + 15, 800, 940, 30)    # Tverrfløy vest sør
+    # West facade (100% mirrored 4,30 m flanks + 5,40 m cross-wing flanking windows + symmetric north & south wing windows)
+    pb.window_v(15, 70, 190, 30)           # Trapp vest (existing 4,30 m!)
+    pb.window_v(15, 250, 366, 30)          # Vask vest (Alt 1)
+    pb.window_v(-wd + 15, 481, 611, 30)    # Tverrfløy vest nord (130 cm)
+    pb.window_v(-wd + 15, 789, 919, 30)    # Tverrfløy vest sør (130 cm)
     pb.window_h(-205, -75, wy1 + 15, 30)   # Tverrfløy nord (vindu — kun verandadør mot vest!)
     pb.window_h(-205, -75, wy2 - 15, 30)   # Tverrfløy sør (symmetrisk vindu!)
-    pb.window_v(15, 1062, 1168, 30)        # Spisestue vest nord (mirror!)
-    pb.window_v(15, 1222, 1338, 30)        # Spisestue vest sør (mirror!)
+    pb.window_v(15, 1034, 1150, 30)        # Spisestue vest nord (mirror!)
+    pb.window_v(15, 1210, 1330, 30)        # Spisestue vest sør (mirror!)
     # South gable flanking windows
     pb.window_h(105, 235, tl - 15, 30)
     pb.window_h(631, 761, tl - 15, 30)
@@ -263,9 +263,9 @@ def build_alt3_sym_floor1(pb: PlanBuilder):
     # Extra coat/shoe bench along WC north wall (X=468..550, Y=264-40 -> wait Bad door swings into Bad, so Hall side of Y=264 has space X=464..545? Better: neat 1,4 m coat/shoe wardrobe on X=428..458 along Gangpassasje/Bokhylle!)
     pb.wardrobe(428, 444, 30, 380, "Bokhylle 30 cm")
 
-    # Vaskerom (Alt 1, 3,2 m²)
+    # Vaskerom (Alt 1, 3,9 m² — full urørt norddel!)
     pb.washer_dryer(42, 266, count=2, vertical=False)
-    pb.wardrobe(42, 352, 125, 42, "Benk / Skap")
+    pb.wardrobe(42, 372, 125, 42, "Benk / Skap")
 
     # Bad 1. etg (8,7 m²: shower NW, bathtub East, WC West, wide vanity South)
     pb.rect(568, 40, 92, 92, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
@@ -281,11 +281,11 @@ def build_alt3_sym_floor1(pb: PlanBuilder):
     pb.rect(498, 274, 42, 54, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
     pb.rect(510, 368, 36, 30, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
 
-    # Sov / Kontor 1. etg (15,2 m²: desk north at window 1, bed south at window 2, long wardrobe west!)
-    pb.rect(640, 422, 160, 58, fill="#ffffff", stroke="#64748b", sw=1.8, rx=3)
-    pb.text(720, 456, "Skrivepult", size=13, weight="600", fill="#475569")
+    # Sov / Kontor 1. etg (14,5 m²: desk north at window 1, bed south at window 2, long wardrobe west!)
+    pb.rect(640, 440, 160, 58, fill="#ffffff", stroke="#64748b", sw=1.8, rx=3)
+    pb.text(720, 474, "Skrivepult", size=13, weight="600", fill="#475569")
     pb.double_bed(610, 608, w=200, h=180, head="right")
-    pb.wardrobe(474, 495, 58, 290, "Skyvedørskap")
+    pb.wardrobe(474, 510, 58, 280, "Skyvedørskap")
 
     # Stort Kjøkken (~20 m²: tall cabinets north, 5,3 m east counter, 2,7 x 1,05 m island!)
     pb.rect(474, 830, 352, 60, fill="#ffffff", stroke="#64748b", sw=1.8)
@@ -297,35 +297,35 @@ def build_alt3_sym_floor1(pb: PlanBuilder):
     pb.text(612, 1116, "Kjøkkenøy", size=15, weight="700", fill="#334155")
     pb.text(612, 1136, "2,7 × 1,1 m", size=12, weight="600", fill="#64748b")
 
-    # Stue & Stor Spisestue furniture — 100% open passage straight out centered west veranda door (Y=630..770)!
-    pb.tv_bench(-55, 414, 190, 42)
-    pb.rect(-238, 485, 200, 86, fill="#ffffff", stroke="#475569", sw=2.0, rx=6)  # 3-seater sofa north of west door
-    pb.rect(-238, 485, 200, 22, fill="#e2e8f0", stroke="#64748b", sw=1.4, rx=3)
-    pb.coffee_table(-182, 590, 114, 52)
-    pb.armchair(-235, 815, 80, 80)
-    pb.armchair(-128, 868, 80, 80)
-    pb.armchair(16, 515, 76, 76)
+    # Stue & Stor Spisestue furniture — 100% open passage straight out centered west veranda door (Y=635..765)!
+    pb.tv_bench(-55, 434, 190, 42)
+    pb.rect(-238, 500, 200, 84, fill="#ffffff", stroke="#475569", sw=2.0, rx=6)  # 3-seater sofa north of west door
+    pb.rect(-238, 500, 200, 22, fill="#e2e8f0", stroke="#64748b", sw=1.4, rx=3)
+    pb.coffee_table(-182, 600, 114, 50)
+    pb.armchair(-235, 805, 76, 76)
+    pb.armchair(-132, 855, 76, 76)
+    pb.armchair(16, 525, 76, 76)
     pb.chimney_and_fireplace(135, 720, 95, 55, mode="west_insert")
     pb.dining_table(195, 1135, 240, 98, seats=10)
 
-    # Exact 3D RIDGE (+20 cm NORTH of chimney!) & VALLEY (+23,5 cm perp SOUTH of chimney!) overlay!
+    # Exact 3D RIDGE (+20 cm NORTH of chimney!) & VALLEY (+19,2 cm perp SOUTH of chimney -> +14,2 cm timber clearance BOTH sides!)
     pb.line(-wd, WMID, X_STOP, WMID, stroke="#059669", sw=2.2, dash="8,5", opacity=0.75)
     pb.text(285, 690, "Tverrfløy-møne (+20 cm nord for pipe!)", size=11, weight="800", fill="#047857")
     pb.line(0, wy2, X_STOP, WMID, stroke="#1d4ed8", sw=1.8, dash="6,6", opacity=0.6)
     pb.line(0, wy1, X_STOP, WMID, stroke="#1d4ed8", sw=1.8, dash="6,6", opacity=0.55)
-    pb.text(255, 838, "Sør-gradrenne (+23,5 cm klar sør!)", size=11, weight="700", fill="#1d4ed8")
+    pb.text(255, 835, "Sør-gradrenne (+19,2 cm klar sør!)", size=11, weight="700", fill="#1d4ed8")
 
     # Room labels
     pb.room_label(106, 142, "Trapp", "4,8 m²")
-    pb.room_label(112, 322, "Vaskerom", "3,2 m²", "(Alt 1)")
+    pb.room_label(112, 340, "Vaskerom", "3,9 m²", "(Alt 1)")
     pb.room_label(380, 142, "Hall / Gard.", "11,5 m²", "(herskapelig)")
-    pb.room_label(508, 336, "WC", "1,4 m²")
+    pb.room_label(508, 346, "WC", "1,5 m²")
     pb.room_label(695, 232, "Bad", "8,7 m²")
-    pb.room_label(648, 545, "Sov / Kontor", "14,8 m²")
+    pb.room_label(648, 555, "Sov / Kontor", "14,5 m²")
     pb.room_label(612, 932, "Kjøkken", "20,0 m²")
-    pb.text(-125, 712, "STUE ~27,4 m²", size=20, weight="800", fill="#1d4ed8")
+    pb.text(-125, 712, "STUE ~25,6 m²", size=20, weight="800", fill="#1d4ed8")
     pb.text(-125, 734, "(netto ekskl. bokhylle + 120 gang)", size=12, weight="700", fill="#1e40af")
-    pb.text(225, 1052, "STOR SPISESTUE ~16,5 m²", size=18, weight="800", fill="#854d0e")
+    pb.text(225, 1052, "STOR SPISESTUE ~16,8 m²", size=18, weight="800", fill="#854d0e")
 
     # Dimensions
     pb.dim_h(0, 866, -320, "8,66 m (hovedbredde)", bold=True)
@@ -334,28 +334,28 @@ def build_alt3_sym_floor1(pb: PlanBuilder):
     pb.dim_h(451, 866, -288, "4,15 m (Bod + Kjellertrapp)", color="#ea580c", bold=True)
     pb.dim_v(960, -nd, 0, "2,10 m nord", color="#ea580c", bold=True, text_offset=26)
     pb.dim_v(960, 0, tl, "14,00 m totallengde (+2,34 m syd)", bold=True, text_offset=26)
-    pb.dim_v(-wd - 95, 0, wy1, "4,00 m (nord)", color="#1d4ed8", bold=True)
-    pb.dim_v(-wd - 95, wy1, wy2, "6,00 m (møne +20 cm N for pipe!)", color="#0f172a", bold=True)
-    pb.dim_v(-wd - 95, wy2, tl, "4,00 m (speilet syd!)", color="#1d4ed8", bold=True)
+    pb.dim_v(-wd - 95, 0, wy1, "4,30 m (eksist. nord!)", color="#059669", bold=True)
+    pb.dim_v(-wd - 95, wy1, wy2, "5,40 m (tilpasset pipe!)", color="#0f172a", bold=True)
+    pb.dim_v(-wd - 95, wy2, tl, "4,30 m (speilet syd!)", color="#1d4ed8", bold=True)
 
 
 def build_alt3_sym_floor2(pb: PlanBuilder):
     wd, wy1, wy2, tl, nd = int(WEST_D), int(WY1), int(WY2), int(TOTAL_L), int(ND)
     draw_outer_shell_1460(pb, north_ext=False)
 
-    # Social & room tints (14,00 m total length)
-    pb.rect(-wd + 30, 410, (wd - 30) + 338, 410, fill="#fffbeb", opacity=0.85)
-    pb.rect(-wd + 30, 820, (wd - 30) + 30, 150, fill="#fffbeb", opacity=0.85)
-    pb.rect(338, 410, 120, 560, fill="#f1f5f9", opacity=0.92)
-    pb.line(338, 410, 338, 970, stroke="#94a3b8", sw=2.0, dash="6,6")
-    pb.text(398, 690, "Gangpassasje 120 cm", size=13, weight="700", fill="#64748b", rotate=-90)
+    # Social & room tints (14,00 m total length, 4,30 | 5,40 | 4,30 m!)
+    pb.rect(-wd + 30, 430, (wd - 30) + 338, 390, fill="#fffbeb", opacity=0.85)
+    pb.rect(-wd + 30, 820, (wd - 30) + 30, 120, fill="#fffbeb", opacity=0.85)
+    pb.rect(338, 430, 120, 540, fill="#f1f5f9", opacity=0.92)
+    pb.line(338, 430, 338, 970, stroke="#94a3b8", sw=2.0, dash="6,6")
+    pb.text(398, 700, "Gangpassasje 120 cm", size=13, weight="700", fill="#64748b", rotate=-90)
     pb.rect(30, 820, 428, 550, fill="#fefce8", opacity=0.75)
-    pb.rect(-wd + 34, 414, (wd - 34) + 130, 552, fill="none", stroke="#1d4ed8", sw=3.0, dash="12,8")
-    pb.rect(134, 414, 200, 302, fill="none", stroke="#1d4ed8", sw=2.2, dash="8,6")
+    pb.rect(-wd + 34, 434, (wd - 34) + 130, 502, fill="none", stroke="#1d4ed8", sw=3.0, dash="12,8")
+    pb.rect(134, 434, 200, 282, fill="none", stroke="#1d4ed8", sw=2.2, dash="8,6")
 
-    pb.rect(30, 256, 220, 144, fill="#eff6ff", opacity=0.82)     # Bod / Vask 2.etg (3,2 m²)
+    pb.rect(30, 256, 220, 174, fill="#eff6ff", opacity=0.82)     # Bod / Vask 2.etg (3,9 m²)
     pb.rect(256, 30, 208, 226, fill="#f8fafc", opacity=0.92)     # Hall (2-mannsbolig)
-    pb.rect(256, 256, 208, 154, fill="#f8fafc", opacity=0.72)
+    pb.rect(256, 256, 208, 174, fill="#f8fafc", opacity=0.72)
 
     # East side: 4 FULL BEDROOMS + BAD 2. ETG along 14,00 m!
     pb.rect(464, 30, 372, 365, fill="#f0fdf4", opacity=0.78)     # Hovedsoverom (13,5 m²)
@@ -365,9 +365,9 @@ def build_alt3_sym_floor2(pb: PlanBuilder):
     pb.rect(464, 1110, 372, 260, fill="#fef3c7", opacity=0.62)   # Soverom 4 / Kjøkken-opsjon (9,6 m²)
 
     # Walls
-    pb.wall_v(256, 30, 410, 12)
+    pb.wall_v(256, 30, 430, 12)
     pb.wall_h(30, 256, 256, 12)
-    pb.wall_h(30, 256, 404, 14)
+    pb.wall_h(30, 256, 424, 14)
     pb.wall_h(256, 464, 256, 12)
     pb.wall_v(464, 30, tl - 30, 12)
     pb.wall_h(464, 836, 395, 12)
@@ -375,13 +375,13 @@ def build_alt3_sym_floor2(pb: PlanBuilder):
     pb.wall_h(464, 836, 850, 12)
     pb.wall_h(464, 836, 1110, 12)
 
-    pb.line(170, 404, 170, 720, stroke="#94a3b8", sw=2.4, dash="8,8")
+    pb.line(170, 424, 170, 720, stroke="#94a3b8", sw=2.4, dash="8,8")
     pb.line(230, 756, 464, 756, stroke="#94a3b8", sw=2.4, dash="8,8")
 
     # Doors
     pb.door(256, 158, 82, "v_down_right", wall_t=12)   # Trapp -> Hall
     pb.door(310, 256, 90, "h_right_down", wall_t=12)   # Hall -> 2.etg (2-mannsbolig lockable!)
-    pb.door(256, 315, 76, "v_down_left", wall_t=12)    # Bod/Vask
+    pb.door(256, 325, 76, "v_down_left", wall_t=12)    # Bod/Vask
     pb.door(464, 272, 82, "v_down_right", wall_t=12)   # Hovedsoverom
     pb.door(464, 452, 80, "v_down_right", wall_t=12)   # Bad 2.etg
     pb.door(464, 632, 82, "v_down_right", wall_t=12)   # Sov 2
@@ -390,15 +390,15 @@ def build_alt3_sym_floor2(pb: PlanBuilder):
 
     # Windows (100% synced with all 4 facades!)
     pb.window_h(128, 252, 15, 30)           # 2.etg Trapp nord (124 cm, 60+ cm over tak!)
-    pb.window_v(15, 62, 178, 30)
-    pb.window_v(15, 232, 338, 30)
-    pb.window_v(-wd + 15, 460, 600, 30)     # 3 symmetrical windows in 2.etg west cross-wing!
-    pb.window_v(-wd + 15, 630, 770, 30)
-    pb.window_v(-wd + 15, 800, 940, 30)
+    pb.window_v(15, 70, 190, 30)
+    pb.window_v(15, 250, 366, 30)
+    pb.window_v(-wd + 15, 481, 611, 30)     # 3 symmetrical 130 cm windows in 2.etg 5,40 m west cross-wing!
+    pb.window_v(-wd + 15, 635, 765, 30)
+    pb.window_v(-wd + 15, 789, 919, 30)
     pb.window_h(-205, -75, wy1 + 15, 30)
     pb.window_h(-205, -75, wy2 - 15, 30)
-    pb.window_v(15, 1062, 1168, 30)
-    pb.window_v(15, 1222, 1338, 30)
+    pb.window_v(15, 1034, 1150, 30)
+    pb.window_v(15, 1210, 1330, 30)
     pb.window_h(105, 235, tl - 15, 30)
     pb.double_terrace_door_h(433, tl - 15, 160, wall_t=30, swing_down=False)
     pb.window_h(631, 761, tl - 15, 30)
@@ -425,7 +425,7 @@ def build_alt3_sym_floor2(pb: PlanBuilder):
     # Fixtures & furniture 2. etg
     pb.stairs_u(36, 36, 212, 212, floor=2)
     pb.washer_dryer(42, 266, count=2, vertical=False)
-    pb.wardrobe(42, 352, 122, 42, "Skap")
+    pb.wardrobe(42, 372, 122, 42, "Skap")
 
     # Hovedsoverom (13,5 m²)
     pb.double_bed(618, 42, w=180, h=200, head="top")
@@ -446,26 +446,26 @@ def build_alt3_sym_floor2(pb: PlanBuilder):
     pb.text(665, 1328, "Klargjort rør/avløp (kjøkken-opsjon)", size=11, weight="700", fill="#c2410c")
 
     # Loftstue & Spise-/Lesestue
-    pb.tv_bench(-55, 414, 190, 42)
-    pb.sofa_l(-238, 595, w_horiz=230, h_vert=245, depth=90, corner="bl")
+    pb.tv_bench(-55, 434, 190, 42)
+    pb.sofa_l(-238, 595, w_horiz=230, h_vert=240, depth=90, corner="bl")
     pb.coffee_table(-122, 630, 120, 70)
-    pb.armchair(18, 520, 76, 76)
-    pb.armchair(-235, 865, 76, 76)
+    pb.armchair(18, 525, 76, 76)
+    pb.armchair(-235, 855, 74, 74)
     pb.dining_table(205, 1135, 200, 92, seats=8)
     pb.chimney_and_fireplace(135, 720, 95, 55, mode="west_stove")
 
     # Labels
     pb.room_label(103, 142, "Trapp", "4,8 m²")
-    pb.room_label(112, 326, "Bod / Vask", "3,2 m²")
+    pb.room_label(112, 342, "Bod / Vask", "3,9 m²")
     pb.room_label(360, 108, "Hall", "4,5 m²", "(2-mannsbolig)")
     pb.room_label(685, 308, "Hovedsoverom", "13,5 m²")
     pb.room_label(640, 540, "Bad 2.etg", "7,0 m²")
     pb.room_label(640, 742, "Soverom 2", "9,6 m²")
     pb.room_label(640, 1002, "Soverom 3", "9,6 m²")
     pb.room_label(640, 1258, "Sov 4 / Kjøkken", "9,6 m²")
-    pb.text(-125, 510, "LOFTSTUE ~28,4 m²", size=20, weight="800", fill="#1d4ed8")
-    pb.text(-125, 535, "(+ full ståhøyde på LOFT i 6 m vestfløy!)", size=12, weight="700", fill="#1e40af")
-    pb.text(205, 1052, "SPISE- / LESESTUE ~15,5 m²", size=17, weight="700", fill="#854d0e")
+    pb.text(-125, 520, "LOFTSTUE ~26,6 m²", size=20, weight="800", fill="#1d4ed8")
+    pb.text(-125, 545, "(+ ståhøyde på LOFT i 5,40 m vestfløy!)", size=12, weight="700", fill="#1e40af")
+    pb.text(205, 1052, "SPISE- / LESESTUE ~15,8 m²", size=17, weight="700", fill="#854d0e")
 
     # Dimensions
     pb.dim_h(0, 866, -320, "8,66 m", bold=True)
@@ -494,14 +494,14 @@ def build_alt3_plan_sheet():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="136" fill="#0f172a"/>',
         f'<rect x="0" y="130" width="{W}" height="6" fill="#1d4ed8"/>',
-        f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — ALTERNATIV 3 SYMMETRISK (Løsning A): 4,00 | 6,00 | 4,00 m = 14,00 m")}</text>',
-        f'<text x="64" y="103" font-size="22" font-weight="500" fill="#cbd5e1">{esc("Møne +20 cm nord for pipa & sør-gradrenne +23,5 cm klar sør • 2,30×2,10 m herskapelig portal • 11,5 m² Hall • 5 soverom totalt!")}</text>',
+        f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — ALTERNATIV 3 SYMMETRISK (Løsning A): 4,30 | 5,40 | 4,30 m = 14,00 m")}</text>',
+        f'<text x="64" y="103" font-size="22" font-weight="500" fill="#cbd5e1">{esc("100 % gjenbruk av eksist. 4,30 m nord • 5,40×2,80 m vest (40,8° / -45 cm) • +14,2 cm fri bjelkeklaring på BEGGE sider av pipa!")}</text>',
         # North arrow
         f'<g transform="translate({W - 140}, 68)">'
         '<circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-24 11,14 0,6 -11,14" fill="#ffffff"/>'
         '<text x="0" y="28" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="{485 + 310}" y="180" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Løsning A — Herskapelig Hall + 6 m vest + 4,15 m nord-tilbygg)</text>',
+        f'<text x="{485 + 310}" y="180" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Løsning A — Urørt 4,30 m nord + 5,40 m vest + 2,30 m portal)</text>',
         f'<text x="{2115 + 310}" y="180" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (4 soverom + Bad + Loftstue + 8,2 m² sydbalkong)</text>',
         f'<line x1="{W / 2}" y1="160" x2="{W / 2}" y2="{H - 135}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="12,10"/>',
     ]
@@ -511,8 +511,8 @@ def build_alt3_plan_sheet():
     # Bottom summary legend bar
     svg.append(f'<rect x="60" y="{H - 122}" width="{W - 120}" height="92" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     svg.append(f'<text x="95" y="{H - 84}" font-size="19" font-weight="800" fill="#0f172a">{esc("Løsning A — Høydepunkter:")}</text>')
-    svg.append(f'<text x="370" y="{H - 84}" font-size="18" font-weight="600" fill="#1e293b">{esc("• 156/210 herskapelig dør slår utover (0 cm sveip i hall)  • WC flyttet sør -> 11,5 m² Hall m/ garderobe  • Innebygd kjellertrapp + 3,7 m² Utebod i nord-tilbygg")}</text>')
-    svg.append(f'<text x="95" y="{H - 48}" font-size="17" font-weight="600" fill="#1d4ed8">{esc("• Stue ~27,4 m² netto (2,80×6,00 m • verandadør KUN vest) + Spisestue 16,5 m² + Kjøkken 20 m² • 5 soverom • Møne +20 cm nord for pipe / gradrenne +23,5 cm sør!")}</text>')
+    svg.append(f'<text x="370" y="{H - 84}" font-size="18" font-weight="600" fill="#1e293b">{esc("• 100 % gjenbruk av eksist. 4,30 m nord (3,9 m² Vaskerom urørt!)  • 156/210 dør slår utover  • 11,5 m² Hall  • 3,7 m² Utebod + kjellertrapp")}</text>')
+    svg.append(f'<text x="95" y="{H - 48}" font-size="17" font-weight="600" fill="#1d4ed8">{esc("• Stue ~25,6 m² netto (2,80×5,40 m • verandadør KUN vest) + Spisestue 16,8 m² + Kjøkken 20 m² • 5 soverom • Møne +20 cm N & gradrenne +19,2 cm S (+14,2 cm bjelkeklaring begge sider!)")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_alt3_6m_vest.svg")
@@ -553,8 +553,8 @@ def build_alt3_sym_sw(cam: Camera3D):
         sc.add_line((-0.5, y_n, sz), (-0.5, tl, sz), stroke="#cbd5e1", sw=0.65, layer=1, depth_bias=-2.0, opacity=0.7)
         sc.add_line((0, -0.5, sz), (866, -0.5, sz), stroke="#cbd5e1", sw=0.65, layer=1, depth_bias=-2.0, opacity=0.7)
 
-    # Mirrored flanking windows on BOTH 4,00 m west flanks
-    for (wa, wb) in [(62, 178), (232, 338), (1062, 1168), (1222, 1338)]:
+    # Mirrored flanking windows on BOTH 4,30 m west flanks
+    for (wa, wb) in [(70, 190), (250, 366), (1034, 1150), (1210, 1330)]:
         sc.add_kors_window_west(0, wa, wb, 103, 248, layer=2)
         sc.add_kors_window_west(0, wa, wb, 383, 528, layer=2)
 
@@ -575,12 +575,12 @@ def build_alt3_sym_sw(cam: Camera3D):
     sc.add_poly([(ov_x, -35, z_ov), (433, -35, Z_RIDGE_MAIN), (433, -35, Z_RIDGE_MAIN + 18), (ov_x, -35, z_ov + 18)], "#ffffff", stroke="#1e293b", sw=1.2, layer=4)
     sc.add_poly([(433, -35, Z_RIDGE_MAIN), (901, -35, z_ov), (901, -35, z_ov + 18), (433, -35, Z_RIDGE_MAIN + 18)], "#f1f5f9", stroke="#1e293b", sw=1.2, layer=4)
     xa, xb = 225.0, 345.0
-    for (sy1, sy2) in [(145, 255), (1145, 1255)]:
+    for (sy1, sy2) in [(160, 270), (1130, 1240)]:
         sc.add_poly([(xa, sy1, Z_EAVES + xa * T_MAIN + 3), (xa, sy2, Z_EAVES + xa * T_MAIN + 3),
                      (xb, sy2, Z_EAVES + xb * T_MAIN + 3), (xb, sy1, Z_EAVES + xb * T_MAIN + 3)],
                     "#7dd3fc", stroke="#0f172a", sw=2.0, layer=4, auto_shade=False)
 
-    # 6,00 m x 2,80 m WEST CROSS-WING (Y=400..1000, ridge Z=838 = -50 cm!)
+    # 5,40 m x 2,80 m WEST CROSS-WING (Y=430..970, ridge Z=843 = -45 cm / 40,8°!)
     sc.add_poly([(-wd, y_s, 0), (-wd, y_n, 0), (-wd, y_n, 40), (-wd, y_s, 40)], "#64748b", stroke="#334155", sw=1.2, layer=6)
     sc.add_poly([(-wd, y_s, 0), (0, y_s, 0), (0, y_s, 40), (-wd, y_s, 40)], "#475569", stroke="#334155", sw=1.2, layer=6)
     sc.add_poly([(-wd, y_s, 40), (-wd, y_n, 40), (-wd, y_n, Z_EAVES), (-wd, y_mid, Z_RIDGE_WING), (-wd, y_s, Z_EAVES)], "#ffffff", stroke="#1e293b", sw=2.0, layer=6)
@@ -589,19 +589,19 @@ def build_alt3_sym_sw(cam: Camera3D):
         sc.add_line((-wd - 0.5, y_s, sz), (-wd - 0.5, y_n, sz), stroke="#cbd5e1", sw=0.65, layer=6, depth_bias=-2.0, opacity=0.7)
         sc.add_line((-wd, y_s - 0.5, sz), (0, y_s - 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=6, depth_bias=-2.0, opacity=0.7)
 
-    # West cross-wing openings: 1F centered veranda door + flanking windows; 2F 3 windows; Loft 90x94 cm!
-    sc.add_kors_window_west(-wd, 460, 600, 100, 255, layer=7)
-    add_west_veranda_door(sc, -wd, 630, 770, 40, 255, layer=7)
-    sc.add_kors_window_west(-wd, 800, 940, 100, 255, layer=7)
-    sc.add_poly([(-wd - 80, 615, 16), (-wd, 615, 16), (-wd, 785, 16), (-wd - 80, 785, 16)], "#64748b", stroke="#334155", sw=1.2, layer=5)
-    for (wy_a, wy_b) in [(460, 600), (630, 770), (800, 940)]:
+    # West cross-wing openings: 1F centered 130 cm veranda door + flanking 130 cm windows; 2F 3x130 cm windows; Loft 90x94 cm!
+    sc.add_kors_window_west(-wd, 481, 611, 100, 255, layer=7)
+    add_west_veranda_door(sc, -wd, 635, 765, 40, 255, layer=7)
+    sc.add_kors_window_west(-wd, 789, 919, 100, 255, layer=7)
+    sc.add_poly([(-wd - 80, 620, 16), (-wd, 620, 16), (-wd, 780, 16), (-wd - 80, 780, 16)], "#64748b", stroke="#334155", sw=1.2, layer=5)
+    for (wy_a, wy_b) in [(481, 611), (635, 765), (789, 919)]:
         sc.add_kors_window_west(-wd, wy_a, wy_b, 380, 530, layer=7)
     sc.add_kors_window_west(-wd, y_mid - 45, y_mid + 45, 640, 734, layer=7)  # Smaller 90x94 cm loft window!
     # South side wall of cross-wing (centered in 2,80 m depth: -205..-75)
     sc.add_kors_window_south(y_s, -205, -75, 105, 250, layer=7)
     sc.add_kors_window_south(y_s, -205, -75, 385, 530, layer=7)
 
-    # Tall 37,2° cross-wing roof + bright cyan SOUTH VALLEY LINE (+23,5 cm perp clear) + green RIDGE LINE (+20 cm N of chimney)!
+    # Tall 40,8° cross-wing roof + bright cyan SOUTH VALLEY LINE (+19,2 cm perp clear) + RIDGE (+20 cm N of chimney)!
     ov_w = 28.0
     z_w_ov = Z_EAVES - ov_w * T_WING
     sc.add_poly([(-wd - 30, y_s - ov_w, z_w_ov), (0, y_s - ov_w, z_w_ov), (X_STOP, y_mid, Z_RIDGE_WING), (-wd - 30, y_mid, Z_RIDGE_WING)],
@@ -615,7 +615,7 @@ def build_alt3_sym_sw(cam: Camera3D):
     sc.add_poly([(-wd - 30, y_mid, Z_RIDGE_WING), (-wd - 30, y_n + ov_w, z_w_ov), (-wd - 30, y_n + ov_w, z_w_ov + 18), (-wd - 30, y_mid, Z_RIDGE_WING + 18)],
                 "#f1f5f9", stroke="#1e293b", sw=1.2, layer=9)
 
-    # Original 1946 chimney (X=135..230, Y_3D=625..680 -> cleanly SOUTH of ridge Y_MID=700 (+20 cm!) AND +23,5 cm clear of south valley!)
+    # Original 1946 chimney (X=135..230, Y_3D=625..680 -> +14,2 cm free timber clearance on BOTH sides!)
     cx1, cx2, cy1, cy2 = 135.0, 230.0, 625.0, 680.0
     cz_base = Z_RIDGE_WING - (y_mid - cy1) * T_WING - 8.0
     cz_t = 922.0
@@ -623,9 +623,9 @@ def build_alt3_sym_sw(cam: Camera3D):
     sc.add_poly([(cx1, cy1, cz_base), (cx2, cy1, cz_base), (cx2, cy1, cz_t), (cx1, cy1, cz_t)], "#475569", stroke="#1e293b", sw=1.6, layer=9)
     sc.add_poly([(cx1 - 5, cy1 - 5, cz_t), (cx2 + 5, cy1 - 5, cz_t), (cx2 + 5, cy2 + 5, cz_t), (cx1 - 5, cy2 + 5, cz_t)], "#334155", stroke="#0f172a", sw=1.4, layer=9)
 
-    sc.add_text_at((182, 652, 955), "Orig. pipe (møne +20 cm nord • gradrenne +23,5 cm sør!)", dy=-10, size=14, weight="800", fill="#9a3412")
-    sc.add_text_at((-wd - 45, y_mid, 10), "6,00×2,80 m • verandadør vest", dy=10, size=14, weight="800", fill="#0f172a", anchor="end")
-    sc.add_text_at((120, -240, 10), "4,0 m skiferterrasse (4,00 m SV-krok)", dy=26, size=14, weight="800", fill="#f8fafc")
+    sc.add_text_at((182, 652, 955), "Orig. pipe (møne +20 cm nord • gradrenne +19,2 cm sør!)", dy=-10, size=14, weight="800", fill="#9a3412")
+    sc.add_text_at((-wd - 45, y_mid, 10), "5,40×2,80 m • verandadør vest", dy=10, size=14, weight="800", fill="#0f172a", anchor="end")
+    sc.add_text_at((120, -240, 10), "4,0 m skiferterrasse (4,30 m SV-krok)", dy=26, size=14, weight="800", fill="#f8fafc")
     return sc.render()
 
 
@@ -753,30 +753,30 @@ def draw_roof_plan_diagram(ox: float, oy: float, sc: float = 0.28):
     # North extension roof (X=221..866, Y=-210..0)
     poly([(221, -210), (866, -210), (866, 0), (221, 0)], "#475569")
     line(543.5, -210, 543.5, 0, stroke="#f8fafc", sw=2.0)  # North ext ridge
-    # 6,00 m x 2,80 m West cross-wing roof (X=-280..0 -> valley triangle to X=355.1, Y=700!)
-    poly([(-280, 400), (0, 400), (X_STOP, 700), (0, 1000), (-280, 1000)], "#1e293b")
+    # 5,40 m x 2,80 m West cross-wing roof (X=-280..0 -> valley triangle to X=362.9, Y=700!)
+    poly([(-280, WY1), (0, WY1), (X_STOP, WMID), (0, WY2), (-280, WY2)], "#1e293b")
     # Main ridge (X=433, Y=0..1400)
     line(433, 0, 433, 1400, stroke="#ffffff", sw=2.6)
-    # Cross-wing ridge (X=-280..355.1, Y=700 -> +20,0 cm NORTH of chimney 720..775!)
-    line(-280, 700, X_STOP, 700, stroke="#34d399", sw=2.6)
-    # Exact north & south valley lines (bright cyan -> +23,5 cm perp SOUTH of chimney!)
-    line(0, 400, X_STOP, 700, stroke="#38bdf8", sw=2.5, dash="5,3")
-    line(0, 1000, X_STOP, 700, stroke="#38bdf8", sw=2.5, dash="5,3")
+    # Cross-wing ridge (X=-280..362.9, Y=700 -> +20,0 cm NORTH of chimney 720..775!)
+    line(-280, WMID, X_STOP, WMID, stroke="#34d399", sw=2.6)
+    # Exact north & south valley lines (bright cyan -> +19,2 cm perp SOUTH of chimney -> +14,2 cm timber clearance BOTH sides!)
+    line(0, WY1, X_STOP, WMID, stroke="#38bdf8", sw=2.5, dash="5,3")
+    line(0, WY2, X_STOP, WMID, stroke="#38bdf8", sw=2.5, dash="5,3")
     # Original 1946 chimney (X=135..230, Y=720..775 -> cleanly BETWEEN green ridge & cyan south valley!)
     poly([(135, 720), (230, 720), (230, 775), (135, 775)], "#ea580c", stroke="#fef3c7", sw=2.0)
     # Callout labels (compact & clutter-free inside dark roof diagram!)
     p_ch = pt(182, 748)
     els.append(f'<text x="{p_ch[0] + 6:.1f}" y="{p_ch[1] - 46:.1f}" font-size="11.5" font-weight="800" fill="#34d399">Møne +20 cm nord for pipe!</text>')
     els.append(f'<text x="{p_ch[0] + 6:.1f}" y="{p_ch[1] - 30:.1f}" font-size="11.5" font-weight="800" fill="#fbbf24">Orig. pipe (fritt på tak)</text>')
-    els.append(f'<text x="{p_ch[0] + 6:.1f}" y="{p_ch[1] - 14:.1f}" font-size="11.5" font-weight="700" fill="#38bdf8">Gradrenne +23,5 cm sør</text>')
+    els.append(f'<text x="{p_ch[0] + 6:.1f}" y="{p_ch[1] - 14:.1f}" font-size="11.5" font-weight="700" fill="#38bdf8">Gradrenne +19,2 cm sør</text>')
     p_n = pt(433, -105)
     els.append(f'<text x="{p_n[0]:.1f}" y="{oy - 8:.1f}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">2,10 m nord</text>')
     p_w = pt(-280, 700)
-    els.append(f'<text x="{p_w[0]:.1f}" y="{p_w[1] + 22:.1f}" font-size="13" font-weight="800" fill="#1d4ed8" text-anchor="middle">6,00×2,80 m vest (-50 cm • 37,2°)</text>')
-    p_fl1 = pt(-20, 200)
-    p_fl2 = pt(-20, 1200)
-    els.append(f'<text x="{p_fl1[0]:.1f}" y="{p_fl1[1] + 22:.1f}" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">4,00 m</text>')
-    els.append(f'<text x="{p_fl2[0]:.1f}" y="{p_fl2[1] + 22:.1f}" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">4,00 m</text>')
+    els.append(f'<text x="{p_w[0]:.1f}" y="{p_w[1] + 22:.1f}" font-size="13" font-weight="800" fill="#1d4ed8" text-anchor="middle">5,40×2,80 m vest (-45 cm • 40,8°)</text>')
+    p_fl1 = pt(-20, 215)
+    p_fl2 = pt(-20, 1185)
+    els.append(f'<text x="{p_fl1[0]:.1f}" y="{p_fl1[1] + 22:.1f}" font-size="12" font-weight="700" fill="#059669" text-anchor="middle">4,30 m (eksist.)</text>')
+    els.append(f'<text x="{p_fl2[0]:.1f}" y="{p_fl2[1] + 22:.1f}" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">4,30 m</text>')
     return els
 
 
@@ -802,11 +802,11 @@ def build_alt3_3d_sheet():
         f'<rect x="0" y="0" width="{W}" height="122" fill="#0f172a"/>',
         f'<rect x="0" y="116" width="{W}" height="6" fill="#1d4ed8"/>',
         f'<text x="48" y="54" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — Eksakt 3D-modell: ALTERNATIV 3 SYMMETRISK (Løsning A — 14,00 m)")}</text>',
-        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("4,00 | 6,00 | 4,00 m symmetrisk vest • Møne +20 cm nord for pipa & sør-gradrenne +23,5 cm klar sør • Verandadør kun vest • 5 fulle øst-akser")}</text>',
+        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("4,30 | 5,40 | 4,30 m (100 % gjenbruk av 4,30 m nord!) • Møne +20 cm N & gradrenne +19,2 cm S (+14,2 cm bjelkeklaring begge sider!)")}</text>',
 
         # Left Panel Header (Sør-Vest)
         f'<rect x="{p1x}" y="138" width="{p1w}" height="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" rx="8"/>',
-        f'<text x="{p1x + p1w / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("EKSAKT 3D SØR-VEST — 14,00 m symmetrisk + 6,00×2,80 m kryssgavl (-50 cm) + hvitt balkongrekkverk")}</text>',
+        f'<text x="{p1x + p1w / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("EKSAKT 3D SØR-VEST — 14,00 m symmetrisk + 5,40×2,80 m kryssgavl (-45 cm / 40,8°) + hvitt balkongrekkverk")}</text>',
         f'<rect x="{p1x}" y="{py}" width="{p1w}" height="{p1h}" fill="url(#sky)" stroke="#cbd5e1" stroke-width="2" rx="10"/>',
 
         # Right Top Header (Nord-Øst)
@@ -849,15 +849,15 @@ def build_alt3_3d_sheet():
     # Compact summary specs on right side of roof plan card
     sx, sy = p2x + 565, p3y + 84
     specs = [
-        ("Hovedlengde:", "14,00 m (4,00 | 6,00 | 4,00 • +2,34 m)"),
-        ("Tverrfløy vest:", "6,00 × 2,80 m • 37,2° (-50 cm)"),
+        ("Hovedlengde:", "14,00 m (4,30 | 5,40 | 4,30 • +2,34 m)"),
+        ("Norddel (eksist.):", "4,30 m 100 % urørt (3,9 m² Vask)"),
+        ("Tverrfløy vest:", "5,40 × 2,80 m • 40,8° (-45 cm)"),
         ("Møne -> pipe nord:", "+20,0 cm senter (+14,2 cm drager!)"),
-        ("Sør-gradrenne:", "+23,5 cm vinkelrett (+30,7 cm Y)"),
+        ("Sør-gradrenne:", "+19,2 cm vinkelrett (+14,2 cm bjelke!)"),
         ("Inngangsportal:", "2,30 × 2,10 m • 156 cm dør"),
         ("Nord-tilbygg:", "4,15 × 2,10 m (Kjeller + 3,7 m² Bod)"),
-        ("Hall 1. etg:", "11,5 m² (WC flyttet sør)"),
         ("Soverom totalt:", "5 stk (4 i 2.etg + 1 i 1.etg)"),
-        ("Stue / Kjøkken:", "27,4 m² stue • 20 m² kjøkken"),
+        ("Stue / Kjøkken:", "25,6 m² stue • 20 m² kjøkken"),
     ]
     for idx, (k, v) in enumerate(specs):
         yy = sy + idx * 41

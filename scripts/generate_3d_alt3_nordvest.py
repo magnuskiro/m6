@@ -24,17 +24,17 @@ from generate_3d_perspektiv_nordvest import add_kors_north, add_siding_north
 
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
-TOTAL_L = 1400.0       # Y = 0 (South) .. 1400 (North) -> 4,00 | 6,00 | 4,00 m = 14,00 m!
+TOTAL_L = 1400.0       # Y = 0 (South) .. 1400 (North) -> 4,30 | 5,40 | 4,30 m = 14,00 m!
 WEST_D = 280.0         # X = -280 .. 0 (2,80 m west cross-wing!)
-Y_S, Y_N = 400.0, 1000.0   # 6,00 m cross-wing -> ridge Y_MID = 700 = +20,0 cm NORTH of chimney (Y_3D=625..680)!
+Y_S, Y_N = 430.0, 970.0   # 5,40 m cross-wing (100% reuse of 4,30 m north!) -> ridge Y_MID = 700 (+20 cm N of chimney!)
 Y_MID = 700.0
-NORTH_D = 210.0        # Y = 1460 .. 1670
+NORTH_D = 210.0        # Y = 1400 .. 1610
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN   # 888.0 cm
-Z_RIDGE_WING = Z_RIDGE_MAIN - 50.0        # 838.0 cm (-50 cm!)
-T_WING = (Z_RIDGE_WING - Z_EAVES) / 300.0 # tan(37.23°) = 0.760
-X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 355.1 cm
+Z_RIDGE_WING = Z_RIDGE_MAIN - 45.0        # 843.0 cm (-45 cm -> 40,8°!)
+T_WING = (Z_RIDGE_WING - Z_EAVES) / 270.0 # tan(40.8°) = 0.863
+X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 362.9 cm
 
 
 def add_west_veranda_door(sc: Scene3D, x_wall, y1, y2, z1, z2, layer=2):
@@ -129,11 +129,11 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
         sc.add_poly([(0, 0, 0), (0, Y_S, 0), (0, Y_S, 40), (0, 0, 40)], "#64748b", layer=0)
         sc.add_poly([(0, 0, 40), (0, Y_S, 40), (0, Y_S, Z_EAVES), (0, 0, Z_EAVES)], "#ffffff", stroke="#334155", sw=1.6, layer=0)
         sc.add_siding_west(0, 0, Y_S, 40, Z_EAVES, layer=0)
-        for (wy1, wy2) in [(62, 178), (232, 338)]:
+        for (wy1, wy2) in [(70, 190), (250, 366)]:
             sc.add_kors_window_west(0, wy1, wy2, 103, 248, layer=0)
             sc.add_kors_window_west(0, wy1, wy2, 383, 528, layer=0)
 
-        # --- 6,00 m x 2,80 m WEST CROSS-WING (X=-280..0, Y=400..1000, ridge Z=838 = -50 cm!) ---
+        # --- 5,40 m x 2,80 m WEST CROSS-WING (X=-280..0, Y=430..970, ridge Z=843 = -45 cm / 40,8°!) ---
         sc.add_poly([(-WEST_D, Y_S, 0), (-WEST_D, Y_N, 0), (-WEST_D, Y_N, 40), (-WEST_D, Y_S, 40)], "#64748b", layer=1)
         sc.add_poly([(-WEST_D, Y_N, 0), (0, Y_N, 0), (0, Y_N, 40), (-WEST_D, Y_N, 40)], "#475569", layer=1)
         sc.add_poly([(-WEST_D, Y_S, 40), (-WEST_D, Y_N, 40), (-WEST_D, Y_N, Z_EAVES), (-WEST_D, Y_S, Z_EAVES)],
@@ -143,23 +143,23 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
                     "#f8fafc", stroke="#1e293b", sw=1.7, layer=1)
         add_siding_north(sc, Y_N, -WEST_D, 0, 40, Z_EAVES, layer=1)
 
-        sc.add_kors_window_west(-WEST_D, 460, 600, 100, 255, layer=2)
-        add_west_veranda_door(sc, -WEST_D, 630, 770, 40, 255, layer=2)
-        sc.add_kors_window_west(-WEST_D, 800, 940, 100, 255, layer=2)
-        sc.add_poly([(-WEST_D - 80, 615, 16), (-WEST_D, 615, 16), (-WEST_D, 785, 16), (-WEST_D - 80, 785, 16)],
+        sc.add_kors_window_west(-WEST_D, 481, 611, 100, 255, layer=2)
+        add_west_veranda_door(sc, -WEST_D, 635, 765, 40, 255, layer=2)
+        sc.add_kors_window_west(-WEST_D, 789, 919, 100, 255, layer=2)
+        sc.add_poly([(-WEST_D - 80, 620, 16), (-WEST_D, 620, 16), (-WEST_D, 780, 16), (-WEST_D - 80, 780, 16)],
                     "#64748b", stroke="#334155", sw=1.2, layer=1, auto_shade=True)
-        for (wy1, wy2) in [(460, 600), (630, 770), (800, 940)]:
+        for (wy1, wy2) in [(481, 611), (635, 765), (789, 919)]:
             sc.add_kors_window_west(-WEST_D, wy1, wy2, 380, 530, layer=2)
 
         xc_n = -WEST_D / 2.0
         add_kors_north(sc, Y_N, xc_n - 65, xc_n + 65, 103, 248, single=False, layer=2)
         add_kors_north(sc, Y_N, xc_n - 65, xc_n + 65, 383, 528, single=False, layer=2)
 
-        # --- MAIN HOUSE WALLS NORTH OF CROSS-WING (X=0..866, Y=1000..1400) ---
+        # --- MAIN HOUSE WALLS NORTH OF CROSS-WING (X=0..866, Y=970..1400 -> 4,30 m existing north untouched!) ---
         sc.add_poly([(0, Y_N, 0), (0, TOTAL_L, 0), (0, TOTAL_L, 40), (0, Y_N, 40)], "#64748b", layer=2)
         sc.add_poly([(0, Y_N, 40), (0, TOTAL_L, 40), (0, TOTAL_L, Z_EAVES), (0, Y_N, Z_EAVES)], "#ffffff", stroke="#334155", sw=1.7, layer=2)
         sc.add_siding_west(0, Y_N, TOTAL_L, 40, Z_EAVES, layer=2)
-        for (wy1, wy2) in [(1062, 1168), (1222, 1338)]:
+        for (wy1, wy2) in [(1034, 1150), (1210, 1330)]:
             sc.add_kors_window_west(0, wy1, wy2, 103, 248, layer=3)
             sc.add_kors_window_west(0, wy1, wy2, 383, 528, layer=3)
 
@@ -187,7 +187,7 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
         x_a, x_b = 225.0, 345.0
         z_a = Z_EAVES + x_a * T_MAIN + 3.0
         z_b = Z_EAVES + x_b * T_MAIN + 3.0
-        for (sy1, sy2) in [(145, 255), (1145, 1255)]:
+        for (sy1, sy2) in [(160, 270), (1130, 1240)]:
             sc.add_poly([(x_a, sy1, z_a), (x_a, sy2, z_a), (x_b, sy2, z_b), (x_b, sy1, z_b)],
                         "#7dd3fc", stroke="#0f172a", sw=1.8, layer=5, auto_shade=False)
     # North gable roof fascia
@@ -306,7 +306,7 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
     # Clean callouts strictly in open sky/driveway
     if not closeup:
         sc.add_text_at((433, TOTAL_L, Z_RIDGE_MAIN + 45), "2,10 m nord-tilbygg (32,7°) • 2,30 m herskapelig portal", dx=-45, dy=-18, size=13, weight="800", fill="#1d4ed8", anchor="start")
-        sc.add_text_at((-WEST_D, Y_MID, Z_RIDGE_WING + 55), "6,00×2,80 m (-50 cm • 90×94 loft)", dx=60, dy=-28, size=13, weight="800", fill="#0f172a", anchor="middle")
+        sc.add_text_at((-WEST_D, Y_MID, Z_RIDGE_WING + 55), "5,40×2,80 m (-45 cm • 40,8° • 90×94 loft)", dx=60, dy=-28, size=13, weight="800", fill="#0f172a", anchor="middle")
         sc.add_text_at((-WEST_D - 45, Y_MID, 10), "Verandadør kun mot vest", dx=-15, dy=36, size=13, weight="800", fill="#0369a1")
     else:
         sc.add_text_at((336, ny_n + 95, 10), "2,30 × 2,10 m herskapelig overbygd inngangsportal", dx=0, dy=40, size=15, weight="800", fill="#1d4ed8", anchor="middle")
@@ -336,12 +336,12 @@ def main():
         f'<rect width="{W}" height="{H}" fill="#f8fafc"/>',
         f'<rect x="0" y="0" width="{W}" height="122" fill="#0f172a"/>',
         f'<rect x="0" y="116" width="{W}" height="6" fill="#1d4ed8"/>',
-        f'<text x="48" y="54" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — Eksakt 3D-modell NORD-VEST: Alternativ 3 Symmetrisk (4,00 | 6,00 | 4,00 m = 14,00 m)")}</text>',
-        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Møne +20 cm nord for pipa (+23,5 cm klar sør) • Herskapelig 2,30×2,10 m portal • 6,00×2,80 m kryssgavl (-50 cm, verandadør vest)")}</text>',
+        f'<text x="48" y="54" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — Eksakt 3D-modell NORD-VEST: Alternativ 3 Symmetrisk (4,30 | 5,40 | 4,30 m = 14,00 m)")}</text>',
+        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("100 % gjenbruk av 4,30 m nord • 5,40×2,80 m kryssgavl (40,8° / -45 cm) • Møne +20 cm N & gradrenne +19,2 cm S for pipa")}</text>',
 
         # Left Panel Header
         f'<rect x="{p1x}" y="138" width="{pw}" height="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" rx="8"/>',
-        f'<text x="{p1x + pw / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("HELHET NORD-VEST — 14,00 m symmetrisk + 6,00×2,80 m kryssgavl (-50 cm) + nord-tilbygg")}</text>',
+        f'<text x="{p1x + pw / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("HELHET NORD-VEST — 14,00 m symmetrisk + 5,40×2,80 m kryssgavl (-45 cm) + nord-tilbygg")}</text>',
         f'<rect x="{p1x}" y="{py}" width="{pw}" height="{ph}" fill="url(#sky)" stroke="#cbd5e1" stroke-width="2" rx="10"/>',
 
         # Right Panel Header
@@ -379,7 +379,7 @@ def main():
 
     svg.append(
         f'<text x="{W / 2}" y="1146" font-size="16" font-weight="600" fill="#475569" text-anchor="middle">'
-        f'{esc("Matematisk eksakt 1:1 3D-projeksjon (null AI-forvrengning) • 2,30 × 2,10 m overbygd portal • Møne +20 cm nord for pipe • Sør-gradrenne +23,5 cm klar sør")}'
+        f'{esc("Matematisk eksakt 1:1 3D-projeksjon (null AI-forvrengning) • 100 % gjenbruk av eksist. 4,30 m nord • Møne +20 cm N & gradrenne +19,2 cm S (+14,2 cm bjelkeklaring begge sider!)")}'
         f'</text>'
     )
     svg.append("</svg>")
