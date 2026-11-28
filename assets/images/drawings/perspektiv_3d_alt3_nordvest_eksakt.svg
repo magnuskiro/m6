@@ -350,8 +350,7 @@
 <polygon points="160.2,648.9 63.6,751.6 63.3,744.5 160.0,641.2" fill="#c3c8cf" stroke="#1e293b" stroke-width="1.1" stroke-linejoin="round"/>
 <polygon points="388.2,776.4 280.4,793.6 160.2,648.9 267.6,640.3" fill="#1a2434" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="280.4,793.6 160.2,648.9 160.0,641.2 280.2,785.4" fill="#dcdcdc" stroke="#1e293b" stroke-width="1.1" stroke-linejoin="round"/>
-<text x="58.3" y="560.4" font-size="14" font-weight="800" fill="#0f172a" text-anchor="middle">2,10 m nord-tilbygg (32,7°)</text>
-<text x="58.3" y="578.4" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">2,30 m herskapelig portal!</text>
+<text x="253.3" y="389.6" font-size="13" font-weight="800" fill="#1d4ed8" text-anchor="start">2,10 m nord-tilbygg (32,7°) • 2,30 m herskapelig portal</text>
 <text x="916.4" y="402.5" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">6,00×3,00 m (-50 cm • 90×94 loft)</text>
 <text x="554.6" y="1000.3" font-size="13" font-weight="800" fill="#0369a1" text-anchor="middle">4,30 m NV skiferplatting + verandadør</text>
 </g>

@@ -318,8 +318,7 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
 
     # Clean callouts strictly in open sky/driveway
     if not closeup:
-        sc.add_text_at((nx_e, ny_n, nz_ridge + 115), "2,10 m nord-tilbygg (32,7°)", dx=-18, dy=-18, size=14, weight="800", fill="#0f172a", anchor="middle")
-        sc.add_text_at((nx_e, ny_n, nz_ridge + 115), "2,30 m herskapelig portal!", dx=-18, dy=0, size=13, weight="700", fill="#1d4ed8", anchor="middle")
+        sc.add_text_at((433, TOTAL_L, Z_RIDGE_MAIN + 45), "2,10 m nord-tilbygg (32,7°) • 2,30 m herskapelig portal", dx=-45, dy=-18, size=13, weight="800", fill="#1d4ed8", anchor="start")
         sc.add_text_at((-WEST_D, Y_MID, Z_RIDGE_WING + 55), "6,00×3,00 m (-50 cm • 90×94 loft)", dx=60, dy=-28, size=13, weight="800", fill="#0f172a", anchor="middle")
         sc.add_text_at((-WEST_D / 2, TOTAL_L, 0), "4,30 m NV skiferplatting + verandadør", dx=30, dy=40, size=13, weight="800", fill="#0369a1")
     else:
