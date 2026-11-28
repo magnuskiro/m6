@@ -30,8 +30,8 @@ FLANK = 430.0        # Symmetric north & south flanks
 WY1 = 430.0
 WY2 = 1030.0         # 6,00 m cross-wing
 WMID = 730.0
-WEST_D = 300.0
-ND = 210.0           # Alt 1: 2,10 m 1-story north extension (Bod/Kjeller + Vindfang + 1,50 m covered portico)
+WEST_D = 280.0
+ND = 210.0           # Alt 1: 2,10 m 1-story north extension (Bod/Kjeller + Vindfang + 2,30 m stately portal)
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN  # 888.0 cm
@@ -128,9 +128,7 @@ def draw_west_alt3_sym(d: ElevDraw):
     d.line(TOTAL_L + 66, -838, TOTAL_L + 84, -838, stroke="#1d4ed8", sw=1.8)
     d.text(TOTAL_L + 94, -858, "-50 cm", size=13, weight="700", fill="#1d4ed8", anchor="start")
 
-    # Mirrored slate terraces on ground line + neat slate step under west veranda door
-    d.rect(0, -20, FLANK, 20, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
-    d.text(FLANK / 2, -5, "Skiferplatting NV (4,30 m til nordvegg)", size=10, weight="700", fill="#ffffff")
+    # Slate terraces on ground line (4,0 m SW/south slate terrace + neat slate step under centered west veranda door; lawn on NW!)
     d.rect(WY1 + 215, -20, 170, 20, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
     d.text(WMID, -5, "Skifertrinn", size=9, weight="700", fill="#ffffff")
     d.rect(WY2, -22, FLANK + 100, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
@@ -219,8 +217,8 @@ def draw_south_alt3_sym(d: ElevDraw):
     d.rect(-WEST_D, -610, WEST_D, 610, fill="#f8fafc", stroke="#1e293b", sw=2.5)
     d.siding(-WEST_D, -610, WEST_D, 570)
     d.rect(-WEST_D, -40, WEST_D, 40, fill="#64748b", stroke="#334155", sw=1.5)
-    d.kors_win(-215, -248, 130, 145, single=False)
-    d.kors_win(-215, -528, 130, 145, single=False)
+    d.kors_win(-205, -248, 130, 145, single=False)
+    d.kors_win(-205, -528, 130, 145, single=False)
     d.poly([(-WEST_D - 28, -591), (-WEST_D - 28, -838), (X_STOP, -838), (0, -591)], fill="#1e293b", stroke="#0f172a", sw=2.2)
 
     d.rect(135, -922, 95, 160, fill="#7c2d12", stroke="#431407", sw=2.5)
@@ -251,7 +249,7 @@ def draw_south_alt3_sym(d: ElevDraw):
     d.rect(-WEST_D, -22, WEST_D + 866, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.8)
     d.text((866 - WEST_D) / 2, -6, "Skiferterrasse sør — 4,0 m dyp (går 4,30 m rundt SV-hjørnet til tverrfløy!)", size=12, weight="700", fill="#ffffff")
 
-    d.dim_h(-WEST_D, 0, 70, "3,00 m vest", color="#1d4ed8", bold=True)
+    d.dim_h(-WEST_D, 0, 70, "2,80 m vest", color="#1d4ed8", bold=True)
     d.dim_h(0, 866, 70, "8,66 m (hovedbredde)", bold=True)
     d.text(275, -1065, "FASADE SØR — ALT 3 SYMMETRISK (+2,94 m syd-forlengelse)", size=23, weight="800", fill="#0f172a")
     d.text(275, -1032, "Tverrfløy-møne 50 cm under hovedmøne • 4,30 m lun SV-krok på skiferterrassen (speiler 4,30 m NV!)", size=13, weight="600", fill="#1d4ed8")
@@ -265,15 +263,13 @@ def draw_north_alt3_sym(d: ElevDraw):
     d.rect(-100, 0, 1400, 42, fill="#dcfce7", opacity=0.8)
     d.line(-100, 0, 1300, 0, stroke="#15803d", sw=3)
 
-    # Tall Z=8,38 m 3,00 m west cross-wing on RIGHT (x_plot = 866..1166) with double veranda door + 4,30 m NV slate patio
+    # Tall Z=8,38 m 2,80 m west cross-wing on RIGHT (x_plot = 866..1146) — symmetric kors-sprosse windows 1F & 2F (veranda door is WEST only!)
     d.rect(866, -610, WEST_D, 610, fill="#f8fafc", stroke="#1e293b", sw=2.5)
     d.siding(866, -610, WEST_D, 570)
     d.rect(866, -40, WEST_D, 40, fill="#64748b", stroke="#334155", sw=1.5)
     dc = 866 + WEST_D / 2.0
-    d.french_door_kors(dc - 75, -250, 150, 210)
+    d.kors_win(dc - 65, -248, 130, 145, single=False)
     d.kors_win(dc - 65, -528, 130, 145, single=False)
-    d.rect(866, -22, WEST_D, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
-    d.text(dc, -6, "Skiferplatting NV (4,30 m)", size=10, weight="700", fill="#ffffff")
     d.poly([(866 - X_STOP, -838), (866 + WEST_D + 28, -838), (866 + WEST_D + 28, -591), (866, -591)], fill="#1e293b", stroke="#0f172a", sw=2.2)
 
     # Original chimney on west slope behind north gable (x_plot = 636..731)
@@ -353,7 +349,7 @@ def draw_north_alt3_sym(d: ElevDraw):
     d.dim_h(0, 415, 70, "4,15 m (Bod + Garderobe)", color="#ea580c", bold=True)
     d.dim_h(415, 645, 70, "2,30 m (inngangsportal)", color="#1d4ed8", bold=True)
     d.dim_h(645, 866, 70, "2,21 m", color="#475569")
-    d.dim_h(866, 866 + WEST_D, 70, "3,00 m vest", color="#1d4ed8", bold=True)
+    d.dim_h(866, 866 + WEST_D, 70, "2,80 m vest", color="#1d4ed8", bold=True)
     d.text(560, -1065, "FASADE NORD — ALT 3 SYMMETRISK (2,30 m herskapelig inngangsportal)", size=23, weight="800", fill="#0f172a")
     d.text(560, -1032, "Romslig 2,30 × 2,10 m overbygd portal m/ 156 cm herskapelig dør + sideglass & søyler • Høyt kryssgavl-tak (-50 cm)", size=12, weight="600", fill="#ea580c")
 

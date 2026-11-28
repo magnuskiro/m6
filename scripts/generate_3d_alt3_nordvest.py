@@ -25,7 +25,7 @@ from generate_3d_perspektiv_nordvest import add_kors_north, add_siding_north
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
 TOTAL_L = 1460.0       # Y = 0 (South) .. 1460 (North)
-WEST_D = 300.0         # X = -300 .. 0
+WEST_D = 280.0         # X = -280 .. 0 (2,80 m west cross-wing!)
 Y_S, Y_N = 430.0, 1030.0   # 6,00 m cross-wing (4,30 | 6,00 | 4,30 m)
 Y_MID = 730.0
 NORTH_D = 210.0        # Y = 1460 .. 1670
@@ -152,16 +152,8 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
             sc.add_kors_window_west(-WEST_D, wy1, wy2, 380, 530, layer=2)
 
         xc_n = -WEST_D / 2.0
-        add_kors_north(sc, Y_N, xc_n - 75, xc_n + 75, 42, 252, is_door=True, layer=2)
+        add_kors_north(sc, Y_N, xc_n - 65, xc_n + 65, 103, 248, single=False, layer=2)
         add_kors_north(sc, Y_N, xc_n - 65, xc_n + 65, 383, 528, single=False, layer=2)
-        sc.add_poly([(-WEST_D, Y_N, 18), (0, Y_N, 18), (0, TOTAL_L, 18), (-WEST_D, TOTAL_L, 18)],
-                    "#64748b", stroke="#334155", sw=1.4, layer=1, auto_shade=True, ambient=0.72)
-        for gx in range(-240, 0, 60):
-            sc.add_line((gx, Y_N, 18.6), (gx, TOTAL_L, 18.6), stroke="#334155", sw=0.7, layer=1, depth_bias=-2.0, opacity=0.6)
-        for gy in range(int(Y_N) + 60, int(TOTAL_L), 60):
-            sc.add_line((-WEST_D, gy, 18.6), (0, gy, 18.6), stroke="#334155", sw=0.7, layer=1, depth_bias=-2.0, opacity=0.6)
-        sc.add_poly([(-WEST_D, TOTAL_L, 0), (0, TOTAL_L, 0), (0, TOTAL_L, 18), (-WEST_D, TOTAL_L, 18)], "#475569", stroke="#1e293b", sw=1.1, layer=1)
-        sc.add_poly([(-WEST_D, Y_N, 0), (-WEST_D, TOTAL_L, 0), (-WEST_D, TOTAL_L, 18), (-WEST_D, Y_N, 18)], "#475569", stroke="#1e293b", sw=1.1, layer=1)
 
         # --- MAIN HOUSE WALLS NORTH OF CROSS-WING (X=0..866, Y=1030..1460) ---
         sc.add_poly([(0, Y_N, 0), (0, TOTAL_L, 0), (0, TOTAL_L, 40), (0, Y_N, 40)], "#64748b", layer=2)
@@ -314,8 +306,8 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
     # Clean callouts strictly in open sky/driveway
     if not closeup:
         sc.add_text_at((433, TOTAL_L, Z_RIDGE_MAIN + 45), "2,10 m nord-tilbygg (32,7°) • 2,30 m herskapelig portal", dx=-45, dy=-18, size=13, weight="800", fill="#1d4ed8", anchor="start")
-        sc.add_text_at((-WEST_D, Y_MID, Z_RIDGE_WING + 55), "6,00×3,00 m (-50 cm • 90×94 loft)", dx=60, dy=-28, size=13, weight="800", fill="#0f172a", anchor="middle")
-        sc.add_text_at((-WEST_D / 2, TOTAL_L, 0), "4,30 m NV skiferplatting + verandadør", dx=30, dy=40, size=13, weight="800", fill="#0369a1")
+        sc.add_text_at((-WEST_D, Y_MID, Z_RIDGE_WING + 55), "6,00×2,80 m (-50 cm • 90×94 loft)", dx=60, dy=-28, size=13, weight="800", fill="#0f172a", anchor="middle")
+        sc.add_text_at((-WEST_D - 45, Y_MID, 10), "Verandadør kun mot vest", dx=-15, dy=36, size=13, weight="800", fill="#0369a1")
     else:
         sc.add_text_at((336, ny_n + 95, 10), "2,30 × 2,10 m herskapelig overbygd inngangsportal", dx=0, dy=40, size=15, weight="800", fill="#1d4ed8", anchor="middle")
         sc.add_text_at((336, ny_n + 95, 10), "156 × 210 cm ytterdør m/ symmetriske sideglass, søyler & utelykter", dx=0, dy=60, size=13, weight="600", fill="#334155", anchor="middle")
