@@ -90,9 +90,10 @@ Eksisterende vest-utbygg (`2,28 × 4,07 m`) **rives helt** for enkel tilgang til
 * **Tekniske fasader & 3D-takplan:**
   * [Alle 4 fasader — Alternativ 1 (`5,20×3,20 m` vest, `20°` tak, nord-verandadør, hvitt balkongrekkverk)](../assets/images/drawings/fasader_alt1_alle4.png)
   * [Alle 4 fasader — Alternativ 2 (`5,02×2,80 m` vest, parallelt `32,7°` tak, `2,50 m` nord-tilbygg, flyttet `12°` øst-kjellertrapp, glassrekkverk)](../assets/images/drawings/fasader_alt2_alle4.png)
-  * [Alle 4 fasader — Alternativ 3 Symmetrisk (`4,30 | 6,00 | 4,30 m = 14,60 m`, Alt 1 `2,10 m` nord-tilbygg m/ hovedinngang på nordvegg under taket, verandadør vest 1. etg, `90×94 cm` loftsvindu, `46,4 cm` klar av pipa)](../assets/images/drawings/fasader_alt3_alle4.png)
+  * [Alle 4 fasader — Alternativ 3 Symmetrisk (`4,30 | 6,00 | 4,30 m = 14,60 m`, Alt 1 `2,10 m` nord-tilbygg m/ `2,30 m` herskapelig inngangsportal & `156 cm` dør m/ sideglass, verandadør vest 1. etg, `90×94 cm` loftsvindu, `46,4 cm` klar av pipa)](../assets/images/drawings/fasader_alt3_alle4.png)
   * [3D-takplan & pipeklaring (`20°` saltak vs `10°` pulttak)](../assets/images/drawings/fasader_alt1_takalternativer.png)
 * **Matematisk eksakte 3D-perspektiver (null AI-forvrengning):**
+  * [Alternativ 3 Symmetrisk — Eksakt 3D NORD-VEST + Nærbilde herskapelig `2,30 × 2,10 m` inngangsportal (`4,30 | 6,00 | 4,30 m = 14,60 m`, `37,2°`, `-50 cm`)](../assets/images/drawings/perspektiv_3d_alt3_nordvest_eksakt.png)
   * [Alternativ 3 — Eksakt 3D Sørvest & Nordvest + Takplan/Pipeklaring (`6,00×3,00 m`, `37,2°`, møne `-50 cm`)](../assets/images/drawings/perspektiv_3d_alt3_eksakt.png)
   * [Sørvest — direkte sammenligning Alt 1 (`3,30×5,20 m, 20°`) vs. Alt 2 (`2,80×5,02 m, 32,7°`)](../assets/images/drawings/perspektiv_3d_eksakt_dybde.png)
   * [Nordvest — direkte sammenligning Alt 1 (`3,30×5,20 m, 20°`) vs. Alt 2 (`2,80×5,02 m, 32,7°`)](../assets/images/drawings/perspektiv_3d_nordvest_eksakt.png)

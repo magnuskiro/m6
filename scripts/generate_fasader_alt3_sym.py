@@ -294,46 +294,70 @@ def draw_north_alt3_sym(d: ElevDraw):
     d.kors_win(614, -528, 124, 145, single=False)
     d.kors_win(375, -768, 116, 115, single=False)
 
-    # RESTORED ALT 1: 2,10 m 1-STORY NORTH EXTENSION (4,85 m enclosed Bod/Kjeller + Vindfang + 1,50 m covered portico)
-    d.rect(0, -290, 485, 290, fill="#ffffff", stroke="#0f172a", sw=2.8)
-    d.siding(0, -290, 485, 250)
-    d.rect(0, -40, 485, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    d.kors_win(85, -238, 72, 132, single=True)      # Narrow single window (Bod / kjellerlys)
-    d.kors_win(240, -242, 135, 140, single=False)   # Double kors-sprosse window (Vindfang)
-    d.text(121, -72, "Bod / Kjeller", size=12, weight="700", fill="#64748b")
-    d.text(308, -72, "Vindfang", size=12, weight="700", fill="#475569")
+    # RESTORED ALT 1: 2,10 m 1-STORY NORTH EXTENSION (4,15 m enclosed Bod/Kjeller + Garderobe/Vindfang
+    # + GENEROUS 2,30 m STATELY COVERED ENTRY PORTAL on right = 6,45 m total under parallel 32,7° saltak!)
+    d.rect(0, -290, 415, 290, fill="#ffffff", stroke="#0f172a", sw=2.8)
+    d.siding(0, -290, 415, 250)
+    d.rect(0, -40, 415, 40, fill="#475569", stroke="#1e293b", sw=1.5)
+    d.kors_win(58, -238, 72, 132, single=True)      # Narrow single window (Bod / kjellerlys)
+    d.kors_win(215, -242, 132, 140, single=False)   # Double kors-sprosse window (Vindfang/Garderobe)
+    d.text(94, -72, "Bod / Kjeller", size=11, weight="700", fill="#64748b")
+    d.text(281, -72, "Garderobe / Vindfang", size=11, weight="700", fill="#475569")
 
-    # COVERED ENTRY PORTICO (x_plot = 485..635 = 1,50 m wide) WITH MAIN ENTRY DOOR ON MAIN NORTH WALL UNDER THE ROOF!
-    # Subtle recess shading showing the 2,10 m depth back to main north wall
-    d.rect(485, -285, 150, 245, fill="#e2e8f0", opacity=0.35)
-    # MAIN ENTRY DOOR (106 x 208 cm) placed ON THE MAIN NORTH WALL right of the enclosed extension, 100% under roof!
-    d.solid_door(499, -248, 106, 208, glass_top=True)
-    d.text(552, -262, "Inngang (nordvegg)", size=9, weight="700", fill="#1d4ed8")
-    # Porch landing & front/corner access (classic low balustrade on left-front OR clean open front steps so door is fully visible!)
-    # Match render_4hjorner_nordvest.jpg: open approach with steps on west side & classic railing on front-left, OR clean open front steps!
-    # Let's draw open front steps across 485..635 so the main north-wall door is completely welcoming & unobstructed from north!
-    d.rect(485, -40, 150, 40, fill="#94a3b8", stroke="#334155", sw=1.5)
-    d.rect(495, -24, 130, 12, fill="#cbd5e1", stroke="#475569", sw=1.1)
-    d.rect(505, -12, 110, 12, fill="#e2e8f0", stroke="#475569", sw=1.1)
-    # Right corner white portico column supporting the parallel 32,7° gable roof
-    d.rect(618, -285, 16, 245, fill="#ffffff", stroke="#334155", sw=1.8)
+    # STATELY 2,30 m WIDE COVERED ENTRY PORTAL (x_plot = 415..645, center = 530) — 2,10 m deep under the gable roof!
+    # Subtle recess shading showing deep sheltered entrance vestibule
+    d.rect(415, -285, 230, 245, fill="#e2e8f0", opacity=0.35)
+    # STATELY GRAND ENTRY DOOR WITH SYMMETRIC SIDELIGHTS (156 x 210 cm total: 28 + 100 + 28 cm, x = 452..608!)
+    # Classical outer pediment casing + drip cap
+    d.rect(444, -256, 172, 216, fill="#ffffff", stroke="#334155", sw=1.6)
+    d.rect(438, -264, 184, 9, fill="#f1f5f9", stroke="#1e293b", sw=1.4)
+    # Left & right sidelights (26 cm each, 3 vertical glass panes matching kors-sprosse style)
+    for sx in [452, 582]:
+        d.rect(sx, -248, 26, 208, fill="#f8fafc", stroke="#334155", sw=1.3)
+        d.rect(sx + 4, -238, 18, 125, fill="#dbeafe", stroke="#475569", sw=1.1)
+        d.line(sx + 4, -196, sx + 22, -196, stroke="#ffffff", sw=2.6)
+        d.line(sx + 4, -156, sx + 22, -156, stroke="#ffffff", sw=2.6)
+        d.rect(sx + 4, -104, 18, 56, fill="none", stroke="#94a3b8", sw=1.0)
+    # Center solid grand entry door (100 x 208 cm, x = 480..580)
+    d.rect(480, -248, 100, 208, fill="#ffffff", stroke="#1e293b", sw=1.8)
+    d.rect(496, -234, 68, 72, fill="#dbeafe", stroke="#475569", sw=1.3)
+    d.line(530, -234, 530, -162, stroke="#ffffff", sw=3.2)
+    d.line(496, -198, 564, -198, stroke="#ffffff", sw=3.2)
+    d.rect(496, -148, 68, 92, fill="none", stroke="#94a3b8", sw=1.3)
+    # Pair of classic warm wall lanterns flanking the grand doorway!
+    for lx in [436, 616]:
+        d.rect(lx, -214, 8, 16, fill="#fbbf24", stroke="#1e293b", sw=1.2)
+        d.rect(lx - 2, -218, 12, 4, fill="#1e293b")
+    d.text(530, -270, "Inngang 156/210 (m/ sideglass)", size=8.5, weight="700", fill="#1d4ed8")
 
-    # PARALLEL 32,7° SALTAK GABLE TRIANGLE (x=0..635, peak Z=494) covering BOTH Vindfang/Bod AND the north-wall entry door!
-    d.poly([(0, -290), (317.5, -494), (635, -290)], fill="#ffffff", stroke="#0f172a", sw=2.6)
+    # Wide stately granite/slate steps across full 2,30 m portal opening
+    d.rect(415, -40, 230, 40, fill="#64748b", stroke="#334155", sw=1.5)
+    d.rect(425, -26, 210, 13, fill="#94a3b8", stroke="#334155", sw=1.2)
+    d.rect(438, -13, 184, 13, fill="#cbd5e1", stroke="#475569", sw=1.2)
+    # Pair of classical white wooden portal columns (base + shaft + capital) framing the 2,30 m opening!
+    for cx_col in [415, 627]:
+        d.rect(cx_col, -285, 18, 245, fill="#ffffff", stroke="#334155", sw=1.8)
+        d.rect(cx_col - 3, -54, 24, 14, fill="#f8fafc", stroke="#334155", sw=1.3)
+        d.rect(cx_col - 3, -290, 24, 12, fill="#f8fafc", stroke="#334155", sw=1.3)
+    # Classical header beam across portal
+    d.rect(415, -294, 230, 14, fill="#ffffff", stroke="#1e293b", sw=1.6)
+
+    # PARALLEL 32,7° SALTAK GABLE TRIANGLE (x=0..645, center 322,5, peak Z=497 — 60+ cm clear below 2F Trapp window!)
+    d.poly([(0, -290), (322.5, -497), (645, -290)], fill="#ffffff", stroke="#0f172a", sw=2.6)
     for sy in [-318, -346, -374, -402, -430, -458]:
-        frac = (-sy - 290) / 204.0
-        hw = 317.5 * (1.0 - frac) - 10
+        frac = (-sy - 290) / 207.0
+        hw = 322.5 * (1.0 - frac) - 10
         if hw > 20:
-            d.line(317.5 - hw, sy, 317.5 + hw, sy, stroke="#e2e8f0", sw=0.9)
-    d.poly([(-28, -272), (317.5, -508), (663, -272), (648, -262), (317.5, -488), (-13, -262)], fill="#1e293b", stroke="#0f172a", sw=2)
-    d.text(317.5, -524, "32,7° parallelt saltak (2,10 m nord • overbygger døra!)", size=12, weight="700", fill="#ea580c")
+            d.line(322.5 - hw, sy, 322.5 + hw, sy, stroke="#e2e8f0", sw=0.9)
+    d.poly([(-28, -272), (322.5, -511), (673, -272), (658, -262), (322.5, -491), (-13, -262)], fill="#1e293b", stroke="#0f172a", sw=2)
+    d.text(322.5, -527, "32,7° parallelt saltak (2,10 m nord • 2,30 m herskapelig portal!)", size=12, weight="700", fill="#ea580c")
 
-    d.dim_h(0, 485, 70, "4,85 m (Bod/Kjeller + Vindfang)", color="#ea580c", bold=True)
-    d.dim_h(485, 635, 70, "1,50 m (dør)", color="#1d4ed8", bold=True)
-    d.dim_h(635, 866, 70, "2,31 m", color="#475569")
+    d.dim_h(0, 415, 70, "4,15 m (Bod + Garderobe)", color="#ea580c", bold=True)
+    d.dim_h(415, 645, 70, "2,30 m (inngangsportal)", color="#1d4ed8", bold=True)
+    d.dim_h(645, 866, 70, "2,21 m", color="#475569")
     d.dim_h(866, 866 + WEST_D, 70, "3,00 m vest", color="#1d4ed8", bold=True)
-    d.text(560, -1065, "FASADE NORD — ALT 3 SYMMETRISK (2,10 m tilbygg + dør på nordvegg)", size=23, weight="800", fill="#0f172a")
-    d.text(560, -1032, "Hovedinngang på nordveggen til høyre for tilbygget (2,10 m inn under saltaket!) • Høyt kryssgavl-tak (-50 cm)", size=12, weight="600", fill="#ea580c")
+    d.text(560, -1065, "FASADE NORD — ALT 3 SYMMETRISK (2,30 m herskapelig inngangsportal)", size=23, weight="800", fill="#0f172a")
+    d.text(560, -1032, "Romslig 2,30 × 2,10 m overbygd portal m/ 156 cm herskapelig dør + sideglass & søyler • Høyt kryssgavl-tak (-50 cm)", size=12, weight="600", fill="#ea580c")
 
 
 def main():
