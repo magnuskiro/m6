@@ -24,10 +24,10 @@ from generate_3d_perspektiv_nordvest import add_kors_north, add_siding_north
 
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
-TOTAL_L = 1460.0       # Y = 0 (South) .. 1460 (North)
+TOTAL_L = 1400.0       # Y = 0 (South) .. 1400 (North) -> 4,00 | 6,00 | 4,00 m = 14,00 m!
 WEST_D = 280.0         # X = -280 .. 0 (2,80 m west cross-wing!)
-Y_S, Y_N = 430.0, 1030.0   # 6,00 m cross-wing (4,30 | 6,00 | 4,30 m)
-Y_MID = 730.0
+Y_S, Y_N = 400.0, 1000.0   # 6,00 m cross-wing -> ridge Y_MID = 700 = +20,0 cm NORTH of chimney (Y_3D=625..680)!
+Y_MID = 700.0
 NORTH_D = 210.0        # Y = 1460 .. 1670
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
@@ -129,11 +129,11 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
         sc.add_poly([(0, 0, 0), (0, Y_S, 0), (0, Y_S, 40), (0, 0, 40)], "#64748b", layer=0)
         sc.add_poly([(0, 0, 40), (0, Y_S, 40), (0, Y_S, Z_EAVES), (0, 0, Z_EAVES)], "#ffffff", stroke="#334155", sw=1.6, layer=0)
         sc.add_siding_west(0, 0, Y_S, 40, Z_EAVES, layer=0)
-        for (wy1, wy2) in [(72, 196), (254, 366)]:
+        for (wy1, wy2) in [(62, 178), (232, 338)]:
             sc.add_kors_window_west(0, wy1, wy2, 103, 248, layer=0)
             sc.add_kors_window_west(0, wy1, wy2, 383, 528, layer=0)
 
-        # --- 6,00 m x 3,00 m WEST CROSS-WING (X=-300..0, Y=430..1030, ridge Z=838 = -50 cm!) ---
+        # --- 6,00 m x 2,80 m WEST CROSS-WING (X=-280..0, Y=400..1000, ridge Z=838 = -50 cm!) ---
         sc.add_poly([(-WEST_D, Y_S, 0), (-WEST_D, Y_N, 0), (-WEST_D, Y_N, 40), (-WEST_D, Y_S, 40)], "#64748b", layer=1)
         sc.add_poly([(-WEST_D, Y_N, 0), (0, Y_N, 0), (0, Y_N, 40), (-WEST_D, Y_N, 40)], "#475569", layer=1)
         sc.add_poly([(-WEST_D, Y_S, 40), (-WEST_D, Y_N, 40), (-WEST_D, Y_N, Z_EAVES), (-WEST_D, Y_S, Z_EAVES)],
@@ -143,23 +143,23 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
                     "#f8fafc", stroke="#1e293b", sw=1.7, layer=1)
         add_siding_north(sc, Y_N, -WEST_D, 0, 40, Z_EAVES, layer=1)
 
-        sc.add_kors_window_west(-WEST_D, 490, 630, 100, 255, layer=2)
-        add_west_veranda_door(sc, -WEST_D, 660, 800, 40, 255, layer=2)
-        sc.add_kors_window_west(-WEST_D, 830, 970, 100, 255, layer=2)
-        sc.add_poly([(-WEST_D - 80, 645, 16), (-WEST_D, 645, 16), (-WEST_D, 815, 16), (-WEST_D - 80, 815, 16)],
+        sc.add_kors_window_west(-WEST_D, 460, 600, 100, 255, layer=2)
+        add_west_veranda_door(sc, -WEST_D, 630, 770, 40, 255, layer=2)
+        sc.add_kors_window_west(-WEST_D, 800, 940, 100, 255, layer=2)
+        sc.add_poly([(-WEST_D - 80, 615, 16), (-WEST_D, 615, 16), (-WEST_D, 785, 16), (-WEST_D - 80, 785, 16)],
                     "#64748b", stroke="#334155", sw=1.2, layer=1, auto_shade=True)
-        for (wy1, wy2) in [(490, 630), (660, 800), (830, 970)]:
+        for (wy1, wy2) in [(460, 600), (630, 770), (800, 940)]:
             sc.add_kors_window_west(-WEST_D, wy1, wy2, 380, 530, layer=2)
 
         xc_n = -WEST_D / 2.0
         add_kors_north(sc, Y_N, xc_n - 65, xc_n + 65, 103, 248, single=False, layer=2)
         add_kors_north(sc, Y_N, xc_n - 65, xc_n + 65, 383, 528, single=False, layer=2)
 
-        # --- MAIN HOUSE WALLS NORTH OF CROSS-WING (X=0..866, Y=1030..1460) ---
+        # --- MAIN HOUSE WALLS NORTH OF CROSS-WING (X=0..866, Y=1000..1400) ---
         sc.add_poly([(0, Y_N, 0), (0, TOTAL_L, 0), (0, TOTAL_L, 40), (0, Y_N, 40)], "#64748b", layer=2)
         sc.add_poly([(0, Y_N, 40), (0, TOTAL_L, 40), (0, TOTAL_L, Z_EAVES), (0, Y_N, Z_EAVES)], "#ffffff", stroke="#334155", sw=1.7, layer=2)
         sc.add_siding_west(0, Y_N, TOTAL_L, 40, Z_EAVES, layer=2)
-        for (wy1, wy2) in [(1094, 1206), (1264, 1388)]:
+        for (wy1, wy2) in [(1062, 1168), (1222, 1338)]:
             sc.add_kors_window_west(0, wy1, wy2, 103, 248, layer=3)
             sc.add_kors_window_west(0, wy1, wy2, 383, 528, layer=3)
 
@@ -187,7 +187,7 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
         x_a, x_b = 225.0, 345.0
         z_a = Z_EAVES + x_a * T_MAIN + 3.0
         z_b = Z_EAVES + x_b * T_MAIN + 3.0
-        for (sy1, sy2) in [(160, 270), (1190, 1300)]:
+        for (sy1, sy2) in [(145, 255), (1145, 1255)]:
             sc.add_poly([(x_a, sy1, z_a), (x_a, sy2, z_a), (x_b, sy2, z_b), (x_b, sy1, z_b)],
                         "#7dd3fc", stroke="#0f172a", sw=1.8, layer=5, auto_shade=False)
     # North gable roof fascia
@@ -211,8 +211,8 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
             rx_end = X_STOP * (1.0 - frac)
             sc.add_line((-WEST_D - 26, ry, rz), (rx_end, ry, rz), stroke="#334155", sw=0.8, layer=5, depth_bias=-1.0, opacity=0.6)
 
-        cx1, cx2, cy1, cy2 = 135.0, 230.0, 685.0, 740.0
-        cz_base = Z_RIDGE_WING - 28.0
+        cx1, cx2, cy1, cy2 = 135.0, 230.0, 625.0, 680.0
+        cz_base = Z_RIDGE_WING - (Y_MID - cy1) * T_WING - 8.0
         cz_t = 922.0
         sc.add_poly([(cx1, cy1, cz_base), (cx1, cy2, cz_base), (cx1, cy2, cz_t), (cx1, cy1, cz_t)], "#64748b", stroke="#1e293b", sw=1.4, layer=6)
         sc.add_poly([(cx1, cy2, cz_base), (cx2, cy2, cz_base), (cx2, cy2, cz_t), (cx1, cy2, cz_t)], "#475569", stroke="#1e293b", sw=1.4, layer=6)
@@ -336,12 +336,12 @@ def main():
         f'<rect width="{W}" height="{H}" fill="#f8fafc"/>',
         f'<rect x="0" y="0" width="{W}" height="122" fill="#0f172a"/>',
         f'<rect x="0" y="116" width="{W}" height="6" fill="#1d4ed8"/>',
-        f'<text x="48" y="54" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — Eksakt 3D-modell NORD-VEST: Alternativ 3 Symmetrisk (4,30 | 6,00 | 4,30 m)")}</text>',
-        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Herskapelig 2,30 × 2,10 m overbygd inngangsportal (156 cm dør m/ sideglass på nordvegg) + 6,00 m kryssgavl (-50 cm, verandadør vest)")}</text>',
+        f'<text x="48" y="54" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — Eksakt 3D-modell NORD-VEST: Alternativ 3 Symmetrisk (4,00 | 6,00 | 4,00 m = 14,00 m)")}</text>',
+        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Møne +20 cm nord for pipa (+23,5 cm klar sør) • Herskapelig 2,30×2,10 m portal • 6,00×2,80 m kryssgavl (-50 cm, verandadør vest)")}</text>',
 
         # Left Panel Header
         f'<rect x="{p1x}" y="138" width="{pw}" height="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" rx="8"/>',
-        f'<text x="{p1x + pw / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("HELHET NORD-VEST — 14,60 m symmetrisk + 6,00 m kryssgavl (-50 cm) + nord-tilbygg")}</text>',
+        f'<text x="{p1x + pw / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("HELHET NORD-VEST — 14,00 m symmetrisk + 6,00×2,80 m kryssgavl (-50 cm) + nord-tilbygg")}</text>',
         f'<rect x="{p1x}" y="{py}" width="{pw}" height="{ph}" fill="url(#sky)" stroke="#cbd5e1" stroke-width="2" rx="10"/>',
 
         # Right Panel Header
@@ -361,8 +361,8 @@ def main():
     )
     # Right camera: True eye-level arrival closeup straight on the stately 2,30 x 2,10 m entry portal (ZERO west/roof clutter!)
     cam_r = Camera3D(
-        pos=(315.0, 2920.0, 200.0),
-        target=(445.0, 1520.0, 232.0),
+        pos=(315.0, 2860.0, 200.0),
+        target=(445.0, 1460.0, 232.0),
         fov_deg=35.0,
         cx=p2x + pw / 2.0,
         cy=py + ph * 0.56,
@@ -379,7 +379,7 @@ def main():
 
     svg.append(
         f'<text x="{W / 2}" y="1146" font-size="16" font-weight="600" fill="#475569" text-anchor="middle">'
-        f'{esc("Matematisk eksakt 1:1 3D-projeksjon (null AI-forvrengning) • 2,30 × 2,10 m overbygd portal • 60+ cm fri klaring under 2. etg trappevindu • 46,4 cm klar av pipe")}'
+        f'{esc("Matematisk eksakt 1:1 3D-projeksjon (null AI-forvrengning) • 2,30 × 2,10 m overbygd portal • Møne +20 cm nord for pipe • Sør-gradrenne +23,5 cm klar sør")}'
         f'</text>'
     )
     svg.append("</svg>")
