@@ -171,12 +171,12 @@ class Scene3D:
             self.add_line((x1, y_wall - 0.5, z), (x2, y_wall - 0.5, z), stroke="#cbd5e1", sw=0.65, layer=layer, depth_bias=-2.0, opacity=0.65)
             z += step
 
-    def add_south_balcony(self, x1=243.0, x2=623.0, depth=215.0, z_floor=322.0, slab_t=20.0, rail_h=102.0, layer=5, columns=True):
-        """Modern 2nd-floor south balcony (3,80 x 2,15 m = 8,2 m²) on 2 slim white timber columns down to south deck."""
+    def add_south_balcony(self, x1=243.0, x2=623.0, depth=215.0, z_floor=322.0, slab_t=20.0, rail_h=102.0, layer=5, columns=True, rail_style="glass"):
+        """Modern 2nd-floor south balcony (3,80 x 2,15 m = 8,2 m²) on 2 slim white timber columns down to south slate terrace."""
         y0, y1 = 0.0, -depth
         z0 = z_floor - slab_t
         zr = z_floor + rail_h
-        # 2 slim white timber columns down to south timber deck (Z=22..z0) at front corners!
+        # 2 slim white timber columns down to south terrace (Z=22..z0) at front corners!
         if columns:
             cw = 14.0
             for cx_a in [x1 + 6.0, x2 - 6.0 - cw]:
@@ -192,26 +192,49 @@ class Scene3D:
         self.add_poly([(x1, y1, z0), (x2, y1, z0), (x2, y1, z_floor), (x1, y1, z_floor)], "#ffffff", stroke="#1e293b", sw=1.5, layer=layer)
         self.add_poly([(x1, y1, z0), (x1, y0, z0), (x1, y0, z_floor), (x1, y1, z_floor)], "#f1f5f9", stroke="#1e293b", sw=1.4, layer=layer)
         self.add_poly([(x2, y1, z0), (x2, y0, z0), (x2, y0, z_floor), (x2, y1, z_floor)], "#f1f5f9", stroke="#1e293b", sw=1.4, layer=layer)
-        # Modern clear tempered GLASS BALUSTRADE railing (TEK17 height ~102 cm) with slim dark handrail & corner posts
-        self.add_poly([(x1 + 4, y1 + 4, z_floor + 4), (x2 - 4, y1 + 4, z_floor + 4), (x2 - 4, y1 + 4, zr - 2), (x1 + 4, y1 + 4, zr - 2)],
-                      "#bae6fd", stroke="#475569", sw=1.1, layer=layer + 1, auto_shade=False, opacity=0.34)
-        self.add_poly([(x1 + 4, y0, z_floor + 4), (x1 + 4, y1 + 4, z_floor + 4), (x1 + 4, y1 + 4, zr - 2), (x1 + 4, y0, zr - 2)],
-                      "#bae6fd", stroke="#475569", sw=1.1, layer=layer + 1, auto_shade=False, opacity=0.30)
-        self.add_poly([(x2 - 4, y0, z_floor + 4), (x2 - 4, y1 + 4, z_floor + 4), (x2 - 4, y1 + 4, zr - 2), (x2 - 4, y0, zr - 2)],
-                      "#bae6fd", stroke="#475569", sw=1.1, layer=layer + 1, auto_shade=False, opacity=0.30)
-        # Subtle glass panel seams along front & sides
-        for frac in [0.25, 0.50, 0.75]:
-            rx = x1 + 4 + (x2 - x1 - 8) * frac
-            self.add_line((rx, y1 + 4, z_floor + 4), (rx, y1 + 4, zr - 2), stroke="#64748b", sw=0.9, layer=layer + 1, opacity=0.65)
-        ym_b = (y0 + y1) / 2.0
-        self.add_line((x1 + 4, ym_b, z_floor + 4), (x1 + 4, ym_b, zr - 2), stroke="#64748b", sw=0.9, layer=layer + 1, opacity=0.65)
-        self.add_line((x2 - 4, ym_b, z_floor + 4), (x2 - 4, ym_b, zr - 2), stroke="#64748b", sw=0.9, layer=layer + 1, opacity=0.65)
-        # Slim dark handrail + minimal corner posts
-        self.add_line((x1 + 4, y0, zr), (x1 + 4, y1 + 4, zr), stroke="#0f172a", sw=2.4, layer=layer + 1)
-        self.add_line((x1 + 4, y1 + 4, zr), (x2 - 4, y1 + 4, zr), stroke="#0f172a", sw=2.4, layer=layer + 1)
-        self.add_line((x2 - 4, y1 + 4, zr), (x2 - 4, y0, zr), stroke="#0f172a", sw=2.4, layer=layer + 1)
-        for px, py in [(x1 + 4, y1 + 4), (x2 - 4, y1 + 4), (x1 + 4, y0 - 2), (x2 - 4, y0 - 2)]:
-            self.add_line((px, py, z_floor), (px, py, zr), stroke="#0f172a", sw=2.0, layer=layer + 1)
+        if rail_style == "picket_white":
+            # Classic Norwegian WHITE WOODEN VERTICAL PICKET RAILING (matches north portico!)
+            for z_bar, sw_bar in [(zr, 3.4), (z_floor + 10.0, 2.6)]:
+                self.add_line((x1 + 4, y0, z_bar), (x1 + 4, y1 + 4, z_bar), stroke="#334155", sw=sw_bar + 1.4, layer=layer + 1)
+                self.add_line((x1 + 4, y0, z_bar), (x1 + 4, y1 + 4, z_bar), stroke="#ffffff", sw=sw_bar, layer=layer + 1, depth_bias=-6.0)
+                self.add_line((x1 + 4, y1 + 4, z_bar), (x2 - 4, y1 + 4, z_bar), stroke="#334155", sw=sw_bar + 1.4, layer=layer + 1)
+                self.add_line((x1 + 4, y1 + 4, z_bar), (x2 - 4, y1 + 4, z_bar), stroke="#ffffff", sw=sw_bar, layer=layer + 1, depth_bias=-6.0)
+                self.add_line((x2 - 4, y1 + 4, z_bar), (x2 - 4, y0, z_bar), stroke="#334155", sw=sw_bar + 1.4, layer=layer + 1)
+                self.add_line((x2 - 4, y1 + 4, z_bar), (x2 - 4, y0, z_bar), stroke="#ffffff", sw=sw_bar, layer=layer + 1, depth_bias=-6.0)
+            for px, py in [(x1 + 4, y1 + 4), (x2 - 4, y1 + 4), (x1 + 4, y0 - 2), (x2 - 4, y0 - 2)]:
+                self.add_line((px, py, z_floor), (px, py, zr + 3), stroke="#334155", sw=4.6, layer=layer + 1)
+                self.add_line((px, py, z_floor), (px, py, zr + 3), stroke="#ffffff", sw=3.0, layer=layer + 1, depth_bias=-6.0)
+            rx = x1 + 20.0
+            while rx < x2 - 12.0:
+                self.add_line((rx, y1 + 4, z_floor + 10.0), (rx, y1 + 4, zr), stroke="#475569", sw=2.6, layer=layer + 1)
+                self.add_line((rx, y1 + 4, z_floor + 10.0), (rx, y1 + 4, zr), stroke="#ffffff", sw=1.5, layer=layer + 1, depth_bias=-6.0)
+                rx += 18.0
+            ry = y1 + 20.0
+            while ry < y0 - 10.0:
+                self.add_line((x1 + 4, ry, z_floor + 10.0), (x1 + 4, ry, zr), stroke="#475569", sw=2.4, layer=layer + 1)
+                self.add_line((x1 + 4, ry, z_floor + 10.0), (x1 + 4, ry, zr), stroke="#ffffff", sw=1.4, layer=layer + 1, depth_bias=-6.0)
+                self.add_line((x2 - 4, ry, z_floor + 10.0), (x2 - 4, ry, zr), stroke="#475569", sw=2.4, layer=layer + 1)
+                self.add_line((x2 - 4, ry, z_floor + 10.0), (x2 - 4, ry, zr), stroke="#ffffff", sw=1.4, layer=layer + 1, depth_bias=-6.0)
+                ry += 18.0
+        else:
+            # Modern clear tempered GLASS BALUSTRADE railing (TEK17 height ~102 cm) with slim dark handrail & corner posts
+            self.add_poly([(x1 + 4, y1 + 4, z_floor + 4), (x2 - 4, y1 + 4, z_floor + 4), (x2 - 4, y1 + 4, zr - 2), (x1 + 4, y1 + 4, zr - 2)],
+                          "#bae6fd", stroke="#475569", sw=1.1, layer=layer + 1, auto_shade=False, opacity=0.34)
+            self.add_poly([(x1 + 4, y0, z_floor + 4), (x1 + 4, y1 + 4, z_floor + 4), (x1 + 4, y1 + 4, zr - 2), (x1 + 4, y0, zr - 2)],
+                          "#bae6fd", stroke="#475569", sw=1.1, layer=layer + 1, auto_shade=False, opacity=0.30)
+            self.add_poly([(x2 - 4, y0, z_floor + 4), (x2 - 4, y1 + 4, z_floor + 4), (x2 - 4, y1 + 4, zr - 2), (x2 - 4, y0, zr - 2)],
+                          "#bae6fd", stroke="#475569", sw=1.1, layer=layer + 1, auto_shade=False, opacity=0.30)
+            for frac in [0.25, 0.50, 0.75]:
+                rx = x1 + 4 + (x2 - x1 - 8) * frac
+                self.add_line((rx, y1 + 4, z_floor + 4), (rx, y1 + 4, zr - 2), stroke="#64748b", sw=0.9, layer=layer + 1, opacity=0.65)
+            ym_b = (y0 + y1) / 2.0
+            self.add_line((x1 + 4, ym_b, z_floor + 4), (x1 + 4, ym_b, zr - 2), stroke="#64748b", sw=0.9, layer=layer + 1, opacity=0.65)
+            self.add_line((x2 - 4, ym_b, z_floor + 4), (x2 - 4, ym_b, zr - 2), stroke="#64748b", sw=0.9, layer=layer + 1, opacity=0.65)
+            self.add_line((x1 + 4, y0, zr), (x1 + 4, y1 + 4, zr), stroke="#0f172a", sw=2.4, layer=layer + 1)
+            self.add_line((x1 + 4, y1 + 4, zr), (x2 - 4, y1 + 4, zr), stroke="#0f172a", sw=2.4, layer=layer + 1)
+            self.add_line((x2 - 4, y1 + 4, zr), (x2 - 4, y0, zr), stroke="#0f172a", sw=2.4, layer=layer + 1)
+            for px, py in [(x1 + 4, y1 + 4), (x2 - 4, y1 + 4), (x1 + 4, y0 - 2), (x2 - 4, y0 - 2)]:
+                self.add_line((px, py, z_floor), (px, py, zr), stroke="#0f172a", sw=2.0, layer=layer + 1)
 
     def render(self):
         # Sort by (layer ascending, depth descending = painter's algorithm)
@@ -219,7 +242,7 @@ class Scene3D:
         return [s for _, _, s in self.items]
 
 
-def build_house_3d(cam: Camera3D, west_d: float, y_s: float, y_n: float, wing_deg: float, label_wing: str, balcony=(243.0, 623.0, 215.0, True)):
+def build_house_3d(cam: Camera3D, west_d: float, y_s: float, y_n: float, wing_deg: float, label_wing: str, balcony=(243.0, 623.0, 215.0, True), rail_style="glass"):
     """Build exact 3D geometry of Myrteveien 6 from SW 3/4 view."""
     sc = Scene3D(cam)
     t_main = math.tan(math.radians(32.7))
@@ -289,7 +312,7 @@ def build_house_3d(cam: Camera3D, west_d: float, y_s: float, y_n: float, wing_de
     sc.add_kors_window_south(0, 105, 235, 385, 530, layer=2)                # Opphold 2nd (left)
     sc.add_kors_window_south(0, 353, 513, 322, 532, is_door=True, layer=2)  # EXISTING centered veranda door 2nd!
     bx1, bx2, bdepth, bcols = balcony
-    sc.add_south_balcony(bx1, bx2, depth=bdepth, z_floor=322.0, layer=4, columns=bcols)
+    sc.add_south_balcony(bx1, bx2, depth=bdepth, z_floor=322.0, layer=4, columns=bcols, rail_style=rail_style)
     sc.add_kors_window_south(0, 631, 761, 385, 530, layer=2)                # Sov 3 2nd (right, 3.1m wide)
     sc.add_kors_window_south(0, 375, 491, 655, 770, layer=2)                # Loft gable (centered!)
 
@@ -452,7 +475,7 @@ def main():
     camR = Camera3D(cam_pos, cam_tgt, fov_deg=35.0, cx=1975.0, cy=720.0, width=1220.0)
 
     svg.append('<g clip-path="url(#clipL)">')
-    svg.extend(build_house_3d(camL, west_d=330.0, y_s=236.0, y_n=756.0, wing_deg=20.0, label_wing="3,30 m UT MOT VEST"))
+    svg.extend(build_house_3d(camL, west_d=330.0, y_s=236.0, y_n=756.0, wing_deg=20.0, label_wing="3,30 m UT MOT VEST", rail_style="picket_white"))
     svg.append("</g>")
 
     svg.append('<g clip-path="url(#clipR)">')

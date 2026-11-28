@@ -387,16 +387,23 @@ def draw_south(d: ElevDraw, alt: int = 1):
     # 2. etg: flanking kors-sprosse + EXISTING centered veranda door (Opphold 2.etg, vest for Sov 3 ved x=526!) + flanking kors-sprosse (Sov 3)
     d.kors_win(105, -528, 130, 145, single=False)   # Opphold 2. etg (symmetrisk venstre)
     d.french_door_kors(353, -530, 160, 208)         # Eksist. sentrert verandadør 2. etg (rett over 1. etg!)
-    # Modern 2nd-floor south balcony (3,80 x 2,15 m = 8,2 m²) on 2 slim white columns + GLASS RAILING!
+    # Modern 2nd-floor south balcony (3,80 x 2,15 m = 8,2 m²) on 2 slim white columns:
+    # Alt 1 = classic white wooden vertical picket railing ("white picket fence"), Alt 2 = clear glass railing!
     d.rect(249, -302, 14, 280, fill="#ffffff", stroke="#334155", sw=1.6)  # Left slim column down to slate terrace
     d.rect(603, -302, 14, 280, fill="#ffffff", stroke="#334155", sw=1.6)  # Right slim column down to slate terrace
     d.rect(243, -322, 380, 20, fill="#ffffff", stroke="#1e293b", sw=2.0)  # Balcony deck fascia
-    # Clear tempered glass panels + slim dark top handrail & minimal vertical panel seams
-    d.rect(245, -420, 376, 94, fill="#bae6fd", opacity=0.32, stroke="#475569", sw=1.2)
-    d.rect(243, -424, 380, 5, fill="#1e293b")                              # Slim dark top handrail
-    for gx in [338, 433, 528]:
-        d.line(gx, -419, gx, -326, stroke="#64748b", sw=1.1, opacity=0.7)
-    d.text(433, -545, "Moderne sydbalkong 8,2 m² (3,80 × 2,15 m • glassrekkverk)", size=10, weight="700", fill="#047857")
+    if alt == 1:
+        d.rect(243, -424, 380, 8, fill="#ffffff", stroke="#334155", sw=1.3)
+        d.rect(243, -334, 380, 7, fill="#ffffff", stroke="#334155", sw=1.3)
+        for px in range(252, 620, 15):
+            d.rect(px, -416, 6, 82, fill="#ffffff", stroke="#475569", sw=0.9)
+        d.text(433, -545, "Sydbalkong 8,2 m² (3,80 × 2,15 m • hvitt tre-spilerekkverk)", size=10, weight="700", fill="#0284c7")
+    else:
+        d.rect(245, -420, 376, 94, fill="#bae6fd", opacity=0.32, stroke="#475569", sw=1.2)
+        d.rect(243, -424, 380, 5, fill="#1e293b")
+        for gx in [338, 433, 528]:
+            d.line(gx, -419, gx, -326, stroke="#64748b", sw=1.1, opacity=0.7)
+        d.text(433, -545, "Moderne sydbalkong 8,2 m² (3,80 × 2,15 m • glassrekkverk)", size=10, weight="700", fill="#047857")
     d.kors_win(631, -528, 130, 145, single=False)   # Sov 3 (2. etg, bredde 3,1 m)
     d.kors_win(375, -768, 116, 115, single=False)   # Loft gavl (sentrert rett over dørene!)
 

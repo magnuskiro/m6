@@ -184,7 +184,7 @@ def build_se_ref():
     sc.add_kors_window_south(0, 631, 761, 105, 250, layer=4)
     sc.add_kors_window_south(0, 105, 235, 385, 530, layer=4)
     sc.add_kors_window_south(0, 353, 513, 322, 532, is_door=True, layer=4)
-    sc.add_south_balcony(243.0, 623.0, depth=215.0, z_floor=322.0, layer=5, columns=True)
+    sc.add_south_balcony(243.0, 623.0, depth=215.0, z_floor=322.0, layer=5, columns=True, rail_style="picket_white")
     sc.add_kors_window_south(0, 631, 761, 385, 530, layer=4)
     sc.add_kors_window_south(0, 375, 491, 655, 770, layer=4)
 
