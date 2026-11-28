@@ -46,9 +46,9 @@ ND = 210.0           # 2,10 m north extension (Løsning A)
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN    # 888.0 cm
-Z_RIDGE_WING = Z_RIDGE_MAIN - 45.0         # 843.0 cm (-45 cm -> 40,8°!)
-T_WING = (Z_RIDGE_WING - Z_EAVES) / 270.0  # 0.863 -> 40.8°
-X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 362.9 cm
+Z_RIDGE_WING = Z_RIDGE_MAIN                # 888.0 cm (likt hovedmønet -> 45,8° -> +55,2 cm 3D kilrenne sør & +28,7 cm møne!)
+T_WING = (Z_RIDGE_WING - Z_EAVES) / 270.0  # 1.030 -> 45.8°
+X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 433.0 cm (treffer hovedmønet eksakt!)
 
 
 # =============================================================================
@@ -308,12 +308,12 @@ def build_alt3_sym_floor1(pb: PlanBuilder):
     pb.chimney_and_fireplace(135, 720, 95, 55, mode="west_insert")
     pb.dining_table(195, 1135, 240, 98, seats=10)
 
-    # Exact 3D RIDGE (+20 cm NORTH of chimney!) & VALLEY (+19,2 cm perp SOUTH of chimney -> +14,2 cm timber clearance BOTH sides!)
+    # Exact 3D RIDGE (+29 cm langs tak / +20 cm plan N of pipe) & SOUTH VALLEY (+55 cm 3D langs tak / +44 cm plan S!)
     pb.line(-wd, WMID, X_STOP, WMID, stroke="#059669", sw=2.2, dash="8,5", opacity=0.75)
-    pb.text(285, 690, "Tverrfløy-møne (+20 cm nord for pipe!)", size=11, weight="800", fill="#047857")
+    pb.text(295, 690, "Tverrfløy-møne (+29 cm tak / helbeslag)", size=11, weight="800", fill="#047857")
     pb.line(0, wy2, X_STOP, WMID, stroke="#1d4ed8", sw=1.8, dash="6,6", opacity=0.6)
     pb.line(0, wy1, X_STOP, WMID, stroke="#1d4ed8", sw=1.8, dash="6,6", opacity=0.55)
-    pb.text(255, 835, "Sør-gradrenne (+19,2 cm klar sør!)", size=11, weight="700", fill="#1d4ed8")
+    pb.text(260, 868, "Sør-kilrenne (+55 cm langs tak klar sør!)", size=11, weight="700", fill="#1d4ed8")
 
     # Room labels
     pb.room_label(106, 142, "Trapp", "4,8 m²")
@@ -495,7 +495,7 @@ def build_alt3_plan_sheet():
         f'<rect x="0" y="0" width="{W}" height="136" fill="#0f172a"/>',
         f'<rect x="0" y="130" width="{W}" height="6" fill="#1d4ed8"/>',
         f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — ALTERNATIV 3 SYMMETRISK (Løsning A): 4,30 | 5,40 | 4,30 m = 14,00 m")}</text>',
-        f'<text x="64" y="103" font-size="22" font-weight="500" fill="#cbd5e1">{esc("100 % gjenbruk av eksist. 4,30 m nord • 5,40×2,80 m vest (40,8° / -45 cm) • +14,2 cm fri bjelkeklaring på BEGGE sider av pipa!")}</text>',
+        f'<text x="64" y="103" font-size="22" font-weight="500" fill="#cbd5e1">{esc("100 % gjenbruk av 4,30 m nord • 5,40×2,80 m kryssgavl (45,8° likt hovedmøne) • +55 cm kilrenne sør & +29 cm til mønet!")}</text>',
         # North arrow
         f'<g transform="translate({W - 140}, 68)">'
         '<circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
@@ -512,7 +512,7 @@ def build_alt3_plan_sheet():
     svg.append(f'<rect x="60" y="{H - 122}" width="{W - 120}" height="92" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     svg.append(f'<text x="95" y="{H - 84}" font-size="19" font-weight="800" fill="#0f172a">{esc("Løsning A — Høydepunkter:")}</text>')
     svg.append(f'<text x="370" y="{H - 84}" font-size="18" font-weight="600" fill="#1e293b">{esc("• 100 % gjenbruk av eksist. 4,30 m nord (3,9 m² Vaskerom urørt!)  • 156/210 dør slår utover  • 11,5 m² Hall  • 3,7 m² Utebod + kjellertrapp")}</text>')
-    svg.append(f'<text x="95" y="{H - 48}" font-size="17" font-weight="600" fill="#1d4ed8">{esc("• Stue ~25,6 m² netto (2,80×5,40 m • verandadør KUN vest) + Spisestue 16,8 m² + Kjøkken 20 m² • 5 soverom • Møne +20 cm N & gradrenne +19,2 cm S (+14,2 cm bjelkeklaring begge sider!)")}</text>')
+    svg.append(f'<text x="95" y="{H - 48}" font-size="17" font-weight="600" fill="#1d4ed8">{esc("• Stue ~25,6 m² netto (2,80×5,40 m • verandadør KUN vest) + Spisestue 16,8 m² + Kjøkken 20 m² • 5 soverom • 45,8° likt hovedmøne (+55 cm kilrenne sør & +29 cm møne!)")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_alt3_6m_vest.svg")
@@ -596,12 +596,12 @@ def build_alt3_sym_sw(cam: Camera3D):
     sc.add_poly([(-wd - 80, 620, 16), (-wd, 620, 16), (-wd, 780, 16), (-wd - 80, 780, 16)], "#64748b", stroke="#334155", sw=1.2, layer=5)
     for (wy_a, wy_b) in [(481, 611), (635, 765), (789, 919)]:
         sc.add_kors_window_west(-wd, wy_a, wy_b, 380, 530, layer=7)
-    sc.add_kors_window_west(-wd, y_mid - 45, y_mid + 45, 640, 734, layer=7)  # Smaller 90x94 cm loft window!
+    sc.add_kors_window_west(-wd, y_mid - 45, y_mid + 45, 658, 752, layer=7)  # Smaller 90x94 cm loft window!
     # South side wall of cross-wing (centered in 2,80 m depth: -205..-75)
     sc.add_kors_window_south(y_s, -205, -75, 105, 250, layer=7)
     sc.add_kors_window_south(y_s, -205, -75, 385, 530, layer=7)
 
-    # Tall 40,8° cross-wing roof + bright cyan SOUTH VALLEY LINE (+19,2 cm perp clear) + RIDGE (+20 cm N of chimney)!
+    # Tall 45,8° cross-wing roof FLUSH WITH MAIN RIDGE + bright cyan SOUTH VALLEY LINE (+55 cm 3D clear!)
     ov_w = 28.0
     z_w_ov = Z_EAVES - ov_w * T_WING
     sc.add_poly([(-wd - 30, y_s - ov_w, z_w_ov), (0, y_s - ov_w, z_w_ov), (X_STOP, y_mid, Z_RIDGE_WING), (-wd - 30, y_mid, Z_RIDGE_WING)],
@@ -615,15 +615,15 @@ def build_alt3_sym_sw(cam: Camera3D):
     sc.add_poly([(-wd - 30, y_mid, Z_RIDGE_WING), (-wd - 30, y_n + ov_w, z_w_ov), (-wd - 30, y_n + ov_w, z_w_ov + 18), (-wd - 30, y_mid, Z_RIDGE_WING + 18)],
                 "#f1f5f9", stroke="#1e293b", sw=1.2, layer=9)
 
-    # Original 1946 chimney (X=135..230, Y_3D=625..680 -> +14,2 cm free timber clearance on BOTH sides!)
+    # Original 1946 chimney (X=135..230, Y_3D=625..680 -> +80 cm over møne = Z=968, +55 cm 3D south valley clearance!)
     cx1, cx2, cy1, cy2 = 135.0, 230.0, 625.0, 680.0
     cz_base = Z_RIDGE_WING - (y_mid - cy1) * T_WING - 8.0
-    cz_t = 922.0
+    cz_t = 968.0
     sc.add_poly([(cx1, cy1, cz_base), (cx1, cy2, cz_base), (cx1, cy2, cz_t), (cx1, cy1, cz_t)], "#64748b", stroke="#1e293b", sw=1.6, layer=9)
     sc.add_poly([(cx1, cy1, cz_base), (cx2, cy1, cz_base), (cx2, cy1, cz_t), (cx1, cy1, cz_t)], "#475569", stroke="#1e293b", sw=1.6, layer=9)
     sc.add_poly([(cx1 - 5, cy1 - 5, cz_t), (cx2 + 5, cy1 - 5, cz_t), (cx2 + 5, cy2 + 5, cz_t), (cx1 - 5, cy2 + 5, cz_t)], "#334155", stroke="#0f172a", sw=1.4, layer=9)
 
-    sc.add_text_at((182, 652, 955), "Orig. pipe (møne +20 cm nord • gradrenne +19,2 cm sør!)", dy=-10, size=14, weight="800", fill="#9a3412")
+    sc.add_text_at((182, 652, 995), "Orig. pipe (+29 cm møne m/ helbeslag • +55 cm kilrenne sør!)", dy=-10, size=14, weight="800", fill="#9a3412")
     sc.add_text_at((-wd - 45, y_mid, 10), "5,40×2,80 m • verandadør vest", dy=10, size=14, weight="800", fill="#0f172a", anchor="end")
     sc.add_text_at((120, -240, 10), "4,0 m skiferterrasse (4,30 m SV-krok)", dy=26, size=14, weight="800", fill="#f8fafc")
     return sc.render()
@@ -664,7 +664,7 @@ def build_alt3_sym_ne(cam: Camera3D):
     add_kors_north(sc, tl, 128, 252, 383, 528, single=False, layer=3)
     add_kors_north(sc, tl, 375, 491, 655, 770, single=False, layer=3)
 
-    # Main East roof slope + 5 aligned skylights!
+    # Main East roof slope + 3 balanced skylights aligned over axes #1, #3, #5 (160, 695, 1180)!
     ov_x = 35.0
     z_ov = Z_EAVES - ov_x * T_MAIN
     sc.add_poly([(433, -35, Z_RIDGE_MAIN), (433, tl + 35, Z_RIDGE_MAIN), (866 + ov_x, tl + 35, z_ov), (866 + ov_x, -35, z_ov)],
@@ -672,11 +672,11 @@ def build_alt3_sym_ne(cam: Camera3D):
     xa, xb = 521.0, 641.0
     za = Z_RIDGE_MAIN - (xa - 433.0) * T_MAIN + 3.0
     zb = Z_RIDGE_MAIN - (xb - 433.0) * T_MAIN + 3.0
-    for cy in [160, 430, 695, 920, 1180]:
+    for cy in [160, 695, 1180]:
         sc.add_poly([(xa, cy - 55, za), (xa, cy + 55, za), (xb, cy + 55, zb), (xb, cy - 55, zb)],
                     "#7dd3fc", stroke="#0f172a", sw=1.8, layer=5, auto_shade=False)
-    # Chimney top peeking over ridge
-    sc.add_poly([(230, 625, 888), (230, 680, 888), (230, 680, 922), (230, 625, 922)], "#475569", stroke="#1e293b", sw=1.4, layer=3)
+    # Chimney top peeking over ridge (+80 cm above ridge = Z=968!)
+    sc.add_poly([(230, 625, 888), (230, 680, 888), (230, 680, 968), (230, 625, 968)], "#475569", stroke="#1e293b", sw=1.4, layer=3)
     # North gable roof fascia (both east & west verge boards!)
     sc.add_poly([(433, tl + 35, Z_RIDGE_MAIN), (866 + ov_x, tl + 35, z_ov), (866 + ov_x, tl + 35, z_ov + 16), (433, tl + 35, Z_RIDGE_MAIN + 16)],
                 "#ffffff", stroke="#1e293b", sw=1.2, layer=5)
@@ -724,7 +724,7 @@ def build_alt3_sym_ne(cam: Camera3D):
     sc.add_poly([(nx_w - ov_n, ny_n + 26, z_n_ov), (nx_mid, ny_n + 26, nz_ridge), (nx_mid, ny_n + 26, nz_ridge + 14), (nx_w - ov_n, ny_n + 26, z_n_ov + 14)],
                 "#e2e8f0", stroke="#1e293b", sw=1.1, layer=10)
 
-    sc.add_text_at((866, 700, 895), "14,00 m ren østfasade (5 fulle akser + 5 takvinduer)", dy=-28, size=14, weight="800", fill="#0f172a")
+    sc.add_text_at((866, 700, 895), "14,00 m ren østfasade (5 vindusakser + 3 takvinduer)", dy=-28, size=14, weight="800", fill="#0f172a")
     sc.add_text_at((nx_e + 170, tl + 20, 130), "Kjeller/Bod (110/210)", dy=0, size=13, weight="800", fill="#047857", anchor="end")
     return sc.render()
 
@@ -766,13 +766,13 @@ def draw_roof_plan_diagram(ox: float, oy: float, sc: float = 0.28):
     poly([(135, 720), (230, 720), (230, 775), (135, 775)], "#ea580c", stroke="#fef3c7", sw=2.0)
     # Callout labels (compact & clutter-free inside dark roof diagram!)
     p_ch = pt(182, 748)
-    els.append(f'<text x="{p_ch[0] + 6:.1f}" y="{p_ch[1] - 46:.1f}" font-size="11.5" font-weight="800" fill="#34d399">Møne +20 cm nord for pipe!</text>')
+    els.append(f'<text x="{p_ch[0] + 6:.1f}" y="{p_ch[1] - 46:.1f}" font-size="11.5" font-weight="800" fill="#34d399">Møne +29 cm tak (helbeslag)</text>')
     els.append(f'<text x="{p_ch[0] + 6:.1f}" y="{p_ch[1] - 30:.1f}" font-size="11.5" font-weight="800" fill="#fbbf24">Orig. pipe (fritt på tak)</text>')
-    els.append(f'<text x="{p_ch[0] + 6:.1f}" y="{p_ch[1] - 14:.1f}" font-size="11.5" font-weight="700" fill="#38bdf8">Gradrenne +19,2 cm sør</text>')
+    els.append(f'<text x="{p_ch[0] + 6:.1f}" y="{p_ch[1] - 14:.1f}" font-size="11.5" font-weight="700" fill="#38bdf8">Kilrenne +55 cm klar sør!</text>')
     p_n = pt(433, -105)
     els.append(f'<text x="{p_n[0]:.1f}" y="{oy - 8:.1f}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">2,10 m nord</text>')
     p_w = pt(-280, 700)
-    els.append(f'<text x="{p_w[0]:.1f}" y="{p_w[1] + 22:.1f}" font-size="13" font-weight="800" fill="#1d4ed8" text-anchor="middle">5,40×2,80 m vest (-45 cm • 40,8°)</text>')
+    els.append(f'<text x="{p_w[0]:.1f}" y="{p_w[1] + 22:.1f}" font-size="13" font-weight="800" fill="#1d4ed8" text-anchor="middle">5,40×2,80 m vest (45,8° likt møne)</text>')
     p_fl1 = pt(-20, 215)
     p_fl2 = pt(-20, 1185)
     els.append(f'<text x="{p_fl1[0]:.1f}" y="{p_fl1[1] + 22:.1f}" font-size="12" font-weight="700" fill="#059669" text-anchor="middle">4,30 m (eksist.)</text>')
@@ -802,16 +802,16 @@ def build_alt3_3d_sheet():
         f'<rect x="0" y="0" width="{W}" height="122" fill="#0f172a"/>',
         f'<rect x="0" y="116" width="{W}" height="6" fill="#1d4ed8"/>',
         f'<text x="48" y="54" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — Eksakt 3D-modell: ALTERNATIV 3 SYMMETRISK (Løsning A — 14,00 m)")}</text>',
-        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("4,30 | 5,40 | 4,30 m (100 % gjenbruk av 4,30 m nord!) • Møne +20 cm N & gradrenne +19,2 cm S (+14,2 cm bjelkeklaring begge sider!)")}</text>',
+        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("4,30 | 5,40 | 4,30 m (urørt 4,30 m nord) • 45,8° kryssgavl likt hovedmøne (+55 cm kilrenne sør & +29 cm møne) • 3 takvinduer øst")}</text>',
 
         # Left Panel Header (Sør-Vest)
         f'<rect x="{p1x}" y="138" width="{p1w}" height="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" rx="8"/>',
-        f'<text x="{p1x + p1w / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("EKSAKT 3D SØR-VEST — 14,00 m symmetrisk + 5,40×2,80 m kryssgavl (-45 cm / 40,8°) + hvitt balkongrekkverk")}</text>',
+        f'<text x="{p1x + p1w / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("EKSAKT 3D SØR-VEST — 14,00 m symmetrisk + 5,40×2,80 m kryssgavl (45,8° likt hovedmøne) + hvitt balkongrekkverk")}</text>',
         f'<rect x="{p1x}" y="{py}" width="{p1w}" height="{p1h}" fill="url(#sky)" stroke="#cbd5e1" stroke-width="2" rx="10"/>',
 
         # Right Top Header (Nord-Øst)
         f'<rect x="{p2x}" y="138" width="{p2w}" height="46" fill="#d1fae5" stroke="#059669" stroke-width="1.5" rx="8"/>',
-        f'<text x="{p2x + p2w / 2}" y="168" font-size="19" font-weight="800" fill="#047857" text-anchor="middle">{esc("EKSAKT 3D NORD-ØST — 5 fulle vindusakser + fluktende 2,10 m nord-tilbygg")}</text>',
+        f'<text x="{p2x + p2w / 2}" y="168" font-size="19" font-weight="800" fill="#047857" text-anchor="middle">{esc("EKSAKT 3D NORD-ØST — 5 vindusakser + 3 takvinduer på loft + 2,10 m nord-tilbygg")}</text>',
         f'<rect x="{p2x}" y="{py}" width="{p2w}" height="{p2h}" fill="url(#sky)" stroke="#cbd5e1" stroke-width="2" rx="10"/>',
 
         # Right Bottom Box (Roof Plan + Key Specs)
@@ -851,11 +851,11 @@ def build_alt3_3d_sheet():
     specs = [
         ("Hovedlengde:", "14,00 m (4,30 | 5,40 | 4,30 • +2,34 m)"),
         ("Norddel (eksist.):", "4,30 m 100 % urørt (3,9 m² Vask)"),
-        ("Tverrfløy vest:", "5,40 × 2,80 m • 40,8° (-45 cm)"),
-        ("Møne -> pipe nord:", "+20,0 cm senter (+14,2 cm drager!)"),
-        ("Sør-gradrenne:", "+19,2 cm vinkelrett (+14,2 cm bjelke!)"),
+        ("Tverrfløy vest:", "5,40 × 2,80 m • 45,8° (likt møne!)"),
+        ("Møne -> pipe nord:", "+29 cm tak (+20 plan / +14,2 drager)"),
+        ("Sør-kilrenne:", "+55 cm 3D tak (+44 plan / +39 bjelke!)"),
+        ("Takvinduer øst:", "3 stk (linjert akse 1, 3 og 5)"),
         ("Inngangsportal:", "2,30 × 2,10 m • 156 cm dør"),
-        ("Nord-tilbygg:", "4,15 × 2,10 m (Kjeller + 3,7 m² Bod)"),
         ("Soverom totalt:", "5 stk (4 i 2.etg + 1 i 1.etg)"),
         ("Stue / Kjøkken:", "25,6 m² stue • 20 m² kjøkken"),
     ]

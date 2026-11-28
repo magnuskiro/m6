@@ -5,7 +5,7 @@
 <rect x="0" y="0" width="3280" height="136" fill="#0f172a"/>
 <rect x="0" y="130" width="3280" height="6" fill="#1d4ed8"/>
 <text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">M6 (#50) — ALTERNATIV 3 SYMMETRISK (Løsning A): 4,30 | 5,40 | 4,30 m = 14,00 m</text>
-<text x="64" y="103" font-size="22" font-weight="500" fill="#cbd5e1">100 % gjenbruk av eksist. 4,30 m nord • 5,40×2,80 m vest (40,8° / -45 cm) • +14,2 cm fri bjelkeklaring på BEGGE sider av pipa!</text>
+<text x="64" y="103" font-size="22" font-weight="500" fill="#cbd5e1">100 % gjenbruk av 4,30 m nord • 5,40×2,80 m kryssgavl (45,8° likt hovedmøne) • +55 cm kilrenne sør &amp; +29 cm til mønet!</text>
 <g transform="translate(3140, 68)"><circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><polygon points="0,-24 11,14 0,6 -11,14" fill="#ffffff"/><text x="0" y="28" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>
 <text x="795" y="180" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Løsning A — Urørt 4,30 m nord + 5,40 m vest + 2,30 m portal)</text>
 <text x="2425" y="180" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (4 soverom + Bad + Loftstue + 8,2 m² sydbalkong)</text>
@@ -306,11 +306,11 @@
 <rect x="804.0" y="1700.0" width="30.0" height="40.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
 <rect x="560.0" y="1671.0" width="240.0" height="98.0" fill="#fefce8" stroke="#a16207" stroke-width="2.2" rx="4"/>
 <text x="680.0" y="1727.0" font-size="17" font-weight="600" fill="#854d0e" text-anchor="middle">Spisebord (10 pers)</text>
-<line x1="205.0" y1="1285.0" x2="847.9" y2="1285.0" stroke="#059669" stroke-width="2.2" stroke-dasharray="8,5" opacity="0.75"/>
-<text x="770.0" y="1275.0" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">Tverrfløy-møne (+20 cm nord for pipe!)</text>
-<line x1="485.0" y1="1555.0" x2="847.9" y2="1285.0" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,6" opacity="0.6"/>
-<line x1="485.0" y1="1015.0" x2="847.9" y2="1285.0" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,6" opacity="0.55"/>
-<text x="740.0" y="1420.0" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">Sør-gradrenne (+19,2 cm klar sør!)</text>
+<line x1="205.0" y1="1285.0" x2="918.0" y2="1285.0" stroke="#059669" stroke-width="2.2" stroke-dasharray="8,5" opacity="0.75"/>
+<text x="780.0" y="1275.0" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">Tverrfløy-møne (+29 cm tak / helbeslag)</text>
+<line x1="485.0" y1="1555.0" x2="918.0" y2="1285.0" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,6" opacity="0.6"/>
+<line x1="485.0" y1="1015.0" x2="918.0" y2="1285.0" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,6" opacity="0.55"/>
+<text x="745.0" y="1453.0" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">Sør-kilrenne (+55 cm langs tak klar sør!)</text>
 <text x="591.0" y="723.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Trapp</text>
 <text x="591.0" y="747.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">4,8 m²</text>
 <text x="597.0" y="915.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Vaskerom</text>
@@ -649,5 +649,5 @@
 <rect x="60" y="2418" width="3160" height="92" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
 <text x="95" y="2456" font-size="19" font-weight="800" fill="#0f172a">Løsning A — Høydepunkter:</text>
 <text x="370" y="2456" font-size="18" font-weight="600" fill="#1e293b">• 100 % gjenbruk av eksist. 4,30 m nord (3,9 m² Vaskerom urørt!)  • 156/210 dør slår utover  • 11,5 m² Hall  • 3,7 m² Utebod + kjellertrapp</text>
-<text x="95" y="2492" font-size="17" font-weight="600" fill="#1d4ed8">• Stue ~25,6 m² netto (2,80×5,40 m • verandadør KUN vest) + Spisestue 16,8 m² + Kjøkken 20 m² • 5 soverom • Møne +20 cm N &amp; gradrenne +19,2 cm S (+14,2 cm bjelkeklaring begge sider!)</text>
+<text x="95" y="2492" font-size="17" font-weight="600" fill="#1d4ed8">• Stue ~25,6 m² netto (2,80×5,40 m • verandadør KUN vest) + Spisestue 16,8 m² + Kjøkken 20 m² • 5 soverom • 45,8° likt hovedmøne (+55 cm kilrenne sør &amp; +29 cm møne!)</text>
 </svg>

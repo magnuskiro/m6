@@ -35,8 +35,8 @@ ND = 210.0           # Alt 1: 2,10 m 1-story north extension (Bod/Kjeller + Vind
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN  # 888.0 cm
-Z_RIDGE_WING = Z_RIDGE_MAIN - 45.0       # 843.0 cm (-45 cm -> 40,8° -> +14,2 cm fri klaring på BEGGE sider av pipa!)
-X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 362.9 cm
+Z_RIDGE_WING = Z_RIDGE_MAIN              # 888.0 cm (likt hovedmønet -> 45,8° -> +55,2 cm 3D kilrenne-klaring & +28,7 cm til møne!)
+X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 433.0 cm (møter hovedmønet eksakt!)
 
 
 def draw_west_alt3_sym(d: ElevDraw):
@@ -77,10 +77,10 @@ def draw_west_alt3_sym(d: ElevDraw):
     d.rect(160, -825, 110, 135, fill="#93c5fd", stroke="#0f172a", sw=2.2)
     d.rect(TOTAL_L - 270, -825, 110, 135, fill="#93c5fd", stroke="#0f172a", sw=2.2)
 
-    # Original chimney (y=720..775 -> cleanly SOUTH of cross-wing ridge WMID=700 (+20 cm north) & +19,2 cm perp clear of south valley!)
-    d.rect(720, -922, 55, 165, fill="#7c2d12", stroke="#431407", sw=2.2)
-    d.rect(714, -932, 67, 12, fill="#475569", stroke="#0f172a", sw=1.4)
-    d.text(748, -950, "Orig. pipe (møne +20 cm nord • sør-gradrenne +19,2 cm klar sør • +14,2 cm bjelkeklaring begge sider!)", size=11.5, weight="700", fill="#9a3412")
+    # Original chimney (y=720..775 -> +28,7 cm langs tak til møne (helbeslag) & +55,2 cm 3D langs tak til sør-kilrenne!)
+    d.rect(720, -968, 55, 195, fill="#7c2d12", stroke="#431407", sw=2.2)
+    d.rect(714, -978, 67, 12, fill="#475569", stroke="#0f172a", sw=1.4)
+    d.text(748, -996, "Orig. pipe (+29 cm langs tak til møne m/ helbeslag • +55 cm langs tak til kilrenne sør • +39 cm bjelkeklaring!)", size=11, weight="700", fill="#9a3412")
 
     # 100% MIRRORED FLANK WINDOWS across both 4,30 m flanks (reuses existing 4,30 m north wing untouched!)
     for (ya, wb, lbl_n1, lbl_s1) in [
@@ -110,25 +110,21 @@ def draw_west_alt3_sym(d: ElevDraw):
     for wx in [WY1 + 51, WY1 + 205, WY1 + 359]:
         d.kors_win(wx, -530, 130, 150, single=False)
 
-    # Tall 40,8° gable triangle (peak at -843 = -45 cm below main ridge -888!)
+    # Tall 45,8° gable triangle (peak at -888 = FLUSH WITH MAIN RIDGE -> +55 cm 3D south valley clearance!)
     z_rw = -Z_RIDGE_WING
-    d.poly([(WY1 - 24, -590), (WMID, z_rw), (WY2 + 24, -590)], fill="#ffffff", stroke="#0f172a", sw=3)
+    d.poly([(WY1 - 24, -586), (WMID, z_rw), (WY2 + 24, -586)], fill="#ffffff", stroke="#0f172a", sw=3)
     for sy in range(-620, int(z_rw) + 8, -24):
-        frac = (-sy - 590) / (Z_RIDGE_WING - 590.0)
+        frac = (-sy - 586) / (Z_RIDGE_WING - 586.0)
         hw = (w_cw / 2.0 + 24) * (1.0 - frac) - 10
         if hw > 20:
             d.line(WMID - hw, sy, WMID + hw, sy, stroke="#e2e8f0", sw=0.9)
     # Smaller, well-proportioned west loft gable window (90 x 94 cm)
-    d.kors_win(WMID - 45, -736, 90, 94, single=False)
-    d.poly([(WY1 - 35, -583), (WMID, z_rw - 16), (WY2 + 35, -583), (WY2 + 20, -573), (WMID, z_rw + 6), (WY1 - 20, -573)], fill="#1e293b", stroke="#0f172a", sw=2)
+    d.kors_win(WMID - 45, -752, 90, 94, single=False)
+    d.poly([(WY1 - 35, -579), (WMID, z_rw - 16), (WY2 + 35, -579), (WY2 + 20, -569), (WMID, z_rw + 6), (WY1 - 20, -569)], fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # -45 cm ridge-step callout cleanly in open sky on right
-    d.line(WMID, z_rw, TOTAL_L + 75, z_rw, stroke="#1d4ed8", sw=1.2, dash="5,4", opacity=0.8)
-    d.line(TOTAL_L + 35, -888, TOTAL_L + 75, -888, stroke="#1d4ed8", sw=1.2, dash="5,4", opacity=0.8)
-    d.line(TOTAL_L + 75, -888, TOTAL_L + 75, z_rw, stroke="#1d4ed8", sw=1.8)
-    d.line(TOTAL_L + 66, -888, TOTAL_L + 84, -888, stroke="#1d4ed8", sw=1.8)
-    d.line(TOTAL_L + 66, z_rw, TOTAL_L + 84, z_rw, stroke="#1d4ed8", sw=1.8)
-    d.text(TOTAL_L + 94, -860, "-45 cm", size=13, weight="700", fill="#1d4ed8", anchor="start")
+    # Flush-ridge indicator cleanly in open sky on right
+    d.line(TOTAL_L + 35, -888, TOTAL_L + 80, -888, stroke="#1d4ed8", sw=1.4, dash="5,4", opacity=0.85)
+    d.text(TOTAL_L + 88, -884, "Likt møne (8,88 m)", size=11.5, weight="700", fill="#1d4ed8", anchor="start")
 
     # Slate terraces on ground line (4,30 m SW/south slate terrace + neat slate step under centered west veranda door; lawn on NW!)
     d.rect(WY1 + 190, -20, 160, 20, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
@@ -138,12 +134,12 @@ def draw_west_alt3_sym(d: ElevDraw):
 
     d.dim_h(-ND, 0, 70, "2,10 m", color="#ea580c", bold=True)
     d.dim_h(0, WY1, 70, "4,30 m (eksist. nord!)", color="#059669", bold=True)
-    d.dim_h(WY1, WY2, 70, "5,40 m (tilpasset pipe • 90×94 loft)", color="#0f172a", bold=True)
+    d.dim_h(WY1, WY2, 70, "5,40 m (45,8° likt møne • 90×94 loft)", color="#0f172a", bold=True)
     d.dim_h(WY2, TOTAL_L, 70, "4,30 m (speilet syd!)", color="#1d4ed8", bold=True)
-    d.dim_h(0, TOTAL_L, 120, "14,00 m hovedlengde (+2,34 m syd • 100 % gjenbruk av 4,30 m nord • +14,2 cm bjelkeklaring på begge sider av pipa!)", color="#ea580c", bold=True)
+    d.dim_h(0, TOTAL_L, 120, "14,00 m hovedlengde (+2,34 m syd • 100 % gjenbruk av 4,30 m nord • +55 cm kilrenne-klaring sør & +29 cm til møne!)", color="#ea580c", bold=True)
     d.dim_v(-265, -888, 0, "8,9 m møne", bold=True, dx=-20)
     d.text(630, -1065, "FASADE VEST — ALT 3 SYMMETRISK (4,30 | 5,40 | 4,30 m = 14,00 m)", size=23, weight="800", fill="#0f172a")
-    d.text(630, -1032, "100 % gjenbruk av eksist. 4,30 m norddel • 5,40 m tverrfløy (40,8° / -45 cm) • Møne +20 cm N & gradrenne +19,2 cm S for pipe!", size=11.5, weight="600", fill="#1d4ed8")
+    d.text(630, -1032, "100 % gjenbruk av eksist. 4,30 m norddel • 5,40 m høy kryssgavl (45,8° likt hovedmøne) • +55 cm kilrenne & +29 cm møne!", size=11.5, weight="600", fill="#1d4ed8")
 
 
 def draw_east_alt3_sym(d: ElevDraw):
@@ -154,10 +150,10 @@ def draw_east_alt3_sym(d: ElevDraw):
     d.rect(-80, 0, 1830, 42, fill="#dcfce7", opacity=0.8)
     d.line(-80, 0, 1750, 0, stroke="#15803d", sw=3)
 
-    # Chimney top peeking behind ridge (x_plot = 1400 - 775..720 = 625..680)
-    d.rect(625, -922, 55, 36, fill="#7c2d12", stroke="#431407", sw=2)
-    d.rect(620, -932, 65, 10, fill="#475569", stroke="#0f172a", sw=1.3)
-    d.text(652, -948, "Pipetopp (bak mønet)", size=12, weight="700", fill="#9a3412")
+    # Chimney top peeking behind ridge (x_plot = 1400 - 775..720 = 625..680 -> 80 cm above ridge = -968!)
+    d.rect(625, -968, 55, 82, fill="#7c2d12", stroke="#431407", sw=2)
+    d.rect(620, -978, 65, 10, fill="#475569", stroke="#0f172a", sw=1.3)
+    d.text(652, -994, "Pipetopp (+80 cm over møne)", size=12, weight="700", fill="#9a3412")
 
     # Main wall (0..1400) + orange dashed line at existing south wall (x_plot = 234)
     d.rect(0, -610, TOTAL_L, 610, fill="#ffffff", stroke="#1e293b", sw=2.5)
@@ -165,12 +161,12 @@ def draw_east_alt3_sym(d: ElevDraw):
     d.rect(0, -40, TOTAL_L, 40, fill="#64748b", stroke="#334155", sw=1.5)
     d.line(234, -610, 234, 0, stroke="#ea580c", sw=1.8, dash="8,6", opacity=0.75)
 
-    # Main roof (32,7°) + 5 aligned skylights directly over the 5 vertical east window axes!
+    # Main roof (32,7°) + 3 balanced skylights aligned over east facade axes #1, #3, #5 (160, 695, 1180)!
     d.poly([(-35, -600), (TOTAL_L + 35, -600), (TOTAL_L + 35, -888), (-35, -888)], fill="#1e293b", stroke="#0f172a", sw=2.5)
     for ry in range(-860, -600, 34):
         d.line(-32, ry, TOTAL_L + 32, ry, stroke="#334155", sw=1)
 
-    # 5 clean vertical window axes along 14,00 m east wall — ALL 5 1F windows FULL HEIGHT!
+    # 5 clean vertical window axes along 14,00 m east wall — ALL 5 1F windows FULL HEIGHT! (3 skylights on loft!)
     axes = [
         (160, "Kjøkken sør", "Sov 4"),
         (430, "Kjøkken nord", "Sov 3"),
@@ -179,7 +175,8 @@ def draw_east_alt3_sym(d: ElevDraw):
         (1180, "Bad 1.etg", "Hovedsov"),
     ]
     for cx, lbl1, lbl2 in axes:
-        d.rect(cx - 55, -825, 110, 135, fill="#93c5fd", stroke="#0f172a", sw=2.2)
+        if cx in (160, 695, 1180):
+            d.rect(cx - 55, -825, 110, 135, fill="#93c5fd", stroke="#0f172a", sw=2.2)
         d.kors_win(cx - 62, -248, 124, 145, single=False)
         d.text(cx, -75, lbl1, size=10, weight="700", fill="#64748b")
         if cx == 920:
@@ -205,9 +202,9 @@ def draw_east_alt3_sym(d: ElevDraw):
     d.dim_h(0, 234, 70, "+2,34 m syd", color="#ea580c", bold=True)
     d.dim_h(234, TOTAL_L, 70, "11,66 m (eksisterende)", bold=True)
     d.dim_h(TOTAL_L, TOTAL_L + ND, 70, "2,10 m nord (Alt 1)", color="#ea580c", bold=True)
-    d.dim_h(0, TOTAL_L, 120, "14,00 m hovedlengde (5 fulle vindusakser + 5 takvinduer • ren østfasade uten utv. kjellertrapp!)", color="#1d4ed8", bold=True)
+    d.dim_h(0, TOTAL_L, 120, "14,00 m hovedlengde (5 fulle vindusakser + 3 takvinduer på loft • ren østfasade uten utv. kjellertrapp!)", color="#1d4ed8", bold=True)
     d.text(770, -1065, "FASADE ØST — ALT 3 SYMMETRISK (Alt 1-nordende: 14,00 m + 2,10 m)", size=23, weight="800", fill="#0f172a")
-    d.text(800, -1032, "5 stramme kors-sprosse-akser (full høyde på Bad 1.etg!) • 1 sentrert kjeller-/boddør i 2,10 m nord-tilbygg", size=13, weight="600", fill="#059669")
+    d.text(800, -1032, "5 stramme kors-sprosse-akser + 3 balanserte takvinduer på loftet • 1 sentrert kjeller-/boddør i 2,10 m nord-tilbygg", size=13, weight="600", fill="#059669")
 
 
 def draw_south_alt3_sym(d: ElevDraw):
@@ -223,9 +220,9 @@ def draw_south_alt3_sym(d: ElevDraw):
     d.kors_win(-205, -528, 130, 145, single=False)
     d.poly([(-WEST_D - 28, -590), (-WEST_D - 28, -Z_RIDGE_WING), (X_STOP, -Z_RIDGE_WING), (0, -590)], fill="#1e293b", stroke="#0f172a", sw=2.2)
 
-    d.rect(135, -922, 95, 160, fill="#7c2d12", stroke="#431407", sw=2.5)
-    d.rect(128, -932, 109, 12, fill="#475569", stroke="#0f172a", sw=1.4)
-    d.text(182, -950, "Orig. pipe 95 cm (møne +20 cm nord • gradrenne +19,2 cm sør!)", size=12, weight="700", fill="#9a3412")
+    d.rect(135, -968, 95, 206, fill="#7c2d12", stroke="#431407", sw=2.5)
+    d.rect(128, -978, 109, 12, fill="#475569", stroke="#0f172a", sw=1.4)
+    d.text(182, -996, "Orig. pipe 95 cm (+29 cm møne • +55 cm kilrenne sør • +80 cm over møne!)", size=11.5, weight="700", fill="#9a3412")
 
     d.poly([(0, 0), (866, 0), (866, -610), (433, -888), (0, -610)], fill="#ffffff", stroke="#0f172a", sw=3)
     d.siding(0, -610, 866, 570)
@@ -254,7 +251,7 @@ def draw_south_alt3_sym(d: ElevDraw):
     d.dim_h(-WEST_D, 0, 70, "2,80 m vest", color="#1d4ed8", bold=True)
     d.dim_h(0, 866, 70, "8,66 m (hovedbredde)", bold=True)
     d.text(275, -1065, "FASADE SØR — ALT 3 SYMMETRISK (+2,34 m syd-forlengelse)", size=23, weight="800", fill="#0f172a")
-    d.text(275, -1032, "5,40 m tverrfløy (møne -45 cm / 40,8° • +20 cm nord for pipe) • 4,30 m lun SV-krok på skiferterrassen!", size=12.5, weight="600", fill="#1d4ed8")
+    d.text(275, -1032, "5,40 m høy kryssgavl (45,8° likt hovedmøne • +55 cm kilrenne-klaring sør) • 4,30 m lun SV-krok på skiferterrassen!", size=12, weight="600", fill="#1d4ed8")
 
 
 def draw_north_alt3_sym(d: ElevDraw):
@@ -274,10 +271,10 @@ def draw_north_alt3_sym(d: ElevDraw):
     d.kors_win(dc - 65, -528, 130, 145, single=False)
     d.poly([(866 - X_STOP, -Z_RIDGE_WING), (866 + WEST_D + 28, -Z_RIDGE_WING), (866 + WEST_D + 28, -590), (866, -590)], fill="#1e293b", stroke="#0f172a", sw=2.2)
 
-    # Original chimney on west slope behind north gable (x_plot = 636..731)
-    d.rect(636, -922, 95, 160, fill="#7c2d12", stroke="#431407", sw=2.2)
-    d.rect(630, -932, 107, 12, fill="#475569", stroke="#0f172a", sw=1.4)
-    d.text(683, -950, "Orig. pipe (bak)", size=12, weight="700", fill="#9a3412")
+    # Original chimney on west slope behind north gable (x_plot = 636..731 -> +80 cm over møne!)
+    d.rect(636, -968, 95, 206, fill="#7c2d12", stroke="#431407", sw=2.2)
+    d.rect(630, -978, 107, 12, fill="#475569", stroke="#0f172a", sw=1.4)
+    d.text(683, -996, "Orig. pipe (+80 cm over møne)", size=11.5, weight="700", fill="#9a3412")
 
     # Main north gable (x_plot = 0..866)
     d.poly([(0, 0), (866, 0), (866, -610), (433, -888), (0, -610)], fill="#ffffff", stroke="#0f172a", sw=3)
@@ -353,7 +350,7 @@ def draw_north_alt3_sym(d: ElevDraw):
     d.dim_h(645, 866, 70, "2,21 m", color="#475569")
     d.dim_h(866, 866 + WEST_D, 70, "2,80 m vest", color="#1d4ed8", bold=True)
     d.text(560, -1065, "FASADE NORD — ALT 3 SYMMETRISK (2,30 m herskapelig inngangsportal)", size=23, weight="800", fill="#0f172a")
-    d.text(560, -1032, "Romslig 2,30 × 2,10 m overbygd portal m/ 156 cm herskapelig dør + sideglass & søyler • 5,40 m kryssgavl (-45 cm)", size=12, weight="600", fill="#ea580c")
+    d.text(560, -1032, "Romslig 2,30 × 2,10 m overbygd portal m/ 156 cm herskapelig dør + sideglass & søyler • 5,40 m kryssgavl (45,8° likt møne)", size=12, weight="600", fill="#ea580c")
 
 
 def main():
@@ -365,7 +362,7 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="135" fill="#0f172a"/>',
         f'<rect x="0" y="129" width="{W}" height="6" fill="#1d4ed8"/>',
         f'<text x="60" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — Alle 4 fasader: ALTERNATIV 3 SYMMETRISK (4,30 | 5,40 | 4,30 m = 14,00 m)")}</text>',
-        f'<text x="60" y="102" font-size="22" font-weight="500" fill="#cbd5e1">{esc("100 % gjenbruk av eksist. 4,30 m nord • 5,40×2,80 m tverrfløy (40,8° / -45 cm) • Møne +20 cm N & gradrenne +19,2 cm S for pipa")}</text>',
+        f'<text x="60" y="102" font-size="22" font-weight="500" fill="#cbd5e1">{esc("100 % gjenbruk av 4,30 m nord • 5,40×2,80 m kryssgavl (45,8° likt hovedmøne • +55 cm kilrenne & +29 cm møne) • 3 takvinduer øst")}</text>',
     ]
     d1 = ElevDraw(ox=265, oy=935, scale=0.62); draw_west_alt3_sym(d1); svg.extend(d1.els)
     d2 = ElevDraw(ox=1565, oy=935, scale=0.62); draw_east_alt3_sym(d2); svg.extend(d2.els)

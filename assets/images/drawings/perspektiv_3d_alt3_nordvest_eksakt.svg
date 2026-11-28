@@ -12,9 +12,9 @@
 <rect x="0" y="0" width="2400" height="122" fill="#0f172a"/>
 <rect x="0" y="116" width="2400" height="6" fill="#1d4ed8"/>
 <text x="48" y="54" font-size="34" font-weight="800" fill="#ffffff">M6 (#50) — Eksakt 3D-modell NORD-VEST: Alternativ 3 Symmetrisk (4,30 | 5,40 | 4,30 m = 14,00 m)</text>
-<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">100 % gjenbruk av 4,30 m nord • 5,40×2,80 m kryssgavl (40,8° / -45 cm) • Møne +20 cm N &amp; gradrenne +19,2 cm S for pipa</text>
+<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">100 % gjenbruk av 4,30 m nord • 5,40×2,80 m kryssgavl (45,8° likt hovedmøne) • +55 cm kilrenne sør &amp; +29 cm til mønet</text>
 <rect x="40" y="138" width="1140" height="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" rx="8"/>
-<text x="610.0" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">HELHET NORD-VEST — 14,00 m symmetrisk + 5,40×2,80 m kryssgavl (-45 cm) + nord-tilbygg</text>
+<text x="610.0" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">HELHET NORD-VEST — 14,00 m symmetrisk + 5,40×2,80 m kryssgavl (45,8° likt møne) + nord-tilbygg</text>
 <rect x="40" y="195" width="1140" height="910" fill="url(#sky)" stroke="#cbd5e1" stroke-width="2" rx="10"/>
 <rect x="1220" y="138" width="1140" height="46" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" rx="8"/>
 <text x="1790.0" y="168" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">NÆRBILDE INNGANGSPARTI (NORD-NORDVEST) — 2,30 m herskapelig portal under 32,7° saltak</text>
@@ -238,28 +238,28 @@
 <line x1="880.0" y1="525.8" x2="419.5" y2="539.7" stroke="#475569" stroke-width="0.8" opacity="0.6"/>
 <line x1="909.9" y1="549.6" x2="452.3" y2="572.2" stroke="#475569" stroke-width="0.8" opacity="0.6"/>
 <polygon points="808.6,500.0 779.9,500.3 738.8,466.6 767.8,466.9" fill="#7dd3fc" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
-<line x1="847.3" y1="487.4" x2="613.8" y2="487.2" stroke="#334155" stroke-width="0.8" opacity="0.6"/>
+<line x1="847.5" y1="468.9" x2="594.7" y2="470.9" stroke="#334155" stroke-width="0.8" opacity="0.6"/>
 <polygon points="309.7,432.6 171.3,585.3 171.1,577.5 309.6,423.9" fill="#c3c8cf" stroke="#1e293b" stroke-width="1.2" stroke-linejoin="round"/>
-<line x1="826.2" y1="518.5" x2="621.0" y2="515.3" stroke="#334155" stroke-width="0.8" opacity="0.6"/>
-<polygon points="868.7,457.6 607.0,461.0 641.1,594.6 770.9,601.8" fill="#1b2435" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="826.4" y1="505.8" x2="606.8" y2="503.7" stroke="#334155" stroke-width="0.8" opacity="0.6"/>
+<polygon points="869.0,433.4 583.2,440.3 641.1,597.0 770.9,604.4" fill="#1b2535" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="507.3,503.0 464.7,503.5 421.4,462.4 464.2,462.9" fill="#7dd3fc" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
-<line x1="804.6" y1="550.3" x2="628.6" y2="545.0" stroke="#334155" stroke-width="0.8" opacity="0.6"/>
-<line x1="785.5" y1="578.5" x2="635.5" y2="571.9" stroke="#334155" stroke-width="0.8" opacity="0.6"/>
+<line x1="804.7" y1="543.6" x2="619.7" y2="538.5" stroke="#334155" stroke-width="0.8" opacity="0.6"/>
+<line x1="785.5" y1="577.0" x2="631.4" y2="570.3" stroke="#334155" stroke-width="0.8" opacity="0.6"/>
 <polygon points="485.0,606.3 309.7,432.6 309.6,423.9 484.9,596.9" fill="#dcdcdc" stroke="#1e293b" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="715.3,422.0 676.9,423.2 656.7,422.4 695.3,421.1" fill="#222c39" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="694.7,495.5 660.0,495.3 660.1,422.4 695.0,421.3" fill="#3d495a" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="711.6,495.4 694.7,495.5 695.0,421.3 712.0,422.0" fill="#57657a" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="931.0,575.4 768.1,586.9 856.3,457.7" fill="#dfdfdf" stroke="#1e293b" stroke-width="1.7" stroke-linejoin="round"/>
-<polygon points="870.5,567.3 839.8,569.2 840.6,512.7 871.4,512.1" fill="#ffffff" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="869.0,564.3 841.9,565.9 842.6,515.9 869.8,515.3" fill="#64748b" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
-<line x1="855.9" y1="565.1" x2="856.6" y2="515.6" stroke="#ffffff" stroke-width="2.6"/>
-<polygon points="869.0,532.0 843.1,532.9 843.4,516.9 869.3,516.3" fill="#93c5fd" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
-<line x1="869.8" y1="532.0" x2="842.7" y2="532.9" stroke="#ffffff" stroke-width="2.6"/>
-<polygon points="868.7,457.6 950.1,587.3 950.3,580.4 868.8,450.1" fill="#c6cbd2" stroke="#1e293b" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="715.5,399.6 677.0,401.3 656.8,400.1 695.4,398.4" fill="#222c39" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="694.7,479.7 660.0,479.8 660.2,400.1 695.1,398.6" fill="#3d495a" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="711.6,479.7 694.7,479.7 695.1,398.6 712.1,399.6" fill="#57657a" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="931.0,575.4 768.1,586.9 856.7,433.7" fill="#dfdfdf" stroke="#1e293b" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="870.6,558.0 839.9,559.6 840.7,503.1 871.5,502.7" fill="#ffffff" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="869.1,555.0 842.1,556.4 842.8,506.2 869.9,505.8" fill="#64748b" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="856.0" y1="555.7" x2="856.8" y2="506.0" stroke="#ffffff" stroke-width="2.6"/>
+<polygon points="869.2,522.6 843.3,523.3 843.5,507.3 869.4,506.9" fill="#93c5fd" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
+<line x1="870.0" y1="522.6" x2="842.8" y2="523.3" stroke="#ffffff" stroke-width="2.6"/>
+<polygon points="869.0,433.4 950.1,589.6 950.2,582.7 869.2,425.9" fill="#c6cbd2" stroke="#1e293b" stroke-width="1.2" stroke-linejoin="round"/>
 <polygon points="406.5,917.1 203.7,866.1 114.6,883.1 315.0,939.0" fill="#546276" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round"/>
 <polygon points="315.0,939.0 114.6,883.1 113.9,863.5 314.5,916.8" fill="#3d495a" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
 <polygon points="406.1,895.9 327.8,877.1 236.8,896.1 314.5,916.8" fill="#7d8a9c" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="868.7,457.6 770.9,601.8 771.0,593.9 868.8,450.1" fill="#dfdfdf" stroke="#1e293b" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="869.0,433.4 770.9,604.4 771.0,596.5 869.2,425.9" fill="#dfdfdf" stroke="#1e293b" stroke-width="1.2" stroke-linejoin="round"/>
 <polygon points="406.5,917.1 315.0,939.0 314.5,916.8 406.1,895.9" fill="#3e4a5c" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
 <polygon points="410.8,912.0 397.1,908.7 324.8,925.6 338.4,929.2" fill="#7d8a9c" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
 <polygon points="311.2,923.6 240.2,904.4 223.7,907.9 294.5,927.5" fill="#7d8a9c" stroke="#475569" stroke-width="1.1" stroke-linejoin="round"/>
@@ -339,7 +339,7 @@
 <polygon points="413.7,772.3 309.0,789.0 188.6,646.6 293.1,638.3" fill="#1a2434" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="309.0,789.0 188.6,646.6 188.4,639.0 308.8,781.0" fill="#dcdcdc" stroke="#1e293b" stroke-width="1.1" stroke-linejoin="round"/>
 <text x="279.4" y="390.7" font-size="13" font-weight="800" fill="#1d4ed8" text-anchor="start">2,10 m nord-tilbygg (32,7°) • 2,30 m herskapelig portal</text>
-<text x="916.8" y="400.4" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">5,40×2,80 m (-45 cm • 40,8° • 90×94 loft)</text>
+<text x="917.1" y="382.3" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">5,40×2,80 m (45,8° likt møne • 90×94 loft)</text>
 <text x="854.1" y="928.4" font-size="13" font-weight="800" fill="#0369a1" text-anchor="middle">Verandadør kun mot vest</text>
 </g>
 <g clip-path="url(#clipR)">
@@ -467,5 +467,5 @@
 <text x="1919.9" y="1071.6" font-size="15" font-weight="800" fill="#1d4ed8" text-anchor="middle">2,30 × 2,10 m herskapelig overbygd inngangsportal</text>
 <text x="1919.9" y="1091.6" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">156 × 210 cm ytterdør m/ symmetriske sideglass, søyler &amp; utelykter</text>
 </g>
-<text x="1200.0" y="1146" font-size="16" font-weight="600" fill="#475569" text-anchor="middle">Matematisk eksakt 1:1 3D-projeksjon (null AI-forvrengning) • 100 % gjenbruk av eksist. 4,30 m nord • Møne +20 cm N &amp; gradrenne +19,2 cm S (+14,2 cm bjelkeklaring begge sider!)</text>
+<text x="1200.0" y="1146" font-size="16" font-weight="600" fill="#475569" text-anchor="middle">Matematisk eksakt 1:1 3D-projeksjon (null AI-forvrengning) • 100 % gjenbruk av eksist. 4,30 m nord • 45,8° kryssgavl likt hovedmøne (+55 cm kilrenne sør &amp; +29 cm til mønet!)</text>
 </svg>

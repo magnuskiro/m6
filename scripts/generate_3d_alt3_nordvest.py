@@ -32,9 +32,9 @@ NORTH_D = 210.0        # Y = 1400 .. 1610
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN   # 888.0 cm
-Z_RIDGE_WING = Z_RIDGE_MAIN - 45.0        # 843.0 cm (-45 cm -> 40,8°!)
-T_WING = (Z_RIDGE_WING - Z_EAVES) / 270.0 # tan(40.8°) = 0.863
-X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 362.9 cm
+Z_RIDGE_WING = Z_RIDGE_MAIN               # 888.0 cm (likt hovedmøne -> 45,8° -> +55 cm kilrenne-klaring sør!)
+T_WING = (Z_RIDGE_WING - Z_EAVES) / 270.0 # tan(45.8°) = 1.030
+X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 433.0 cm
 
 
 def add_west_veranda_door(sc: Scene3D, x_wall, y1, y2, z1, z2, layer=2):
@@ -213,14 +213,14 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
 
         cx1, cx2, cy1, cy2 = 135.0, 230.0, 625.0, 680.0
         cz_base = Z_RIDGE_WING - (Y_MID - cy1) * T_WING - 8.0
-        cz_t = 922.0
+        cz_t = 968.0
         sc.add_poly([(cx1, cy1, cz_base), (cx1, cy2, cz_base), (cx1, cy2, cz_t), (cx1, cy1, cz_t)], "#64748b", stroke="#1e293b", sw=1.4, layer=6)
         sc.add_poly([(cx1, cy2, cz_base), (cx2, cy2, cz_base), (cx2, cy2, cz_t), (cx1, cy2, cz_t)], "#475569", stroke="#1e293b", sw=1.4, layer=6)
         sc.add_poly([(cx1 - 5, cy1 - 5, cz_t), (cx2 + 5, cy1 - 5, cz_t), (cx2 + 5, cy2 + 5, cz_t), (cx1 - 5, cy2 + 5, cz_t)], "#334155", stroke="#0f172a", sw=1.3, layer=6)
 
         sc.add_poly([(-WEST_D, Y_S, Z_EAVES), (-WEST_D, Y_N, Z_EAVES), (-WEST_D, Y_MID, Z_RIDGE_WING)],
                     "#ffffff", stroke="#1e293b", sw=1.7, layer=6)
-        sc.add_kors_window_west(-WEST_D, Y_MID - 45, Y_MID + 45, 640, 734, layer=6)
+        sc.add_kors_window_west(-WEST_D, Y_MID - 45, Y_MID + 45, 658, 752, layer=6)
         sc.add_poly([(-WEST_D - 28, Y_MID, Z_RIDGE_WING), (-WEST_D - 28, Y_N + ov_w, z_w_ov), (-WEST_D - 28, Y_N + ov_w, z_w_ov + 14), (-WEST_D - 28, Y_MID, Z_RIDGE_WING + 14)],
                     "#ffffff", stroke="#1e293b", sw=1.2, layer=7)
         sc.add_poly([(-WEST_D - 28, Y_MID, Z_RIDGE_WING), (-WEST_D - 28, Y_S - ov_w, z_w_ov), (-WEST_D - 28, Y_S - ov_w, z_w_ov + 14), (-WEST_D - 28, Y_MID, Z_RIDGE_WING + 14)],
@@ -306,7 +306,7 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
     # Clean callouts strictly in open sky/driveway
     if not closeup:
         sc.add_text_at((433, TOTAL_L, Z_RIDGE_MAIN + 45), "2,10 m nord-tilbygg (32,7°) • 2,30 m herskapelig portal", dx=-45, dy=-18, size=13, weight="800", fill="#1d4ed8", anchor="start")
-        sc.add_text_at((-WEST_D, Y_MID, Z_RIDGE_WING + 55), "5,40×2,80 m (-45 cm • 40,8° • 90×94 loft)", dx=60, dy=-28, size=13, weight="800", fill="#0f172a", anchor="middle")
+        sc.add_text_at((-WEST_D, Y_MID, Z_RIDGE_WING + 55), "5,40×2,80 m (45,8° likt møne • 90×94 loft)", dx=60, dy=-22, size=13, weight="800", fill="#0f172a", anchor="middle")
         sc.add_text_at((-WEST_D - 45, Y_MID, 10), "Verandadør kun mot vest", dx=-15, dy=36, size=13, weight="800", fill="#0369a1")
     else:
         sc.add_text_at((336, ny_n + 95, 10), "2,30 × 2,10 m herskapelig overbygd inngangsportal", dx=0, dy=40, size=15, weight="800", fill="#1d4ed8", anchor="middle")
@@ -337,11 +337,11 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="122" fill="#0f172a"/>',
         f'<rect x="0" y="116" width="{W}" height="6" fill="#1d4ed8"/>',
         f'<text x="48" y="54" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — Eksakt 3D-modell NORD-VEST: Alternativ 3 Symmetrisk (4,30 | 5,40 | 4,30 m = 14,00 m)")}</text>',
-        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("100 % gjenbruk av 4,30 m nord • 5,40×2,80 m kryssgavl (40,8° / -45 cm) • Møne +20 cm N & gradrenne +19,2 cm S for pipa")}</text>',
+        f'<text x="48" y="92" font-size="19" font-weight="500" fill="#cbd5e1">{esc("100 % gjenbruk av 4,30 m nord • 5,40×2,80 m kryssgavl (45,8° likt hovedmøne) • +55 cm kilrenne sør & +29 cm til mønet")}</text>',
 
         # Left Panel Header
         f'<rect x="{p1x}" y="138" width="{pw}" height="46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" rx="8"/>',
-        f'<text x="{p1x + pw / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("HELHET NORD-VEST — 14,00 m symmetrisk + 5,40×2,80 m kryssgavl (-45 cm) + nord-tilbygg")}</text>',
+        f'<text x="{p1x + pw / 2}" y="168" font-size="20" font-weight="800" fill="#1e40af" text-anchor="middle">{esc("HELHET NORD-VEST — 14,00 m symmetrisk + 5,40×2,80 m kryssgavl (45,8° likt møne) + nord-tilbygg")}</text>',
         f'<rect x="{p1x}" y="{py}" width="{pw}" height="{ph}" fill="url(#sky)" stroke="#cbd5e1" stroke-width="2" rx="10"/>',
 
         # Right Panel Header
@@ -379,7 +379,7 @@ def main():
 
     svg.append(
         f'<text x="{W / 2}" y="1146" font-size="16" font-weight="600" fill="#475569" text-anchor="middle">'
-        f'{esc("Matematisk eksakt 1:1 3D-projeksjon (null AI-forvrengning) • 100 % gjenbruk av eksist. 4,30 m nord • Møne +20 cm N & gradrenne +19,2 cm S (+14,2 cm bjelkeklaring begge sider!)")}'
+        f'{esc("Matematisk eksakt 1:1 3D-projeksjon (null AI-forvrengning) • 100 % gjenbruk av eksist. 4,30 m nord • 45,8° kryssgavl likt hovedmøne (+55 cm kilrenne sør & +29 cm til mønet!)")}'
         f'</text>'
     )
     svg.append("</svg>")
