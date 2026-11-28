@@ -84,7 +84,7 @@ Eksisterende vest-utbygg (`2,28 × 4,07 m`) **rives helt** for enkel tilgang til
 * **Plantegninger 1. & 2. etg (1 px = 1 cm, ekskl. `30 cm` bokhylle + `120 cm` gangpassasje):**
   * [Alternativ 1 (`3,20 × 5,20 m` vest, `~24,0 m²` netto stue + `2,10 m` nord-tilbygg)](../assets/images/drawings/plan_alt1_dypere_vest.png)
   * [Alternativ 2 — Catrine (`2,80 × 5,02 m` vest, `~24,1 m²` netto stue + `2,50 m` nord-tilbygg m/ `6 m² Vaskerom` & flyttet øst-kjellertrapp)](../assets/images/drawings/plan_alt2_symmetrisk_vest.png)
-  * [Alternativ 3 — Høy 6 m kryssgavl (`3,00 × 6,00 m` vest, møne `-50 cm`, `~28,5 m²` netto stue + full loftshøyde vest)](../assets/images/drawings/plan_alt3_6m_vest.png)
+  * [Alternativ 3 Symmetrisk — Løsning A (`4,30 | 6,00 | 4,30 m = 14,60 m`, `2,30 m` herskapelig portal, `11,5 m²` Hall, `~28,5 m²` netto stue + `22 m²` kjøkken + 5 soverom totalt)](../assets/images/drawings/plan_alt3_6m_vest.png)
 * **Peistest (rett vest på original pipe):**
   * [Sammenligning `2,30 m` vs `2,80 m` vs `3,20 m`](../assets/images/drawings/test_peis_vest_sammenligning.png)
 * **Tekniske fasader & 3D-takplan:**
@@ -94,7 +94,7 @@ Eksisterende vest-utbygg (`2,28 × 4,07 m`) **rives helt** for enkel tilgang til
   * [3D-takplan & pipeklaring (`20°` saltak vs `10°` pulttak)](../assets/images/drawings/fasader_alt1_takalternativer.png)
 * **Matematisk eksakte 3D-perspektiver (null AI-forvrengning):**
   * [Alternativ 3 Symmetrisk — Eksakt 3D NORD-VEST + Nærbilde herskapelig `2,30 × 2,10 m` inngangsportal (`4,30 | 6,00 | 4,30 m = 14,60 m`, `37,2°`, `-50 cm`)](../assets/images/drawings/perspektiv_3d_alt3_nordvest_eksakt.png)
-  * [Alternativ 3 — Eksakt 3D Sørvest & Nordvest + Takplan/Pipeklaring (`6,00×3,00 m`, `37,2°`, møne `-50 cm`)](../assets/images/drawings/perspektiv_3d_alt3_eksakt.png)
+  * [Alternativ 3 Symmetrisk — Eksakt 3D Sør-Vest & Nord-Øst + Takplan/Pipeklaring (`14,60 m`, `37,2°`, møne `-50 cm`, `+46,4 cm` klar sør)](../assets/images/drawings/perspektiv_3d_alt3_eksakt.png)
   * [Sørvest — direkte sammenligning Alt 1 (`3,30×5,20 m, 20°`) vs. Alt 2 (`2,80×5,02 m, 32,7°`)](../assets/images/drawings/perspektiv_3d_eksakt_dybde.png)
   * [Nordvest — direkte sammenligning Alt 1 (`3,30×5,20 m, 20°`) vs. Alt 2 (`2,80×5,02 m, 32,7°`)](../assets/images/drawings/perspektiv_3d_nordvest_eksakt.png)
   * [Nordøst & Sørøst — Alternativ 2 (`100 %` fluktende østvegg, `2,50 m` nord-tilbygg, 3 åpne kjellertrinn + lavt `12°` trappetak under overlys `Bad 1.etg`)](../assets/images/drawings/perspektiv_3d_nordost_alt2_eksakt.png)
