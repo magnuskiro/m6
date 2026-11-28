@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
 Generate all 4 architectural facade elevations (Vest, Øst, Sør, Nord) for
-Myrteveien 6 — ALTERNATIV 3 (SYMMETRIC 4,30 | 6,00 | 4,30 m = 14,60 m total length,
-based on ALTERNATIV 1's north end: 2,10 m north extension w/ internal basement stair +
-utebod + 1 centered east door, and Vaskerom inside 1. etg NW!):
+Myrteveien 6 — ALTERNATIV 3 SYMMETRISK (4,30 | 6,00 | 4,30 m = 14,60 m total length):
   - Mirrors the 4,30 m north flank onto the south side (+2,94 m south extension beyond 11,66 m)
   - 6,00 m wide x 3,00 m deep west cross-wing (y = 4,30 .. 10,30 m, mid = 7,30 m)
   - Cross-wing ridge at Z = 8,38 m (EXACTLY 50 cm below main ridge 8,88 m -> 37,2° pitch)
+  - Centered double French veranda door on 1F west cross-wing, 3 windows on 2F, smaller 90x94 cm west loft window
   - Exact 3D chimney clearance (original chimney x=135..230, y=720..775):
       * South valley clears chimney by +46,4 cm perpendicular (61 cm along Y)!
       * North valley clears chimney by +73,1 cm perpendicular!
-      * Chimney penetrates cleanly near cross-wing ridge (Z = 8,25 m)
-  - 100% SYMMETRIC West facade: mirrored flanking windows (Trapp + Vaskerom NW mirrored SE/SW),
-    mirrored west roof skylights, centered west loft window
-  - Alt 1 North End: 2,10 m 1-story north extension (Bod + Vindfang + Portico), 1 centered
-    110/210 east door for Kjeller/Bod (NO external east-wall basement stair!), full-height
-    124x145 Bad 1. etg east window
-  - 5 clean vertical kors-sprosse axes + 5 aligned skylights on East facade (14,60 m + 2,10 m north ext)
-  - Full flush NW slate patio (4,30 m) & 4,0 m wrap-around L-shaped south/SW slate terrace (4,30 m alcove!)
+  - NO 1-story north extension! Instead:
+      * Architect's open gabled entry portico on north wall (3,00 m wide x 2,00 m deep, Z=2,90..3,86 m)
+      * Covered north-wall basement stairwell (1,15 m deep along north wall east of portico, low horizontal
+        12° roof Z=1,86->1,59 m on slim white posts — same clean style as Alt 2 — with upper-third clerestory
+        window above on Bad 1. etg!)
+      * Vaskerom inside 1. etg NW (Alt 1)
+  - Clean 14,60 m East facade: 5 full-height vertical kors-sprosse axes + 5 aligned skylights!
 """
 
 import math
@@ -35,7 +33,8 @@ WY1 = 430.0
 WY2 = 1030.0         # 6,00 m cross-wing
 WMID = 730.0
 WEST_D = 300.0
-ND = 210.0           # Alt 1: 2,10 m 1-story north extension (Vindfang + Utebod + intern kjellernedgang)
+PORTICO_D = 200.0    # Architect's open gabled entry portico depth (2,00 m north of main wall)
+CELLAR_D = 115.0     # Covered north-wall basement stair depth (1,15 m north of main wall)
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN  # 888.0 cm
@@ -44,21 +43,27 @@ X_STOP = (Z_RIDGE_WING - Z_EAVES) / T_MAIN  # 355.1 cm
 
 
 def draw_west_alt3_sym(d: ElevDraw):
-    """FASADE VEST — 100% SYMMETRIC 4,30 | 6,00 | 4,30 m (14,60 m total length) + Alt 1 2,10 m north ext."""
+    """FASADE VEST — 100% SYMMETRIC 4,30 | 6,00 | 4,30 m + Architect's open 2,00 m north portico (NO north ext!)."""
     d.rect(-250, -1030, 1810, 1030, fill="#f0f9ff", opacity=0.45)
     d.rect(-250, 0, 1810, 42, fill="#dcfce7", opacity=0.8)
     d.line(-250, 0, 1560, 0, stroke="#15803d", sw=3)
 
-    # Alt 1: 2,10 m 1-story north extension (left, y = -210..0)
-    d.rect(-ND, -290, ND, 290, fill="#f8fafc", stroke="#334155", sw=2)
-    d.siding(-ND, -290, ND, 250)
-    d.rect(-ND, -40, ND, 40, fill="#64748b", stroke="#334155", sw=1.5)
-    d.rect(-ND + 12, -285, 16, 245, fill="#ffffff", stroke="#334155", sw=1.6)
-    d.solid_door(-ND + 68, -248, 105, 208, glass_top=True)
-    d.poly([(-ND - 18, -285), (0, -285), (0, -494), (-ND - 18, -494)], fill="#1e293b", stroke="#0f172a", sw=2)
-    for ry in range(-470, -285, 30):
-        d.line(-ND - 15, ry, -2, ry, stroke="#334155", sw=1)
-    d.text(-ND / 2 + 12, -262, "Inngang 140/210", size=11, weight="700", fill="#475569")
+    # Architect's OPEN gabled entry portico projecting 2,00 m north (left, y = -200..0) — matches fasader-1.jpg!
+    # Low foundation/steps + classic balustrade on right/inner edge + slim front column + 32,7° gable roof (Z=290..386)
+    d.rect(-PORTICO_D, -40, PORTICO_D, 40, fill="#94a3b8", stroke="#334155", sw=1.6)
+    d.rect(-PORTICO_D - 24, -24, 24, 24, fill="#cbd5e1", stroke="#334155", sw=1.3)  # Front entry step
+    d.rect(-PORTICO_D - 44, -12, 20, 12, fill="#cbd5e1", stroke="#334155", sw=1.3)
+    # Open side with classic slim corner post + partial railing near wall (just like architect's drawing!)
+    d.rect(-PORTICO_D + 12, -290, 16, 250, fill="#ffffff", stroke="#334155", sw=1.6)  # Front white column
+    d.rect(-95, -130, 95, 8, fill="#ffffff", stroke="#334155", sw=1.2)
+    d.rect(-95, -52, 95, 8, fill="#ffffff", stroke="#334155", sw=1.2)
+    for rx in range(-88, -6, 16):
+        d.line(rx, -122, rx, -52, stroke="#475569", sw=1.8)
+    # Gable roof side slope of open portico (eaves -290, ridge -386)
+    d.poly([(-PORTICO_D - 18, -285), (0, -285), (0, -386), (-PORTICO_D - 18, -386)], fill="#1e293b", stroke="#0f172a", sw=2)
+    for ry in range(-368, -285, 26):
+        d.line(-PORTICO_D - 15, ry, -2, ry, stroke="#334155", sw=1)
+    d.text(-PORTICO_D / 2, -405, "Åpen portico (2,0 m)", size=10, weight="700", fill="#ea580c")
 
     # Main wall (0..1460) + subtle orange dashed line showing existing 11,66 m south wall!
     d.rect(0, -610, TOTAL_L, 610, fill="#ffffff", stroke="#1e293b", sw=2.5)
@@ -80,7 +85,6 @@ def draw_west_alt3_sym(d: ElevDraw):
     d.text(748, -950, "Orig. pipe (midt på tverrfløy • 46 cm klar sør / 73 cm klar nord!)", size=12, weight="700", fill="#9a3412")
 
     # 100% MIRRORED FLANK WINDOWS across both 4,30 m flanks!
-    # North flank (0..430): Trapp (72..196) + Alt 1 Vaskerom/Gard (254..366) -> mirrored identically on South flank!
     for (ya, wb, lbl_n1, lbl_s1) in [
         (72, 124, "Trapp", "Spisestue"),
         (254, 112, "Vask (Alt 1)", "Spisestue"),
@@ -99,7 +103,6 @@ def draw_west_alt3_sym(d: ElevDraw):
     d.siding(WY1, -610, 600, 570)
     d.rect(WY1, -40, 600, 40, fill="#475569", stroke="#1e293b", sw=1.5)
 
-    # 6,00 m cross-wing openings:
     # 1F: flanking kors-sprosse windows + CENTERED double French veranda door (flush w/ 2F center window!)
     d.kors_win(WY1 + 60, -255, 140, 155, single=False)
     d.french_door_kors(WY1 + 230, -255, 140, 215)
@@ -115,7 +118,7 @@ def draw_west_alt3_sym(d: ElevDraw):
         hw = 325 * (1.0 - frac) - 10
         if hw > 20:
             d.line(WMID - hw, sy, WMID + hw, sy, stroke="#e2e8f0", sw=0.9)
-    # Smaller, well-proportioned west loft gable window (90 x 94 cm) centered in 6,00 m gable
+    # Smaller, well-proportioned west loft gable window (90 x 94 cm)
     d.kors_win(WMID - 45, -734, 90, 94, single=False)
     d.poly([(WY1 - 36, -584), (WMID, -854), (WY2 + 36, -584), (WY2 + 20, -574), (WMID, -832), (WY1 - 20, -574)], fill="#1e293b", stroke="#0f172a", sw=2)
 
@@ -127,7 +130,7 @@ def draw_west_alt3_sym(d: ElevDraw):
     d.line(TOTAL_L + 66, -838, TOTAL_L + 84, -838, stroke="#1d4ed8", sw=1.8)
     d.text(TOTAL_L + 94, -858, "-50 cm", size=13, weight="700", fill="#1d4ed8", anchor="start")
 
-    # Mirrored slate terraces on ground line + neat slate entry step under west veranda door
+    # Mirrored slate terraces on ground line + neat slate step under west veranda door
     d.rect(0, -20, FLANK, 20, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
     d.text(FLANK / 2, -5, "Skiferplatting NV (4,30 m til nordvegg)", size=10, weight="700", fill="#ffffff")
     d.rect(WY1 + 215, -20, 170, 20, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
@@ -135,20 +138,20 @@ def draw_west_alt3_sym(d: ElevDraw):
     d.rect(WY2, -22, FLANK + 100, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
     d.text(WY2 + FLANK / 2, -6, "Skiferterrasse SV/sør (4,30 m + 4,0 m sør)", size=10, weight="700", fill="#ffffff")
 
-    d.dim_h(-ND, 0, 70, "2,10 m", color="#ea580c", bold=True)
+    d.dim_h(-PORTICO_D, 0, 70, "2,00 m", color="#ea580c", bold=True)
     d.dim_h(0, WY1, 70, "4,30 m (nord)", color="#1d4ed8", bold=True)
     d.dim_h(WY1, WY2, 70, "6,00 m (verandadør 1.etg • 90×94 loft)", color="#0f172a", bold=True)
     d.dim_h(WY2, TOTAL_L, 70, "4,30 m (speilet syd!)", color="#1d4ed8", bold=True)
-    d.dim_h(0, TOTAL_L, 120, "14,60 m hovedlengde (+2,94 m syd-forlengelse • 2,10 m Alt 1 nord-tilbygg)", color="#ea580c", bold=True)
+    d.dim_h(0, TOTAL_L, 120, "14,60 m hovedlengde (+2,94 m syd • UTEN nord-tilbygg — kun arkitektens åpne inngangsparti!)", color="#ea580c", bold=True)
     d.dim_v(-265, -888, 0, "8,9 m møne", bold=True, dx=-20)
     d.text(630, -1065, "FASADE VEST — ALT 3 SYMMETRISK (4,30 | 6,00 | 4,30 m)", size=23, weight="800", fill="#0f172a")
-    d.text(630, -1032, "100 % speilvendt vestfasade • Vaskerom inne i 1. etg NV (Alt 1) • Møne 50 cm under hovedmøne (Z=8,38 m)", size=13, weight="600", fill="#1d4ed8")
+    d.text(630, -1032, "100 % speilvendt vestfasade • Verandadør midt på 1. etg • 3 vinduer 2. etg • Arkitektens åpne inngangsportico nord", size=13, weight="600", fill="#1d4ed8")
 
 
 def draw_east_alt3_sym(d: ElevDraw):
-    """FASADE ØST — Alt 3 Symmetric with ALT 1 NORTH END (2,10 m north ext, 1 centered east door,
-    NO external east-wall basement stair, full-height 124x145 Bad 1. etg window!).
-    x_plot = 1460 - y (South = 0, Main North = 1460, North ext = 1460..1670)."""
+    """FASADE ØST — Clean 14,60 m main wall (NO north extension!) with 5 full-height window axes + 5 skylights,
+    plus side profile of covered north-wall basement stair (1,15 m, low 12° roof) and open entry portico (2,00 m) behind!
+    x_plot = 1460 - y (South = 0, Main North = 1460, North projections = 1460..1660)."""
     d.rect(-80, -1030, 1830, 1030, fill="#f0f9ff", opacity=0.45)
     d.rect(-80, 0, 1830, 42, fill="#dcfce7", opacity=0.8)
     d.line(-80, 0, 1750, 0, stroke="#15803d", sw=3)
@@ -169,7 +172,7 @@ def draw_east_alt3_sym(d: ElevDraw):
     for ry in range(-860, -600, 34):
         d.line(-32, ry, TOTAL_L + 32, ry, stroke="#334155", sw=1)
 
-    # 5 clean vertical window axes along 14,60 m east wall — ALL 5 1F windows FULL HEIGHT (Alt 1 north end!)
+    # 5 clean full-height vertical kors-sprosse axes along entire 14,60 m east wall!
     axes = [
         (170, "Kjøkken sør", "Sov 3"),
         (455, "Kjøkken nord", "Sov 2"),
@@ -188,25 +191,32 @@ def draw_east_alt3_sym(d: ElevDraw):
             d.kors_win(cx - 62, -528, 124, 145, single=False)
             d.text(cx, -355, lbl2, size=10, weight="700", fill="#64748b")
 
-    # ALT 1: 2,10 m 1-story north extension flush on right (x_plot = 1460..1670) with 1 centered external door (Kjeller / Bod)!
-    d.rect(TOTAL_L, -290, ND, 290, fill="#ffffff", stroke="#0f172a", sw=2.5)
-    d.siding(TOTAL_L, -290, ND, 250)
-    d.rect(TOTAL_L, -40, ND, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    d.solid_door(TOTAL_L + 58, -245, 96, 205, glass_top=True)
-    d.text(TOTAL_L + 106, -260, "Kjeller / Bod (110/210)", size=11, weight="700", fill="#475569")
-    d.poly([(TOTAL_L, -285), (TOTAL_L + ND + 19, -285), (TOTAL_L + ND + 19, -494), (TOTAL_L, -494)], fill="#1e293b", stroke="#0f172a", sw=2)
-    for ry in range(-470, -285, 30):
-        d.line(TOTAL_L + 2, ry, TOTAL_L + ND + 16, ry, stroke="#334155", sw=1)
+    # BACKGROUND on right (x_plot = 1460..1660): Architect's open gabled portico (2,00 m deep north, further west!)
+    d.rect(TOTAL_L, -40, PORTICO_D, 40, fill="#cbd5e1", stroke="#64748b", sw=1.3)
+    d.rect(TOTAL_L + PORTICO_D, -24, 22, 24, fill="#cbd5e1", stroke="#64748b", sw=1.1)
+    d.rect(TOTAL_L + PORTICO_D - 28, -290, 16, 250, fill="#f8fafc", stroke="#64748b", sw=1.4)
+    d.poly([(TOTAL_L, -285), (TOTAL_L + PORTICO_D + 18, -285), (TOTAL_L + PORTICO_D + 18, -386), (TOTAL_L, -386)], fill="#334155", stroke="#0f172a", sw=1.8)
+    for ry in range(-368, -285, 26):
+        d.line(TOTAL_L + 2, ry, TOTAL_L + PORTICO_D + 15, ry, stroke="#475569", sw=1)
+    d.text(TOTAL_L + 108, -405, "Portico (bak, 2,0 m)", size=10, weight="700", fill="#64748b")
+
+    # FOREGROUND on right (x_plot = 1460..1575): Side profile of covered north-wall basement stair (1,15 m deep, 12° north roof!)
+    d.rect(TOTAL_L, -58, CELLAR_D, 58, fill="#cbd5e1", stroke="#334155", sw=1.6)
+    d.rect(TOTAL_L, 0, CELLAR_D, 190, fill="#94a3b8", opacity=0.20, stroke="#64748b", sw=1.2, dash="5,4")
+    d.rect(TOTAL_L + CELLAR_D - 14, -162, 12, 104, fill="#ffffff", stroke="#334155", sw=1.5)
+    d.poly([(TOTAL_L, -186), (TOTAL_L + CELLAR_D + 14, -160), (TOTAL_L + CELLAR_D + 14, -150), (TOTAL_L, -176)], fill="#1e293b", stroke="#0f172a", sw=1.8)
+    d.text(TOTAL_L + 60, -206, "Kjellertak", size=10, weight="700", fill="#059669")
+    d.text(TOTAL_L + 60, -193, "(12° nord)", size=9, weight="600", fill="#475569")
 
     d.rect(-80, -22, 80, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.6)
     d.text(-40, -6, "Skifer", size=10, weight="700", fill="#ffffff")
 
     d.dim_h(0, 294, 70, "+2,94 m syd", color="#ea580c", bold=True)
     d.dim_h(294, TOTAL_L, 70, "11,66 m (eksisterende)", bold=True)
-    d.dim_h(TOTAL_L, TOTAL_L + ND, 70, "2,10 m nord (Alt 1)", color="#ea580c", bold=True)
-    d.dim_h(0, TOTAL_L, 120, "14,60 m hovedlengde (5 fulle vindusakser + 5 takvinduer • ren østfasade uten utv. kjellertrapp!)", color="#1d4ed8", bold=True)
-    d.text(800, -1065, "FASADE ØST — ALT 3 SYMMETRISK (Alt 1-nordende: 14,60 m + 2,10 m)", size=23, weight="800", fill="#0f172a")
-    d.text(800, -1032, "5 stramme kors-sprosse-akser (full høyde på Bad 1.etg!) • 1 sentrert kjeller-/boddør i 2,10 m nord-tilbygg", size=13, weight="600", fill="#059669")
+    d.dim_h(TOTAL_L, TOTAL_L + PORTICO_D, 70, "2,00 m portico", color="#ea580c", bold=True)
+    d.dim_h(0, TOTAL_L, 120, "14,60 m hovedlengde (5 fulle vindusakser + 5 takvinduer • helt ren østfasade uten tilbygg!)", color="#1d4ed8", bold=True)
+    d.text(800, -1065, "FASADE ØST — ALT 3 SYMMETRISK (uten nord-tilbygg)", size=23, weight="800", fill="#0f172a")
+    d.text(800, -1032, "5 stramme kors-sprosse-akser (full høyde på alle 5!) • Kjellertak (12° nord) og åpen inngangsportico på nordveggen", size=13, weight="600", fill="#059669")
 
 
 def draw_south_alt3_sym(d: ElevDraw):
@@ -257,8 +267,14 @@ def draw_south_alt3_sym(d: ElevDraw):
 
 
 def draw_north_alt3_sym(d: ElevDraw):
-    """FASADE NORD — Alt 3 Symmetric with ALT 1 NORTH END (Bod + Vindfang + Portico, NO external east stair roof,
-    2,10 m north extension, plus tall Z=8,38 m 3,00 m west cross-wing with double veranda door & 4,30 m NV slate patio)."""
+    """FASADE NORD — NO north extension!
+      - Architect's open gabled entry portico (x = 416..716, 3,00 m wide x 2,00 m deep, Z=2,90..3,86 m)
+        with main entry door + side window underneath!
+      - Covered basement entrance along north wall left of portico (x = 10..410, 4,00 m long, 1,15 m deep)
+        with low horizontal 12° roof (Z=1,86 -> 1,59 m) on slim white columns — exact same style as Alt 2!
+      - Upper-third clerestory Bad 1. etg window (124 x 50 cm, Z=1,98..2,48 m) cleanly ABOVE the cellar roof!
+      - 2F Trapp window right (x=614..738) cleanly clear of portico roof, NO north window on Hovedsov, centered loft window!
+      - Tall Z=8,38 m 3,00 m west cross-wing on right with double veranda door + 4,30 m NV slate patio."""
     d.rect(-100, -1020, 1400, 1020, fill="#f0f9ff", opacity=0.45)
     d.rect(-100, 0, 1400, 42, fill="#dcfce7", opacity=0.8)
     d.line(-100, 0, 1300, 0, stroke="#15803d", sw=3)
@@ -272,58 +288,78 @@ def draw_north_alt3_sym(d: ElevDraw):
     d.kors_win(dc - 65, -528, 130, 145, single=False)
     d.rect(866, -22, WEST_D, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
     d.text(dc, -6, "Skiferplatting NV (4,30 m)", size=10, weight="700", fill="#ffffff")
-    # Tall Z = -838 (-50 cm below main ridge) north roof slope of 6,00 m cross-wing!
     d.poly([(866 - X_STOP, -838), (866 + WEST_D + 28, -838), (866 + WEST_D + 28, -591), (866, -591)], fill="#1e293b", stroke="#0f172a", sw=2.2)
 
-    # Original chimney on west slope behind north gable (x_plot = 866 - 230..135 = 636..731)
+    # Original chimney on west slope behind north gable (x_plot = 636..731)
     d.rect(636, -922, 95, 160, fill="#7c2d12", stroke="#431407", sw=2.2)
     d.rect(630, -932, 107, 12, fill="#475569", stroke="#0f172a", sw=1.4)
     d.text(683, -950, "Orig. pipe (bak)", size=12, weight="700", fill="#9a3412")
 
-    # Main north gable (x_plot = 0..866)
+    # Main north gable (x_plot = 0..866) — FULLY EXPOSED, NO 1-STORY NORTH EXTENSION!
     d.poly([(0, 0), (866, 0), (866, -610), (433, -888), (0, -610)], fill="#ffffff", stroke="#0f172a", sw=3)
     d.siding(0, -610, 866, 570)
     d.rect(0, -40, 866, 40, fill="#64748b", stroke="#334155", sw=1.5)
     d.poly([(-35, -588), (433, -906), (901, -588), (885, -578), (433, -885), (-19, -578)], fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # Main north gable windows (identical to Alt 1: Trapp 62/124 flush west, NO north window on Hovedsov, centered loft window)
-    d.kors_win(676, -248, 62, 145, single=True)
-    d.kors_win(614, -528, 124, 145, single=False)
-    d.kors_win(375, -768, 116, 115, single=False)
+    # 2F & Loft windows on main north gable (NO north window on Hovedsov left; Trapp right clear above portico roof!)
+    d.kors_win(614, -528, 124, 145, single=False)   # 2. etg Trapp (x=614..738 -> clear above portico slope!)
+    d.kors_win(375, -768, 116, 115, single=False)   # Centered loft gable window
 
-    # ALT 1: 1-STORY NORTH EXTENSION (2,10 m deep: Utebod/kjellernedgang + Vindfang + Portico, NO external east stair roof!)
-    d.rect(0, -290, 485, 290, fill="#ffffff", stroke="#0f172a", sw=2.8)
-    d.siding(0, -290, 485, 250)
-    d.rect(0, -40, 485, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    d.kors_win(85, -238, 72, 132, single=True)      # Narrow single window (Utebod / kjellerlys)
-    d.kors_win(240, -242, 135, 140, single=False)   # Double kors-sprosse window (Vindfang)
-    d.text(121, -72, "Bod / Kjeller", size=12, weight="700", fill="#64748b")
-    d.text(308, -72, "Vindfang", size=12, weight="700", fill="#475569")
+    # 1F Bad 1. etg upper-third clerestory window (124 x 50 cm, Z=198..248) cleanly ABOVE the 12° cellar stair roof!
+    d.top_third_win(146, -248, 124, 50)
+    d.text(208, -264, "Bad (øvre 1/3 vindu)", size=10, weight="700", fill="#059669")
 
-    # Covered entry porch / portico (x_plot = 485..635)
-    d.rect(485, -40, 150, 40, fill="#94a3b8", stroke="#334155", sw=1.5)
-    d.rect(618, -285, 16, 245, fill="#ffffff", stroke="#334155", sw=1.8)
-    d.rect(485, -135, 136, 10, fill="#ffffff", stroke="#334155", sw=1.4)
-    d.rect(485, -52, 136, 10, fill="#ffffff", stroke="#334155", sw=1.4)
-    for rx in range(500, 616, 18):
-        d.line(rx, -125, rx, -52, stroke="#475569", sw=2.2)
+    # COVERED NORTH-WALL BASEMENT STAIR (x = 12..408, same Alt 2 low horizontal 12° roof style!)
+    st_l, st_r = 12, 408
+    # Below-grade descending stairwell dashed indicator
+    d.poly([(st_l, 0), (st_r, 0), (st_r, 15), (st_l + 115, 195), (st_l, 195)], fill="#94a3b8", opacity=0.20, stroke="#64748b", sw=1.2, dash="5,4")
+    # Low concrete curb + classic vertical safety railing (matches architect + Alt 2!)
+    d.rect(st_l, -58, st_r - st_l, 58, fill="#cbd5e1", stroke="#334155", sw=1.6)
+    d.rect(st_l + 6, -110, st_r - st_l - 12, 7, fill="#ffffff", stroke="#475569", sw=1.1)
+    for rx in range(st_l + 20, st_r - 14, 18):
+        d.line(rx, -103, rx, -58, stroke="#475569", sw=1.5)
+    # 3 slim white vertical columns supporting the low horizontal 12° cellar roof (Z=159 front -> 186 against wall!)
+    for cx_post in [st_l + 4, (st_l + st_r) / 2 - 6, st_r - 16]:
+        d.rect(cx_post, -159, 12, 159, fill="#ffffff", stroke="#334155", sw=1.5)
+    # Low horizontal 12° cellar roof (Z = 159..186, exact same style as Alt 2!)
+    d.poly([(st_l - 6, -159), (st_r + 4, -159), (st_r + 4, -186), (st_l - 6, -186)], fill="#1e293b", stroke="#0f172a", sw=2.0)
+    d.line(st_l - 4, -172, st_r + 2, -172, stroke="#334155", sw=1.0)
+    d.text(112, -132, "Lavt 12° kjellertak", size=10, weight="700", fill="#059669")
+    d.text(306, -132, "(som Alt 2)", size=10, weight="600", fill="#059669")
 
-    # PARALLEL 32,7° SALTAK GABLE TRIANGLE (x=0..635, peak Z=494)
-    d.poly([(0, -290), (317.5, -494), (635, -290)], fill="#ffffff", stroke="#0f172a", sw=2.6)
-    for sy in [-318, -346, -374, -402, -430, -458]:
-        frac = (-sy - 290) / 204.0
-        hw = 317.5 * (1.0 - frac) - 10
-        if hw > 20:
-            d.line(317.5 - hw, sy, 317.5 + hw, sy, stroke="#e2e8f0", sw=0.9)
-    d.poly([(-28, -272), (317.5, -508), (663, -272), (648, -262), (317.5, -488), (-13, -262)], fill="#1e293b", stroke="#0f172a", sw=2)
-    d.text(317.5, -524, "32,7° parallelt saltak (Alt 1 • 2,10 m nord)", size=12, weight="700", fill="#ea580c")
+    # ARCHITECT'S OPEN GABLED ENTRY PORTICO (x = 416..716, 3,00 m wide, center 566, 2,00 m deep — matches fasader_bolig_300.jpg!)
+    px1, px2 = 416.0, 716.0
+    pmid = (px1 + px2) / 2.0  # 566.0
+    # Subtle shaded recess inside open portico
+    d.rect(px1 + 14, -285, (px2 - px1) - 28, 245, fill="#f1f5f9", opacity=0.55)
+    # Main entry door + side window on main north wall inside the portico (matches fasader_bolig_300.jpg!)
+    d.solid_door(452, -248, 108, 208, glass_top=True)
+    d.kors_win(595, -248, 72, 145, single=True)
+    d.text(506, -264, "Hovedinngang", size=10, weight="700", fill="#334155")
+    # Entry porch landing & front steps
+    d.rect(px1, -40, px2 - px1, 40, fill="#94a3b8", stroke="#334155", sw=1.6)
+    d.rect(px1 + 12, -24, (px2 - px1) - 24, 12, fill="#cbd5e1", stroke="#475569", sw=1.2)
+    d.rect(px1 + 24, -12, (px2 - px1) - 48, 12, fill="#e2e8f0", stroke="#475569", sw=1.2)
+    # Two crisp white portico columns (left & right front corners)
+    d.rect(px1 + 4, -290, 18, 250, fill="#ffffff", stroke="#334155", sw=1.8)
+    d.rect(px2 - 22, -290, 18, 250, fill="#ffffff", stroke="#334155", sw=1.8)
+    # Gable pediment triangle (eaves -290, peak -386 -> 32,7° parallel to main roof!)
+    d.poly([(px1, -290), (pmid, -386), (px2, -290)], fill="#ffffff", stroke="#0f172a", sw=2.4)
+    for sy in [-312, -334, -356]:
+        frac = (-sy - 290) / 96.0
+        hw = 150.0 * (1.0 - frac) - 8
+        if hw > 16:
+            d.line(pmid - hw, sy, pmid + hw, sy, stroke="#e2e8f0", sw=0.9)
+    # Matte black portico gable verge (vindski)
+    d.poly([(px1 - 22, -276), (pmid, -400), (px2 + 22, -276), (px2 + 8, -267), (pmid, -381), (px1 - 8, -267)], fill="#1e293b", stroke="#0f172a", sw=2.0)
+    d.text(445, -424, "Arkitektens inngangsportico (3,0 × 2,0 m)", size=11, weight="700", fill="#ea580c")
 
-    d.dim_h(0, 485, 70, "4,85 m (Bod/Kjeller + Vindfang)", color="#ea580c", bold=True)
-    d.dim_h(485, 635, 70, "1,50 m", color="#475569")
-    d.dim_h(635, 866, 70, "2,31 m", color="#475569")
+    d.dim_h(0, 416, 70, "4,16 m (kjellerinngang m/ tak)", color="#059669", bold=True)
+    d.dim_h(416, 716, 70, "3,00 m (portico)", color="#ea580c", bold=True)
+    d.dim_h(716, 866, 70, "1,50 m", color="#475569")
     d.dim_h(866, 866 + WEST_D, 70, "3,00 m vest", color="#1d4ed8", bold=True)
-    d.text(560, -1065, "FASADE NORD — ALT 3 SYMMETRISK (Alt 1-nordende)", size=23, weight="800", fill="#0f172a")
-    d.text(560, -1032, "2,10 m nord-tilbygg (Bod/intern kjellernedgang + Vindfang) • Høyt kryssgavl-tak (-50 cm) • 4,30 m skiferplatting NV", size=12, weight="600", fill="#ea580c")
+    d.text(560, -1065, "FASADE NORD — ALT 3 SYMMETRISK (uten nord-tilbygg)", size=23, weight="800", fill="#0f172a")
+    d.text(560, -1032, "Arkitektens åpne inngangsportico (3,0 × 2,0 m) • Lavt 12° tak over kjellertrapp (som Alt 2) • Høyt kryssgavl-tak (-50 cm)", size=12, weight="600", fill="#ea580c")
 
 
 def main():
@@ -335,7 +371,7 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="135" fill="#0f172a"/>',
         f'<rect x="0" y="129" width="{W}" height="6" fill="#1d4ed8"/>',
         f'<text x="60" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — Alle 4 fasader: ALTERNATIV 3 SYMMETRISK (4,30 | 6,00 | 4,30 m = 14,60 m)")}</text>',
-        f'<text x="60" y="102" font-size="22" font-weight="500" fill="#cbd5e1">{esc("Alt 1-nordende (2,10 m nord m/ intern kjellernedgang/utebod + vaskerom i 1. etg NV) • 6,00 m kryssgavl (-50 cm, 37,2°) • +2,94 m syd")}</text>',
+        f'<text x="60" y="102" font-size="22" font-weight="500" fill="#cbd5e1">{esc("Uten nord-tilbygg • Arkitektens inngangsparti (3,0×2,0 m portico) + 12° tak over kjellertrapp nord • 6,00 m kryssgavl (-50 cm, verandadør vest)")}</text>',
     ]
     d1 = ElevDraw(ox=265, oy=935, scale=0.62); draw_west_alt3_sym(d1); svg.extend(d1.els)
     d2 = ElevDraw(ox=1565, oy=935, scale=0.62); draw_east_alt3_sym(d2); svg.extend(d2.els)
