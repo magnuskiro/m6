@@ -92,6 +92,7 @@ Eksisterende vest-utbygg (`2,28 × 4,07 m`) **rives helt** for enkel tilgang til
   * [Alle 4 fasader — Alternativ 2 (`5,02×2,80 m` vest, parallelt `32,7°` tak, `2,50 m` nord-tilbygg, flyttet `12°` øst-kjellertrapp, glassrekkverk)](../assets/images/drawings/fasader_alt2_alle4.png)
   * [Alle 4 fasader — Alternativ 3 Symmetrisk (`4,30 | 5,40 | 4,30 m = 14,00 m`, urørt `4,30 m` norddel, `5,40×2,80 m` kryssgavl `45,8°` likt hovedmøne, 3 takvinduer øst, `2,30 m` portal, `+55 cm` kilrenne sør & `+29 cm` møne)](../assets/images/drawings/fasader_alt3_alle4.png)
   * [3D-takplan & pipeklaring (`20°` saltak vs `10°` pulttak)](../assets/images/drawings/fasader_alt1_takalternativer.png)
+  * [Takskisse 1:1 — Alternativ 2 (`11,66 m`, 0 m sydutvidelse): `-50 cm` mønetest vs. 100 % sentrerte standardløsninger (`32,7°` `4,40 m` & `25°/20°` `5,00 m`)](../assets/images/drawings/takskisse_alt2_pipeklaring.png)
 * **Matematisk eksakte 3D-perspektiver (null AI-forvrengning):**
   * [Alternativ 3 Symmetrisk — Eksakt 3D NORD-VEST + Nærbilde herskapelig `2,30 × 2,10 m` inngangsportal (`4,30 | 5,40 | 4,30 m = 14,00 m`, `45,8°` likt hovedmøne)](../assets/images/drawings/perspektiv_3d_alt3_nordvest_eksakt.png)
   * [Alternativ 3 Symmetrisk — Eksakt 3D Sør-Vest & Nord-Øst + Takplan/Pipeklaring (`14,00 m`, `45,8°` likt hovedmøne, `+55 cm` kilrenne sør, 3 takvinduer øst)](../assets/images/drawings/perspektiv_3d_alt3_eksakt.png)
