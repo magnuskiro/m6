@@ -274,11 +274,10 @@ def build_alt3_nw_scene(cam: Camera3D, closeup: bool = False):
     # STATELY GRAND ENTRY DOOR (156 x 210 cm w/ symmetric sidelights & 2 lanterns) ON MAIN NORTH WALL inside portal!
     add_stately_north_door(sc, TOTAL_L, x_center=336.0, z1=40.0, z2=250.0, layer=8)
 
-    # WEST WALL OF ENCLOSED GARDEROBE/VINDFANG (X = 451, facing into portal) with sleek narrow window
+    # WEST WALL OF ENCLOSED NORTH EXTENSION (X = 451, facing into portal) — clean solid siding (no west window!)
     sc.add_poly([(nx_enc, TOTAL_L, 40), (nx_enc, ny_n, 40), (nx_enc, ny_n, nz_eaves), (nx_enc, TOTAL_L, nz_eaves)],
                 "#f8fafc", stroke="#1e293b", sw=1.7, layer=8)
     sc.add_siding_west(nx_enc, TOTAL_L, ny_n, 40, nz_eaves, layer=8)
-    sc.add_kors_window_west(nx_enc, TOTAL_L + 78, TOTAL_L + 140, 108, 238, single=True, layer=8)
 
     # NORTH WALL OF ENCLOSED GARDEROBE/VINDFANG + BOD/KJELLER (X = 451..866)
     sc.add_poly([(nx_enc, ny_n, 40), (nx_e, ny_n, 40), (nx_e, ny_n, nz_eaves), (nx_enc, ny_n, nz_eaves)],

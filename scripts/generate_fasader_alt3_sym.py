@@ -50,10 +50,8 @@ def draw_west_alt3_sym(d: ElevDraw):
     # with front corner column, steps up from west/north, and the main entry door tucked on the MAIN NORTH WALL under roof!
     d.rect(-ND, -290, ND, 290, fill="#f1f5f9", stroke="#334155", sw=2)
     d.siding(-ND, -290, ND, 250)
-    # Recessed shaded portico depth indicator
+    # Recessed shaded portico depth indicator (clean blank west wall on north extension — no west window!)
     d.rect(-ND + 18, -285, ND - 18, 245, fill="#cbd5e1", opacity=0.22)
-    # Small side window / glazed accent on inner Vindfang west wall (just like render_4hjorner_nordvest.jpg!)
-    d.kors_win(-148, -238, 62, 130, single=True)
     # Porch slab + 2 entry steps on west side
     d.rect(-ND, -40, ND, 40, fill="#94a3b8", stroke="#334155", sw=1.5)
     d.rect(-155, -24, 140, 12, fill="#cbd5e1", stroke="#475569", sw=1.2)
