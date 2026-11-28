@@ -99,9 +99,13 @@ def draw_west_alt3_sym(d: ElevDraw):
     d.siding(WY1, -610, 600, 570)
     d.rect(WY1, -40, 600, 40, fill="#475569", stroke="#1e293b", sw=1.5)
 
-    # 3 crisp symmetrical kors-sprosse windows across 6,00 m cross-wing (1F & 2F) + centered WEST LOFT WINDOW!
+    # 6,00 m cross-wing openings:
+    # 1F: flanking kors-sprosse windows + CENTERED double French veranda door (flush w/ 2F center window!)
+    d.kors_win(WY1 + 60, -255, 140, 155, single=False)
+    d.french_door_kors(WY1 + 230, -255, 140, 215)
+    d.kors_win(WY1 + 400, -255, 140, 155, single=False)
+    # 2F: keep all 3 crisp symmetrical kors-sprosse windows!
     for wx in [WY1 + 60, WY1 + 230, WY1 + 400]:
-        d.kors_win(wx, -255, 140, 155, single=False)
         d.kors_win(wx, -530, 140, 150, single=False)
 
     # Tall 37,2° gable triangle (peak at -838 = -50 cm below main ridge -888!)
@@ -111,7 +115,8 @@ def draw_west_alt3_sym(d: ElevDraw):
         hw = 325 * (1.0 - frac) - 10
         if hw > 20:
             d.line(WMID - hw, sy, WMID + hw, sy, stroke="#e2e8f0", sw=0.9)
-    d.kors_win(WMID - 58, -748, 116, 115, single=False)
+    # Smaller, well-proportioned west loft gable window (90 x 94 cm) centered in 6,00 m gable
+    d.kors_win(WMID - 45, -734, 90, 94, single=False)
     d.poly([(WY1 - 36, -584), (WMID, -854), (WY2 + 36, -584), (WY2 + 20, -574), (WMID, -832), (WY1 - 20, -574)], fill="#1e293b", stroke="#0f172a", sw=2)
 
     # -50 cm ridge-step callout cleanly in open sky on right
@@ -122,15 +127,17 @@ def draw_west_alt3_sym(d: ElevDraw):
     d.line(TOTAL_L + 66, -838, TOTAL_L + 84, -838, stroke="#1d4ed8", sw=1.8)
     d.text(TOTAL_L + 94, -858, "-50 cm", size=13, weight="700", fill="#1d4ed8", anchor="start")
 
-    # Mirrored slate terraces on ground line (4,30 m NV slate patio + 4,30 m SW wrap-around slate terrace!)
+    # Mirrored slate terraces on ground line + neat slate entry step under west veranda door
     d.rect(0, -20, FLANK, 20, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
     d.text(FLANK / 2, -5, "Skiferplatting NV (4,30 m til nordvegg)", size=10, weight="700", fill="#ffffff")
+    d.rect(WY1 + 215, -20, 170, 20, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
+    d.text(WMID, -5, "Skifertrinn", size=9, weight="700", fill="#ffffff")
     d.rect(WY2, -22, FLANK + 100, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
     d.text(WY2 + FLANK / 2, -6, "Skiferterrasse SV/sør (4,30 m + 4,0 m sør)", size=10, weight="700", fill="#ffffff")
 
     d.dim_h(-ND, 0, 70, "2,10 m", color="#ea580c", bold=True)
     d.dim_h(0, WY1, 70, "4,30 m (nord)", color="#1d4ed8", bold=True)
-    d.dim_h(WY1, WY2, 70, "6,00 m (tverrfløy • 37,2° • loftsvindu)", color="#0f172a", bold=True)
+    d.dim_h(WY1, WY2, 70, "6,00 m (verandadør 1.etg • 90×94 loft)", color="#0f172a", bold=True)
     d.dim_h(WY2, TOTAL_L, 70, "4,30 m (speilet syd!)", color="#1d4ed8", bold=True)
     d.dim_h(0, TOTAL_L, 120, "14,60 m hovedlengde (+2,94 m syd-forlengelse • 2,10 m Alt 1 nord-tilbygg)", color="#ea580c", bold=True)
     d.dim_v(-265, -888, 0, "8,9 m møne", bold=True, dx=-20)
