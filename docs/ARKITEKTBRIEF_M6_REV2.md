@@ -98,7 +98,7 @@ Eksisterende vest-utbygg (`2,28 × 4,07 m`) **rives helt** for enkel tilgang til
   * [Sydbalkong-sammenligning — `3,20×1,60 m` utkraget vs. `3,80×2,15 m` på 2 slanke søyler](../assets/images/drawings/perspektiv_3d_balkong_sammenligning.png)
 * **Fotorealistiske 3D-renders (komplett 4-hjørners serie for begge alternativer — ekte 4-ruts `+` kors-sprosser, moderne `3,80 × 2,15 m` sydbalkong, fluktende østvegg & nord-trappevinduer):**
   * **Alternativ 2 (Catrine — `2,80 × 5,02 m` vest, parallelt `32,7°` saltak, `2,50 m` nord, `12°` øst-kjellertrapp):** [Sørvest](../assets/images/drawings/render_alt2_sorvest.jpg) · [Nordvest](../assets/images/drawings/render_alt2_nordvest.jpg) · [Nordøst](../assets/images/drawings/render_alt2_nordost.jpg) · [Sørøst](../assets/images/drawings/render_alt2_sorost.jpg)
-  * **Alternativ 1 (`3,30 × 5,20 m` vest, `20°` saltak, `2,10 m` nord m/ østdør, nord-verandadør):** [Sørvest](../assets/images/drawings/render_4hjorner_sorvest.jpg) · [Nordvest](../assets/images/drawings/render_4hjorner_nordvest.jpg) · [Nordøst](../assets/images/drawings/render_4hjorner_nordost.jpg) · [Sørøst](../assets/images/drawings/render_4hjorner_sorost.jpg)
+  * **Alternativ 1 (`3,30 × 5,20 m` vest, `20°` saltak, `2,10 m` nord m/ østdør, nord-verandadør, hvitt balkongrekkverk):** [Sørvest (hvit)](../assets/images/drawings/render_4hjorner_sorvest.jpg) · [Sørvest (mørkeblå fargestudie)](../assets/images/drawings/render_4hjorner_sorvest_morkbla.jpg) · [Nordvest](../assets/images/drawings/render_4hjorner_nordvest.jpg) · [Nordøst](../assets/images/drawings/render_4hjorner_nordost.jpg) · [Sørøst](../assets/images/drawings/render_4hjorner_sorost.jpg)
 
 ---
 
