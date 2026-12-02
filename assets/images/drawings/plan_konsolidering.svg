@@ -347,22 +347,22 @@
 <rect x="518.0" y="1006.0" width="198.0" height="36.0" fill="#334155" stroke="#0f172a" stroke-width="2" rx="3"/>
 <line x1="543.0" y1="1016.0" x2="691.0" y2="1016.0" stroke="#38bdf8" stroke-width="4"/>
 <text x="617.0" y="1038.0" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">TV-VEGG</text>
-<rect x="212.0" y="1078.0" width="82.0" height="162.0" fill="#ffffff" stroke="#475569" stroke-width="2.0" rx="6"/>
-<rect x="212.0" y="1078.0" width="22.0" height="162.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4" rx="3"/>
-<line x1="234.0" y1="1159.0" x2="294.0" y2="1159.0" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="264.0" y="1120.0" font-size="9.8" font-weight="700" fill="#475569" text-anchor="middle" transform="rotate(-90 264.0 1120.0)">2-seter</text>
-<rect x="228.0" y="1270.0" width="214.0" height="82.0" fill="#ffffff" stroke="#475569" stroke-width="2.0" rx="6"/>
-<rect x="228.0" y="1330.0" width="214.0" height="22.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4" rx="3"/>
-<line x1="299.0" y1="1270.0" x2="299.0" y2="1330.0" stroke="#cbd5e1" stroke-width="1.2"/>
-<line x1="370.0" y1="1270.0" x2="370.0" y2="1330.0" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="335.0" y="1305.0" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">3-seter</text>
-<rect x="576.0" y="1076.0" width="72.0" height="72.0" fill="#ffffff" stroke="#475569" stroke-width="1.8" rx="8"/>
-<rect x="630.0" y="1076.0" width="18.0" height="72.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" rx="4"/>
-<text x="604.0" y="1115.0" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">Stol</text>
-<rect x="576.0" y="1172.0" width="72.0" height="72.0" fill="#ffffff" stroke="#475569" stroke-width="1.8" rx="8"/>
-<rect x="630.0" y="1172.0" width="18.0" height="72.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" rx="4"/>
-<text x="604.0" y="1211.0" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">Stol</text>
-<rect x="338.0" y="1142.0" width="130.0" height="70.0" fill="#ffffff" stroke="#0369a1" stroke-width="1.8" rx="8"/>
+<rect x="212.0" y="1042.0" width="82.0" height="214.0" fill="#ffffff" stroke="#475569" stroke-width="2.0" rx="6"/>
+<rect x="212.0" y="1042.0" width="22.0" height="214.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4" rx="3"/>
+<line x1="234.0" y1="1113.0" x2="294.0" y2="1113.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="234.0" y1="1185.0" x2="294.0" y2="1185.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="264.0" y="1149.0" font-size="10" font-weight="700" fill="#475569" text-anchor="middle" transform="rotate(-90 264.0 1149.0)">3-seter</text>
+<rect x="278.0" y="1270.0" width="162.0" height="82.0" fill="#ffffff" stroke="#475569" stroke-width="2.0" rx="6"/>
+<rect x="278.0" y="1330.0" width="162.0" height="22.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4" rx="3"/>
+<line x1="359.0" y1="1270.0" x2="359.0" y2="1330.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="359.0" y="1305.0" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">2-seter</text>
+<rect x="382.0" y="1034.0" width="72.0" height="72.0" fill="#ffffff" stroke="#475569" stroke-width="1.8" rx="8"/>
+<rect x="382.0" y="1034.0" width="72.0" height="18.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" rx="4"/>
+<text x="418.0" y="1082.0" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">Stol</text>
+<rect x="536.0" y="1130.0" width="72.0" height="72.0" fill="#ffffff" stroke="#475569" stroke-width="1.8" rx="8"/>
+<rect x="590.0" y="1130.0" width="18.0" height="72.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3" rx="4"/>
+<text x="564.0" y="1169.0" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">Stol</text>
+<rect x="350.0" y="1146.0" width="130.0" height="70.0" fill="#ffffff" stroke="#0369a1" stroke-width="1.8" rx="8"/>
 <rect x="464.0" y="1262.0" width="95.0" height="92.0" fill="#ef4444" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.09"/>
 <text x="512.0" y="1305.0" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">100 cm</text>
 <text x="512.0" y="1319.0" font-size="9.5" font-weight="600" fill="#dc2626" text-anchor="middle">brannsone</text>
@@ -450,7 +450,7 @@
 <line x1="120.0" y1="1178.5" x2="683.5" y2="1178.5" stroke="#0284c7" stroke-width="2.3" stroke-dasharray="12,6" opacity="0.88"/>
 <line x1="420.0" y1="915.0" x2="683.5" y2="1178.5" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="8,5" opacity="0.88"/>
 <line x1="420.0" y1="1442.0" x2="683.5" y2="1178.5" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="8,5" opacity="0.88"/>
-<text x="522.0" y="1170.5" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">Tverrfløy-møne 32,7°</text>
+<text x="672.0" y="1170.5" font-size="9.0" font-weight="800" fill="#0369a1" text-anchor="middle">Tverrfløy-møne 32,7°</text>
 <text x="625.0" y="1236.0" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">Grad-/kilrenne (+33 cm klar av pipe!)</text>
 <text x="1232.0" y="1810.0" font-size="9.8" font-weight="800" fill="#0369a1" text-anchor="middle">Blå stiplet = tak 32,7° inkl. 0,60 m utstikk</text>
 <rect x="674.0" y="320.0" width="330.0" height="240.0" fill="none" stroke="#0284c7" stroke-width="1.9" stroke-dasharray="10,5" opacity="0.82"/>
@@ -469,8 +469,8 @@
 <text x="1196.0" y="788.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">9,7 m²</text>
 <text x="1118.0" y="1164.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Sov / Kontor</text>
 <text x="1118.0" y="1188.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">12,8 m²</text>
-<text x="412.0" y="1074.0" font-size="15.5" font-weight="800" fill="#059669" text-anchor="middle">STUE ~25,4 m²</text>
-<text x="412.0" y="1092.0" font-size="9.4" font-weight="600" fill="#047857" text-anchor="middle">(2-seter vest + 3-seter + 2 løse stoler)</text>
+<text x="634.0" y="1072.0" font-size="14.5" font-weight="800" fill="#059669" text-anchor="middle">STUE ~25,4 m²</text>
+<text x="634.0" y="1089.0" font-size="9.0" font-weight="600" fill="#047857" text-anchor="middle">(3-seter vest + 2-seter sør + 2 stoler)</text>
 <text x="705.0" y="1428.0" font-size="16" font-weight="800" fill="#854d0e" text-anchor="middle">SPISESTUE ~14,0 m²</text>
 <text x="1122.0" y="1402.0" font-size="14" font-weight="800" fill="#854d0e" text-anchor="middle">HERSKAPELIG KJØKKEN ~16,8 m²</text>
 <line x1="480.0" y1="248.0" x2="1346.0" y2="248.0" stroke="#334155" stroke-width="2"/>
