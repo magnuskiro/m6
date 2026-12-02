@@ -353,22 +353,21 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     pb.stairs_u(27, 27, 212, 212, floor=1)
 
-    # BUILT-IN GARDEROBE / VASK / SKO (3,7 m² — 2,25 × 1,64 m south of stair, flush w/ kept Y=435!)
-    # Combo washer/dryer + utility sink on north wall (right below 2.etg Bod/Vask!)
-    pb.rect(28, 266, 60, 60, fill="#ffffff", stroke="#334155", sw=1.6, rx=4)
-    pb.text(58, 294, "Kombi", size=9.5, weight="800", fill="#0369a1")
-    pb.text(58, 307, "V/T", size=9.5, weight="800", fill="#0369a1")
-    pb.rect(90, 266, 56, 56, fill="#ffffff", stroke="#475569", sw=1.5, rx=3)
-    pb.rect(98, 274, 40, 38, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=4)
-    pb.text(118, 296, "Kum", size=8.5, weight="700", fill="#0369a1")
-    pb.wardrobe(148, 266, 96, 52, "Skap")
-    # 1,9 m Sko + Sittebenk + Yttertøy along kept Y=435 south wall (away from Sov/Bad!)
-    pb.wardrobe(28, 380, 192, 46, "Sko + Benk + Jakker 1,9 m")
-    # Explicit dimension lines inside Garderobe / Vask / Sko (2,25 × 1,64 m = 3,7 m²)
-    pb.line(26, 349, 244, 349, stroke="#047857", sw=1.2)
-    pb.line(26, 343, 26, 355, stroke="#047857", sw=1.2)
-    pb.line(244, 343, 244, 355, stroke="#047857", sw=1.2)
-    pb.text(135, 343, "2,25 × 1,64 m = 3,7 m²", size=10, weight="800", fill="#047857")
+    # REN, LUFTIG WALK-IN GARDEROBE (3,7 m² — 2,25 × 1,64 m! Alternativ A: >1,0 m fritt gulv, ingen vaskemaskin-kræsj!)
+    # Sørvegg (Y=368..426, 58 cm dyp): full 2,1 m plassbygd garderobe (yttertøy & sko)
+    pb.wardrobe(28, 368, 208, 58, "Garderobeskap 2,1 m")
+    # Vestvegg under vinduet (X=28..72, 44 cm dyp): sittebenk m/ skoskuff i dagslys
+    pb.rect(28, 268, 44, 96, fill="#ffffff", stroke="#475569", sw=1.5, rx=3)
+    pb.text(50, 316, "Sittebenk", size=8.5, weight="700", fill="#475569", rotate=-90)
+    # Nordvegg (grunn 20 cm knaggrekke / skohylle -> over 1,0 m fritt gulv for barnevogn/bager/påkleing!)
+    pb.rect(76, 266, 160, 20, fill="#f8fafc", stroke="#64748b", sw=1.2, rx=2)
+    pb.text(156, 279, "Knagger / grunne skohyller", size=7.8, weight="700", fill="#64748b")
+    # Explicit dimension line in the spacious open floor (1,74 × 1,04 m open!)
+    pb.line(76, 336, 240, 336, stroke="#047857", sw=1.1)
+    pb.line(76, 331, 76, 341, stroke="#047857", sw=1.1)
+    pb.line(240, 331, 240, 341, stroke="#047857", sw=1.1)
+    pb.text(158, 331, "2,25 × 1,64 m = 3,7 m²", size=9.4, weight="800", fill="#047857")
+    pb.text(158, 349, "(>1,0 m fritt gulv)", size=8.2, weight="700", fill="#047857")
 
     # Benk / Skap BACK under compact WC (Y=150..186 -> STILL 129 cm >= 120 cm passage to Sov/Bad!)
     pb.wardrobe(478, 150, 116, 36, "Benk / Skap")
@@ -397,9 +396,13 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.line(838, 288, 738, 388, stroke="#60a5fa", sw=1.2)
     pb.text(788, 338, "Trinnfri dusj", size=9.5, weight="800", fill="#0369a1")
     pb.text(788, 351, "100×100", size=8.5, weight="700", fill="#0284c7")
-    pb.wardrobe(612, 118, 40, 140, "Høyskap 1,4 m")
-    draw_circle(pb, 708, 200, 68, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text(708, 154, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
+    # Integrert Kombi V/T (60×60 på våtvegg v/ sluk!) + 80 cm Høyskap -> 118 cm arbeidsplass foran vaskemaskin!
+    pb.rect(612, 112, 60, 60, fill="#ffffff", stroke="#334155", sw=1.6, rx=4)
+    pb.text(642, 139, "Kombi", size=9.2, weight="800", fill="#0369a1")
+    pb.text(642, 152, "V/T", size=9.2, weight="800", fill="#0369a1")
+    pb.wardrobe(612, 176, 40, 80, "Skap")
+    draw_circle(pb, 720, 246, 68, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text(720, 200, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
 
     # EXPANDED SOV / KONTOR (12,8 m² — keeps Y=725 AND existing L-corner (427..470, 435) + (470, 315..435)!):
     # 2,7 m wardrobe west + 180×200 bed against SOUTH wall + 2× nightstands + 116×54 desk against BAD wall w/ >2,10 m behind chair!
@@ -532,14 +535,14 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # 9. ROOM LABELS
     # =========================================================================
     pb.room_label(94, 134, "Trapp", "4,8 m²")
-    pb.text(135, 368, "Garderobe / Vask / Sko", size=11, weight="800", fill="#0f172a")
+    pb.text(158, 312, "Walk-in Garderobe", size=11, weight="800", fill="#0f172a")
     pb.text(350, 68, "FELLES SLUSE", size=11, weight="800", fill="#c2410c")
     pb.text(350, 83, "2,3 m² (1F + 2F)", size=9.2, weight="700", fill="#9a3412")
     pb.room_label(342, 346, "Privat Hall", "9,6 m²")
     pb.text(510, 78, "WC", size=12, weight="800", fill="#0f172a")
     pb.text(510, 93, "1,4 m²", size=10, weight="700", fill="#475569")
     pb.text(510, 106, "(dør i sluse)", size=8.0, weight="600", fill="#64748b")
-    pb.room_label(708, 210, "Bad 1.etg", "8,6 m²")
+    pb.room_label(720, 254, "Bad 1.etg", "8,6 m²")
     pb.room_label(638, 608, "Sov / Kontor", "12,8 m²")
     pb.text(-68, 514, "STUE ~25,4 m²", size=15.5, weight="800", fill="#059669")
     pb.text(-68, 532, "(2-seter vest + 3-seter + 2 løse stoler)", size=9.4, weight="600", fill="#047857")
@@ -789,8 +792,8 @@ def write_floor1_only():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="140" fill="#0f172a"/>',
         f'<rect x="0" y="134" width="{W}" height="6" fill="#059669"/>',
-        f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 14): 1. ETASJE")}</text>',
-        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("4 matchende østvinduer (1F=2F) • 2-seter vest + 3-seter + 2 løse stoler • Herskapelig kjøkken • 1,4 m² WC + Benk/Skap (>=120 cm)")}</text>',
+        f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 15): 1. ETASJE")}</text>',
+        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Ren Walk-in Garderobe (3,7 m² • >1,0 m fritt gulv) + integrert Kombi V/T i Bad 1.etg • 4 matchende østvinduer • Herskapelig kjøkken")}</text>',
         f'<g transform="translate({W - 115}, 70)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
@@ -872,12 +875,12 @@ def write_combined_sheet():
         f'<rect x="0" y="0" width="{W}" height="142" fill="#0f172a"/>',
         f'<rect x="0" y="136" width="{W}" height="6" fill="#059669"/>',
         f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (1. + 2. ETASJE): KOMPLETT PLANLØSNING")}</text>',
-        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("1.etg (Utkast 14) + 2.etg (Utkast 12): 4 matchende østvinduer 1F=2F • 2-seter vest + 2 løse stoler • Herskapelig kjøkken • Eksist. X=4,70 & Y=4,35")}</text>',
+        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("1.etg (Utkast 15) + 2.etg (Utkast 12): Ren 3,7 m² Walk-in Garderobe + Kombi V/T i Bad • 4 matchende østvinduer 1F=2F • Herskapelig kjøkken")}</text>',
         f'<g transform="translate({W - 115}, 71)">'
         '<circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-24 10,14 0,6 -10,14" fill="#ffffff"/>'
         '<text x="0" y="29" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="860" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Utkast 14) — 4 matchende østvinduer • 2-seter vest + løse stoler • Herskapelig kjøkken</text>',
+        f'<text x="860" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Utkast 15) — Walk-in Garderobe + Kombi V/T i Bad • 4 østvinduer • Herskapelig kjøkken</text>',
         f'<text x="2550" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (Utkast 12) — 4 matchende østvinduer • Eksist. X=4,70 &amp; Y=4,35 • Blå taklinjer</text>',
         f'<line x1="1685" y1="168" x2="1685" y2="{H - 135}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
