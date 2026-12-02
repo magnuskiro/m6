@@ -295,23 +295,28 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.text(610, 986, "Kjøkkenøy", size=14, weight="700", fill="#334155")
     pb.text(610, 1004, "2,0 × 1,0 m", size=11, weight="600", fill="#64748b")
 
-    # Stue & Spisestue furniture (open passage out centered west veranda door Y=517..649!)
-    pb.tv_bench(-55, 349, 190, 40)
-    pb.rect(-238, 408, 195, 78, fill="#ffffff", stroke="#475569", sw=2.0, rx=6)
-    pb.rect(-238, 408, 195, 20, fill="#e2e8f0", stroke="#64748b", sw=1.4, rx=3)
-    pb.coffee_table(-182, 498, 108, 48)
-    pb.armchair(-235, 695, 74, 74)
-    pb.armchair(-120, 700, 74, 74)
-    pb.armchair(16, 445, 74, 74)
-    pb.chimney_and_fireplace(135, 720, 95, 55, mode="west_insert")
+    # Stue & Spisestue furniture (fireplace on NORTH of chimney -> full 360° walk-around + spacious west sofa lounge!)
+    pb.tv_bench(-40, 349, 190, 40)
+    # 2 armchairs in NW lounge facing fireplace & sofa (keeping Y=517..649 wide open out west veranda door!)
+    pb.armchair(-232, 412, 76, 76)
+    pb.armchair(-132, 412, 76, 76)
+    pb.armchair(22, 448, 74, 74)
+    # Spacious 3-seater sofa along south wing facing TV (north) & fireplace (east), with 145 cm walk-around west of chimney!
+    pb.rect(-232, 696, 215, 82, fill="#ffffff", stroke="#475569", sw=2.0, rx=6)
+    pb.rect(-232, 756, 215, 22, fill="#e2e8f0", stroke="#64748b", sw=1.4, rx=3)
+    pb.coffee_table(-182, 626, 112, 52)
+    pb.chimney_and_fireplace(135, 720, 95, 55, mode="north_insert")
     pb.dining_table(195, 955, 210, 92, seats=8)
 
     # Exact 3D parallel 32,7° RIDGE & SOUTH VALLEY overlay (+33 cm plan / +25 cm 3D clear NORTH of chimney!)
     pb.line(-wd, WMID, X_STOP, WMID, stroke="#059669", sw=2.2, dash="8,5", opacity=0.75)
     pb.line(0, wy1, X_STOP, WMID, stroke="#0284c7", sw=1.8, dash="6,6", opacity=0.6)
     pb.line(0, wy2, X_STOP, WMID, stroke="#0284c7", sw=2.0, dash="6,6", opacity=0.75)
-    pb.text(145, 574, "Møne 32,7° (-1,25 m)", size=11, weight="800", fill="#047857")
-    pb.text(135, 682, "Kilrenne +33 cm plan (+25 cm 3D) klar!", size=10.5, weight="800", fill="#0284c7")
+    pb.text(72, 570, "Møne 32,7° (-1,25 m)", size=10.5, weight="800", fill="#047857")
+    pb.text(165, 835, "Kilrenne +33 cm plan (+25 cm 3D) klar!", size=10, weight="800", fill="#0284c7")
+    # Walk-around flow callout west of chimney
+    pb.text(74, 756, "135 cm fri", size=9.5, weight="700", fill="#047857")
+    pb.text(74, 770, "rundgang", size=9.5, weight="700", fill="#047857")
 
     # Room labels
     pb.room_label(106, 142, "Trapp", "4,8 m²")
@@ -321,8 +326,8 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.room_label(695, 224, "Bad", "8,7 m²")
     pb.room_label(648, 490, "Sov / Kontor", "13,5 m²")
     pb.room_label(610, 848, "Kjøkken", "14,5 m²")
-    pb.text(-115, 608, "STUE ~23,3 m²", size=19, weight="800", fill="#059669")
-    pb.text(-115, 628, "(netto ekskl. bokhylle + gang)", size=11.5, weight="700", fill="#047857")
+    pb.text(-115, 540, "STUE ~23,3 m²", size=19, weight="800", fill="#059669")
+    pb.text(-115, 560, "(netto ekskl. bokhylle + gang)", size=11.5, weight="700", fill="#047857")
     pb.text(225, 885, "SPISESTUE ~12,8 m²", size=17, weight="800", fill="#854d0e")
 
     # Dimensions
@@ -436,7 +441,7 @@ def build_alt2_floor2(pb: PlanBuilder):
     pb.coffee_table(-122, 540, 110, 66)
     pb.armchair(18, 445, 74, 74)
     pb.dining_table(205, 955, 195, 88, seats=6)
-    pb.chimney_and_fireplace(135, 720, 95, 55, mode="west_stove")
+    pb.chimney_and_fireplace(135, 720, 95, 55, mode="north_stove")
 
     # Labels
     pb.room_label(103, 142, "Trapp", "4,8 m²")
