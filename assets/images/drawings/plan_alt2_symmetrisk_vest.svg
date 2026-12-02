@@ -49,9 +49,26 @@
 <rect x="706.0" y="355.0" width="230.0" height="250.0" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="10,6" opacity="0.92"/>
 <rect x="718.0" y="290.0" width="206.0" height="65.0" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
 <line x1="718.0" y1="322.0" x2="924.0" y2="322.0" stroke="#475569" stroke-width="1.4"/>
-<rect x="345.0" y="400.0" width="361.0" height="130.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="8,6" opacity="0.65"/>
-<text x="525.0" y="461.0" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">Forberedt trinnfri</text>
-<text x="525.0" y="477.0" font-size="10.5" font-weight="600" fill="#0369a1" text-anchor="middle">rampe / fast dekke 1:15</text>
+<polygon points="706.0,520.0 165.0,520.0 165.0,410.0 270.0,410.0 270.0,305.0 380.0,305.0 380.0,410.0 706.0,410.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="miter" opacity="0.72"/>
+<line x1="205.0" y1="410.0" x2="205.0" y2="520.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="265.0" y1="410.0" x2="265.0" y2="520.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="325.0" y1="410.0" x2="325.0" y2="520.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="385.0" y1="410.0" x2="385.0" y2="520.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="445.0" y1="410.0" x2="445.0" y2="520.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="505.0" y1="410.0" x2="505.0" y2="520.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="565.0" y1="410.0" x2="565.0" y2="520.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="625.0" y1="410.0" x2="625.0" y2="520.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="270.0" y1="330.0" x2="380.0" y2="330.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="270.0" y1="365.0" x2="380.0" y2="365.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="270.0" y1="400.0" x2="380.0" y2="400.0" stroke="#7dd3fc" stroke-width="1.0" opacity="0.7"/>
+<line x1="670.0" y1="465.0" x2="183.0" y2="465.0" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" opacity="0.85"/>
+<polygon points="171.0,465.0 187.0,458.0 187.0,472.0" fill="#0369a1" stroke="none" stroke-width="2" stroke-linejoin="miter"/>
+<line x1="325.0" y1="465.0" x2="325.0" y2="321.0" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="6,4" opacity="0.85"/>
+<polygon points="325.0,309.0 318.0,325.0 332.0,325.0" fill="#0369a1" stroke="none" stroke-width="2" stroke-linejoin="miter"/>
+<text x="527.0" y="453.0" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">Belagt trinnfri sti vestover</text>
+<text x="527.0" y="481.0" font-size="9.5" font-weight="600" fill="#0369a1" text-anchor="middle">(følger naturlig terreng V → Ø)</text>
+<text x="325.0" y="295.0" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Nordover ned til innkjøring (slak helling)</text>
+<text x="237.0" y="539.0" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">← Vestover til Trollheggveien (postkasse &amp; søppel)</text>
 <circle cx="821.0" cy="470.0" r="75" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="7,5" opacity="0.75"/>
 <text x="821.0" y="474.0" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">Ø 1,50 m snusirkel</text>
 <rect x="706.0" y="355.0" width="18.0" height="18.0" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
@@ -611,5 +628,5 @@
 <rect x="60" y="2198" width="3160" height="92" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
 <text x="95" y="2236" font-size="18.5" font-weight="800" fill="#0f172a">Alt 2 Panel 3 + Livsløpsstandard 1.etg:</text>
 <text x="545" y="2236" font-size="17.5" font-weight="600" fill="#1e293b">• 100 % sentrert 11,66 m (0 m syd)  • M10 (≥90 cm) dører i 1.etg  • Terskelfri / HC-terskel ≤2,5 cm  • Ø 1,50 m snusirkel i portal &amp; bad  • Trinnfri dusj</text>
-<text x="95" y="2272" font-size="16.5" font-weight="600" fill="#047857">• Parallelt 32,7° saltak (+40 cm 3D klar av pipe!)  • 12 mm rupanel + 12 mm fibergips (fullt spikerslag)  • Forberedt 1:15 adkomst &amp; terrasse i plan  • 3 takvinduer øst</text>
+<text x="95" y="2272" font-size="16.5" font-weight="600" fill="#047857">• Parallelt 32,7° saltak (+40 cm 3D klar av pipe!)  • 12 mm rupanel + 12 mm fibergips (fullt spikerslag)  • Belagt trinnfri sti V → innkjøring + Trollheggveien (post/søppel)  • 3 takvinduer øst</text>
 </svg>

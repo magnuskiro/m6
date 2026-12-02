@@ -72,10 +72,28 @@ def draw_outer_shell_alt2(pb: PlanBuilder, north_ext: bool = True):
         pb.rect(221, -nd, 230, nd, fill="#f1f5f9", stroke="#64748b", sw=2, dash="10,6", opacity=0.92)
         pb.rect(233, -nd - 65, 206, 65, fill="#cbd5e1", stroke="#475569", sw=1.6)
         pb.line(233, -nd - 33, 439, -nd - 33, stroke="#475569", sw=1.4)
-        # Prepared gentle 1:15 step-free ramp / level path along NW approach to portal!
-        pb.rect(-140, -nd + 45, 361, 130, fill="#e0f2fe", stroke="#0284c7", sw=1.6, dash="8,6", opacity=0.65)
-        pb.text(40, -nd + 106, "Forberedt trinnfri", size=11, weight="700", fill="#0369a1")
-        pb.text(40, -nd + 122, "rampe / fast dekke 1:15", size=10.5, weight="600", fill="#0369a1")
+        # Paved step-free path WESTWARD from portal (natural W->E slope), forking NORTH down to driveway + WEST to Trollheggveien (mailbox & waste)!
+        # Main paved path west from portal (X=-320..221, Y=-195..-85 -> 1,10-1,20 m wide) + north sweep branch (X=-215..-105, Y=-305..-195)
+        sti_pts = [
+            (221, -85), (-320, -85), (-320, -195),
+            (-215, -195), (-215, -300), (-105, -300),
+            (-105, -195), (221, -195),
+        ]
+        pb.poly(sti_pts, fill="#e0f2fe", stroke="#0284c7", sw=1.8, opacity=0.72)
+        # Subtle paving joint lines
+        for gx in range(-280, 200, 60):
+            pb.line(gx, -195, gx, -85, stroke="#7dd3fc", sw=1.0, opacity=0.7)
+        for gy in range(-275, -200, 35):
+            pb.line(-215, gy, -105, gy, stroke="#7dd3fc", sw=1.0, opacity=0.7)
+        # Directional flow arrows (west to Trollheggveien & north down to driveway)
+        pb.line(185, -140, -302, -140, stroke="#0369a1", sw=1.8, dash="6,4", opacity=0.85)
+        pb.poly([(-314, -140), (-298, -147), (-298, -133)], fill="#0369a1", stroke="none")
+        pb.line(-160, -140, -160, -284, stroke="#0369a1", sw=1.8, dash="6,4", opacity=0.85)
+        pb.poly([(-160, -296), (-167, -280), (-153, -280)], fill="#0369a1", stroke="none")
+        pb.text(42, -152, "Belagt trinnfri sti vestover", size=11, weight="700", fill="#0369a1")
+        pb.text(42, -124, "(følger naturlig terreng V → Ø)", size=9.5, weight="600", fill="#0369a1")
+        pb.text(-160, -310, "Nordover ned til innkjøring (slak helling)", size=10, weight="700", fill="#0369a1")
+        pb.text(-248, -66, "← Vestover til Trollheggveien (postkasse & søppel)", size=10, weight="700", fill="#0369a1")
         # 1,50 m turning circle (Ø 150 cm) inside covered entry portal!
         px_c, py_c = pb.p(336, -135)
         pb.add(f'<circle cx="{px_c:.1f}" cy="{py_c:.1f}" r="75" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="7,5" opacity="0.75"/>')
@@ -471,7 +489,7 @@ def build_alt2_plan_sheet():
     svg.append(f'<rect x="60" y="{H - 122}" width="{W - 120}" height="92" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     svg.append(f'<text x="95" y="{H - 84}" font-size="18.5" font-weight="800" fill="#0f172a">{esc("Alt 2 Panel 3 + Livsløpsstandard 1.etg:")}</text>')
     svg.append(f'<text x="545" y="{H - 84}" font-size="17.5" font-weight="600" fill="#1e293b">{esc("• 100 % sentrert 11,66 m (0 m syd)  • M10 (≥90 cm) dører i 1.etg  • Terskelfri / HC-terskel ≤2,5 cm  • Ø 1,50 m snusirkel i portal & bad  • Trinnfri dusj")}</text>')
-    svg.append(f'<text x="95" y="{H - 48}" font-size="16.5" font-weight="600" fill="#047857">{esc("• Parallelt 32,7° saltak (+40 cm 3D klar av pipe!)  • 12 mm rupanel + 12 mm fibergips (fullt spikerslag)  • Forberedt 1:15 adkomst & terrasse i plan  • 3 takvinduer øst")}</text>')
+    svg.append(f'<text x="95" y="{H - 48}" font-size="16.5" font-weight="600" fill="#047857">{esc("• Parallelt 32,7° saltak (+40 cm 3D klar av pipe!)  • 12 mm rupanel + 12 mm fibergips (fullt spikerslag)  • Belagt trinnfri sti V → innkjøring + Trollheggveien (post/søppel)  • 3 takvinduer øst")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_alt2_symmetrisk_vest.svg")

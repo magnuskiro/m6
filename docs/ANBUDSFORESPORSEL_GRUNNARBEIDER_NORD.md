@@ -23,9 +23,9 @@ Eiendommen Myrteveien 6 gjennomgår en helhetlig totalrehabilitering. På nordsi
    - Dette tiltaket erstatter og formaliserer dagens eksisterende inngangsparti (vedlikehold).
    - Kjeller underbygges ned til kote **C+24,4** med komprimert pukksåle, støpt bunnplate, armerte betongvegger mot terreng (ca. 4,5 lm) og et vanntett, støpt betongdekke (solplatting over på kote ~C+26,8).
    - Den nye drensledningen og knotteplast/XPS føres rundt ytterveggene på dette nye kjellerrommet.
-5. **Ny gangvei / sti fra Trollheggveien til ny inngangsdør:**
-   - Etablering av ny gangsti (ca. 25 lm) fra vestre tomtegrense mot Trollheggveien, over hagearealet og frem til den nye inngangsdøren i 1. etg.
-   - Stien etableres i det øvre, naturlige terrengnivået på kote **~C+26,4**.
+5. **Ny belagt, trinnfri gangsti vestover fra inngangspartiet (forgrening til innkjøring & Trollheggveien):**
+   - Etablering av fast belagt sti vestover fra ny inngangsportal (`C+26,8`) der terrenget naturlig skrår fra vest mot øst.
+   - Stien forgrener seg vest for huset: **én gren svinger slakt nordover og ned på innkjøringen/tunet (`C+25,0`)** for trinnfri adkomst fra parkering/garasje, mens **hovedløpet fortsetter vestover (~25 lm på kote `~C+26,4`) helt til Trollheggveien** der postkasse og søppel er plassert.
 6. **Vannledning helt inn til teknisk rom i kjelleren (U.11):**
    - Eksisterende stikkledning fra Trollheggveien går inn langs 13,3 m-målelinjen med stoppekran ved tallet 13,3.
    - Ny **32 mm PE-vannledning** kobles på denne stoppekranen og føres nordover til det indre nordvest-hjørnet (NV-krok).
@@ -162,10 +162,11 @@ flowchart TD
 
 ---
 
-### Post 6: Ny Gangvei / Sti fra Trollheggveien (kote C+26,4)
-* **Trasé & Lengde:** Ca. 25 lm gangvei fra eiendomsgrensen mot Trollheggveien i vest, i slak bue over plenen mot øst, frem til den nye inngangsdøren i 1. etg.
-* **Høydenivå & Livsløpsadkomst:** Følger det øvre, naturlige hagenivået på kote **~C+26,4**, med slak, jevn stigning (**1:15–1:20**) opp de siste ca. 40 cm til inngangsplattingen på kote **C+26,8** slik at hovedinngangen har forberedt **trinnfri adkomst** (jf. `docs/SJEKKLISTE_ALDERSVENNLIG_BOLIG.md`).
-* **Oppbygging:** Avskraping av torv/gresslag (bredde ca. 1,2–1,5 m), utlegging av fiberduk N2, bærelag av komprimert pukk/knust fjell (0–32 mm / 10–15 cm), og topplag klargjort for fast, jevnt og sklisikkert dekke (skiferheller / belegningsstein uten snublekanter).
+### Post 6: Ny Belagt Gangvei / Trinnfri Sti (Inngangsparti ➔ Innkjøring & Trollheggveien)
+* **Trasé & Forgrening:** Fast belagt gangsti (bredde `1,2–1,5 m`) som går **vestover fra ny inngangsplatting (`C+26,8`)** langs det naturlige terrenget som skrår fra vest mot øst, og deler seg i to grener vest for huset:
+  1. **Gren nordover ned til innkjøringen:** Svinger nordover med jevn, slak helling (mål `1:15`–`1:20`) langs vestre skråning ned til tunet/innkjøringen (`C+25,0`) for fullverdig **trinnfri adkomst** mellom parkering/garasje og hovedinngang.
+  2. **Gren vestover til Trollheggveien (~25 lm):** Fortsetter i øvre, naturlig hagenivå (`~C+26,4`) i slak bue frem til eiendomsgrensen mot Trollheggveien der **postkasse og søppel** står.
+* **Oppbygging:** Avskraping av torv/gresslag (bredde ca. `1,2–1,5 m`), utlegging av fiberduk N2, bærelag av komprimert pukk/knust fjell (0–32 mm / 10–15 cm), og topplag klargjort for **fast, jevnt og sklisikkert dekke** (skiferheller / belegningsstein uten trinn eller snublekanter — jf. `docs/SJEKKLISTE_ALDERSVENNLIG_BOLIG.md`).
 
 ---
 
