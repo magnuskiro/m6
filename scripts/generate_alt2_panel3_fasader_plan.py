@@ -155,45 +155,45 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.text(924, 145, "Kjellertrapp (12° tak)", size=12, weight="700", fill="#047857", rotate=-90)
     pb.text(924, -42, "3 åpne", size=10, weight="700", fill="#475569")
 
-    # --- ZONE TINTS ---
+    # --- ZONE TINTS (ALIGNED TO EXISTING 1946 LOAD-BEARING WALLS: X=464, Y=423, Y=775!) ---
     # 4,15 x 2,50 m enclosed north extension = FULL 7,8 m² Vaskerom / Grovinngang right off Hall & Bad!
     pb.rect(481, -ni, 355, ni, fill="#ecfdf5", opacity=0.92)
-    pb.rect(556, 30, 280, 320, fill="#eff6ff", opacity=0.85)     # Bad 1. etg (8,7 m²)
-    pb.rect(464, 240, 92, 123, fill="#eff6ff", opacity=0.88)     # WC (1,2 m², shifted south)
-    pb.rect(464, 363, 372, 382, fill="#f0fdf4", opacity=0.72)    # Sov / Kontor (13,5 m²)
-    pb.rect(464, 745, 372, 391, fill="#fef3c7", opacity=0.58)    # Kjøkken (14,5 m²)
+    pb.rect(580, 30, 256, 393, fill="#eff6ff", opacity=0.85)     # Bad 1. etg (9,7 m² — rent rektangel på eksist. bærevegg Y=423!)
+    pb.rect(464, 288, 116, 135, fill="#eff6ff", opacity=0.88)    # WC (1,5 m² — 100 % i flukt m/ X=464, X=580 og Y=423!)
+    pb.rect(464, 423, 372, 352, fill="#f0fdf4", opacity=0.72)    # Sov / Kontor (12,4 m² — eksakt mellom bærevegg Y=423 & pipe Y=775!)
+    pb.rect(464, 775, 372, 361, fill="#fef3c7", opacity=0.58)    # Kjøkken (13,0 m²)
 
-    # Grand Hall (X=256..556 in Y=30..240, X=256..464 in Y=240..363) -> ~10,0 m²
-    pb.rect(256, 30, 300, 210, fill="#f8fafc", opacity=0.92)
-    pb.rect(256, 240, 208, 123, fill="#f8fafc", opacity=0.92)
+    # Grand Hall (X=256..580 in Y=30..288, X=256..464 in Y=288..423) -> ~11,2 m²
+    pb.rect(256, 30, 324, 258, fill="#f8fafc", opacity=0.92)
+    pb.rect(256, 288, 208, 135, fill="#f8fafc", opacity=0.92)
     pb.rect(30, 256, 220, 82, fill="#f1f5f9", opacity=0.90)      # Garderobe / Bod (1,8 m²)
 
     # Social zones: Stue (~23,3 m² net, 4,78 x 2,80 m wing!) + Spisestue (~12,8 m²)
     pb.rect(-wd + 30, 344, (wd - 30) + 308, 401, fill="#fffbeb", opacity=0.85)
     pb.rect(-wd + 30, 745, (wd - 30) + 30, 47, fill="#fffbeb", opacity=0.85)
-    pb.rect(308, 363, 120, 382, fill="#f1f5f9", opacity=0.92)
-    pb.line(308, 363, 308, 745, stroke="#94a3b8", sw=2.0, dash="6,6")
-    pb.text(368, 554, "Gangpassasje 120 cm", size=13, weight="700", fill="#64748b", rotate=-90)
+    pb.rect(308, 423, 120, 352, fill="#f1f5f9", opacity=0.92)
+    pb.line(308, 423, 308, 775, stroke="#94a3b8", sw=2.0, dash="6,6")
+    pb.text(368, 599, "Gangpassasje 120 cm", size=13, weight="700", fill="#64748b", rotate=-90)
     pb.rect(30, 745, 428, 391, fill="#fefce8", opacity=0.75)     # Spisestue (~12,8 m²)
     pb.rect(-wd + 34, 348, (wd - 34) + 130, 440, fill="none", stroke="#059669", sw=3.0, dash="12,8")
     pb.rect(134, 348, 170, 368, fill="none", stroke="#059669", sw=2.2, dash="8,6")
 
-    # --- INTERIOR WALLS ---
+    # --- INTERIOR WALLS (RYDDIG BÆREVEGGSGRID: X=464, X=580, Y=423, Y=775 — NULL HAKK!) ---
     pb.wall_h(451, 836, 15, 30, fill="#334155")
     pb.wall_v(256, 30, 344, 12)
     pb.wall_h(30, 256, 256, 12)
     pb.wall_h(30, 256, 338, 14)   # TV wall aligned with 3,44 m north flank!
 
-    pb.wall_v(556, 30, 350, 12)   # Bad west wall
-    pb.wall_h(556, 836, 350, 12)  # Bad south wall
-    pb.wall_v(464, 240, 363, 12)  # WC west wall
-    pb.wall_h(464, 556, 240, 12)  # WC north wall
-    pb.wall_h(464, 836, 363, 12)  # Sov north wall
-    pb.wall_v(464, 363, 745, 12)  # Sov west wall
-    pb.wall_h(464, 836, 745, 12)  # Sov / Kjøkken wall
+    pb.wall_v(580, 30, 423, 12)   # Bad west wall — ONE straight line from north wall to Y=423!
+    pb.wall_v(464, 288, 775, 14)  # Existing N-S load-bearing wall — straight through WC & Sov!
+    pb.wall_h(464, 580, 288, 12)  # WC north wall (clean square flush with X=464 & X=580)
+    pb.wall_h(464, 836, 423, 14)  # Existing E-W load-bearing wall #1 (4,23 m!) — straight across WC, Bad & Sov!
+    pb.wall_h(464, 836, 775, 14)  # Existing E-W load-bearing wall #2 (aligned w/ chimney south face!)
 
+    # Subtle structural bearing-line reference markers on Y=423 & X=464
+    pb.line(464, 30, 464, 288, stroke="#94a3b8", sw=1.8, dash="6,6", opacity=0.65)
     pb.line(170, 338, 170, 720, stroke="#94a3b8", sw=2.4, dash="8,8")
-    pb.line(230, 745, 464, 745, stroke="#94a3b8", sw=2.4, dash="8,8")
+    pb.line(230, 775, 464, 775, stroke="#94a3b8", sw=2.4, dash="8,8")
 
     # --- DOORS (1. ETG LIVSLØPSSTANDARD: M10 >= 90 cm lysåpning + HC-terskler <= 2,5 cm!) ---
     # 1. Stately 156 x 210 cm outward-swinging grand entry door w/ sidelights on main north wall (HC-terskel <= 2,5 cm!)
@@ -204,18 +204,18 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.text(344, 48, "156/210 • HC ≤2,5 cm", size=10.5, weight="700", fill="#059669")
 
     # 2. Direct internal M10 (90 cm) door from Grand Hall into 7,8 m² Vaskerom/Grovinngang
-    pb.door(465, 15, 86, "h_right_up", wall_t=30)
-    pb.text(508, -16, "M10", size=10, weight="800", fill="#6d28d9")
+    pb.door(480, 15, 90, "h_right_up", wall_t=30)
+    pb.text(525, -16, "M10", size=10, weight="800", fill="#6d28d9")
     # 3. Trapp opening + basement door + Garderobe/Bod door
     pb.rect(249, 40, 14, 92, fill="#ffffff")
     pb.door(256, 162, 80, "v_down_right", wall_t=12)
     pb.door(256, 266, 66, "v_down_left", wall_t=12)
-    # 4. Bad 1.etg M10 (90 cm) door, WC door, Sov/Kontor M10 (90 cm) door
-    pb.door(556, 144, 90, "v_down_right", wall_t=12)
-    pb.text(538, 194, "M10", size=10, weight="800", fill="#6d28d9")
-    pb.door(464, 286, 68, "v_down_right", wall_t=12)
-    pb.door(474, 363, 90, "h_right_down", wall_t=12)
-    pb.text(520, 382, "M10", size=10, weight="800", fill="#6d28d9")
+    # 4. Bad 1.etg M10 (90 cm) door (at X=580, clear of Gard.!), WC door (at X=464), Sov/Kontor M10 (90 cm) door (at Y=423!)
+    pb.door(580, 132, 90, "v_down_right", wall_t=12)
+    pb.text(562, 182, "M10", size=10, weight="800", fill="#6d28d9")
+    pb.door(464, 315, 74, "v_down_left", wall_t=12)
+    pb.door(474, 423, 90, "h_right_down", wall_t=12)
+    pb.text(520, 444, "M10", size=10, weight="800", fill="#6d28d9")
 
     # 5. Veranda doors w/ HC-terskel <= 2,5 cm: WEST centered (Y=517..649), SOUTH centered (X=353..513)
     pb.rect(-wd, 517, 30, 132, fill="#ffffff", stroke="#334155", sw=2)
@@ -256,44 +256,44 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.wardrobe(774, -120, 54, 110, "Skap")
     pb.room_label(648, -110, "Vaskerom / Grovinng.", "7,8 m²", "(rett ved Bad & Hall)")
 
-    # Grand Hall wardrobe & Bokhylle
-    pb.wardrobe(494, 46, 54, 96, "Gard.")
-    pb.wardrobe(428, 395, 30, 335, "Bokhylle 30 cm")
+    # Grand Hall wardrobe (cleanly aligned on X=520..574 north of Bad door? No — keep Vaskerom entry open, put wardrobe neatly along WC north wall!)
+    pb.wardrobe(468, 240, 104, 44, "Gard.")
+    pb.wardrobe(428, 435, 30, 325, "Bokhylle 30 cm")
     pb.wardrobe(42, 266, 175, 42, "Garderobe / Tek.")
 
-    # Bad 1. etg (8,7 m² — trinnfri 100x100 dusj + Ø 1,50 m snusirkel + 12 mm rupanel/fibergips spikerslag!)
-    pb.rect(568, 40, 100, 100, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
-    pb.line(568, 40, 668, 140, stroke="#60a5fa", sw=1.2)
-    pb.line(668, 40, 568, 140, stroke="#60a5fa", sw=1.2)
-    pb.text(618, 134, "Trinnfri dusj", size=9.5, weight="700", fill="#0369a1")
-    pb.rect(748, 52, 76, 175, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=16)
-    pb.rect(568, 276, 46, 58, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
-    pb.rect(646, 292, 178, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
-    pb.rect(672, 300, 46, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=6)
-    pb.rect(752, 300, 46, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=6)
-    px_b, py_b = pb.p(682, 205)
+    # Bad 1. etg (9,7 m² rent rektangel på eksist. bærevegg Y=423 — trinnfri 100x100 dusj + Ø 1,50 m snusirkel!)
+    pb.rect(592, 40, 100, 100, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
+    pb.line(592, 40, 692, 140, stroke="#60a5fa", sw=1.2)
+    pb.line(692, 40, 592, 140, stroke="#60a5fa", sw=1.2)
+    pb.text(642, 134, "Trinnfri dusj", size=9.5, weight="700", fill="#0369a1")
+    pb.rect(752, 46, 76, 175, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=16)
+    pb.rect(594, 344, 46, 58, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
+    pb.rect(658, 364, 168, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
+    pb.rect(682, 372, 44, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=6)
+    pb.rect(758, 372, 44, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=6)
+    px_b, py_b = pb.p(686, 250)
     pb.add(f'<circle cx="{px_b:.1f}" cy="{py_b:.1f}" r="75" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6,5" opacity="0.72"/>')
-    pb.text(682, 186, "Ø 1,50 m", size=10, weight="700", fill="#6d28d9")
+    pb.text(686, 232, "Ø 1,50 m", size=10, weight="700", fill="#6d28d9")
 
-    # WC (1,2 m²)
-    pb.rect(498, 250, 42, 48, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
-    pb.rect(514, 324, 34, 28, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
+    # WC (1,5 m² — 100 % i flukt m/ X=464, X=580 og bærevegg Y=423; rygg-mot-rygg rør m/ Bad!)
+    pb.rect(512, 366, 44, 48, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
+    pb.rect(544, 298, 28, 38, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
 
-    # Sov / Kontor 1. etg (13,5 m²)
-    pb.rect(640, 376, 160, 56, fill="#ffffff", stroke="#64748b", sw=1.8, rx=3)
-    pb.text(720, 409, "Skrivepult", size=13, weight="600", fill="#475569")
-    pb.double_bed(610, 540, w=200, h=180, head="right")
-    pb.wardrobe(474, 445, 58, 275, "Skyvedørskap")
+    # Sov / Kontor 1. etg (12,4 m² — eksakt mellom eksist. bærevegger Y=423 & Y=775!)
+    pb.rect(655, 436, 155, 52, fill="#ffffff", stroke="#64748b", sw=1.8, rx=3)
+    pb.text(732, 467, "Skrivepult", size=12.5, weight="600", fill="#475569")
+    pb.double_bed(618, 558, w=200, h=176, head="right")
+    pb.wardrobe(474, 515, 58, 245, "Skyvedørskap")
 
-    # Kjøkken (14,5 m²)
-    pb.rect(474, 755, 352, 58, fill="#ffffff", stroke="#64748b", sw=1.8)
-    pb.text(650, 789, "Høyskapvegg (kjøl / frys / ovn)", size=13, weight="600", fill="#475569")
-    pb.rect(766, 815, 62, 305, fill="#ffffff", stroke="#64748b", sw=1.8)
-    pb.rect(778, 885, 40, 62, fill="#e0f2fe", stroke="#0284c7", sw=1.4, rx=4)
-    pb.rect(776, 1020, 44, 66, fill="#1e293b", stroke="#0f172a", sw=1.5, rx=3)
-    pb.rect(558, 885, 104, 195, fill="#ffffff", stroke="#334155", sw=2.2, rx=4)
-    pb.text(610, 986, "Kjøkkenøy", size=14, weight="700", fill="#334155")
-    pb.text(610, 1004, "2,0 × 1,0 m", size=11, weight="600", fill="#64748b")
+    # Kjøkken (13,0 m² — Y=775..1136)
+    pb.rect(474, 785, 352, 56, fill="#ffffff", stroke="#64748b", sw=1.8)
+    pb.text(650, 818, "Høyskapvegg (kjøl / frys / ovn)", size=13, weight="600", fill="#475569")
+    pb.rect(766, 843, 62, 280, fill="#ffffff", stroke="#64748b", sw=1.8)
+    pb.rect(778, 905, 40, 62, fill="#e0f2fe", stroke="#0284c7", sw=1.4, rx=4)
+    pb.rect(776, 1028, 44, 66, fill="#1e293b", stroke="#0f172a", sw=1.5, rx=3)
+    pb.rect(558, 905, 104, 185, fill="#ffffff", stroke="#334155", sw=2.2, rx=4)
+    pb.text(610, 996, "Kjøkkenøy", size=14, weight="700", fill="#334155")
+    pb.text(610, 1014, "2,0 × 1,0 m", size=11, weight="600", fill="#64748b")
 
     # Stue & Spisestue furniture (fireplace on NORTH of chimney -> full 360° walk-around + spacious west sofa lounge!)
     pb.tv_bench(-40, 349, 190, 40)
@@ -321,11 +321,12 @@ def build_alt2_floor1(pb: PlanBuilder):
     # Room labels
     pb.room_label(106, 142, "Trapp", "4,8 m²")
     pb.text(132, 325, "Gard./Bod 1,8 m²", size=12, weight="700", fill="#475569")
-    pb.room_label(380, 142, "Hall / Gard.", "10,0 m²", "(herskapelig)")
-    pb.room_label(508, 306, "WC", "1,2 m²")
-    pb.room_label(695, 224, "Bad", "8,7 m²")
-    pb.room_label(648, 490, "Sov / Kontor", "13,5 m²")
-    pb.room_label(610, 848, "Kjøkken", "14,5 m²")
+    pb.room_label(395, 142, "Hall / Gard.", "11,2 m²", "(herskapelig)")
+    pb.room_label(505, 326, "WC", "1,5 m²")
+    pb.room_label(708, 272, "Bad", "9,7 m²")
+    pb.room_label(648, 526, "Sov / Kontor", "12,4 m²")
+    pb.room_label(610, 875, "Kjøkken", "13,0 m²")
+    pb.text(610, 442, "Bærevegg 4,23 m", size=9.5, weight="700", fill="#475569")
     pb.text(-115, 540, "STUE ~23,3 m²", size=19, weight="800", fill="#059669")
     pb.text(-115, 560, "(netto ekskl. bokhylle + gang)", size=11.5, weight="700", fill="#047857")
     pb.text(225, 885, "SPISESTUE ~12,8 m²", size=17, weight="800", fill="#854d0e")
@@ -360,33 +361,33 @@ def build_alt2_floor2(pb: PlanBuilder):
     pb.rect(256, 30, 208, 226, fill="#f8fafc", opacity=0.92)     # Hall (2-mannsbolig)
     pb.rect(256, 256, 208, 107, fill="#f8fafc", opacity=0.72)
 
-    # East side: 3 bedrooms + Bad 2. etg = 4 bedrooms total!
-    pb.rect(464, 30, 372, 360, fill="#f0fdf4", opacity=0.78)     # Hovedsoverom (13,3 m²)
-    pb.rect(464, 390, 372, 185, fill="#eff6ff", opacity=0.88)    # Bad 2.etg (6,8 m²)
-    pb.rect(464, 575, 372, 265, fill="#f0fdf4", opacity=0.74)    # Soverom 2 (9,2 m²)
-    pb.rect(464, 840, 372, 296, fill="#fef3c7", opacity=0.62)    # Soverom 3 / Kjøkken-opsjon (9,8 m²)
+    # East side 2. etg: aligned cleanly over existing E-W load-bearing wall Y=423!
+    pb.rect(464, 30, 372, 393, fill="#f0fdf4", opacity=0.78)     # Hovedsoverom (14,2 m² — rett over bærevegg Y=423!)
+    pb.rect(464, 423, 372, 182, fill="#eff6ff", opacity=0.88)    # Bad 2.etg (6,6 m²)
+    pb.rect(464, 605, 372, 240, fill="#f0fdf4", opacity=0.74)    # Soverom 2 (8,8 m²)
+    pb.rect(464, 845, 372, 291, fill="#fef3c7", opacity=0.62)    # Soverom 3 / Kjøkken-opsjon (10,5 m²)
 
     # Walls
     pb.wall_v(256, 30, 344, 12)
     pb.wall_h(30, 256, 256, 12)
     pb.wall_h(30, 256, 338, 14)
     pb.wall_h(256, 464, 256, 12)
-    pb.wall_v(464, 30, tl - 30, 12)
-    pb.wall_h(464, 836, 390, 12)
-    pb.wall_h(464, 836, 575, 12)
-    pb.wall_h(464, 836, 840, 12)
+    pb.wall_v(464, 30, tl - 30, 14)
+    pb.wall_h(464, 836, 423, 14)   # Rett over eksist. bærevegg Y=423!
+    pb.wall_h(464, 836, 605, 12)
+    pb.wall_h(464, 836, 845, 12)
 
     pb.line(170, 338, 170, 720, stroke="#94a3b8", sw=2.4, dash="8,8")
-    pb.line(230, 745, 464, 745, stroke="#94a3b8", sw=2.4, dash="8,8")
+    pb.line(230, 775, 464, 775, stroke="#94a3b8", sw=2.4, dash="8,8")
 
     # Doors
     pb.door(256, 158, 82, "v_down_right", wall_t=12)
     pb.door(310, 256, 90, "h_right_down", wall_t=12)
     pb.door(256, 266, 66, "v_down_left", wall_t=12)
     pb.door(464, 272, 82, "v_down_right", wall_t=12)
-    pb.door(464, 445, 80, "v_down_right", wall_t=12)
-    pb.door(464, 622, 82, "v_down_right", wall_t=12)
-    pb.door(464, 882, 82, "v_down_right", wall_t=12)
+    pb.door(464, 470, 80, "v_down_right", wall_t=12)
+    pb.door(464, 650, 82, "v_down_right", wall_t=12)
+    pb.door(464, 886, 82, "v_down_right", wall_t=12)
 
     # Windows (100% synced!)
     pb.window_h(128, 252, 15, 30)
@@ -424,14 +425,14 @@ def build_alt2_floor2(pb: PlanBuilder):
     pb.wardrobe(42, 266, 175, 42, "Skap / Bod")
     pb.double_bed(618, 42, w=180, h=200, head="top")
     pb.wardrobe(474, 40, 58, 210, "Skap")
-    pb.rect(734, 398, 92, 92, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
-    pb.line(734, 398, 826, 490, stroke="#60a5fa", sw=1.2)
-    pb.line(826, 398, 734, 490, stroke="#60a5fa", sw=1.2)
-    pb.rect(558, 400, 145, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
-    pb.rect(476, 400, 44, 56, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
-    pb.single_bed(620, 592, w=200, h=108, head="right")
-    pb.wardrobe(530, 775, 170, 50, "Skap")
-    pb.single_bed(620, 860, w=200, h=108, head="right")
+    pb.rect(734, 431, 92, 92, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
+    pb.line(734, 431, 826, 523, stroke="#60a5fa", sw=1.2)
+    pb.line(826, 431, 734, 523, stroke="#60a5fa", sw=1.2)
+    pb.rect(558, 433, 145, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
+    pb.rect(476, 433, 44, 56, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
+    pb.single_bed(620, 622, w=200, h=108, head="right")
+    pb.wardrobe(530, 782, 170, 50, "Skap")
+    pb.single_bed(620, 865, w=200, h=108, head="right")
     pb.rect(520, 1055, 290, 68, fill="none", stroke="#ea580c", sw=1.8, dash="6,5")
     pb.text(665, 1093, "Klargjort rør/avløp (kjøkken-opsjon)", size=11, weight="700", fill="#c2410c")
 
@@ -447,20 +448,20 @@ def build_alt2_floor2(pb: PlanBuilder):
     pb.room_label(103, 142, "Trapp", "4,8 m²")
     pb.text(132, 325, "Bod / Gard. 1,8 m²", size=12, weight="700", fill="#475569")
     pb.room_label(360, 108, "Hall", "4,5 m²", "(2-mannsbolig)")
-    pb.room_label(685, 304, "Hovedsoverom", "13,3 m²")
-    pb.room_label(640, 530, "Bad 2.etg", "6,8 m²")
-    pb.room_label(640, 735, "Soverom 2", "9,2 m²")
-    pb.room_label(640, 1008, "Sov 3 / Kjøkken", "9,8 m²")
+    pb.room_label(685, 316, "Hovedsoverom", "14,2 m²")
+    pb.room_label(640, 556, "Bad 2.etg", "6,6 m²")
+    pb.room_label(640, 754, "Soverom 2", "8,8 m²")
+    pb.room_label(640, 1012, "Sov 3 / Kjøkken", "10,5 m²")
     pb.text(-115, 442, "LOFTSTUE ~24,3 m²", size=19, weight="800", fill="#059669")
     pb.text(-115, 464, "(4,78 × 2,80 m vest • eksist. sør-grunnmur!)", size=11, weight="700", fill="#047857")
     pb.text(205, 885, "SPISE- / LESESTUE ~12,5 m²", size=16.5, weight="700", fill="#854d0e")
 
     pb.dim_h(0, 866, -360, "8,66 m", bold=True)
     pb.dim_h(-wd, 0, -360, "2,80 m (innbygd 2. etg)", color="#059669", bold=True)
-    pb.dim_v(925, 30, 390, "3,60 m", text_offset=24)
-    pb.dim_v(925, 390, 575, "1,85 m", text_offset=24)
-    pb.dim_v(925, 575, 840, "2,65 m", text_offset=24)
-    pb.dim_v(925, 840, 1136, "2,96 m", text_offset=24)
+    pb.dim_v(925, 30, 423, "3,93 m (bærevegg!)", text_offset=24)
+    pb.dim_v(925, 423, 605, "1,82 m", text_offset=24)
+    pb.dim_v(925, 605, 845, "2,40 m", text_offset=24)
+    pb.dim_v(925, 845, 1136, "2,91 m", text_offset=24)
 
 
 def build_alt2_plan_sheet():
