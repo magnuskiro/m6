@@ -141,6 +141,67 @@ def draw_terraces_alt2(pb: PlanBuilder):
     pb.text(433, tl + 308, "(HC-terskel ≤ 2,5 cm + drensrist • går 3,44 m rundt SV-hjørnet til eksist. tverrfløy-mur!)", size=12, weight="600", fill="#475569")
 
 
+def draw_wide_u_stair_with_wardrobe(pb: PlanBuilder, x=36, y=36, w=214, h=295, floor=1):
+    """Expanded 2,14 x 2,95 m U-stair (90 cm flights, 16 straight treads, 0 winders)
+    wrapping around a full-height built-in Garderobeskap (105 x 115 cm) in the center core!"""
+    fl = 90          # 90 cm clear flight & west landing width
+    y_c1 = y + fl    # 126 (north edge of center core)
+    y_c2 = y + h - fl  # 241 (south edge of center core -> 115 cm tall!)
+    x_c1 = x + fl    # 126 (west edge of center core -> 124 cm deep!)
+
+    # Stair tread background (C-shape around center core)
+    pb.rect(x, y, w, h, fill="#e2e8f0", stroke="#64748b", sw=2.0)
+
+    # North flight: 5 straight treads (X = 126..250, Y = 36..126)
+    n_steps = 5
+    sw_x = (w - fl) / n_steps
+    for i in range(n_steps):
+        sx = x_c1 + i * sw_x
+        pb.line(sx, y, sx, y_c1, stroke="#64748b", sw=1.4)
+        pb.line(sx, y_c2, sx, y + h, stroke="#64748b", sw=1.4)
+
+    # West middle flight between NW & SW 90x90 landings: 4 straight treads (Y = 126..241)
+    m_steps = 4
+    sw_y = (y_c2 - y_c1) / m_steps
+    for i in range(m_steps + 1):
+        sy = y_c1 + i * sw_y
+        pb.line(x, sy, x_c1, sy, stroke="#64748b", sw=1.4)
+
+    # Direction arrow (UP): NE -> west -> south along west window -> east to SE
+    ax1, ay1 = pb.p(x + w - 14, y + fl * 0.5)
+    ax2, ay2 = pb.p(x + fl * 0.5, y + fl * 0.5)
+    ax3, ay3 = pb.p(x + fl * 0.5, y + h - fl * 0.5)
+    ax4, ay4 = pb.p(x + w - 16, y + h - fl * 0.5)
+    pb.path(f"M {ax1:.1f} {ay1:.1f} L {ax2:.1f} {ay2:.1f} L {ax3:.1f} {ay3:.1f} L {ax4:.1f} {ay4:.1f}", stroke="#334155", sw=2.4)
+    pb.path(f"M {ax4 - 11:.1f} {ay4 - 9:.1f} L {ax4:.1f} {ay4:.1f} L {ax4 - 11:.1f} {ay4 + 9:.1f}", stroke="#334155", sw=2.4)
+
+    if floor == 1:
+        # Diagonal break line on rising south flight showing basement stair door underneath
+        pb.line(x_c1 + 22, y + h, x + w - 26, y_c2, stroke="#0f172a", sw=2.2, dash="5,4")
+        pb.text(x + w - 48, y + 22, "OPP 2.etg", size=11, weight="700", fill="#0369a1")
+        pb.text(x + w - 52, y + h - 12, "NED KJELLER", size=10, weight="800", fill="#b45309")
+
+    # CENTER CORE: Full-height built-in Garderobeskap (X = 126..250, Y = 126..241) opening into Hall!
+    pb.rect(x_c1, y_c1, w - fl, y_c2 - y_c1, fill="#ffffff", stroke="#334155", sw=2.6)
+    pb.rect(x_c1 + 6, y_c1 + 6, w - fl - 10, y_c2 - y_c1 - 12, fill="#f0fdf4", stroke="#059669", sw=1.4)
+    # Divider showing 60 cm front wardrobe (rod + doors to Hall) + 55 cm deep back storage/tek
+    pb.line(x_c1 + 58, y_c1 + 6, x_c1 + 58, y_c2 - 6, stroke="#94a3b8", sw=1.2, dash="4,3")
+    # Hanging rod indicator in front wardrobe
+    pb.line(x + w - 34, y_c1 + 14, x + w - 34, y_c2 - 14, stroke="#64748b", sw=1.3, dash="6,4")
+    # Double wardrobe doors opening east into Hall
+    pb.line(x + w, y_c1 + 10, x + w, y_c2 - 10, stroke="#059669", sw=2.8)
+    label_top = "Garderobe-" if floor == 1 else "Garderobe /"
+    label_bot = "skap (midt)" if floor == 1 else "Kott (midt)"
+    pb.text(x_c1 + (w - fl) / 2, (y_c1 + y_c2) / 2 - 10, label_top, size=11, weight="800", fill="#047857")
+    pb.text(x_c1 + (w - fl) / 2, (y_c1 + y_c2) / 2 + 5, label_bot, size=11, weight="800", fill="#047857")
+    pb.text(x_c1 + (w - fl) / 2, (y_c1 + y_c2) / 2 + 20, "1,05 × 1,20 m", size=9.5, weight="600", fill="#475569")
+
+    # Compact stair label pill on west landing
+    pb.rect(x + 8, (y_c1 + y_c2) / 2 - 22, 74, 44, fill="#ffffff", stroke="#cbd5e1", sw=1.2, rx=5, opacity=0.94)
+    pb.text(x + 45, (y_c1 + y_c2) / 2 - 4, "Trapp", size=12, weight="800", fill="#0f172a")
+    pb.text(x + 45, (y_c1 + y_c2) / 2 + 11, "5,2 m²", size=10.5, weight="600", fill="#475569")
+
+
 def build_alt2_floor1(pb: PlanBuilder):
     wd, wy1, wy2, tl, nd = int(WEST_D), int(WY1), int(WY2), int(TOTAL_L), int(ND)
     ni = nd - 30  # 220 cm interior depth
@@ -166,7 +227,6 @@ def build_alt2_floor1(pb: PlanBuilder):
     # Grand Hall (X=256..580 in Y=30..288, X=256..464 in Y=288..423) -> ~11,2 m²
     pb.rect(256, 30, 324, 258, fill="#f8fafc", opacity=0.92)
     pb.rect(256, 288, 208, 135, fill="#f8fafc", opacity=0.92)
-    pb.rect(30, 256, 220, 82, fill="#f1f5f9", opacity=0.90)      # Garderobe / Bod (1,8 m²)
 
     # Social zones: Stue (~23,3 m² net, 4,78 x 2,80 m wing!) + Spisestue (~12,8 m²)
     pb.rect(-wd + 30, 344, (wd - 30) + 308, 401, fill="#fffbeb", opacity=0.85)
@@ -181,8 +241,7 @@ def build_alt2_floor1(pb: PlanBuilder):
     # --- INTERIOR WALLS (RYDDIG BÆREVEGGSGRID: X=464, X=580, Y=423, Y=775 — NULL HAKK!) ---
     pb.wall_h(451, 836, 15, 30, fill="#334155")
     pb.wall_v(256, 30, 344, 12)
-    pb.wall_h(30, 256, 256, 12)
-    pb.wall_h(30, 256, 338, 14)   # TV wall aligned with 3,44 m north flank!
+    pb.wall_h(30, 256, 338, 14)   # TV wall aligned with 3,44 m north flank (full 3,00 m wide U-stair!)
 
     pb.wall_v(580, 30, 423, 12)   # Bad west wall — ONE straight line from north wall to Y=423!
     pb.wall_v(464, 288, 775, 14)  # Existing N-S load-bearing wall — straight through WC & Sov!
@@ -206,10 +265,10 @@ def build_alt2_floor1(pb: PlanBuilder):
     # 2. Direct internal M10 (90 cm) door from Grand Hall into 7,8 m² Vaskerom/Grovinngang
     pb.door(480, 15, 90, "h_right_up", wall_t=30)
     pb.text(525, -16, "M10", size=10, weight="800", fill="#6d28d9")
-    # 3. Trapp opening + basement door + Garderobe/Bod door
-    pb.rect(249, 40, 14, 92, fill="#ffffff")
-    pb.door(256, 162, 80, "v_down_right", wall_t=12)
-    pb.door(256, 266, 66, "v_down_left", wall_t=12)
+    # 3. Wide U-stair openings: OPP 2.etg (north Y=36..126), built-in center wardrobe (Y=132..235), NED KJELLER (south Y=246..326)
+    pb.rect(249, 36, 14, 90, fill="#ffffff")
+    pb.rect(249, 132, 14, 103, fill="#f0fdf4")
+    pb.door(256, 246, 80, "v_down_right", wall_t=12)
     # 4. Bad 1.etg M10 (90 cm) door (at X=580, clear of Gard.!), WC door (at X=464), Sov/Kontor M10 (90 cm) door (at Y=423!)
     pb.door(580, 132, 90, "v_down_right", wall_t=12)
     pb.text(562, 182, "M10", size=10, weight="800", fill="#6d28d9")
@@ -249,17 +308,16 @@ def build_alt2_floor1(pb: PlanBuilder):
         pb.window_v(851, cy_e - 62, cy_e + 62, 30)
 
     # --- FIXTURES & FURNITURE ---
-    pb.stairs_u(36, 36, 212, 212, floor=1)
+    draw_wide_u_stair_with_wardrobe(pb, 36, 36, 214, 295, floor=1)
     # Vaskerom / Grovinngang (7,8 m²) in north extension!
     pb.washer_dryer(700, -210, count=2, vertical=False)
     pb.wardrobe(492, -210, 175, 52, "Benk / Skap")
     pb.wardrobe(774, -120, 54, 110, "Skap")
     pb.room_label(648, -110, "Vaskerom / Grovinng.", "7,8 m²", "(rett ved Bad & Hall)")
 
-    # Grand Hall wardrobe (cleanly aligned on X=520..574 north of Bad door? No — keep Vaskerom entry open, put wardrobe neatly along WC north wall!)
+    # Grand Hall wardrobe & Bokhylle
     pb.wardrobe(468, 240, 104, 44, "Gard.")
     pb.wardrobe(428, 435, 30, 325, "Bokhylle 30 cm")
-    pb.wardrobe(42, 266, 175, 42, "Garderobe / Tek.")
 
     # Bad 1. etg (9,7 m² rent rektangel på eksist. bærevegg Y=423 — trinnfri 100x100 dusj + Ø 1,50 m snusirkel!)
     pb.rect(592, 40, 100, 100, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
@@ -318,9 +376,7 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.text(74, 756, "135 cm fri", size=9.5, weight="700", fill="#047857")
     pb.text(74, 770, "rundgang", size=9.5, weight="700", fill="#047857")
 
-    # Room labels
-    pb.room_label(106, 142, "Trapp", "4,8 m²")
-    pb.text(132, 325, "Gard./Bod 1,8 m²", size=12, weight="700", fill="#475569")
+    # Room labels (Trapp + center wardrobe already labeled inside draw_wide_u_stair_with_wardrobe!)
     pb.room_label(395, 142, "Hall / Gard.", "11,2 m²", "(herskapelig)")
     pb.room_label(505, 326, "WC", "1,5 m²")
     pb.room_label(708, 272, "Bad", "9,7 m²")
@@ -357,9 +413,7 @@ def build_alt2_floor2(pb: PlanBuilder):
     pb.rect(-wd + 34, 348, (wd - 34) + 130, 440, fill="none", stroke="#059669", sw=3.0, dash="12,8")
     pb.rect(134, 348, 200, 368, fill="none", stroke="#059669", sw=2.2, dash="8,6")
 
-    pb.rect(30, 256, 220, 82, fill="#f1f5f9", opacity=0.88)      # Bod / Garderobe (1,8 m²)
-    pb.rect(256, 30, 208, 226, fill="#f8fafc", opacity=0.92)     # Hall (2-mannsbolig)
-    pb.rect(256, 256, 208, 107, fill="#f8fafc", opacity=0.72)
+    pb.rect(256, 30, 208, 314, fill="#f8fafc", opacity=0.92)     # Hall 2. etg (6,5 m² — 2-mannsbolig, flukter m/ TV-vegg Y=344!)
 
     # East side 2. etg: aligned cleanly over existing E-W load-bearing wall Y=423!
     pb.rect(464, 30, 372, 393, fill="#f0fdf4", opacity=0.78)     # Hovedsoverom (14,2 m² — rett over bærevegg Y=423!)
@@ -369,9 +423,8 @@ def build_alt2_floor2(pb: PlanBuilder):
 
     # Walls
     pb.wall_v(256, 30, 344, 12)
-    pb.wall_h(30, 256, 256, 12)
     pb.wall_h(30, 256, 338, 14)
-    pb.wall_h(256, 464, 256, 12)
+    pb.wall_h(256, 464, 338, 12)   # 2-mannsbolig skillevegg flukter rett med TV-vegg!
     pb.wall_v(464, 30, tl - 30, 14)
     pb.wall_h(464, 836, 423, 14)   # Rett over eksist. bærevegg Y=423!
     pb.wall_h(464, 836, 605, 12)
@@ -380,11 +433,11 @@ def build_alt2_floor2(pb: PlanBuilder):
     pb.line(170, 338, 170, 720, stroke="#94a3b8", sw=2.4, dash="8,8")
     pb.line(230, 775, 464, 775, stroke="#94a3b8", sw=2.4, dash="8,8")
 
-    # Doors
-    pb.door(256, 158, 82, "v_down_right", wall_t=12)
-    pb.door(310, 256, 90, "h_right_down", wall_t=12)
-    pb.door(256, 266, 66, "v_down_left", wall_t=12)
-    pb.door(464, 272, 82, "v_down_right", wall_t=12)
+    # Doors (2. etg: built-in wardrobe in stair core Y=132..235 + stair arrival door Y=246..328 + 2-mannsbolig door Y=338)
+    pb.rect(249, 132, 14, 103, fill="#f0fdf4")
+    pb.door(256, 246, 82, "v_down_right", wall_t=12)
+    pb.door(310, 338, 90, "h_right_down", wall_t=12)
+    pb.door(464, 170, 82, "v_down_right", wall_t=12)
     pb.door(464, 470, 80, "v_down_right", wall_t=12)
     pb.door(464, 650, 82, "v_down_right", wall_t=12)
     pb.door(464, 886, 82, "v_down_right", wall_t=12)
@@ -421,10 +474,9 @@ def build_alt2_floor2(pb: PlanBuilder):
     pb.text(433, tl + 30, "Balkong 8,2 m² (3,80 × 2,15 m • glassrekkverk)", size=12, weight="700", fill="#047857")
 
     # Fixtures & furniture 2. etg
-    pb.stairs_u(36, 36, 212, 212, floor=2)
-    pb.wardrobe(42, 266, 175, 42, "Skap / Bod")
+    draw_wide_u_stair_with_wardrobe(pb, 36, 36, 214, 295, floor=2)
     pb.double_bed(618, 42, w=180, h=200, head="top")
-    pb.wardrobe(474, 40, 58, 210, "Skap")
+    pb.wardrobe(474, 268, 58, 145, "Skap")
     pb.rect(734, 431, 92, 92, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
     pb.line(734, 431, 826, 523, stroke="#60a5fa", sw=1.2)
     pb.line(826, 431, 734, 523, stroke="#60a5fa", sw=1.2)
@@ -444,10 +496,8 @@ def build_alt2_floor2(pb: PlanBuilder):
     pb.dining_table(205, 955, 195, 88, seats=6)
     pb.chimney_and_fireplace(135, 720, 95, 55, mode="north_stove")
 
-    # Labels
-    pb.room_label(103, 142, "Trapp", "4,8 m²")
-    pb.text(132, 325, "Bod / Gard. 1,8 m²", size=12, weight="700", fill="#475569")
-    pb.room_label(360, 108, "Hall", "4,5 m²", "(2-mannsbolig)")
+    # Labels (Trapp + center wardrobe already labeled inside draw_wide_u_stair_with_wardrobe!)
+    pb.room_label(360, 142, "Hall", "6,5 m²", "(2-mannsbolig)")
     pb.room_label(685, 316, "Hovedsoverom", "14,2 m²")
     pb.room_label(640, 556, "Bad 2.etg", "6,6 m²")
     pb.room_label(640, 754, "Soverom 2", "8,8 m²")
