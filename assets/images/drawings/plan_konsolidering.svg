@@ -5,10 +5,10 @@
 <rect x="0" y="0" width="3360" height="142" fill="#0f172a"/>
 <rect x="0" y="136" width="3360" height="6" fill="#059669"/>
 <text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">M6 (#50) — KONSOLIDERING (1. + 2. ETASJE): KOMPLETT PLANLØSNING</text>
-<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">1.etg (Utkast 10): Rett TV-vegg på eksist. Y=4,35 • Skjermvegg X=4,70 for privat Sov/Bad • 3,9 m² Garderobe/Vask • Ute-spisestue &amp; Grill sør  |  2.etg (Utkast 9): 80-dør + skap • 12,2 m² vest-veranda</text>
+<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">1.etg (Utkast 11): Justert sluse + full M9 kjellerdør • Rett TV-vegg Y=4,35 • Skjermvegg X=4,70 • Ute-spisestue &amp; Grill  |  2.etg (Utkast 10): Blå taklinjer + rørsjakt sør for søyle</text>
 <g transform="translate(3245, 71)"><circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><polygon points="0,-24 10,14 0,6 -10,14" fill="#ffffff"/><text x="0" y="29" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>
-<text x="860" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Utkast 10) — Rett TV-vegg • Skjermvegg X=4,70 • Ute-spisestue &amp; Grill</text>
-<text x="2550" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (Utkast 9) — 80-dør + garderobe • Hovedsov X=4,70 • 12,2 m² vest-veranda</text>
+<text x="860" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Utkast 11) — Justert sluse &amp; M9 kjellerdør • Rett TV-vegg • Skjermvegg X=4,70</text>
+<text x="2550" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (Utkast 10) — Blå taklinjer 32,7° • Rørsjakt sør for søyle • 12,2 m² vest-veranda</text>
 <line x1="1685" y1="168" x2="1685" y2="2245" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>
 <rect x="180.0" y="560.0" width="300.0" height="415.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
 <line x1="180.0" y1="604.0" x2="480.0" y2="604.0" stroke="#cbd5e1" stroke-width="1.0"/>
@@ -102,9 +102,9 @@
 <rect x="730.0" y="376.0" width="218.0" height="178.0" fill="none" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="6,4"/>
 <rect x="732.0" y="378.0" width="14.0" height="14.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
 <rect x="932.0" y="378.0" width="14.0" height="14.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-<circle cx="839.0" cy="477.0" r="72.0" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="5,4"/>
+<circle cx="839.0" cy="451.0" r="72.0" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="5,4"/>
 <text x="839.0" y="312.0" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">Kun tak over inngangsdør (2,30 × 1,90 m + 0,5 m utstikk)</text>
-<text x="839.0" y="481.0" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">Ø 1,50 m</text>
+<text x="839.0" y="455.0" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">Ø 1,50 m</text>
 <rect x="140.0" y="410.0" width="584.0" height="100.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.8"/>
 <rect x="245.0" y="335.0" width="110.0" height="75.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.8"/>
 <text x="410.0" y="456.0" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">Belagt trinnfri sti vestover</text>
@@ -130,10 +130,10 @@
 <text x="1150.0" y="434.0" font-size="10.8" font-weight="800" fill="#334155" text-anchor="middle">Åpen utv. kjellertrapp (Ø→V ned mot repos under inngang)</text>
 <polygon points="480.0,560.0 1346.0,560.0 1346.0,1726.0 480.0,1726.0 480.0,1382.0 180.0,1382.0 180.0,975.0 480.0,975.0" fill="#334155" stroke="#0f172a" stroke-width="3" stroke-linejoin="miter"/>
 <polygon points="501.0,581.0 1325.0,581.0 1325.0,1705.0 501.0,1705.0 501.0,1361.0 201.0,1361.0 201.0,996.0 501.0,996.0" fill="#ffffff" stroke="#334155" stroke-width="2" stroke-linejoin="miter"/>
-<rect x="732.0" y="581.0" width="218.0" height="144.0" fill="#ffedd5" stroke="none" stroke-width="1" opacity="0.72"/>
-<rect x="732.0" y="725.0" width="348.0" height="150.0" fill="#f8fafc" stroke="none" stroke-width="1" opacity="0.95"/>
-<rect x="732.0" y="875.0" width="218.0" height="120.0" fill="#f8fafc" stroke="none" stroke-width="1" opacity="0.95"/>
-<rect x="501.0" y="810.0" width="231.0" height="185.0" fill="#ecfdf5" stroke="none" stroke-width="1" opacity="0.92"/>
+<rect x="732.0" y="581.0" width="218.0" height="119.0" fill="#ffedd5" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="732.0" y="700.0" width="218.0" height="295.0" fill="#f8fafc" stroke="none" stroke-width="1" opacity="0.95"/>
+<rect x="950.0" y="725.0" width="130.0" height="150.0" fill="#f8fafc" stroke="none" stroke-width="1" opacity="0.95"/>
+<rect x="501.0" y="818.0" width="231.0" height="177.0" fill="#ecfdf5" stroke="none" stroke-width="1" opacity="0.92"/>
 <rect x="957.0" y="875.0" width="123.0" height="80.0" fill="#f0fdf4" stroke="none" stroke-width="1" opacity="0.82"/>
 <text x="1016.0" y="904.0" font-size="8.8" font-weight="800" fill="#047857" text-anchor="middle">Skofri</text>
 <text x="1016.0" y="917.0" font-size="8.8" font-weight="800" fill="#047857" text-anchor="middle">Sov/Bad</text>
@@ -153,10 +153,11 @@
 <rect x="207.0" y="1001.0" width="537.0" height="356.0" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="10,6"/>
 <text x="215.0" y="1018.0" font-size="9.6" font-weight="800" fill="#047857" text-anchor="start">Fri stuesone: 5,4 × 3,6 m (19,5 m²)</text>
 <rect x="726.0" y="581.0" width="12.0" height="414.0" fill="#475569" stroke="none" stroke-width="1"/>
-<rect x="501.0" y="804.0" width="231.0" height="12.0" fill="#475569" stroke="none" stroke-width="1"/>
+<rect x="501.0" y="812.0" width="231.0" height="12.0" fill="#475569" stroke="none" stroke-width="1"/>
 <rect x="501.0" y="988.0" width="449.0" height="14.0" fill="#1e293b" stroke="none" stroke-width="1"/>
 <rect x="943.0" y="581.0" width="14.0" height="144.0" fill="#c2410c" stroke="none" stroke-width="1"/>
-<rect x="732.0" y="718.0" width="348.0" height="14.0" fill="#c2410c" stroke="none" stroke-width="1"/>
+<rect x="732.0" y="693.0" width="218.0" height="14.0" fill="#c2410c" stroke="none" stroke-width="1"/>
+<rect x="950.0" y="718.0" width="130.0" height="14.0" fill="#c2410c" stroke="none" stroke-width="1"/>
 <rect x="1074.0" y="581.0" width="12.0" height="374.0" fill="#475569" stroke="none" stroke-width="1"/>
 <rect x="943.0" y="875.0" width="14.0" height="120.0" fill="#1e293b" stroke="none" stroke-width="1"/>
 <rect x="899.0" y="995.0" width="15.0" height="290.0" fill="#1e293b" stroke="none" stroke-width="1"/>
@@ -168,26 +169,26 @@
 <rect x="501.0" y="1368.0" width="117.0" height="14.0" fill="#334155" stroke="none" stroke-width="1"/>
 <text x="508.0" y="1396.0" font-size="9.2" font-weight="800" fill="#334155" text-anchor="start">Beholder eksist. murvegg SV fra pipe → vestvegg (ingen vegg øst på pipe!)</text>
 <rect x="768.0" y="559.0" width="100.0" height="23.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="768.0" y1="570.5" x2="768.0" y2="670.5" stroke="#334155" stroke-width="3.5"/>
-<path d="M 768.0 670.5 A 100 100 0 0 0 868.0 570.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<line x1="768.0" y1="570.5" x2="768.0" y2="470.5" stroke="#334155" stroke-width="3.5"/>
+<path d="M 768.0 470.5 A 100 100 0 0 1 868.0 570.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
 <rect x="868.0" y="560.0" width="44.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="868.0" y1="565.5" x2="912.0" y2="565.5" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="868.0" y1="575.5" x2="912.0" y2="575.5" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="725.0" y="592.0" width="14.0" height="96.0" fill="#ffedd5" stroke="none" stroke-width="1"/>
-<rect x="942.0" y="642.0" width="16.0" height="74.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="950.0" y1="716.0" x2="876.0" y2="716.0" stroke="#334155" stroke-width="3.5"/>
-<path d="M 876.0 716.0 A 74 74 0 0 1 950.0 642.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
-<rect x="812.0" y="717.0" width="90.0" height="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="812.0" y1="725.0" x2="812.0" y2="815.0" stroke="#334155" stroke-width="3.5"/>
-<path d="M 812.0 815.0 A 90 90 0 0 0 902.0 725.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
-<text x="857.0" y="713.0" font-size="9.2" font-weight="800" fill="#c2410c" text-anchor="middle">EI60 dør 1.etg (M10)</text>
-<rect x="725.0" y="730.0" width="14.0" height="76.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="732.0" y1="806.0" x2="808.0" y2="806.0" stroke="#334155" stroke-width="3.5"/>
-<path d="M 808.0 806.0 A 76 76 0 0 0 732.0 730.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
-<text x="782.0" y="817.0" font-size="9.2" font-weight="800" fill="#b45309" text-anchor="middle">Kjellertrapp</text>
-<rect x="725.0" y="846.0" width="14.0" height="120.0" fill="#f8fafc" stroke="none" stroke-width="1"/>
-<line x1="732.0" y1="846.0" x2="732.0" y2="966.0" stroke="#059669" stroke-width="2.0" stroke-dasharray="6,4"/>
-<text x="746.0" y="906.0" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle" transform="rotate(-90 746.0 906.0)">Skyvedør / åpen 120 cm</text>
+<rect x="725.0" y="587.0" width="14.0" height="104.0" fill="#ffedd5" stroke="none" stroke-width="1"/>
+<rect x="942.0" y="600.0" width="16.0" height="80.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="950.0" y1="680.0" x2="870.0" y2="680.0" stroke="#334155" stroke-width="3.5"/>
+<path d="M 870.0 680.0 A 80 80 0 0 1 950.0 600.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="832.0" y="692.0" width="90.0" height="16.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="922.0" y1="700.0" x2="922.0" y2="790.0" stroke="#334155" stroke-width="3.5"/>
+<path d="M 922.0 790.0 A 90 90 0 0 1 832.0 700.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<text x="876.0" y="718.0" font-size="8.8" font-weight="800" fill="#c2410c" text-anchor="middle">EI60 dør 1.etg (M10)</text>
+<rect x="725.0" y="715.0" width="14.0" height="90.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="732.0" y1="805.0" x2="822.0" y2="805.0" stroke="#334155" stroke-width="3.5"/>
+<path d="M 822.0 805.0 A 90 90 0 0 0 732.0 715.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<text x="779.0" y="820.0" font-size="9.0" font-weight="800" fill="#b45309" text-anchor="middle">Kjeller M9 (90)</text>
+<rect x="725.0" y="850.0" width="14.0" height="120.0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="732.0" y1="850.0" x2="732.0" y2="970.0" stroke="#059669" stroke-width="2.0" stroke-dasharray="6,4"/>
+<text x="746.0" y="910.0" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle" transform="rotate(-90 746.0 910.0)">Skyvedør / åpen 120 cm</text>
 <rect x="1073.0" y="854.0" width="14.0" height="90.0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <line x1="1080.0" y1="944.0" x2="1170.0" y2="944.0" stroke="#334155" stroke-width="3.5"/>
 <path d="M 1170.0 944.0 A 90 90 0 0 0 1080.0 854.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
@@ -267,24 +268,24 @@
 <text x="677.0" y="607.0" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">OPP 2.etg</text>
 <text x="673.0" y="791.0" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle">NED KJELLER</text>
 <rect x="517.0" y="668.0" width="114.0" height="50.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" opacity="0.93" rx="6"/>
-<rect x="508.0" y="818.0" width="60.0" height="60.0" fill="#ffffff" stroke="#334155" stroke-width="1.6" rx="4"/>
-<text x="538.0" y="846.0" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">Kombi</text>
-<text x="538.0" y="859.0" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">V/T</text>
-<rect x="570.0" y="818.0" width="56.0" height="56.0" fill="#ffffff" stroke="#475569" stroke-width="1.5" rx="3"/>
-<rect x="578.0" y="826.0" width="40.0" height="38.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" rx="4"/>
-<text x="598.0" y="848.0" font-size="8.5" font-weight="700" fill="#0369a1" text-anchor="middle">Kum</text>
-<rect x="628.0" y="818.0" width="96.0" height="52.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
-<line x1="628.0" y1="818.0" x2="724.0" y2="870.0" stroke="#cbd5e1" stroke-width="1.2"/>
-<line x1="724.0" y1="818.0" x2="628.0" y2="870.0" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="676.0" y="849.0" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Skap</text>
+<rect x="508.0" y="826.0" width="60.0" height="60.0" fill="#ffffff" stroke="#334155" stroke-width="1.6" rx="4"/>
+<text x="538.0" y="854.0" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">Kombi</text>
+<text x="538.0" y="867.0" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">V/T</text>
+<rect x="570.0" y="826.0" width="56.0" height="56.0" fill="#ffffff" stroke="#475569" stroke-width="1.5" rx="3"/>
+<rect x="578.0" y="834.0" width="40.0" height="38.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" rx="4"/>
+<text x="598.0" y="856.0" font-size="8.5" font-weight="700" fill="#0369a1" text-anchor="middle">Kum</text>
+<rect x="628.0" y="826.0" width="96.0" height="52.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+<line x1="628.0" y1="826.0" x2="724.0" y2="878.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="724.0" y1="826.0" x2="628.0" y2="878.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="676.0" y="857.0" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Skap</text>
 <rect x="508.0" y="940.0" width="192.0" height="46.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
 <line x1="508.0" y1="940.0" x2="700.0" y2="986.0" stroke="#cbd5e1" stroke-width="1.2"/>
 <line x1="700.0" y1="940.0" x2="508.0" y2="986.0" stroke="#cbd5e1" stroke-width="1.2"/>
 <text x="604.0" y="968.0" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Sko + Benk + Jakker 1,9 m</text>
-<line x1="506.0" y1="904.0" x2="724.0" y2="904.0" stroke="#047857" stroke-width="1.2"/>
-<line x1="506.0" y1="898.0" x2="506.0" y2="910.0" stroke="#047857" stroke-width="1.2"/>
-<line x1="724.0" y1="898.0" x2="724.0" y2="910.0" stroke="#047857" stroke-width="1.2"/>
-<text x="615.0" y="898.0" font-size="10" font-weight="800" fill="#047857" text-anchor="middle">2,25 × 1,72 m = 3,9 m²</text>
+<line x1="506.0" y1="909.0" x2="724.0" y2="909.0" stroke="#047857" stroke-width="1.2"/>
+<line x1="506.0" y1="903.0" x2="506.0" y2="915.0" stroke="#047857" stroke-width="1.2"/>
+<line x1="724.0" y1="903.0" x2="724.0" y2="915.0" stroke="#047857" stroke-width="1.2"/>
+<text x="615.0" y="903.0" font-size="10" font-weight="800" fill="#047857" text-anchor="middle">2,25 × 1,64 m = 3,7 m²</text>
 <rect x="958.0" y="734.0" width="114.0" height="34.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
 <line x1="958.0" y1="734.0" x2="1072.0" y2="768.0" stroke="#cbd5e1" stroke-width="1.2"/>
 <line x1="1072.0" y1="734.0" x2="958.0" y2="768.0" stroke="#cbd5e1" stroke-width="1.2"/>
@@ -403,11 +404,11 @@
 <line x1="839.0" y1="320.0" x2="839.0" y2="560.0" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="10,5" opacity="0.82"/>
 <text x="574.0" y="690.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Trapp</text>
 <text x="574.0" y="714.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">4,8 m²</text>
-<text x="615.0" y="924.0" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">Garderobe / Vask / Sko</text>
-<text x="844.0" y="648.0" font-size="11.5" font-weight="800" fill="#c2410c" text-anchor="middle">FELLES SLUSE</text>
-<text x="844.0" y="664.0" font-size="9.5" font-weight="700" fill="#9a3412" text-anchor="middle">2,8 m² (1F + 2F)</text>
+<text x="615.0" y="928.0" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">Garderobe / Vask / Sko</text>
+<text x="830.0" y="628.0" font-size="11" font-weight="800" fill="#c2410c" text-anchor="middle">FELLES SLUSE</text>
+<text x="830.0" y="643.0" font-size="9.2" font-weight="700" fill="#9a3412" text-anchor="middle">2,3 m² (1F + 2F)</text>
 <text x="848.0" y="892.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Privat Hall</text>
-<text x="848.0" y="916.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">8,9 m²</text>
+<text x="848.0" y="916.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">9,4 m²</text>
 <text x="996.0" y="668.0" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">WC</text>
 <text x="996.0" y="684.0" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">1,6 m²</text>
 <text x="996.0" y="698.0" font-size="8.5" font-weight="600" fill="#64748b" text-anchor="middle">(dør i sluse)</text>
@@ -527,10 +528,10 @@
 <rect x="2201.0" y="988.0" width="286.0" height="14.0" fill="#475569" stroke="none" stroke-width="1"/>
 <rect x="2643.0" y="581.0" width="14.0" height="369.0" fill="#1e293b" stroke="none" stroke-width="1"/>
 <rect x="2599.0" y="950.0" width="15.0" height="440.0" fill="#1e293b" stroke="none" stroke-width="1"/>
-<line x1="2613.0" y1="515.0" x2="2613.0" y2="1736.0" stroke="#059669" stroke-width="2.2" stroke-dasharray="10,6" opacity="0.86"/>
-<text x="2613.0" y="502.0" font-size="13" font-weight="800" fill="#047857" text-anchor="middle">Hovedmøne 32,7° = bærevegg Bad &amp; Sov 2 (3 980 | 150 | 4 110 mm)</text>
-<rect x="2600.5" y="958.0" width="12.0" height="18.0" fill="#0284c7" stroke="#ffffff" stroke-width="1.2" rx="2"/>
-<text x="2627.0" y="1545.0" font-size="10" font-weight="700" fill="#047857" text-anchor="middle" transform="rotate(-90 2627.0 1545.0)">Mønebjelke i tak (3,15 m spenn)</text>
+<text x="2613.0" y="486.0" font-size="12.5" font-weight="800" fill="#0369a1" text-anchor="middle">Hovedmøne 32,7° = bærevegg Bad &amp; Sov 2 (3 980 | 150 | 4 110 mm)</text>
+<rect x="2600.5" y="1016.0" width="12.0" height="18.0" fill="#0284c7" stroke="#ffffff" stroke-width="1.2" rx="2"/>
+<text x="2592.0" y="1029.0" font-size="8.8" font-weight="700" fill="#0369a1" text-anchor="end">Rør → 1.etg</text>
+<text x="2627.0" y="1545.0" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle" transform="rotate(-90 2627.0 1545.0)">Mønebjelke i tak (3,15 m spenn)</text>
 <rect x="2606.5" y="944.0" width="418.5" height="12.0" fill="#475569" stroke="none" stroke-width="1"/>
 <rect x="2606.5" y="1144.0" width="418.5" height="12.0" fill="#475569" stroke="none" stroke-width="1"/>
 <rect x="2606.5" y="1384.0" width="418.5" height="12.0" fill="#475569" stroke="none" stroke-width="1"/>
@@ -725,6 +726,12 @@
 <rect x="2601.0" y="989.0" width="12.0" height="12.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
 <rect x="2601.0" y="1279.0" width="12.0" height="12.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
 <rect x="2406.0" y="1279.0" width="12.0" height="12.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+<polygon points="2120.0,500.0 3106.0,500.0 3106.0,1786.0 2120.0,1786.0 2120.0,1442.0 1820.0,1442.0 1820.0,915.0 2120.0,915.0" fill="none" stroke="#0284c7" stroke-width="2.3" stroke-linejoin="miter" stroke-dasharray="12,6"/>
+<line x1="2613.0" y1="500.0" x2="2613.0" y2="1786.0" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="14,6" opacity="0.88"/>
+<line x1="1820.0" y1="1178.5" x2="2383.5" y2="1178.5" stroke="#0284c7" stroke-width="2.3" stroke-dasharray="12,6" opacity="0.88"/>
+<line x1="2120.0" y1="915.0" x2="2383.5" y2="1178.5" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="8,5" opacity="0.88"/>
+<line x1="2120.0" y1="1442.0" x2="2383.5" y2="1178.5" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="8,5" opacity="0.88"/>
+<text x="2966.0" y="1806.0" font-size="9.8" font-weight="800" fill="#0369a1" text-anchor="middle">Blå stiplet = tak 32,7° inkl. 0,60 m utstikk</text>
 <text x="2274.0" y="690.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Trapp</text>
 <text x="2274.0" y="714.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">4,8 m²</text>
 <text x="2294.0" y="912.0" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Bod / Vask 4,3 m²</text>
@@ -742,65 +749,67 @@
 <text x="2376.0" y="1062.0" font-size="15.5" font-weight="800" fill="#854d0e" text-anchor="middle">SPISESTUE ~12,9 m²</text>
 <text x="2384.0" y="1428.0" font-size="16" font-weight="800" fill="#059669" text-anchor="middle">TV-STUE / SOFA ~18,4 m²</text>
 <text x="2384.0" y="1446.0" font-size="10" font-weight="600" fill="#047857" text-anchor="middle">(TV på romdeler/pipe • fri akse til sentrert dør)</text>
-<line x1="2180.0" y1="410.0" x2="3046.0" y2="410.0" stroke="#334155" stroke-width="2"/>
-<line x1="2180.0" y1="396.0" x2="2180.0" y2="424.0" stroke="#334155" stroke-width="2"/>
-<line x1="3046.0" y1="396.0" x2="3046.0" y2="424.0" stroke="#334155" stroke-width="2"/>
-<text x="2613.0" y="398.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">8,66 m (100 % rett hovedkropp i 2. etg!)</text>
-<line x1="2180.0" y1="456.0" x2="2613.0" y2="456.0" stroke="#047857" stroke-width="2"/>
-<line x1="2180.0" y1="442.0" x2="2180.0" y2="470.0" stroke="#047857" stroke-width="2"/>
-<line x1="2613.0" y1="442.0" x2="2613.0" y2="470.0" stroke="#047857" stroke-width="2"/>
-<text x="2396.5" y="444.0" font-size="20" font-weight="700" fill="#047857" text-anchor="middle">4,33 m (vest — 3 980 mm innv.)</text>
-<line x1="2613.0" y1="456.0" x2="3046.0" y2="456.0" stroke="#047857" stroke-width="2"/>
-<line x1="2613.0" y1="442.0" x2="2613.0" y2="470.0" stroke="#047857" stroke-width="2"/>
-<line x1="3046.0" y1="442.0" x2="3046.0" y2="470.0" stroke="#047857" stroke-width="2"/>
-<text x="2829.5" y="444.0" font-size="20" font-weight="700" fill="#047857" text-anchor="middle">4,33 m (øst — 4 110 mm / 3 855 mm)</text>
-<line x1="1880.0" y1="410.0" x2="2180.0" y2="410.0" stroke="#059669" stroke-width="2"/>
-<line x1="1880.0" y1="396.0" x2="1880.0" y2="424.0" stroke="#059669" stroke-width="2"/>
-<line x1="2180.0" y1="396.0" x2="2180.0" y2="424.0" stroke="#059669" stroke-width="2"/>
-<text x="2030.0" y="398.0" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">3,00 m vest-veranda</text>
+<line x1="2180.0" y1="402.0" x2="3046.0" y2="402.0" stroke="#334155" stroke-width="2"/>
+<line x1="2180.0" y1="388.0" x2="2180.0" y2="416.0" stroke="#334155" stroke-width="2"/>
+<line x1="3046.0" y1="388.0" x2="3046.0" y2="416.0" stroke="#334155" stroke-width="2"/>
+<text x="2613.0" y="390.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">8,66 m (100 % rett hovedkropp i 2. etg!)</text>
+<line x1="2180.0" y1="450.0" x2="2613.0" y2="450.0" stroke="#047857" stroke-width="2"/>
+<line x1="2180.0" y1="436.0" x2="2180.0" y2="464.0" stroke="#047857" stroke-width="2"/>
+<line x1="2613.0" y1="436.0" x2="2613.0" y2="464.0" stroke="#047857" stroke-width="2"/>
+<text x="2396.5" y="438.0" font-size="20" font-weight="700" fill="#047857" text-anchor="middle">4,33 m (vest — 3 980 mm innv.)</text>
+<line x1="2613.0" y1="450.0" x2="3046.0" y2="450.0" stroke="#047857" stroke-width="2"/>
+<line x1="2613.0" y1="436.0" x2="2613.0" y2="464.0" stroke="#047857" stroke-width="2"/>
+<line x1="3046.0" y1="436.0" x2="3046.0" y2="464.0" stroke="#047857" stroke-width="2"/>
+<text x="2829.5" y="438.0" font-size="20" font-weight="700" fill="#047857" text-anchor="middle">4,33 m (øst — 4 110 mm / 3 855 mm)</text>
+<line x1="1880.0" y1="402.0" x2="2180.0" y2="402.0" stroke="#059669" stroke-width="2"/>
+<line x1="1880.0" y1="388.0" x2="1880.0" y2="416.0" stroke="#059669" stroke-width="2"/>
+<line x1="2180.0" y1="388.0" x2="2180.0" y2="416.0" stroke="#059669" stroke-width="2"/>
+<text x="2030.0" y="390.0" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">3,00 m vest-veranda</text>
 <line x1="2418.0" y1="2011.0" x2="2808.0" y2="2011.0" stroke="#059669" stroke-width="2"/>
 <line x1="2418.0" y1="1997.0" x2="2418.0" y2="2025.0" stroke="#059669" stroke-width="2"/>
 <line x1="2808.0" y1="1997.0" x2="2808.0" y2="2025.0" stroke="#059669" stroke-width="2"/>
 <text x="2613.0" y="1999.0" font-size="20" font-weight="700" fill="#059669" text-anchor="middle">3,90 m (9,0 m² syd-veranda — sentrert)</text>
-<line x1="1805.0" y1="560.0" x2="1805.0" y2="975.0" stroke="#059669" stroke-width="2"/>
-<line x1="1791.0" y1="560.0" x2="1819.0" y2="560.0" stroke="#059669" stroke-width="2"/>
-<line x1="1791.0" y1="975.0" x2="1819.0" y2="975.0" stroke="#059669" stroke-width="2"/>
-<text x="1789.0" y="767.5" font-size="20" font-weight="700" fill="#059669" text-anchor="middle" transform="rotate(-90 1789.0 767.5)">4,15 m</text>
-<line x1="1805.0" y1="975.0" x2="1805.0" y2="1382.0" stroke="#0f172a" stroke-width="2"/>
-<line x1="1791.0" y1="975.0" x2="1819.0" y2="975.0" stroke="#0f172a" stroke-width="2"/>
-<line x1="1791.0" y1="1382.0" x2="1819.0" y2="1382.0" stroke="#0f172a" stroke-width="2"/>
-<text x="1789.0" y="1178.5" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 1789.0 1178.5)">4,07 m (følger 1.etg!)</text>
-<line x1="1805.0" y1="1382.0" x2="1805.0" y2="1726.0" stroke="#059669" stroke-width="2"/>
-<line x1="1791.0" y1="1382.0" x2="1819.0" y2="1382.0" stroke="#059669" stroke-width="2"/>
-<line x1="1791.0" y1="1726.0" x2="1819.0" y2="1726.0" stroke="#059669" stroke-width="2"/>
-<text x="1789.0" y="1554.0" font-size="20" font-weight="700" fill="#059669" text-anchor="middle" transform="rotate(-90 1789.0 1554.0)">3,44 m</text>
-<line x1="3105.0" y1="581.0" x2="3105.0" y2="950.0" stroke="#334155" stroke-width="2"/>
-<line x1="3091.0" y1="581.0" x2="3119.0" y2="581.0" stroke="#334155" stroke-width="2"/>
-<line x1="3091.0" y1="950.0" x2="3119.0" y2="950.0" stroke="#334155" stroke-width="2"/>
-<text x="3129.0" y="765.5" font-size="20" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 3129.0 765.5)">3,69 m</text>
-<line x1="3105.0" y1="950.0" x2="3105.0" y2="1150.0" stroke="#334155" stroke-width="2"/>
-<line x1="3091.0" y1="950.0" x2="3119.0" y2="950.0" stroke="#334155" stroke-width="2"/>
-<line x1="3091.0" y1="1150.0" x2="3119.0" y2="1150.0" stroke="#334155" stroke-width="2"/>
-<text x="3129.0" y="1050.0" font-size="20" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 3129.0 1050.0)">2,00 m</text>
-<line x1="3105.0" y1="1150.0" x2="3105.0" y2="1390.0" stroke="#334155" stroke-width="2"/>
-<line x1="3091.0" y1="1150.0" x2="3119.0" y2="1150.0" stroke="#334155" stroke-width="2"/>
-<line x1="3091.0" y1="1390.0" x2="3119.0" y2="1390.0" stroke="#334155" stroke-width="2"/>
-<text x="3129.0" y="1270.0" font-size="20" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 3129.0 1270.0)">2,40 m</text>
-<line x1="3105.0" y1="1390.0" x2="3105.0" y2="1705.0" stroke="#334155" stroke-width="2"/>
-<line x1="3091.0" y1="1390.0" x2="3119.0" y2="1390.0" stroke="#334155" stroke-width="2"/>
-<line x1="3091.0" y1="1705.0" x2="3119.0" y2="1705.0" stroke="#334155" stroke-width="2"/>
-<text x="3129.0" y="1547.5" font-size="20" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 3129.0 1547.5)">3,15 m</text>
-<line x1="3195.0" y1="560.0" x2="3195.0" y2="1726.0" stroke="#334155" stroke-width="2"/>
-<line x1="3181.0" y1="560.0" x2="3209.0" y2="560.0" stroke="#334155" stroke-width="2"/>
-<line x1="3181.0" y1="1726.0" x2="3209.0" y2="1726.0" stroke="#334155" stroke-width="2"/>
-<text x="3219.0" y="1143.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 3219.0 1143.0)">11,66 m (0 m syd-tilbygg i 2. etg!)</text>
+<line x1="1785.0" y1="560.0" x2="1785.0" y2="975.0" stroke="#059669" stroke-width="2"/>
+<line x1="1771.0" y1="560.0" x2="1799.0" y2="560.0" stroke="#059669" stroke-width="2"/>
+<line x1="1771.0" y1="975.0" x2="1799.0" y2="975.0" stroke="#059669" stroke-width="2"/>
+<text x="1769.0" y="767.5" font-size="20" font-weight="700" fill="#059669" text-anchor="middle" transform="rotate(-90 1769.0 767.5)">4,15 m</text>
+<line x1="1785.0" y1="975.0" x2="1785.0" y2="1382.0" stroke="#0f172a" stroke-width="2"/>
+<line x1="1771.0" y1="975.0" x2="1799.0" y2="975.0" stroke="#0f172a" stroke-width="2"/>
+<line x1="1771.0" y1="1382.0" x2="1799.0" y2="1382.0" stroke="#0f172a" stroke-width="2"/>
+<text x="1769.0" y="1178.5" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 1769.0 1178.5)">4,07 m (følger 1.etg!)</text>
+<line x1="1785.0" y1="1382.0" x2="1785.0" y2="1726.0" stroke="#059669" stroke-width="2"/>
+<line x1="1771.0" y1="1382.0" x2="1799.0" y2="1382.0" stroke="#059669" stroke-width="2"/>
+<line x1="1771.0" y1="1726.0" x2="1799.0" y2="1726.0" stroke="#059669" stroke-width="2"/>
+<text x="1769.0" y="1554.0" font-size="20" font-weight="700" fill="#059669" text-anchor="middle" transform="rotate(-90 1769.0 1554.0)">3,44 m</text>
+<line x1="3145.0" y1="581.0" x2="3145.0" y2="950.0" stroke="#334155" stroke-width="2"/>
+<line x1="3131.0" y1="581.0" x2="3159.0" y2="581.0" stroke="#334155" stroke-width="2"/>
+<line x1="3131.0" y1="950.0" x2="3159.0" y2="950.0" stroke="#334155" stroke-width="2"/>
+<text x="3169.0" y="765.5" font-size="20" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 3169.0 765.5)">3,69 m</text>
+<line x1="3145.0" y1="950.0" x2="3145.0" y2="1150.0" stroke="#334155" stroke-width="2"/>
+<line x1="3131.0" y1="950.0" x2="3159.0" y2="950.0" stroke="#334155" stroke-width="2"/>
+<line x1="3131.0" y1="1150.0" x2="3159.0" y2="1150.0" stroke="#334155" stroke-width="2"/>
+<text x="3169.0" y="1050.0" font-size="20" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 3169.0 1050.0)">2,00 m</text>
+<line x1="3145.0" y1="1150.0" x2="3145.0" y2="1390.0" stroke="#334155" stroke-width="2"/>
+<line x1="3131.0" y1="1150.0" x2="3159.0" y2="1150.0" stroke="#334155" stroke-width="2"/>
+<line x1="3131.0" y1="1390.0" x2="3159.0" y2="1390.0" stroke="#334155" stroke-width="2"/>
+<text x="3169.0" y="1270.0" font-size="20" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 3169.0 1270.0)">2,40 m</text>
+<line x1="3145.0" y1="1390.0" x2="3145.0" y2="1705.0" stroke="#334155" stroke-width="2"/>
+<line x1="3131.0" y1="1390.0" x2="3159.0" y2="1390.0" stroke="#334155" stroke-width="2"/>
+<line x1="3131.0" y1="1705.0" x2="3159.0" y2="1705.0" stroke="#334155" stroke-width="2"/>
+<text x="3169.0" y="1547.5" font-size="20" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 3169.0 1547.5)">3,15 m</text>
+<line x1="3225.0" y1="560.0" x2="3225.0" y2="1726.0" stroke="#334155" stroke-width="2"/>
+<line x1="3211.0" y1="560.0" x2="3239.0" y2="560.0" stroke="#334155" stroke-width="2"/>
+<line x1="3211.0" y1="1726.0" x2="3239.0" y2="1726.0" stroke="#334155" stroke-width="2"/>
+<text x="3249.0" y="1143.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 3249.0 1143.0)">11,66 m (0 m syd-tilbygg i 2. etg!)</text>
 <line x1="2853.0" y1="1726.0" x2="2853.0" y2="1956.0" stroke="#059669" stroke-width="2"/>
 <line x1="2839.0" y1="1726.0" x2="2867.0" y2="1726.0" stroke="#059669" stroke-width="2"/>
 <line x1="2839.0" y1="1956.0" x2="2867.0" y2="1956.0" stroke="#059669" stroke-width="2"/>
 <text x="2875.0" y="1841.0" font-size="20" font-weight="600" fill="#059669" text-anchor="middle" transform="rotate(-90 2875.0 1841.0)">2,30 m</text>
 <rect x="64" y="2262" width="3232" height="88" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
-<line x1="96" y1="2294" x2="160" y2="2294" stroke="#ea580c" stroke-width="3" stroke-dasharray="9,5"/>
-<text x="175" y="2300" font-size="17" font-weight="800" fill="#c2410c">Stiplet oransje = eksisterende 1946-vegger (10e/11e)</text>
-<text x="665" y="2300" font-size="16" font-weight="600" fill="#1e293b">• 1.etg: Beholder eksist. Y=4,35 (rett TV-vegg + 3,9 m² Garderobe/Vask) &amp; skjermvegg X=4,70 (privat Sov/Bad) • 12,8 m² Sov • 8,8 m² Bad • WC-dør i sluse</text>
-<text x="96" y="2334" font-size="16" font-weight="600" fill="#1e293b">• 4,07×3,00 m vest-tilbygg gjenbruker Y=4,15 &amp; Y=8,22 og gir 12,2 m² vest-veranda i 2.etg  • Sørterrasse m/ overbygd Ute-spisestue (8 pers) &amp; Grill/Utekjøkken</text>
+<line x1="96" y1="2294" x2="155" y2="2294" stroke="#ea580c" stroke-width="3" stroke-dasharray="9,5"/>
+<text x="168" y="2300" font-size="16.5" font-weight="800" fill="#c2410c">Eksist. 1946-vegger</text>
+<line x1="365" y1="2294" x2="424" y2="2294" stroke="#0284c7" stroke-width="3" stroke-dasharray="10,5"/>
+<text x="437" y="2300" font-size="16.5" font-weight="800" fill="#0369a1">Tak 32,7° inkl. 0,60 m utstikk &amp; gradrenner</text>
+<text x="820" y="2300" font-size="16" font-weight="600" fill="#1e293b">• 1.etg: Utadslående ytterdør + M8 WC-dør i sluse + full M9 (90 cm) kjellerdør m/ marginer • Rett TV-vegg Y=4,35 • Skjermvegg X=4,70</text>
+<text x="96" y="2334" font-size="16" font-weight="600" fill="#1e293b">• 2.etg: Rørsjakt 100 % på linje m/ 1.etg sør for søyle (427,435) • 4,07×3,00 m vest-tilbygg &amp; 12,2 m² vest-veranda • Sørterrasse m/ Ute-spisestue (8 pers) &amp; Grill</text>
 </svg>
