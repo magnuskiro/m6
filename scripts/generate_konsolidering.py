@@ -123,9 +123,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     WC_Y = 140          # Compact WC pushed north to flush w/ SLUSE_Y=140 (1,21 × 1,12 m = 1,4 m²) -> Benk/Skap BACK in Hall!
     STAIR_Y = 258       # Stair south wall (+8 cm -> 105 cm vegg mellom sluse & trapp = full M9 (90 cm) kjellerdør + marginer!)
     WC_X2 = 604         # Compact functional WC: 1,21 × 1,12 m = 1,4 m² (reuses X=470 on west, WC on east wet wall!)
-    BAD_X = 604         # Clean straight west wall of Bad 1.etg (8,6 m²) -> EXACT 121 cm (>=120 cm!) clear passage to Sov/Bad!
+    BAD_X = 604         # Clean west wall of Bad 1.etg (south of alcove) -> EXACT 121 cm (>=120 cm!) clear alcove to Sov/Bad!
+    BAD_ALCOVE_Y = 235  # Bad 1.etg expands WEST to X=470 (Y=140..235 -> tucked Vaskesøyle/Kombi V/T + 100 % free walkway to WC!)
     SOV_NORTH_Y = 395   # Sov / Kontor expanded +40 cm north (+1,4 m² -> 12,8 m²!) while keeping Y=725 & (427..470,435) intact!
-    PRIVACY_Y = 315     # Extends existing X=470 wall 80 cm north into Hall -> 129 cm past Benk/Skap + 121 cm alcove (>=120 cm!)
+    PRIVACY_Y = 363     # Kept X=470 privacy screen (Y=363..435) -> EXACT 122 cm (>=120 cm!) green opening from Privat Hall!
 
     # =========================================================================
     # 1. OUTDOOR SLATE TERRACES (ALT 1) + ACCESSIBLE PATH + PORCH + OPEN BASEMENT STAIR
@@ -223,22 +224,22 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     # Felles inngangssluse (2,3 m² — shared 1F + 2F vestibule, 1,20 m dør-til-dør, utadslående ytterdør!)
     pb.rect(EX_252, wo, SLUSE_X - EX_252, SLUSE_Y - wo, fill="#ffedd5", opacity=0.72)
-    # 1. etg PRIVATE Hall (9,4 m² — Y=140..435 west of X=470, Y=165..315 east -> full M9 kjellerdør + marginer!)
+    # 1. etg PRIVATE Hall (8,5 m² — Y=140..435 west of X=470 -> full M9 kjellerdør + Ø 1,50 m + 122 cm green passage!)
     pb.rect(EX_252, SLUSE_Y, EX_470 - EX_252, EX_Y435 - SLUSE_Y, fill="#f8fafc", opacity=0.95)
-    pb.rect(EX_470, WC_Y, BAD_X - EX_470, PRIVACY_Y - WC_Y, fill="#f8fafc", opacity=0.95)
-    # Built-in Garderobe / Vask / Sko (3,7 m² — 2,25 × 1,64 m south of stair, flush w/ kept Y=435!)
+    # Built-in Walk-in Garderobe (3,7 m² — 2,25 × 1,64 m south of stair, flush w/ kept Y=435!)
     pb.rect(wo, STAIR_Y, EX_252 - wo, EX_Y435 - STAIR_Y, fill="#ecfdf5", opacity=0.92)
-    # Framed shoe-free private Sov+Bad alcove shielded behind extended X=470 wall (121 cm wide, 129 cm past Benk/Skap -> >=120 cm!)
-    pb.rect(EX_470 + 7, PRIVACY_Y, BAD_X - (EX_470 + 7), SOV_NORTH_Y - PRIVACY_Y, fill="#f0fdf4", opacity=0.82)
-    pb.text(538, 342, "Skofri Sov/Bad", size=8.5, weight="800", fill="#047857")
-    pb.line(EX_470 + 10, 362, BAD_X - 9, 362, stroke="#047857", sw=1.1)
-    pb.text(538, 357, "121 cm", size=8.5, weight="800", fill="#047857")
-    pb.line(538, 190, 538, PRIVACY_Y - 4, stroke="#047857", sw=1.1, dash="4,3")
-    pb.text(548, 252, "129 cm passasje", size=8.4, weight="800", fill="#047857", rotate=-90)
+    # Shoe-free private Sov+Bad zone (121 cm wide, 122 cm >=120 cm green passage from Privat Hall!)
+    pb.rect(EX_470 + 7, BAD_ALCOVE_Y + 6, BAD_X - (EX_470 + 7), SOV_NORTH_Y - (BAD_ALCOVE_Y + 6), fill="#f0fdf4", opacity=0.82)
+    pb.line(EX_470, BAD_ALCOVE_Y + 8, EX_470, PRIVACY_Y - 3, stroke="#059669", sw=2.4, dash="6,4")
+    pb.text(484, 302, "122 cm åpning", size=8.4, weight="800", fill="#047857", rotate=-90)
+    pb.text(544, 310, "Skofri Sov/Bad", size=8.6, weight="800", fill="#047857")
+    pb.line(EX_470 + 10, 330, BAD_X - 9, 330, stroke="#047857", sw=1.1)
+    pb.text(544, 325, "121 cm", size=8.5, weight="800", fill="#047857")
 
     # East private rooms
-    pb.rect(SLUSE_X, wo, WC_X2 - SLUSE_X, WC_Y - wo, fill="#eff6ff", opacity=0.92)                       # Compact WC (1,6 m², door to sluse!)
-    pb.rect(BAD_X, wo, (866 - wo) - BAD_X, SOV_NORTH_Y - wo, fill="#eff6ff", opacity=0.88)               # Efficient Bad 1.etg (8,8 m²!)
+    pb.rect(SLUSE_X, wo, WC_X2 - SLUSE_X, WC_Y - wo, fill="#eff6ff", opacity=0.92)                       # Compact WC (1,4 m², door to sluse!)
+    pb.rect(EX_470 + 7, WC_Y + 7, BAD_X - (EX_470 + 7), BAD_ALCOVE_Y - (WC_Y + 7), fill="#eff6ff", opacity=0.88)  # Bad 1.etg NW vaskenisje!
+    pb.rect(BAD_X, wo, (866 - wo) - BAD_X, SOV_NORTH_Y - wo, fill="#eff6ff", opacity=0.88)               # Spacious Bad 1.etg (9,7 m²!)
     # Expanded Sov / Kontor (12,8 m² — keeps existing L-corner (427..470, 435) & (470, 395..435)!)
     pb.rect(EX_470 + 7, SOV_NORTH_Y, (866 - wo) - (EX_470 + 7), EX_Y435 - SOV_NORTH_Y, fill="#f0fdf4", opacity=0.78)
     pb.rect(cw + 7.5, EX_Y435, (866 - wo) - (cw + 7.5), sy_sov - EX_Y435, fill="#f0fdf4", opacity=0.78)
@@ -273,10 +274,14 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # 100 % CLEAN 2-MANNSBOLIG SEPARATION WALLS (ONE STRAIGHT EI60 WALL Y=140 ACROSS SLUSE + COMPACT WC!):
     pb.wall_v(SLUSE_X, wo, WC_Y, 14, fill="#c2410c")        # REUSES existing X=470 as EI60 wall (holds M8 WC door to sluse!)
     pb.wall_h(EX_252, BAD_X, SLUSE_Y, 14, fill="#c2410c")   # ONE continuous straight EI60 wall Y=140 across sluse + WC!
-    pb.wall_v(BAD_X, wo, SOV_NORTH_Y, 12)                   # Clean straight west wall of efficient 8,6 m² Bad 1.etg!
+    pb.wall_v(BAD_X, wo, WC_Y, 12)                          # Shared wet wall between compact WC & Bad 1.etg (Y=21..140)
+    # EXPANDED BAD 1.ETG WEST ALCOVE (X=470..604, Y=140..235 -> tucked Vaskesøyle, 100 % open to Bad 1.etg!):
+    pb.wall_v(EX_470, WC_Y, BAD_ALCOVE_Y, 14, fill="#1e293b")  # REUSES existing X=470 (flush alongside EI60 door swing!)
+    pb.wall_h(EX_470, BAD_X, BAD_ALCOVE_Y, 12, fill="#1e293b") # South wall of Bad 1.etg NW utility alcove (Y=235)
+    pb.wall_v(BAD_X, BAD_ALCOVE_Y, SOV_NORTH_Y, 12)            # West wall of Bad 1.etg holding M10 Bad door (Y=235..395)
 
-    # REUSED EXISTING STRUCTURAL WALLS + EXTENDED X=470 PRIVACY SCREEN WALL (Y=315..435):
-    pb.wall_v(EX_470, PRIVACY_Y, EX_Y435, 14, fill="#1e293b")  # REUSED existing X=470 extended 80 cm into Hall -> Sov privacy!
+    # REUSED EXISTING STRUCTURAL WALLS + X=470 PRIVACY SCREEN WALL (Y=363..435 -> 122 cm green opening!):
+    pb.wall_v(EX_470, PRIVACY_Y, EX_Y435, 14, fill="#1e293b")  # REUSED existing X=470 privacy screen (Y=363..435)!
     pb.wall_v(cw, EX_Y435, sy_sov, 15, fill="#1e293b")      # REUSED existing X=427 center ridge wall (Sov/Kontor!)
     pb.wall_h(EX_470, 866 - wo, SOV_NORTH_Y, 12)            # Expanded Sov north wall (Y=395 -> 12,8 m² Sov, 8,8 m² Bad!)
     pb.wall_h(cw, 866 - wo, sy_sov, 14, fill="#1e293b")     # REUSED existing Y=725 load-bearing wall (Sov/Kontor / Kjøkken!)
@@ -369,12 +374,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(158, 331, "2,25 × 1,64 m = 3,7 m²", size=9.4, weight="800", fill="#047857")
     pb.text(158, 349, "(>1,0 m fritt gulv)", size=8.2, weight="700", fill="#047857")
 
-    # Benk / Skap BACK under compact WC (Y=150..186 -> STILL 129 cm >= 120 cm passage to Sov/Bad!)
-    pb.wardrobe(478, 150, 116, 36, "Benk / Skap")
-    # Speil + Kommode vis-à-vis Garderobe/Vask på soverommets skjermvegg X=470!
-    pb.rect(428, 322, 34, 102, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
-    pb.line(460, 330, 460, 416, stroke="#0284c7", sw=3.2)   # Veggmontert speil
-    pb.text(444, 373, "Kommode + Speil", size=8.2, weight="700", fill="#334155", rotate=-90)
+    # Speil + Kommode vis-à-vis Walk-in Garderobe på soverommets skjermvegg X=470 (Y=364..428 -> 122 cm grønn åpning over!)
+    pb.rect(430, 364, 32, 64, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
+    pb.line(460, 370, 460, 422, stroke="#0284c7", sw=3.2)   # Veggmontert speil
+    pb.text(445, 396, "Komm.+Speil", size=7.4, weight="700", fill="#334155", rotate=-90)
     draw_circle(pb, 342, 336, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
     pb.text(342, 286, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
 
@@ -383,11 +386,11 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(546, 98, 48, 30, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)    # Kompakt håndvask SØ
     pb.rect(554, 104, 32, 18, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=4)
 
-    # EFFICIENT BAD 1. ETG (8,6 m² — 2,35 × 3,68 m: Bath + 100×100 walk-in shower + 1,40 m vanity + WC + Ø 1,50 m!)
-    pb.rect(665, 28, 174, 76, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=16)  # Badekar 174×76 nordøst
-    pb.rect(675, 37, 154, 58, fill="#eff6ff", stroke="#38bdf8", sw=1.3, rx=14)
-    pb.text(752, 70, "Badekar 174×76", size=10, weight="800", fill="#0369a1")
-    pb.rect(612, 28, 44, 56, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)    # Vegghengt WC i NV (vegg-i-vegg m/ lille WC!)
+    # SPACIOUS BAD 1. ETG (9,7 m² — NW utility alcove for Kombi V/T + 100 % FREE WALKWAY to WC & Bath + Ø 1,50 m on dry floor!)
+    pb.rect(672, 28, 168, 74, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=16)  # Badekar 168×74 nordøst (18 cm fri mot WC!)
+    pb.rect(682, 37, 148, 56, fill="#eff6ff", stroke="#38bdf8", sw=1.3, rx=14)
+    pb.text(756, 69, "Badekar 168×74", size=9.8, weight="800", fill="#0369a1")
+    pb.rect(616, 28, 38, 54, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)    # Vegghengt WC i NV — 153 cm helt fri adkomst rett foran!
     pb.rect(790, 122, 48, 142, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)  # Dobbel servant 1,40 m østvegg ved vindu!
     pb.rect(798, 140, 32, 40, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
     pb.rect(798, 202, 32, 40, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
@@ -396,13 +399,16 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.line(838, 288, 738, 388, stroke="#60a5fa", sw=1.2)
     pb.text(788, 338, "Trinnfri dusj", size=9.5, weight="800", fill="#0369a1")
     pb.text(788, 351, "100×100", size=8.5, weight="700", fill="#0284c7")
-    # Integrert Kombi V/T (60×60 på våtvegg v/ sluk!) + 80 cm Høyskap -> 118 cm arbeidsplass foran vaskemaskin!
-    pb.rect(612, 112, 60, 60, fill="#ffffff", stroke="#334155", sw=1.6, rx=4)
-    pb.text(642, 139, "Kombi", size=9.2, weight="800", fill="#0369a1")
-    pb.text(642, 152, "V/T", size=9.2, weight="800", fill="#0369a1")
-    pb.wardrobe(612, 176, 40, 80, "Skap")
-    draw_circle(pb, 720, 246, 68, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text(720, 200, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
+    # Tucked Vaskesøyle (Kombi V/T + overskap) in Bad's NEW NW alcove (X=478..538, Y=158..218 -> 2,52 m fritt foran + fri vei til WC!)
+    pb.rect(478, 158, 60, 60, fill="#ffffff", stroke="#334155", sw=1.6, rx=4)
+    pb.text(508, 185, "Kombi", size=9.2, weight="800", fill="#0369a1")
+    pb.text(508, 198, "V/T", size=9.2, weight="800", fill="#0369a1")
+    pb.text(571, 185, "Vaske-", size=7.8, weight="700", fill="#64748b")
+    pb.text(571, 196, "nisje", size=7.8, weight="700", fill="#64748b")
+    # Slim Høyskap (40×50) on west wall north of Bad door (0 obstacle to WC or Ø 1,50 m!)
+    pb.wardrobe(612, 240, 38, 50, "Skap")
+    draw_circle(pb, 716, 200, 68, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text(716, 154, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
 
     # EXPANDED SOV / KONTOR (12,8 m² — keeps Y=725 AND existing L-corner (427..470, 435) + (470, 315..435)!):
     # 2,7 m wardrobe west + 180×200 bed against SOUTH wall + 2× nightstands + 116×54 desk against BAD wall w/ >2,10 m behind chair!
@@ -538,11 +544,11 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(158, 312, "Walk-in Garderobe", size=11, weight="800", fill="#0f172a")
     pb.text(350, 68, "FELLES SLUSE", size=11, weight="800", fill="#c2410c")
     pb.text(350, 83, "2,3 m² (1F + 2F)", size=9.2, weight="700", fill="#9a3412")
-    pb.room_label(342, 346, "Privat Hall", "9,6 m²")
+    pb.room_label(342, 346, "Privat Hall", "8,5 m²")
     pb.text(510, 78, "WC", size=12, weight="800", fill="#0f172a")
     pb.text(510, 93, "1,4 m²", size=10, weight="700", fill="#475569")
     pb.text(510, 106, "(dør i sluse)", size=8.0, weight="600", fill="#64748b")
-    pb.room_label(720, 254, "Bad 1.etg", "8,6 m²")
+    pb.room_label(716, 208, "Bad 1.etg", "9,7 m²")
     pb.room_label(638, 608, "Sov / Kontor", "12,8 m²")
     pb.text(-68, 514, "STUE ~25,4 m²", size=15.5, weight="800", fill="#059669")
     pb.text(-68, 532, "(2-seter vest + 3-seter + 2 løse stoler)", size=9.4, weight="600", fill="#047857")
@@ -798,8 +804,8 @@ def write_floor1_only():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="140" fill="#0f172a"/>',
         f'<rect x="0" y="134" width="{W}" height="6" fill="#059669"/>',
-        f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 15): 1. ETASJE")}</text>',
-        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Ren Walk-in Garderobe (3,7 m² • >1,0 m fritt gulv) + integrert Kombi V/T i Bad 1.etg • 4 matchende østvinduer • Herskapelig kjøkken")}</text>',
+        f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 16): 1. ETASJE")}</text>',
+        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Utvidet 9,7 m² Bad m/ vaskenisje & fri vei til WC • 122 cm åpning til Sov/Bad • 3,7 m² Walk-in Garderobe • 4 matchende østvinduer • Herskapelig kjøkken")}</text>',
         f'<g transform="translate({W - 115}, 70)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
@@ -881,12 +887,12 @@ def write_combined_sheet():
         f'<rect x="0" y="0" width="{W}" height="142" fill="#0f172a"/>',
         f'<rect x="0" y="136" width="{W}" height="6" fill="#059669"/>',
         f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (1. + 2. ETASJE): KOMPLETT PLANLØSNING")}</text>',
-        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("1.etg (Utkast 15) + 2.etg (Utkast 13): Ren 3,7 m² Garderobe + Kombi V/T i Bad • Balansert 2.etg (13,0 / 10,1 / 9,5 m²) • 4 matchende østvinduer 1F=2F")}</text>',
+        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("1.etg (Utkast 16) + 2.etg (Utkast 13): 9,7 m² Bad m/ vaskenisje & fri WC-adkomst • 122 cm passasje • 3,7 m² Garderobe • Balansert 2.etg • 4 østvinduer")}</text>',
         f'<g transform="translate({W - 115}, 71)">'
         '<circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-24 10,14 0,6 -10,14" fill="#ffffff"/>'
         '<text x="0" y="29" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="860" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Utkast 15) — Walk-in Garderobe + Kombi V/T i Bad • 4 østvinduer • Herskapelig kjøkken</text>',
+        f'<text x="860" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Utkast 16) — 9,7 m² Bad m/ vaskenisje • 122 cm Sov/Bad • 3,7 m² Garderobe</text>',
         f'<text x="2550" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (Utkast 13) — 13,0 m² Hovedsov • 10,1 m² Sov 2 • 9,5 m² Sov 3 • 4 østvinduer</text>',
         f'<line x1="1685" y1="168" x2="1685" y2="{H - 135}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
