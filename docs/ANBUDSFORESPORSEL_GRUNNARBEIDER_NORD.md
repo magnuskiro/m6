@@ -123,7 +123,7 @@ flowchart TD
   * Montering av trappesluk / drensrenne i reposet foran kjellerdør med 110 mm tilkobling til drensledning.
   * Innstøping av 20 mm PEX-smelterør (tur/retur for vannbåren snøsmelting) i trinn og repos, med rørgjennomføring inn i kjeller.
 * **Dekke/platting for inngangsparti (1. etg):**
-  * Etablering av bærende konstruksjon/dekke for inngangsplattingen på kote **C+26,8** som danner det tette taket over kjellernedgangen, uteboden og el-skapet.
+  * Etablering av bærende konstruksjon/dekke for inngangsplattingen på kote **C+26,8** som danner det tette taket over kjellernedgangen, uteboden og el-skapet (dimensjonert med min. **Ø 1,50 m fri snusirkel** foran hoveddør iht. livsløpsstandard).
   * Etablering av trinn/avtrapping fra plattingen ned til tunet (C+26,8 ➔ C+25,0).
 * **Tekniske rørføringer og grøfter under ny såle (Kritisk grensesnitt før støp):**
   * Før utlegging av isolasjon og støping av såler (kote C+24,4) må alle tekniske føringer graves ned i beskyttende sandputer/pukk under sålenivå (ned mot kote ~C+23,9–24,1):
@@ -164,8 +164,8 @@ flowchart TD
 
 ### Post 6: Ny Gangvei / Sti fra Trollheggveien (kote C+26,4)
 * **Trasé & Lengde:** Ca. 25 lm gangvei fra eiendomsgrensen mot Trollheggveien i vest, i slak bue over plenen mot øst, frem til den nye inngangsdøren i 1. etg.
-* **Høydenivå:** Følger det øvre, naturlige hagenivået på kote **~C+26,4**.
-* **Oppbygging:** Avskraping av torv/gresslag (bredde ca. 1,2–1,5 m), utlegging av fiberduk N2, bærelag av komprimert pukk/knust fjell (0–32 mm / 10–15 cm), og topplag klargjort for skiferheller, granittkantstein eller subbus/singel.
+* **Høydenivå & Livsløpsadkomst:** Følger det øvre, naturlige hagenivået på kote **~C+26,4**, med slak, jevn stigning (**1:15–1:20**) opp de siste ca. 40 cm til inngangsplattingen på kote **C+26,8** slik at hovedinngangen har forberedt **trinnfri adkomst** (jf. `docs/SJEKKLISTE_ALDERSVENNLIG_BOLIG.md`).
+* **Oppbygging:** Avskraping av torv/gresslag (bredde ca. 1,2–1,5 m), utlegging av fiberduk N2, bærelag av komprimert pukk/knust fjell (0–32 mm / 10–15 cm), og topplag klargjort for fast, jevnt og sklisikkert dekke (skiferheller / belegningsstein uten snublekanter).
 
 ---
 

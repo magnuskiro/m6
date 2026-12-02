@@ -36,12 +36,17 @@
     * *Alt 1 (`2,10 m` nord):* Én sentrert ytterdør (`100/210`) på østveggen inn til flatt repos med dør nord til `Utebod (~2,3 m²)` og kjellertrapp ned vestover.
     * *Alt 2 (Catrine/Magnus, `2,50 m` nord):* Hele østhalvdelen av nord-tilbygget blir fullverdig **`Vaskerom (6,0 m²)`** vegg-i-vegg med `Bad 1. etg` (korteste rørstrekk!), med halvt nordvindu. Den lille nisjen sør for trappen (`2,2 m²`) frigjøres til ren `Garderobe / Bod`. Utvendig kjellertrapp (`3,65 m` lang) er **flyttet `1,35 m` lenger nord langs østveggen (`y = -0,75 → +2,90 m`)**: 3 åpne øverste trinn langs den tette østveggen på nord-tilbygget (`y = -0,75 → 0 m`), deretter lavt `12°` øst-hellende tak (`Z = 1,86 → 1,59 m`, `y = 0 → +2,90 m`) rett under overlys-vinduet på `Bad 1. etg` (`Z = 1,98–2,48 m`). Dette gir hele **`1,43 m` ren, fri hvit fasadevegg** før soveromsvinduet (`Sov / Kontor`, `y = 4,33 m`) i 1. etg! (Avstand mot østre nabogrense verifiseres mot 4 m-regel.)
 
-### 1. etasje (Hovedetasje — eksisterende hovedkropp + vest-tilbygg)
-* **Nordvest:** Separat `Trapp (4,8 m²)`, `Vaskerom (3,9 m²)` (Alt 1) eller kompakt `Vask/Bod (2,7 m²)` (Alt 2), og `Gang`.
-* **Nordøst:** `Bad (8,7 m²)` (dusj NV, badekar øst, WC vest, bred servantbenk m/ skap sør) + separat `WC` mot gangen.
-* **Midt-øst:** `Sov / Kontor (13,5 m²)` med skrivepult mot badvegg, dobbeltseng med hodegavl mot sør, `Skyvedørskap` langs vestveggen og liten kommodenisje ved døra.
-* **Sørøst:** `Kjøkken (14,5 m²)` med høyskapvegg mot soverom, benk langs østvegg, kjøkkenøy og dobbel terrassedør ut til markterrasse sør.
-* **Sørvest & Vest:** `Spisestue (~11–12,8 m²)` (8-pers bord) + åpen `Stue (~23–25 m²)` rundt frittstående, slanket original teglpipe (`95 × 55 cm` øst–vest).
+### 1. etasje (Hovedetasje — eksisterende hovedkropp + vest-tilbygg — **Livsløps- / Aldersvennlig standard**)
+* **Nordvest:** Separat `Trapp (4,8 m²)`, `Garderobe / Bod (2,1 m²)` (Alt 2 Panel 3) eller `Vaskerom (3,9 m²)` (Alt 1/3), og `Hall (10,0 m²)` innenfor `2,30 × 2,50 m` overbygd inngangsportal (`Ø 1,50 m` snusirkel + forberedt slak `1:15` rampe-trasé).
+* **Nordøst:** `Bad (8,7 m²)` (`100 × 100 cm` trinnfri dusj NV, `Ø 1,50 m` snusirkel, badekar øst, WC vest, bred servantbenk sør) + separat `WC` mot gangen.
+* **Midt-øst:** `Sov / Kontor (13,5 m²)` vegg-i-vegg med badet, god passasje (`≥ 80–90 cm`) på begge sider av dobbeltseng, skrivepult mot nord og `Skyvedørskap` mot vest.
+* **Sørøst:** `Kjøkken (14,5 m²)` med høyskapvegg mot soverom, benk langs østvegg, kjøkkenøy, komfyrvakt og dobbel terrassedør med **HC-terskel (`≤ 2,5 cm`)** rett ut i plan med markterrasse sør.
+* **Sørvest & Vest:** `Spisestue (~12,8 m²)` (8-pers bord) + åpen `Stue (~21,8 m²)` rundt frittstående, slanket original teglpipe (`95 × 55 cm` øst–vest) og sentrert vest-verandadør m/ **HC-terskel (`≤ 2,5 cm`)**.
+* **Innarbeidede livsløpskrav i 1. etg (jf. [SJEKKLISTE_ALDERSVENNLIG_BOLIG.md](SJEKKLISTE_ALDERSVENNLIG_BOLIG.md)):**
+  * **`M10` (`≥ 90 cm` lysåpning)** døråpninger til `Bad 1.etg`, `Sov/Kontor` og `Vaskerom`.
+  * **Terskelfrie gulv inne** i hele 1. etg + **HC-terskler (`≤ 2,5 cm`)** på ytter- og verandadører + skiferterrasse sør/vest lagt i plan med 1. etg-gulv.
+  * **Spikerslag allerede løst i veggoppbygging:** **`12 mm` rupanel bak alle vegger + `12 mm` fibergips (Fermacell) utenpå** gir fullverdig feste for støttehåndtak m.m. uten ekstra blokking.
+  * **Teknisk:** Blendingsfri belysning + bevegelsesstyrt nattlys mellom `Sov 1.etg` og `Bad 1.etg`, trekkerør for ev. dørautomatikk ved hovedinngang, seriekoblede optiske røykvarslere og komfyrvakt.
 
 ### 2. etasje (Soverom + Stue / Utleie-opsjon)
 * **Nordvest:** `Trapp (4,8 m²)`, lukkbar `Hall (4,5 m²)` (2-mannsbolig-deling) og `Bod / Vask (2,7–3,6 m²)`.
@@ -117,6 +122,6 @@ Eksisterende vest-utbygg (`2,28 × 4,07 m`) **rives helt** for enkel tilgang til
 - [ ] Verifisere bæring rundt riving av eksisterende vest-utbygg og åpen stue/spis/kjøkken-løsning rundt frittstående pipe
 - [ ] Sjekke 2-mannsbolig-krav (brannskille EI60 i trapp/etasjeskille, 2 pipeløp, forberedt kjøkken i 2. etg sørøst)
 - [ ] Innhente revidert kostnadsoverslag (uten syd-tilbygg) og samkjøre vedlikehold/påkostning-skille med skatterådgiver (#93)
-- [ ] Innarbeide livsløps-/aldersvennlig standard i 1. etg (`≥ 90 cm` døråpninger, terskelfrie gulv, HC-terskler, spikerslag i bad, trinnfri dusj & adkomst) — se [SJEKKLISTE_ALDERSVENNLIG_BOLIG.md](SJEKKLISTE_ALDERSVENNLIG_BOLIG.md)
+- [ ] Innarbeide livsløps-/aldersvennlig standard i 1. etg (`M10` / `≥ 90 cm` døråpninger, terskelfrie gulv, HC-terskler `≤ 2,5 cm`, `Ø 1,50 m` snusirkel i portal & bad, trinnfri dusj, forberedt slak adkomst/terrasse i plan; spikerslag allerede ivaretatt av `12 mm` rupanel + `12 mm` fibergips) — se [SJEKKLISTE_ALDERSVENNLIG_BOLIG.md](SJEKKLISTE_ALDERSVENNLIG_BOLIG.md)
 
 > *Disclaimer: AI-assistert forprosjekt og skissegrunnlag til bruk i arkitektbrief. Endelige tegninger, konstruksjonsberegninger og byggesøknad prosjekteres og godkjennes av ansvarlig søker/prosjekterende (KB Arkitekter / RIB).*

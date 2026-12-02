@@ -72,11 +72,18 @@ def draw_outer_shell_alt2(pb: PlanBuilder, north_ext: bool = True):
         pb.rect(221, -nd, 230, nd, fill="#f1f5f9", stroke="#64748b", sw=2, dash="10,6", opacity=0.92)
         pb.rect(233, -nd - 65, 206, 65, fill="#cbd5e1", stroke="#475569", sw=1.6)
         pb.line(233, -nd - 33, 439, -nd - 33, stroke="#475569", sw=1.4)
-        pb.rect(185, -nd + 45, 36, 165, fill="#e2e8f0", stroke="#64748b", sw=1.4)
+        # Prepared gentle 1:15 step-free ramp / level path along NW approach to portal!
+        pb.rect(-140, -nd + 45, 361, 130, fill="#e0f2fe", stroke="#0284c7", sw=1.6, dash="8,6", opacity=0.65)
+        pb.text(40, -nd + 106, "Forberedt trinnfri", size=11, weight="700", fill="#0369a1")
+        pb.text(40, -nd + 122, "rampe / fast dekke 1:15", size=10.5, weight="600", fill="#0369a1")
+        # 1,50 m turning circle (Ø 150 cm) inside covered entry portal!
+        px_c, py_c = pb.p(336, -135)
+        pb.add(f'<circle cx="{px_c:.1f}" cy="{py_c:.1f}" r="75" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="7,5" opacity="0.75"/>')
+        pb.text(336, -131, "Ø 1,50 m snusirkel", size=10.5, weight="700", fill="#6d28d9")
         pb.rect(221, -nd, 18, 18, fill="#ffffff", stroke="#0f172a", sw=2)
         pb.rect(433, -nd, 18, 18, fill="#ffffff", stroke="#0f172a", sw=2)
-        pb.text(336, -nd + 44, "Herskapelig portal", size=14, weight="700", fill="#059669")
-        pb.text(336, -nd + 64, "2,30 × 2,50 m (under tak)", size=12, weight="600", fill="#475569")
+        pb.text(336, -nd + 28, "Herskapelig portal", size=13.5, weight="700", fill="#059669")
+        pb.text(336, -nd + 46, "2,30 × 2,50 m (under tak)", size=11.5, weight="600", fill="#475569")
         pb.line(451, 0, 866, 0, stroke="#ea580c", sw=2.6, dash="12,8")
     else:
         pb.rect(221, -nd, 645, nd, fill="#f1f5f9", stroke="#94a3b8", sw=2, dash="10,6", opacity=0.55)
@@ -110,8 +117,8 @@ def draw_terraces_alt2(pb: PlanBuilder):
     pb.text(433, tl + 185, "Overbygd balkong 2.etg (2 søyler)", size=12, weight="700", fill="#475569")
     pb.text(-wd / 2, (wy2 + tl) / 2 - 8, "Lun SV-krok", size=13, weight="700", fill="#334155")
     pb.text(-wd / 2, (wy2 + tl) / 2 + 10, "(2,80 × 3,63 m)", size=11, weight="600", fill="#475569")
-    pb.text(433, tl + 286, "SKIFERTERRASSE SØR — 4,00 m dyp", size=16, weight="800", fill="#334155")
-    pb.text(433, tl + 308, "(går 3,63 m rundt SV-hjørnet til 4,40 m tverrfløy!)", size=12, weight="600", fill="#475569")
+    pb.text(433, tl + 286, "SKIFERTERRASSE SØR — 4,00 m dyp (i plan m/ 1.etg)", size=15.5, weight="800", fill="#334155")
+    pb.text(433, tl + 308, "(HC-terskel ≤ 2,5 cm + drensrist • går 3,63 m rundt SV-hjørnet til tverrfløy!)", size=12, weight="600", fill="#475569")
 
 
 def build_alt2_floor1(pb: PlanBuilder):
@@ -168,26 +175,29 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.line(170, 357, 170, 720, stroke="#94a3b8", sw=2.4, dash="8,8")
     pb.line(230, 745, 464, 745, stroke="#94a3b8", sw=2.4, dash="8,8")
 
-    # --- DOORS ---
-    # 1. Stately 156 x 210 cm outward-swinging grand entry door w/ sidelights on main north wall (X=266..422)
+    # --- DOORS (1. ETG LIVSLØPSSTANDARD: M10 >= 90 cm lysåpning + HC-terskler <= 2,5 cm!) ---
+    # 1. Stately 156 x 210 cm outward-swinging grand entry door w/ sidelights on main north wall (HC-terskel <= 2,5 cm!)
     pb.rect(266, 0, 156, 30, fill="#ffffff", stroke="#0f172a", sw=2)
     pb.rect(268, 8, 24, 14, fill="#bae6fd", stroke="#334155", sw=1.3)
     pb.rect(396, 8, 24, 14, fill="#bae6fd", stroke="#334155", sw=1.3)
     pb.door(294, 15, 98, "h_right_up", wall_t=30)
-    pb.text(344, -122, "156/210 (slår utover)", size=12, weight="700", fill="#059669")
+    pb.text(344, 48, "156/210 • HC ≤2,5 cm", size=10.5, weight="700", fill="#059669")
 
-    # 2. Direct internal door from Grand Hall into 7,8 m² Vaskerom/Grovinngang (X=472..548, Y=15!)
-    pb.door(474, 15, 76, "h_right_up", wall_t=30)
+    # 2. Direct internal M10 (90 cm) door from Grand Hall into 7,8 m² Vaskerom/Grovinngang
+    pb.door(465, 15, 86, "h_right_up", wall_t=30)
+    pb.text(508, -16, "M10", size=10, weight="800", fill="#6d28d9")
     # 3. Trapp opening + basement door + Garderobe/Bod door
     pb.rect(249, 40, 14, 92, fill="#ffffff")
     pb.door(256, 162, 80, "v_down_right", wall_t=12)
     pb.door(256, 272, 72, "v_down_left", wall_t=12)
-    # 4. Bad door (north of WC), WC door, Sov door
-    pb.door(556, 150, 80, "v_down_right", wall_t=12)
+    # 4. Bad 1.etg M10 (90 cm) door, WC door, Sov/Kontor M10 (90 cm) door
+    pb.door(556, 144, 90, "v_down_right", wall_t=12)
+    pb.text(538, 194, "M10", size=10, weight="800", fill="#6d28d9")
     pb.door(464, 286, 68, "v_down_right", wall_t=12)
-    pb.door(474, 363, 82, "h_right_down", wall_t=12)
+    pb.door(474, 363, 90, "h_right_down", wall_t=12)
+    pb.text(520, 382, "M10", size=10, weight="800", fill="#6d28d9")
 
-    # 5. Veranda doors: WEST centered (Y=517..649, 132 cm), SOUTH centered (X=353..513)
+    # 5. Veranda doors w/ HC-terskel <= 2,5 cm: WEST centered (Y=517..649), SOUTH centered (X=353..513)
     pb.rect(-wd, 517, 30, 132, fill="#ffffff", stroke="#334155", sw=2)
     pb.line(-wd + 15, 517, -wd + 15, 649, stroke="#0284c7", sw=3)
     pb.line(-wd, 517, -wd - 64, 517, stroke="#334155", sw=2.6)
@@ -196,7 +206,9 @@ def build_alt2_floor1(pb: PlanBuilder):
     _, py_w2 = pb.p(-wd, 649)
     pb.path(f"M {px_w - 64:.1f} {py_w1:.1f} A 64 64 0 0 0 {px_w:.1f} {py_w1 + 64:.1f}", stroke="#64748b", sw=1.6, dash="5,4")
     pb.path(f"M {px_w - 64:.1f} {py_w2:.1f} A 64 64 0 0 1 {px_w:.1f} {py_w2 - 64:.1f}", stroke="#64748b", sw=1.6, dash="5,4")
+    pb.text(-wd - 46, 486, "HC ≤2,5", size=9.5, weight="700", fill="#6d28d9")
     pb.double_terrace_door_h(433, tl - 15, 160, wall_t=30, swing_down=True)
+    pb.text(433, tl - 36, "HC-terskel ≤ 2,5 cm", size=10, weight="700", fill="#6d28d9")
 
     # --- WINDOWS (100% SYNCED WITH ALL 4 FACADES!) ---
     pb.window_h(128, 190, 15, 30)
@@ -229,15 +241,19 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.wardrobe(428, 395, 30, 335, "Bokhylle 30 cm")
     pb.wardrobe(42, 266, 175, 42, "Garderobe / Tek.")
 
-    # Bad 1. etg (8,7 m²)
-    pb.rect(568, 40, 92, 92, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
-    pb.line(568, 40, 660, 132, stroke="#60a5fa", sw=1.2)
-    pb.line(660, 40, 568, 132, stroke="#60a5fa", sw=1.2)
+    # Bad 1. etg (8,7 m² — trinnfri 100x100 dusj + Ø 1,50 m snusirkel + 12 mm rupanel/fibergips spikerslag!)
+    pb.rect(568, 40, 100, 100, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
+    pb.line(568, 40, 668, 140, stroke="#60a5fa", sw=1.2)
+    pb.line(668, 40, 568, 140, stroke="#60a5fa", sw=1.2)
+    pb.text(618, 134, "Trinnfri dusj", size=9.5, weight="700", fill="#0369a1")
     pb.rect(748, 52, 76, 175, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=16)
     pb.rect(568, 276, 46, 58, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
     pb.rect(646, 292, 178, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
     pb.rect(672, 300, 46, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=6)
     pb.rect(752, 300, 46, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=6)
+    px_b, py_b = pb.p(682, 205)
+    pb.add(f'<circle cx="{px_b:.1f}" cy="{py_b:.1f}" r="75" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6,5" opacity="0.72"/>')
+    pb.text(682, 186, "Ø 1,50 m", size=10, weight="700", fill="#6d28d9")
 
     # WC (1,2 m²)
     pb.rect(498, 250, 42, 48, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
@@ -453,9 +469,9 @@ def build_alt2_plan_sheet():
     svg.extend(pb2.els)
 
     svg.append(f'<rect x="60" y="{H - 122}" width="{W - 120}" height="92" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="95" y="{H - 84}" font-size="19" font-weight="800" fill="#0f172a">{esc("Alternativ 2 Panel 3 — Høydepunkter:")}</text>')
-    svg.append(f'<text x="480" y="{H - 84}" font-size="18" font-weight="600" fill="#1e293b">{esc("• 100 % sentrert vestfasade (3,63 | 4,40 | 3,63 m) på eksist. 11,66 m lengde  • 2,30×2,50 m herskapelig portal (156 cm dør utover)  • 7,8 m² Vaskerom rett ved Bad")}</text>')
-    svg.append(f'<text x="95" y="{H - 48}" font-size="17" font-weight="600" fill="#047857">{esc("• Parallelt 32,7° saltak på hovedtak, tverrfløy & nord-tilbygg • Pipa står 100 % FRITT på hovedtaket (+40 cm 3D klar av kilrenne!) • 3 balanserte takvinduer på østloftet • 4 soverom totalt")}</text>')
+    svg.append(f'<text x="95" y="{H - 84}" font-size="18.5" font-weight="800" fill="#0f172a">{esc("Alt 2 Panel 3 + Livsløpsstandard 1.etg:")}</text>')
+    svg.append(f'<text x="545" y="{H - 84}" font-size="17.5" font-weight="600" fill="#1e293b">{esc("• 100 % sentrert 11,66 m (0 m syd)  • M10 (≥90 cm) dører i 1.etg  • Terskelfri / HC-terskel ≤2,5 cm  • Ø 1,50 m snusirkel i portal & bad  • Trinnfri dusj")}</text>')
+    svg.append(f'<text x="95" y="{H - 48}" font-size="16.5" font-weight="600" fill="#047857">{esc("• Parallelt 32,7° saltak (+40 cm 3D klar av pipe!)  • 12 mm rupanel + 12 mm fibergips (fullt spikerslag)  • Forberedt 1:15 adkomst & terrasse i plan  • 3 takvinduer øst")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_alt2_symmetrisk_vest.svg")
