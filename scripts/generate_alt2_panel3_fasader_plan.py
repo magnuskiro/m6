@@ -188,8 +188,9 @@ def draw_wide_u_stair_with_wardrobe(pb: PlanBuilder, x=36, y=36, w=214, h=295, f
     pb.line(x_c1 + 58, y_c1 + 6, x_c1 + 58, y_c2 - 6, stroke="#94a3b8", sw=1.2, dash="4,3")
     # Hanging rod indicator in front wardrobe
     pb.line(x + w - 34, y_c1 + 14, x + w - 34, y_c2 - 14, stroke="#64748b", sw=1.3, dash="6,4")
-    # Double wardrobe doors opening east into Hall
-    pb.line(x + w, y_c1 + 10, x + w, y_c2 - 10, stroke="#059669", sw=2.8)
+    # Double wardrobe doors opening east into Hall (in 1.etg placed south of Y=150 2-mannsbolig split!)
+    door_y1 = y_c1 + 30 if floor == 1 else y_c1 + 10
+    pb.line(x + w, door_y1, x + w, y_c2 - 8, stroke="#059669", sw=2.8)
     label_top = "Garderobe-" if floor == 1 else "Garderobe /"
     label_bot = "skap (midt)" if floor == 1 else "Kott (midt)"
     pb.text(x_c1 + (w - fl) / 2, (y_c1 + y_c2) / 2 - 10, label_top, size=11, weight="800", fill="#047857")
@@ -249,8 +250,20 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.wall_h(464, 836, 423, 14)  # Existing E-W load-bearing wall #1 (4,23 m!) — straight across WC, Bad & Sov!
     pb.wall_h(464, 836, 775, 14)  # Existing E-W load-bearing wall #2 (aligned w/ chimney south face!)
 
-    # Subtle structural bearing-line reference markers on Y=423 & X=464
-    pb.line(464, 30, 464, 288, stroke="#94a3b8", sw=1.8, dash="6,6", opacity=0.65)
+    # Subtle structural bearing-line reference + PREPARED 2-MANNSBOLIG HORIZONTAL SPLIT (1.etg vs OPP 2.etg!)
+    # Today: completely open grand Hall. Later: add 1,20 m wall at X=464 (Y=30..150) + 2,08 m wall w/ M10 EI60 door at Y=150!
+    pb.rect(256, 30, 208, 120, fill="#fff7ed", opacity=0.45)
+    pb.line(464, 30, 464, 150, stroke="#ea580c", sw=2.4, dash="7,5")
+    pb.line(256, 150, 315, 150, stroke="#ea580c", sw=2.4, dash="7,5")
+    pb.line(405, 150, 464, 150, stroke="#ea580c", sw=2.4, dash="7,5")
+    # Dashed prepared M10 (90 cm) EI60 apartment entry door at Y=150 (X=315..405, swings inward south into 1.etg!)
+    pb.line(315, 150, 315, 232, stroke="#ea580c", sw=1.8, dash="5,4")
+    px_d1, py_d1 = pb.p(315, 232)
+    px_d2, py_d2 = pb.p(405, 150)
+    pb.path(f"M {px_d1:.1f} {py_d1:.1f} A 85 85 0 0 0 {px_d2:.1f} {py_d2:.1f}", stroke="#ea580c", sw=1.5, dash="5,4")
+    pb.text(360, 88, "Felles sluse (2-mannsbolig)", size=10, weight="800", fill="#c2410c")
+    pb.text(360, 103, "→ OPP 2.etg / dør 1.etg", size=9.5, weight="600", fill="#c2410c")
+    pb.text(360, 143, "Klargjort EI60 delevegg + M10", size=9, weight="700", fill="#c2410c")
     pb.line(170, 338, 170, 720, stroke="#94a3b8", sw=2.4, dash="8,8")
     pb.line(230, 775, 464, 775, stroke="#94a3b8", sw=2.4, dash="8,8")
 
@@ -265,16 +278,16 @@ def build_alt2_floor1(pb: PlanBuilder):
     # 2. Direct internal M10 (90 cm) door from Grand Hall into 7,8 m² Vaskerom/Grovinngang
     pb.door(480, 15, 90, "h_right_up", wall_t=30)
     pb.text(525, -16, "M10", size=10, weight="800", fill="#6d28d9")
-    # 3. Wide U-stair openings: OPP 2.etg (north Y=36..126), built-in center wardrobe (Y=132..235), NED KJELLER (south Y=246..326)
+    # 3. Wide U-stair openings: OPP 2.etg (north Y=36..126 -> inside Felles sluse!), built-in center wardrobe (Y=156..236 -> private 1.etg!), NED KJELLER (Y=246..326 -> private 1.etg!)
     pb.rect(249, 36, 14, 90, fill="#ffffff")
-    pb.rect(249, 132, 14, 103, fill="#f0fdf4")
+    pb.rect(249, 156, 14, 80, fill="#f0fdf4")
     pb.door(256, 246, 80, "v_down_right", wall_t=12)
-    # 4. Bad 1.etg M10 (90 cm) door (at X=580, clear of Gard.!), WC door (at X=464), Sov/Kontor M10 (90 cm) door (at Y=423!)
-    pb.door(580, 132, 90, "v_down_right", wall_t=12)
-    pb.text(562, 182, "M10", size=10, weight="800", fill="#6d28d9")
+    # 4. Bad 1.etg M10 (90 cm) door (X=580, south of Y=150 split -> private 1.etg!), WC door (X=464), Sov/Kontor M10 (90 cm) door on WEST wall (X=464, direct to hallway!)
+    pb.door(580, 158, 90, "v_down_right", wall_t=12)
+    pb.text(562, 208, "M10", size=10, weight="800", fill="#6d28d9")
     pb.door(464, 315, 74, "v_down_left", wall_t=12)
-    pb.door(474, 423, 90, "h_right_down", wall_t=12)
-    pb.text(520, 444, "M10", size=10, weight="800", fill="#6d28d9")
+    pb.door(464, 438, 90, "v_down_right", wall_t=14)
+    pb.text(446, 488, "M10", size=10, weight="800", fill="#6d28d9")
 
     # 5. Veranda doors w/ HC-terskel <= 2,5 cm: WEST centered (Y=517..649), SOUTH centered (X=353..513)
     pb.rect(-wd, 517, 30, 132, fill="#ffffff", stroke="#334155", sw=2)
@@ -315,9 +328,8 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.wardrobe(774, -120, 54, 110, "Skap")
     pb.room_label(648, -110, "Vaskerom / Grovinng.", "7,8 m²", "(rett ved Bad & Hall)")
 
-    # Grand Hall wardrobe & Bokhylle
-    pb.wardrobe(468, 240, 104, 44, "Gard.")
-    pb.wardrobe(428, 435, 30, 325, "Bokhylle 30 cm")
+    # Private 1.etg hallway Bokhylle south of Sov M10 door (keeps X=464..580 corridor 100% open to Vaskerom & Bad!)
+    pb.wardrobe(428, 540, 30, 225, "Bokhylle 30 cm")
 
     # Bad 1. etg (9,7 m² rent rektangel på eksist. bærevegg Y=423 — trinnfri 100x100 dusj + Ø 1,50 m snusirkel!)
     pb.rect(592, 40, 100, 100, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
@@ -337,11 +349,11 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.rect(512, 366, 44, 48, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
     pb.rect(544, 298, 28, 38, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
 
-    # Sov / Kontor 1. etg (12,4 m² — eksakt mellom eksist. bærevegger Y=423 & Y=775!)
+    # Sov / Kontor 1. etg (12,4 m² — eksakt mellom eksist. bærevegger Y=423 & Y=775; M10-dør rett ut til gang!)
     pb.rect(655, 436, 155, 52, fill="#ffffff", stroke="#64748b", sw=1.8, rx=3)
     pb.text(732, 467, "Skrivepult", size=12.5, weight="600", fill="#475569")
     pb.double_bed(618, 558, w=200, h=176, head="right")
-    pb.wardrobe(474, 515, 58, 245, "Skyvedørskap")
+    pb.wardrobe(474, 542, 58, 220, "Skyvedørskap")
 
     # Kjøkken (13,0 m² — Y=775..1136)
     pb.rect(474, 785, 352, 56, fill="#ffffff", stroke="#64748b", sw=1.8)
@@ -377,7 +389,8 @@ def build_alt2_floor1(pb: PlanBuilder):
     pb.text(74, 770, "rundgang", size=9.5, weight="700", fill="#047857")
 
     # Room labels (Trapp + center wardrobe already labeled inside draw_wide_u_stair_with_wardrobe!)
-    pb.room_label(395, 142, "Hall / Gard.", "11,2 m²", "(herskapelig)")
+    pb.room_label(392, 232, "Hall / Gard.", "11,2 m²", "(privat 1.etg)")
+    pb.text(522, 108, "Privat gang", size=9.5, weight="700", fill="#047857", rotate=-90)
     pb.room_label(505, 326, "WC", "1,5 m²")
     pb.room_label(708, 272, "Bad", "9,7 m²")
     pb.room_label(648, 526, "Sov / Kontor", "12,4 m²")
