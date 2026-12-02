@@ -51,7 +51,7 @@ EX_252 = 252            # Existing N-S wall NW (Y=20..435): Stair / Hall east wa
 EX_470 = 470            # Existing N-S load-bearing wall north (Y=20..435): REUSED for WC west wall (1F) & Hovedsov (2F)!
 EX_Y435 = 435           # Existing north cross load-bearing wall (Y=435)
 EX_Y725 = 725           # Existing south cross load-bearing wall (Y=725) — KEPT 100 % INTACT between Sov/Kontor & Kjøkken!
-SOV3_X = 528            # Soverom 3 west wall in 2.etg stepped east of centered 150 cm south door (X=358..508)
+SOV3_X = 518            # Soverom 3 west wall in 2.etg (10 cm clear east of centered 150 cm south door X=358..508 -> 9,5 m²!)
 
 # West wing (1F Stue) & matching West Veranda (2F): 4,07 × 3,00 m (+20 cm west -> wider Stue, REUSES Y=415 & Y=822!)
 WEST_Y1 = 415
@@ -342,11 +342,11 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.window_v(wo / 2, 915, 1045, wo)          # Spisestue vest
     pb.window_h(85, 205, tl - wo / 2, wo)       # Sørgavl vest (speilet m/ 2.etg!)
     pb.window_h(661, 781, tl - wo / 2, wo)      # Sørgavl øst — Kjøkken (speilet m/ 2.etg!)
-    # 4 IDENTICAL EAST WINDOWS (106 cm each, 100 % vertically aligned w/ 2. etg!)
-    pb.window_v(866 - wo / 2, 142, 248, wo)     # Øst 1: Bad 1.etg (over dobbel servant) / Hovedsov 2.etg
-    pb.window_v(866 - wo / 2, 487, 593, wo)     # Øst 2: Sov / Kontor 1.etg / Bad 2.etg
-    pb.window_v(866 - wo / 2, 742, 848, wo)     # Øst 3: Kjøkken NØ (over kaffebenk) / Sov 2 2.etg
-    pb.window_v(866 - wo / 2, 975, 1081, wo)    # Øst 4: Kjøkken (over dobbel Belfast-vask) / Soverom 3 2.etg
+    # 4 IDENTICAL EAST WINDOWS (96 cm / M10 each, 100 % vertically aligned w/ 2. etg!)
+    pb.window_v(866 - wo / 2, 147, 243, wo)     # Øst 1: Bad 1.etg (over dobbel servant) / Hovedsov 2.etg
+    pb.window_v(866 - wo / 2, 472, 568, wo)     # Øst 2: Sov / Kontor 1.etg (klar av pult) / Bad 2.etg
+    pb.window_v(866 - wo / 2, 736, 832, wo)     # Øst 3: Kjøkken NØ (over kaffebenk) / Sov 2 2.etg
+    pb.window_v(866 - wo / 2, 980, 1076, wo)    # Øst 4: Kjøkken (over dobbel Belfast-vask) / Soverom 3 2.etg
 
     # =========================================================================
     # 7. FIXTURES & FURNITURE
@@ -605,23 +605,28 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     # North-west core in 2.etg:
     #   * Bod / Vask (4,3 m², X=21..307, Y=250..435 minus recessed 95×55 cm hallway wardrobe in NE!)
     #   * 80 cm Bod/Vask door (Y=352..432) & built-in wardrobe (Y=256..351) SIDE BY SIDE facing EAST into hall!
-    #   * REUSES BOTH existing 1946 structural walls X=470 (Y=21..435) AND Y=435 (X=427..845) — ZERO columns inside rooms!
+    #   * REUSES EXACT EXISTING L-CORNER (427..470, 435) + (470, 21..435) JUST LIKE 1. ETG (0 columns inside rooms!)
+    #   * Balanced bedroom sizes: Hovedsov 13,0 m² (-2 m²), Bad 7,7 m², Sov 2 10,1 m² (+1,2 m²), Sov 3 9,5 m² (+0,9 m²)!
+    HS_Y = 380
+    BAD2_Y = 585
+    SOV2_Y = 842
     pb.rect(wo, 250, 307 - wo, EX_Y435 - 250, fill="#ecfdf5", opacity=0.92)
     pb.rect(EX_252, 250, 55, 102, fill="#fef3c7", opacity=0.88)
     pb.rect(239, wo, (hs_x - 7) - 239, 250 - wo, fill="#f8fafc", opacity=0.94)
     pb.rect(307, 250, (hs_x - 7) - 307, EX_Y435 - 250, fill="#f8fafc", opacity=0.76)
 
-    pb.rect(hs_x + 7, wo, (866 - wo) - (hs_x + 7), EX_Y435 - wo, fill="#f0fdf4", opacity=0.78)     # Hovedsoverom (15,0 m², X=470 & Y=435!)
-    pb.rect(cw + 7.5, EX_Y435, (866 - wo) - (cw + 7.5), 635 - EX_Y435, fill="#eff6ff", opacity=0.88)  # Bad 2.etg (7,7 m², Y=435..635!)
-    pb.rect(cw + 7.5, 635, (866 - wo) - (cw + 7.5), 865 - 635, fill="#fef3c7", opacity=0.65)       # Sov 2 (8,9 m², Y=635..865!)
-    pb.rect(s3x + 6, 865, (866 - wo) - (s3x + 6), (tl - wo) - 865, fill="#f0fdf4", opacity=0.74)   # Soverom 3 (8,6 m², Y=865..1145!)
+    pb.rect(hs_x + 7, wo, (866 - wo) - (hs_x + 7), HS_Y - wo, fill="#f0fdf4", opacity=0.78)           # Hovedsoverom (13,0 m²!)
+    pb.rect(hs_x + 7, HS_Y, (866 - wo) - (hs_x + 7), EX_Y435 - HS_Y, fill="#eff6ff", opacity=0.88)    # Bad 2.etg north (east of X=470)
+    pb.rect(cw + 7.5, EX_Y435, (866 - wo) - (cw + 7.5), BAD2_Y - EX_Y435, fill="#eff6ff", opacity=0.88)  # Bad 2.etg south (7,7 m²!)
+    pb.rect(cw + 7.5, BAD2_Y, (866 - wo) - (cw + 7.5), SOV2_Y - BAD2_Y, fill="#fef3c7", opacity=0.65) # Sov 2 (10,1 m²!)
+    pb.rect(s3x + 6, SOV2_Y, (866 - wo) - (s3x + 6), (tl - wo) - SOV2_Y, fill="#f0fdf4", opacity=0.74)  # Soverom 3 (9,5 m²!)
 
     pb.rect(wo, EX_Y435, (cw - 7.5) - wo, 748 - EX_Y435, fill="#fefce8", opacity=0.88)
-    pb.rect(wo, 748, (cw - 7.5) - wo, 865 - 748, fill="#fffbeb", opacity=0.90)
-    pb.rect(wo, 865, (s3x - 6) - wo, (tl - wo) - 865, fill="#fffbeb", opacity=0.90)
+    pb.rect(wo, 748, (cw - 7.5) - wo, SOV2_Y - 748, fill="#fffbeb", opacity=0.90)
+    pb.rect(wo, SOV2_Y, (s3x - 6) - wo, (tl - wo) - SOV2_Y, fill="#fffbeb", opacity=0.90)
 
-    pb.rect(309, EX_Y435, 110, 865 - EX_Y435, fill="#f1f5f9", opacity=0.80)
-    pb.line(309, EX_Y435, 309, 865, stroke="#94a3b8", sw=1.8, dash="6,6")
+    pb.rect(309, EX_Y435, 110, SOV2_Y - EX_Y435, fill="#f1f5f9", opacity=0.80)
+    pb.line(309, EX_Y435, 309, SOV2_Y, stroke="#94a3b8", sw=1.8, dash="6,6")
     pb.text(364, 588, "Gangpassasje 110 cm", size=12, weight="700", fill="#64748b", rotate=-90)
 
     pb.wall_h(wo, hs_x, 250, 12)
@@ -629,26 +634,27 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.wall_h(EX_252, 307, 352, 10)                                    # Divider between built-in wardrobe & 80 cm Bod/Vask door
     pb.wall_v(307, 352, EX_Y435, 12)                                   # East wall holding 80 cm Bod/Vask door (flush w/ wardrobe!)
     pb.wall_h(wo, 307, EX_Y435, 14, fill="#1e293b")                    # REUSED existing Y=435 west wall (NO door into Spisestue!)
-    pb.wall_v(hs_x, wo, EX_Y435, 14, fill="#1e293b")                   # REUSED existing 1946 west wall of Hovedsov (X=470, Y=21..435!)
-    pb.wall_h(cw, 866 - wo, EX_Y435, 14, fill="#1e293b")               # REUSED existing 1946 cross wall Y=435 (Hovedsov / Bad 2.etg!)
-    pb.wall_v(cw, EX_Y435, 865, 15, fill="#1e293b")                    # REUSED existing 1946 center ridge wall (X=427, Y=435..865!)
+    pb.wall_v(hs_x, wo, EX_Y435, 14, fill="#1e293b")                   # REUSED existing 1946 wall X=470 down to (470, 435)!
+    pb.wall_h(cw, hs_x, EX_Y435, 14, fill="#1e293b")                   # REUSED existing L-corner (427..470, 435) — SAME AS 1. ETG!
+    pb.wall_v(cw, EX_Y435, SOV2_Y, 15, fill="#1e293b")                 # REUSED existing 1946 center ridge wall (X=427, Y=435..842!)
     pb.text(rx, -74, "Hovedmøne 32,7° = bærevegg Bad & Sov 2 (3 980 | 150 | 4 110 mm)", size=12.5, weight="800", fill="#0369a1")
     # Vertical plumbing shaft aligned 100 % with 1.etg (SOUTH of red structural column (427, 435)!)
     pb.rect(cw - 6, 456, 12, 18, fill="#0284c7", stroke="#ffffff", sw=1.2, rx=2)
     pb.text(412, 469, "Rør → 1.etg", size=8.8, weight="700", fill="#0369a1", anchor="end")
-    pb.text(rx + 14, 1000, "Mønebjelke i tak (2,80 m spenn)", size=10, weight="700", fill="#0369a1", rotate=-90)
-    pb.wall_h(cw, 866 - wo, 635, 12)
-    pb.wall_h(cw, 866 - wo, 865, 12)
-    pb.wall_v(s3x, 865, tl - wo, 12)
+    pb.text(rx + 14, 990, "Mønebjelke i tak (3,03 m spenn)", size=10, weight="700", fill="#0369a1", rotate=-90)
+    pb.wall_h(hs_x, 866 - wo, HS_Y, 12)                                # Hovedsov / Bad 2.etg wall (Y=380 -> 13,0 m² Hovedsov!)
+    pb.wall_h(cw, 866 - wo, BAD2_Y, 12)                                # Bad 2.etg / Sov 2 wall (Y=585 -> 7,7 m² Bad!)
+    pb.wall_h(cw, 866 - wo, SOV2_Y, 12)                                # Sov 2 / Soverom 3 wall (Y=842 -> 10,1 m² Sov 2 / 9,5 m² Sov 3!)
+    pb.wall_v(s3x, SOV2_Y, tl - wo, 12)
     pb.wall_h(wo, 135, 748, 14, fill="#334155")
     pb.text(78, 738, "Romdeler", size=10, weight="800", fill="#334155")
 
     pb.door(342, 250, 90, "h_right_down", wall_t=12)                   # EI60-ready apartment door from open Hall/Repos
     pb.door(307, 354, 80, "v_down_left", wall_t=12)                    # 80 cm Bod/Vask door opening into hall (side-by-side w/ wardrobe!)
     pb.door(hs_x, 282, 82, "v_down_right", wall_t=14)                  # Hovedsoverom (on reused existing wall X=470!)
-    pb.door(cw, 622, 80, "v_up_right", wall_t=15)                      # Bad 2.etg door (back-to-back w/ Sov 2 door at Y=635!)
-    pb.door(cw, 646, 82, "v_down_right", wall_t=15)                    # Sov 2 door
-    pb.door(s3x, 878, 80, "v_down_right", wall_t=12)                   # Soverom 3 door
+    pb.door(cw, 572, 80, "v_up_right", wall_t=15)                      # Bad 2.etg door (18 cm clear of Rør, back-to-back w/ Sov 2!)
+    pb.door(cw, 596, 82, "v_down_right", wall_t=15)                    # Sov 2 door
+    pb.door(s3x, 858, 80, "v_down_right", wall_t=12)                   # Soverom 3 door
 
     pb.rect(0, 540, wo, 132, fill="#ffffff", stroke="#334155", sw=2)
     pb.line(wo / 2, 540, wo / 2, 672, stroke="#0284c7", sw=3)
@@ -667,11 +673,11 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.window_v(wo / 2, 975, 1095, wo)
     pb.window_h(85, 205, tl - wo / 2, wo)
     pb.window_h(661, 781, tl - wo / 2, wo)
-    # 4 IDENTICAL EAST WINDOWS (106 cm each — 100 % vertically aligned w/ 1. etg!)
-    pb.window_v(866 - wo / 2, 142, 248, wo)     # Øst 1: Hovedsov 2.etg / Bad 1.etg
-    pb.window_v(866 - wo / 2, 487, 593, wo)     # Øst 2: Bad 2.etg / Sov 1.etg
-    pb.window_v(866 - wo / 2, 742, 848, wo)     # Øst 3: Sov 2 2.etg / Kjøkken NØ 1.etg
-    pb.window_v(866 - wo / 2, 975, 1081, wo)    # Øst 4: Soverom 3 2.etg / Kjøkken Belfast-vask 1.etg
+    # 4 IDENTICAL EAST WINDOWS (96 cm / M10 each — 100 % vertically aligned w/ 1. etg!)
+    pb.window_v(866 - wo / 2, 147, 243, wo)     # Øst 1: Hovedsov 2.etg / Bad 1.etg
+    pb.window_v(866 - wo / 2, 472, 568, wo)     # Øst 2: Bad 2.etg / Sov 1.etg
+    pb.window_v(866 - wo / 2, 736, 832, wo)     # Øst 3: Sov 2 2.etg / Kjøkken NØ 1.etg
+    pb.window_v(866 - wo / 2, 980, 1076, wo)    # Øst 4: Soverom 3 2.etg / Kjøkken Belfast-vask 1.etg
 
     pb.stairs_u(27, 27, 212, 212, floor=2)
     pb.line(130, 27, 195, 126, stroke="#0f172a", sw=2.0, dash="5,4")
@@ -687,30 +693,30 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
 
     pb.double_bed(635, 34, w=180, h=200, head="top")
     pb.wardrobe(482, 32, 56, 225, "Skap")
-    pb.line(478, 412, 843, 412, stroke="#047857", sw=1.3)
-    pb.line(478, 404, 478, 420, stroke="#047857", sw=1.3)
-    pb.line(843, 404, 843, 420, stroke="#047857", sw=1.3)
-    pb.text(660, 405, "Beholder eksist. X=4,70 & Y=4,35 (3,68 × 4,07 m)", size=10.2, weight="800", fill="#047857")
+    pb.line(478, 358, 843, 358, stroke="#047857", sw=1.3)
+    pb.line(478, 350, 478, 366, stroke="#047857", sw=1.3)
+    pb.line(843, 350, 843, 366, stroke="#047857", sw=1.3)
+    pb.text(660, 351, "Beholder eksist. X=4,70 & L-hjørne (3,68 × 3,53 m)", size=10.0, weight="800", fill="#047857")
 
-    pb.rect(742, 446, 94, 94, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
-    pb.line(742, 446, 836, 540, stroke="#60a5fa", sw=1.2)
-    pb.line(836, 446, 742, 540, stroke="#60a5fa", sw=1.2)
-    pb.rect(548, 446, 156, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
-    pb.rect(572, 454, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
-    pb.rect(638, 454, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
-    pb.rect(476, 446, 44, 56, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
-    pb.wardrobe(558, 582, 175, 44, "Skap")
+    pb.rect(746, 388, 90, 90, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
+    pb.line(746, 388, 836, 478, stroke="#60a5fa", sw=1.2)
+    pb.line(836, 388, 746, 478, stroke="#60a5fa", sw=1.2)
+    pb.rect(550, 390, 156, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
+    pb.rect(574, 398, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
+    pb.rect(640, 398, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
+    pb.rect(482, 390, 44, 56, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
+    pb.wardrobe(558, 532, 175, 44, "Skap")
 
-    pb.single_bed(636, 646, w=200, h=94, head="right")
-    pb.wardrobe(444, 738, 56, 116, "Skap")
-    pb.rect(596, 774, 236, 78, fill="none", stroke="#ea580c", sw=1.8, dash="6,5")
-    pb.text(714, 808, "Alternativt kjøkken", size=10.5, weight="800", fill="#c2410c")
-    pb.text(714, 824, "(rør vegg-i-vegg m/ Bad!)", size=9.5, weight="600", fill="#c2410c")
+    pb.single_bed(636, 600, w=200, h=104, head="right")
+    pb.wardrobe(444, 700, 56, 130, "Skap")
+    pb.rect(596, 746, 236, 82, fill="none", stroke="#ea580c", sw=1.8, dash="6,5")
+    pb.text(714, 782, "Alternativt kjøkken", size=10.5, weight="800", fill="#c2410c")
+    pb.text(714, 798, "(rør vegg-i-vegg m/ Bad!)", size=9.5, weight="600", fill="#c2410c")
 
-    pb.single_bed(636, 876, w=200, h=94, head="right")
+    pb.single_bed(636, 858, w=200, h=104, head="right")
     pb.rect(662, 1078, 164, 52, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
     pb.text(744, 1109, "Skrivepult", size=11.5, weight="600", fill="#475569")
-    pb.wardrobe(s3x + 10, 986, 56, 144, "Skap")
+    pb.wardrobe(s3x + 10, 976, 56, 154, "Skap")
 
     cx, cy, cw_p, ch_p = 135, 720, 95, 55
     pb.rect(cx, cy, cw_p, ch_p, fill="#b45309", stroke="#78350f", sw=3)
@@ -753,10 +759,10 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.room_label(94, 134, "Trapp", "4,8 m²")
     pb.text(114, 352, "Bod / Vask 4,3 m²", size=12, weight="800", fill="#0f172a")
     pb.room_label(354, 118, "Hall / Repos", "4,8 m²", "(åpen mot trapp)")
-    pb.room_label(692, 315, "Hovedsoverom", "15,0 m²")
-    pb.room_label(640, 536, "Bad 2.etg", "7,7 m²")
-    pb.room_label(570, 706, "Sov 2", "8,9 m²")
-    pb.room_label(722, 1024, "Soverom 3", "8,6 m²")
+    pb.room_label(692, 286, "Hovedsoverom", "13,0 m²")
+    pb.room_label(640, 488, "Bad 2.etg", "7,7 m²")
+    pb.room_label(570, 668, "Sov 2", "10,1 m²")
+    pb.room_label(720, 1018, "Soverom 3", "9,5 m²")
     pb.text(196, 502, "SPISESTUE ~12,9 m²", size=15.5, weight="800", fill="#854d0e")
     pb.text(204, 868, "TV-STUE / SOFA ~18,4 m²", size=16, weight="800", fill="#059669")
     pb.text(204, 886, "(TV på romdeler/pipe • fri akse til sentrert dør)", size=10, weight="600", fill="#047857")
@@ -769,10 +775,10 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.dim_v(-wd - 95, 0, wy1, "4,15 m", color="#059669", bold=True)
     pb.dim_v(-wd - 95, wy1, wy2, "4,07 m (følger 1.etg!)", color="#0f172a", bold=True)
     pb.dim_v(-wd - 95, wy2, tl, "3,44 m", color="#059669", bold=True)
-    pb.dim_v(965, wo, EX_Y435, "4,14 m", text_offset=24)
-    pb.dim_v(965, EX_Y435, 635, "2,00 m", text_offset=24)
-    pb.dim_v(965, 635, 865, "2,30 m", text_offset=24)
-    pb.dim_v(965, 865, tl - wo, "2,80 m", text_offset=24)
+    pb.dim_v(965, wo, HS_Y, "3,59 m", text_offset=24)
+    pb.dim_v(965, HS_Y, BAD2_Y, "2,05 m", text_offset=24)
+    pb.dim_v(965, BAD2_Y, SOV2_Y, "2,57 m", text_offset=24)
+    pb.dim_v(965, SOV2_Y, tl - wo, "3,03 m", text_offset=24)
     pb.dim_v(1045, 0, tl, "11,66 m (0 m syd-tilbygg i 2. etg!)", bold=True, text_offset=24)
     pb.dim_v(sv_x + sv_w + 45, tl, tl + sv_d, "2,30 m", color="#059669", text_offset=22)
 
@@ -832,13 +838,13 @@ def write_floor2_only():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="136" fill="#0f172a"/>',
         f'<rect x="0" y="130" width="{W}" height="6" fill="#059669"/>',
-        f'<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 12): 2. ETASJE")}</text>',
-        f'<text x="58" y="99" font-size="19" font-weight="500" fill="#cbd5e1">{esc("4 matchende østvinduer (100 % på linje m/ 1.etg!) • Eksist. X=4,70 & Y=4,35 (15,0 m² Hovedsov) • Blå taklinjer 32,7°")}</text>',
+        f'<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 13): 2. ETASJE")}</text>',
+        f'<text x="58" y="99" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Balanserte soverom: 13,0 m² Hovedsov (-2 m²) • 10,1 m² Sov 2 (+1,2 m²) • 9,5 m² Sov 3 (+0,9 m²) • Eksist. L-hjørne + 4 matchende østvinduer")}</text>',
         f'<g transform="translate({W - 115}, 68)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
         '<text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="{W / 2}" y="182" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — Gjenbruker eksist. X=4,70 &amp; Y=4,35 (15,0 m² Hovedsov • 7,7 m² Bad • 12,2 m² vest-veranda)</text>',
+        f'<text x="{W / 2}" y="182" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — 13,0 m² Hovedsov • 7,7 m² Bad • 10,1 m² Sov 2 • 9,5 m² Sov 3 (4 matchende østvinduer)</text>',
     ]
     svg.extend(pb2.els)
 
@@ -875,13 +881,13 @@ def write_combined_sheet():
         f'<rect x="0" y="0" width="{W}" height="142" fill="#0f172a"/>',
         f'<rect x="0" y="136" width="{W}" height="6" fill="#059669"/>',
         f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (1. + 2. ETASJE): KOMPLETT PLANLØSNING")}</text>',
-        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("1.etg (Utkast 15) + 2.etg (Utkast 12): Ren 3,7 m² Walk-in Garderobe + Kombi V/T i Bad • 4 matchende østvinduer 1F=2F • Herskapelig kjøkken")}</text>',
+        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("1.etg (Utkast 15) + 2.etg (Utkast 13): Ren 3,7 m² Garderobe + Kombi V/T i Bad • Balansert 2.etg (13,0 / 10,1 / 9,5 m²) • 4 matchende østvinduer 1F=2F")}</text>',
         f'<g transform="translate({W - 115}, 71)">'
         '<circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-24 10,14 0,6 -10,14" fill="#ffffff"/>'
         '<text x="0" y="29" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
         f'<text x="860" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Utkast 15) — Walk-in Garderobe + Kombi V/T i Bad • 4 østvinduer • Herskapelig kjøkken</text>',
-        f'<text x="2550" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (Utkast 12) — 4 matchende østvinduer • Eksist. X=4,70 &amp; Y=4,35 • Blå taklinjer</text>',
+        f'<text x="2550" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (Utkast 13) — 13,0 m² Hovedsov • 10,1 m² Sov 2 • 9,5 m² Sov 3 • 4 østvinduer</text>',
         f'<line x1="1685" y1="168" x2="1685" y2="{H - 135}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
     svg.extend(pb1.els)
