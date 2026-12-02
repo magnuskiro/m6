@@ -122,10 +122,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     SLUSE_Y = 140       # South EI60 wall of Felles sluse (2,05 × 1,12 m = 2,3 m², 1,20 m dør-til-dør, utadslående ytterdør!)
     WC_Y = 165          # WC south wall kept at Y=165 (1,18 × 1,37 m = 1,6 m² — full knær/vask-plass!)
     STAIR_Y = 258       # Stair south wall (+8 cm -> 105 cm vegg mellom sluse & trapp = full M9 (90 cm) kjellerdør + marginer!)
-    WC_X2 = 600         # Compact functional WC: 1,18 × 1,37 m = 1,6 m² (reuses X=470 on west!)
-    BAD_X = 600         # Clean straight west wall of efficient 8,8 m² Bad 1.etg (X=600..846, Y=21..395)!
+    WC_X2 = 604         # Compact functional WC: 1,22 × 1,37 m = 1,7 m² (reuses X=470 on west!)
+    BAD_X = 604         # Clean straight west wall of Bad 1.etg (8,6 m²) -> EXACT 121 cm (>=120 cm!) clear passage to Sov/Bad!
     SOV_NORTH_Y = 395   # Sov / Kontor expanded +40 cm north (+1,4 m² -> 12,8 m²!) while keeping Y=725 & (427..470,435) intact!
-    PRIVACY_Y = 315     # Extends existing X=470 wall 80 cm north into Privat Hall -> shields Sov & Bad doors!
+    PRIVACY_Y = 310     # Extends existing X=470 wall 85 cm north into Hall -> 138 cm north entry + 121 cm alcove (>=120 cm!)
 
     # =========================================================================
     # 1. OUTDOOR SLATE TERRACES (ALT 1) + ACCESSIBLE PATH + PORCH + OPEN BASEMENT STAIR
@@ -165,9 +165,9 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(sv_x, tl, sv_w, sv_d, fill="none", stroke="#475569", sw=1.8, dash="8,5")
     pb.rect(sv_x + 8, tl + sv_d - 22, 14, 14, fill="#ffffff", stroke="#0f172a", sw=1.8)
     pb.rect(sv_x + sv_w - 22, tl + sv_d - 22, 14, 14, fill="#ffffff", stroke="#0f172a", sw=1.8)
-    # Outdoor dining table (8 pers) on south terrace — sheltered under 9,0 m² veranda & clear of terrace doors!
-    pb.dining_table(rx, tl + 178, 216, 92, seats=8)
-    pb.text(rx, tl + 282, "Overbygd 9,0 m² syd-veranda 2.etg (2 søyler) • Ute-spisestue", size=11.2, weight="700", fill="#475569")
+    pb.text(rx, tl + 195, "Overbygd 9,0 m² syd-veranda 2.etg (2 søyler)", size=11.2, weight="700", fill="#475569")
+    # Outdoor 10-seat dining table pulled out toward sunny SOUTH-WEST terrace (clear of veranda & SV lounge!)
+    pb.dining_table(40, tl + 206, 276, 96, seats=10)
     # Outdoor Grill / Utekjøkken on SE side of south terrace (open sky outside 0,60 m eave, steps from Kjøkken!)
     pb.rect(674, tl + 114, 174, 62, fill="#ffffff", stroke="#334155", sw=1.8, rx=4)
     pb.rect(682, tl + 121, 72, 48, fill="#1e293b", stroke="#0f172a", sw=1.5, rx=3)
@@ -228,10 +228,13 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(EX_470, WC_Y, BAD_X - EX_470, PRIVACY_Y - WC_Y, fill="#f8fafc", opacity=0.95)
     # Built-in Garderobe / Vask / Sko (3,7 m² — 2,25 × 1,64 m south of stair, flush w/ kept Y=435!)
     pb.rect(wo, STAIR_Y, EX_252 - wo, EX_Y435 - STAIR_Y, fill="#ecfdf5", opacity=0.92)
-    # Framed shoe-free private Sov+Bad alcove shielded behind extended X=470 wall (Y=315..395)
+    # Framed shoe-free private Sov+Bad alcove shielded behind extended X=470 wall (121 cm wide, 138 cm north entry -> >=120 cm!)
     pb.rect(EX_470 + 7, PRIVACY_Y, BAD_X - (EX_470 + 7), SOV_NORTH_Y - PRIVACY_Y, fill="#f0fdf4", opacity=0.82)
-    pb.text(536, 344, "Skofri", size=8.8, weight="800", fill="#047857")
-    pb.text(536, 357, "Sov/Bad", size=8.8, weight="800", fill="#047857")
+    pb.text(538, 340, "Skofri Sov/Bad", size=8.5, weight="800", fill="#047857")
+    pb.line(EX_470 + 10, 360, BAD_X - 9, 360, stroke="#047857", sw=1.1)
+    pb.text(538, 355, "121 cm", size=8.5, weight="800", fill="#047857")
+    pb.line(538, WC_Y + 9, 538, PRIVACY_Y - 4, stroke="#047857", sw=1.1, dash="4,3")
+    pb.text(548, 244, "138 cm passasje", size=8.5, weight="800", fill="#047857", rotate=-90)
 
     # East private rooms
     pb.rect(SLUSE_X, wo, WC_X2 - SLUSE_X, WC_Y - wo, fill="#eff6ff", opacity=0.92)                       # Compact WC (1,6 m², door to sluse!)
@@ -325,6 +328,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(-wd, 555, wo, 130, fill="#ffffff", stroke="#334155", sw=2)
     pb.line(-wd + wo / 2, 555, -wd + wo / 2, 685, stroke="#0284c7", sw=3)
     pb.text(-wd - 28, 620, "HC <=2,5", size=9.5, weight="700", fill="#0284c7", rotate=-90)
+    # NEW: Outward-swinging glass veranda door on NORTH wall of west wing -> SKIFERPLATTING NV!
+    pb.door(-175, wy1 + wo / 2, 100, "h_right_up", wall_t=wo)
+    pb.line(-175, wy1 + wo / 2, -75, wy1 + wo / 2, stroke="#0284c7", sw=3)
+    pb.text(-125, 314, "Verandadør NV", size=9.2, weight="800", fill="#0369a1")
 
     # =========================================================================
     # 6. WINDOWS
@@ -332,7 +339,6 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.window_h(508, 562, wo / 2, wo)           # WC nordvindu (smalt 54 cm)
     pb.window_v(wo / 2, 100, 220, wo)           # Trapp vest
     pb.window_v(wo / 2, 308, 363, wo)           # Garderobe / Vask vest (smalt 55 cm — rett under 2.etg Bod/Vask!)
-    pb.window_h(-215, -75, wy1 + wo / 2, wo)    # Vest-tilbygg nordvindu
     pb.window_v(-wd + wo / 2, 448, 530, wo)     # Stue vest nord
     pb.window_v(-wd + wo / 2, 708, 790, wo)     # Stue vest sør
     pb.window_h(-215, -75, wy2 - wo / 2, wo)    # Vest-tilbygg sørvindu
@@ -366,21 +372,23 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.line(244, 343, 244, 355, stroke="#047857", sw=1.2)
     pb.text(135, 343, "2,25 × 1,64 m = 3,7 m²", size=10, weight="800", fill="#047857")
 
-    # Clean wall under WC (no WC door in Hall now!) -> extra console/bench (107 cm clear passage past X=470 screen wall!)
-    pb.wardrobe(478, 174, 114, 34, "Benk / Skap")
-    draw_circle(pb, 368, 326, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text(368, 276, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
+    # Speil + Kommode vis-à-vis Garderobe/Vask på soverommets skjermvegg X=470! (Ingen benk under WC -> 138 cm fri passasje!)
+    pb.rect(428, 318, 34, 104, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
+    pb.line(460, 326, 460, 414, stroke="#0284c7", sw=3.2)   # Veggmontert speil
+    pb.text(444, 370, "Kommode + Speil", size=8.2, weight="700", fill="#334155", rotate=-90)
+    draw_circle(pb, 342, 336, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text(342, 286, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
 
-    # COMPACT FUNCTIONAL WC (1,6 m² — 1,18 × 1,37 m, door opens OUT into Felles sluse!)
-    pb.rect(544, 28, 42, 52, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)    # Vegghengt WC mot nord/øst
-    pb.rect(558, 108, 34, 48, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)   # Håndvask på østveggen
-    pb.rect(564, 118, 22, 28, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=4)
+    # COMPACT FUNCTIONAL WC (1,7 m² — 1,22 × 1,37 m, door opens OUT into Felles sluse!)
+    pb.rect(548, 28, 42, 52, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)    # Vegghengt WC mot nord/øst
+    pb.rect(562, 108, 34, 48, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)   # Håndvask på østveggen
+    pb.rect(568, 118, 22, 28, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=4)
 
-    # EFFICIENT BAD 1. ETG (8,8 m² — 2,39 × 3,68 m: ZERO dead space! Bath + 100×100 walk-in shower + 1,40 m vanity + WC + Ø 1,50 m!)
+    # EFFICIENT BAD 1. ETG (8,6 m² — 2,35 × 3,68 m: Bath + 100×100 walk-in shower + 1,40 m vanity + WC + Ø 1,50 m!)
     pb.rect(665, 28, 174, 76, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=16)  # Badekar 174×76 nordøst
     pb.rect(675, 37, 154, 58, fill="#eff6ff", stroke="#38bdf8", sw=1.3, rx=14)
     pb.text(752, 70, "Badekar 174×76", size=10, weight="800", fill="#0369a1")
-    pb.rect(608, 28, 44, 56, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)    # Vegghengt WC i NV (vegg-i-vegg m/ lille WC!)
+    pb.rect(612, 28, 44, 56, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)    # Vegghengt WC i NV (vegg-i-vegg m/ lille WC!)
     pb.rect(790, 122, 48, 142, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)  # Dobbel servant 1,40 m østvegg ved vindu!
     pb.rect(798, 140, 32, 40, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
     pb.rect(798, 202, 32, 40, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
@@ -389,9 +397,9 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.line(838, 288, 738, 388, stroke="#60a5fa", sw=1.2)
     pb.text(788, 338, "Trinnfri dusj", size=9.5, weight="800", fill="#0369a1")
     pb.text(788, 351, "100×100", size=8.5, weight="700", fill="#0284c7")
-    pb.wardrobe(608, 118, 40, 140, "Høyskap 1,4 m")
-    draw_circle(pb, 704, 200, 68, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text(704, 154, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
+    pb.wardrobe(612, 118, 40, 140, "Høyskap 1,4 m")
+    draw_circle(pb, 708, 200, 68, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text(708, 154, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
 
     # EXPANDED SOV / KONTOR (12,8 m² — keeps Y=725 AND existing L-corner (427..470, 435) + (470, 315..435)!):
     # 2,7 m wardrobe west + 180×200 bed against SOUTH wall + 2× nightstands + 116×54 desk against BAD wall w/ >2,10 m behind chair!
@@ -409,13 +417,28 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # Hel 2,70 m bokhylle på stuesiden av Sov/Kontor-veggen (0 dører på hele stueveggen!)
     pb.wardrobe(388, 450, 30, 268, "Bokhylle 2,7 m (0 dører!)")
 
-    # STUE (~25,4 m² — flush TV wall on kept Y=435, 0 recess! +20 cm wider west -> 3,00 m west wing!)
+    # STUE (~25,4 m² — brutt opp sofagruppe: 3-seter + 2-seter + 2 lenestoler! Fri adkomst til begge verandadører!)
     pb.tv_bench(38, 446, 198, 36)
-    pb.rect(-260, 472, 82, 286, fill="#ffffff", stroke="#475569", sw=2.0, rx=6)
-    pb.rect(-260, 678, 212, 80, fill="#ffffff", stroke="#475569", sw=2.0, rx=6)
-    pb.rect(-260, 472, 22, 286, fill="#e2e8f0", stroke="#64748b", sw=1.4, rx=3)
-    pb.rect(-260, 736, 212, 22, fill="#e2e8f0", stroke="#64748b", sw=1.4, rx=3)
-    pb.coffee_table(-142, 554, 122, 64)
+    # 3-seter sofa (214×82) langs sørveggen (vender nord mot TV & rommet, 22 cm klar av brannsone!)
+    pb.rect(-252, 710, 214, 82, fill="#ffffff", stroke="#475569", sw=2.0, rx=6)
+    pb.rect(-252, 770, 214, 22, fill="#e2e8f0", stroke="#64748b", sw=1.4, rx=3)
+    pb.line(-181, 710, -181, 770, stroke="#cbd5e1", sw=1.2)
+    pb.line(-110, 710, -110, 770, stroke="#cbd5e1", sw=1.2)
+    pb.text(-145, 745, "3-seter", size=10, weight="700", fill="#475569")
+    # 2-seter sofa (82×162) mot øst (vender vest mot bord/utsikt, 18 cm klar passasje & 36 cm klar pipe!)
+    pb.rect(168, 522, 82, 162, fill="#ffffff", stroke="#475569", sw=2.0, rx=6)
+    pb.rect(228, 522, 22, 162, fill="#e2e8f0", stroke="#64748b", sw=1.4, rx=3)
+    pb.line(168, 603, 228, 603, stroke="#cbd5e1", sw=1.2)
+    pb.text(198, 564, "2-seter", size=9.8, weight="700", fill="#475569", rotate=-90)
+    # 2 Lenestoler (72×72) på hver side av nordre verandadør (åpner opp mot NV-platting & vest-terrassedør!)
+    pb.rect(-262, 466, 72, 72, fill="#ffffff", stroke="#475569", sw=1.8, rx=8)
+    pb.rect(-262, 466, 72, 18, fill="#e2e8f0", stroke="#64748b", sw=1.3, rx=4)
+    pb.text(-214, 514, "Stol", size=9.2, weight="700", fill="#475569")
+    pb.rect(-56, 468, 72, 72, fill="#ffffff", stroke="#475569", sw=1.8, rx=8)
+    pb.rect(-56, 468, 72, 18, fill="#e2e8f0", stroke="#64748b", sw=1.3, rx=4)
+    pb.text(-20, 516, "Stol", size=9.2, weight="700", fill="#475569")
+    # Sentralt sofabord mellom 3-seter, 2-seter og begge lenestolene
+    pb.coffee_table(-48, 578, 128, 66)
 
     # ORIGINAL CHIMNEY + H2O FIREPLACE NESTLED AGAINST EXISTING SW MASONRY WALL (Y=815, NO WALL EAST OF CHIMNEY!)
     cx, cy, cw_p, ch_p = 135, 720, 95, 55
@@ -435,16 +458,48 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(cx + 54, cy + 12, 28, 31, fill="#fef3c7", stroke="#78350f", sw=2)
     pb.text(cx + cw_p / 2, cy - 8, "Orig. pipe 95×55", size=10, weight="700", fill="#9a3412")
 
-    # SPISESTUE (14,4 m²) & KJØKKEN (16,8 m² — starts right against KEPT existing load-bearing wall Y=725!)
+    # SPISESTUE (14,0 m²) & HERSKAPELIG KJØKKEN (16,8 m² — symmetrisk gruve/komfyrvegg + vitrineskap + Belfast-vask + øy m/ 3 barstoler!)
     pb.dining_table(225, 962, 210, 96, seats=8)
-    pb.rect(442, 734, 400, 58, fill="#ffffff", stroke="#475569", sw=1.6)
-    pb.text(642, 768, "Høyskapvegg (kjøl / frys / ovn)", size=12, weight="700", fill="#475569")
-    pb.rect(784, 792, 58, 348, fill="#ffffff", stroke="#475569", sw=1.6)
-    pb.rect(794, 910, 38, 74, fill="#e0f2fe", stroke="#0284c7", sw=1.4, rx=4)
-    pb.rect(794, 1055, 38, 55, fill="#1e293b", stroke="#0f172a", sw=1.4, rx=3)
-    pb.rect(520, 882, 100, 210, fill="#ffffff", stroke="#334155", sw=2.0, rx=4)
-    pb.text(570, 982, "Kjøkkenøy", size=12.5, weight="800", fill="#334155")
-    pb.text(570, 1000, "2,1 × 1,0 m", size=10.5, weight="600", fill="#64748b")
+    # 1) Symmetrisk herskapelig nordvegg (4,02 m — X=440..842, Y=734..794): Kjøl | Vitrine/Ovn | GRUVE + 90 cm Komfyr | Vitrine/Skafferi | Frys | Kaffe
+    pb.rect(440, 734, 402, 60, fill="#ffffff", stroke="#334155", sw=1.8)
+    # Kjøl (60) + Vitrine/Ovn (56)
+    pb.rect(444, 738, 54, 52, fill="#f8fafc", stroke="#64748b", sw=1.2)
+    pb.text(471, 767, "Kjøl", size=8.8, weight="700", fill="#475569")
+    pb.rect(502, 738, 52, 52, fill="#fefce8", stroke="#92400e", sw=1.2)
+    pb.text(528, 761, "Vitrine", size=8.0, weight="700", fill="#92400e")
+    pb.text(528, 773, "/ Ovn", size=8.0, weight="700", fill="#92400e")
+    # SENTER: Innrammet 96 cm herskapelig gruvehette + 90 cm Range Cooker (5 soner!)
+    pb.rect(558, 736, 96, 56, fill="#1e293b", stroke="#0f172a", sw=1.8, rx=2)
+    for bx_r, by_r, rr_r in [(576, 752, 8), (636, 752, 8), (576, 776, 8), (636, 776, 8), (606, 764, 10)]:
+        draw_circle(pb, bx_r, by_r, rr_r, fill="none", stroke="#94a3b8", sw=1.3, dash=None)
+    pb.text(606, 807, "90 cm Komfyr + Gruvehette", size=8.8, weight="800", fill="#334155")
+    # Vitrine/Skafferi (56) + Frys (60) + Kaffestasjon (74)
+    pb.rect(658, 738, 52, 52, fill="#fefce8", stroke="#92400e", sw=1.2)
+    pb.text(684, 761, "Vitrine", size=8.0, weight="700", fill="#92400e")
+    pb.text(684, 773, "Skafferi", size=7.8, weight="700", fill="#92400e")
+    pb.rect(714, 738, 54, 52, fill="#f8fafc", stroke="#64748b", sw=1.2)
+    pb.text(741, 767, "Frys", size=8.8, weight="700", fill="#475569")
+    pb.rect(772, 738, 66, 52, fill="#f1f5f9", stroke="#64748b", sw=1.2)
+    pb.text(805, 767, "Kaffe", size=8.5, weight="700", fill="#475569")
+    # 2) Østbenk i stein/marmor (X=782..842, Y=794..1142) m/ dobbel porselensvask (Belfast) sentrert foran østvindu + oppvaskmaskin!
+    pb.rect(782, 794, 60, 348, fill="#ffffff", stroke="#334155", sw=1.8)
+    pb.rect(786, 840, 52, 62, fill="#f8fafc", stroke="#94a3b8", sw=1.1, dash="4,3")
+    pb.text(812, 874, "Oppv.", size=8.2, weight="700", fill="#64748b")
+    # Dobbel Belfast-vask sentrert i østvinduet (Y=936..1034)
+    pb.rect(786, 936, 52, 96, fill="#f8fafc", stroke="#334155", sw=1.6, rx=3)
+    pb.rect(794, 944, 36, 36, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
+    pb.rect(794, 988, 36, 36, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
+    pb.text(775, 984, "Belfast-vask", size=8.2, weight="700", fill="#0369a1", rotate=-90)
+    # 3) Herskapelig kjøkkenøy (1,70 × 1,08 m, X=548..656, Y=894..1064) m/ rammeprofil & 3 barstoler mot vest (126 cm arbeidsgang!)
+    pb.rect(548, 894, 108, 170, fill="#ffffff", stroke="#334155", sw=2.2, rx=5)
+    pb.rect(556, 902, 92, 154, fill="#faf9f6", stroke="#94a3b8", sw=1.2, rx=3)
+    pb.line(578, 894, 578, 1064, stroke="#cbd5e1", sw=1.3, dash="5,4")   # 30 cm sitteoverheng vest
+    for sy_b in [928, 979, 1030]:
+        draw_circle(pb, 532, sy_b, 16, fill="#ffffff", stroke="#475569", sw=1.5, dash=None)
+        draw_circle(pb, 532, sy_b, 10, fill="#f1f5f9", stroke="#94a3b8", sw=1.0, dash=None)
+    pb.text(612, 973, "Herskapelig", size=10.5, weight="800", fill="#334155")
+    pb.text(612, 988, "kjøkkenøy", size=10.5, weight="800", fill="#334155")
+    pb.text(612, 1004, "1,70 × 1,08 m", size=9.2, weight="600", fill="#64748b")
 
     # =========================================================================
     # 8. EXISTING 1946 WALLS OVERLAY (ORANGE DASHED) + BLUE ROOF OVERLAY (0,60 m OVERHANG)
@@ -467,7 +522,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.line(-wd - ov, wy_mid, half_w, wy_mid, stroke="#0284c7", sw=2.3, dash="12,6", opacity=0.88)
     pb.line(-ov, wy1 - ov, half_w, wy_mid, stroke="#0284c7", sw=2.1, dash="8,5", opacity=0.88)   # Nord-gradrenne/kilrenne
     pb.line(-ov, wy2 + ov, half_w, wy_mid, stroke="#0284c7", sw=2.1, dash="8,5", opacity=0.88)   # Sør-gradrenne/kilrenne (+33 cm klar pipe!)
-    pb.text(28, wy_mid - 10, "Tverrfløy-møne 32,7°", size=9.5, weight="800", fill="#0369a1")
+    pb.text(-158, wy_mid + 16, "Tverrfløy-møne 32,7°", size=9.5, weight="800", fill="#0369a1")
     pb.text(145, 676, "Grad-/kilrenne (+33 cm klar av pipe!)", size=9.2, weight="800", fill="#0369a1")
     pb.text(752, tl + ov + 24, "Blå stiplet = tak 32,7° inkl. 0,60 m utstikk", size=9.8, weight="800", fill="#0369a1")
     # 4) Porch roof over entrance door incl. 0,50 m overhang (X=194..524, Y=-240..0) — small gable ridge at X=359
@@ -481,16 +536,16 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(135, 368, "Garderobe / Vask / Sko", size=11, weight="800", fill="#0f172a")
     pb.text(350, 68, "FELLES SLUSE", size=11, weight="800", fill="#c2410c")
     pb.text(350, 83, "2,3 m² (1F + 2F)", size=9.2, weight="700", fill="#9a3412")
-    pb.room_label(368, 336, "Privat Hall", "9,4 m²")
-    pb.text(516, 108, "WC", size=13, weight="800", fill="#0f172a")
-    pb.text(516, 124, "1,6 m²", size=11, weight="700", fill="#475569")
-    pb.text(516, 138, "(dør i sluse)", size=8.5, weight="600", fill="#64748b")
-    pb.room_label(704, 210, "Bad 1.etg", "8,8 m²")
+    pb.room_label(342, 346, "Privat Hall", "9,4 m²")
+    pb.text(518, 108, "WC", size=13, weight="800", fill="#0f172a")
+    pb.text(518, 124, "1,7 m²", size=11, weight="700", fill="#475569")
+    pb.text(518, 138, "(dør i sluse)", size=8.5, weight="600", fill="#64748b")
+    pb.room_label(708, 210, "Bad 1.etg", "8,6 m²")
     pb.room_label(638, 608, "Sov / Kontor", "12,8 m²")
-    pb.text(-35, 514, "STUE ~25,4 m²", size=17, weight="800", fill="#059669")
-    pb.text(-35, 534, "(rett TV-vegg på eksist. Y=4,35 • 3,00 m vest)", size=10, weight="600", fill="#047857")
+    pb.text(-158, 580, "STUE ~25,4 m²", size=15.5, weight="800", fill="#059669")
+    pb.text(-158, 597, "(3-seter + 2-seter + 2 stoler)", size=9.6, weight="600", fill="#047857")
     pb.text(225, 868, "SPISESTUE ~14,0 m²", size=16, weight="800", fill="#854d0e")
-    pb.text(685, 838, "KJØKKEN ~16,8 m²", size=16, weight="800", fill="#854d0e")
+    pb.text(642, 842, "HERSKAPELIG KJØKKEN ~16,8 m²", size=14, weight="800", fill="#854d0e")
 
     # =========================================================================
     # 10. DIMENSIONS
@@ -735,13 +790,13 @@ def write_floor1_only():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="140" fill="#0f172a"/>',
         f'<rect x="0" y="134" width="{W}" height="6" fill="#059669"/>',
-        f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 11): 1. ETASJE")}</text>',
-        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Justert Felles sluse (utadslående ytterdør) + full M9 (90 cm) kjellerdør m/ marginer • Rett TV-vegg Y=4,35 • Skjermvegg X=4,70 • Ute-spisestue & Grill")}</text>',
+        f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 12): 1. ETASJE")}</text>',
+        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Herskapelig kjøkken • 3+2+2 stoler i Stue + Verandadør NV • 10-pers spisebord SV • Kommode+Speil & >=120 cm passasjer Sov/Bad")}</text>',
         f'<g transform="translate({W - 115}, 70)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
         '<text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="{W / 2}" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE — Justert sluse &amp; M9 kjellerdør • Rett TV-vegg (Y=4,35) • Skjermvegg X=4,70 • Ute-spisestue &amp; Grill</text>',
+        f'<text x="{W / 2}" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE — Herskapelig kjøkken • Verandadør NV • 3+2+2 stoler • >=120 cm Sov/Bad • 10-pers bord SV</text>',
     ]
     svg.extend(pb1.els)
 
@@ -750,8 +805,8 @@ def write_floor1_only():
     svg.append(f'<text x="158" y="{H - 84}" font-size="15.5" font-weight="800" fill="#c2410c">{esc("Eksist. 1946-vegger")}</text>')
     svg.append(f'<line x1="335" y1="{H - 90}" x2="390" y2="{H - 90}" stroke="#0284c7" stroke-width="3" stroke-dasharray="10,5"/>')
     svg.append(f'<text x="403" y="{H - 84}" font-size="15.5" font-weight="800" fill="#0369a1">{esc("Tak 32,7° inkl. 0,60 m utstikk & gradrenner (+33 cm klar pipe!)")}</text>')
-    svg.append(f'<text x="895" y="{H - 84}" font-size="15" font-weight="700" fill="#1e293b">{esc("• Solkrok SV m/ lounge  • Sørterrasse m/ Ute-spisestue & Grill")}</text>')
-    svg.append(f'<text x="90" y="{H - 48}" font-size="15" font-weight="600" fill="#1e293b">{esc("• Utadslående ytterdør + M8 WC-dør i sluse (1,20 m dør-til-dør) + full M9 (90 cm) kjellerdør m/ 8+7 cm veggmargin • Rett TV-vegg Y=4,35 & skjermvegg X=4,70")}</text>')
+    svg.append(f'<text x="895" y="{H - 84}" font-size="15" font-weight="700" fill="#1e293b">{esc("• 10-pers spisebord SV + Grill SØ  • Verandadør NV → skiferplatting")}</text>')
+    svg.append(f'<text x="90" y="{H - 48}" font-size="15" font-weight="600" fill="#1e293b">{esc("• Herskapelig kjøkken (gruvehette, 90 cm komfyr, vitrineskap, Belfast-vask, øy m/ 3 barstoler) • Kommode+Speil mot garderobe • >=120 cm gangpassasjer Sov/Bad")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_konsolidering_1etg.svg")
@@ -818,12 +873,12 @@ def write_combined_sheet():
         f'<rect x="0" y="0" width="{W}" height="142" fill="#0f172a"/>',
         f'<rect x="0" y="136" width="{W}" height="6" fill="#059669"/>',
         f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (1. + 2. ETASJE): KOMPLETT PLANLØSNING")}</text>',
-        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("1.etg (Utkast 11): Justert sluse + full M9 kjellerdør • Rett TV-vegg Y=4,35 • Skjermvegg X=4,70 • Ute-spisestue & Grill  |  2.etg (Utkast 10): Blå taklinjer + rørsjakt sør for søyle")}</text>',
+        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("1.etg (Utkast 12): Herskapelig kjøkken • 3+2+2 stoler + Verandadør NV • 10-pers bord SV • Kommode+Speil & >=120 cm Sov/Bad  |  2.etg (Utkast 10): Blå taklinjer + rørsjakt sør")}</text>',
         f'<g transform="translate({W - 115}, 71)">'
         '<circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-24 10,14 0,6 -10,14" fill="#ffffff"/>'
         '<text x="0" y="29" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="860" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Utkast 11) — Justert sluse &amp; M9 kjellerdør • Rett TV-vegg • Skjermvegg X=4,70</text>',
+        f'<text x="860" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE (Utkast 12) — Herskapelig kjøkken • Verandadør NV • >=120 cm Sov/Bad • 10-pers SV</text>',
         f'<text x="2550" y="198" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (Utkast 10) — Blå taklinjer 32,7° • Rørsjakt sør for søyle • 12,2 m² vest-veranda</text>',
         f'<line x1="1685" y1="168" x2="1685" y2="{H - 135}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
