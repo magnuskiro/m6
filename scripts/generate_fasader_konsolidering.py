@@ -84,11 +84,15 @@ def draw_west_konsolidering(d: ElevDraw):
     d.siding(0, -Z_EAVES, TOTAL_L, Z_EAVES - 40)
     d.rect(0, -40, TOTAL_L, 40, fill="#64748b", stroke="#334155", sw=1.5)
 
-    # Main roof (32,7°, 0,60 m overhang at gables: -60..1226)
+    # Main roof (32,7°, 0,60 m overhang at gables: -60..1226) + 2 Velux skylights aligned over Trapp & Spisestue/Sofastue!
     d.poly([(-60, -600), (TOTAL_L + 60, -600), (TOTAL_L + 60, -Z_RIDGE_MAIN), (-60, -Z_RIDGE_MAIN)],
            fill="#1e293b", stroke="#0f172a", sw=2.5)
     for ry in range(-860, -600, 34):
         d.line(-56, ry, TOTAL_L + 56, ry, stroke="#334155", sw=1)
+    for sx in [105, 925]:
+        d.rect(sx - 4, -829, 118, 143, fill="#0f172a", stroke="#334155", sw=1.4)
+        d.rect(sx, -825, 110, 135, fill="#93c5fd", stroke="#1e293b", sw=1.6)
+        d.rect(sx + 6, -819, 98, 54, fill="#dbeafe", stroke="none", opacity=0.45)
 
     # Original chimney on west roof slope (y = 720..775 -> +33 cm clear of west wing south valley!)
     d.rect(720, -905, 55, 195, fill="#7c2d12", stroke="#431407", sw=2.2)
@@ -206,11 +210,17 @@ def draw_east_konsolidering(d: ElevDraw):
     d.siding(0, -Z_EAVES, TOTAL_L, Z_EAVES - 40)
     d.rect(0, -40, TOTAL_L, 40, fill="#64748b", stroke="#334155", sw=1.5)
 
-    # Main roof (32,7°, 0,60 m overhang at gables: -60..1226)
+    # Main roof (32,7°, 0,60 m overhang at gables: -60..1226) + 4 Velux skylights aligned 100 % over all 4 east window axes!
     d.poly([(-60, -600), (TOTAL_L + 60, -600), (TOTAL_L + 60, -Z_RIDGE_MAIN), (-60, -Z_RIDGE_MAIN)],
            fill="#1e293b", stroke="#0f172a", sw=2.5)
     for ry in range(-860, -600, 34):
         d.line(-56, ry, TOTAL_L + 56, ry, stroke="#334155", sw=1)
+    for y1, y2, _, _ in EAST_WINS:
+        xa = TOTAL_L - y2
+        wb = y2 - y1
+        d.rect(xa - 4, -829, wb + 8, 143, fill="#0f172a", stroke="#334155", sw=1.4)
+        d.rect(xa, -825, wb, 135, fill="#93c5fd", stroke="#1e293b", sw=1.6)
+        d.rect(xa + 6, -819, wb - 12, 54, fill="#dbeafe", stroke="none", opacity=0.45)
 
     # 4 PERFECTLY MATCHED 100 cm EAST WINDOWS (1F = 2F!)
     for y1, y2, lbl1, lbl2 in EAST_WINS:

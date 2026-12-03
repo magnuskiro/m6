@@ -490,21 +490,56 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
 
 
 def add_main_roof(sc: Scene3D, view: str):
-    """Main 32,7° gable roof (0,60 m overhang on all 4 sides!)."""
+    """Main 32,7° gable roof (0,60 m overhang on all 4 sides) + flush skylights aligned with west (2) & east (4) window axes!"""
     # West slope
+    l_west = 6 if view in ("sv", "nv") else 2
     sc.add_poly([
         (RIDGE_X, -OV, Z_RIDGE_MAIN),
         (RIDGE_X, L_MAIN + OV, Z_RIDGE_MAIN),
         (-OV, L_MAIN + OV, Z_OV),
         (-OV, -OV, Z_OV),
-    ], "#1e293b", stroke="#0f172a", sw=2.0, layer=6 if view in ("sv", "nv") else 2)
+    ], "#1e293b", stroke="#0f172a", sw=2.0, layer=l_west)
+    # 2 flush skylights on west roof slope (aligned w/ Spisestue/Sofastue 131..241 & Trapp 951..1061 — layer=6.5 always above roof=6 & below wing=7..9!)
+    if view in ("sv", "nv"):
+        l_sky_w = 6.5
+        xa, xb = 165.0, 330.0
+        za = Z_EAVES + xa * T_MAIN + 3.5
+        zb = Z_EAVES + xb * T_MAIN + 3.5
+        for sy1, sy2 in [(131.0, 241.0), (951.0, 1061.0)]:
+            sc.add_poly([(xa - 5, sy1 - 5, za - 2.5), (xa - 5, sy2 + 5, za - 2.5),
+                         (xb + 5, sy2 + 5, zb + 2.5), (xb + 5, sy1 - 5, zb + 2.5)],
+                        "#0f172a", stroke="#475569", sw=1.2, layer=l_sky_w, auto_shade=False, depth_bias=-5.0)
+            sc.add_poly([(xa, sy1, za), (xa, sy2, za), (xb, sy2, zb), (xb, sy1, zb)],
+                        "#7dd3fc", stroke="#1e293b", sw=1.5, layer=l_sky_w, auto_shade=False, depth_bias=-7.0)
+            xm = (xa + xb) / 2.0
+            zm = (za + zb) / 2.0 + 0.5
+            sc.add_poly([(xm, sy1 + 3, zm), (xm, sy2 - 3, zm), (xb - 3, sy2 - 3, zb + 0.5), (xb - 3, sy1 + 3, zb + 0.5)],
+                        "#dbeafe", stroke="none", sw=0, layer=l_sky_w, auto_shade=False, opacity=0.45, depth_bias=-8.0)
+
     # East slope
+    l_east = 6 if view in ("no", "so") else 2
     sc.add_poly([
         (RIDGE_X, -OV, Z_RIDGE_MAIN),
         (RIDGE_X, L_MAIN + OV, Z_RIDGE_MAIN),
         (W_MAIN + OV, L_MAIN + OV, Z_OV),
         (W_MAIN + OV, -OV, Z_OV),
-    ], "#1e293b", stroke="#0f172a", sw=2.0, layer=6 if view in ("no", "so") else 2)
+    ], "#1e293b", stroke="#0f172a", sw=2.0, layer=l_east)
+    # 4 flush skylights on east roof slope (100 % aligned over all 4 mirror-symmetric east window axes — layer=6.5 always above roof=6!)
+    if view in ("no", "so"):
+        l_sky_e = 6.5
+        xa, xb = W_MAIN - 330.0, W_MAIN - 165.0  # 536..701 (mirrored w/ west skylights 165..330!)
+        za = Z_EAVES + (W_MAIN - xa) * T_MAIN + 3.5
+        zb = Z_EAVES + (W_MAIN - xb) * T_MAIN + 3.5
+        for sy1, sy2 in EAST_WINS_3D:
+            sc.add_poly([(xa - 5, sy1 - 5, za + 2.5), (xa - 5, sy2 + 5, za + 2.5),
+                         (xb + 5, sy2 + 5, zb - 2.5), (xb + 5, sy1 - 5, zb - 2.5)],
+                        "#0f172a", stroke="#475569", sw=1.2, layer=l_sky_e, auto_shade=False, depth_bias=-5.0)
+            sc.add_poly([(xa, sy1, za), (xa, sy2, za), (xb, sy2, zb), (xb, sy1, zb)],
+                        "#7dd3fc", stroke="#1e293b", sw=1.5, layer=l_sky_e, auto_shade=False, depth_bias=-7.0)
+            xm = (xa + xb) / 2.0
+            zm = (za + zb) / 2.0 + 0.5
+            sc.add_poly([(xa + 3, sy1 + 3, za + 0.5), (xa + 3, sy2 - 3, za + 0.5), (xm, sy2 - 3, zm), (xm, sy1 + 3, zm)],
+                        "#dbeafe", stroke="none", sw=0, layer=l_sky_e, auto_shade=False, opacity=0.45, depth_bias=-8.0)
 
 
 def build_view(view: str, W=1400, H=900):
