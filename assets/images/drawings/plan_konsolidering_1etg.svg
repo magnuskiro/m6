@@ -225,9 +225,9 @@
 <path d="M 355.0 885.5 A 100 100 0 0 1 455.0 985.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
 <line x1="355.0" y1="985.5" x2="455.0" y2="985.5" stroke="#0284c7" stroke-width="3"/>
 <text x="405.0" y="874.0" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">Verandadør NV</text>
-<rect x="685.0" y="560.0" width="60.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="685.0" y1="565.5" x2="745.0" y2="565.5" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="685.0" y1="575.5" x2="745.0" y2="575.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="680.0" y="560.0" width="60.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="680.0" y1="565.5" x2="740.0" y2="565.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="680.0" y1="575.5" x2="740.0" y2="575.5" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="540.0" y="660.0" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="545.5" y1="660.0" x2="545.5" y2="780.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="555.5" y1="660.0" x2="555.5" y2="780.0" stroke="#0284c7" stroke-width="3.5"/>
@@ -314,23 +314,18 @@
 <rect x="1222.0" y="597.0" width="148.0" height="56.0" fill="#eff6ff" stroke="#38bdf8" stroke-width="1.3" rx="14"/>
 <text x="1296.0" y="629.0" font-size="9.8" font-weight="800" fill="#0369a1" text-anchor="middle">Badekar 168×74</text>
 <rect x="1156.0" y="588.0" width="38.0" height="54.0" fill="#ffffff" stroke="#475569" stroke-width="1.5" rx="8"/>
-<rect x="1330.0" y="688.0" width="48.0" height="140.0" fill="#ffffff" stroke="#475569" stroke-width="1.6" rx="3"/>
-<rect x="1338.0" y="704.0" width="32.0" height="40.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" rx="5"/>
-<rect x="1338.0" y="766.0" width="32.0" height="40.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" rx="5"/>
 <rect x="1018.0" y="708.0" width="120.0" height="90.0" fill="#dbeafe" stroke="#0284c7" stroke-width="1.8" rx="4"/>
 <line x1="1018.0" y1="708.0" x2="1138.0" y2="798.0" stroke="#60a5fa" stroke-width="1.2"/>
 <line x1="1138.0" y1="708.0" x2="1018.0" y2="798.0" stroke="#60a5fa" stroke-width="1.2"/>
 <text x="1078.0" y="749.0" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">Dusjnisje</text>
 <text x="1078.0" y="762.0" font-size="8.6" font-weight="700" fill="#0284c7" text-anchor="middle">90×120</text>
-<rect x="1318.0" y="856.0" width="60.0" height="60.0" fill="#ffffff" stroke="#334155" stroke-width="1.6" rx="4"/>
-<text x="1348.0" y="883.0" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">Kombi</text>
-<text x="1348.0" y="896.0" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">V/T</text>
-<rect x="1256.0" y="856.0" width="60.0" height="60.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
-<line x1="1256.0" y1="856.0" x2="1316.0" y2="916.0" stroke="#cbd5e1" stroke-width="1.2"/>
-<line x1="1316.0" y1="856.0" x2="1256.0" y2="916.0" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="1286.0" y="891.0" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Høyskap</text>
-<circle cx="1238.0" cy="760.0" r="68.0" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="5,4"/>
-<text x="1238.0" y="714.0" font-size="9.5" font-weight="700" fill="#0284c7" text-anchor="middle">Ø 1,50 m</text>
+<rect x="1242.0" y="869.0" width="138.0" height="48.0" fill="#ffffff" stroke="#475569" stroke-width="1.6" rx="3"/>
+<rect x="1258.0" y="877.0" width="42.0" height="32.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" rx="5"/>
+<rect x="1322.0" y="877.0" width="42.0" height="32.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" rx="5"/>
+<line x1="1246.0" y1="915.0" x2="1376.0" y2="915.0" stroke="#0284c7" stroke-width="3.0"/>
+<text x="1311.0" y="862.0" font-size="8.0" font-weight="700" fill="#0369a1" text-anchor="middle">Dobbel servant 1,40 m + speil</text>
+<circle cx="1252.0" cy="760.0" r="72.0" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="1252.0" y="712.0" font-size="9.5" font-weight="700" fill="#0284c7" text-anchor="middle">Ø 1,50 m</text>
 <rect x="976.0" y="1004.0" width="56.0" height="270.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
 <line x1="976.0" y1="1004.0" x2="1032.0" y2="1274.0" stroke="#cbd5e1" stroke-width="1.2"/>
 <line x1="1032.0" y1="1004.0" x2="976.0" y2="1274.0" stroke="#cbd5e1" stroke-width="1.2"/>

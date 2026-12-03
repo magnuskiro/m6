@@ -39,10 +39,10 @@ T_MAIN = math.tan(math.radians(32.7))
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN        # 888,0 cm
 Z_RIDGE_WING = Z_EAVES + (W_CW / 2.0) * T_MAIN # 740,6 cm (32,7° parallel gable!)
 X_STOP = W_CW / 2.0                            # 203,5 cm (exact 45° valley!)
-Z_NORTH_EAVES = 278.0
-Z_NORTH_RIDGE = Z_NORTH_EAVES + ((W_MAIN - PORCH_X1) / 2.0) * T_MAIN  # 477,7 cm (32,7° parallel saltak!)
+Z_NORTH_EAVES = 290.0
+Z_NORTH_RIDGE = Z_NORTH_EAVES + ((W_MAIN - PORCH_X1) / 2.0) * T_MAIN  # 489,7 cm (32,7° parallel saltak, 84 cm klar 2F vindu!)
 
-# Exact 4 100 % MIRROR-SYMMETRIC east windows — STANDARD M12×13 (120 × 130 cm): 140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140 = 1166 cm!
+# Exact 4 100 % MIRROR-SYMMETRIC east windows — STANDARD M12×14 (120 × 140 cm, 230 cm overkant!): 140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140 = 1166 cm!
 EAST_WINS = [
     (140, 260, "Bad 1.etg", "Hovedsov"),
     (450, 570, "Sov #1", "Bad 2.etg"),
@@ -99,19 +99,19 @@ def draw_west_konsolidering(d: ElevDraw):
     d.rect(714, -915, 67, 11, fill="#475569", stroke="#0f172a", sw=1.4)
     d.text(748, -932, "Orig. pipe (+33 cm klar av kilrenne!)", size=11, weight="700", fill="#9a3412")
 
-    # Main wall windows NORTH of west wing (y = 0..415): Trapp (M12×13: 100..220) + Walk-in/Bod (M6×13: 305..365)
-    d.kors_win(100, -248, 120, 130, single=False)
-    d.kors_win(100, -528, 120, 130, single=False)
-    d.text(160, -85, "Trapp", size=10, weight="700", fill="#64748b")
-    d.kors_win(305, -248, 60, 130, single=True)
-    d.kors_win(305, -528, 60, 130, single=True)
-    d.text(335, -85, "Gard./Bod", size=9.5, weight="700", fill="#64748b")
+    # Main wall windows NORTH of west wing (y = 0..415): Trapp (M12×14: 100..220, 230 cm overkant!) + Walk-in/Bod (M6×14: 305..365)
+    d.kors_win(100, -270, 120, 140, single=False)
+    d.kors_win(100, -550, 120, 140, single=False)
+    d.text(160, -95, "Trapp", size=10, weight="700", fill="#64748b")
+    d.kors_win(305, -270, 60, 140, single=True)
+    d.kors_win(305, -550, 60, 140, single=True)
+    d.text(335, -95, "Gard./Bod", size=9.5, weight="700", fill="#64748b")
 
-    # Main wall windows SOUTH of west wing (y = 822..1166): 100 % MATCHED M12×13 (120 × 130 cm, 920..1040) in BOTH 1.etg & 2.etg!
-    d.kors_win(920, -248, 120, 130, single=False)
-    d.text(980, -85, "Spisestue", size=10, weight="700", fill="#64748b")
-    d.kors_win(920, -528, 120, 130, single=False)
-    d.text(980, -366, "Sofastue 2.etg", size=10, weight="700", fill="#64748b")
+    # Main wall windows SOUTH of west wing (y = 822..1166): 100 % MATCHED M12×14 (120 × 140 cm, 230 cm overkant!) in BOTH 1.etg & 2.etg!
+    d.kors_win(920, -270, 120, 140, single=False)
+    d.text(980, -95, "Spisestue", size=10, weight="700", fill="#64748b")
+    d.kors_win(920, -550, 120, 140, single=False)
+    d.text(980, -376, "Sofastue 2.etg", size=10, weight="700", fill="#64748b")
 
     # Subtle glimpse of South Veranda extending right (y = 1166..1396)
     d.rect(TOTAL_L, -320, 230, 20, fill="#ffffff", stroke="#334155", sw=1.6)
@@ -126,22 +126,22 @@ def draw_west_konsolidering(d: ElevDraw):
     d.rect(WY1, -320, W_CW, 320, fill="#ffffff", stroke="#0f172a", sw=2.8)
     d.siding(WY1, -320, W_CW, 280)
     d.rect(WY1, -40, W_CW, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # Symmetrical 3-bay kors-sprosse using STANDARD modules: M6×13 (475..535) + M12×13 (559..679) + M6×13 (703..763)!
-    d.kors_win(475, -248, 60, 130, single=True)
-    d.kors_win(559, -248, 120, 130, single=False)
-    d.kors_win(703, -248, 60, 130, single=True)
-    d.text(WMID, -85, "Stue 1.etg (60 + 120 + 60 cm)", size=10, weight="700", fill="#047857")
+    # Symmetrical 3-bay kors-sprosse using STANDARD modules: M6×14 (475..535) + M12×14 (559..679) + M6×14 (703..763), 230 cm overkant!
+    d.kors_win(475, -270, 60, 140, single=True)
+    d.kors_win(559, -270, 120, 140, single=False)
+    d.kors_win(703, -270, 60, 140, single=True)
+    d.text(WMID, -95, "Stue 1.etg (60 + 120 + 60 cm)", size=10, weight="700", fill="#047857")
 
-    # 2.etg OPEN COVERED WEST VERANDA (Z = 320..610): shaded recessed inner wall (X=0) w/ 130 cm veranda door aligned 100 % w/ 1F mid-window!
+    # 2.etg OPEN COVERED WEST VERANDA (Z = 320..610): shaded recessed inner wall (X=0) w/ 130 cm veranda door (230 cm overkant!)
     d.rect(WY1, -Z_EAVES, W_CW, Z_EAVES - 320, fill="#e2e8f0", opacity=0.38, stroke="#334155", sw=1.2)
     # Recessed 2.etg veranda door on main west wall (y = 554..684 — 100 % aligned with 1.etg mid-window & 32,7° gable ridge!)
-    d.french_door_kors(554, -530, 130, 208)
+    d.french_door_kors(554, -550, 130, 228)
     # White fascia beam at Z=320 & Z=610 + 2 slim white corner columns supporting the 32,7° cross-gable!
     d.rect(WY1 - 4, -320, W_CW + 8, 22, fill="#ffffff", stroke="#0f172a", sw=2.0)
     d.rect(WY1 + 4, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(WY2 - 22, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
     draw_picket_railing(d, WY1 + 22, WY2 - 22, 320, 102)
-    d.text(WMID, -552, "Overbygd Vest-veranda 12,2 m²", size=10.5, weight="800", fill="#047857")
+    d.text(WMID, -572, "Overbygd Vest-veranda 12,2 m²", size=10.5, weight="800", fill="#047857")
 
     # 32,7° West cross-gable triangle (peak Z = 740,6 cm — 60 cm eaves overhang!)
     z_rw = -Z_RIDGE_WING
@@ -222,21 +222,21 @@ def draw_east_konsolidering(d: ElevDraw):
         d.rect(xa, -825, wb, 135, fill="#93c5fd", stroke="#1e293b", sw=1.6)
         d.rect(xa + 6, -819, wb - 12, 54, fill="#dbeafe", stroke="none", opacity=0.45)
 
-    # 4 PERFECTLY MATCHED 120×130 cm EAST WINDOWS (1F = 2F!)
+    # 4 PERFECTLY MATCHED 120×140 cm EAST WINDOWS (230 cm overkant, 1F = 2F!)
     for y1, y2, lbl1, lbl2 in EAST_WINS:
         xa = TOTAL_L - y2
         wb = y2 - y1
         cx = xa + wb / 2.0
-        d.kors_win(xa, -248, wb, 130, single=False)
-        d.text(cx, -85, lbl1, size=10, weight="700", fill="#64748b")
-        d.kors_win(xa, -528, wb, 130, single=False)
-        d.text(cx, -365, lbl2, size=10, weight="700", fill="#64748b")
+        d.kors_win(xa, -270, wb, 140, single=False)
+        d.text(cx, -95, lbl1, size=10, weight="700", fill="#64748b")
+        d.kors_win(xa, -550, wb, 140, single=False)
+        d.text(cx, -375, lbl2, size=10, weight="700", fill="#64748b")
 
     d.rect(-250, -22, 250, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
     d.text(-125, -6, "Skiferterrasse sør", size=9.5, weight="700", fill="#ffffff")
 
     d.dim_h(-230, 0, 70, "2,30 m", color="#059669", bold=True)
-    d.dim_h(0, TOTAL_L, 70, "11,66 m (4 eksakt speilsymmetriske 120×130 cm vindusakser • 1F = 2F)", bold=True)
+    d.dim_h(0, TOTAL_L, 70, "11,66 m (4 eksakt speilsymmetriske 120×140 cm vindusakser • 230 cm overkant • 1F = 2F)", bold=True)
     d.dim_h(TOTAL_L, TOTAL_L + NORTH_D, 70, "2,10 m nord", color="#ea580c", bold=True)
     d.text(583, -1055, "FASADE ØST — KONSOLIDERING (4 sentrerte østvinduer + innebygd kjellernedgang)", size=22, weight="800", fill="#0f172a")
     d.text(583, -1024, "1 vindu Kjøkken • 2 vinduer Sov 1.etg (= Bad 2.etg + Sov 2) • 1 vindu Bad 1.etg (= Hovedsov) • 100/210 kjeller-/boddør i nord-overbygg", size=12, weight="600", fill="#059669")
@@ -252,9 +252,9 @@ def draw_south_konsolidering(d: ElevDraw):
     d.rect(-WEST_D, -320, WEST_D, 320, fill="#f8fafc", stroke="#1e293b", sw=2.5)
     d.siding(-WEST_D, -320, WEST_D, 280)
     d.rect(-WEST_D, -40, WEST_D, 40, fill="#64748b", stroke="#334155", sw=1.5)
-    # 1.etg Stue south window (STANDARD M12×13 = 120 × 130 cm, centered at x = -210..-90!)
-    d.kors_win(-210, -248, 120, 130, single=False)
-    d.text(-150, -85, "Stue sør", size=10, weight="700", fill="#64748b")
+    # 1.etg Stue south window (STANDARD M12×14 = 120 × 140 cm, 230 cm overkant, centered at x = -210..-90!)
+    d.kors_win(-210, -270, 120, 140, single=False)
+    d.text(-150, -95, "Stue sør", size=10, weight="700", fill="#64748b")
     # 2.etg West Veranda side elevation (open air between Z=320 and Z=610, white corner column + white picket railing!)
     d.rect(-WEST_D, -320, WEST_D, 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(-WEST_D + 6, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
@@ -282,13 +282,13 @@ def draw_south_konsolidering(d: ElevDraw):
             (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
            fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # 100 % MIRRORED SOUTH GABLE WINDOWS (STANDARD M12×13 = 120×130 + M12×11 Loft = 120×110!) & CENTERED 150 cm TERRACE DOORS!
-    d.kors_win(85, -248, 120, 130, single=False)
-    d.french_door_kors(358, -250, 150, 210)
-    d.kors_win(661, -248, 120, 130, single=False)
-    d.kors_win(85, -528, 120, 130, single=False)
-    d.french_door_kors(358, -530, 150, 208)
-    d.kors_win(661, -528, 120, 130, single=False)
+    # 100 % MIRRORED SOUTH GABLE WINDOWS (STANDARD M12×14 = 120×140, 230 cm overkant + M12×11 Loft = 120×110!) & CENTERED 150 cm TERRACE DOORS!
+    d.kors_win(85, -270, 120, 140, single=False)
+    d.french_door_kors(358, -270, 150, 230)
+    d.kors_win(661, -270, 120, 140, single=False)
+    d.kors_win(85, -550, 120, 140, single=False)
+    d.french_door_kors(358, -550, 150, 228)
+    d.kors_win(661, -550, 120, 140, single=False)
     d.kors_win(373, -768, 120, 110, single=False)
 
     # Centered 9,0 m² South Veranda (3,90 × 2,30 m, x = 238..628, 2 white columns + white wooden picket railing!)
@@ -296,7 +296,7 @@ def draw_south_konsolidering(d: ElevDraw):
     d.rect(606, -300, 14, 278, fill="#ffffff", stroke="#334155", sw=1.6)
     d.rect(238, -320, 390, 20, fill="#ffffff", stroke="#1e293b", sw=2.0)
     draw_picket_railing(d, 238, 628, 320, 102)
-    d.text(433, -545, "Syd-veranda 9,0 m² (3,90 × 2,30 m • 2 søyler)", size=10.5, weight="700", fill="#047857")
+    d.text(433, -570, "Syd-veranda 9,0 m² (3,90 × 2,30 m • 2 søyler)", size=10.5, weight="700", fill="#047857")
 
     # 4,0 m south slate terrace
     d.rect(-WEST_D, -22, WEST_D + W_MAIN, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.8)
@@ -319,11 +319,11 @@ def draw_north_konsolidering(d: ElevDraw):
     d.rect(W_MAIN, -320, WEST_D, 320, fill="#f8fafc", stroke="#1e293b", sw=2.5)
     d.siding(W_MAIN, -320, WEST_D, 280)
     d.rect(W_MAIN, -40, WEST_D, 40, fill="#64748b", stroke="#334155", sw=1.5)
-    # 100 cm outward glass Verandadør NV (x_plan = -185..-85 -> x_plot = 951..1051!)
-    d.solid_door(951, -248, 100, 208, glass_top=True)
-    d.rect(961, -234, 80, 132, fill="#dbeafe", stroke="#475569", sw=1.2)
-    d.line(961, -184, 1041, -184, stroke="#ffffff", sw=3.2)
-    d.text(1001, -264, "Verandadør NV", size=10, weight="800", fill="#0369a1")
+    # 100 cm outward glass Verandadør NV (x_plan = -185..-85 -> x_plot = 951..1051, 230 cm overkant!)
+    d.solid_door(951, -270, 100, 230, glass_top=True)
+    d.rect(961, -254, 80, 146, fill="#dbeafe", stroke="#475569", sw=1.2)
+    d.line(961, -198, 1041, -198, stroke="#ffffff", sw=3.2)
+    d.text(1001, -286, "Verandadør NV", size=10, weight="800", fill="#0369a1")
     # 2.etg West Veranda side elevation (white column + white picket railing!)
     d.rect(W_MAIN, -320, WEST_D, 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(W_MAIN + WEST_D - 24, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
@@ -349,11 +349,11 @@ def draw_north_konsolidering(d: ElevDraw):
             (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
            fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # North gable windows: 1F Trapp M6×13 half-window (x_plan=145..205 -> x_plot=661..721), 2F Hall/Trapp M12×13 (566..686), Loft M12×11 (373..493)!
-    d.kors_win(661, -248, 60, 130, single=True)
-    d.text(691, -85, "Trapp", size=9.5, weight="700", fill="#64748b")
-    d.kors_win(566, -528, 120, 130, single=False)
-    d.text(626, -546, "Hall / Trapp 2.etg", size=10, weight="700", fill="#64748b")
+    # North gable windows: 1F Trapp M6×14 half-window (x_plan=140..200 -> x_plot=666..726), 2F Hall/Trapp M12×14 (566..686, 230 cm overkant!), Loft M12×11 (373..493)!
+    d.kors_win(666, -270, 60, 140, single=True)
+    d.text(696, -95, "Trapp", size=9.5, weight="700", fill="#64748b")
+    d.kors_win(566, -550, 120, 140, single=False)
+    d.text(626, -568, "Hall / Trapp 2.etg", size=10, weight="700", fill="#64748b")
     d.kors_win(373, -768, 120, 110, single=False)
 
     # UNIFIED 1-STORY NORTH OVERBYGG (6,22 × 2,10 m, x_plot = 0..622 -> 3,92 m enclosed Kjellernedgang/Utebod + 2,30 m open portal!)
@@ -365,23 +365,23 @@ def draw_north_konsolidering(d: ElevDraw):
     d.rect(0, -Z_NORTH_EAVES, px_l, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.6)
     d.siding(0, -Z_NORTH_EAVES, px_l, Z_NORTH_EAVES - 40)
     d.rect(0, -40, px_l, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # Ett standard helvindu M12×13 (120 × 130 cm) eksakt sentrert i 3,92 m vegg (x_plot = 136..256, midt = 196!)
-    d.kors_win(136, -245, 120, 130, single=False)
+    # Ett standard helvindu M12×14 (120 × 140 cm, 230 cm overkant!) eksakt sentrert i 3,92 m vegg (x_plot = 136..256, midt = 196!)
+    d.kors_win(136, -268, 120, 140, single=False)
     d.text(196, -72, "Innebygd kjeller + Utebod (3,92 m)", size=10.2, weight="700", fill="#475569")
 
-    # Right 2,30 m (x_plot = 392..622): Open covered entrance portal w/ recessed main north entrance door + sidefelt!
+    # Right 2,30 m (x_plot = 392..622): Open covered entrance portal w/ recessed main north entrance door + sidefelt (230 cm overkant!)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, Z_NORTH_EAVES - 22, fill="#e2e8f0", opacity=0.30)
-    d.solid_door(478, -248, 100, 208, glass_top=True)
-    d.rect(434, -248, 40, 208, fill="#f8fafc", stroke="#334155", sw=1.4)
-    d.rect(440, -236, 28, 130, fill="#dbeafe", stroke="#475569", sw=1.1)
-    d.line(440, -190, 468, -190, stroke="#ffffff", sw=2.5)
-    d.line(440, -148, 468, -148, stroke="#ffffff", sw=2.5)
+    d.solid_door(478, -268, 100, 228, glass_top=True)
+    d.rect(434, -268, 40, 228, fill="#f8fafc", stroke="#334155", sw=1.4)
+    d.rect(440, -256, 28, 146, fill="#dbeafe", stroke="#475569", sw=1.1)
+    d.line(440, -206, 468, -206, stroke="#ffffff", sw=2.5)
+    d.line(440, -158, 468, -158, stroke="#ffffff", sw=2.5)
     # Crisp white portal columns + eaves header beam + porch slab
     d.rect(px_l, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_r - 16, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, 14, fill="#ffffff", stroke="#1e293b", sw=1.6)
     d.rect(px_l, -22, px_r - px_l, 22, fill="#94a3b8", stroke="#334155", sw=1.5)
-    d.text((px_l + px_r) / 2, -264, "Inngangsportal (2,30 m)", size=9.2, weight="800", fill="#0369a1")
+    d.text((px_l + px_r) / 2, -278, "Inngangsportal (2,30 m)", size=9.0, weight="800", fill="#0369a1")
 
     # Unified 32,7° parallel saltak gable triangle spanning FULL 6,22 m (x_plot = 0..622, peak Z = 477,7 cm, +40 cm overhang!)
     z_n_ov = -(Z_NORTH_EAVES - 40.0 * T_MAIN)
@@ -438,7 +438,7 @@ def main():
     svg.extend(d_nord.els)
 
     svg.append(f'<rect x="58" y="{H - 84}" width="{W - 116}" height="58" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="86" y="{H - 48}" font-size="16" font-weight="600" fill="#1e293b">{esc("• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,41 m (+33 cm klar pipe!) • Kun 3 vindusmål (20× 120×130 • 5× 60×130 • 2× 120×110) + 6 takvinduer • Hvitt spilerekkverk")}</text>')
+    svg.append(f'<text x="86" y="{H - 48}" font-size="16" font-weight="600" fill="#1e293b">{esc("• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,41 m (+33 cm klar pipe!) • Kun 3 vindusmål (20× 120×140 • 5× 60×140 • 2× 120×110 • 230 cm overkant) + 6 takvinduer")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "fasader_konsolidering_alle4.svg")

@@ -212,7 +212,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.door(866 - ann_t / 2, -70, 100, "v_up_right", wall_t=ann_t)
     pb.text(918, -118, "Kjeller / Bod", size=9.6, weight="800", fill="#334155")
     pb.text(918, -104, "(100/210)", size=8.8, weight="600", fill="#64748b")
-    # Ett standard helvindu (M12×13 = 120×130) sentrert i 3,92 m nordvegg (X=610..730, eksakt senter 670!)
+    # Ett standard helvindu (M12×14 = 120×140) sentrert i 3,92 m nordvegg (X=610..730, eksakt senter 670!)
     pb.window_h(610, 730, py1 + ann_t / 2, ann_t)
     pb.text(670, py1 - 14, "Innebygd kjeller + Utebod (3,92 × 2,10 m)", size=10.5, weight="800", fill="#ea580c")
 
@@ -349,10 +349,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(-135, 314, "Verandadør NV", size=9.2, weight="800", fill="#0369a1")
 
     # =========================================================================
-    # 6. WINDOWS (KUN 3 STANDARDMÅL PÅ HELE HUSET: M12×13 = 120×130 • M6×13 = 60×130 • M12×11 = 120×110!)
+    # 6. WINDOWS (KUN 3 STANDARDMÅL PÅ HELE HUSET: M12×14 = 120×140 • M6×14 = 60×140 • M12×11 = 120×110!)
     # =========================================================================
     # (WC ligger bak innebygd kjellernedgang -> mekanisk avtrekk som i Alt 1, ingen nordvindu!)
-    pb.window_h(145, 205, wo / 2, wo)           # Trapp nord — halvvindu (M6×13 = 60×130, rett ved takoverheng!)
+    pb.window_h(140, 200, wo / 2, wo)           # Trapp nord — halvvindu (M6×14 = 60×140, klar av takoverheng!)
     pb.window_v(wo / 2, 100, 220, wo)           # Trapp vest (M12×13 = 120×130)
     pb.window_v(wo / 2, 305, 365, wo)           # Garderobe / Vask vest (M6×13 = 60×130 halvvindu!)
     pb.window_v(-wd + wo / 2, 475, 535, wo)     # Stue vest nord (M6×13 = 60×130 halvvindu)
@@ -401,27 +401,25 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(546, 98, 48, 30, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)    # Kompakt håndvask SØ
     pb.rect(554, 104, 32, 18, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=4)
 
-    # EFFICIENT SPA-GRADE BAD 1. ETG (9,1 m² — 90×120 walk-in shower in NW niche + >2,1 m FREE WALKWAY to WC + SE laundry wall + Ø 1,50 m!)
+    # EFFICIENT SPA-GRADE BAD 1. ETG (9,1 m² — 90×120 walk-in shower in NW niche + >2,1 m FREE WALKWAY to WC + 1,40 m Dobbel servant on SOLID SOUTH WALL -> 100 % FREE 120×140 east window!)
     pb.rect(672, 28, 168, 74, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=16)  # Badekar 168×74 nordøst (18 cm fri mot WC!)
     pb.rect(682, 37, 148, 56, fill="#eff6ff", stroke="#38bdf8", sw=1.3, rx=14)
     pb.text(756, 69, "Badekar 168×74", size=9.8, weight="800", fill="#0369a1")
     pb.rect(616, 28, 38, 54, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)    # Vegghengt WC i NV — >2,1 m fri gangpassasje rett foran!
-    pb.rect(790, 128, 48, 140, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)  # Dobbel servant 1,40 m østvegg sentrert i vindu #1!
-    pb.rect(798, 144, 32, 40, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
-    pb.rect(798, 206, 32, 40, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
     # 90×120 WALK-IN RAIN SHOWER tucked into Bad's NW alcove (X=478..598, Y=148..238 -> 3 flislagte vegger + glass mot øst!)
     pb.rect(478, 148, 120, 90, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
     pb.line(478, 148, 598, 238, stroke="#60a5fa", sw=1.2)
     pb.line(598, 148, 478, 238, stroke="#60a5fa", sw=1.2)
     pb.text(538, 189, "Dusjnisje", size=9.2, weight="800", fill="#0369a1")
     pb.text(538, 202, "90×120", size=8.6, weight="700", fill="#0284c7")
-    # SE Integrated Laundry & Linen Cabinet Wall (X=716..838, Y=296..356 -> 22 cm klar av baderomsdør & 1,94 m fritt foran!)
-    pb.rect(778, 296, 60, 60, fill="#ffffff", stroke="#334155", sw=1.6, rx=4)
-    pb.text(808, 323, "Kombi", size=9.2, weight="800", fill="#0369a1")
-    pb.text(808, 336, "V/T", size=9.2, weight="800", fill="#0369a1")
-    pb.wardrobe(716, 296, 60, 60, "Høyskap")
-    draw_circle(pb, 698, 200, 68, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text(698, 154, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
+    # Dobbel servant 1,40 m + fullt veggspeil flyttet til FAST SØRVEGG (X=702..840, Y=309..357 -> 100 % fritt 120×140 østvindu!)
+    pb.rect(702, 309, 138, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
+    pb.rect(718, 317, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
+    pb.rect(782, 317, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
+    pb.line(706, 355, 836, 355, stroke="#0284c7", sw=3.0)                       # Stort veggspeil over dobbel servant
+    pb.text(771, 302, "Dobbel servant 1,40 m + speil", size=8.0, weight="700", fill="#0369a1")
+    draw_circle(pb, 712, 200, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text(712, 152, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
 
     # PRIVATE SOV / KONTOR (13,0 m²! — recessed door on existing Y=435 clears 180×200 bed by 30 cm! 2 east windows! Keeps Y=725 intact!):
     # 2,7 m wardrobe west + 180×200 bed (X=582..762) + 2× NB + 116×54 desk tucked in north office bay (Y=372..424)!

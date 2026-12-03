@@ -48,8 +48,8 @@ Z_OV = Z_EAVES - OV * T_MAIN                       # 571,5 cm
 PX1, PX2 = 244.0, 474.0                            # Open covered portal (2,30 m) | Enclosed Kjellernedgang + Utebod (474..866 = 3,92 m)
 NM_X = (PX1 + W_MAIN) / 2.0                        # 555,0 (exact center of 6,22 m unified north overbygg!)
 PY_N = L_MAIN + 210.0                              # 1376,0 (2,10 m north of main house!)
-NZ_EAVES = 278.0
-NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_MAIN  # 477,7 cm (clears 2F Hall window by 15 cm!)
+NZ_EAVES = 290.0
+NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_MAIN  # 489,7 cm (clears 2F Hall/Trapp window by 84 cm!)
 N_OV = 40.0
 NZ_OV = NZ_EAVES - N_OV * T_MAIN                   # 252,3 cm
 
@@ -271,14 +271,14 @@ def add_main_house_shell(sc: Scene3D, view: str):
         sc.add_poly([(0, 0, 0), (0, L_MAIN, 0), (0, L_MAIN, 40), (0, 0, 40)], "#64748b", stroke="#334155", sw=1.3, layer=2)
         sc.add_poly([(0, 0, 40), (0, L_MAIN, 40), (0, L_MAIN, Z_EAVES), (0, 0, Z_EAVES)], "#ffffff", stroke="#1e293b", sw=1.8, layer=2)
         sc.add_siding_west(0, 0, L_MAIN, 40, Z_EAVES, step=28, layer=2)
-        # Main west windows north & south of west wing (STANDARD M12×13 = 120×130 & M6×13 = 60×130!) + 2F veranda door aligned 100 % w/ 1F mid-window!
-        sc.add_kors_window_west(0, 126, 246, 118, 248, layer=3)            # Spisestue 1F (M12×13 = 120×130)
-        sc.add_kors_window_west(0, 126, 246, 398, 528, layer=3)            # Sofastue 2F (KUN 1 vindu M12×13 — 100 % linjert m/ 1F!)
-        add_kors_west_door(sc, 0, 482, 612, 322, 530, layer=3)             # 2F Vest-veranda double door (130 cm, senter 547 = likt 1F midtvindu!)
-        sc.add_kors_window_west(0, 801, 861, 118, 248, single=True, layer=3)  # Garderobe 1F (M6×13 = 60×130)
-        sc.add_kors_window_west(0, 801, 861, 398, 528, single=True, layer=3)  # Bod/Vask 2F (M6×13 = 60×130)
-        sc.add_kors_window_west(0, 946, 1066, 118, 248, layer=3)           # Trapp 1F (M12×13 = 120×130)
-        sc.add_kors_window_west(0, 946, 1066, 398, 528, layer=3)           # Trapp 2F (M12×13 = 120×130)
+        # Main west windows north & south of west wing (STANDARD M12×14 = 120×140 & M6×14 = 60×140, 230 cm overkant!) + 2F veranda door!
+        sc.add_kors_window_west(0, 126, 246, 130, 270, layer=3)            # Spisestue 1F (M12×14 = 120×140)
+        sc.add_kors_window_west(0, 126, 246, 410, 550, layer=3)            # Sofastue 2F (KUN 1 vindu M12×14 — 100 % linjert m/ 1F!)
+        add_kors_west_door(sc, 0, 482, 612, 322, 550, layer=3)             # 2F Vest-veranda double door (230 cm overkant!)
+        sc.add_kors_window_west(0, 801, 861, 130, 270, single=True, layer=3)  # Garderobe 1F (M6×14 = 60×140)
+        sc.add_kors_window_west(0, 801, 861, 410, 550, single=True, layer=3)  # Bod/Vask 2F (M6×14 = 60×140)
+        sc.add_kors_window_west(0, 946, 1066, 130, 270, layer=3)           # Trapp 1F (M12×14 = 120×140)
+        sc.add_kors_window_west(0, 946, 1066, 410, 550, layer=3)           # Trapp 2F (M12×14 = 120×140)
 
     # EAST WALL (X=866, Y=0..1166)
     if view in ("no", "so"):
@@ -287,8 +287,8 @@ def add_main_house_shell(sc: Scene3D, view: str):
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((W_MAIN + 0.4, 0, sz), (W_MAIN + 0.4, L_MAIN, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
         for y1, y2 in EAST_WINS_3D:
-            add_kors_east(sc, W_MAIN, y1, y2, 118, 248, layer=3)
-            add_kors_east(sc, W_MAIN, y1, y2, 398, 528, layer=3)
+            add_kors_east(sc, W_MAIN, y1, y2, 130, 270, layer=3)
+            add_kors_east(sc, W_MAIN, y1, y2, 410, 550, layer=3)
 
     # SOUTH GABLE (Y=0, X=0..866)
     if view in ("sv", "so"):
@@ -296,12 +296,12 @@ def add_main_house_shell(sc: Scene3D, view: str):
         sc.add_poly([(0, 0, 40), (W_MAIN, 0, 40), (W_MAIN, 0, Z_EAVES), (RIDGE_X, 0, Z_RIDGE_MAIN), (0, 0, Z_EAVES)],
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         sc.add_siding_south(0, 0, W_MAIN, 40, Z_EAVES, step=28, layer=2)
-        sc.add_kors_window_south(0, 85, 205, 118, 248, layer=3)
-        sc.add_kors_window_south(0, 358, 508, 42, 250, is_door=True, layer=3)
-        sc.add_kors_window_south(0, 661, 781, 118, 248, layer=3)
-        sc.add_kors_window_south(0, 85, 205, 398, 528, layer=3)
-        sc.add_kors_window_south(0, 358, 508, 322, 530, is_door=True, layer=3)
-        sc.add_kors_window_south(0, 661, 781, 398, 528, layer=3)
+        sc.add_kors_window_south(0, 85, 205, 130, 270, layer=3)
+        sc.add_kors_window_south(0, 358, 508, 42, 270, is_door=True, layer=3)
+        sc.add_kors_window_south(0, 661, 781, 130, 270, layer=3)
+        sc.add_kors_window_south(0, 85, 205, 410, 550, layer=3)
+        sc.add_kors_window_south(0, 358, 508, 322, 550, is_door=True, layer=3)
+        sc.add_kors_window_south(0, 661, 781, 410, 550, layer=3)
         sc.add_kors_window_south(0, 373, 493, 658, 768, layer=3)
         # Centered 9,0 m² South Veranda (3,90 × 2,30 m, white picket railing + 2 columns!)
         sc.add_south_balcony(238.0, 628.0, depth=230.0, z_floor=320.0, layer=5, columns=True, rail_style="picket_white")
@@ -313,10 +313,10 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((0, L_MAIN + 0.5, sz), (W_MAIN, L_MAIN + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
-        # Main entrance door + sidefelt (288..432) + 1F Trapp M6×13 (145..205) + 2F Hall/Trapp M12×13 (180..300) + Loft M12×11 (373..493)!
-        add_entry_door_north(sc, L_MAIN, 288.0, 388.0, 432.0, 42.0, 250.0, layer=3)
-        add_kors_north(sc, L_MAIN, 145, 205, 118, 248, single=True, layer=3)
-        add_kors_north(sc, L_MAIN, 180, 300, 398, 528, single=False, layer=3)
+        # Main entrance door + sidefelt (288..432, 230 cm overkant!) + 1F Trapp M6×14 (140..200) + 2F Hall/Trapp M12×14 (180..300) + Loft M12×11 (373..493)!
+        add_entry_door_north(sc, L_MAIN, 288.0, 388.0, 432.0, 42.0, 268.0, layer=3)
+        add_kors_north(sc, L_MAIN, 140, 200, 130, 270, single=True, layer=3)
+        add_kors_north(sc, L_MAIN, 180, 300, 410, 550, single=False, layer=3)
         add_kors_north(sc, L_MAIN, 373, 493, 658, 768, single=False, layer=3)
 
         # 1) Open covered entrance portal floor (X=244..474, Y=1166..1376) + crisp corner column + short SW white picket rail
@@ -359,7 +359,7 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.8, layer=4)
         for sz in range(68, int(NZ_EAVES) - 6, 28):
             sc.add_line((PX2, PY_N + 0.5, sz), (W_MAIN, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
-        add_kors_north(sc, PY_N, 610, 730, 115, 245, single=False, layer=5)
+        add_kors_north(sc, PY_N, 610, 730, 128, 268, single=False, layer=5)
 
         # 3) Unified 32,7° parallel gable roof over FULL 6,22 × 2,10 m north overbygg (+40 cm overhang, proper painter's order!)
         east_ann_slope = [
@@ -404,25 +404,25 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
         sc.add_poly([(-WEST_D, WY1_3D, 40), (-WEST_D, WY2_3D, 40), (-WEST_D, WY2_3D, Z_FLOOR2), (-WEST_D, WY1_3D, Z_FLOOR2)],
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=l_wing)
         sc.add_siding_west(-WEST_D, WY1_3D, WY2_3D, 40, Z_FLOOR2, step=28, layer=l_wing)
-        # 3 symmetrical STANDARD kors-sprosse windows on west gable 1F: M6×13 (403..463) + M12×13 (487..607) + M6×13 (631..691)!
-        sc.add_kors_window_west(-WEST_D, 403, 463, 118, 248, single=True, layer=l_det)
-        sc.add_kors_window_west(-WEST_D, 487, 607, 118, 248, single=False, layer=l_det)
-        sc.add_kors_window_west(-WEST_D, 631, 691, 118, 248, single=True, layer=l_det)
+        # 3 symmetrical STANDARD kors-sprosse windows on west gable 1F: M6×14 (403..463) + M12×14 (487..607) + M6×14 (631..691), 230 cm overkant!
+        sc.add_kors_window_west(-WEST_D, 403, 463, 130, 270, single=True, layer=l_det)
+        sc.add_kors_window_west(-WEST_D, 487, 607, 130, 270, single=False, layer=l_det)
+        sc.add_kors_window_west(-WEST_D, 631, 691, 130, 270, single=True, layer=l_det)
 
     if view in ("sv", "so"):
-        # South wall of 1F west wing (Y_3d = 344) — STANDARD M12×13 centered at X=-210..-90!
+        # South wall of 1F west wing (Y_3d = 344) — STANDARD M12×14 centered at X=-210..-90, 230 cm overkant!
         sc.add_poly([(-WEST_D, WY1_3D, 0), (0, WY1_3D, 0), (0, WY1_3D, 40), (-WEST_D, WY1_3D, 40)], "#64748b", stroke="#334155", sw=1.3, layer=l_wing)
         sc.add_poly([(-WEST_D, WY1_3D, 40), (0, WY1_3D, 40), (0, WY1_3D, Z_FLOOR2), (-WEST_D, WY1_3D, Z_FLOOR2)],
                     "#f8fafc", stroke="#1e293b", sw=1.8, layer=l_wing)
         sc.add_siding_south(WY1_3D, -WEST_D, 0, 40, Z_FLOOR2, step=28, layer=l_wing)
-        sc.add_kors_window_south(WY1_3D, -210, -90, 118, 248, layer=l_det)
+        sc.add_kors_window_south(WY1_3D, -210, -90, 130, 270, layer=l_det)
 
     if view in ("nv", "no"):
-        # North wall of 1F west wing (Y_3d = 751) w/ VERANDADØR NV!
+        # North wall of 1F west wing (Y_3d = 751) w/ VERANDADØR NV (230 cm overkant)!
         sc.add_poly([(-WEST_D, WY2_3D, 0), (0, WY2_3D, 0), (0, WY2_3D, 40), (-WEST_D, WY2_3D, 40)], "#64748b", stroke="#334155", sw=1.3, layer=l_wing)
         sc.add_poly([(-WEST_D, WY2_3D, 40), (0, WY2_3D, 40), (0, WY2_3D, Z_FLOOR2), (-WEST_D, WY2_3D, Z_FLOOR2)],
                     "#f8fafc", stroke="#1e293b", sw=1.8, layer=l_wing)
-        add_kors_north(sc, WY2_3D, -185, -85, 42, 250, single=True, is_door=True, layer=l_det)
+        add_kors_north(sc, WY2_3D, -185, -85, 42, 270, single=True, is_door=True, layer=l_det)
 
     # 2.etg COVERED WEST VERANDA (12,2 m², Z_floor = 320, timber deck + white fascia + 2 corner columns + white picket railing!)
     sc.add_poly([(-WEST_D, WY1_3D, Z_FLOOR2), (0, WY1_3D, Z_FLOOR2), (0, WY2_3D, Z_FLOOR2), (-WEST_D, WY2_3D, Z_FLOOR2)],
