@@ -237,9 +237,9 @@
 <rect x="180.0" y="1008.0" width="21.0" height="82.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="185.5" y1="1008.0" x2="185.5" y2="1090.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="195.5" y1="1008.0" x2="195.5" y2="1090.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="180.0" y="1115.0" width="21.0" height="130.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="185.5" y1="1115.0" x2="185.5" y2="1245.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="195.5" y1="1115.0" x2="195.5" y2="1245.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="180.0" y="1114.0" width="21.0" height="130.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="185.5" y1="1114.0" x2="185.5" y2="1244.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="195.5" y1="1114.0" x2="195.5" y2="1244.0" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="180.0" y="1268.0" width="21.0" height="82.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="185.5" y1="1268.0" x2="185.5" y2="1350.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="195.5" y1="1268.0" x2="195.5" y2="1350.0" stroke="#0284c7" stroke-width="3.5"/>
@@ -258,15 +258,15 @@
 <rect x="1325.0" y="708.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="1330.5" y1="708.0" x2="1330.5" y2="808.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="1340.5" y1="708.0" x2="1340.5" y2="808.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="1325.0" y="985.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="1330.5" y1="985.0" x2="1330.5" y2="1085.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="1340.5" y1="985.0" x2="1340.5" y2="1085.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="1325.0" y="1162.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="1330.5" y1="1162.0" x2="1330.5" y2="1262.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="1340.5" y1="1162.0" x2="1340.5" y2="1262.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="1325.0" y="1506.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="1330.5" y1="1506.0" x2="1330.5" y2="1606.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="1340.5" y1="1506.0" x2="1340.5" y2="1606.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1325.0" y="1014.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1330.5" y1="1014.0" x2="1330.5" y2="1114.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1340.5" y1="1014.0" x2="1340.5" y2="1114.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1325.0" y="1172.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1330.5" y1="1172.0" x2="1330.5" y2="1272.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1340.5" y1="1172.0" x2="1340.5" y2="1272.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1325.0" y="1478.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1330.5" y1="1478.0" x2="1330.5" y2="1578.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1340.5" y1="1478.0" x2="1340.5" y2="1578.0" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="507.0" y="587.0" width="212.0" height="212.0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
 <line x1="589.0" y1="587.0" x2="589.0" y2="686.0" stroke="#64748b" stroke-width="1.4"/>
 <line x1="589.0" y1="700.0" x2="589.0" y2="799.0" stroke="#64748b" stroke-width="1.4"/>
@@ -419,12 +419,12 @@
 <rect x="1252.0" y="1298.0" width="66.0" height="52.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
 <text x="1285.0" y="1327.0" font-size="8.5" font-weight="700" fill="#475569" text-anchor="middle">Kaffe</text>
 <rect x="1262.0" y="1354.0" width="60.0" height="348.0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
-<rect x="1266.0" y="1406.0" width="52.0" height="62.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
-<text x="1292.0" y="1440.0" font-size="8.2" font-weight="700" fill="#64748b" text-anchor="middle">Oppv.</text>
-<rect x="1266.0" y="1508.0" width="52.0" height="96.0" fill="#f8fafc" stroke="#334155" stroke-width="1.6" rx="3"/>
-<rect x="1274.0" y="1516.0" width="36.0" height="36.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" rx="4"/>
-<rect x="1274.0" y="1560.0" width="36.0" height="36.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" rx="4"/>
-<text x="1255.0" y="1556.0" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle" transform="rotate(-90 1255.0 1556.0)">Belfast-vask</text>
+<rect x="1266.0" y="1480.0" width="52.0" height="96.0" fill="#f8fafc" stroke="#334155" stroke-width="1.6" rx="3"/>
+<rect x="1274.0" y="1488.0" width="36.0" height="36.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" rx="4"/>
+<rect x="1274.0" y="1532.0" width="36.0" height="36.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" rx="4"/>
+<text x="1255.0" y="1528.0" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle" transform="rotate(-90 1255.0 1528.0)">Belfast-vask</text>
+<rect x="1266.0" y="1584.0" width="52.0" height="62.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="1292.0" y="1618.0" font-size="8.2" font-weight="700" fill="#64748b" text-anchor="middle">Oppv.</text>
 <rect x="1028.0" y="1454.0" width="108.0" height="170.0" fill="#ffffff" stroke="#334155" stroke-width="2.2" rx="5"/>
 <rect x="1036.0" y="1462.0" width="92.0" height="154.0" fill="#faf9f6" stroke="#94a3b8" stroke-width="1.2" rx="3"/>
 <line x1="1058.0" y1="1454.0" x2="1058.0" y2="1624.0" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5,4"/>
@@ -625,12 +625,12 @@
 <rect x="2691.0" y="1404.0" width="14.0" height="80.0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <line x1="2698.0" y1="1404.0" x2="2778.0" y2="1404.0" stroke="#334155" stroke-width="3.5"/>
 <path d="M 2778.0 1404.0 A 80 80 0 0 1 2698.0 1484.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
-<rect x="2180.0" y="1100.0" width="21.0" height="132.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="2190.5" y1="1100.0" x2="2190.5" y2="1232.0" stroke="#0284c7" stroke-width="3"/>
-<line x1="2180.0" y1="1100.0" x2="2118.0" y2="1100.0" stroke="#334155" stroke-width="2.4"/>
-<line x1="2180.0" y1="1232.0" x2="2118.0" y2="1232.0" stroke="#334155" stroke-width="2.4"/>
-<path d="M 2118.0 1100.0 A 62 62 0 0 0 2180.0 1162.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linejoin="miter" stroke-dasharray="5,4"/>
-<path d="M 2118.0 1232.0 A 62 62 0 0 1 2180.0 1170.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<rect x="2180.0" y="1114.0" width="21.0" height="130.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="2190.5" y1="1114.0" x2="2190.5" y2="1244.0" stroke="#0284c7" stroke-width="3"/>
+<line x1="2180.0" y1="1114.0" x2="2118.0" y2="1114.0" stroke="#334155" stroke-width="2.4"/>
+<line x1="2180.0" y1="1244.0" x2="2118.0" y2="1244.0" stroke="#334155" stroke-width="2.4"/>
+<path d="M 2118.0 1114.0 A 62 62 0 0 0 2180.0 1176.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<path d="M 2118.0 1244.0 A 62 62 0 0 1 2180.0 1182.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linejoin="miter" stroke-dasharray="5,4"/>
 <rect x="2538.0" y="1705.0" width="150.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="2538.0" y1="1715.5" x2="2688.0" y2="1715.5" stroke="#0284c7" stroke-width="3"/>
 <line x1="2538.0" y1="1715.5" x2="2538.0" y2="1640.5" stroke="#334155" stroke-width="3"/>
@@ -646,12 +646,9 @@
 <rect x="2180.0" y="868.0" width="21.0" height="55.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="2185.5" y1="868.0" x2="2185.5" y2="923.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="2195.5" y1="868.0" x2="2195.5" y2="923.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="2180.0" y="1355.0" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="2185.5" y1="1355.0" x2="2185.5" y2="1475.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="2195.5" y1="1355.0" x2="2195.5" y2="1475.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="2180.0" y="1535.0" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="2185.5" y1="1535.0" x2="2185.5" y2="1655.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="2195.5" y1="1535.0" x2="2195.5" y2="1655.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="2180.0" y="1475.0" width="21.0" height="130.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="2185.5" y1="1475.0" x2="2185.5" y2="1605.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="2195.5" y1="1475.0" x2="2195.5" y2="1605.0" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="2265.0" y="1705.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="2265.0" y1="1710.5" x2="2385.0" y2="1710.5" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="2265.0" y1="1720.5" x2="2385.0" y2="1720.5" stroke="#0284c7" stroke-width="3.5"/>
@@ -661,15 +658,15 @@
 <rect x="3025.0" y="708.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="3030.5" y1="708.0" x2="3030.5" y2="808.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="3040.5" y1="708.0" x2="3040.5" y2="808.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="3025.0" y="985.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="3030.5" y1="985.0" x2="3030.5" y2="1085.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="3040.5" y1="985.0" x2="3040.5" y2="1085.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="3025.0" y="1162.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="3030.5" y1="1162.0" x2="3030.5" y2="1262.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="3040.5" y1="1162.0" x2="3040.5" y2="1262.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="3025.0" y="1506.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="3030.5" y1="1506.0" x2="3030.5" y2="1606.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="3040.5" y1="1506.0" x2="3040.5" y2="1606.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="3025.0" y="1014.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="3030.5" y1="1014.0" x2="3030.5" y2="1114.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="3040.5" y1="1014.0" x2="3040.5" y2="1114.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="3025.0" y="1172.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="3030.5" y1="1172.0" x2="3030.5" y2="1272.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="3040.5" y1="1172.0" x2="3040.5" y2="1272.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="3025.0" y="1478.0" width="21.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="3030.5" y1="1478.0" x2="3030.5" y2="1578.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="3040.5" y1="1478.0" x2="3040.5" y2="1578.0" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="2207.0" y="587.0" width="212.0" height="212.0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
 <line x1="2289.0" y1="587.0" x2="2289.0" y2="686.0" stroke="#64748b" stroke-width="1.4"/>
 <line x1="2289.0" y1="700.0" x2="2289.0" y2="799.0" stroke="#64748b" stroke-width="1.4"/>
@@ -735,18 +732,18 @@
 <rect x="2776.0" y="1142.0" width="236.0" height="78.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,5"/>
 <text x="2894.0" y="1176.0" font-size="10.5" font-weight="800" fill="#c2410c" text-anchor="middle">Alternativt kjøkken</text>
 <text x="2894.0" y="1192.0" font-size="9.5" font-weight="600" fill="#c2410c" text-anchor="middle">(rør rett mot Bad-vegg!)</text>
-<rect x="2816.0" y="1270.0" width="200.0" height="104.0" fill="#ffffff" stroke="#64748b" stroke-width="2" rx="4"/>
-<rect x="2976.0" y="1284.0" width="30.0" height="76.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" rx="4"/>
-<line x1="2960.0" y1="1270.0" x2="2960.0" y2="1374.0" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="2816.0" y="1276.0" width="200.0" height="104.0" fill="#ffffff" stroke="#64748b" stroke-width="2" rx="4"/>
+<rect x="2976.0" y="1290.0" width="30.0" height="76.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" rx="4"/>
+<line x1="2960.0" y1="1276.0" x2="2960.0" y2="1380.0" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="2624.0" y="1246.0" width="56.0" height="130.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
 <line x1="2624.0" y1="1246.0" x2="2680.0" y2="1376.0" stroke="#cbd5e1" stroke-width="1.2"/>
 <line x1="2680.0" y1="1246.0" x2="2624.0" y2="1376.0" stroke="#cbd5e1" stroke-width="1.2"/>
 <text x="2652.0" y="1316.0" font-size="13" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 2652.0 1316.0)">Skap</text>
-<rect x="2816.0" y="1400.0" width="200.0" height="102.0" fill="#ffffff" stroke="#64748b" stroke-width="2" rx="4"/>
-<rect x="2976.0" y="1414.0" width="30.0" height="74.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" rx="4"/>
-<line x1="2960.0" y1="1400.0" x2="2960.0" y2="1502.0" stroke="#cbd5e1" stroke-width="1.5"/>
-<rect x="2842.0" y="1638.0" width="164.0" height="52.0" fill="#ffffff" stroke="#64748b" stroke-width="1.5" rx="3"/>
-<text x="2924.0" y="1669.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle">Skrivepult</text>
+<rect x="2842.0" y="1402.0" width="164.0" height="52.0" fill="#ffffff" stroke="#64748b" stroke-width="1.5" rx="3"/>
+<text x="2924.0" y="1433.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle">Skrivepult</text>
+<rect x="2816.0" y="1594.0" width="200.0" height="102.0" fill="#ffffff" stroke="#64748b" stroke-width="2" rx="4"/>
+<rect x="2976.0" y="1608.0" width="30.0" height="74.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" rx="4"/>
+<line x1="2960.0" y1="1594.0" x2="2960.0" y2="1696.0" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="2708.0" y="1526.0" width="56.0" height="164.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
 <line x1="2708.0" y1="1526.0" x2="2764.0" y2="1690.0" stroke="#cbd5e1" stroke-width="1.2"/>
 <line x1="2764.0" y1="1526.0" x2="2708.0" y2="1690.0" stroke="#cbd5e1" stroke-width="1.2"/>

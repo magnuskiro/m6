@@ -42,12 +42,12 @@ X_STOP = W_CW / 2.0                            # 203,5 cm (exact 45° valley!)
 Z_NORTH_EAVES = 278.0
 Z_NORTH_RIDGE = Z_NORTH_EAVES + ((W_MAIN - PORCH_X1) / 2.0) * T_MAIN  # 477,7 cm (32,7° parallel saltak!)
 
-# Exact 4 matched east windows (Y_plan from north=0 to south=1166)
+# Exact 4 100 % MIRROR-SYMMETRIC east windows (Y_plan from north=0 to south=1166: 148 | 100 | 206 | 100 | 58 | 100 | 206 | 100 | 148!)
 EAST_WINS = [
     (148, 248, "Bad 1.etg", "Hovedsov"),
-    (425, 525, "Sov #1", "Bad 2.etg"),
-    (602, 702, "Sov #2", "Sov 2"),
-    (946, 1046, "Kjøkken", "Soverom 3"),
+    (454, 554, "Sov #1", "Bad 2.etg"),
+    (612, 712, "Sov #2", "Sov 2"),
+    (918, 1018, "Kjøkken", "Soverom 3"),
 ]
 
 
@@ -103,12 +103,11 @@ def draw_west_konsolidering(d: ElevDraw):
     d.kors_win(308, -528, 55, 145, single=True)
     d.text(335, -75, "Gard./Bod", size=9.5, weight="700", fill="#64748b")
 
-    # Main wall windows SOUTH of west wing (y = 822..1166): Spisestue 1F (915..1045) + TV-stue 2F (855..960, 995..1100)
+    # Main wall windows SOUTH of west wing (y = 822..1166): 100 % MATCHED 130 cm window (915..1045) in BOTH 1.etg & 2.etg!
     d.kors_win(915, -248, 130, 145, single=False)
     d.text(980, -75, "Spisestue", size=10, weight="700", fill="#64748b")
-    d.kors_win(842, -528, 110, 145, single=False)
-    d.kors_win(982, -528, 110, 145, single=False)
-    d.text(965, -356, "TV-stue 2.etg", size=10, weight="700", fill="#64748b")
+    d.kors_win(915, -528, 130, 145, single=False)
+    d.text(980, -356, "Sofastue 2.etg", size=10, weight="700", fill="#64748b")
 
     # Subtle glimpse of South Veranda extending right (y = 1166..1396)
     d.rect(TOTAL_L, -320, 230, 20, fill="#ffffff", stroke="#334155", sw=1.6)
@@ -123,16 +122,16 @@ def draw_west_konsolidering(d: ElevDraw):
     d.rect(WY1, -320, W_CW, 320, fill="#ffffff", stroke="#0f172a", sw=2.8)
     d.siding(WY1, -320, W_CW, 280)
     d.rect(WY1, -40, W_CW, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # Symmetrical 3-bay kors-sprosse windows behind 3-seter (448..530, 555..685, 708..790)
+    # Symmetrical 3-bay kors-sprosse windows behind 3-seter (448..530, 554..684, 708..790 — center 619 = aligned w/ 2F door & ridge!)
     d.kors_win(448, -248, 82, 145, single=True)
-    d.kors_win(555, -248, 130, 145, single=False)
+    d.kors_win(554, -248, 130, 145, single=False)
     d.kors_win(708, -248, 82, 145, single=True)
     d.text(WMID, -75, "Stue 1.etg (3-fags vestvindu)", size=10, weight="700", fill="#047857")
 
-    # 2.etg OPEN COVERED WEST VERANDA (Z = 320..610): shaded recessed inner wall (X=0) w/ 132 cm veranda door!
+    # 2.etg OPEN COVERED WEST VERANDA (Z = 320..610): shaded recessed inner wall (X=0) w/ 130 cm veranda door aligned 100 % w/ 1F mid-window!
     d.rect(WY1, -Z_EAVES, W_CW, Z_EAVES - 320, fill="#e2e8f0", opacity=0.38, stroke="#334155", sw=1.2)
-    # Recessed 2.etg veranda door on main west wall (y = 540..672)
-    d.french_door_kors(540, -530, 132, 208)
+    # Recessed 2.etg veranda door on main west wall (y = 554..684 — 100 % aligned with 1.etg mid-window & 32,7° gable ridge!)
+    d.french_door_kors(554, -530, 130, 208)
     # White fascia beam at Z=320 & Z=610 + 2 slim white corner columns supporting the 32,7° cross-gable!
     d.rect(WY1 - 4, -320, W_CW + 8, 22, fill="#ffffff", stroke="#0f172a", sw=2.0)
     d.rect(WY1 + 4, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)

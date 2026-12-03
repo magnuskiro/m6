@@ -53,12 +53,12 @@ NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_MAIN  # 477,7 cm (clears 2F Hal
 N_OV = 40.0
 NZ_OV = NZ_EAVES - N_OV * T_MAIN                   # 252,3 cm
 
-# Exact 4 matched east windows (Y_3d = 1166 - Y_plan)
+# Exact 4 100 % MIRROR-SYMMETRIC east windows (Y_3d = 1166 - Y_plan: 148 | 100 | 206 | 100 | 58 | 100 | 206 | 100 | 148!)
 EAST_WINS_3D = [
-    (120.0, 220.0),   # Kjøkken / Soverom 3
-    (464.0, 564.0),   # Sov #2 / Sov 2
-    (641.0, 741.0),   # Sov #1 / Bad 2.etg
-    (918.0, 1018.0),  # Bad 1.etg / Hovedsov
+    (148.0, 248.0),   # Kjøkken / Soverom 3 (148 cm fra sør!)
+    (454.0, 554.0),   # Sov #2 / Sov 2 (speilet om midt!)
+    (612.0, 712.0),   # Sov #1 / Bad 2.etg (speilet om midt!)
+    (918.0, 1018.0),  # Bad 1.etg / Hovedsov (148 cm fra nord!)
 ]
 
 
@@ -271,11 +271,10 @@ def add_main_house_shell(sc: Scene3D, view: str):
         sc.add_poly([(0, 0, 0), (0, L_MAIN, 0), (0, L_MAIN, 40), (0, 0, 40)], "#64748b", stroke="#334155", sw=1.3, layer=2)
         sc.add_poly([(0, 0, 40), (0, L_MAIN, 40), (0, L_MAIN, Z_EAVES), (0, 0, Z_EAVES)], "#ffffff", stroke="#1e293b", sw=1.8, layer=2)
         sc.add_siding_west(0, 0, L_MAIN, 40, Z_EAVES, step=28, layer=2)
-        # Main west windows north & south of west wing + 2F veranda door inside covered veranda!
-        sc.add_kors_window_west(0, 121, 251, 103, 248, layer=3)            # Spisestue 1F
-        sc.add_kors_window_west(0, 74, 184, 383, 528, layer=3)             # TV-stue 2F sør
-        sc.add_kors_window_west(0, 214, 324, 383, 528, layer=3)            # TV-stue 2F nord
-        add_kors_west_door(sc, 0, 494, 626, 322, 530, layer=3)             # 2F Vest-veranda double French door!
+        # Main west windows north & south of west wing + 2F veranda door aligned 100 % w/ 1F mid-window!
+        sc.add_kors_window_west(0, 121, 251, 103, 248, layer=3)            # Spisestue 1F (130 cm)
+        sc.add_kors_window_west(0, 121, 251, 383, 528, layer=3)            # Sofastue 2F (KUN 1 vindu — 100 % linjert m/ 1F!)
+        add_kors_west_door(sc, 0, 482, 612, 322, 530, layer=3)             # 2F Vest-veranda double door (482..612 = 100 % linjert m/ 1F midtvindu!)
         sc.add_kors_window_west(0, 803, 858, 103, 248, single=True, layer=3)
         sc.add_kors_window_west(0, 803, 858, 383, 528, single=True, layer=3)
         sc.add_kors_window_west(0, 946, 1066, 103, 248, layer=3)
@@ -405,9 +404,9 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
         sc.add_poly([(-WEST_D, WY1_3D, 40), (-WEST_D, WY2_3D, 40), (-WEST_D, WY2_3D, Z_FLOOR2), (-WEST_D, WY1_3D, Z_FLOOR2)],
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=l_wing)
         sc.add_siding_west(-WEST_D, WY1_3D, WY2_3D, 40, Z_FLOOR2, step=28, layer=l_wing)
-        # 3 symmetrical kors-sprosse windows on west gable 1F
+        # 3 symmetrical kors-sprosse windows on west gable 1F (482..612 aligned 100 % w/ 2F veranda door & gable ridge!)
         sc.add_kors_window_west(-WEST_D, 376, 458, 103, 248, single=True, layer=l_det)
-        sc.add_kors_window_west(-WEST_D, 481, 611, 103, 248, single=False, layer=l_det)
+        sc.add_kors_window_west(-WEST_D, 482, 612, 103, 248, single=False, layer=l_det)
         sc.add_kors_window_west(-WEST_D, 636, 718, 103, 248, single=True, layer=l_det)
 
     if view in ("sv", "so"):
