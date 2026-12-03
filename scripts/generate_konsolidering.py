@@ -729,10 +729,21 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.window_v(866 - wo / 2, 596, 716, wo)     # Øst 3: Sov 2 2.etg / Sov 1.etg (#2)
     pb.window_v(866 - wo / 2, 906, 1026, wo)    # Øst 4: Soverom 3 2.etg / Kjøkken 1.etg (140 cm fra sør)
 
+    # LOFTSTRAPP LØSNING A (LÅST): Forlenget U-trapp opp til loft ut til X=3,05 + dobbelt stablet Velux takvindu (X=0,60..3,25)!
     pb.stairs_u(27, 27, 212, 212, floor=2)
-    pb.line(130, 27, 195, 126, stroke="#0f172a", sw=2.0, dash="5,4")
-    pb.text(192, 45, "OPP LOFT", size=10.5, weight="800", fill="#0369a1")
-    pb.text(192, 232, "NED 1.etg", size=10, weight="800", fill="#b45309")
+    # Extended upper loft run (X=239..305, Y=136..244 -> +66 cm øst i Hall/Repos, 37 cm klar av 2F dør X=3,42!)
+    pb.rect(239, 136, 66, 108, fill="#fef3c7", stroke="#d97706", sw=2.0)
+    for tx_l in [261, 283]:
+        pb.line(tx_l, 136, tx_l, 244, stroke="#92400e", sw=1.3)
+    pb.line(239, 190, 302, 190, stroke="#c2410c", sw=2.2)
+    pb.poly([(305, 190), (295, 184), (295, 196)], fill="#c2410c", stroke="none")
+    # Overhead stacked double Velux skylight (X=60..325, Y=100..220 aligned w/ Trapp west window -> +36 cm frihøyde!)
+    pb.rect(60, 100, 265, 120, fill="#38bdf8", stroke="#0284c7", sw=2.0, dash="8,4", opacity=0.22)
+    pb.rect(60, 100, 265, 120, fill="none", stroke="#0284c7", sw=2.0, dash="8,4")
+    pb.line(192, 100, 192, 220, stroke="#0284c7", sw=1.6, dash="5,3")
+    pb.text(192, 45, "OPP LOFT (Løsning A → X=3,05)", size=9.2, weight="800", fill="#c2410c")
+    pb.text(192, 92, "Dobbelt Velux (X=0,60–3,25)", size=8.4, weight="800", fill="#0369a1")
+    pb.text(158, 234, "NED 1.etg", size=9.2, weight="800", fill="#b45309")
 
     pb.washer_dryer(28, 260, count=2, vertical=False)
     pb.wardrobe(158, 260, 86, 48, "Skap")
@@ -816,7 +827,7 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
 
     pb.room_label(94, 134, "Trapp", "4,8 m²")
     pb.text(114, 352, "Bod / Vask 4,3 m²", size=12, weight="800", fill="#0f172a")
-    pb.room_label(354, 118, "Hall / Repos", "4,8 m²", "(åpen mot trapp)")
+    pb.room_label(392, 118, "Hall / Repos", "4,4 m²", "(1,65 m øst)")
     pb.room_label(692, 286, "Hovedsoverom", "13,0 m²")
     pb.room_label(640, 484, "Bad 2.etg", "7,6 m²")
     pb.room_label(566, 754, "Sov 2", "9,8 m²")

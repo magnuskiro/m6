@@ -85,15 +85,23 @@ def draw_west_konsolidering(d: ElevDraw):
     d.siding(0, -Z_EAVES, TOTAL_L, Z_EAVES - 40)
     d.rect(0, -40, TOTAL_L, 40, fill="#64748b", stroke="#334155", sw=1.5)
 
-    # Main roof (32,7°, 0,60 m overhang at gables: -60..1226) + 2 Velux skylights aligned over Trapp & Spisestue/Sofastue!
+    # Main roof (32,7°, 0,60 m overhang at gables: -60..1226) + Velux skylights:
+    #   - North-west over Trapp (y=100..220): STACKED DOUBLE Velux combi-skylight (Løsning A loftstrapp -> X=0,60..3,25 -> Z=648..825!)
+    #   - South-west over Spisestue/Sofastue (y=920..1040): single Velux (Z=690..825)
     d.poly([(-60, -600), (TOTAL_L + 60, -600), (TOTAL_L + 60, -Z_RIDGE_MAIN), (-60, -Z_RIDGE_MAIN)],
            fill="#1e293b", stroke="#0f172a", sw=2.5)
     for ry in range(-860, -600, 34):
         d.line(-56, ry, TOTAL_L + 56, ry, stroke="#334155", sw=1)
-    for sx in [100, 920]:
-        d.rect(sx - 4, -829, 128, 143, fill="#0f172a", stroke="#334155", sw=1.4)
-        d.rect(sx, -825, 120, 135, fill="#93c5fd", stroke="#1e293b", sw=1.6)
-        d.rect(sx + 6, -819, 108, 54, fill="#dbeafe", stroke="none", opacity=0.45)
+    # 1) Stacked DOUBLE Velux over Trapp (y=100..220, unified flashing Z=648..825, upper + lower glass panes!)
+    d.rect(96, -829, 128, 185, fill="#0f172a", stroke="#334155", sw=1.5)
+    d.rect(100, -825, 120, 86, fill="#93c5fd", stroke="#1e293b", sw=1.6)
+    d.rect(106, -819, 108, 34, fill="#dbeafe", stroke="none", opacity=0.45)
+    d.rect(100, -733, 120, 85, fill="#93c5fd", stroke="#1e293b", sw=1.6)
+    d.rect(106, -727, 108, 34, fill="#dbeafe", stroke="none", opacity=0.45)
+    # 2) Single Velux over Spisestue/Sofastue (y=920..1040, top-aligned Z=690..825!)
+    d.rect(916, -829, 128, 143, fill="#0f172a", stroke="#334155", sw=1.4)
+    d.rect(920, -825, 120, 135, fill="#93c5fd", stroke="#1e293b", sw=1.6)
+    d.rect(926, -819, 108, 54, fill="#dbeafe", stroke="none", opacity=0.45)
 
     # Original chimney on west roof slope (y = 720..775 -> +33 cm clear of west wing south valley!)
     d.rect(720, -905, 55, 195, fill="#7c2d12", stroke="#431407", sw=2.2)
@@ -445,7 +453,7 @@ def main():
     svg.extend(d_nord.els)
 
     svg.append(f'<rect x="58" y="{H - 84}" width="{W - 116}" height="58" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="86" y="{H - 48}" font-size="16" font-weight="600" fill="#1e293b">{esc("• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,41 m (+33 cm klar pipe!) • Kun 3 vindusmål (20× 120×140 • 5× 60×140 • 2× 120×110 • 230 cm overkant) + 6 takvinduer")}</text>')
+    svg.append(f'<text x="86" y="{H - 48}" font-size="16" font-weight="600" fill="#1e293b">{esc("• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,41 m (+33 cm klar pipe!) • Kun 3 vindusmål (20× 120×140 • 5× 60×140 • 2× 120×110 • 230 cm overkant) + 7 takvinduer (inkl. dobbelt Velux over loftstrapp A)")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "fasader_konsolidering_alle4.svg")

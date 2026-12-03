@@ -503,22 +503,43 @@ def add_main_roof(sc: Scene3D, view: str):
         (-OV, L_MAIN + OV, Z_OV),
         (-OV, -OV, Z_OV),
     ], "#1e293b", stroke="#0f172a", sw=2.0, layer=l_west)
-    # 2 flush skylights on west roof slope (aligned w/ Spisestue/Sofastue 131..241 & Trapp 951..1061 — layer=6.5 always above roof=6 & below wing=7..9!)
+    # West roof skylights (layer=6.5 always above roof=6 & below wing=7..9!):
+    #   1) South-west over Spisestue/Sofastue (Y_3d=126..246): single 120 cm Velux (X=165..330)
+    #   2) North-west over Trapp (Y_3d=946..1066): STACKED DOUBLE Velux combi-skylight (Løsning A loftstrapp: X=65..192 + X=198..330!)
     if view in ("sv", "nv"):
         l_sky_w = 6.5
+        # 1) South-west single skylight
         xa, xb = 165.0, 330.0
         za = Z_EAVES + xa * T_MAIN + 3.5
         zb = Z_EAVES + xb * T_MAIN + 3.5
-        for sy1, sy2 in [(126.0, 246.0), (946.0, 1066.0)]:
-            sc.add_poly([(xa - 5, sy1 - 5, za - 2.5), (xa - 5, sy2 + 5, za - 2.5),
-                         (xb + 5, sy2 + 5, zb + 2.5), (xb + 5, sy1 - 5, zb + 2.5)],
-                        "#0f172a", stroke="#475569", sw=1.2, layer=l_sky_w, auto_shade=False, depth_bias=-5.0)
-            sc.add_poly([(xa, sy1, za), (xa, sy2, za), (xb, sy2, zb), (xb, sy1, zb)],
-                        "#7dd3fc", stroke="#1e293b", sw=1.5, layer=l_sky_w, auto_shade=False, depth_bias=-7.0)
-            xm = (xa + xb) / 2.0
-            zm = (za + zb) / 2.0 + 0.5
-            sc.add_poly([(xm, sy1 + 3, zm), (xm, sy2 - 3, zm), (xb - 3, sy2 - 3, zb + 0.5), (xb - 3, sy1 + 3, zb + 0.5)],
-                        "#dbeafe", stroke="none", sw=0, layer=l_sky_w, auto_shade=False, opacity=0.45, depth_bias=-8.0)
+        sy1, sy2 = 126.0, 246.0
+        sc.add_poly([(xa - 5, sy1 - 5, za - 2.5), (xa - 5, sy2 + 5, za - 2.5),
+                     (xb + 5, sy2 + 5, zb + 2.5), (xb + 5, sy1 - 5, zb + 2.5)],
+                    "#0f172a", stroke="#475569", sw=1.2, layer=l_sky_w, auto_shade=False, depth_bias=-5.0)
+        sc.add_poly([(xa, sy1, za), (xa, sy2, za), (xb, sy2, zb), (xb, sy1, zb)],
+                    "#7dd3fc", stroke="#1e293b", sw=1.5, layer=l_sky_w, auto_shade=False, depth_bias=-7.0)
+        xm = (xa + xb) / 2.0
+        zm = (za + zb) / 2.0 + 0.5
+        sc.add_poly([(xm, sy1 + 3, zm), (xm, sy2 - 3, zm), (xb - 3, sy2 - 3, zb + 0.5), (xb - 3, sy1 + 3, zb + 0.5)],
+                    "#dbeafe", stroke="none", sw=0, layer=l_sky_w, auto_shade=False, opacity=0.45, depth_bias=-8.0)
+
+        # 2) North-west STACKED DOUBLE Velux over Trapp (Løsning A: X=65..330 — flashing on layer=6.4, panes on layer=6.6 so both panes always render cleanly above flashing!)
+        sy1, sy2 = 946.0, 1066.0
+        xa0, xb0 = 65.0, 330.0
+        za0 = Z_EAVES + xa0 * T_MAIN + 3.5
+        zb0 = Z_EAVES + xb0 * T_MAIN + 3.5
+        sc.add_poly([(xa0 - 5, sy1 - 5, za0 - 2.5), (xa0 - 5, sy2 + 5, za0 - 2.5),
+                     (xb0 + 5, sy2 + 5, zb0 + 2.5), (xb0 + 5, sy1 - 5, zb0 + 2.5)],
+                    "#0f172a", stroke="#475569", sw=1.3, layer=6.4, auto_shade=False, depth_bias=-5.0)
+        for p1, p2 in [(65.0, 192.0), (200.0, 330.0)]:
+            zp1 = Z_EAVES + p1 * T_MAIN + 3.8
+            zp2 = Z_EAVES + p2 * T_MAIN + 3.8
+            sc.add_poly([(p1, sy1, zp1), (p1, sy2, zp1), (p2, sy2, zp2), (p2, sy1, zp2)],
+                        "#7dd3fc", stroke="#1e293b", sw=1.4, layer=6.6, auto_shade=False, depth_bias=-7.0)
+            pm = (p1 + p2) / 2.0
+            zm_p = (zp1 + zp2) / 2.0 + 0.4
+            sc.add_poly([(pm, sy1 + 3, zm_p), (pm, sy2 - 3, zm_p), (p2 - 3, sy2 - 3, zp2 + 0.4), (p2 - 3, sy1 + 3, zp2 + 0.4)],
+                        "#dbeafe", stroke="none", sw=0, layer=6.65, auto_shade=False, opacity=0.45, depth_bias=-8.0)
 
     # East slope
     l_east = 6 if view in ("no", "so") else 2

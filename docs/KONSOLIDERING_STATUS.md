@@ -31,7 +31,7 @@ Kun **3 vindusmål** på hele huset (**27 vinduer totalt**) + **6 Velux takvindu
 - **`20 stk` `120 × 140 cm` (`M12×14`)** — `230 cm` overkant (`Z = 130..270` i 1. etg, `Z = 410..550` i 2. etg; `~90 cm` brystning; ca. `10 cm` dipp bak kjøkkenbenk akseptert).
 - **`5 stk` `60 × 140 cm` (`M6×14`)** — halvvinduer (bl.a. 1. etg Trapp nord `X = 1,30..1,90`, linjert rett under 2. etg Hall/Trapp `X = 1,30..2,50`).
 - **`2 stk` `120 × 110 cm` (`M12×11`)** — loftsgavler nord og sør.
-- **`6 stk` takvinduer (Velux, `120 cm` brede):** `2` vest + `4` øst, 100 % linjert med vindusaksene.
+- **`7 stk` takvinduer (Velux, `120 cm` brede):** `1` enkelt vest (Spisestue/Sofastue) + **`1` dobbelt stablet Velux kombi-takvindu vest over Trapp (Loftstrapp Løsning A: `X = 0,60..3,25 m`, `Y = 1,00..2,20 m`)** + `4` øst — alle 100 % linjert med vindusaksene.
 - **Østfasade (100 % speilsymmetrisk, `1F = 2F`):** `140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140 = 1166 cm`.
 
 ---
@@ -48,6 +48,7 @@ Kun **3 vindusmål** på hele huset (**27 vinduer totalt**) + **6 Velux takvindu
 - **Herskapelig Kjøkken (`~16,8 m²`):** `4,02 m` nordvegg (90 cm komfyr + gruvehette, vitrineskap), Belfast-vask sentrert foran østvindu #4, kjøkkenøy `1,70 × 1,08 m` m/ 3 barstoler.
 
 ### 2. etasje (`Utkast 14`)
+- **Loftstrapp (LÅST — Løsning A):** Forlenget U-svingtrapp opp mot loft ut til `X = 3,05 m` (`37 cm` klar av 2. etg leilighetsdør på `X = 3,42`) + dobbelt stablet Velux takvindu (`X = 0,60..3,25 m` -> `+36 cm` frihøyde over øvre trappeløp). **Hall / Repos (`4,4 m²`, `1,65 m` bred øst)**.
 - **Hovedsoverom (`13,0 m²`)**, **Bad 2. etg (`7,6 m²`)**, to helt like barnerom (**Sov 2 = `9,8 m²`**, **Soverom 3 = `9,8 m²`**, delevegg `Y = 5,83` midt i huset), **Bod/Vask (`4,3 m²`)**, **Spisestue (`~12,9 m²`)** + **TV-stue (`~18,4 m²`)** + **12,2 m² Vest-veranda** + **9,0 m² Syd-veranda**.
 
 ---
@@ -65,8 +66,6 @@ Kun **3 vindusmål** på hele huset (**27 vinduer totalt**) + **6 Velux takvindu
 
 ## 5. Åpne Beslutninger / Neste Steg
 
-1. **Valg av loftstrapp (avventer beslutning):** Se `assets/images/drawings/sammenligning_loftstrapp.png` — velg mellom:
-   - **Løsning A:** Arkitektens forlengede U-trapp (ut til `X = 3,05`) + dobbelt Velux takvindu (`212–216 cm` frihøyde i takvindusnisje, `176–180 cm` utenfor).
-   - **Løsning B:** 90° L-trapp i 2. etg `Hall / Repos` (`X = 2,40..4,63`) rett opp i mønet (`220–400 cm` frihøyde under vanlig tak, 0 fasadeendring).
-2. **Oppdatering av arkitektbrief / tegningsgrunnlag til KB Arkitekter** når loftstrapp er valgt.
+1. **Loftstrapp Løsning A er nå LÅST** og innarbeidet i 2. etasje plan, fasader og 3D-perspektiver.
+2. **Oppdatering av arkitektbrief / tegningsgrunnlag til KB Arkitekter** basert på ferdig låst `Konsolidering`.
 3. **Evt. fotorealistiske 4-hjørners renders** av den ferdig låste `Konsolidering`-versjonen.
