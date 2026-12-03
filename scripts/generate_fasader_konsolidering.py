@@ -340,9 +340,9 @@ def draw_north_konsolidering(d: ElevDraw):
             (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
            fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # North gable upper windows (2F Hall shifted 20 cm west: x_plan=275..385 -> x_plot=481..591 -> 15 cm CLEAR above 32,7° north roof!; Loft: 375..491)
-    d.kors_win(481, -528, 110, 145, single=False)
-    d.text(536, -546, "Hall / Repos 2.etg", size=10, weight="700", fill="#64748b")
+    # North gable upper windows (2F Hall/Trapp: x_plan=185..295 -> x_plot=571..681 -> 72 cm CLEAR above 32,7° north roof & clear of stairs!; Loft: 375..491)
+    d.kors_win(571, -528, 110, 145, single=False)
+    d.text(626, -546, "Hall / Trapp 2.etg", size=10, weight="700", fill="#64748b")
     d.kors_win(375, -768, 116, 115, single=False)
 
     # UNIFIED 1-STORY NORTH OVERBYGG (6,22 × 2,10 m, x_plot = 0..622 -> 3,92 m enclosed Kjellernedgang/Utebod + 2,30 m open portal!)

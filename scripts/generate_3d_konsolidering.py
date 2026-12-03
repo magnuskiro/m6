@@ -314,9 +314,9 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((0, L_MAIN + 0.5, sz), (W_MAIN, L_MAIN + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
-        # Main entrance door + sidefelt kept on main north wall (288..432) + 2F Hall (shifted 20 cm west: 275..385 -> 15 cm clear of annex roof!) + Loft!
+        # Main entrance door + sidefelt kept on main north wall (288..432) + 2F Hall/Trapp (185..295 -> 72 cm clear of annex roof & clear of stairs!) + Loft!
         add_entry_door_north(sc, L_MAIN, 288.0, 388.0, 432.0, 42.0, 250.0, layer=3)
-        add_kors_north(sc, L_MAIN, 275, 385, 383, 528, single=False, layer=3)
+        add_kors_north(sc, L_MAIN, 185, 295, 383, 528, single=False, layer=3)
         add_kors_north(sc, L_MAIN, 375, 491, 655, 770, single=False, layer=3)
 
         # 1) Open covered entrance portal floor (X=244..474, Y=1166..1376) + crisp corner column + short SW white picket rail

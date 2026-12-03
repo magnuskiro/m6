@@ -693,7 +693,7 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.path(f"M {px_w - 62:.1f} {py_w2:.1f} A 62 62 0 0 1 {px_w:.1f} {py_w2 - 62:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
     pb.double_terrace_door_h(rx, tl - wo / 2, 150, wall_t=wo, swing_down=False)
 
-    pb.window_h(275, 385, wo / 2, wo)           # Hall/Repos nord (flyttet 20 cm vest -> 15 cm klar over 32,7° nord-overbygg!)
+    pb.window_h(185, 295, wo / 2, wo)           # Hall/Trapp nord (flyttet 90 cm vest -> 72 cm over nord-overbygg & klar av trappeløp!)
     pb.window_v(wo / 2, 100, 220, wo)
     pb.window_v(wo / 2, 308, 363, wo)
     pb.window_v(wo / 2, 795, 915, wo)
