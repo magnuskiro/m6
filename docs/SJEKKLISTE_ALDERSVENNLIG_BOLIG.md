@@ -1,64 +1,74 @@
-# Sjekkliste for aldersvennlig bolig — Myrteveien 6 (M6)
+# Sjekkliste for aldersvennlig bolig & barnefamilie — Myrteveien 6 (M6)
 
-**Kilde:** Brosjyren *«Er boligen din egnet for framtiden? — Sjekkliste for egen bolig»* (utsendt via Altinn til 90 000 innbyggere i alderen 55–80 år som del av **«Bo trygt hjemme»**-reformen, i samarbeid mellom Statsforvalteren i Agder, NAV, UiA, KS, Agder fylkeskommune, Husbanken og kommunene).  
-**Referanseartikkel:** [NRK Sørlandet (11. nov. 2026): «90.000 får brev om boligen er egnet for alderdommen»](https://www.nrk.no/sorlandet/90.000-far-brev-om-boligen-er-egnet-for-alderdommen-1.18079413) · [planleggelitt.no](https://planleggelitt.no)  
-**Relatert i prosjektet:** [ARKITEKTBRIEF_M6_REV2.md](ARKITEKTBRIEF_M6_REV2.md) · [#50 Arkitekt](https://github.com/magnuskiro/m6/issues/50) · [#90 Byggesøknad](https://github.com/magnuskiro/m6/issues/90) · [#92 Grunnarbeider nord](https://github.com/magnuskiro/m6/issues/92) · [#103 Husbyggefaser](https://github.com/magnuskiro/m6/issues/103) · [#105 Grunnarbeider syd](https://github.com/magnuskiro/m6/issues/105)
-
-> *«Boligen er ditt ansvar, og den må være egnet til alle livets faser. Er svarene "nei" på mange av spørsmålene, bør du tenke gjennom om dette er den riktige boligen for deg. Eller kanskje du kan gjøre enkle tilpasninger, som gjør at du kan krysse av for "ja".»*
+**Sist oppdatert:** 2026-12-03 — 100 % synkronisert med låst utkast **Konsolidering** (`plan_konsolidering.png`)  
+**Kilde:** Brosjyren *«Er boligen din egnet for framtiden? — Sjekkliste for egen bolig»* (**«Bo trygt hjemme»**-reformen: Statsforvalteren, NAV, Husbanken m.fl.) + TEK17-kontroll + praktisk barnefamilie-sjekk.  
+**Relatert i prosjektet:** [KONSOLIDERING_STATUS.md](KONSOLIDERING_STATUS.md) · [ARKITEKTBRIEF_M6_REV2.md](ARKITEKTBRIEF_M6_REV2.md) · [#50 Arkitekt](https://github.com/magnuskiro/m6/issues/50) · [#90 Byggesøknad](https://github.com/magnuskiro/m6/issues/90) · [#92 Grunnarbeider nord](https://github.com/magnuskiro/m6/issues/92) · [#103 Husbyggefaser](https://github.com/magnuskiro/m6/issues/103) · [#105 Grunnarbeider syd](https://github.com/magnuskiro/m6/issues/105)
 
 ---
 
 ## 1. Adkomst og inngangsparti
 
-| # | Sjekkpunkt (ordrett fra brosjyren) | Status M6 | Konkret løsning & prosess i Myrteveien 6 (Alt 2 Panel 3) |
+| # | Sjekkpunkt | Status M6 | Konkret løsning i Konsolidering |
 | :-: | :--- | :-: | :--- |
 | 1 | **Parkering nær hovedinngang** | **JA** | Innkjørsel/gårdsplass og planlagt garasje ligger rett ved nord-inngangen ([#92](https://github.com/magnuskiro/m6/issues/92)). |
-| 2 | **Slak adkomstvei til boligen, med fast og jevnt underlag** | **Tegnet inn (#92)** | **Belagt sti vestover** fra inngangspartiet (følger naturlig terreng som skrår V→Ø) som forgrener seg: **(a) svinger slakt nordover** ned til innkjøringen/parkering, og **(b) fortsetter vestover til Trollheggveien** (postkasse & søppel). |
-| 3 | **Fritt for trapper og trinn ved inngangsparti** | **Tegnet inn (#50, #92)** | Trinnfri belagt sti rett inn i overbygd `2,30 × 2,50 m` inngangsportal i 1. etg fra både innkjøringen (via slak nord-sving) og Trollheggveien/postkasse/søppel (tegnet inn på 1:50-plan). |
-| 4 | **Fritt for trapper og trinn ved terrasse/balkong** | **Tegnet inn (#50, #105)** | Ny `4,0 m` skiferterrasse sør/SV og skiferplatting ved vest-verandadør legges i **plan med 1. etg-gulv** med dreneringsrist foran dørene. |
-| 5 | **God plass utenfor inngangsdør (gjerne 1,5 m i diameter)** | **JA (#50)** | Ny herskapelig overbygd inngangsportal er **`2,30 × 2,50 m`** — inntegnet **`Ø 1,50 m` snusirkel** tørt under tak! |
-| 6 | **Terskler lavere enn 2,5 cm** | **Tegnet inn (#50, #103)** | Hovedinngang (`156/210`) og verandadører (sør & vest) bestilles med **HC-terskel (`≤ 2,5 cm`)**. |
-| 7 | **Fellesdører, dør til bolig og terrassedører er lett å åpne** | **Tegnet inn (#103)** | Utadslående `100 cm` hoveddør med lette, balanserte beslag/vridere + trekkerør for ev. senere dørautomatikk (Fase 6/7). |
-| 8 | **Oppbevaringsplass med lett adkomst (garasje, bod og carport – gjerne med strøm)** | **JA (#92)** | Planlagt frittliggende garasje/bod på flatt nivå ved innkjørselen, med Ø110 trekkerør for strøm/elbillader. |
+| 2 | **Slak adkomstvei med fast og jevnt underlag** | **Tegnet inn (#92)** | **Belagt trinnfri sti vestover** fra portalen (følger naturlig terreng V→Ø) med gren nordover til innkjøring og vestover til Trollheggveien (postkasse & søppel). |
+| 3 | **Fritt for trapper og trinn ved inngangsparti** | **Tegnet inn (#50, #92)** | Trinnfri inngang rett inn i overbygd `2,40 × 2,10 m` portal i 1. etg. `EI60`-slusedør bygges **kun ved ev. utleie** — i enebolig er hele slusen helt åpen rett inn i `Privat Hall`. |
+| 4 | **Fritt for trapper og trinn ved terrasse/balkong** | **Tegnet inn (#50, #105)** | `4,00 m` skiferterrasse sør/SV og skiferplatting NV legges i **plan med 1. etg-gulv** med drensrist foran dørene. |
+| 5 | **God plass utenfor inngangsdør (`Ø 1,50 m`)** | **JA (#50)** | Overbygd `2,40 × 2,10 m` inngangsportal med inntegnet **`Ø 1,50 m` snusirkel**, ytterdør som slår ut mot øst og glassfelt + barnevognplass mot vest. |
+| 6 | **Terskler lavere enn `2,5 cm`** | **Tegnet inn (#50, #103)** | Ytterdør (`100 cm` + `36 cm` sidefelt) og verandadører (sør & NV) bestilles med **HC-terskel (`≤ 2,5 cm`)**. |
+| 7 | **Dører lette å åpne** | **Spesifisert (#103)** | Utadslående `100 cm` ytterdør med lette beslag; trekkerør for ev. senere dørautomatikk ved ytterdør og klargjort `EI60`-sluse. |
+| 8 | **Oppbevaringsplass med lett adkomst** | **JA (#50, #92)** | `~3,0 m²` innebygd utebod i nord-overbygget + planlagt garasje/bod på flatt nivå ved innkjørselen med `Ø 110` trekkerør for strøm/elbillader. |
 
 ---
 
 ## 2. Beliggenhet
 
-| # | Sjekkpunkt (ordrett fra brosjyren) | Status M6 | Vurdering for Myrteveien 6 (3152 Tolvsrød, Tønsberg) |
+| # | Sjekkpunkt | Status M6 | Vurdering for Myrteveien 6 (3152 Tolvsrød, Tønsberg) |
 | :-: | :--- | :-: | :--- |
-| 9 | **Nær muligheter for aktiviteter og sosial kontakt** | **JA** | Etablert, trivelig nabolag på Tolvsrød med kort vei til lokalmiljø og aktiviteter. |
-| 10 | **Dagligvarebutikk i nærheten eller tilbud om hjemlevering** | **JA** | Kort avstand til Tolvsrødsenteret (dagligvare, apotek m.m.) + full dekning for hjemlevering (Oda/Meny). |
-| 11 | **Buss-stopp i nærheten** | **JA** | Hyppige bussforbindelser fra Tolvsrød mot Tønsberg sentrum. |
-| 12 | **Helsetjenester i nærheten** | **JA** | Legekontor, tannlege og apotek på Tolvsrød; kort vei til Sykehuset i Vestfold (Tønsberg). |
-| 13 | **Turområde i nærheten** | **JA** | Kort vei til kyststi, sjø/Ringshaugstranda og nærliggende turområder. |
-| 14 | **Treningsmuligheter innendørs i nærheten** | **JA** | Treningssentre og idrettsanlegg i nærområdet på Tolvsrød/Slagen. |
+| 9–14 | **Nærmiljø, dagligvare, buss, helsetjenester, turområde, trening** | **JA** | Etablert nabolag på Tolvsrød; kort vei til Tolvsrødsenteret (dagligvare, apotek, lege/tannlege), hyppig buss til Tønsberg sentrum/sykehus, kyststi og Ringshaugstranda. |
 
 ---
 
-## 3. Bad, vaskerom, soverom, kjøkken og stue
+## 3. Bad, vaskerom, soverom, kjøkken og stue (1. etasje)
 
-| # | Sjekkpunkt (ordrett fra brosjyren) | Status M6 | Konkret løsning & prosess i Myrteveien 6 (Alt 2 Panel 3) |
+| # | Sjekkpunkt | Status M6 | Konkret løsning i Konsolidering |
 | :-: | :--- | :-: | :--- |
-| 15 | **Alle funksjonelle rom i boligen på samme plan** | **JA (#50)** | Hele 1. etasje har `Sov/Kontor (13,5 m²)`, `Bad (8,7 m²)`, `WC`, `Vaskerom (7,8 m²)`, `Kjøkken (14,5 m²)`, `Spisestue` og `Stue` **på ett og samme plan**. |
-| 16 | **Soverom og bad ligger nær hverandre** | **JA (#50)** | `Sov / Kontor` i 1. etg ligger **vegg-i-vegg** med `Bad 1. etg` og `WC`. |
-| 17 | **God plass rundt toalett** | **JA (#50, #103)** | `Bad 1. etg (8,7 m²)` har inntegnet **`Ø 1,50 m` snusirkel**, **trinnfri dusjsone (`100 × 100 cm`)** og fritt areal rundt toalett. **Spikerslag allerede løst:** alle vegger har **`12 mm` rupanel bak + `12 mm` fibergips (Fermacell) utenpå** — fullverdig skrufeste for støttehåndtak uten ekstra blokking! |
-| 18 | **God plass ved siden av seng** | **JA (#50)** | `Sov / Kontor (13,5 m², 3,72 × 3,82 m)` gir god passasje (`≥ 80–90 cm`) på begge sider av dobbeltsenga. |
-| 19 | **Tilstrekkelig belysning** | **Innarbeidet (#103)** | Blendingsfri grunnbelysning i alle rom + **bevegelsesstyrt nattlys** mellom `Sov 1.etg` og `Bad 1.etg`, godt trappelys og utelys i portalen (Fase 7 Elektro). |
-| 20 | **Brede nok døråpninger (90 cm eller mer)** | **Tegnet inn (#50, #103)** | **`M10` (`≥ 90 cm` lysåpning)** inntegnet på alle hoveddører i 1. etg (`Bad 1.etg`, `Sov/Kontor`, `Vaskerom`) i `plan_alt2_symmetrisk_vest.png` (Fase 4/8). |
-| 21 | **Terskelfritt eller lave trinn (maks 2,5 cm avrundet)** | **Tegnet inn (#50, #103)** | Gjennomgående **terskelfrie gulv** i hele 1. etg (flate ventilerte overganger / membranfall mot sluk i bad uten høy dørstokk) + HC-terskler (`≤ 2,5 cm`) på ytter-/verandadører. |
-| 22 | **Har boligen din tilstrekkelig brannvarsling, og har du en rømningsvei fra oppholdsrom og soverom som er tilpasset ditt funksjonsnivå?** | **Innarbeidet (#90, #103)** | **Seriekoblede optiske røykvarslere** i hele boligen + **komfyrvakt** på kjøkken (Fase 7). Trinnfri rømningsvei i 1. etg via sør- og vest-verandadør + godkjent rømningsvindu i `Sov 1.etg`. |
+| 15 | **Alle funksjonelle rom på samme plan** | **JA (#50)** | Hele 1. etg har `Sov/Kontor (13,0 m²)`, `Bad (9,1 m²)`, `WC (1,4 m²)`, `Walk-in Garderobe (3,7 m²)`, `Kjøkken (16,8 m²)`, `Spisestue (14,0 m²)` og `Stue (25,4 m²)` på ett plan. |
+| 16 | **Soverom og bad ligger nær hverandre** | **JA (#50)** | `Sov / Kontor` og `Bad 1.etg` ligger vegg-i-vegg med felles `121–122 cm` skofri sone utenfor dørene. |
+| 17 | **God plass rundt toalett & trygt bad** | **JA (#50, #103)** | `Bad 1.etg (9,1 m²)` har **`Ø 1,50 m` snusirkel**, **utadslående `M10` baderomsdør** (ingen fall-sperre), `90 × 120 cm` trinnfri dusjnisje med **innfellbare glassdører**, og vegghengt **WC plassert `40 cm` fra vestvegg** (`98 cm` fri sideplass mot øst hvis `Vask / Tørk`-søylen fjernes i alderdom). `12 mm` rupanel + `12 mm` fibergips gir ferdig spikerslag over alt. |
+| 18 | **God plass ved siden av seng** | **JA (#50)** | `Sov / Kontor (13,0 m²)` har `90 cm` passasje på vestsiden og `83 cm` på østsiden av `180×200`-seng (full `Ø 1,50 m` snuplass ved evt. pleieseng senere). |
+| 19 | **Kjøkken & passasjebredder** | **JA (#50)** | `1,60 × 1,08 m` kjøkkenøy gir **`126 cm`** arbeidsgang mot østbenk og **`116 cm`** foran komfyr/høyskapvegg (med stekeovn i arbeidshøyde). |
+| 20 | **Brede nok døråpninger (`≥ 90 cm`)** | **JA (#50, #103)** | `M10` (`90 cm`) på hoveddører i 1. etg (`Bad`, `Sov/Kontor`, klargjort `EI60`-sluse) + `135 cm` glassdør til stue + `120 cm` åpen inngang til garderobe. |
+| 21 | **Terskelfrie gulv & rømningsveier** | **JA (#50, #103)** | Terskelfrie gulv i hele 1. etg, HC-terskler (`≤ 2,5 cm`) på ytter-/verandadører, trinnfri rømning sør/NV og godkjent rømningsvindu i `Sov 1.etg`. |
 
 ---
 
-## 4. Fordeling i prosjektets prosesser & faser (synkronisert med GitHub-saker)
+## 4. Detaljspesifikasjoner til byggefasen (UU, alderdom & barnefamilie)
 
-| Prosess / Sak | Konkrete livsløpskrav som inngår |
-| :--- | :--- |
-| **Arkitekt & Tegninger ([#50](https://github.com/magnuskiro/m6/issues/50))** | `M10` (`≥ 90 cm`) døråpninger i 1. etg (`Bad`, `Sov/Kontor`, `Vaskerom`), `Ø 1,50 m` snusirkler i `2,30 × 2,50 m` portal og `Bad 1.etg`, `100 × 100 cm` trinnfri dusj, HC-terskler (`≤ 2,5 cm`), belagt trinnfri sti vestover fra portalen (m/ gren nordover ned til innkjøring + vestover til Trollheggveien/postkasse/søppel), terrasse i plan med 1. etg. |
-| **Byggesøknad ([#90](https://github.com/magnuskiro/m6/issues/90))** | Spesifisere livsløps-/tilgjengelighetsstandard i 1. etg (inngangsportal, døråpninger, terskelfrihet, rømning) samt belagt trinnfri adkomststi mot innkjøring & Trollheggveien i situasjonsplan/søknadsgrunnlag. |
-| **Grunnarbeider Nord ([#92](https://github.com/magnuskiro/m6/issues/92))** | Belagt, trinnfri gangsti vestover fra inngangspartiet (`C+26,8`, følger naturlig skråning V→Ø) med forgrening: **(1) svinger slakt nordover** ned til innkjøringen (`C+25,0`), og **(2) fortsetter vestover til Trollheggveien** (`~C+26,4`, postkasse & søppel); `Ø 1,50 m` fri flate i portal + `Ø 110` trekkerør til garasje/bod m/ strøm. |
-| **Grunnarbeider Syd ([#105](https://github.com/magnuskiro/m6/issues/105))** | Legge `4,0 m` skiferterrasse sør/SV og skiferplatting ved vest-verandadør **i plan med 1. etg-gulv** (trinnfri utgang m/ HC-terskel `≤ 2,5 cm` + dreneringsrist langs vegg). |
-| **Husbyggefaser ([#103](https://github.com/magnuskiro/m6/issues/103))** | **Fase 4/8 (Tømrer/Innvendig):** `12 mm` rupanel + `12 mm` fibergips over alt (fullverdig spikerslag for støttehåndtak), `M10` (`90 cm`) innerdører i 1. etg, terskelfrie gulv. **Fase 6 (Vinduer/Dører):** HC-terskler (`≤ 2,5 cm`) på ytter- og verandadører, lette beslag. **Fase 7 (Teknisk):** Trinnfri dusjsone i `Bad 1.etg`, blendingsfri belysning + bevegelsesstyrt nattlys mellom `Sov 1.etg` og `Bad 1.etg`, trekkerør for ev. dørautomatikk ved hovedinngang, seriekoblede optiske røykvarslere og komfyrvakt. |
+Samlet huskeliste over små, billige grep som **spesifiseres ved prosjektering/bygging** (Fase 4–8, [#103](https://github.com/magnuskiro/m6/issues/103)):
 
-*(Tips ved senere behov: Husbanken tilbyr også [tilskudd til aldersvennlig oppgradering](https://www.husbanken.no) for husstander der minst én person er over 62 år — inntil 25 % / maks 75 000 kr.)*
+### Elektro & belysning (Fase 7)
+- [ ] **Stikkontakter i Walk-in Garderobe (1. etg):** Egen dobbel stikkontakt til **skotørker** og klargjort kurs/stikk for evt. lite **tørkeskap** eller avtrekk.
+- [ ] **Trekkerør for dørautomatikk:** Legg tomt `20 mm` trekkerør + skjult boks ved **ytterdør** og ved **klargjort `EI60`-slusedør** (1. etg) for enkel ettermontering av elektrisk døråpner.
+- [ ] **Bevegelsesstyrt nattlys:** Lavt, blendingsfritt LED-nattlys med sensor mellom `Sov / Kontor 1.etg` og `Bad 1.etg` (og i hovedtrappa).
+- [ ] **Sensorstyrt utelys:** Utelys med bevegelsessensor både i **inngangsportalen** og over de **3 utetrinnene ved kjeller-/boddøra i øst**.
+- [ ] **Brannsikring:** Seriekoblede optiske røykvarslere i alle etasjer (inkl. loft og kjeller) + **komfyrvakt** på kjøkken.
+
+### VVS & våtrom (Fase 7)
+- [ ] **Frostfri utekran ved inngangsportalen:** Plasseres på bodveggen i portalen (`X = 5,26, Y = -1,84`) for enkel spyling av gjørmete støvler, sykler og barnevognhjul (i tillegg til utekran mot sør/hage).
+- [ ] **WC-plassering i Bad 1. etg:** Monter vegghengt sisterne med senter **nøyaktig `≥ 40 cm`** fra innvendig vestvegg (`X = 6,10`), slik at man har `98 cm` fri sideforflytningsplass mot øst dersom `Vask / Tørk`-søylen fjernes senere.
+- [ ] **Innfellbare dusjdører:** `90 × 120 cm` dusjnisje i `Bad 1.etg` bestilles med **tosidige innfellbare glassdører** (ikke fast glassfelt) for full `90 cm` åpning.
+- [ ] **Varmekabler & fliser i inngangssonen:** Legg slitesterke fliser med gulvvarme i hele `Sluse (2,3 m²)`, nordre sone av `Privat Hall` og hele `Walk-in Garderobe (3,7 m²)`.
+
+### Tømrer, dører, vinduer & barnesikring (Fase 4, 6 & 8)
+- [ ] **EI60-slusedører kun ved utleie:** Vegger og spikerslag/karmåpning i slusene (1. og 2. etg) bygges klargjort for `EI60`-dør, men selve dørene monteres **ikke** så lenge hele huset brukes som enebolig.
+- [ ] **Barnesikring på vinduer i 2. etg & loft:** Alle `120 × 140 cm` vinduer i 2. etg (`~90 cm` brystning, særlig barnerom `Sov 2` / `Soverom 3` og `Sofastue`) og loft bestilles med **godkjent barnesikring / luftesperre** (to-håndsgrep) + sikkerhetsglass ved behov.
+- [ ] **Trappegrind & rekkverk (TEK17 § 12-15):**
+  - Solide spikerslag/stolper for **fastmontert trappegrind** i 2. etg ved trappeløpet ned til 1. etg (under hensyn til utstikket til `Loftstrapp Løsning A` ved `X = 3,05`).
+  - Vertikale spiler med **≤ 10 cm lysåpning** og ingen horisontale klatrelister på trapperekkverk, `Vest-veranda` og `Syd-veranda`.
+  - **Lavt rekkverk / kantsikring** langs nord- og østkanten av de **3 utetrinnene** ved øst-inngangen til kjeller/bod.
+- [ ] **Lydisolasjon på soverom 1. etg:** Velg lydisolert dør (`35–40 dB` m/ dempelist) og isolert skillevegg mot stue/kjøkken for `Sov / Kontor 1.etg` (gull for barnesøvn, hjemmekontor og aldersbolig).
+- [ ] **Peisgrind-klargjøring:** Sikre enkel plassering av frittstående eller veggfestet peisgrind rundt `H2O Peis` i småbarnsårene uten å sperre `120 cm`-passasjen øst for pipa.
+- [ ] **Ergonomisk kjøkkeninnredning:** Gjennomgående **fulluttrekksskuffer** i alle underskap (unngå dype hylleskap), hevet stekeovn i høyskap (`Vitrine / Ovn`) og oppvaskmaskin lett tilgjengelig ved Belfast-vasken.
+
+*(Tips ved senere alderdomstilpasning: Husbanken tilbyr [tilskudd til aldersvennlig oppgradering](https://www.husbanken.no) for husstander der minst én person er over 62 år.)*
