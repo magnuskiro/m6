@@ -44,14 +44,16 @@ Z_RIDGE_WING = Z_EAVES + 203.5 * T_MAIN            # 740,6 cm
 X_VALLEY_TOP = 203.5                               # Exact 45° valley meeting main slope (+33 cm clear chimney!)
 Z_OV = Z_EAVES - OV * T_MAIN                       # 571,5 cm
 
-# Unified 1-story north overbygg (X=244..866 = 6,22 m wide × 2,10 m deep, 32,7° parallel saltak, +40 cm overhang!)
-PX1, PX2 = 244.0, 474.0                            # Open covered portal (2,30 m) | Enclosed Kjellernedgang + Utebod (474..866 = 3,92 m)
-NM_X = (PX1 + W_MAIN) / 2.0                        # 555,0 (exact center of 6,22 m unified north overbygg!)
+# Unified 1-story north overbygg (6,72 × 2,10 m: 2,80 m extended portal w/ stroller + 3,92 m enclosed Kjellernedgang/Utebod — 100 % symmetric 32,7° gable!)
+PX1_REPO = 194.0                                   # Extended porch repo & west column (+50 cm west for stroller!)
+PX1, PX2 = 194.0, 474.0                            # Full 6,72 m symmetric gable eaves west edge (194) | Divider wall (474)
+NM_X = (PX1 + W_MAIN) / 2.0                        # 530,0 (exact center of 6,72 m symmetric gable!)
 PY_N = L_MAIN + 210.0                              # 1376,0 (2,10 m north of main house!)
 NZ_EAVES = 290.0
-NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_MAIN  # 489,7 cm (clears 2F Hall/Trapp window by 84 cm!)
-N_OV = 40.0
-NZ_OV = NZ_EAVES - N_OV * T_MAIN                   # 252,3 cm
+NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_MAIN  # 505,7 cm (clears 2F Hall/Trapp window by 84 cm!)
+N_OV = 40.0                                        # 40 cm north gable overhang
+N_OV_S = 25.0                                      # 25 cm symmetric east/west eaves overhang (Z=274 cm -> 4 cm clear above 1F Trapp window!)
+NZ_OV = NZ_EAVES - N_OV_S * T_MAIN                 # 274,0 cm (symmetric east & west eaves overhang!)
 
 # Exact 4 100 % MIRROR-SYMMETRIC east windows — STANDARD M12×13 (120 × 130 cm): 140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140 = 1166 cm!
 EAST_WINS_3D = [
@@ -205,8 +207,8 @@ def add_ground_and_terraces(sc: Scene3D):
     # Gravel driveway / entry court north (starts flush with north edge of entrance porch PY_N=1356)
     sc.add_poly([(-750, PY_N, 1), (1350, PY_N, 1), (1350, 2350, 1), (-750, 2350, 1)],
                 "#e7e5e4", stroke="none", sw=0, layer=0, auto_shade=False)
-    # Paved accessible path west of porch (Belagt trinnfri sti vestover langs innkjøring)
-    sc.add_poly([(-340, 1216, 4), (PX1, 1216, 4), (PX1, PY_N, 4), (-340, PY_N, 4)],
+    # Paved accessible path west of porch (Belagt trinnfri sti vestover langs innkjøring -> meets extended repo PX1_REPO=194!)
+    sc.add_poly([(-340, 1216, 4), (PX1_REPO, 1216, 4), (PX1_REPO, PY_N, 4), (-340, PY_N, 4)],
                 "#cbd5e1", stroke="#64748b", sw=1.0, layer=0, auto_shade=False)
 
     # NW Slate Patio (X=-300..0, Y_3d=751..1166, 12,5 m²)
@@ -313,19 +315,20 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((0, L_MAIN + 0.5, sz), (W_MAIN, L_MAIN + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
-        # Main entrance door + sidefelt (288..432, 230 cm overkant!) + 1F Trapp M6×14 (140..200) aligned 100 % w/ 2F Hall/Trapp M12×14 (140..260) + Loft!
+        # Main entrance door + sidefelt (288..432, 230 cm overkant!) + 1F Trapp M6×14 (130..190) aligned 100 % w/ 2F Hall/Trapp M12×14 (130..250) + Loft!
         add_entry_door_north(sc, L_MAIN, 288.0, 388.0, 432.0, 42.0, 268.0, layer=3)
-        add_kors_north(sc, L_MAIN, 140, 200, 130, 270, single=True, layer=3)
-        add_kors_north(sc, L_MAIN, 140, 260, 410, 550, single=False, layer=3)
+        add_kors_north(sc, L_MAIN, 130, 190, 130, 270, single=True, layer=3)
+        add_kors_north(sc, L_MAIN, 130, 250, 410, 550, single=False, layer=3)
         add_kors_north(sc, L_MAIN, 373, 493, 658, 768, single=False, layer=3)
 
-        # 1) Open covered entrance portal floor (X=244..474, Y=1166..1376) + crisp corner column + short SW white picket rail
-        sc.add_poly([(PX1, L_MAIN, 22), (PX2, L_MAIN, 22), (PX2, PY_N, 22), (PX1, PY_N, 22)],
+        # 1) Extended covered entrance portal floor (X=194..474 = 2,80 m wide -> flushes w/ west roof edge & fits stroller!)
+        sc.add_poly([(PX1_REPO, L_MAIN, 22), (PX2, L_MAIN, 22), (PX2, PY_N, 22), (PX1_REPO, PY_N, 22)],
                     "#94a3b8", stroke="#334155", sw=1.3, layer=3)
-        sc.add_poly([(PX1, PY_N, 0), (PX2, PY_N, 0), (PX2, PY_N, 22), (PX1, PY_N, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3)
-        sc.add_poly([(PX1, L_MAIN, 0), (PX1, PY_N, 0), (PX1, PY_N, 22), (PX1, L_MAIN, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3)
-        add_column(sc, PX1 + 10, PY_N - 10, 22, NZ_EAVES - 14, w=16.0, layer=5)
-        # Portal eaves header beam (X=244..474 at Y=1376) + west beam (Y=1166..1376 at X=244)
+        sc.add_poly([(PX1_REPO, PY_N, 0), (PX2, PY_N, 0), (PX2, PY_N, 22), (PX1_REPO, PY_N, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3)
+        sc.add_poly([(PX1_REPO, L_MAIN, 0), (PX1_REPO, PY_N, 0), (PX1_REPO, PY_N, 22), (PX1_REPO, L_MAIN, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3)
+        # West corner column at X=194 under full 2,90 m symmetric eaves (Z=22..290)
+        add_column(sc, PX1 + 9, PY_N - 10, 22, NZ_EAVES, w=16.0, layer=5)
+        # Full-width level portal eaves header beam (X=194..474 at Y=1376) + west beam (X=194, Y=1166..1376)
         sc.add_poly([(PX1, PY_N, NZ_EAVES - 14), (PX2, PY_N, NZ_EAVES - 14), (PX2, PY_N, NZ_EAVES), (PX1, PY_N, NZ_EAVES)],
                     "#ffffff", stroke="#1e293b", sw=1.3, layer=5)
         sc.add_poly([(PX1, L_MAIN, NZ_EAVES - 14), (PX1, PY_N, NZ_EAVES - 14), (PX1, PY_N, NZ_EAVES), (PX1, L_MAIN, NZ_EAVES)],
@@ -361,14 +364,14 @@ def add_main_house_shell(sc: Scene3D, view: str):
             sc.add_line((PX2, PY_N + 0.5, sz), (W_MAIN, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
         add_kors_north(sc, PY_N, 610, 730, 128, 268, single=False, layer=5)
 
-        # 3) Unified 32,7° parallel gable roof over FULL 6,22 × 2,10 m north overbygg (+40 cm overhang, proper painter's order!)
+        # 3) Unified 100 % symmetric 32,7° parallel gable roof over FULL 6,72 × 2,10 m north overbygg (+25 cm E/W verge, +40 cm N overhang!)
         east_ann_slope = [
             (NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE),
-            (W_MAIN + N_OV, PY_N + N_OV, NZ_OV), (W_MAIN + N_OV, L_MAIN, NZ_OV),
+            (W_MAIN + N_OV_S, PY_N + N_OV, NZ_OV), (W_MAIN + N_OV_S, L_MAIN, NZ_OV),
         ]
         west_ann_slope = [
             (NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE),
-            (PX1 - N_OV, PY_N + N_OV, NZ_OV), (PX1 - N_OV, L_MAIN, NZ_OV),
+            (PX1 - N_OV_S, PY_N + N_OV, NZ_OV), (PX1 - N_OV_S, L_MAIN, NZ_OV),
         ]
         far_ann = east_ann_slope if view == "nv" else west_ann_slope
         near_ann = west_ann_slope if view == "nv" else east_ann_slope
@@ -386,7 +389,7 @@ def add_main_house_shell(sc: Scene3D, view: str):
         # Subtle clean east face of north overbygg peeking behind main east wall on layer=1!
         sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.1, layer=1)
         sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)], "#f8fafc", stroke="#1e293b", sw=1.4, layer=1)
-        sc.add_poly([(NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), (W_MAIN + N_OV, PY_N + N_OV, NZ_OV), (W_MAIN + N_OV, L_MAIN, NZ_OV)],
+        sc.add_poly([(NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), (W_MAIN + N_OV_S, PY_N + N_OV, NZ_OV), (W_MAIN + N_OV_S, L_MAIN, NZ_OV)],
                     "#1e293b", stroke="#0f172a", sw=1.5, layer=1)
 
 
@@ -555,7 +558,7 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — Samlet 6,22×2,10 m nord-overbygg + Verandadør NV → Skiferplatting + 32,7° Vestgavl",
+            "title": "NORDVEST (NV) — 6,72×2,10 m nord-overbygg (2,80 m portal) + Verandadør NV + 32,7° Vestgavl",
         },
         "no": {
             "pos": (3240.0, 3420.0, 940.0),

@@ -30,9 +30,9 @@ WY2 = 822.0          # West wing south wall (reuses existing 1946 bump-out south
 WMID = (WY1 + WY2) / 2.0   # 618,5 cm
 W_CW = WY2 - WY1           # 407,0 cm
 WEST_D = 300.0       # 3,00 m west wing & west veranda depth
-PORCH_X1 = 244.0     # Covered entrance portal west edge
-PORCH_X2 = 474.0     # Divider between 2,30 m open portal & 3,92 m enclosed Kjellernedgang/Utebod
-NORTH_D = 210.0      # Unified 2,10 m deep 1-story north overbygg (X=244..866 = 6,22 m wide!)
+PORCH_X1 = 194.0     # Extended covered entrance portal west edge (+50 cm west for stroller!)
+PORCH_X2 = 474.0     # Divider between 2,80 m open portal & 3,92 m enclosed Kjellernedgang/Utebod
+NORTH_D = 210.0      # Unified 2,10 m deep 1-story north overbygg (X=194..866 = 6,72 m wide!)
 Z_FLOOR2 = 320.0
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
@@ -40,7 +40,7 @@ Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN        # 888,0 cm
 Z_RIDGE_WING = Z_EAVES + (W_CW / 2.0) * T_MAIN # 740,6 cm (32,7° parallel gable!)
 X_STOP = W_CW / 2.0                            # 203,5 cm (exact 45° valley!)
 Z_NORTH_EAVES = 290.0
-Z_NORTH_RIDGE = Z_NORTH_EAVES + ((W_MAIN - PORCH_X1) / 2.0) * T_MAIN  # 489,7 cm (32,7° parallel saltak, 84 cm klar 2F vindu!)
+Z_NORTH_RIDGE = Z_NORTH_EAVES + ((W_MAIN - PORCH_X1) / 2.0) * T_MAIN  # 505,7 cm (100 % symmetrisk 32,7° saltak, 84 cm klar 2F vindu!)
 
 # Exact 4 100 % MIRROR-SYMMETRIC east windows — STANDARD M12×14 (120 × 140 cm, 230 cm overkant!): 140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140 = 1166 cm!
 EAST_WINS = [
@@ -349,17 +349,16 @@ def draw_north_konsolidering(d: ElevDraw):
             (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
            fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # North gable windows: 1F Trapp M6×14 (666..726) flushes 100 % under right half & center mullion of 2F Hall/Trapp M12×14 (606..726)!
-    d.kors_win(666, -270, 60, 140, single=True)
-    d.text(696, -95, "Trapp", size=9.5, weight="700", fill="#64748b")
-    d.kors_win(606, -550, 120, 140, single=False)
-    d.text(666, -568, "Hall / Trapp 2.etg", size=10, weight="700", fill="#64748b")
+    # North gable windows: 1F Trapp M6×14 (676..736) flushes 100 % under right half & center mullion of 2F Hall/Trapp M12×14 (616..736)!
+    d.kors_win(676, -270, 60, 140, single=True)
+    d.text(706, -95, "Trapp", size=9.5, weight="700", fill="#64748b")
+    d.kors_win(616, -550, 120, 140, single=False)
+    d.text(676, -568, "Hall / Trapp 2.etg", size=10, weight="700", fill="#64748b")
     d.kors_win(373, -768, 120, 110, single=False)
 
-    # UNIFIED 1-STORY NORTH OVERBYGG (6,22 × 2,10 m, x_plot = 0..622 -> 3,92 m enclosed Kjellernedgang/Utebod + 2,30 m open portal!)
-    # Modeled directly on render_4hjorner_nordost.jpg with Konsolidering's entrance door kept on the main north wall!
-    px_l, px_r = W_MAIN - PORCH_X2, W_MAIN - PORCH_X1  # 392..622 (2,30 m open portal)
-    nx_mid = px_r / 2.0                                # 311,0 (center of 6,22 m unified 32,7° parallel gable!)
+    # UNIFIED 1-STORY NORTH OVERBYGG (6,72 × 2,10 m: 3,92 m enclosed Kjeller/Utebod + 2,80 m extended portal w/ stroller!)
+    px_l, px_r = W_MAIN - PORCH_X2, W_MAIN - PORCH_X1  # 392..672 (100 % symmetric 6,72 m gable, X=194..866!)
+    nx_mid = px_r / 2.0                                # 336,0 (exact center of 6,72 m symmetric gable -> X_plan = 530!)
 
     # Left 3,92 m (x_plot = 0..392): Enclosed Innebygd kjellernedgang + Utebod / Sportsbod
     d.rect(0, -Z_NORTH_EAVES, px_l, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.6)
@@ -369,43 +368,44 @@ def draw_north_konsolidering(d: ElevDraw):
     d.kors_win(136, -268, 120, 140, single=False)
     d.text(196, -72, "Innebygd kjeller + Utebod (3,92 m)", size=10.2, weight="700", fill="#475569")
 
-    # Right 2,30 m (x_plot = 392..622): Open covered entrance portal w/ recessed main north entrance door + sidefelt (230 cm overkant!)
+    # Right 2,80 m (x_plot = 392..672): Extended open covered entrance portal (+50 cm west for stroller under full 2,90 m eaves!)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, Z_NORTH_EAVES - 22, fill="#e2e8f0", opacity=0.30)
     d.solid_door(478, -268, 100, 228, glass_top=True)
     d.rect(434, -268, 40, 228, fill="#f8fafc", stroke="#334155", sw=1.4)
     d.rect(440, -256, 28, 146, fill="#dbeafe", stroke="#475569", sw=1.1)
     d.line(440, -206, 468, -206, stroke="#ffffff", sw=2.5)
     d.line(440, -158, 468, -158, stroke="#ffffff", sw=2.5)
-    # Crisp white portal columns + eaves header beam + porch slab
+    # Crisp white portal columns (east at px_l=392, west at px_r=672!) + full-width level header beam + extended porch slab
     d.rect(px_l, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_r - 16, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, 14, fill="#ffffff", stroke="#1e293b", sw=1.6)
     d.rect(px_l, -22, px_r - px_l, 22, fill="#94a3b8", stroke="#334155", sw=1.5)
-    d.text((px_l + px_r) / 2, -278, "Inngangsportal (2,30 m)", size=9.0, weight="800", fill="#0369a1")
+    d.text((px_l + px_r) / 2, -278, "Inngangsportal (2,80 m inkl. barnevogn)", size=9.0, weight="800", fill="#0369a1")
 
-    # Unified 32,7° parallel saltak gable triangle spanning FULL 6,22 m (x_plot = 0..622, peak Z = 477,7 cm, +40 cm overhang!)
-    z_n_ov = -(Z_NORTH_EAVES - 40.0 * T_MAIN)
+    # Unified 100 % symmetric 32,7° parallel saltak gable triangle (25 cm symmetric verge -> Z=274 cm, 4 cm ABOVE 1F Trapp window top!)
+    ov_n = 25.0
+    z_ov_n = -(Z_NORTH_EAVES - ov_n * T_MAIN)          # -274,0 cm (clears 1F Trapp window top at -270!)
     d.poly([(0, -Z_NORTH_EAVES), (nx_mid, -Z_NORTH_RIDGE), (px_r, -Z_NORTH_EAVES)],
            fill="#ffffff", stroke="#0f172a", sw=2.4)
-    for sy in range(-304, int(-Z_NORTH_RIDGE) + 12, -26):
+    for sy in range(-314, int(-Z_NORTH_RIDGE) + 12, -26):
         frac = (-sy - Z_NORTH_EAVES) / (Z_NORTH_RIDGE - Z_NORTH_EAVES)
         hw = nx_mid * (1.0 - frac) - 10
         if hw > 16:
             d.line(nx_mid - hw, sy, nx_mid + hw, sy, stroke="#e2e8f0", sw=0.9)
-    d.poly([(-40, z_n_ov), (nx_mid, -Z_NORTH_RIDGE - 14), (px_r + 40, z_n_ov),
-            (px_r + 28, z_n_ov + 10), (nx_mid, -Z_NORTH_RIDGE + 4), (-28, z_n_ov + 10)],
+    d.poly([(-ov_n, z_ov_n), (nx_mid, -Z_NORTH_RIDGE - 14), (px_r + ov_n, z_ov_n),
+            (px_r + ov_n - 10, z_ov_n + 10), (nx_mid, -Z_NORTH_RIDGE + 4), (-ov_n + 10, z_ov_n + 10)],
            fill="#1e293b", stroke="#0f172a", sw=1.9)
-    d.text(nx_mid, -Z_NORTH_RIDGE - 26, "32,7° parallelt saltak (6,22 × 2,10 m)", size=11, weight="700", fill="#ea580c")
+    d.text(nx_mid, -Z_NORTH_RIDGE - 26, "32,7° symmetrisk saltak (6,72 × 2,10 m)", size=11, weight="700", fill="#ea580c")
 
     d.rect(W_MAIN, -22, WEST_D, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
     d.text(W_MAIN + WEST_D / 2, -6, "Skiferplatting NV", size=9.5, weight="700", fill="#ffffff")
 
     d.dim_h(0, px_l, 70, "3,92 m (Kjeller + Utebod)", color="#ea580c", bold=True)
-    d.dim_h(px_l, px_r, 70, "2,30 m (Portal)", color="#0369a1", bold=True)
-    d.dim_h(px_r, W_MAIN, 70, "2,44 m", color="#475569")
+    d.dim_h(px_l, px_r, 70, "2,80 m (Portal + barnevogn)", color="#0369a1", bold=True)
+    d.dim_h(px_r, W_MAIN, 70, "1,94 m", color="#475569")
     d.dim_h(W_MAIN, W_MAIN + WEST_D, 70, "3,00 m vest", color="#059669", bold=True)
-    d.text(583, -1055, "FASADE NORD — KONSOLIDERING (Samlet 6,22×2,10 m nord-overbygg • 32,7° parallelt saltak)", size=22, weight="800", fill="#0f172a")
-    d.text(583, -1024, "Innebygd kjellernedgang (Alt 1 Ø→V) + Utebod (3,92 m) + Overbygd inngangsportal (2,30 m) • Inngangsdør beholdt på nordvegg!", size=12, weight="600", fill="#ea580c")
+    d.text(583, -1055, "FASADE NORD — KONSOLIDERING (Samlet 6,72×2,10 m nord-overbygg • 32,7° symmetrisk saltak)", size=22, weight="800", fill="#0f172a")
+    d.text(583, -1024, "Innebygd kjellernedgang (Alt 1 Ø→V) + Utebod (3,92 m) + Utvidet inngangsportal m/ barnevogn (2,80 m) • Inngangsdør beholdt på nordvegg!", size=12, weight="600", fill="#ea580c")
 
 
 def main():
@@ -428,7 +428,7 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="122" fill="#0f172a"/>',
         f'<rect x="0" y="116" width="{W}" height="6" fill="#059669"/>',
         f'<text x="58" y="54" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — FASADETEGNINGER: KONSOLIDERING (ALLE 4 FASADER)")}</text>',
-        f'<text x="58" y="95" font-size="19" font-weight="500" fill="#cbd5e1">{esc("11,66 × 8,66 m hovedkropp • 6,22×2,10 m nord-overbygg (portal + innebygd kjeller/utebod) • 4,07×3,00 m vest-fløy m/ 12,2 m² Vest-veranda • 4 østvinduer 1F=2F • 9,0 m² syd-veranda")}</text>',
+        f'<text x="58" y="95" font-size="19" font-weight="500" fill="#cbd5e1">{esc("11,66 × 8,66 m hovedkropp • 6,72×2,10 m nord-overbygg (2,80 m portal m/ barnevogn + 3,92 m kjeller/utebod) • 4,07×3,00 m vest-fløy m/ 12,2 m² Vest-veranda • 4 østvinduer 1F=2F • 9,0 m² syd-veranda")}</text>',
         f'<line x1="1580" y1="145" x2="1580" y2="{H - 95}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
         f'<line x1="48" y1="1085" x2="{W - 48}" y2="1085" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
     ]

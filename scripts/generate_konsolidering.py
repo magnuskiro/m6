@@ -179,14 +179,17 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(801, tl + 149, "Benk", size=9.5, weight="700", fill="#475569")
     pb.text(761, tl + 195, "Grill / Utekjøkken", size=11, weight="800", fill="#334155")
 
-    # SAMLET 1-ETG NORD-OVERBYGG (2,10 m nord, X=244..866 = 6,22 m bredt under 32,7° parallelt saltak — mal: render_4hjorner_nordost.jpg!)
-    # 1) Vest (X=244..474 = 2,30 × 2,10 m): Åpen overbygd inngangsportal (inngangsdør beholdes på eksist. nordvegg Y=0!)
-    px1, px2, py1 = 244, 474, -210
+    # SAMLET 1-ETG NORD-OVERBYGG (2,10 m nord, X=194..866 = 6,72 m totalt under 32,7° parallelt saltak!)
+    # 1) Vest (X=194..474 = 2,80 × 2,10 m): Utvidet overbygd inngangsportal (+50 cm vest så repo flukter m/ takkant + barnevognplass!)
+    px1, px2, py1 = 194, 474, -210
     pb.rect(px1, py1, px2 - px1, -py1, fill="#f1f5f9", stroke="#334155", sw=2.2)
-    pb.rect(px1 + 8, py1 + 8, 16, 16, fill="#ffffff", stroke="#0f172a", sw=1.8)
-    draw_circle(pb, (px1 + px2) / 2, py1 / 2 - 6, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text((px1 + px2) / 2, py1 - 14, "Overbygd portal 2,30 × 2,10 m", size=10.5, weight="800", fill="#0369a1")
-    pb.text((px1 + px2) / 2, py1 / 2 - 2, "Ø 1,50 m", size=10, weight="700", fill="#0284c7")
+    pb.rect(px1 + 6, py1 + 6, 16, 16, fill="#ffffff", stroke="#0f172a", sw=1.8)
+    # Barnevogn under taket vest for ytterdøra (X=210..272, Y=-185..-80 -> 94 cm fri bredde vest for døra!)
+    pb.rect(210, -178, 60, 102, fill="#ffffff", stroke="#0284c7", sw=1.4, rx=10)
+    pb.text(240, -124, "Barnevogn", size=8.4, weight="800", fill="#0369a1", rotate=-90)
+    draw_circle(pb, 368, py1 / 2 - 6, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text((px1 + px2) / 2, py1 - 14, "Overbygd portal 2,80 × 2,10 m (inkl. barnevogn)", size=10.2, weight="800", fill="#0369a1")
+    pb.text(368, py1 / 2 - 2, "Ø 1,50 m", size=10, weight="700", fill="#0284c7")
 
     # Belagt trinnfri sti vestover langs innkjøring
     pb.rect(-340, -170, px1 + 340, 105, fill="#e0f2fe", stroke="#0284c7", sw=1.5, dash="6,4", opacity=0.80)
@@ -304,7 +307,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # REUSED EXISTING MASONRY WALL FROM SW CORNER OF CHIMNEY TO WEST WALL (NO WALL EAST OF CHIMNEY!):
     pb.wall_v(138, 775, 815, 14, fill="#334155")            # Existing 1946 SW masonry return from chimney (138,775->815)
     pb.wall_h(wo, 138, 815, 14, fill="#334155")             # Existing 1946 masonry wall to west wall (Y=815, flushes w/ Y=822!)
-    pb.text(28, 836, "Beholder eksist. murvegg SV fra pipe → vestvegg (ingen vegg øst på pipe!)", size=9.2, weight="800", fill="#334155", anchor="start")
+    pb.text(148, 832, "Eksist. murvegg SV (åpent øst for pipe)", size=8.8, weight="800", fill="#334155", anchor="start")
 
     # =========================================================================
     # 5. DOORS (OUTWARD YTTERDØR + M8 WC DOOR IN SLUSE + FULL M9 KJELLERDØR W/ MARGINS!)
@@ -352,7 +355,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # 6. WINDOWS (KUN 3 STANDARDMÅL PÅ HELE HUSET: M12×14 = 120×140 • M6×14 = 60×140 • M12×11 = 120×110!)
     # =========================================================================
     # (WC ligger bak innebygd kjellernedgang -> mekanisk avtrekk som i Alt 1, ingen nordvindu!)
-    pb.window_h(140, 200, wo / 2, wo)           # Trapp nord — halvvindu (M6×14 = 60×140, klar av takoverheng!)
+    pb.window_h(130, 190, wo / 2, wo)           # Trapp nord — halvvindu (M6×14 = 60×140, 4 cm klar vest for utvidet portal X=1,94!)
     pb.window_v(wo / 2, 100, 220, wo)           # Trapp vest (M12×13 = 120×130)
     pb.window_v(wo / 2, 305, 365, wo)           # Garderobe / Vask vest (M6×13 = 60×130 halvvindu!)
     pb.window_v(-wd + wo / 2, 475, 535, wo)     # Stue vest nord (M6×13 = 60×130 halvvindu)
@@ -401,25 +404,30 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(546, 98, 48, 30, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)    # Kompakt håndvask SØ
     pb.rect(554, 104, 32, 18, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=4)
 
-    # EFFICIENT SPA-GRADE BAD 1. ETG (9,1 m² — 90×120 walk-in shower in NW niche + >2,1 m FREE WALKWAY to WC + 1,40 m Dobbel servant on SOLID SOUTH WALL -> 100 % FREE 120×140 east window!)
-    pb.rect(672, 28, 168, 74, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=16)  # Badekar 168×74 nordøst (18 cm fri mot WC!)
-    pb.rect(682, 37, 148, 56, fill="#eff6ff", stroke="#38bdf8", sw=1.3, rx=14)
-    pb.text(756, 69, "Badekar 168×74", size=9.8, weight="800", fill="#0369a1")
-    pb.rect(616, 28, 38, 54, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)    # Vegghengt WC i NV — >2,1 m fri gangpassasje rett foran!
+    # EFFICIENT SPA-GRADE BAD 1. ETG (9,1 m² — Badekar snudd langs østvegg + Vask/Tørk nord + Servant 1,00 m & Høyskap sør + 90×120 dusjnisje + Ø 1,50 m!)
+    # Badekar 168×74 snudd N–S inntil østveggen i dagslys fra 120×140 østvinduet (X=767..841, Y=28..196)!
+    pb.rect(767, 28, 74, 168, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=16)
+    pb.rect(776, 38, 56, 148, fill="#eff6ff", stroke="#38bdf8", sw=1.3, rx=14)
+    pb.text(804, 112, "Badekar 168×74", size=9.4, weight="800", fill="#0369a1", rotate=-90)
+    # Vegghengt WC i NV (X=626..664 -> 36 cm til vestvegg, >2,0 m fri passasje!) + Vask/Tørk-søyle (60×60) på nordvegg (X=698..758, >2,1 m fritt foran!)
+    pb.rect(626, 28, 38, 54, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
+    pb.rect(698, 28, 60, 60, fill="#ffffff", stroke="#334155", sw=1.6, rx=4)
+    pb.text(728, 54, "Vask /", size=8.8, weight="800", fill="#0369a1")
+    pb.text(728, 67, "Tørk", size=8.8, weight="800", fill="#0369a1")
     # 90×120 WALK-IN RAIN SHOWER tucked into Bad's NW alcove (X=478..598, Y=148..238 -> 3 flislagte vegger + glass mot øst!)
     pb.rect(478, 148, 120, 90, fill="#dbeafe", stroke="#0284c7", sw=1.8, rx=4)
     pb.line(478, 148, 598, 238, stroke="#60a5fa", sw=1.2)
     pb.line(598, 148, 478, 238, stroke="#60a5fa", sw=1.2)
     pb.text(538, 189, "Dusjnisje", size=9.2, weight="800", fill="#0369a1")
     pb.text(538, 202, "90×120", size=8.6, weight="700", fill="#0284c7")
-    # Dobbel servant 1,40 m + fullt veggspeil flyttet til FAST SØRVEGG (X=702..840, Y=309..357 -> 100 % fritt 120×140 østvindu!)
-    pb.rect(702, 309, 138, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
-    pb.rect(718, 317, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
-    pb.rect(782, 317, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
-    pb.line(706, 355, 836, 355, stroke="#0284c7", sw=3.0)                       # Stort veggspeil over dobbel servant
-    pb.text(771, 302, "Dobbel servant 1,40 m + speil", size=8.0, weight="700", fill="#0369a1")
-    draw_circle(pb, 712, 200, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text(712, 152, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
+    # FAST SØRVEGG (Y=309..357): Servant 1,00 m + stort speil (X=698..796) + Høyskap 44×48 (X=798..842) -> 1,13 m fritt foran til badekar!
+    pb.rect(698, 309, 98, 48, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
+    pb.rect(722, 317, 50, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
+    pb.line(702, 355, 792, 355, stroke="#0284c7", sw=3.0)                       # Veggspeil over servant
+    pb.text(747, 302, "Servant 1,0 m + speil", size=7.8, weight="700", fill="#0369a1")
+    pb.wardrobe(798, 309, 44, 48, "Skap")
+    draw_circle(pb, 688, 210, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text(688, 162, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
 
     # PRIVATE SOV / KONTOR (13,0 m²! — recessed door on existing Y=435 clears 180×200 bed by 30 cm! 2 east windows! Keeps Y=725 intact!):
     # 2,7 m wardrobe west + 180×200 bed (X=582..762) + 2× NB + 116×54 desk tucked in north office bay (Y=372..424)!
@@ -488,8 +496,19 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(cx + 54, cy + 12, 28, 31, fill="#fef3c7", stroke="#78350f", sw=2)
     pb.text(cx + cw_p / 2, cy - 8, "Orig. pipe 95×55", size=10, weight="700", fill="#9a3412")
 
-    # SPISESTUE (14,0 m²) & HERSKAPELIG KJØKKEN (16,8 m² — symmetrisk gruve/komfyrvegg + vitrineskap + Belfast-vask + øy m/ 3 barstoler!)
-    pb.dining_table(225, 962, 210, 96, seats=8)
+    # SPISESTUE (14,0 m² — 8-pers bord + Skjenk 1,90 m under vestvindu + 2 Vitrineskap!) & HERSKAPELIG KJØKKEN (16,8 m²)!
+    pb.dining_table(250, 964, 210, 96, seats=8)
+    # Lav skjenk (1,90 × 0,42 m) under vestvinduet (90 cm brystning -> går rett under vindu Y=920..1040, 75 cm til bordkant!)
+    pb.rect(28, 885, 42, 190, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
+    pb.text(49, 980, "Skjenk 1,9 m", size=8.6, weight="700", fill="#475569", rotate=-90)
+    # Vitrineskap 1 (1,00 × 0,40 m) mot murveggen i NV (X=28..128, Y=824..864 — 56 cm klar nord for vestvinduet!)
+    pb.rect(28, 824, 100, 40, fill="#fefce8", stroke="#92400e", sw=1.6, rx=3)
+    pb.line(34, 862, 122, 862, stroke="#0284c7", sw=2.2)
+    pb.text(78, 848, "Vitrineskap 1,0 m", size=8.0, weight="700", fill="#92400e")
+    # Vitrineskap 2 (1,10 × 0,40 m) på fast sørvegg mellom sørvindu & terrassedør (X=224..334, Y=1102..1142 -> 90 cm til bord!)
+    pb.rect(224, 1102, 110, 40, fill="#fefce8", stroke="#92400e", sw=1.6, rx=3)
+    pb.line(230, 1104, 328, 1104, stroke="#0284c7", sw=2.2)
+    pb.text(279, 1126, "Vitrineskap 1,1 m", size=8.0, weight="700", fill="#92400e")
     # 1) Full symmetrisk herskapelig nordvegg (4,02 m — X=440..842, Y=734..794): Kjøl | Vitrine/Ovn | GRUVE + 90 cm Komfyr | Vitrine/Skafferi | Frys | Kaffe
     pb.rect(440, 734, 402, 60, fill="#ffffff", stroke="#334155", sw=1.8)
     pb.rect(444, 738, 54, 52, fill="#f8fafc", stroke="#64748b", sw=1.2)
@@ -553,10 +572,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(192, wy_mid - 8, "Tverrfløy-møne 32,7°", size=9.0, weight="800", fill="#0369a1")
     pb.text(145, 676, "Grad-/kilrenne (+33 cm klar av pipe!)", size=9.2, weight="800", fill="#0369a1")
     pb.text(752, tl + ov + 24, "Blå stiplet = tak 32,7° inkl. 0,60 m utstikk", size=9.8, weight="800", fill="#0369a1")
-    # 4) Unified 32,7° parallel saltak over 1-etg nord-overbygg (X=244..866, Y=-210..0 + 0,40 m utstikk -> X=204..906, Y=-250..0, møne X=555!)
-    pb.rect(px1 - 40, py1 - 40, (866 - px1) + 80, -py1 + 40, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
-    pb.line((px1 + 866) / 2, py1 - 40, (px1 + 866) / 2, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
-    pb.text((px1 + 866) / 2, py1 - 48, "32,7° parallelt saltak (møne X=5,55)", size=9.4, weight="800", fill="#0369a1")
+    # 4) Unified 32,7° symmetric parallel saltak over 1-etg nord-overbygg (6,72 × 2,10 m: møne X=530, 25 cm utstikk øst/vest + 40 cm nord!)
+    pb.rect(px1 - 25, py1 - 40, (866 + 25) - (px1 - 25), -py1 + 40, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
+    pb.line(530, py1 - 40, 530, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
+    pb.text(530, py1 - 48, "32,7° symmetrisk saltak (6,72 × 2,10 m • møne X=5,30)", size=9.2, weight="800", fill="#0369a1")
 
     # =========================================================================
     # 9. ROOM LABELS
@@ -579,7 +598,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     # 10. DIMENSIONS
     # =========================================================================
-    pb.dim_h(0, 866, -326, "8,66 m (samlet 6,22 × 2,10 m nord-overbygg: 2,30 m portal + 3,92 m kjeller/bod)", bold=True)
+    pb.dim_h(0, 866, -326, "8,66 m (samlet 6,72 × 2,10 m nord-overbygg: 2,80 m portal m/ barnevogn + 3,92 m kjeller/bod)", bold=True)
     pb.dim_h(-wd, 0, -326, "3,00 m vest (+20 cm)", color="#059669", bold=True)
     pb.dim_v(960, -210, 0, "2,10 m nord", color="#ea580c", bold=True, text_offset=24)
     pb.dim_v(-wd - 75, 0, wy1, "4,15 m (NV-skifer)", color="#059669", bold=True)
@@ -695,7 +714,7 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.path(f"M {px_w - 62:.1f} {py_w2:.1f} A 62 62 0 0 1 {px_w:.1f} {py_w2 - 62:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
     pb.double_terrace_door_h(rx, tl - wo / 2, 150, wall_t=wo, swing_down=False)
 
-    pb.window_h(140, 260, wo / 2, wo)           # Hall/Trapp nord (M12×14 = 120×140 -> flukter 100 % med 1.etg halvvindu 140..200 & klar av trapp!)
+    pb.window_h(130, 250, wo / 2, wo)           # Hall/Trapp nord (M12×14 = 120×140 -> flukter 100 % med 1.etg halvvindu 130..190 & klar av portal!)
     pb.window_v(wo / 2, 100, 220, wo)           # Trapp vest (M12×13 = 120×130)
     pb.window_v(wo / 2, 305, 365, wo)           # Bod/Vask vest (M6×13 = 60×130 halvvindu)
     pb.window_v(wo / 2, 920, 1040, wo)          # Sofastue vest: KUN 1 vindu (M12×13 = 120×130 — 100 % linjert m/ 1.etg Spisestue!)
@@ -784,12 +803,12 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.line(-wd - ov, wy_mid, half_w, wy_mid, stroke="#0284c7", sw=2.3, dash="12,6", opacity=0.88)
     pb.line(-ov, wy1 - ov, half_w, wy_mid, stroke="#0284c7", sw=2.1, dash="8,5", opacity=0.88)
     pb.line(-ov, wy2 + ov, half_w, wy_mid, stroke="#0284c7", sw=2.1, dash="8,5", opacity=0.88)
-    # Unified 1-etg north overbygg roof (32,7° parallel saltak: X=204..906, Y=-250..0, ridge X=555)
-    pb.rect(244, -210, 866 - 244, 210, fill="#f1f5f9", stroke="#94a3b8", sw=1.4, dash="6,4", opacity=0.55)
-    pb.rect(204, -250, (866 - 244) + 80, 250, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
-    pb.line(555, -250, 555, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
-    pb.text(555, -162, "32,7° saltak over 1-etg nord-overbygg", size=10.5, weight="800", fill="#0369a1")
-    pb.text(555, -145, "(2,30 m portal + 3,92 m innebygd kjeller/utebod)", size=9.2, weight="600", fill="#475569")
+    # Unified 1-etg north overbygg roof (32,7° symmetric parallel saltak: 6,72 × 2,10 m, ridge X=530)
+    pb.rect(194, -210, 866 - 194, 210, fill="#f1f5f9", stroke="#94a3b8", sw=1.4, dash="6,4", opacity=0.55)
+    pb.rect(194 - 25, -250, (866 + 25) - (194 - 25), 250, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
+    pb.line(530, -250, 530, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
+    pb.text(530, -162, "32,7° saltak over 1-etg nord-overbygg", size=10.5, weight="800", fill="#0369a1")
+    pb.text(530, -145, "(2,80 m portal m/ barnevogn + 3,92 m kjeller/utebod)", size=9.2, weight="600", fill="#475569")
     pb.text(786, tl + ov + 20, "Blå stiplet = tak 32,7° inkl. 0,60 m utstikk", size=9.8, weight="800", fill="#0369a1")
 
     pb.room_label(94, 134, "Trapp", "4,8 m²")
@@ -835,7 +854,7 @@ def write_floor1_only():
         f'<rect x="0" y="0" width="{W}" height="140" fill="#0f172a"/>',
         f'<rect x="0" y="134" width="{W}" height="6" fill="#059669"/>',
         f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 17): 1. ETASJE")}</text>',
-        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("13,0 m² privat Sov (inntrukket dør Y=4,35 + 2 østvinduer) • 9,1 m² Bad (90×120 dusjnisje, fri WC, Kombi V/T SØ) • 1 sentrert kjøkkenvindu")}</text>',
+        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("13,0 m² privat Sov (2 østvinduer) • 9,1 m² Bad (badekar øst, 90×120 dusj, V/T + skap) • Spisestue m/ skjenk & vitrineskap • 2,80 m portal m/ barnevogn")}</text>',
         f'<g transform="translate({W - 115}, 70)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
