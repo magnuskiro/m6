@@ -315,9 +315,12 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(EX_252 - 7, 27, 14, 104, fill="#ffedd5")        # Open 104 cm access from Felles sluse into Trapp OPP 2.etg
     # WC door (M8 = 80 cm, Y=40..120 -> 19 cm top / 13 cm bottom margin!) opening OUT into Felles sluse
     pb.door(SLUSE_X, 120, 80, "v_up_left", wall_t=14)
-    # 1. ETG'S OWN PRIVATE APARTMENT ENTRY DOOR (M10 = 90 cm, EI60-ready, right-hinged -> 0 clash w/ M9 kjellerdør!)
-    pb.door(442, SLUSE_Y, 90, "h_left_down", wall_t=14)
-    pb.text(396, SLUSE_Y + 18, "EI60 dør 1.etg (M10)", size=8.8, weight="800", fill="#c2410c")
+    # 1. ETG'S OWN PRIVATE APARTMENT ENTRY DOOR (M10 = 90 cm, shifted 26 cm west to X=326..416 -> 47 cm niche behind door for Skohylle!)
+    pb.door(416, SLUSE_Y, 90, "h_left_down", wall_t=14)
+    pb.text(371, SLUSE_Y + 18, "EI60 dør 1.etg (M10)", size=8.6, weight="800", fill="#c2410c")
+    # Skohylle (32 × 98 cm) along X=470 wall behind open EI60 door (14 cm free of door handle, 100 % clear of 122 cm green opening!)
+    pb.rect(430, SLUSE_Y + 8, 32, 98, fill="#ffffff", stroke="#475569", sw=1.5, rx=3)
+    pb.text(446, SLUSE_Y + 57, "Skohylle", size=8.0, weight="700", fill="#334155", rotate=-90)
 
     # Full-size M9 (90 cm) private door to basement stair (Y=155..245 in 105 cm wall -> 8 cm top + 7 cm bottom margin!)
     pb.door(EX_252, 245, 90, "v_up_right", wall_t=12)
