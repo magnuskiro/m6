@@ -200,15 +200,27 @@ def draw_east_konsolidering(d: ElevDraw):
     draw_picket_railing(d, -230, 0, 320, 102)
     d.text(-115, -438, "Syd-veranda 2,30 m", size=9.8, weight="700", fill="#047857")
 
-    # Enclosed 1-story NORTH OVERBYGG (Alt 1B: 3,02 × 2,10 m bod/kjeller + 4 utetrinn 90 cm øst + 22° saltak møne 4,02 m!)
+    # Enclosed 1-story NORTH OVERBYGG (3,40 × 2,10 m bod/kjeller — SENTRERT 110/210 dør + flatt 1,3×1,3 m repos + 3 utetrinn nordover!)
     d.rect(TOTAL_L, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.4)
     d.siding(TOTAL_L, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES - 40)
     d.rect(TOTAL_L, -40, NORTH_D, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # 90/210 Kjeller / Bod external door on east facade (Y_plan=-190..-100 -> x_plot=1266..1356) + 4 utetrinn (x_plot=1166..1262)
-    d.solid_door(TOTAL_L + 100, -246, 90, 206, glass_top=True)
-    d.text(TOTAL_L + 145, -260, "Bod / Kjeller (90/210)", size=9.8, weight="700", fill="#334155")
-    d.rect(TOTAL_L + 2, -32, 96, 32, fill="#94a3b8", stroke="#334155", sw=1.5)
-    d.text(TOTAL_L + 50, -11, "3 utetrinn", size=8.0, weight="800", fill="#ffffff")
+    # SENTRERT 110/210 Kjeller / Bod dør midt på 2,10 m østvegg (Y_plan=-160..-50 -> x_plot=1216..1326, 50 cm vegg på hver side!)
+    d.solid_door(TOTAL_L + 50, -248, 110, 208, glass_top=True)
+    d.text(TOTAL_L + 105, -262, "Bod / Kjeller (110/210)", size=9.8, weight="700", fill="#334155")
+    # Flatt utvendig repos foran døra (x_plot=1206..1336, Z=0..36) + 3 utetrinn NORDOVER (x_plot=1336..1411) + lavt rekkverk!
+    d.rect(TOTAL_L + 40, -36, 130, 36, fill="#94a3b8", stroke="#334155", sw=1.5)
+    d.rect(TOTAL_L + 170, -27, 25, 27, fill="#cbd5e1", stroke="#334155", sw=1.3)
+    d.rect(TOTAL_L + 195, -18, 25, 18, fill="#cbd5e1", stroke="#334155", sw=1.3)
+    d.rect(TOTAL_L + 220, -9, 25, 9, fill="#cbd5e1", stroke="#334155", sw=1.3)
+    # Slim safety handrail along outer edge of landing + sloping down 3 steps north
+    d.line(TOTAL_L + 44, -36, TOTAL_L + 44, -112, stroke="#334155", sw=2.0)
+    d.line(TOTAL_L + 168, -36, TOTAL_L + 168, -112, stroke="#334155", sw=2.0)
+    d.line(TOTAL_L + 242, -9, TOTAL_L + 242, -85, stroke="#334155", sw=2.0)
+    d.line(TOTAL_L + 44, -112, TOTAL_L + 168, -112, stroke="#334155", sw=2.2)
+    d.line(TOTAL_L + 168, -112, TOTAL_L + 242, -85, stroke="#334155", sw=2.2)
+    d.line(TOTAL_L + 44, -76, TOTAL_L + 168, -76, stroke="#64748b", sw=1.4)
+    d.line(TOTAL_L + 168, -76, TOTAL_L + 242, -49, stroke="#64748b", sw=1.4)
+    d.text(TOTAL_L + 105, -13, "Repos 1,3 m", size=8.0, weight="800", fill="#ffffff")
     # 27° subordinate saltak east roof slope (eaves 290, ridge 437,8, +30 cm north overhang!)
     d.poly([(TOTAL_L, -Z_NORTH_EAVES), (TOTAL_L + NORTH_D + 30, -Z_NORTH_EAVES),
             (TOTAL_L + NORTH_D + 30, -Z_NORTH_RIDGE), (TOTAL_L, -Z_NORTH_RIDGE)],
@@ -376,9 +388,15 @@ def draw_north_konsolidering(d: ElevDraw):
     px_l, px_r = W_MAIN - PORCH_X2, W_MAIN - PORCH_X1  # 340..580 (100 % symmetric 5,80 m gable, X=286..866!)
     nx_mid = px_r / 2.0                                # 290,0 (exact center of 5,80 m symmetric gable -> X_plan = 576!)
 
-    # 3 exterior basement steps (60 cm outside east wall -> x_plot = -60..0, 6,3 m left to east boundary!)
-    d.rect(-58, -32, 58, 32, fill="#94a3b8", stroke="#334155", sw=1.4)
-    d.text(-29, -40, "3 trinn øst", size=7.8, weight="800", fill="#047857")
+    # Flatt utv. repos + 3 utetrinn nordover på østsiden (x_plot = -130..0, sett forfra fra nord!)
+    d.rect(-130, -36, 130, 9, fill="#94a3b8", stroke="#334155", sw=1.2)
+    d.rect(-130, -27, 130, 9, fill="#cbd5e1", stroke="#334155", sw=1.2)
+    d.rect(-130, -18, 130, 9, fill="#e2e8f0", stroke="#334155", sw=1.2)
+    d.rect(-130, -9, 130, 9, fill="#f1f5f9", stroke="#334155", sw=1.2)
+    # Slim safety handrail on east edge of exterior stairs/landing
+    d.line(-126, -9, -126, -112, stroke="#334155", sw=2.2)
+    d.line(-126, -112, -2, -112, stroke="#334155", sw=1.6)
+    d.text(-65, -122, "Repos + 3 trinn N", size=7.6, weight="800", fill="#047857")
 
     # Left 3,40 m (x_plot = 0..340): Enclosed Innebygd kjellernedgang + Utebod (~3,0 m²)
     d.rect(0, -Z_NORTH_EAVES, px_l, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.6)

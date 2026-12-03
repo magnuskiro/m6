@@ -197,33 +197,36 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(-34, -106, "(følger naturlig terreng V→Ø)", size=9.5, weight="600", fill="#0284c7")
     pb.text(-286, -32, "← Trollheggveien (post/søppel)", size=9.5, weight="700", fill="#0369a1")
 
-    # 2) Øst (X=526..866 = 3,40 × 2,10 m): INNEBYGD KJELLERNEDGANG + UTEBOD (~3,0 m²) + 3 utetrinn (60 cm) øst (6,3 m til østgrense!)
+    # 2) Øst (X=526..866 = 3,40 × 2,10 m): INNEBYGD KJELLERNEDGANG + UTEBOD (~3,0 m²) — ÉN sentrert 110/210 dør + utv. repos + 3 trinn nordover!
     ann_t = 18
     pb.rect(px2, py1, 866 - px2, -py1, fill="#334155", stroke="#0f172a", sw=2.6)
     pb.rect(px2 + ann_t, py1 + ann_t, 866 - px2 - 2 * ann_t, -py1 - ann_t, fill="#f8fafc", stroke="#334155", sw=1.6)
-    # Utebod / Sportsbod zone (north strip, Y=-192..-100 -> ~3,0 m²)
+    # Utebod / Sportsbod zone (north strip, Y=-192..-100 -> ~3,0 m²) — nås rett fra felles repos ved 110 cm østdør!
     pb.rect(px2 + ann_t, py1 + ann_t, 866 - px2 - 2 * ann_t, 92, fill="#fefce8", opacity=0.82)
-    pb.line(px2 + ann_t, -100, 848, -100, stroke="#475569", sw=2.4)  # Rekkverk/skille mot kjellertrapp
-    pb.text(696, -148, "Utebod / Sportsbod (~3,0 m²)", size=9.8, weight="800", fill="#854d0e")
-    # Nedre kjellertrapp inne (Ø→V) + 3 utetrinn (60 cm) utenfor østveggen (X=866..926)
+    pb.line(px2 + ann_t, -100, 764, -100, stroke="#475569", sw=2.4)  # Rekkverk/skille mot kjellertrapp (åpent repos øst X=764..848!)
+    pb.text(668, -148, "Utebod / Sportsbod (~3,0 m²)", size=9.6, weight="800", fill="#854d0e")
+    # Nedre kjellertrapp inne (Ø→V, starter fra felles repos X=764..848)
     pb.basement_stairs_h(552, -98, 212, 94)
+    pb.text(806, -104, "Repos", size=8.4, weight="700", fill="#475569")
     pb.text(658, -22, "Innebygd kjellertrapp (Ø→V)", size=8.6, weight="800", fill="#334155")
-    # 90/210 kjeller-/boddør på østveggen ved utetrinnene (X=866, Y=-100..-190 -> klar av trinn!)
-    pb.door(866 - ann_t / 2, -100, 90, "v_up_right", wall_t=ann_t)
-    # 3 åpne utetrinn på østsiden (X=866..926, Y=-96..0 -> 6,3 m til ny østgrense!) + rekkverk/sikring langs kanten!
-    pb.rect(866, -96, 60, 96, fill="#e2e8f0", stroke="#475569", sw=1.8)
-    for sx_st in [886, 906]:
-        pb.line(sx_st, -96, sx_st, 0, stroke="#64748b", sw=1.3)
-    # Tydelig lavt rekkverk / kantsikring langs nord- og østkant av utetrinn (trygt for barn & eldre!)
-    pb.line(866, -96, 926, -96, stroke="#0f172a", sw=3.2)
-    pb.line(926, -96, 926, 0, stroke="#0f172a", sw=3.2)
-    pb.text(896, -54, "3 trinn", size=8.0, weight="800", fill="#047857")
-    pb.text(896, -40, "(m/ rekkv.)", size=7.2, weight="700", fill="#047857")
+    # Utvendig flatt REPOS (1,30 × 1,30 m, X=866..996, Y=-170..-40) + 3 utetrinn NORDOVER (Y=-245..-170) mot gårdsplass!
+    pb.rect(866, -170, 130, 130, fill="#e2e8f0", stroke="#475569", sw=1.8)
+    pb.rect(866, -245, 130, 75, fill="#f1f5f9", stroke="#475569", sw=1.8)
+    for sy_st in [-220, -195]:
+        pb.line(866, sy_st, 996, sy_st, stroke="#64748b", sw=1.3)
+    # Pil nordover på utetrinnene + lavt rekkverk langs øst- og sørkant av repos/trapp
+    pb.line(931, -172, 931, -240, stroke="#047857", sw=1.6)
+    pb.poly([(931, -243), (926, -234), (936, -234)], fill="#047857", stroke="none")
+    pb.line(996, -245, 996, -40, stroke="#0f172a", sw=3.2)
+    pb.line(866, -40, 996, -40, stroke="#0f172a", sw=3.2)
+    pb.text(931, -254, "3 trinn nordover", size=7.8, weight="800", fill="#047857")
+    pb.text(946, -104, "Repos 1,3×1,3", size=7.8, weight="700", fill="#334155")
+    # SENTRERT 110/210 kjeller-/boddør på østveggen (Y=-160..-50 -> 50 cm vegg på hver side! Slår 100 % utad-sør på repoet!)
+    pb.door(866 - ann_t / 2, -50, 110, "v_up_right", wall_t=ann_t)
+    pb.text(944, -84, "110/210 dør", size=8.0, weight="800", fill="#0369a1")
     # Frostfri utekran på bodvegg i portalen (X=526, Y=-185 -> spyle gjørmete støvler/sykler/vogn!)
     draw_circle(pb, 520, -184, 5, fill="#0284c7", stroke="#ffffff", sw=1.2, dash=None)
     pb.text(514, -193, "Utekran", size=7.4, weight="800", fill="#0369a1", anchor="end")
-    pb.text(918, -158, "Kjeller / Bod", size=9.2, weight="800", fill="#334155")
-    pb.text(918, -144, "(90/210)", size=8.4, weight="600", fill="#64748b")
     # Ett standard helvindu (M12×14 = 120×140) sentrert i 3,40 m nordvegg (X=636..756, eksakt senter 696!)
     pb.window_h(636, 756, py1 + ann_t / 2, ann_t)
     pb.text(696, py1 - 14, "Bod + kjeller (3,40 m)", size=9.8, weight="800", fill="#ea580c")
@@ -610,7 +613,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     pb.dim_h(0, 866, -326, "8,66 m (5,80 × 2,10 m nord-overbygg = 67 % • 2,40 m portal + 3,40 m bod/kjeller)", bold=True)
     pb.dim_h(-wd, 0, -326, "3,00 m vest (+20 cm)", color="#059669", bold=True)
-    pb.dim_v(995, -210, 0, "2,10 m nord", color="#ea580c", bold=True, text_offset=24)
+    pb.dim_v(1042, -210, 0, "2,10 m nord", color="#ea580c", bold=True, text_offset=24)
     pb.dim_v(-wd - 75, 0, wy1, "4,15 m (NV-skifer)", color="#059669", bold=True)
     pb.dim_v(-wd - 75, wy1, wy2, "4,07 m (eksist. nord+sør mur!)", color="#0f172a", bold=True)
     pb.dim_v(-wd - 75, wy2, tl, "3,44 m (SV-skifer)", color="#059669", bold=True)

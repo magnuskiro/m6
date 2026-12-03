@@ -19,7 +19,7 @@ Dette dokumentet er «single source of truth» for gjeldende låst utkast (**Kon
 - **Vest-fløy (1. etg Stue + 2. etg overbygd Vest-veranda):** `4,07 × 3,00 m` (`Y = 4,15..8,22 m` — gjenbruker begge eksisterende 1946-grunnmurer). `32,7°` tverrgavl (`møne 7,41 m`, `+33 cm` klar av eksisterende pipe).
 - **Syd-veranda 2. etg:** Sentrert `9,0 m²` (`3,90 × 2,30 m`, 2 søyler, hvitt spilerekkverk) over `4,00 m` skiferterrasse sør.
 - **Nord-overbygg (1 etasje, kaldt/ubebodd):** **`5,80 × 2,10 m`** (`67 %` av `8,66 m` hovedgavl, `X = 2,86..8,66 m`):
-  - **Øst (`3,40 × 2,10 m`, `X = 5,26..8,66`):** Innebygd kjellernedgang (`Ø→V`) + Utebod/Sportsbod (`~3,0 m²`), sentrert `120×140` nordvindu, `90/210` boddør øst + **3 utetrinn (`60 cm`)** utenfor østveggen (`6,3 m` igjen til ny østgrense).
+  - **Øst (`3,40 × 2,10 m`, `X = 5,26..8,66`):** Innebygd kjellernedgang (`Ø→V`) + Utebod/Sportsbod (`~3,0 m²`), sentrert `120×140` nordvindu, **sentrert `110/210` dør på østveggen** (én dør betjener både utebod og kjellernedgang via felles repos) + **flatt utvendig `1,30 × 1,30 m` repos** (100 % utadslående dør mot sør) + **3 utetrinn nordover** ned mot gårdsplassen med slankt rekkverk (`5,6 m` igjen til ny østgrense).
   - **Vest (`2,40 × 2,10 m`, `X = 2,86..5,26`):** Overbygd inngangsportal med **`100 cm` ytterdør hengslet på østsiden (slår utover mot øst)** (`X = 3,66..4,66`), **`36 cm` glassfelt mot vest** (`X = 3,30..3,66`), **barnevognplass rett foran glassfeltet** (`X = 3,04..3,64`) og `Ø 1,50 m` snusirkel.
   - **Tak:** Symmetrisk **`27°` underordnet saltak** (gesims `2,90 m`, møne **`4,38 m`** — `1,72 m` under hovedgesims, `20 cm` utstikk øst/vest, `30 cm` nord). Gir **`96 cm` fri vegg** (`76 cm` fri av takkant) til uendret 1. etg trappevindu.
 

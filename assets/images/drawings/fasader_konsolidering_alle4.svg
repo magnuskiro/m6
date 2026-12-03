@@ -280,13 +280,23 @@
 <line x1="2669.5" y1="891.7" x2="2820.7" y2="891.7" stroke="#e2e8f0" stroke-width="0.9"/>
 <line x1="2669.5" y1="909.0" x2="2820.7" y2="909.0" stroke="#e2e8f0" stroke-width="0.9"/>
 <rect x="2669.5" y="916.2" width="151.2" height="28.8" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
-<rect x="2737.2" y="763.6" width="73.4" height="152.6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
-<rect x="2741.5" y="767.9" width="64.8" height="148.3" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
-<rect x="2751.6" y="780.8" width="44.6" height="46.8" fill="#dbeafe" stroke="#475569" stroke-width="1.3"/>
-<rect x="2751.6" y="839.9" width="44.6" height="59.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
-<text x="2773.9" y="757.8" font-size="9.8" font-weight="700" fill="#334155" text-anchor="middle">Bod / Kjeller (90/210)</text>
-<rect x="2671.0" y="922.0" width="69.1" height="23.0" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
-<text x="2705.5" y="937.1" font-size="8.0" font-weight="800" fill="#ffffff" text-anchor="middle">3 utetrinn</text>
+<rect x="2701.2" y="762.1" width="87.8" height="154.1" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="2705.5" y="766.4" width="79.2" height="149.8" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="2715.6" y="779.4" width="59.0" height="46.8" fill="#dbeafe" stroke="#475569" stroke-width="1.3"/>
+<rect x="2715.6" y="838.4" width="59.0" height="59.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="2745.1" y="756.4" font-size="9.8" font-weight="700" fill="#334155" text-anchor="middle">Bod / Kjeller (110/210)</text>
+<rect x="2698.3" y="919.1" width="93.6" height="25.9" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+<rect x="2791.9" y="925.6" width="18.0" height="19.4" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>
+<rect x="2809.9" y="932.0" width="18.0" height="13.0" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>
+<rect x="2827.9" y="938.5" width="18.0" height="6.5" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>
+<line x1="2701.2" y1="919.1" x2="2701.2" y2="864.4" stroke="#334155" stroke-width="2.0"/>
+<line x1="2790.5" y1="919.1" x2="2790.5" y2="864.4" stroke="#334155" stroke-width="2.0"/>
+<line x1="2843.8" y1="938.5" x2="2843.8" y2="883.8" stroke="#334155" stroke-width="2.0"/>
+<line x1="2701.2" y1="864.4" x2="2790.5" y2="864.4" stroke="#334155" stroke-width="2.2"/>
+<line x1="2790.5" y1="864.4" x2="2843.8" y2="883.8" stroke="#334155" stroke-width="2.2"/>
+<line x1="2701.2" y1="890.3" x2="2790.5" y2="890.3" stroke="#64748b" stroke-width="1.4"/>
+<line x1="2790.5" y1="890.3" x2="2843.8" y2="909.7" stroke="#64748b" stroke-width="1.4"/>
+<text x="2745.1" y="935.6" font-size="8.0" font-weight="800" fill="#ffffff" text-anchor="middle">Repos 1,3 m</text>
 <polygon points="2669.5,736.2 2842.3,736.2 2842.3,629.8 2669.5,629.8" fill="#1e293b" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="miter"/>
 <line x1="2671.0" y1="646.2" x2="2839.4" y2="646.2" stroke="#334155" stroke-width="1.0"/>
 <line x1="2671.0" y1="663.5" x2="2839.4" y2="663.5" stroke="#334155" stroke-width="1.0"/>
@@ -712,8 +722,13 @@
 <line x1="2098.6" y1="1349.0" x2="2185.0" y2="1349.0" stroke="#475569" stroke-width="1.1"/>
 <line x1="2141.8" y1="1322.0" x2="2141.8" y2="1401.2" stroke="#ffffff" stroke-width="4.2"/>
 <line x1="2141.8" y1="1322.0" x2="2141.8" y2="1401.2" stroke="#475569" stroke-width="1.1"/>
-<rect x="1788.2" y="1852.0" width="41.8" height="23.0" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
-<text x="1809.1" y="1846.2" font-size="7.8" font-weight="800" fill="#047857" text-anchor="middle">3 trinn øst</text>
+<rect x="1736.4" y="1849.1" width="93.6" height="6.5" fill="#94a3b8" stroke="#334155" stroke-width="1.2"/>
+<rect x="1736.4" y="1855.6" width="93.6" height="6.5" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<rect x="1736.4" y="1862.0" width="93.6" height="6.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<rect x="1736.4" y="1868.5" width="93.6" height="6.5" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<line x1="1739.3" y1="1868.5" x2="1739.3" y2="1794.4" stroke="#334155" stroke-width="2.2"/>
+<line x1="1739.3" y1="1794.4" x2="1828.6" y2="1794.4" stroke="#334155" stroke-width="1.6"/>
+<text x="1783.2" y="1787.2" font-size="7.6" font-weight="800" fill="#047857" text-anchor="middle">Repos + 3 trinn N</text>
 <rect x="1830.0" y="1666.2" width="244.8" height="208.8" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
 <line x1="1830.0" y1="1683.5" x2="2074.8" y2="1683.5" stroke="#e2e8f0" stroke-width="0.9"/>
 <line x1="1830.0" y1="1700.8" x2="2074.8" y2="1700.8" stroke="#e2e8f0" stroke-width="0.9"/>
