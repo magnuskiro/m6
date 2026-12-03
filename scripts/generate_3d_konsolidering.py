@@ -95,6 +95,43 @@ def add_kors_north(sc: Scene3D, y_wall, x1, x2, z1, z2, single=False, is_door=Fa
         sc.add_line((xm, yo + 1.2, z1), (xm, yo + 1.2, z2), stroke="#ffffff", sw=2.4, layer=layer, depth_bias=-9.0)
 
 
+def add_entry_door_north(sc: Scene3D, y_wall, x_d1=288.0, x_d2=388.0, x_s2=432.0, z1=42.0, z2=250.0, layer=3):
+    """Crisp unified Norwegian main entry door (ytterdør) + matching glass sidelight (sidefelt) in ONE clean casing!"""
+    yo = y_wall + 1.5
+    # Single unified white outer casing & drip cap
+    sc.add_poly([(x_d1 - 7, yo, z1 - 2), (x_s2 + 7, yo, z1 - 2), (x_s2 + 7, yo, z2 + 8), (x_d1 - 7, yo, z2 + 8)],
+                "#ffffff", stroke="#334155", sw=1.1, layer=layer, auto_shade=False, depth_bias=-4.0)
+    sc.add_poly([(x_d1 - 11, yo + 0.4, z2 + 8), (x_s2 + 11, yo + 0.4, z2 + 8), (x_s2 + 11, yo + 0.4, z2 + 14), (x_d1 - 11, yo + 0.4, z2 + 14)],
+                "#f1f5f9", stroke="#1e293b", sw=1.1, layer=layer, auto_shade=False, depth_bias=-5.0)
+    # Main solid white paneled door (x_d1..x_d2)
+    sc.add_poly([(x_d1, yo + 0.6, z1), (x_d2, yo + 0.6, z1), (x_d2, yo + 0.6, z2), (x_d1, yo + 0.6, z2)],
+                "#f8fafc", stroke="#1e293b", sw=1.4, layer=layer, auto_shade=False, depth_bias=-6.0)
+    # Upper 4-pane glass window in entry door
+    gx1, gx2, gz1, gz2 = x_d1 + 16, x_d2 - 16, z2 - 88, z2 - 16
+    sc.add_poly([(gx1, yo + 1.0, gz1), (gx2, yo + 1.0, gz1), (gx2, yo + 1.0, gz2), (gx1, yo + 1.0, gz2)],
+                "#64748b", stroke="#334155", sw=1.0, layer=layer, auto_shade=False, depth_bias=-7.0)
+    sc.add_poly([(gx1 + 2, yo + 1.2, (gz1 + gz2) / 2), (gx2 - 2, yo + 1.2, (gz1 + gz2) / 2), (gx2 - 2, yo + 1.2, gz2 - 2), (gx1 + 2, yo + 1.2, gz2 - 2)],
+                "#bae6fd", stroke="none", sw=0, layer=layer, auto_shade=False, opacity=0.55, depth_bias=-7.5)
+    sc.add_line((gx1, yo + 1.5, (gz1 + gz2) / 2), (gx2, yo + 1.5, (gz1 + gz2) / 2), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
+    sc.add_line(((gx1 + gx2) / 2, yo + 1.5, gz1), ((gx1 + gx2) / 2, yo + 1.5, gz2), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
+    # Lower recessed decorative door panel + door handle
+    sc.add_poly([(x_d1 + 16, yo + 1.0, z1 + 16), (x_d2 - 16, yo + 1.0, z1 + 16), (x_d2 - 16, yo + 1.0, z1 + 98), (x_d1 + 16, yo + 1.0, z1 + 98)],
+                "#f1f5f9", stroke="#94a3b8", sw=1.0, layer=layer, auto_shade=False, depth_bias=-7.0)
+    sc.add_line((x_d2 - 14, yo + 1.8, z1 + 102), (x_d2 - 6, yo + 1.8, z1 + 102), stroke="#1e293b", sw=2.4, layer=layer, depth_bias=-9.0)
+    # Matching vertical glass sidelight (x_d2 + 4 .. x_s2)
+    sx1 = x_d2 + 4
+    sc.add_poly([(sx1, yo + 0.6, z1), (x_s2, yo + 0.6, z1), (x_s2, yo + 0.6, z2), (sx1, yo + 0.6, z2)],
+                "#f8fafc", stroke="#1e293b", sw=1.2, layer=layer, auto_shade=False, depth_bias=-6.0)
+    sc.add_poly([(sx1 + 4, yo + 1.0, z1 + 104), (x_s2 - 4, yo + 1.0, z1 + 104), (x_s2 - 4, yo + 1.0, z2 - 12), (sx1 + 4, yo + 1.0, z2 - 12)],
+                "#64748b", stroke="#334155", sw=0.9, layer=layer, auto_shade=False, depth_bias=-7.0)
+    sc.add_poly([(sx1 + 6, yo + 1.2, z1 + 150), (x_s2 - 6, yo + 1.2, z1 + 150), (x_s2 - 6, yo + 1.2, z2 - 14), (sx1 + 6, yo + 1.2, z2 - 14)],
+                "#bae6fd", stroke="none", sw=0, layer=layer, auto_shade=False, opacity=0.55, depth_bias=-7.5)
+    for zm_s in [z1 + 144, z1 + 186]:
+        sc.add_line((sx1 + 4, yo + 1.5, zm_s), (x_s2 - 4, yo + 1.5, zm_s), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
+    sc.add_poly([(sx1 + 5, yo + 1.0, z1 + 16), (x_s2 - 5, yo + 1.0, z1 + 16), (x_s2 - 5, yo + 1.0, z1 + 98), (sx1 + 5, yo + 1.0, z1 + 98)],
+                "#f1f5f9", stroke="#94a3b8", sw=0.9, layer=layer, auto_shade=False, depth_bias=-7.0)
+
+
 def add_kors_west_door(sc: Scene3D, x_wall, y1, y2, z1, z2, layer=4):
     xo = x_wall - 1.5
     sc.add_poly([(xo, y1 - 6, z1 - 6), (xo, y2 + 6, z1 - 6), (xo, y2 + 6, z2 + 6), (xo, y1 - 6, z2 + 6)],
@@ -140,19 +177,23 @@ def add_column(sc: Scene3D, cx, cy, z1, z2, w=16.0, layer=5):
 
 
 def add_ground_and_terraces(sc: Scene3D):
-    """Lawn + wrap-around south/SW slate terrace + NW slate patio + gravel entry north."""
-    sc.add_poly([(-850, -750, 0), (1550, -750, 0), (1550, 2000, 0), (-850, 2000, 0)],
+    """Generous lawn + wrap-around south/SW slate terrace + NW slate patio + paved path + gravel north."""
+    sc.add_poly([(-1300, -1100, 0), (1950, -1100, 0), (1950, 2400, 0), (-1300, 2400, 0)],
                 "#bbf7d0", stroke="none", sw=0, layer=0, auto_shade=False)
-    # Gravel driveway / entry path north
-    sc.add_poly([(-420, 1166, 1), (1100, 1166, 1), (1100, 1950, 1), (-420, 1950, 1)],
+    # Gravel driveway / entry court north (starts flush with north edge of entrance porch PY_N=1356)
+    sc.add_poly([(-750, PY_N, 1), (1350, PY_N, 1), (1350, 2350, 1), (-750, 2350, 1)],
                 "#e7e5e4", stroke="none", sw=0, layer=0, auto_shade=False)
-    # Paved accessible path west of porch
-    sc.add_poly([(-340, 1216, 4), (PX1, 1216, 4), (PX1, 1316, 4), (-340, 1316, 4)],
+    # Paved accessible path west of porch (Belagt trinnfri sti vestover langs innkjøring)
+    sc.add_poly([(-340, 1216, 4), (PX1, 1216, 4), (PX1, PY_N, 4), (-340, PY_N, 4)],
                 "#cbd5e1", stroke="#64748b", sw=1.0, layer=0, auto_shade=False)
 
     # NW Slate Patio (X=-300..0, Y_3d=751..1166, 12,5 m²)
     sc.add_poly([(-WEST_D, WY2_3D, 22), (0, WY2_3D, 22), (0, L_MAIN, 22), (-WEST_D, L_MAIN, 22)],
                 "#64748b", stroke="#334155", sw=1.3, layer=1, auto_shade=True, ambient=0.72)
+    for gy in range(int(WY2_3D) + 70, int(L_MAIN), 70):
+        sc.add_line((-WEST_D, gy, 22.6), (0, gy, 22.6), stroke="#334155", sw=0.65, layer=1, depth_bias=-2.0, opacity=0.5)
+    for gx in range(-225, 0, 75):
+        sc.add_line((gx, WY2_3D, 22.6), (gx, L_MAIN, 22.6), stroke="#334155", sw=0.65, layer=1, depth_bias=-2.0, opacity=0.5)
     sc.add_poly([(-WEST_D, WY2_3D, 0), (-WEST_D, L_MAIN, 0), (-WEST_D, L_MAIN, 22), (-WEST_D, WY2_3D, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
     sc.add_poly([(-WEST_D, L_MAIN, 0), (0, L_MAIN, 0), (0, L_MAIN, 22), (-WEST_D, L_MAIN, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
 
@@ -172,15 +213,32 @@ def add_ground_and_terraces(sc: Scene3D):
     sc.add_poly([(W_MAIN, -400, 0), (W_MAIN, 0, 0), (W_MAIN, 0, 22), (W_MAIN, -400, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
 
 
-def add_chimney(sc: Scene3D, layer=4):
-    """Exact original 95 × 55 cm brick chimney on west roof slope (X=135..230, Y_3d=391..446, Z_top=905)."""
-    x1, x2, y1, y2, zb, zt = 135.0, 230.0, 391.0, 446.0, 680.0, 905.0
-    sc.add_poly([(x1, y1, zb), (x2, y1, zb), (x2, y1, zt), (x1, y1, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
-    sc.add_poly([(x1, y2, zb), (x2, y2, zb), (x2, y2, zt), (x1, y2, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
-    sc.add_poly([(x1, y1, zb), (x1, y2, zb), (x1, y2, zt), (x1, y1, zt)], "#9a3412", stroke="#431407", sw=1.5, layer=layer)
-    sc.add_poly([(x2, y1, zb), (x2, y2, zb), (x2, y2, zt), (x2, y1, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
+def add_chimney(sc: Scene3D, view: str, layer=10):
+    """Exact original 95 × 55 cm brick chimney seated FLUSH on the 32,7° west roof slope (X=135..230, Y_3d=391..446, Z_top=905)!"""
+    x1, x2, y1, y2, zt = 135.0, 230.0, 391.0, 446.0, 905.0
+    # Exact 3D intersection heights with main west roof slope Z_roof(X) = 610 + X * tan(32.7°):
+    z1 = Z_EAVES + x1 * T_MAIN   # 696,7 cm (west face bottom on roof!)
+    z2 = Z_EAVES + x2 * T_MAIN   # 757,7 cm (east face bottom on roof!)
+    # Only draw visible front-facing faces per camera angle (zero back-face bleed!)
+    if view in ("sv", "so"):
+        # South face (sloped bottom edge flush with 32,7° roof!)
+        sc.add_poly([(x1, y1, z1), (x2, y1, z2), (x2, y1, zt), (x1, y1, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
+        # Flashing collar along south roof joint
+        sc.add_line((x1, y1, z1), (x2, y1, z2), stroke="#0f172a", sw=3.0, layer=layer, depth_bias=-8.0)
+    if view in ("nv", "no"):
+        # North face (sloped bottom edge flush with 32,7° roof!)
+        sc.add_poly([(x1, y2, z1), (x2, y2, z2), (x2, y2, zt), (x1, y2, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
+        sc.add_line((x1, y2, z1), (x2, y2, z2), stroke="#0f172a", sw=3.0, layer=layer, depth_bias=-8.0)
+    if view in ("sv", "nv"):
+        # West face (bottom at z1 = 696,7 cm flush with roof!)
+        sc.add_poly([(x1, y1, z1), (x1, y2, z1), (x1, y2, zt), (x1, y1, zt)], "#9a3412", stroke="#431407", sw=1.5, layer=layer)
+        sc.add_line((x1, y1, z1), (x1, y2, z1), stroke="#0f172a", sw=3.0, layer=layer, depth_bias=-8.0)
+    if view in ("no", "so"):
+        # East face (peeking above main ridge from east views!)
+        sc.add_poly([(x2, y1, z2), (x2, y2, z2), (x2, y2, zt), (x2, y1, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
+    # Stone/metal chimney cap on top
     sc.add_poly([(x1 - 5, y1 - 5, zt), (x2 + 5, y1 - 5, zt), (x2 + 5, y2 + 5, zt), (x1 - 5, y2 + 5, zt)],
-                "#475569", stroke="#0f172a", sw=1.3, layer=layer)
+                "#475569", stroke="#0f172a", sw=1.3, layer=layer, depth_bias=-6.0)
 
 
 def add_main_house_shell(sc: Scene3D, view: str):
@@ -234,35 +292,44 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((0, L_MAIN + 0.5, sz), (W_MAIN, L_MAIN + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
-        # Main entrance door + sidefelt (X=288..388 + 388..432) + WC window (508..562) + 2F Hall (295..405) + Loft (375..491)
-        add_kors_north(sc, L_MAIN, 288, 388, 42, 250, single=True, is_door=True, layer=3)
-        add_kors_north(sc, L_MAIN, 392, 432, 42, 250, single=True, layer=3)
+        # Clean unified Norwegian main entrance door + sidelight (288..432) + WC window (508..562) + 2F Hall + Loft!
+        add_entry_door_north(sc, L_MAIN, 288.0, 388.0, 432.0, 42.0, 250.0, layer=3)
         add_kors_north(sc, L_MAIN, 508, 562, 103, 248, single=True, layer=3)
         add_kors_north(sc, L_MAIN, 295, 405, 383, 528, single=False, layer=3)
         add_kors_north(sc, L_MAIN, 375, 491, 655, 770, single=False, layer=3)
 
-        # Open exterior basement stair (Ø→V: X=474..866, Y=1166..1278)
+        # Open exterior basement stair (Ø→V: X=474..866, Y=1166..1278) w/ crisp concrete retaining wall & descending steps!
         sc.add_poly([(PX2, L_MAIN, 0), (W_MAIN, L_MAIN, 0), (W_MAIN, L_MAIN + 112, 0), (PX2, L_MAIN + 112, 0)],
-                    "#cbd5e1", stroke="#475569", sw=1.2, layer=2, auto_shade=False)
+                    "#94a3b8", stroke="#334155", sw=1.3, layer=2, auto_shade=False)
+        sc.add_poly([(PX2, L_MAIN + 112, 0), (W_MAIN, L_MAIN + 112, 0), (W_MAIN, L_MAIN + 112, 24), (PX2, L_MAIN + 112, 24)],
+                    "#cbd5e1", stroke="#475569", sw=1.1, layer=2)
+        sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, L_MAIN + 112, 0), (W_MAIN, L_MAIN + 112, 24), (W_MAIN, L_MAIN, 24)],
+                    "#cbd5e1", stroke="#475569", sw=1.1, layer=2)
         for sx in range(int(PX2) + 86, int(W_MAIN) - 10, 28):
-            sc.add_line((sx, L_MAIN + 4, 3), (sx, L_MAIN + 108, 3), stroke="#475569", sw=1.1, layer=2)
-        add_picket_segment(sc, (PX2, L_MAIN + 112), (W_MAIN, L_MAIN + 112), z_floor=2.0, h=94.0, step=22.0, layer=5)
-        add_picket_segment(sc, (W_MAIN, L_MAIN), (W_MAIN, L_MAIN + 112), z_floor=2.0, h=94.0, step=22.0, layer=5)
+            sc.add_line((sx, L_MAIN + 4, 4), (sx, L_MAIN + 108, 4), stroke="#334155", sw=1.2, layer=2)
+        add_picket_segment(sc, (PX2, L_MAIN + 112), (W_MAIN, L_MAIN + 112), z_floor=24.0, h=86.0, step=22.0, layer=5)
+        add_picket_segment(sc, (W_MAIN, L_MAIN), (W_MAIN, L_MAIN + 112), z_floor=24.0, h=86.0, step=22.0, layer=5)
 
-        # Covered entrance porch roof ONLY (2,30 × 1,90 m + 0,50 m overhang, 2 white columns!)
+        # Covered entrance porch roof ONLY (2,30 × 1,90 m + 0,50 m overhang, 2 white columns + crisp white fascia!)
         sc.add_poly([(PX1, L_MAIN, 22), (PX2, L_MAIN, 22), (PX2, PY_N, 22), (PX1, PY_N, 22)],
                     "#94a3b8", stroke="#334155", sw=1.3, layer=2)
         sc.add_poly([(PX1, PY_N, 0), (PX2, PY_N, 0), (PX2, PY_N, 22), (PX1, PY_N, 22)], "#64748b", stroke="#334155", sw=1.1, layer=2)
-        add_column(sc, PX1 + 10, PY_N - 10, 22, PZ_EAVES, w=15.0, layer=5)
-        add_column(sc, PX2 - 10, PY_N - 10, 22, PZ_EAVES, w=15.0, layer=5)
-        # Porch 32,7° gable triangle (layer 6) + both roof slopes (layer 7, +50 cm overhang!)
+        sc.add_poly([(PX1, L_MAIN, 0), (PX1, PY_N, 0), (PX1, PY_N, 22), (PX1, L_MAIN, 22)], "#64748b", stroke="#334155", sw=1.1, layer=2)
+        add_column(sc, PX1 + 10, PY_N - 10, 22, PZ_EAVES - 14, w=15.0, layer=5)
+        add_column(sc, PX2 - 10, PY_N - 10, 22, PZ_EAVES - 14, w=15.0, layer=5)
+        # Clean white eaves header beam around porch
+        sc.add_poly([(PX1, PY_N, PZ_EAVES - 14), (PX2, PY_N, PZ_EAVES - 14), (PX2, PY_N, PZ_EAVES), (PX1, PY_N, PZ_EAVES)],
+                    "#ffffff", stroke="#1e293b", sw=1.3, layer=5)
+        # Porch 32,7° gable triangle (layer 6) + far/near roof slopes properly ordered (layers 6 & 7)!
         pz_ov = PZ_EAVES - 50.0 * T_MAIN
-        sc.add_poly([(PX1, PY_N, PZ_EAVES), (PX2, PY_N, PZ_EAVES), (PM_X, PY_N, PZ_RIDGE)],
-                    "#ffffff", stroke="#1e293b", sw=1.6, layer=6)
-        sc.add_poly([(PM_X, L_MAIN, PZ_RIDGE), (PM_X, PY_N + 50, PZ_RIDGE), (PX1 - 50, PY_N + 50, pz_ov), (PX1 - 50, L_MAIN, pz_ov)],
-                    "#1e293b", stroke="#0f172a", sw=1.7, layer=7)
+        far_porch = 6 if view == "nv" else 7
+        near_porch = 7 if view == "nv" else 6
         sc.add_poly([(PM_X, L_MAIN, PZ_RIDGE), (PM_X, PY_N + 50, PZ_RIDGE), (PX2 + 50, PY_N + 50, pz_ov), (PX2 + 50, L_MAIN, pz_ov)],
-                    "#1e293b", stroke="#0f172a", sw=1.7, layer=7)
+                    "#1e293b", stroke="#0f172a", sw=1.7, layer=far_porch)
+        sc.add_poly([(PX1, PY_N, PZ_EAVES), (PX2, PY_N, PZ_EAVES), (PM_X, PY_N, PZ_RIDGE)],
+                    "#ffffff", stroke="#1e293b", sw=1.6, layer=6, depth_bias=-8.0)
+        sc.add_poly([(PM_X, L_MAIN, PZ_RIDGE), (PM_X, PY_N + 50, PZ_RIDGE), (PX1 - 50, PY_N + 50, pz_ov), (PX1 - 50, L_MAIN, pz_ov)],
+                    "#1e293b", stroke="#0f172a", sw=1.7, layer=near_porch)
 
 
 def add_west_wing_and_veranda(sc: Scene3D, view: str):
@@ -325,24 +392,43 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
         add_picket_segment(sc, (-WEST_D + 10, WY1_3D + 6), (0, WY1_3D + 6), Z_FLOOR2, 102.0, step=18.0, layer=l_rail)
         add_picket_segment(sc, (-WEST_D + 10, WY2_3D - 6), (0, WY2_3D - 6), Z_FLOOR2, 102.0, step=18.0, layer=l_rail)
 
-    # 32,7° WEST CROSS-GABLE TRIANGLE + BOTH ROOF SLOPES (meeting main roof along exact 45° valleys!)
-    l_roof = 7 if is_west_view else 1
-    sc.add_poly([(-WEST_D, WY1_3D, Z_EAVES), (-WEST_D, WY2_3D, Z_EAVES), (-WEST_D, WMID_3D, Z_RIDGE_WING)],
-                "#ffffff", stroke="#1e293b", sw=1.8, layer=l_roof)
-    # South roof slope of west cross-gable
-    sc.add_poly([
-        (-WEST_D - OV, WMID_3D, Z_RIDGE_WING),
-        (X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING),
-        (-OV, WY1_3D - OV, Z_OV),
-        (-WEST_D - OV, WY1_3D - OV, Z_OV),
-    ], "#1e293b", stroke="#0f172a", sw=1.9, layer=l_roof)
-    # North roof slope of west cross-gable
-    sc.add_poly([
-        (-WEST_D - OV, WMID_3D, Z_RIDGE_WING),
-        (X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING),
-        (-OV, WY2_3D + OV, Z_OV),
-        (-WEST_D - OV, WY2_3D + OV, Z_OV),
-    ], "#1e293b", stroke="#0f172a", sw=1.9, layer=l_roof)
+    # 32,7° WEST CROSS-GABLE TRIANGLE + CLEANLY LAYERED ROOF SLOPES (zero painter's-order bleed in SV & NV!):
+    if is_west_view:
+        l_far = 7
+        l_gable = 8
+        l_near = 9
+        # Draw FAR slope first (layer 7), then WHITE GABLE TRIANGLE (layer 8), then NEAR slope + ridge/valley highlights (layer 9)!
+        south_slope = [
+            (-WEST_D - OV, WMID_3D, Z_RIDGE_WING),
+            (X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING),
+            (-OV, WY1_3D - OV, Z_OV),
+            (-WEST_D - OV, WY1_3D - OV, Z_OV),
+        ]
+        north_slope = [
+            (-WEST_D - OV, WMID_3D, Z_RIDGE_WING),
+            (X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING),
+            (-OV, WY2_3D + OV, Z_OV),
+            (-WEST_D - OV, WY2_3D + OV, Z_OV),
+        ]
+        far_pts = north_slope if view == "sv" else south_slope
+        near_pts = south_slope if view == "sv" else north_slope
+        sc.add_poly(far_pts, "#1e293b", stroke="#0f172a", sw=1.8, layer=l_far)
+        # White gable triangle (X = -300) + crisp white eaves soffit bands
+        sc.add_poly([(-WEST_D, WY1_3D, Z_EAVES), (-WEST_D, WY2_3D, Z_EAVES), (-WEST_D, WMID_3D, Z_RIDGE_WING)],
+                    "#ffffff", stroke="#1e293b", sw=1.8, layer=l_gable)
+        # Near roof slope on top (layer 9) + crisp ridge & valley flashing highlight lines!
+        sc.add_poly(near_pts, "#1e293b", stroke="#0f172a", sw=1.9, layer=l_near)
+        sc.add_line((-WEST_D - OV, WMID_3D, Z_RIDGE_WING), (X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING),
+                    stroke="#475569", sw=2.0, layer=l_near, depth_bias=-8.0)
+        v_end = (-OV, WY1_3D - OV, Z_OV) if view == "sv" else (-OV, WY2_3D + OV, Z_OV)
+        sc.add_line((X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING), v_end,
+                    stroke="#64748b", sw=1.8, layer=l_near, depth_bias=-8.0)
+    else:
+        # From East views, west cross-gable stays cleanly on layer=1 behind main house
+        sc.add_poly([(-WEST_D - OV, WMID_3D, Z_RIDGE_WING), (X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING),
+                     (-OV, WY1_3D - OV, Z_OV), (-WEST_D - OV, WY1_3D - OV, Z_OV)], "#1e293b", stroke="#0f172a", sw=1.6, layer=1)
+        sc.add_poly([(-WEST_D - OV, WMID_3D, Z_RIDGE_WING), (X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING),
+                     (-OV, WY2_3D + OV, Z_OV), (-WEST_D - OV, WY2_3D + OV, Z_OV)], "#1e293b", stroke="#0f172a", sw=1.6, layer=1)
 
 
 def add_main_roof(sc: Scene3D, view: str):
@@ -364,34 +450,35 @@ def add_main_roof(sc: Scene3D, view: str):
 
 
 def build_view(view: str, W=1400, H=900):
+    # Zoomed-out cameras (~30 % wider) so ALL slate terraces, paths, and exterior stairs fit completely in frame!
     configs = {
         "sv": {
-            "pos": (-2060.0, -1620.0, 800.0),
-            "target": (240.0, 480.0, 380.0),
+            "pos": (-2620.0, -2140.0, 960.0),
+            "target": (240.0, 420.0, 310.0),
             "sun": (-0.72, -0.50, 0.48),
-            "title": "SØRVEST (SV) — Overbygd 12,2 m² Vest-veranda + 9,0 m² Syd-veranda + Skiferterrasse",
+            "title": "SØRVEST (SV) — Overbygd 12,2 m² Vest-veranda + 9,0 m² Syd-veranda + 4,0 m Skiferterrasse",
         },
         "nv": {
-            "pos": (-2020.0, 2820.0, 800.0),
-            "target": (240.0, 680.0, 380.0),
+            "pos": (-2580.0, 3380.0, 960.0),
+            "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — Inngangstak + Verandadør NV → Skiferplatting + 32,7° Vestgavl",
+            "title": "NORDVEST (NV) — Inngangstak + Trinnfri sti + Verandadør NV → Skiferplatting + 32,7° Vestgavl",
         },
         "no": {
-            "pos": (2620.0, 2840.0, 780.0),
-            "target": (420.0, 650.0, 385.0),
+            "pos": (3240.0, 3420.0, 940.0),
+            "target": (420.0, 700.0, 315.0),
             "sun": (0.72, 0.46, 0.52),
-            "title": "NORDØST (NØ) — 4 matchende østvinduer + Utv. kjellertrapp Ø→V + Inngangstak",
+            "title": "NORDØST (NØ) — 4 matchende østvinduer + Utv. kjellertrapp Ø→V + Overbygd inngang",
         },
         "so": {
-            "pos": (2640.0, -1720.0, 800.0),
-            "target": (380.0, 500.0, 380.0),
+            "pos": (3260.0, -2260.0, 960.0),
+            "target": (360.0, 420.0, 310.0),
             "sun": (0.58, -0.62, 0.53),
-            "title": "SØRØST (SØ) — 100 % symmetrisk sørgavl + 4 matchende østvinduer + Skiferterrasse",
+            "title": "SØRØST (SØ) — 100 % symmetrisk sørgavl + 4 matchende østvinduer + 4,0 m Skiferterrasse",
         },
     }
     cfg = configs[view]
-    cam = Camera3D(pos=cfg["pos"], target=cfg["target"], fov_deg=35.0, cx=W / 2.0, cy=H * 0.58, width=W)
+    cam = Camera3D(pos=cfg["pos"], target=cfg["target"], fov_deg=36.0, cx=W / 2.0, cy=H * 0.54, width=W)
     sc = Scene3D(cam)
     sc.sun = cfg["sun"]
 
@@ -399,7 +486,7 @@ def build_view(view: str, W=1400, H=900):
     add_main_house_shell(sc, view)
     add_main_roof(sc, view)
     add_west_wing_and_veranda(sc, view)
-    add_chimney(sc, layer=8 if view in ("sv", "nv") else 1)
+    add_chimney(sc, view, layer=10 if view in ("sv", "nv") else 1)
 
     return sc.render(), cfg["title"]
 
