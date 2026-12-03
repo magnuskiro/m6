@@ -179,31 +179,43 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(801, tl + 149, "Benk", size=9.5, weight="700", fill="#475569")
     pb.text(761, tl + 195, "Grill / Utekjøkken", size=11, weight="800", fill="#334155")
 
-    # Overbygd inngang / KUN TAK OVER INNGANGSDØR (2,30 × 1,90 m, 0 m nord-tilbygg!)
-    px1, px2, py1 = 244, 474, -190
+    # SAMLET 1-ETG NORD-OVERBYGG (2,10 m nord, X=244..866 = 6,22 m bredt under 32,7° parallelt saltak — mal: render_4hjorner_nordost.jpg!)
+    # 1) Vest (X=244..474 = 2,30 × 2,10 m): Åpen overbygd inngangsportal (inngangsdør beholdes på eksist. nordvegg Y=0!)
+    px1, px2, py1 = 244, 474, -210
     pb.rect(px1, py1, px2 - px1, -py1, fill="#f1f5f9", stroke="#334155", sw=2.2)
-    pb.rect(px1 + 6, py1 + 6, px2 - px1 - 12, -py1 - 12, fill="none", stroke="#0284c7", sw=1.4, dash="6,4")
-    pb.rect(px1 + 8, py1 + 8, 14, 14, fill="#ffffff", stroke="#0f172a", sw=1.8)
-    pb.rect(px2 - 22, py1 + 8, 14, 14, fill="#ffffff", stroke="#0f172a", sw=1.8)
-    draw_circle(pb, (px1 + px2) / 2, py1 / 2 - 14, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text((px1 + px2) / 2, py1 - 58, "Kun tak over inngangsdør (2,30 × 1,90 m + 0,5 m utstikk)", size=11, weight="800", fill="#0369a1")
-    pb.text((px1 + px2) / 2, py1 / 2 - 10, "Ø 1,50 m", size=10, weight="700", fill="#0284c7")
+    pb.rect(px1 + 8, py1 + 8, 16, 16, fill="#ffffff", stroke="#0f172a", sw=1.8)
+    draw_circle(pb, (px1 + px2) / 2, py1 / 2 - 6, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text((px1 + px2) / 2, py1 - 14, "Overbygd portal 2,30 × 2,10 m", size=10.5, weight="800", fill="#0369a1")
+    pb.text((px1 + px2) / 2, py1 / 2 - 2, "Ø 1,50 m", size=10, weight="700", fill="#0284c7")
 
-    # Belagt trinnfri sti vestover
-    pb.rect(-340, -150, px1 + 340, 100, fill="#e0f2fe", stroke="#0284c7", sw=1.5, dash="6,4", opacity=0.80)
-    pb.rect(-235, -225, 110, 75, fill="#e0f2fe", stroke="#0284c7", sw=1.5, dash="6,4", opacity=0.80)
-    pb.text(-70, -104, "Belagt trinnfri sti vestover", size=10.5, weight="800", fill="#0369a1")
-    pb.text(-70, -88, "(følger naturlig terreng V→Ø)", size=9.5, weight="600", fill="#0284c7")
-    pb.text(-180, -234, "↑ Nordover til innkjøring", size=9.5, weight="700", fill="#0369a1")
+    # Belagt trinnfri sti vestover langs innkjøring
+    pb.rect(-340, -170, px1 + 340, 105, fill="#e0f2fe", stroke="#0284c7", sw=1.5, dash="6,4", opacity=0.80)
+    pb.text(-70, -122, "Belagt trinnfri sti vestover", size=10.5, weight="800", fill="#0369a1")
+    pb.text(-70, -106, "(følger naturlig terreng V→Ø)", size=9.5, weight="600", fill="#0284c7")
     pb.text(-286, -32, "← Trollheggveien (post/søppel)", size=9.5, weight="700", fill="#0369a1")
 
-    # ÅPEN UTVENDIG KJELLERTRAPP langs nordveggen: går ned fra ØST mot VEST -> repos under hovedinngangen!
-    pb.rect(px2, -112, 866 - px2, 112, fill="#f8fafc", stroke="#475569", sw=1.8)
-    pb.basement_stairs_h(px2 + 86, -106, 286, 100)
-    pb.text(px2 + 42, -62, "Repos", size=9.2, weight="700", fill="#64748b")
-    pb.text(px2 + 42, -48, "under", size=9.2, weight="700", fill="#64748b")
-    pb.text(px2 + 42, -34, "inng.", size=9.2, weight="700", fill="#64748b")
-    pb.text((px2 + 866) / 2, -126, "Åpen utv. kjellertrapp (Ø→V ned mot repos under inngang)", size=10.8, weight="800", fill="#334155")
+    # 2) Øst (X=474..866 = 3,92 × 2,10 m): INNEBYGD KJELLERNEDGANG (Alt 1 Ø→V) + UTEBOD / SPORTSBOD (~3,4 m²)!
+    ann_t = 18
+    pb.rect(px2, py1, 866 - px2, -py1, fill="#334155", stroke="#0f172a", sw=2.6)
+    pb.rect(px2 + ann_t, py1 + ann_t, 866 - px2 - 2 * ann_t, -py1 - ann_t, fill="#f8fafc", stroke="#334155", sw=1.6)
+    # Utebod / Sportsbod zone (north strip, Y=-192..-100 -> ~3,4 m²)
+    pb.rect(px2 + ann_t, py1 + ann_t, 866 - px2 - 2 * ann_t, 92, fill="#fefce8", opacity=0.82)
+    pb.line(px2 + ann_t, -100, 764, -100, stroke="#475569", sw=2.4)  # Rekkverk/skille mot kjellertrapp
+    pb.text(628, -148, "Utebod / Sportsbod (~3,4 m²)", size=10.5, weight="800", fill="#854d0e")
+    # Innebygd kjellertrapp (Ø→V ned mot repos under hovedinngangen — nøyaktig som Alt 1!)
+    pb.basement_stairs_h(546, -98, 218, 94)
+    pb.text(518, -62, "Repos", size=8.6, weight="700", fill="#64748b")
+    pb.text(518, -48, "kjeller", size=8.6, weight="700", fill="#64748b")
+    pb.text(806, -54, "Repos", size=8.8, weight="700", fill="#475569")
+    pb.text(655, -22, "Innebygd kjellertrapp (Ø→V)", size=9.2, weight="800", fill="#334155")
+    # 100/210 kjeller-/boddør på østveggen (X=866, Y=-170..-70 — som Alt 1 & render_4hjorner_nordost.jpg!)
+    pb.door(866 - ann_t / 2, -70, 100, "v_up_right", wall_t=ann_t)
+    pb.text(918, -118, "Kjeller / Bod", size=9.6, weight="800", fill="#334155")
+    pb.text(918, -104, "(100/210)", size=8.8, weight="600", fill="#64748b")
+    # To kors-sprosse nordvinduer i bod/trappehus (matcher render_4hjorner_nordost.jpg!)
+    pb.window_h(536, 660, py1 + ann_t / 2, ann_t)
+    pb.window_h(740, 802, py1 + ann_t / 2, ann_t)
+    pb.text(670, py1 - 14, "Innebygd kjeller + Utebod (3,92 × 2,10 m)", size=10.5, weight="800", fill="#ea580c")
 
     # =========================================================================
     # 2. OUTER SHELL (11,66 × 8,66 m + 4,07 × 2,80 m 1F WEST WING REUSING BOTH EX. WALLS Y=415 & Y=822!)
@@ -337,7 +349,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     # 6. WINDOWS (4 MATCHING EAST WINDOWS 100 % ALIGNED BETWEEN 1. ETG & 2. ETG!)
     # =========================================================================
-    pb.window_h(508, 562, wo / 2, wo)           # WC nordvindu (smalt 54 cm)
+    # (WC ligger bak innebygd kjellernedgang -> mekanisk avtrekk som i Alt 1, ingen nordvindu!)
     pb.window_v(wo / 2, 100, 220, wo)           # Trapp vest
     pb.window_v(wo / 2, 308, 363, wo)           # Garderobe / Vask vest (smalt 55 cm — rett under 2.etg Bod/Vask!)
     pb.window_v(-wd + wo / 2, 448, 530, wo)     # Stue vest nord
@@ -540,9 +552,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(192, wy_mid - 8, "Tverrfløy-møne 32,7°", size=9.0, weight="800", fill="#0369a1")
     pb.text(145, 676, "Grad-/kilrenne (+33 cm klar av pipe!)", size=9.2, weight="800", fill="#0369a1")
     pb.text(752, tl + ov + 24, "Blå stiplet = tak 32,7° inkl. 0,60 m utstikk", size=9.8, weight="800", fill="#0369a1")
-    # 4) Porch roof over entrance door incl. 0,50 m overhang (X=194..524, Y=-240..0) — small gable ridge at X=359
-    pb.rect(px1 - 50, py1 - 50, (px2 - px1) + 100, -py1 + 50, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
-    pb.line((px1 + px2) / 2, py1 - 50, (px1 + px2) / 2, 0, stroke="#0284c7", sw=1.8, dash="10,5", opacity=0.82)
+    # 4) Unified 32,7° parallel saltak over 1-etg nord-overbygg (X=244..866, Y=-210..0 + 0,40 m utstikk -> X=204..906, Y=-250..0, møne X=555!)
+    pb.rect(px1 - 40, py1 - 40, (866 - px1) + 80, -py1 + 40, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
+    pb.line((px1 + 866) / 2, py1 - 40, (px1 + 866) / 2, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
+    pb.text((px1 + 866) / 2, py1 - 48, "32,7° parallelt saltak (møne X=5,55)", size=9.4, weight="800", fill="#0369a1")
 
     # =========================================================================
     # 9. ROOM LABELS
@@ -565,8 +578,9 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     # 10. DIMENSIONS
     # =========================================================================
-    pb.dim_h(0, 866, -312, "8,66 m (0 m nord-tilbygg • kun tak over inngang!)", bold=True)
-    pb.dim_h(-wd, 0, -312, "3,00 m vest (+20 cm)", color="#059669", bold=True)
+    pb.dim_h(0, 866, -326, "8,66 m (samlet 6,22 × 2,10 m nord-overbygg: 2,30 m portal + 3,92 m kjeller/bod)", bold=True)
+    pb.dim_h(-wd, 0, -326, "3,00 m vest (+20 cm)", color="#059669", bold=True)
+    pb.dim_v(960, -210, 0, "2,10 m nord", color="#ea580c", bold=True, text_offset=24)
     pb.dim_v(-wd - 75, 0, wy1, "4,15 m (NV-skifer)", color="#059669", bold=True)
     pb.dim_v(-wd - 75, wy1, wy2, "4,07 m (eksist. nord+sør mur!)", color="#0f172a", bold=True)
     pb.dim_v(-wd - 75, wy2, tl, "3,44 m (SV-skifer)", color="#059669", bold=True)
@@ -679,7 +693,7 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.path(f"M {px_w - 62:.1f} {py_w2:.1f} A 62 62 0 0 1 {px_w:.1f} {py_w2 - 62:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
     pb.double_terrace_door_h(rx, tl - wo / 2, 150, wall_t=wo, swing_down=False)
 
-    pb.window_h(295, 405, wo / 2, wo)
+    pb.window_h(275, 385, wo / 2, wo)           # Hall/Repos nord (flyttet 20 cm vest -> 15 cm klar over 32,7° nord-overbygg!)
     pb.window_v(wo / 2, 100, 220, wo)
     pb.window_v(wo / 2, 308, 363, wo)
     pb.window_v(wo / 2, 795, 915, wo)
@@ -769,6 +783,12 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.line(-wd - ov, wy_mid, half_w, wy_mid, stroke="#0284c7", sw=2.3, dash="12,6", opacity=0.88)
     pb.line(-ov, wy1 - ov, half_w, wy_mid, stroke="#0284c7", sw=2.1, dash="8,5", opacity=0.88)
     pb.line(-ov, wy2 + ov, half_w, wy_mid, stroke="#0284c7", sw=2.1, dash="8,5", opacity=0.88)
+    # Unified 1-etg north overbygg roof (32,7° parallel saltak: X=204..906, Y=-250..0, ridge X=555)
+    pb.rect(244, -210, 866 - 244, 210, fill="#f1f5f9", stroke="#94a3b8", sw=1.4, dash="6,4", opacity=0.55)
+    pb.rect(204, -250, (866 - 244) + 80, 250, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
+    pb.line(555, -250, 555, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
+    pb.text(555, -162, "32,7° saltak over 1-etg nord-overbygg", size=10.5, weight="800", fill="#0369a1")
+    pb.text(555, -145, "(2,30 m portal + 3,92 m innebygd kjeller/utebod)", size=9.2, weight="600", fill="#475569")
     pb.text(786, tl + ov + 20, "Blå stiplet = tak 32,7° inkl. 0,60 m utstikk", size=9.8, weight="800", fill="#0369a1")
 
     pb.room_label(94, 134, "Trapp", "4,8 m²")
@@ -782,10 +802,10 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.text(204, 868, "TV-STUE / SOFA ~18,4 m²", size=16, weight="800", fill="#059669")
     pb.text(204, 886, "(TV på romdeler/pipe • fri akse til sentrert dør)", size=10, weight="600", fill="#047857")
 
-    pb.dim_h(0, 866, -158, "8,66 m (100 % rett hovedkropp i 2. etg!)", bold=True)
-    pb.dim_h(0, rx, -110, "4,33 m (vest — 3 980 mm innv.)", color="#047857", bold=True)
-    pb.dim_h(rx, 866, -110, "4,33 m (øst — 4 110 mm / 3 855 mm)", color="#047857", bold=True)
-    pb.dim_h(-wd, 0, -158, "3,00 m vest-veranda", color="#059669", bold=True)
+    pb.dim_h(0, 866, -326, "8,66 m (100 % rett hovedkropp i 2. etg!)", bold=True)
+    pb.dim_h(0, rx, -280, "4,33 m (vest — 3 980 mm innv.)", color="#047857", bold=True)
+    pb.dim_h(rx, 866, -280, "4,33 m (øst — 4 110 mm / 3 855 mm)", color="#047857", bold=True)
+    pb.dim_h(-wd, 0, -326, "3,00 m vest-veranda", color="#059669", bold=True)
     pb.dim_h(sv_x, sv_x + sv_w, tl + sv_d + 55, "3,90 m (9,0 m² syd-veranda — sentrert)", color="#059669", bold=True)
     pb.dim_v(-wd - 95, 0, wy1, "4,15 m", color="#059669", bold=True)
     pb.dim_v(-wd - 95, wy1, wy2, "4,07 m (følger 1.etg!)", color="#0f172a", bold=True)
@@ -839,8 +859,8 @@ def write_floor1_only():
 
 
 def write_floor2_only():
-    W, H = 1920, 2140
-    pb2 = PlanBuilder(ox=530, oy=385)
+    W, H = 1920, 2320
+    pb2 = PlanBuilder(ox=530, oy=555)
     draw_konsolidering_floor2(pb2)
 
     svg = [

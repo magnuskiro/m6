@@ -44,12 +44,14 @@ Z_RIDGE_WING = Z_EAVES + 203.5 * T_MAIN            # 740,6 cm
 X_VALLEY_TOP = 203.5                               # Exact 45° valley meeting main slope (+33 cm clear chimney!)
 Z_OV = Z_EAVES - OV * T_MAIN                       # 571,5 cm
 
-# Entrance porch roof (north): X=244..474, Y_3d=1166..1356 (+50 cm overhang)
-PX1, PX2 = 244.0, 474.0
-PM_X = (PX1 + PX2) / 2.0                           # 359,0
-PY_N = L_MAIN + 190.0                              # 1356,0
-PZ_EAVES = 295.0
-PZ_RIDGE = PZ_EAVES + 115.0 * T_MAIN               # 368,8 cm
+# Unified 1-story north overbygg (X=244..866 = 6,22 m wide × 2,10 m deep, 32,7° parallel saltak, +40 cm overhang!)
+PX1, PX2 = 244.0, 474.0                            # Open covered portal (2,30 m) | Enclosed Kjellernedgang + Utebod (474..866 = 3,92 m)
+NM_X = (PX1 + W_MAIN) / 2.0                        # 555,0 (exact center of 6,22 m unified north overbygg!)
+PY_N = L_MAIN + 210.0                              # 1376,0 (2,10 m north of main house!)
+NZ_EAVES = 278.0
+NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_MAIN  # 477,7 cm (clears 2F Hall window by 15 cm!)
+N_OV = 40.0
+NZ_OV = NZ_EAVES - N_OV * T_MAIN                   # 252,3 cm
 
 # Exact 4 matched east windows (Y_3d = 1166 - Y_plan)
 EAST_WINS_3D = [
@@ -58,6 +60,26 @@ EAST_WINS_3D = [
     (641.0, 741.0),   # Sov #1 / Bad 2.etg
     (918.0, 1018.0),  # Bad 1.etg / Hovedsov
 ]
+
+
+def add_east_door(sc: Scene3D, x_wall, y1, y2, z1, z2, layer=5):
+    """Clean 100/210 white paneled Kjeller/Bod external door with 6-pane upper glass on east wall (mal: render_4hjorner_nordost.jpg)."""
+    xo = x_wall + 1.5
+    sc.add_poly([(xo, y1 - 6, z1 - 2), (xo, y2 + 6, z1 - 2), (xo, y2 + 6, z2 + 7), (xo, y1 - 6, z2 + 7)],
+                "#ffffff", stroke="#334155", sw=1.1, layer=layer)
+    sc.add_poly([(xo + 0.6, y1, z1), (xo + 0.6, y2, z1), (xo + 0.6, y2, z2), (xo + 0.6, y1, z2)],
+                "#f8fafc", stroke="#1e293b", sw=1.3, layer=layer, depth_bias=-3.0)
+    # 6-pane upper glass window
+    gy1, gy2 = y1 + 16, y2 - 16
+    gz1, gz2 = z2 - 96, z2 - 16
+    sc.add_poly([(xo + 1.0, gy1, gz1), (xo + 1.0, gy2, gz1), (xo + 1.0, gy2, gz2), (xo + 1.0, gy1, gz2)],
+                "#64748b", stroke="#1e293b", sw=1.0, layer=layer, depth_bias=-5.0)
+    ym = (gy1 + gy2) / 2.0
+    sc.add_line((xo + 1.2, ym, gz1), (xo + 1.2, ym, gz2), stroke="#ffffff", sw=1.7, layer=layer, depth_bias=-6.0)
+    sc.add_line((xo + 1.2, gy1, gz1 + (gz2 - gz1) * 0.34), (xo + 1.2, gy2, gz1 + (gz2 - gz1) * 0.34), stroke="#ffffff", sw=1.5, layer=layer, depth_bias=-6.0)
+    sc.add_line((xo + 1.2, gy1, gz1 + (gz2 - gz1) * 0.67), (xo + 1.2, gy2, gz1 + (gz2 - gz1) * 0.67), stroke="#ffffff", sw=1.5, layer=layer, depth_bias=-6.0)
+    # Handle
+    sc.add_line((xo + 1.4, y2 - 10, z1 + 98), (xo + 1.4, y2 - 10, z1 + 110), stroke="#334155", sw=2.0, layer=layer, depth_bias=-7.0)
 
 
 def add_kors_east(sc: Scene3D, x_wall, y1, y2, z1, z2, single=False, layer=4):
@@ -285,51 +307,88 @@ def add_main_house_shell(sc: Scene3D, view: str):
         # Centered 9,0 m² South Veranda (3,90 × 2,30 m, white picket railing + 2 columns!)
         sc.add_south_balcony(238.0, 628.0, depth=230.0, z_floor=320.0, layer=5, columns=True, rail_style="picket_white")
 
-    # NORTH GABLE (Y=1166, X=0..866)
+    # NORTH GABLE (Y=1166, X=0..866) + UNIFIED 1-STORY NORTH OVERBYGG (6,22 × 2,10 m — mal: render_4hjorner_nordost.jpg!)
     if view in ("nv", "no"):
         sc.add_poly([(0, L_MAIN, 0), (W_MAIN, L_MAIN, 0), (W_MAIN, L_MAIN, 40), (0, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.3, layer=2)
         sc.add_poly([(0, L_MAIN, 40), (W_MAIN, L_MAIN, 40), (W_MAIN, L_MAIN, Z_EAVES), (RIDGE_X, L_MAIN, Z_RIDGE_MAIN), (0, L_MAIN, Z_EAVES)],
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((0, L_MAIN + 0.5, sz), (W_MAIN, L_MAIN + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
-        # Clean unified Norwegian main entrance door + sidelight (288..432) + WC window (508..562) + 2F Hall + Loft!
+        # Main entrance door + sidefelt kept on main north wall (288..432) + 2F Hall (shifted 20 cm west: 275..385 -> 15 cm clear of annex roof!) + Loft!
         add_entry_door_north(sc, L_MAIN, 288.0, 388.0, 432.0, 42.0, 250.0, layer=3)
-        add_kors_north(sc, L_MAIN, 508, 562, 103, 248, single=True, layer=3)
-        add_kors_north(sc, L_MAIN, 295, 405, 383, 528, single=False, layer=3)
+        add_kors_north(sc, L_MAIN, 275, 385, 383, 528, single=False, layer=3)
         add_kors_north(sc, L_MAIN, 375, 491, 655, 770, single=False, layer=3)
 
-        # Open exterior basement stair (Ø→V: X=474..866, Y=1166..1278) w/ crisp concrete retaining wall & descending steps!
-        sc.add_poly([(PX2, L_MAIN, 0), (W_MAIN, L_MAIN, 0), (W_MAIN, L_MAIN + 112, 0), (PX2, L_MAIN + 112, 0)],
-                    "#94a3b8", stroke="#334155", sw=1.3, layer=2, auto_shade=False)
-        sc.add_poly([(PX2, L_MAIN + 112, 0), (W_MAIN, L_MAIN + 112, 0), (W_MAIN, L_MAIN + 112, 24), (PX2, L_MAIN + 112, 24)],
-                    "#cbd5e1", stroke="#475569", sw=1.1, layer=2)
-        sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, L_MAIN + 112, 0), (W_MAIN, L_MAIN + 112, 24), (W_MAIN, L_MAIN, 24)],
-                    "#cbd5e1", stroke="#475569", sw=1.1, layer=2)
-        for sx in range(int(PX2) + 86, int(W_MAIN) - 10, 28):
-            sc.add_line((sx, L_MAIN + 4, 4), (sx, L_MAIN + 108, 4), stroke="#334155", sw=1.2, layer=2)
-        add_picket_segment(sc, (PX2, L_MAIN + 112), (W_MAIN, L_MAIN + 112), z_floor=24.0, h=86.0, step=22.0, layer=5)
-        add_picket_segment(sc, (W_MAIN, L_MAIN), (W_MAIN, L_MAIN + 112), z_floor=24.0, h=86.0, step=22.0, layer=5)
-
-        # Covered entrance porch roof ONLY (2,30 × 1,90 m + 0,50 m overhang, 2 white columns + crisp white fascia!)
+        # 1) Open covered entrance portal floor (X=244..474, Y=1166..1376) + crisp corner column + short SW white picket rail
         sc.add_poly([(PX1, L_MAIN, 22), (PX2, L_MAIN, 22), (PX2, PY_N, 22), (PX1, PY_N, 22)],
-                    "#94a3b8", stroke="#334155", sw=1.3, layer=2)
-        sc.add_poly([(PX1, PY_N, 0), (PX2, PY_N, 0), (PX2, PY_N, 22), (PX1, PY_N, 22)], "#64748b", stroke="#334155", sw=1.1, layer=2)
-        sc.add_poly([(PX1, L_MAIN, 0), (PX1, PY_N, 0), (PX1, PY_N, 22), (PX1, L_MAIN, 22)], "#64748b", stroke="#334155", sw=1.1, layer=2)
-        add_column(sc, PX1 + 10, PY_N - 10, 22, PZ_EAVES - 14, w=15.0, layer=5)
-        add_column(sc, PX2 - 10, PY_N - 10, 22, PZ_EAVES - 14, w=15.0, layer=5)
-        # Clean white eaves header beam around porch
-        sc.add_poly([(PX1, PY_N, PZ_EAVES - 14), (PX2, PY_N, PZ_EAVES - 14), (PX2, PY_N, PZ_EAVES), (PX1, PY_N, PZ_EAVES)],
+                    "#94a3b8", stroke="#334155", sw=1.3, layer=3)
+        sc.add_poly([(PX1, PY_N, 0), (PX2, PY_N, 0), (PX2, PY_N, 22), (PX1, PY_N, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3)
+        sc.add_poly([(PX1, L_MAIN, 0), (PX1, PY_N, 0), (PX1, PY_N, 22), (PX1, L_MAIN, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3)
+        add_column(sc, PX1 + 10, PY_N - 10, 22, NZ_EAVES - 14, w=16.0, layer=5)
+        # Portal eaves header beam (X=244..474 at Y=1376) + west beam (Y=1166..1376 at X=244)
+        sc.add_poly([(PX1, PY_N, NZ_EAVES - 14), (PX2, PY_N, NZ_EAVES - 14), (PX2, PY_N, NZ_EAVES), (PX1, PY_N, NZ_EAVES)],
                     "#ffffff", stroke="#1e293b", sw=1.3, layer=5)
-        # Porch 32,7° gable triangle (layer 6) + far/near roof slopes properly ordered (layers 6 & 7)!
-        pz_ov = PZ_EAVES - 50.0 * T_MAIN
-        far_porch = 6 if view == "nv" else 7
-        near_porch = 7 if view == "nv" else 6
-        sc.add_poly([(PM_X, L_MAIN, PZ_RIDGE), (PM_X, PY_N + 50, PZ_RIDGE), (PX2 + 50, PY_N + 50, pz_ov), (PX2 + 50, L_MAIN, pz_ov)],
-                    "#1e293b", stroke="#0f172a", sw=1.7, layer=far_porch)
-        sc.add_poly([(PX1, PY_N, PZ_EAVES), (PX2, PY_N, PZ_EAVES), (PM_X, PY_N, PZ_RIDGE)],
-                    "#ffffff", stroke="#1e293b", sw=1.6, layer=6, depth_bias=-8.0)
-        sc.add_poly([(PM_X, L_MAIN, PZ_RIDGE), (PM_X, PY_N + 50, PZ_RIDGE), (PX1 - 50, PY_N + 50, pz_ov), (PX1 - 50, L_MAIN, pz_ov)],
-                    "#1e293b", stroke="#0f172a", sw=1.7, layer=near_porch)
+        sc.add_poly([(PX1, L_MAIN, NZ_EAVES - 14), (PX1, PY_N, NZ_EAVES - 14), (PX1, PY_N, NZ_EAVES), (PX1, L_MAIN, NZ_EAVES)],
+                    "#f8fafc", stroke="#1e293b", sw=1.2, layer=5)
+
+        # 2) Enclosed Innebygd kjellernedgang + Utebod (X=474..866, Y=1166..1376, Z=0..278)
+        # West divider wall (X=474, Y=1166..1376) — visible from NV!
+        if view == "nv":
+            sc.add_poly([(PX2, L_MAIN, 0), (PX2, PY_N, 0), (PX2, PY_N, 40), (PX2, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.2, layer=4)
+            sc.add_poly([(PX2, L_MAIN, 40), (PX2, PY_N, 40), (PX2, PY_N, NZ_EAVES), (PX2, L_MAIN, NZ_EAVES)],
+                        "#f8fafc", stroke="#1e293b", sw=1.6, layer=4)
+            sc.add_siding_west(PX2, L_MAIN, PY_N, 40, NZ_EAVES, step=28, layer=4)
+        # East wall flush with main east facade (X=866, Y=1166..1376) + 100/210 Kjeller/Bod door + entry step — visible from NØ!
+        if view == "no":
+            sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.3, layer=4)
+            sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)],
+                        "#f8fafc", stroke="#1e293b", sw=1.8, layer=4)
+            for sz in range(68, int(NZ_EAVES) - 6, 28):
+                sc.add_line((W_MAIN + 0.4, L_MAIN, sz), (W_MAIN + 0.4, PY_N, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
+            add_east_door(sc, W_MAIN, L_MAIN + 70, L_MAIN + 170, 42.0, 248.0, layer=5)
+            # Crisp concrete entry step at east Kjeller/Bod door
+            sc.add_poly([(W_MAIN, L_MAIN + 58, 22), (W_MAIN + 54, L_MAIN + 58, 22), (W_MAIN + 54, L_MAIN + 182, 22), (W_MAIN, L_MAIN + 182, 22)],
+                        "#cbd5e1", stroke="#475569", sw=1.2, layer=4)
+            sc.add_poly([(W_MAIN + 54, L_MAIN + 58, 0), (W_MAIN + 54, L_MAIN + 182, 0), (W_MAIN + 54, L_MAIN + 182, 22), (W_MAIN + 54, L_MAIN + 58, 22)],
+                        "#94a3b8", stroke="#475569", sw=1.1, layer=4)
+            sc.add_poly([(W_MAIN, L_MAIN + 182, 0), (W_MAIN + 54, L_MAIN + 182, 0), (W_MAIN + 54, L_MAIN + 182, 22), (W_MAIN, L_MAIN + 182, 22)],
+                        "#94a3b8", stroke="#475569", sw=1.1, layer=4)
+        # North wall of enclosed Kjellernedgang + Utebod (Y=1376, X=474..866) + double & single kors-sprosse windows!
+        sc.add_poly([(PX2, PY_N, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (PX2, PY_N, 40)], "#64748b", stroke="#334155", sw=1.3, layer=4)
+        sc.add_poly([(PX2, PY_N, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (PX2, PY_N, NZ_EAVES)],
+                    "#ffffff", stroke="#1e293b", sw=1.8, layer=4)
+        for sz in range(68, int(NZ_EAVES) - 6, 28):
+            sc.add_line((PX2, PY_N + 0.5, sz), (W_MAIN, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
+        add_kors_north(sc, PY_N, 536, 660, 102, 236, single=False, layer=5)
+        add_kors_north(sc, PY_N, 740, 802, 102, 236, single=True, layer=5)
+
+        # 3) Unified 32,7° parallel gable roof over FULL 6,22 × 2,10 m north overbygg (+40 cm overhang, proper painter's order!)
+        east_ann_slope = [
+            (NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE),
+            (W_MAIN + N_OV, PY_N + N_OV, NZ_OV), (W_MAIN + N_OV, L_MAIN, NZ_OV),
+        ]
+        west_ann_slope = [
+            (NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE),
+            (PX1 - N_OV, PY_N + N_OV, NZ_OV), (PX1 - N_OV, L_MAIN, NZ_OV),
+        ]
+        far_ann = east_ann_slope if view == "nv" else west_ann_slope
+        near_ann = west_ann_slope if view == "nv" else east_ann_slope
+        sc.add_poly(far_ann, "#1e293b", stroke="#0f172a", sw=1.7, layer=6)
+        sc.add_poly([(PX1, PY_N, NZ_EAVES), (W_MAIN, PY_N, NZ_EAVES), (NM_X, PY_N, NZ_RIDGE)],
+                    "#ffffff", stroke="#1e293b", sw=1.8, layer=7)
+        for sz in range(int(NZ_EAVES) + 26, int(NZ_RIDGE) - 10, 26):
+            frac = (sz - NZ_EAVES) / (NZ_RIDGE - NZ_EAVES)
+            hw = ((W_MAIN - PX1) / 2.0) * (1.0 - frac) - 6
+            if hw > 14:
+                sc.add_line((NM_X - hw, PY_N + 0.5, sz), (NM_X + hw, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=7, depth_bias=-2.0, opacity=0.65)
+        sc.add_poly(near_ann, "#1e293b", stroke="#0f172a", sw=1.8, layer=8)
+        sc.add_line((NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), stroke="#475569", sw=1.8, layer=8, depth_bias=-6.0)
+    elif view == "so":
+        # Subtle clean east face of north overbygg peeking behind main east wall on layer=1!
+        sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.1, layer=1)
+        sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)], "#f8fafc", stroke="#1e293b", sw=1.4, layer=1)
+        sc.add_poly([(NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), (W_MAIN + N_OV, PY_N + N_OV, NZ_OV), (W_MAIN + N_OV, L_MAIN, NZ_OV)],
+                    "#1e293b", stroke="#0f172a", sw=1.5, layer=1)
 
 
 def add_west_wing_and_veranda(sc: Scene3D, view: str):
@@ -462,13 +521,13 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — Inngangstak + Trinnfri sti + Verandadør NV → Skiferplatting + 32,7° Vestgavl",
+            "title": "NORDVEST (NV) — Samlet 6,22×2,10 m nord-overbygg + Verandadør NV → Skiferplatting + 32,7° Vestgavl",
         },
         "no": {
             "pos": (3240.0, 3420.0, 940.0),
             "target": (420.0, 700.0, 315.0),
             "sun": (0.72, 0.46, 0.52),
-            "title": "NORDØST (NØ) — 4 matchende østvinduer + Utv. kjellertrapp Ø→V + Overbygd inngang",
+            "title": "NORDØST (NØ) — 4 matchende østvinduer + Innebygd kjellernedgang/Utebod + Overbygd portal",
         },
         "so": {
             "pos": (3260.0, -2260.0, 960.0),
@@ -486,7 +545,10 @@ def build_view(view: str, W=1400, H=900):
     add_main_house_shell(sc, view)
     add_main_roof(sc, view)
     add_west_wing_and_veranda(sc, view)
-    add_chimney(sc, view, layer=10 if view in ("sv", "nv") else 1)
+    # CRITICAL 3D OCCLUSION: In SV, chimney is SOUTH of cross-gable (in front -> layer=10).
+    # In NV, chimney sits BEHIND the cross-gable's north roof slope (layer=9) -> chimney MUST be layer=8 so roof occludes its base cleanly!
+    chim_layer = 10 if view == "sv" else (8 if view == "nv" else 1)
+    add_chimney(sc, view, layer=chim_layer)
 
     return sc.render(), cfg["title"]
 
