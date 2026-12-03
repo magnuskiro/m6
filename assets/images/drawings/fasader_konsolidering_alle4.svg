@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="3160" height="122" fill="#0f172a"/>
 <rect x="0" y="116" width="3160" height="6" fill="#059669"/>
 <text x="58" y="54" font-size="35" font-weight="800" fill="#ffffff">M6 (#50) — FASADETEGNINGER: KONSOLIDERING (ALLE 4 FASADER)</text>
-<text x="58" y="95" font-size="19" font-weight="500" fill="#cbd5e1">11,66 × 8,66 m hovedkropp • Alt 1B: 5,52×2,10 m nord-overbygg (22° saltak, 63,7 % gylne snitt) • 4,07×3,00 m vest-fløy m/ 12,2 m² Vest-veranda • 4 østvinduer 1F=2F • 9,0 m² syd-veranda</text>
+<text x="58" y="95" font-size="19" font-weight="500" fill="#cbd5e1">11,66 × 8,66 m hovedkropp • 5,80×2,10 m nord-overbygg (3,40 m bod + 2,40 m portal • 27° saltak) • 4,07×3,00 m vest-fløy m/ 12,2 m² Vest-veranda • 4 østvinduer 1F=2F • 9,0 m² syd-veranda</text>
 <line x1="1580" y1="145" x2="1580" y2="2025" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>
 <line x1="48" y1="1085" x2="3112" y2="1085" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>
 <rect x="92.8" y="210.6" width="1166.4" height="734.4" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.45"/>
@@ -11,12 +11,13 @@
 <line x1="92.8" y1="945.0" x2="1259.2" y2="945.0" stroke="#15803d" stroke-width="3"/>
 <rect x="128.8" y="736.2" width="11.5" height="193.0" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
 <rect x="128.8" y="929.2" width="151.2" height="15.8" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
-<polygon points="107.2,736.2 280.0,736.2 280.0,655.9 107.2,655.9" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
-<line x1="110.1" y1="672.1" x2="278.6" y2="672.1" stroke="#334155" stroke-width="0.9"/>
-<line x1="110.1" y1="690.8" x2="278.6" y2="690.8" stroke="#334155" stroke-width="0.9"/>
-<line x1="110.1" y1="709.6" x2="278.6" y2="709.6" stroke="#334155" stroke-width="0.9"/>
-<line x1="110.1" y1="728.3" x2="278.6" y2="728.3" stroke="#334155" stroke-width="0.9"/>
-<text x="193.6" y="643.0" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Nord-overbygg (22°)</text>
+<polygon points="107.2,736.2 280.0,736.2 280.0,629.8 107.2,629.8" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
+<line x1="110.1" y1="646.2" x2="278.6" y2="646.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="110.1" y1="664.9" x2="278.6" y2="664.9" stroke="#334155" stroke-width="0.9"/>
+<line x1="110.1" y1="683.6" x2="278.6" y2="683.6" stroke="#334155" stroke-width="0.9"/>
+<line x1="110.1" y1="702.4" x2="278.6" y2="702.4" stroke="#334155" stroke-width="0.9"/>
+<line x1="110.1" y1="721.1" x2="278.6" y2="721.1" stroke="#334155" stroke-width="0.9"/>
+<text x="193.6" y="616.9" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Nord-overbygg (27°)</text>
 <rect x="280.0" y="505.8" width="839.5" height="439.2" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
 <line x1="280.0" y1="523.1" x2="1119.5" y2="523.1" stroke="#e2e8f0" stroke-width="0.9"/>
 <line x1="280.0" y1="540.4" x2="1119.5" y2="540.4" stroke="#e2e8f0" stroke-width="0.9"/>
@@ -283,12 +284,14 @@
 <rect x="2751.6" y="839.9" width="44.6" height="59.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
 <text x="2773.9" y="757.8" font-size="9.8" font-weight="700" fill="#334155" text-anchor="middle">Bod / Kjeller (90/210)</text>
 <rect x="2671.0" y="922.0" width="69.1" height="23.0" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
-<text x="2705.5" y="937.1" font-size="8.0" font-weight="800" fill="#ffffff" text-anchor="middle">4 utetrinn</text>
-<polygon points="2669.5,736.2 2842.3,736.2 2842.3,655.9 2669.5,655.9" fill="#1e293b" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="miter"/>
-<line x1="2671.0" y1="672.1" x2="2839.4" y2="672.1" stroke="#334155" stroke-width="1.0"/>
-<line x1="2671.0" y1="689.4" x2="2839.4" y2="689.4" stroke="#334155" stroke-width="1.0"/>
-<line x1="2671.0" y1="706.7" x2="2839.4" y2="706.7" stroke="#334155" stroke-width="1.0"/>
-<line x1="2671.0" y1="724.0" x2="2839.4" y2="724.0" stroke="#334155" stroke-width="1.0"/>
+<text x="2705.5" y="937.1" font-size="8.0" font-weight="800" fill="#ffffff" text-anchor="middle">3 utetrinn</text>
+<polygon points="2669.5,736.2 2842.3,736.2 2842.3,629.8 2669.5,629.8" fill="#1e293b" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="miter"/>
+<line x1="2671.0" y1="646.2" x2="2839.4" y2="646.2" stroke="#334155" stroke-width="1.0"/>
+<line x1="2671.0" y1="663.5" x2="2839.4" y2="663.5" stroke="#334155" stroke-width="1.0"/>
+<line x1="2671.0" y1="680.8" x2="2839.4" y2="680.8" stroke="#334155" stroke-width="1.0"/>
+<line x1="2671.0" y1="698.0" x2="2839.4" y2="698.0" stroke="#334155" stroke-width="1.0"/>
+<line x1="2671.0" y1="715.3" x2="2839.4" y2="715.3" stroke="#334155" stroke-width="1.0"/>
+<line x1="2671.0" y1="732.6" x2="2839.4" y2="732.6" stroke="#334155" stroke-width="1.0"/>
 <rect x="1830.0" y="505.8" width="839.5" height="439.2" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
 <line x1="1830.0" y1="523.1" x2="2669.5" y2="523.1" stroke="#e2e8f0" stroke-width="0.9"/>
 <line x1="1830.0" y1="540.4" x2="2669.5" y2="540.4" stroke="#e2e8f0" stroke-width="0.9"/>
@@ -709,70 +712,71 @@
 <line x1="2098.6" y1="1349.0" x2="2185.0" y2="1349.0" stroke="#475569" stroke-width="1.1"/>
 <line x1="2141.8" y1="1322.0" x2="2141.8" y2="1401.2" stroke="#ffffff" stroke-width="4.2"/>
 <line x1="2141.8" y1="1322.0" x2="2141.8" y2="1401.2" stroke="#475569" stroke-width="1.1"/>
-<rect x="1778.2" y="1850.5" width="51.8" height="24.5" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
-<text x="1804.1" y="1844.8" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle">4 trinn øst</text>
-<rect x="1830.0" y="1666.2" width="217.4" height="208.8" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
-<line x1="1830.0" y1="1683.5" x2="2047.4" y2="1683.5" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1830.0" y1="1700.8" x2="2047.4" y2="1700.8" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1830.0" y1="1718.0" x2="2047.4" y2="1718.0" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1830.0" y1="1735.3" x2="2047.4" y2="1735.3" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1830.0" y1="1752.6" x2="2047.4" y2="1752.6" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1830.0" y1="1769.9" x2="2047.4" y2="1769.9" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1830.0" y1="1787.2" x2="2047.4" y2="1787.2" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1830.0" y1="1804.4" x2="2047.4" y2="1804.4" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1830.0" y1="1821.7" x2="2047.4" y2="1821.7" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1830.0" y1="1839.0" x2="2047.4" y2="1839.0" stroke="#e2e8f0" stroke-width="0.9"/>
-<rect x="1830.0" y="1846.2" width="217.4" height="28.8" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
-<rect x="1890.5" y="1677.0" width="96.5" height="110.9" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
-<rect x="1887.6" y="1673.4" width="102.2" height="4.3" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
-<rect x="1895.5" y="1682.0" width="86.4" height="100.8" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
-<rect x="1897.0" y="1683.5" width="83.5" height="97.9" fill="#dbeafe" stroke="none" stroke-width="1.5" opacity="0.75"/>
-<line x1="1895.5" y1="1716.3" x2="1981.9" y2="1716.3" stroke="#ffffff" stroke-width="4.2"/>
-<line x1="1895.5" y1="1716.3" x2="1981.9" y2="1716.3" stroke="#475569" stroke-width="1.1"/>
-<line x1="1938.7" y1="1682.0" x2="1938.7" y2="1782.8" stroke="#ffffff" stroke-width="4.2"/>
-<line x1="1938.7" y1="1682.0" x2="1938.7" y2="1782.8" stroke="#475569" stroke-width="1.1"/>
-<text x="1938.7" y="1823.2" font-size="9.8" font-weight="700" fill="#475569" text-anchor="middle">Kjeller + Bod (3,02 m)</text>
-<rect x="2047.4" y="1666.2" width="180.0" height="193.0" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="0.3"/>
-<rect x="2116.6" y="1682.0" width="24.5" height="164.2" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
-<rect x="2120.2" y="1690.7" width="17.3" height="105.1" fill="#dbeafe" stroke="#475569" stroke-width="1.1"/>
-<line x1="2120.2" y1="1726.7" x2="2137.4" y2="1726.7" stroke="#ffffff" stroke-width="2.4"/>
-<line x1="2120.2" y1="1761.2" x2="2137.4" y2="1761.2" stroke="#ffffff" stroke-width="2.4"/>
-<rect x="2136.7" y="1677.7" width="80.6" height="168.5" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
-<rect x="2141.0" y="1682.0" width="72.0" height="164.2" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
-<rect x="2151.1" y="1695.0" width="51.8" height="46.8" fill="#dbeafe" stroke="#475569" stroke-width="1.3"/>
-<rect x="2151.1" y="1754.0" width="51.8" height="59.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
-<rect x="2047.4" y="1666.2" width="11.5" height="193.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
-<rect x="2215.9" y="1666.2" width="11.5" height="193.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
-<rect x="2047.4" y="1666.2" width="180.0" height="10.1" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
-<rect x="2047.4" y="1859.2" width="180.0" height="15.8" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
-<text x="2137.4" y="1674.8" font-size="8.6" font-weight="800" fill="#0369a1" text-anchor="middle">Portal 2,50 m (90 cm vogn-nisje)</text>
-<polygon points="1830.0,1666.2 2028.7,1585.9 2227.4,1666.2" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="miter"/>
-<line x1="1880.0" y1="1648.9" x2="2177.5" y2="1648.9" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1922.7" y1="1631.6" x2="2134.7" y2="1631.6" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="1965.5" y1="1614.4" x2="2091.9" y2="1614.4" stroke="#e2e8f0" stroke-width="0.9"/>
-<line x1="2008.3" y1="1597.1" x2="2049.2" y2="1597.1" stroke="#e2e8f0" stroke-width="0.9"/>
-<polygon points="1815.6,1672.0 2028.7,1576.6 2241.8,1672.0 2235.4,1678.5 2028.7,1588.8 1822.1,1678.5" fill="#1e293b" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="miter"/>
-<text x="2028.7" y="1568.6" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle">22° symmetrisk saltak (5,52 × 2,10 m • møne 4,02 m)</text>
+<rect x="1788.2" y="1852.0" width="41.8" height="23.0" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
+<text x="1809.1" y="1846.2" font-size="7.8" font-weight="800" fill="#047857" text-anchor="middle">3 trinn øst</text>
+<rect x="1830.0" y="1666.2" width="244.8" height="208.8" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+<line x1="1830.0" y1="1683.5" x2="2074.8" y2="1683.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1830.0" y1="1700.8" x2="2074.8" y2="1700.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1830.0" y1="1718.0" x2="2074.8" y2="1718.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1830.0" y1="1735.3" x2="2074.8" y2="1735.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1830.0" y1="1752.6" x2="2074.8" y2="1752.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1830.0" y1="1769.9" x2="2074.8" y2="1769.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1830.0" y1="1787.2" x2="2074.8" y2="1787.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1830.0" y1="1804.4" x2="2074.8" y2="1804.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1830.0" y1="1821.7" x2="2074.8" y2="1821.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1830.0" y1="1839.0" x2="2074.8" y2="1839.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="1830.0" y="1846.2" width="244.8" height="28.8" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="1904.2" y="1677.0" width="96.5" height="110.9" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="1901.3" y="1673.4" width="102.2" height="4.3" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<rect x="1909.2" y="1682.0" width="86.4" height="100.8" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="1910.6" y="1683.5" width="83.5" height="97.9" fill="#dbeafe" stroke="none" stroke-width="1.5" opacity="0.75"/>
+<line x1="1909.2" y1="1716.3" x2="1995.6" y2="1716.3" stroke="#ffffff" stroke-width="4.2"/>
+<line x1="1909.2" y1="1716.3" x2="1995.6" y2="1716.3" stroke="#475569" stroke-width="1.1"/>
+<line x1="1952.4" y1="1682.0" x2="1952.4" y2="1782.8" stroke="#ffffff" stroke-width="4.2"/>
+<line x1="1952.4" y1="1682.0" x2="1952.4" y2="1782.8" stroke="#475569" stroke-width="1.1"/>
+<text x="1952.4" y="1823.2" font-size="9.8" font-weight="700" fill="#475569" text-anchor="middle">Kjeller + Bod (3,40 m)</text>
+<rect x="2074.8" y="1666.2" width="172.8" height="193.0" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="0.3"/>
+<rect x="2113.7" y="1677.7" width="80.6" height="168.5" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<rect x="2118.0" y="1682.0" width="72.0" height="164.2" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="2128.1" y="1695.0" width="51.8" height="46.8" fill="#dbeafe" stroke="#475569" stroke-width="1.3"/>
+<rect x="2128.1" y="1754.0" width="51.8" height="59.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="2191.4" y="1682.0" width="25.9" height="164.2" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+<rect x="2195.0" y="1690.7" width="18.7" height="105.1" fill="#dbeafe" stroke="#475569" stroke-width="1.1"/>
+<line x1="2195.0" y1="1726.7" x2="2213.8" y2="1726.7" stroke="#ffffff" stroke-width="2.4"/>
+<line x1="2195.0" y1="1761.2" x2="2213.8" y2="1761.2" stroke="#ffffff" stroke-width="2.4"/>
+<rect x="2074.8" y="1666.2" width="11.5" height="193.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="2236.1" y="1666.2" width="11.5" height="193.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="2074.8" y="1666.2" width="172.8" height="10.1" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="2074.8" y="1859.2" width="172.8" height="15.8" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+<text x="2161.2" y="1674.8" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">Portal 2,40 m (dør øst • glass vest)</text>
+<polygon points="1830.0,1666.2 2038.8,1559.8 2247.6,1666.2" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="miter"/>
+<line x1="1871.1" y1="1648.9" x2="2206.5" y2="1648.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1905.0" y1="1631.6" x2="2172.6" y2="1631.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1938.9" y1="1614.4" x2="2138.7" y2="1614.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1972.9" y1="1597.1" x2="2104.7" y2="1597.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2006.8" y1="1579.8" x2="2070.8" y2="1579.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<polygon points="1815.6,1673.5 2038.8,1550.5 2262.0,1673.5 2255.5,1680.0 2038.8,1562.7 1822.1,1680.0" fill="#1e293b" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="miter"/>
+<text x="2038.8" y="1542.5" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle">27° underordnet saltak (5,80 × 2,10 m • møne 4,38 m)</text>
 <rect x="2453.5" y="1859.2" width="216.0" height="15.8" fill="#64748b" stroke="#334155" stroke-width="1.4" opacity="0.72"/>
 <text x="2561.5" y="1870.7" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">Skiferplatting NV</text>
-<line x1="1830.0" y1="1925.4" x2="2047.4" y2="1925.4" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1830.0" y1="1925.4" x2="2074.8" y2="1925.4" stroke="#ea580c" stroke-width="1.8"/>
 <line x1="1830.0" y1="1918.2" x2="1830.0" y2="1932.6" stroke="#ea580c" stroke-width="1.8"/>
-<line x1="2047.4" y1="1918.2" x2="2047.4" y2="1932.6" stroke="#ea580c" stroke-width="1.8"/>
-<text x="1938.7" y="1918.2" font-size="14" font-weight="700" fill="#ea580c" text-anchor="middle">3,02 m (Bod+kjeller)</text>
-<line x1="2047.4" y1="1925.4" x2="2227.4" y2="1925.4" stroke="#0369a1" stroke-width="1.8"/>
-<line x1="2047.4" y1="1918.2" x2="2047.4" y2="1932.6" stroke="#0369a1" stroke-width="1.8"/>
-<line x1="2227.4" y1="1918.2" x2="2227.4" y2="1932.6" stroke="#0369a1" stroke-width="1.8"/>
-<text x="2137.4" y="1918.2" font-size="14" font-weight="700" fill="#0369a1" text-anchor="middle">2,50 m (Portal+vogn)</text>
-<line x1="2227.4" y1="1925.4" x2="2453.5" y2="1925.4" stroke="#047857" stroke-width="1.8"/>
-<line x1="2227.4" y1="1918.2" x2="2227.4" y2="1932.6" stroke="#047857" stroke-width="1.8"/>
+<line x1="2074.8" y1="1918.2" x2="2074.8" y2="1932.6" stroke="#ea580c" stroke-width="1.8"/>
+<text x="1952.4" y="1918.2" font-size="14" font-weight="700" fill="#ea580c" text-anchor="middle">3,40 m (Kjeller+bod)</text>
+<line x1="2074.8" y1="1925.4" x2="2247.6" y2="1925.4" stroke="#0369a1" stroke-width="1.8"/>
+<line x1="2074.8" y1="1918.2" x2="2074.8" y2="1932.6" stroke="#0369a1" stroke-width="1.8"/>
+<line x1="2247.6" y1="1918.2" x2="2247.6" y2="1932.6" stroke="#0369a1" stroke-width="1.8"/>
+<text x="2161.2" y="1918.2" font-size="14" font-weight="700" fill="#0369a1" text-anchor="middle">2,40 m (Portal+vogn)</text>
+<line x1="2247.6" y1="1925.4" x2="2453.5" y2="1925.4" stroke="#047857" stroke-width="1.8"/>
+<line x1="2247.6" y1="1918.2" x2="2247.6" y2="1932.6" stroke="#047857" stroke-width="1.8"/>
 <line x1="2453.5" y1="1918.2" x2="2453.5" y2="1932.6" stroke="#047857" stroke-width="1.8"/>
-<text x="2340.5" y="1918.2" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">3,14 m (36 % fri)</text>
+<text x="2350.6" y="1918.2" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">2,86 m (33 % fri)</text>
 <line x1="2453.5" y1="1925.4" x2="2669.5" y2="1925.4" stroke="#059669" stroke-width="1.8"/>
 <line x1="2453.5" y1="1918.2" x2="2453.5" y2="1932.6" stroke="#059669" stroke-width="1.8"/>
 <line x1="2669.5" y1="1918.2" x2="2669.5" y2="1932.6" stroke="#059669" stroke-width="1.8"/>
 <text x="2561.5" y="1918.2" font-size="14" font-weight="700" fill="#059669" text-anchor="middle">3,00 m vest</text>
-<text x="2249.8" y="1115.4" font-size="21.5" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE NORD — KONSOLIDERING (Alt 1B: 5,52×2,10 m nord-overbygg = 63,7 % • 22° saltak)</text>
-<text x="2249.8" y="1137.7" font-size="11.8" font-weight="600" fill="#ea580c" text-anchor="middle">3,02 m bod/kjeller (+4 utetrinn øst) + 2,50 m portal (90 cm barnevogn-nisje) • Møne 4,02 m (under 2F vindu!) • 124 cm fri vegg til trappevindu!</text>
+<text x="2249.8" y="1115.4" font-size="21.5" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE NORD — KONSOLIDERING (5,80×2,10 m nord-overbygg: 3,40 + 2,40 m • 27° saltak)</text>
+<text x="2249.8" y="1137.7" font-size="11.8" font-weight="600" fill="#ea580c" text-anchor="middle">3,40 m bod/kjeller (+3 utetrinn øst) + 2,40 m portal (dør slår øst, glassfelt vest + barnevogn) • Møne 4,38 m • 96 cm fri vegg til trappevindu!</text>
 <rect x="58" y="2036" width="3044" height="58" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
 <text x="86" y="2072" font-size="16" font-weight="600" fill="#1e293b">• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,41 m (+33 cm klar pipe!) • Kun 3 vindusmål (20× 120×140 • 5× 60×140 • 2× 120×110 • 230 cm overkant) + 6 takvinduer</text>
 </svg>

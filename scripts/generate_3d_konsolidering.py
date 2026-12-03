@@ -44,17 +44,17 @@ Z_RIDGE_WING = Z_EAVES + 203.5 * T_MAIN            # 740,6 cm
 X_VALLEY_TOP = 203.5                               # Exact 45° valley meeting main slope (+33 cm clear chimney!)
 Z_OV = Z_EAVES - OV * T_MAIN                       # 571,5 cm
 
-# Unified 1-story north overbygg — ALT 1B (5,52 × 2,10 m = 63,7 % gylne snitt! 2,50 m portal w/ 90 cm stroller nook east + 3,02 m bod/kjeller + 4 ext. steps east — 22° symmetric gable!)
-PX1_REPO = 314.0                                   # Portal west edge & column (X=314 -> 124 cm free wall to 1F Trapp window!)
-PX1, PX2 = 314.0, 564.0                            # Full 5,52 m symmetric gable west edge (314) | Divider wall (564)
-NM_X = (PX1 + W_MAIN) / 2.0                        # 590,0 (exact center of 5,52 m symmetric gable!)
+# Unified 1-story north overbygg (5,80 × 2,10 m = 67 % av 8,66 m: 2,40 m portal + 3,40 m bod/kjeller + 3 ext. steps east — 27° subordinate symmetric gable!)
+PX1_REPO = 286.0                                   # Portal west edge & column (X=286 -> 96 cm free wall to 1F Trapp window!)
+PX1, PX2 = 286.0, 526.0                            # Full 5,80 m symmetric gable west edge (286) | Divider wall (526)
+NM_X = (PX1 + W_MAIN) / 2.0                        # 576,0 (exact center of 5,80 m symmetric gable!)
 PY_N = L_MAIN + 210.0                              # 1376,0 (2,10 m north of main house!)
-T_NORTH = math.tan(math.radians(22.0))             # 22° low crisp gable roof!
+T_NORTH = math.tan(math.radians(27.0))             # 27° subordinate gable roof (harmonizes w/ 32,7° main roof!)
 NZ_EAVES = 290.0
-NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_NORTH  # 401,5 cm (8,5 cm UNDER 2F Hall/Trapp window sill!)
+NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_NORTH  # 437,8 cm (1,72 m below main eaves!)
 N_OV = 30.0                                        # 30 cm north gable overhang
-N_OV_S = 20.0                                      # 20 cm symmetric east/west eaves overhang (104 cm clear of 1F Trapp window!)
-NZ_OV = NZ_EAVES - N_OV_S * T_NORTH                # 281,9 cm (symmetric east & west eaves overhang!)
+N_OV_S = 20.0                                      # 20 cm symmetric east/west eaves overhang (76 cm clear of 1F Trapp window!)
+NZ_OV = NZ_EAVES - N_OV_S * T_NORTH                # 279,8 cm (symmetric east & west eaves overhang!)
 
 # Exact 4 100 % MIRROR-SYMMETRIC east windows — STANDARD M12×13 (120 × 130 cm): 140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140 = 1166 cm!
 EAST_WINS_3D = [
@@ -120,18 +120,29 @@ def add_kors_north(sc: Scene3D, y_wall, x1, x2, z1, z2, single=False, is_door=Fa
         sc.add_line((xm, yo + 1.2, z1), (xm, yo + 1.2, z2), stroke="#ffffff", sw=2.4, layer=layer, depth_bias=-9.0)
 
 
-def add_entry_door_north(sc: Scene3D, y_wall, x_d1=288.0, x_d2=388.0, x_s2=432.0, z1=42.0, z2=250.0, layer=3):
-    """Crisp unified Norwegian main entry door (ytterdør) + matching glass sidelight (sidefelt) in ONE clean casing!"""
+def add_entry_door_north(sc: Scene3D, y_wall, x_s1=330.0, x_d1=366.0, x_d2=466.0, z1=42.0, z2=268.0, layer=3):
+    """Crisp unified Norwegian main entry door (ytterdør, hinged EAST -> handle WEST) + glass sidelight on WEST (x_s1..x_d1)!"""
     yo = y_wall + 1.5
     # Single unified white outer casing & drip cap
-    sc.add_poly([(x_d1 - 7, yo, z1 - 2), (x_s2 + 7, yo, z1 - 2), (x_s2 + 7, yo, z2 + 8), (x_d1 - 7, yo, z2 + 8)],
+    sc.add_poly([(x_s1 - 7, yo, z1 - 2), (x_d2 + 7, yo, z1 - 2), (x_d2 + 7, yo, z2 + 8), (x_s1 - 7, yo, z2 + 8)],
                 "#ffffff", stroke="#334155", sw=1.1, layer=layer, auto_shade=False, depth_bias=-4.0)
-    sc.add_poly([(x_d1 - 11, yo + 0.4, z2 + 8), (x_s2 + 11, yo + 0.4, z2 + 8), (x_s2 + 11, yo + 0.4, z2 + 14), (x_d1 - 11, yo + 0.4, z2 + 14)],
+    sc.add_poly([(x_s1 - 11, yo + 0.4, z2 + 8), (x_d2 + 11, yo + 0.4, z2 + 8), (x_d2 + 11, yo + 0.4, z2 + 14), (x_s1 - 11, yo + 0.4, z2 + 14)],
                 "#f1f5f9", stroke="#1e293b", sw=1.1, layer=layer, auto_shade=False, depth_bias=-5.0)
-    # Main solid white paneled door (x_d1..x_d2)
+    # Matching vertical glass sidelight on WEST (x_s1 .. x_d1 - 3)
+    sx2 = x_d1 - 3
+    sc.add_poly([(x_s1, yo + 0.6, z1), (sx2, yo + 0.6, z1), (sx2, yo + 0.6, z2), (x_s1, yo + 0.6, z2)],
+                "#f8fafc", stroke="#1e293b", sw=1.2, layer=layer, auto_shade=False, depth_bias=-6.0)
+    sc.add_poly([(x_s1 + 4, yo + 1.0, z1 + 104), (sx2 - 4, yo + 1.0, z1 + 104), (sx2 - 4, yo + 1.0, z2 - 12), (x_s1 + 4, yo + 1.0, z2 - 12)],
+                "#64748b", stroke="#334155", sw=0.9, layer=layer, auto_shade=False, depth_bias=-7.0)
+    sc.add_poly([(x_s1 + 6, yo + 1.2, z1 + 150), (sx2 - 6, yo + 1.2, z1 + 150), (sx2 - 6, yo + 1.2, z2 - 14), (x_s1 + 6, yo + 1.2, z2 - 14)],
+                "#bae6fd", stroke="none", sw=0, layer=layer, auto_shade=False, opacity=0.55, depth_bias=-7.5)
+    for zm_s in [z1 + 144, z1 + 186]:
+        sc.add_line((x_s1 + 4, yo + 1.5, zm_s), (sx2 - 4, yo + 1.5, zm_s), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
+    sc.add_poly([(x_s1 + 5, yo + 1.0, z1 + 16), (sx2 - 5, yo + 1.0, z1 + 16), (sx2 - 5, yo + 1.0, z1 + 98), (x_s1 + 5, yo + 1.0, z1 + 98)],
+                "#f1f5f9", stroke="#94a3b8", sw=0.9, layer=layer, auto_shade=False, depth_bias=-7.0)
+    # Main solid white paneled door on EAST (x_d1..x_d2, hinged east -> handle on west!)
     sc.add_poly([(x_d1, yo + 0.6, z1), (x_d2, yo + 0.6, z1), (x_d2, yo + 0.6, z2), (x_d1, yo + 0.6, z2)],
                 "#f8fafc", stroke="#1e293b", sw=1.4, layer=layer, auto_shade=False, depth_bias=-6.0)
-    # Upper 4-pane glass window in entry door
     gx1, gx2, gz1, gz2 = x_d1 + 16, x_d2 - 16, z2 - 88, z2 - 16
     sc.add_poly([(gx1, yo + 1.0, gz1), (gx2, yo + 1.0, gz1), (gx2, yo + 1.0, gz2), (gx1, yo + 1.0, gz2)],
                 "#64748b", stroke="#334155", sw=1.0, layer=layer, auto_shade=False, depth_bias=-7.0)
@@ -139,22 +150,9 @@ def add_entry_door_north(sc: Scene3D, y_wall, x_d1=288.0, x_d2=388.0, x_s2=432.0
                 "#bae6fd", stroke="none", sw=0, layer=layer, auto_shade=False, opacity=0.55, depth_bias=-7.5)
     sc.add_line((gx1, yo + 1.5, (gz1 + gz2) / 2), (gx2, yo + 1.5, (gz1 + gz2) / 2), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
     sc.add_line(((gx1 + gx2) / 2, yo + 1.5, gz1), ((gx1 + gx2) / 2, yo + 1.5, gz2), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
-    # Lower recessed decorative door panel + door handle
     sc.add_poly([(x_d1 + 16, yo + 1.0, z1 + 16), (x_d2 - 16, yo + 1.0, z1 + 16), (x_d2 - 16, yo + 1.0, z1 + 98), (x_d1 + 16, yo + 1.0, z1 + 98)],
                 "#f1f5f9", stroke="#94a3b8", sw=1.0, layer=layer, auto_shade=False, depth_bias=-7.0)
-    sc.add_line((x_d2 - 14, yo + 1.8, z1 + 102), (x_d2 - 6, yo + 1.8, z1 + 102), stroke="#1e293b", sw=2.4, layer=layer, depth_bias=-9.0)
-    # Matching vertical glass sidelight (x_d2 + 4 .. x_s2)
-    sx1 = x_d2 + 4
-    sc.add_poly([(sx1, yo + 0.6, z1), (x_s2, yo + 0.6, z1), (x_s2, yo + 0.6, z2), (sx1, yo + 0.6, z2)],
-                "#f8fafc", stroke="#1e293b", sw=1.2, layer=layer, auto_shade=False, depth_bias=-6.0)
-    sc.add_poly([(sx1 + 4, yo + 1.0, z1 + 104), (x_s2 - 4, yo + 1.0, z1 + 104), (x_s2 - 4, yo + 1.0, z2 - 12), (sx1 + 4, yo + 1.0, z2 - 12)],
-                "#64748b", stroke="#334155", sw=0.9, layer=layer, auto_shade=False, depth_bias=-7.0)
-    sc.add_poly([(sx1 + 6, yo + 1.2, z1 + 150), (x_s2 - 6, yo + 1.2, z1 + 150), (x_s2 - 6, yo + 1.2, z2 - 14), (sx1 + 6, yo + 1.2, z2 - 14)],
-                "#bae6fd", stroke="none", sw=0, layer=layer, auto_shade=False, opacity=0.55, depth_bias=-7.5)
-    for zm_s in [z1 + 144, z1 + 186]:
-        sc.add_line((sx1 + 4, yo + 1.5, zm_s), (x_s2 - 4, yo + 1.5, zm_s), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
-    sc.add_poly([(sx1 + 5, yo + 1.0, z1 + 16), (x_s2 - 5, yo + 1.0, z1 + 16), (x_s2 - 5, yo + 1.0, z1 + 98), (sx1 + 5, yo + 1.0, z1 + 98)],
-                "#f1f5f9", stroke="#94a3b8", sw=0.9, layer=layer, auto_shade=False, depth_bias=-7.0)
+    sc.add_line((x_d1 + 6, yo + 1.8, z1 + 102), (x_d1 + 14, yo + 1.8, z1 + 102), stroke="#1e293b", sw=2.4, layer=layer, depth_bias=-9.0)
 
 
 def add_kors_west_door(sc: Scene3D, x_wall, y1, y2, z1, z2, layer=4):
@@ -316,8 +314,8 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((0, L_MAIN + 0.5, sz), (W_MAIN, L_MAIN + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
-        # Main entrance door + sidefelt (334..468, 230 cm overkant!) + 1F Trapp M6×14 (130..190) aligned 100 % w/ 2F Hall/Trapp M12×14 (130..250) + Loft!
-        add_entry_door_north(sc, L_MAIN, 334.0, 434.0, 468.0, 42.0, 268.0, layer=3)
+        # Main entrance: glass sidelight WEST (330..366) + entry door EAST hinged east (366..466, 230 cm overkant!) + 1F/2F Trapp windows + Loft!
+        add_entry_door_north(sc, L_MAIN, 330.0, 366.0, 466.0, 42.0, 268.0, layer=3)
         add_kors_north(sc, L_MAIN, 130, 190, 130, 270, single=True, layer=3)
         add_kors_north(sc, L_MAIN, 130, 250, 410, 550, single=False, layer=3)
         add_kors_north(sc, L_MAIN, 373, 493, 658, 768, single=False, layer=3)
@@ -350,22 +348,22 @@ def add_main_house_shell(sc: Scene3D, view: str):
             for sz in range(68, int(NZ_EAVES) - 6, 28):
                 sc.add_line((W_MAIN + 0.4, L_MAIN, sz), (W_MAIN + 0.4, PY_N, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
             add_east_door(sc, W_MAIN, L_MAIN + 100, L_MAIN + 190, 42.0, 248.0, layer=5)
-            # Crisp concrete cheek wall + 4 sunken exterior basement steps on east side (X=866..956, Y=1166..1262 -> 6,0 m to east boundary!)
-            sc.add_poly([(W_MAIN, L_MAIN + 4, 24), (W_MAIN + 86, L_MAIN + 4, 24), (W_MAIN + 86, L_MAIN + 98, 24), (W_MAIN, L_MAIN + 98, 24)],
+            # Crisp concrete cheek wall + 3 sunken exterior basement steps on east side (X=866..926, Y=1166..1262 -> 6,3 m to east boundary!)
+            sc.add_poly([(W_MAIN, L_MAIN + 4, 24), (W_MAIN + 60, L_MAIN + 4, 24), (W_MAIN + 60, L_MAIN + 98, 24), (W_MAIN, L_MAIN + 98, 24)],
                         "#cbd5e1", stroke="#475569", sw=1.2, layer=4)
-            sc.add_poly([(W_MAIN + 86, L_MAIN + 4, 0), (W_MAIN + 86, L_MAIN + 98, 0), (W_MAIN + 86, L_MAIN + 98, 24), (W_MAIN + 86, L_MAIN + 4, 24)],
+            sc.add_poly([(W_MAIN + 60, L_MAIN + 4, 0), (W_MAIN + 60, L_MAIN + 98, 0), (W_MAIN + 60, L_MAIN + 98, 24), (W_MAIN + 60, L_MAIN + 4, 24)],
                         "#94a3b8", stroke="#475569", sw=1.1, layer=4)
-            sc.add_poly([(W_MAIN, L_MAIN + 98, 0), (W_MAIN + 86, L_MAIN + 98, 0), (W_MAIN + 86, L_MAIN + 98, 24), (W_MAIN, L_MAIN + 98, 24)],
+            sc.add_poly([(W_MAIN, L_MAIN + 98, 0), (W_MAIN + 60, L_MAIN + 98, 0), (W_MAIN + 60, L_MAIN + 98, 24), (W_MAIN, L_MAIN + 98, 24)],
                         "#94a3b8", stroke="#475569", sw=1.1, layer=4)
-            for dx_st in [22, 44, 66]:
+            for dx_st in [20, 40]:
                 sc.add_line((W_MAIN + dx_st, L_MAIN + 6, 25), (W_MAIN + dx_st, L_MAIN + 96, 25), stroke="#64748b", sw=1.0, layer=4, depth_bias=-3.0)
-        # North wall of enclosed Kjellernedgang + Utebod (Y=1376, X=564..866 = 3,02 m) + centered M12×14 kors-sprosse window (X=655..775)!
+        # North wall of enclosed Kjellernedgang + Utebod (Y=1376, X=526..866 = 3,40 m) + centered M12×14 kors-sprosse window (X=636..756)!
         sc.add_poly([(PX2, PY_N, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (PX2, PY_N, 40)], "#64748b", stroke="#334155", sw=1.3, layer=4)
         sc.add_poly([(PX2, PY_N, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (PX2, PY_N, NZ_EAVES)],
                     "#ffffff", stroke="#1e293b", sw=1.8, layer=4)
         for sz in range(68, int(NZ_EAVES) - 6, 28):
             sc.add_line((PX2, PY_N + 0.5, sz), (W_MAIN, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
-        add_kors_north(sc, PY_N, 655, 775, 128, 268, single=False, layer=5)
+        add_kors_north(sc, PY_N, 636, 756, 128, 268, single=False, layer=5)
 
         # 3) Unified 100 % symmetric 32,7° parallel gable roof over FULL 6,72 × 2,10 m north overbygg (+25 cm E/W verge, +40 cm N overhang!)
         east_ann_slope = [
@@ -561,7 +559,7 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — Alt 1B: 5,52×2,10 m nord-overbygg (22° • 2,50 m portal) + Verandadør NV + 32,7° Vestgavl",
+            "title": "NORDVEST (NV) — 5,80×2,10 m nord-overbygg (3,40 + 2,40 m • 27°) + Verandadør NV + 32,7° Vestgavl",
         },
         "no": {
             "pos": (3240.0, 3420.0, 940.0),

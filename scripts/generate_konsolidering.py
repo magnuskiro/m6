@@ -179,48 +179,48 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(801, tl + 149, "Benk", size=9.5, weight="700", fill="#475569")
     pb.text(761, tl + 195, "Grill / Utekjøkken", size=11, weight="800", fill="#334155")
 
-    # SAMLET 1-ETG NORD-OVERBYGG — ALT 1B (5,52 × 2,10 m = 63,7 % gylne snitt på 8,66 m gavl under 22° symmetrisk saltak!)
-    # 1) Vest (X=314..564 = 2,50 × 2,10 m): Romslig overbygd inngangsportal m/ 90 cm lun barnevogn-nisje ØST for døra (foran WC-vegg!)
-    px1, px2, py1 = 314, 564, -210
+    # SAMLET 1-ETG NORD-OVERBYGG — 5,80 × 2,10 m (67,0 % av 8,66 m gavl under 27° underordnet saltak • møne 4,38 m!)
+    # 1) Vest (X=286..526 = 2,40 × 2,10 m): Overbygd inngangsportal (dør slår ut mot øst, glassfelt vest + barnevogn vest foran glassfelt!)
+    px1, px2, py1 = 286, 526, -210
     pb.rect(px1, py1, px2 - px1, -py1, fill="#f1f5f9", stroke="#334155", sw=2.2)
     pb.rect(px1 + 6, py1 + 6, 16, 16, fill="#ffffff", stroke="#0f172a", sw=1.8)
-    # Barnevogn under taket øst for ytterdøra (X=486..548, Y=-178..-76 -> 90 cm lun nisje foran tett WC-vegg, i le for vestavind!)
-    pb.rect(486, -178, 60, 102, fill="#ffffff", stroke="#0284c7", sw=1.4, rx=10)
-    pb.text(516, -124, "Barnevogn", size=8.4, weight="800", fill="#0369a1", rotate=-90)
-    draw_circle(pb, 394, py1 / 2 - 4, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text((px1 + px2) / 2, py1 - 14, "Overbygd portal 2,50 × 2,10 m (90 cm vogn-nisje)", size=9.6, weight="800", fill="#0369a1")
-    pb.text(394, py1 / 2, "Ø 1,50 m", size=10, weight="700", fill="#0284c7")
+    # Barnevogn under taket vest for ytterdøra (X=304..364, Y=-182..-80 -> rett foran glassfeltet, helt klar av dørslag mot øst!)
+    pb.rect(304, -182, 60, 102, fill="#ffffff", stroke="#0284c7", sw=1.4, rx=10)
+    pb.text(334, -128, "Barnevogn", size=8.4, weight="800", fill="#0369a1", rotate=-90)
+    draw_circle(pb, 418, py1 / 2 - 4, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text((px1 + px2) / 2, py1 - 14, "Overbygd portal 2,40 × 2,10 m (inkl. barnevogn)", size=9.6, weight="800", fill="#0369a1")
+    pb.text(418, py1 / 2, "Ø 1,50 m", size=10, weight="700", fill="#0284c7")
 
     # Belagt trinnfri sti vestover langs innkjøring
     pb.rect(-340, -170, px1 + 340, 105, fill="#e0f2fe", stroke="#0284c7", sw=1.5, dash="6,4", opacity=0.80)
-    pb.text(-20, -122, "Belagt trinnfri sti vestover", size=10.5, weight="800", fill="#0369a1")
-    pb.text(-20, -106, "(følger naturlig terreng V→Ø)", size=9.5, weight="600", fill="#0284c7")
+    pb.text(-34, -122, "Belagt trinnfri sti vestover", size=10.5, weight="800", fill="#0369a1")
+    pb.text(-34, -106, "(følger naturlig terreng V→Ø)", size=9.5, weight="600", fill="#0284c7")
     pb.text(-286, -32, "← Trollheggveien (post/søppel)", size=9.5, weight="700", fill="#0369a1")
 
-    # 2) Øst (X=564..866 = 3,02 × 2,10 m): INNEBYGD KJELLERNEDGANG + UTEBOD (~2,7 m²) + 4 utetrinn (90 cm) øst (6,0 m til østgrense!)
+    # 2) Øst (X=526..866 = 3,40 × 2,10 m): INNEBYGD KJELLERNEDGANG + UTEBOD (~3,0 m²) + 3 utetrinn (60 cm) øst (6,3 m til østgrense!)
     ann_t = 18
     pb.rect(px2, py1, 866 - px2, -py1, fill="#334155", stroke="#0f172a", sw=2.6)
     pb.rect(px2 + ann_t, py1 + ann_t, 866 - px2 - 2 * ann_t, -py1 - ann_t, fill="#f8fafc", stroke="#334155", sw=1.6)
-    # Utebod / Sportsbod zone (north strip, Y=-192..-100 -> ~2,7 m²)
+    # Utebod / Sportsbod zone (north strip, Y=-192..-100 -> ~3,0 m²)
     pb.rect(px2 + ann_t, py1 + ann_t, 866 - px2 - 2 * ann_t, 92, fill="#fefce8", opacity=0.82)
     pb.line(px2 + ann_t, -100, 848, -100, stroke="#475569", sw=2.4)  # Rekkverk/skille mot kjellertrapp
-    pb.text(715, -148, "Utebod / Sportsbod (~2,7 m²)", size=9.8, weight="800", fill="#854d0e")
-    # Nedre kjellertrapp inne (Ø→V) + 4 utetrinn (90 cm) utenfor østveggen (X=866..956)
-    pb.basement_stairs_h(586, -98, 178, 94)
-    pb.text(675, -22, "Nedre kjellertrapp inne (Ø→V)", size=8.6, weight="800", fill="#334155")
+    pb.text(696, -148, "Utebod / Sportsbod (~3,0 m²)", size=9.8, weight="800", fill="#854d0e")
+    # Nedre kjellertrapp inne (Ø→V) + 3 utetrinn (60 cm) utenfor østveggen (X=866..926)
+    pb.basement_stairs_h(552, -98, 212, 94)
+    pb.text(658, -22, "Innebygd kjellertrapp (Ø→V)", size=8.6, weight="800", fill="#334155")
     # 90/210 kjeller-/boddør på østveggen ved utetrinnene (X=866, Y=-100..-190 -> klar av trinn!)
     pb.door(866 - ann_t / 2, -100, 90, "v_up_right", wall_t=ann_t)
-    # 4 åpne utetrinn på østsiden (X=866..956, Y=-96..0 -> 6,0 m til ny østgrense!)
-    pb.rect(866, -96, 90, 96, fill="#e2e8f0", stroke="#475569", sw=1.8)
-    for sx_st in [888, 910, 932]:
+    # 3 åpne utetrinn på østsiden (X=866..926, Y=-96..0 -> 6,3 m til ny østgrense!)
+    pb.rect(866, -96, 60, 96, fill="#e2e8f0", stroke="#475569", sw=1.8)
+    for sx_st in [886, 906]:
         pb.line(sx_st, -96, sx_st, 0, stroke="#64748b", sw=1.3)
-    pb.text(911, -54, "4 utetrinn", size=8.2, weight="800", fill="#047857")
-    pb.text(911, -40, "(90 cm øst)", size=7.6, weight="700", fill="#047857")
+    pb.text(896, -54, "3 trinn", size=8.0, weight="800", fill="#047857")
+    pb.text(896, -40, "(60 cm)", size=7.4, weight="700", fill="#047857")
     pb.text(918, -158, "Kjeller / Bod", size=9.2, weight="800", fill="#334155")
     pb.text(918, -144, "(90/210)", size=8.4, weight="600", fill="#64748b")
-    # Ett standard helvindu (M12×14 = 120×140) sentrert i 3,02 m nordvegg (X=655..775, eksakt senter 715!)
-    pb.window_h(655, 775, py1 + ann_t / 2, ann_t)
-    pb.text(715, py1 - 14, "Bod + kjeller (3,02 m)", size=9.8, weight="800", fill="#ea580c")
+    # Ett standard helvindu (M12×14 = 120×140) sentrert i 3,40 m nordvegg (X=636..756, eksakt senter 696!)
+    pb.window_h(636, 756, py1 + ann_t / 2, ann_t)
+    pb.text(696, py1 - 14, "Bod + kjeller (3,40 m)", size=9.8, weight="800", fill="#ea580c")
 
     # =========================================================================
     # 2. OUTER SHELL (11,66 × 8,66 m + 4,07 × 2,80 m 1F WEST WING REUSING BOTH EX. WALLS Y=415 & Y=822!)
@@ -315,9 +315,9 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     # 5. DOORS (OUTWARD YTTERDØR + M8 WC DOOR IN SLUSE + FULL M9 KJELLERDØR W/ MARGINS!)
     # =========================================================================
-    # Standard Norwegian outward-swinging M10 ytterdør (X=334..434, sidefelt 434..468 -> 90 cm lun barnevogn-nisje øst for døra!)
-    pb.door(334, wo / 2, 100, "h_right_up", wall_t=wo)
-    pb.window_h(434, 468, wo / 2, wo)                       # Sidefelt ved ytterdør (34 cm)
+    # Standard Norwegian outward-swinging M10 ytterdør: GLASSFELT MOT VEST (X=330..366) + DØR HENGSLER ØST / SLÅR MOT ØST (X=366..466)!
+    pb.window_h(330, 366, wo / 2, wo)                       # Glassfelt (sidefelt 36 cm) mot VEST
+    pb.door(466, wo / 2, 100, "h_left_up", wall_t=wo)       # Ytterdør (100 cm) hengslet på ØSTsiden -> slår utover mot øst!
     pb.rect(EX_252 - 7, 27, 14, 104, fill="#ffedd5")        # Open 104 cm access from Felles sluse into Trapp OPP 2.etg
     # WC door (M8 = 80 cm, Y=40..120 -> 19 cm top / 13 cm bottom margin!) opening OUT into Felles sluse
     pb.door(SLUSE_X, 120, 80, "v_up_left", wall_t=14)
@@ -575,10 +575,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(192, wy_mid - 8, "Tverrfløy-møne 32,7°", size=9.0, weight="800", fill="#0369a1")
     pb.text(145, 676, "Grad-/kilrenne (+33 cm klar av pipe!)", size=9.2, weight="800", fill="#0369a1")
     pb.text(752, tl + ov + 24, "Blå stiplet = tak 32,7° inkl. 0,60 m utstikk", size=9.8, weight="800", fill="#0369a1")
-    # 4) Unified 22° symmetric saltak over 1-etg nord-overbygg (Alt 1B: 5,52 × 2,10 m = 63,7 % gylne snitt, møne X=590, 20 cm utstikk øst/vest!)
+    # 4) Unified 27° subordinate symmetric saltak over 1-etg nord-overbygg (5,80 × 2,10 m = 67 % av 8,66 m, møne X=576 / Z=4,38 m, 20 cm utstikk!)
     pb.rect(px1 - 20, py1 - 30, (866 + 20) - (px1 - 20), -py1 + 30, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
-    pb.line(590, py1 - 30, 590, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
-    pb.text(590, py1 - 40, "22° symmetrisk saltak (5,52 × 2,10 m = 63,7 % • møne 4,02 m)", size=9.2, weight="800", fill="#0369a1")
+    pb.line(576, py1 - 30, 576, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
+    pb.text(576, py1 - 40, "27° underordnet saltak (5,80 × 2,10 m • møne 4,38 m)", size=9.2, weight="800", fill="#0369a1")
 
     # =========================================================================
     # 9. ROOM LABELS
@@ -601,7 +601,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     # 10. DIMENSIONS
     # =========================================================================
-    pb.dim_h(0, 866, -326, "8,66 m (Alt 1B: 5,52 × 2,10 m nord-overbygg = 63,7 % • 2,50 m portal + 3,02 m bod/kjeller)", bold=True)
+    pb.dim_h(0, 866, -326, "8,66 m (5,80 × 2,10 m nord-overbygg = 67 % • 2,40 m portal + 3,40 m bod/kjeller)", bold=True)
     pb.dim_h(-wd, 0, -326, "3,00 m vest (+20 cm)", color="#059669", bold=True)
     pb.dim_v(995, -210, 0, "2,10 m nord", color="#ea580c", bold=True, text_offset=24)
     pb.dim_v(-wd - 75, 0, wy1, "4,15 m (NV-skifer)", color="#059669", bold=True)
@@ -806,12 +806,12 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.line(-wd - ov, wy_mid, half_w, wy_mid, stroke="#0284c7", sw=2.3, dash="12,6", opacity=0.88)
     pb.line(-ov, wy1 - ov, half_w, wy_mid, stroke="#0284c7", sw=2.1, dash="8,5", opacity=0.88)
     pb.line(-ov, wy2 + ov, half_w, wy_mid, stroke="#0284c7", sw=2.1, dash="8,5", opacity=0.88)
-    # Unified 1-etg north overbygg roof (Alt 1B: 22° symmetric saltak: 5,52 × 2,10 m, ridge X=590, møne 4,02 m)
-    pb.rect(314, -210, 866 - 314, 210, fill="#f1f5f9", stroke="#94a3b8", sw=1.4, dash="6,4", opacity=0.55)
-    pb.rect(314 - 20, -240, (866 + 20) - (314 - 20), 240, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
-    pb.line(590, -240, 590, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
-    pb.text(590, -162, "22° saltak over 1-etg nord-overbygg (5,52 m)", size=10.2, weight="800", fill="#0369a1")
-    pb.text(590, -145, "(2,50 m portal m/ barnevogn + 3,02 m bod/kjeller)", size=9.0, weight="600", fill="#475569")
+    # Unified 1-etg north overbygg roof (27° subordinate saltak: 5,80 × 2,10 m, ridge X=576, møne 4,38 m)
+    pb.rect(286, -210, 866 - 286, 210, fill="#f1f5f9", stroke="#94a3b8", sw=1.4, dash="6,4", opacity=0.55)
+    pb.rect(286 - 20, -240, (866 + 20) - (286 - 20), 240, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
+    pb.line(576, -240, 576, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
+    pb.text(576, -162, "27° underordnet saltak (5,80 × 2,10 m)", size=10.2, weight="800", fill="#0369a1")
+    pb.text(576, -145, "(2,40 m portal + 3,40 m bod/kjeller)", size=9.0, weight="600", fill="#475569")
     pb.text(786, tl + ov + 20, "Blå stiplet = tak 32,7° inkl. 0,60 m utstikk", size=9.8, weight="800", fill="#0369a1")
 
     pb.room_label(94, 134, "Trapp", "4,8 m²")
@@ -857,7 +857,7 @@ def write_floor1_only():
         f'<rect x="0" y="0" width="{W}" height="140" fill="#0f172a"/>',
         f'<rect x="0" y="134" width="{W}" height="6" fill="#059669"/>',
         f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING (Utkast 17): 1. ETASJE")}</text>',
-        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("13,0 m² privat Sov • 9,1 m² Bad (badekar øst, 90×120 dusj, V/T + skap) • Spisestue m/ skjenk & vitrineskap • Alt 1B: 5,52 m nord-overbygg (22°)")}</text>',
+        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("13,0 m² privat Sov • 9,1 m² Bad (badekar øst, 90×120 dusj, V/T + skap) • Spisestue m/ skjenk & vitrineskap • 5,80 m nord-overbygg (3,40 + 2,40 m • 27°)")}</text>',
         f'<g transform="translate({W - 115}, 70)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
