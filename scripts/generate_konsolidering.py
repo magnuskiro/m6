@@ -731,10 +731,10 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.window_h(85, 205, tl - wo / 2, wo)       # Sørgavl vest (M12×13 = 120×130)
     pb.window_h(661, 781, tl - wo / 2, wo)      # Sørgavl øst (M12×13 = 120×130)
     # 4 100 % SPEILSYMMETRISKE ØSTVINDUER (M12×13 = 120 cm hver — 100 % likt 1.etg: 140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140!)
-    pb.window_v(866 - wo / 2, 140, 260, wo)     # Øst 1: Hovedsov 2.etg / Bad 1.etg (140 cm fra nord)
-    pb.window_v(866 - wo / 2, 450, 570, wo)     # Øst 2: Bad 2.etg / Sov 1.etg (#1)
-    pb.window_v(866 - wo / 2, 596, 716, wo)     # Øst 3: Sov 2 2.etg / Sov 1.etg (#2)
-    pb.window_v(866 - wo / 2, 906, 1026, wo)    # Øst 4: Soverom 3 2.etg / Kjøkken 1.etg (140 cm fra sør)
+    pb.window_v(866 - wo / 2, 140, 260, wo)     # Øst 1: Hovedsov 2.etg / Bad 1.etg (M12×14 = 120×140, 140 cm fra nord)
+    pb.window_v(866 - wo / 2, 510, 570, wo)     # Øst 2: Bad 2.etg HALVVINDU (M6×14 = 60×140 — 34 cm klar av dusj Y=3,88..4,76, flukter søndre halvdel av 1.etg Sov #1!)
+    pb.window_v(866 - wo / 2, 596, 716, wo)     # Øst 3: Sov 2 2.etg / Sov 1.etg (#2) (M12×14 = 120×140)
+    pb.window_v(866 - wo / 2, 906, 1026, wo)    # Øst 4: Soverom 3 2.etg / Kjøkken 1.etg (M12×14 = 120×140, 140 cm fra sør)
 
     # LOFTSTRAPP LØSNING A (LÅST): Forlenget U-trapp opp til loft ut til X=3,05 + dobbelt stablet Velux takvindu (X=0,60..3,25)!
     pb.stairs_u(27, 27, 212, 212, floor=2)

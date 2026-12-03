@@ -678,9 +678,9 @@
 <rect x="3025.0" y="700.0" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="3030.5" y1="700.0" x2="3030.5" y2="820.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="3040.5" y1="700.0" x2="3040.5" y2="820.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="3025.0" y="1010.0" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="3030.5" y1="1010.0" x2="3030.5" y2="1130.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="3040.5" y1="1010.0" x2="3040.5" y2="1130.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="3025.0" y="1070.0" width="21.0" height="60.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="3030.5" y1="1070.0" x2="3030.5" y2="1130.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="3040.5" y1="1070.0" x2="3040.5" y2="1130.0" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="3025.0" y="1156.0" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="3030.5" y1="1156.0" x2="3030.5" y2="1276.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="3040.5" y1="1156.0" x2="3040.5" y2="1276.0" stroke="#0284c7" stroke-width="3.5"/>

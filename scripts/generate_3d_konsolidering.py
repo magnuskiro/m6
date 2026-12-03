@@ -289,7 +289,11 @@ def add_main_house_shell(sc: Scene3D, view: str):
             sc.add_line((W_MAIN + 0.4, 0, sz), (W_MAIN + 0.4, L_MAIN, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
         for y1, y2 in EAST_WINS_3D:
             add_kors_east(sc, W_MAIN, y1, y2, 130, 270, layer=3)
-            add_kors_east(sc, W_MAIN, y1, y2, 410, 550, layer=3)
+            if y1 == 596.0:
+                # Bad 2.etg: M6×14 (60×140) halvvindu på søndre halvdel (Y_3d=596..656 -> 34 cm klar av dusj, flukter 100 % m/ 1F!)
+                add_kors_east(sc, W_MAIN, 596.0, 656.0, 410, 550, single=True, layer=3)
+            else:
+                add_kors_east(sc, W_MAIN, y1, y2, 410, 550, layer=3)
 
     # SOUTH GABLE (Y=0, X=0..866)
     if view in ("sv", "so"):

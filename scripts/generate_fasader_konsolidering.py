@@ -233,15 +233,20 @@ def draw_east_konsolidering(d: ElevDraw):
         d.rect(xa, -825, wb, 135, fill="#93c5fd", stroke="#1e293b", sw=1.6)
         d.rect(xa + 6, -819, wb - 12, 54, fill="#dbeafe", stroke="none", opacity=0.45)
 
-    # 4 PERFECTLY MATCHED 120×140 cm EAST WINDOWS (230 cm overkant, 1F = 2F!)
+    # 4 ALIGNED EAST WINDOW AXES (230 cm overkant, 1F = 120×140 • 2F Bad 2.etg = 60×140 halvvindu klar av dusj!)
     for y1, y2, lbl1, lbl2 in EAST_WINS:
         xa = TOTAL_L - y2
         wb = y2 - y1
         cx = xa + wb / 2.0
         d.kors_win(xa, -270, wb, 140, single=False)
         d.text(cx, -95, lbl1, size=10, weight="700", fill="#64748b")
-        d.kors_win(xa, -550, wb, 140, single=False)
-        d.text(cx, -375, lbl2, size=10, weight="700", fill="#64748b")
+        if lbl2 == "Bad 2.etg":
+            # M6×14 (60×140) halvvindu på søndre halvdel (x_plot = 596..656 -> 34 cm klar av dusj i Bad 2.etg, flukter 100 % m/ 1F midtsprosse!)
+            d.kors_win(xa, -550, 60, 140, single=True)
+            d.text(xa + 30, -375, lbl2, size=10, weight="700", fill="#64748b")
+        else:
+            d.kors_win(xa, -550, wb, 140, single=False)
+            d.text(cx, -375, lbl2, size=10, weight="700", fill="#64748b")
 
     d.rect(-250, -22, 250, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
     d.text(-125, -6, "Skiferterrasse sør", size=9.5, weight="700", fill="#ffffff")
@@ -453,7 +458,7 @@ def main():
     svg.extend(d_nord.els)
 
     svg.append(f'<rect x="58" y="{H - 84}" width="{W - 116}" height="58" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="86" y="{H - 48}" font-size="16" font-weight="600" fill="#1e293b">{esc("• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,41 m (+33 cm klar pipe!) • Kun 3 vindusmål (20× 120×140 • 5× 60×140 • 2× 120×110 • 230 cm overkant) + 7 takvinduer (inkl. dobbelt Velux over loftstrapp A)")}</text>')
+    svg.append(f'<text x="86" y="{H - 48}" font-size="16" font-weight="600" fill="#1e293b">{esc("• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,41 m (+33 cm klar pipe!) • Kun 3 vindusmål (19× 120×140 • 6× 60×140 • 2× 120×110 • 230 cm overkant) + 7 takvinduer (inkl. dobbelt Velux over loftstrapp A)")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "fasader_konsolidering_alle4.svg")
