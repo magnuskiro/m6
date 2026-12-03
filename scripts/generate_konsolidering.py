@@ -212,8 +212,8 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.door(866 - ann_t / 2, -70, 100, "v_up_right", wall_t=ann_t)
     pb.text(918, -118, "Kjeller / Bod", size=9.6, weight="800", fill="#334155")
     pb.text(918, -104, "(100/210)", size=8.8, weight="600", fill="#64748b")
-    # Ett standard helvindu (M11×15 = 110×145) sentrert i 3,92 m nordvegg (X=615..725, eksakt senter 670!)
-    pb.window_h(615, 725, py1 + ann_t / 2, ann_t)
+    # Ett standard helvindu (M12×13 = 120×130) sentrert i 3,92 m nordvegg (X=610..730, eksakt senter 670!)
+    pb.window_h(610, 730, py1 + ann_t / 2, ann_t)
     pb.text(670, py1 - 14, "Innebygd kjeller + Utebod (3,92 × 2,10 m)", size=10.5, weight="800", fill="#ea580c")
 
     # =========================================================================
@@ -349,24 +349,24 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(-135, 314, "Verandadør NV", size=9.2, weight="800", fill="#0369a1")
 
     # =========================================================================
-    # 6. WINDOWS (KUN 3 STANDARDMÅL PÅ HELE HUSET: M11×15 = 110×145 • M6×15 = 60×145 • M11×11 = 110×110!)
+    # 6. WINDOWS (KUN 3 STANDARDMÅL PÅ HELE HUSET: M12×13 = 120×130 • M6×13 = 60×130 • M12×11 = 120×110!)
     # =========================================================================
     # (WC ligger bak innebygd kjellernedgang -> mekanisk avtrekk som i Alt 1, ingen nordvindu!)
-    pb.window_h(145, 205, wo / 2, wo)           # Trapp nord — NYTT halvvindu (M6×15 = 60×145, rett ved takoverheng!)
-    pb.window_v(wo / 2, 105, 215, wo)           # Trapp vest (M11×15 = 110×145)
-    pb.window_v(wo / 2, 305, 365, wo)           # Garderobe / Vask vest (M6×15 = 60×145 halvvindu!)
-    pb.window_v(-wd + wo / 2, 480, 540, wo)     # Stue vest nord (M6×15 = 60×145 halvvindu)
-    pb.window_v(-wd + wo / 2, 564, 674, wo)     # Stue vest midtvindu (M11×15 = 110×145, sentrert på tverrgavl & 2F verandadør!)
-    pb.window_v(-wd + wo / 2, 698, 758, wo)     # Stue vest sør (M6×15 = 60×145 halvvindu)
-    pb.window_h(-205, -95, wy2 - wo / 2, wo)    # Vest-tilbygg sørvindu (M11×15 = 110×145, sentrert i 3,00 m vegg!)
-    pb.window_v(wo / 2, 925, 1035, wo)          # Spisestue vest (M11×15 = 110×145 — 100 % likt 2.etg Sofastue!)
-    pb.window_h(90, 200, tl - wo / 2, wo)       # Sørgavl vest (M11×15 = 110×145, speilet m/ 2.etg!)
-    pb.window_h(666, 776, tl - wo / 2, wo)      # Sørgavl øst — Kjøkken (M11×15 = 110×145, speilet m/ 2.etg!)
-    # 4 100 % SPEILSYMMETRISKE ØSTVINDUER (M11×15 = 110 cm hver: 144 | 110 | 197 | 110 | 44 | 110 | 197 | 110 | 144 = 1166 cm!)
-    pb.window_v(866 - wo / 2, 144, 254, wo)     # Øst 1: Bad 1.etg / Hovedsov 2.etg (144 cm fra nord!)
-    pb.window_v(866 - wo / 2, 451, 561, wo)     # Øst 2: Sov / Kontor 1.etg (#1) / Bad 2.etg (speilet m/ #3!)
-    pb.window_v(866 - wo / 2, 605, 715, wo)     # Øst 3: Sov / Kontor 1.etg (#2) / Sov 2 2.etg (speilet m/ #2!)
-    pb.window_v(866 - wo / 2, 912, 1022, wo)    # Øst 4: Kjøkken 1.etg (sentrert over Belfast-vask!) / Soverom 3 (144 cm fra sør!)
+    pb.window_h(145, 205, wo / 2, wo)           # Trapp nord — halvvindu (M6×13 = 60×130, rett ved takoverheng!)
+    pb.window_v(wo / 2, 100, 220, wo)           # Trapp vest (M12×13 = 120×130)
+    pb.window_v(wo / 2, 305, 365, wo)           # Garderobe / Vask vest (M6×13 = 60×130 halvvindu!)
+    pb.window_v(-wd + wo / 2, 475, 535, wo)     # Stue vest nord (M6×13 = 60×130 halvvindu)
+    pb.window_v(-wd + wo / 2, 559, 679, wo)     # Stue vest midtvindu (M12×13 = 120×130, sentrert på tverrgavl & 2F verandadør!)
+    pb.window_v(-wd + wo / 2, 703, 763, wo)     # Stue vest sør (M6×13 = 60×130 halvvindu)
+    pb.window_h(-210, -90, wy2 - wo / 2, wo)    # Vest-tilbygg sørvindu (M12×13 = 120×130, sentrert i 3,00 m vegg!)
+    pb.window_v(wo / 2, 920, 1040, wo)          # Spisestue vest (M12×13 = 120×130 — 100 % likt 2.etg Sofastue!)
+    pb.window_h(85, 205, tl - wo / 2, wo)       # Sørgavl vest (M12×13 = 120×130, speilet m/ 2.etg!)
+    pb.window_h(661, 781, tl - wo / 2, wo)      # Sørgavl øst — Kjøkken (M12×13 = 120×130, speilet m/ 2.etg!)
+    # 4 100 % SPEILSYMMETRISKE ØSTVINDUER (M12×13 = 120 cm hver: 140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140 = 1166 cm!)
+    pb.window_v(866 - wo / 2, 140, 260, wo)     # Øst 1: Bad 1.etg / Hovedsov 2.etg (140 cm fra nord!)
+    pb.window_v(866 - wo / 2, 450, 570, wo)     # Øst 2: Sov / Kontor 1.etg (#1) / Bad 2.etg (speilet m/ #3!)
+    pb.window_v(866 - wo / 2, 596, 716, wo)     # Øst 3: Sov / Kontor 1.etg (#2) / Sov 2 2.etg (speilet m/ #2!)
+    pb.window_v(866 - wo / 2, 906, 1026, wo)    # Øst 4: Kjøkken 1.etg (sentrert over Belfast-vask!) / Soverom 3 (140 cm fra sør!)
 
     # =========================================================================
     # 7. FIXTURES & FURNITURE
@@ -638,8 +638,8 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     #   * REUSES EXACT EXISTING L-CORNER (427..470, 435) + (470, 21..435) JUST LIKE 1. ETG (0 columns inside rooms!)
     #   * EQUAL kids' bedrooms: Hovedsov 13,0 m², Bad 7,2 m², Sov 2 = 10,0 m², Soverom 3 = 10,0 m²!
     HS_Y = 380
-    BAD2_Y = 572
-    SOV2_Y = 828
+    BAD2_Y = 583
+    SOV2_Y = 833
     pb.rect(wo, 250, 307 - wo, EX_Y435 - 250, fill="#ecfdf5", opacity=0.92)
     pb.rect(EX_252, 250, 55, 102, fill="#fef3c7", opacity=0.88)
     pb.rect(239, wo, (hs_x - 7) - 239, 250 - wo, fill="#f8fafc", opacity=0.94)
@@ -682,9 +682,9 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.door(342, 250, 90, "h_right_down", wall_t=12)                   # EI60-ready apartment door from open Hall/Repos
     pb.door(307, 354, 80, "v_down_left", wall_t=12)                    # 80 cm Bod/Vask door opening into hall (side-by-side w/ wardrobe!)
     pb.door(hs_x, 282, 82, "v_down_right", wall_t=14)                  # Hovedsoverom (on reused existing wall X=470!)
-    pb.door(cw, 560, 80, "v_up_right", wall_t=15)                      # Bad 2.etg door (back-to-back w/ Sov 2 door at Y=572!)
-    pb.door(cw, 584, 82, "v_down_right", wall_t=15)                    # Sov 2 door
-    pb.door(s3x, 844, 80, "v_down_right", wall_t=12)                   # Soverom 3 door
+    pb.door(cw, 571, 80, "v_up_right", wall_t=15)                      # Bad 2.etg door (back-to-back w/ Sov 2 door at Y=583!)
+    pb.door(cw, 595, 82, "v_down_right", wall_t=15)                    # Sov 2 door
+    pb.door(s3x, 849, 80, "v_down_right", wall_t=12)                   # Soverom 3 door
 
     # 2.etg Vest-verandadør (130 cm, Y=554..684 -> 100 % linjert med 1.etg midtvindu vest & 32,7° tverrgavl-møne!)
     pb.rect(0, 554, wo, 130, fill="#ffffff", stroke="#334155", sw=2)
@@ -697,17 +697,17 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.path(f"M {px_w - 62:.1f} {py_w2:.1f} A 62 62 0 0 1 {px_w:.1f} {py_w2 - 62:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
     pb.double_terrace_door_h(rx, tl - wo / 2, 150, wall_t=wo, swing_down=False)
 
-    pb.window_h(185, 295, wo / 2, wo)           # Hall/Trapp nord (M11×15 = 110×145, 72 cm over nord-overbygg!)
-    pb.window_v(wo / 2, 105, 215, wo)           # Trapp vest (M11×15 = 110×145)
-    pb.window_v(wo / 2, 305, 365, wo)           # Bod/Vask vest (M6×15 = 60×145 halvvindu)
-    pb.window_v(wo / 2, 925, 1035, wo)          # Sofastue vest: KUN 1 vindu (M11×15 = 110×145 — 100 % linjert m/ 1.etg Spisestue!)
-    pb.window_h(90, 200, tl - wo / 2, wo)       # Sørgavl vest (M11×15 = 110×145)
-    pb.window_h(666, 776, tl - wo / 2, wo)      # Sørgavl øst (M11×15 = 110×145)
-    # 4 100 % SPEILSYMMETRISKE ØSTVINDUER (M11×15 = 110 cm hver — 100 % likt 1.etg: 144 | 110 | 197 | 110 | 44 | 110 | 197 | 110 | 144!)
-    pb.window_v(866 - wo / 2, 144, 254, wo)     # Øst 1: Hovedsov 2.etg / Bad 1.etg (144 cm fra nord)
-    pb.window_v(866 - wo / 2, 451, 561, wo)     # Øst 2: Bad 2.etg / Sov 1.etg (#1)
-    pb.window_v(866 - wo / 2, 605, 715, wo)     # Øst 3: Sov 2 2.etg / Sov 1.etg (#2)
-    pb.window_v(866 - wo / 2, 912, 1022, wo)    # Øst 4: Soverom 3 2.etg / Kjøkken 1.etg (144 cm fra sør)
+    pb.window_h(180, 300, wo / 2, wo)           # Hall/Trapp nord (M12×13 = 120×130, 87 cm over nord-overbygg!)
+    pb.window_v(wo / 2, 100, 220, wo)           # Trapp vest (M12×13 = 120×130)
+    pb.window_v(wo / 2, 305, 365, wo)           # Bod/Vask vest (M6×13 = 60×130 halvvindu)
+    pb.window_v(wo / 2, 920, 1040, wo)          # Sofastue vest: KUN 1 vindu (M12×13 = 120×130 — 100 % linjert m/ 1.etg Spisestue!)
+    pb.window_h(85, 205, tl - wo / 2, wo)       # Sørgavl vest (M12×13 = 120×130)
+    pb.window_h(661, 781, tl - wo / 2, wo)      # Sørgavl øst (M12×13 = 120×130)
+    # 4 100 % SPEILSYMMETRISKE ØSTVINDUER (M12×13 = 120 cm hver — 100 % likt 1.etg: 140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140!)
+    pb.window_v(866 - wo / 2, 140, 260, wo)     # Øst 1: Hovedsov 2.etg / Bad 1.etg (140 cm fra nord)
+    pb.window_v(866 - wo / 2, 450, 570, wo)     # Øst 2: Bad 2.etg / Sov 1.etg (#1)
+    pb.window_v(866 - wo / 2, 596, 716, wo)     # Øst 3: Sov 2 2.etg / Sov 1.etg (#2)
+    pb.window_v(866 - wo / 2, 906, 1026, wo)    # Øst 4: Soverom 3 2.etg / Kjøkken 1.etg (140 cm fra sør)
 
     pb.stairs_u(27, 27, 212, 212, floor=2)
     pb.line(130, 27, 195, 126, stroke="#0f172a", sw=2.0, dash="5,4")
@@ -735,18 +735,18 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.rect(574, 398, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
     pb.rect(640, 398, 42, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=5)
     pb.rect(482, 390, 44, 56, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
-    pb.wardrobe(558, 520, 175, 42, "Skap")
+    pb.wardrobe(558, 531, 175, 42, "Skap")
 
-    # Sov 2 (10,0 m²): Alternativt kjøkken vegg-i-vegg m/ Bad nord + seng sør (100 % klar av vindu #3 Y=612..712!)
-    pb.rect(596, 582, 236, 78, fill="none", stroke="#ea580c", sw=1.8, dash="6,5")
-    pb.text(714, 616, "Alternativt kjøkken", size=10.5, weight="800", fill="#c2410c")
-    pb.text(714, 632, "(rør rett mot Bad-vegg!)", size=9.5, weight="600", fill="#c2410c")
-    pb.single_bed(636, 716, w=200, h=104, head="right")
-    pb.wardrobe(444, 686, 56, 130, "Skap")
+    # Sov 2 (9,8 m²): Alternativt kjøkken vegg-i-vegg m/ Bad nord + seng sør (100 % klar av vindu #3 Y=596..716!)
+    pb.rect(596, 593, 236, 78, fill="none", stroke="#ea580c", sw=1.8, dash="6,5")
+    pb.text(714, 627, "Alternativt kjøkken", size=10.5, weight="800", fill="#c2410c")
+    pb.text(714, 643, "(rør rett mot Bad-vegg!)", size=9.5, weight="600", fill="#c2410c")
+    pb.single_bed(636, 722, w=200, h=104, head="right")
+    pb.wardrobe(444, 692, 56, 130, "Skap")
 
-    # Soverom 3 (10,0 m²): skrivepult nord + seng sør (100 % klar av speilet vindu #4 Y=918..1018!)
-    pb.rect(662, 842, 164, 52, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
-    pb.text(744, 873, "Skrivepult", size=11.5, weight="600", fill="#475569")
+    # Soverom 3 (9,8 m²): skrivepult nord + seng sør (100 % klar av speilet vindu #4 Y=906..1026!)
+    pb.rect(662, 846, 164, 52, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
+    pb.text(744, 877, "Skrivepult", size=11.5, weight="600", fill="#475569")
     pb.single_bed(636, 1034, w=200, h=102, head="right")
     pb.wardrobe(s3x + 10, 966, 56, 164, "Skap")
 
@@ -798,9 +798,9 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.text(114, 352, "Bod / Vask 4,3 m²", size=12, weight="800", fill="#0f172a")
     pb.room_label(354, 118, "Hall / Repos", "4,8 m²", "(åpen mot trapp)")
     pb.room_label(692, 286, "Hovedsoverom", "13,0 m²")
-    pb.room_label(640, 478, "Bad 2.etg", "7,2 m²")
-    pb.room_label(566, 748, "Sov 2", "10,0 m²")
-    pb.room_label(720, 1010, "Soverom 3", "10,0 m²")
+    pb.room_label(640, 484, "Bad 2.etg", "7,6 m²")
+    pb.room_label(566, 754, "Sov 2", "9,8 m²")
+    pb.room_label(720, 968, "Soverom 3", "9,8 m²")
     pb.text(196, 502, "SPISESTUE ~12,9 m²", size=15.5, weight="800", fill="#854d0e")
     pb.text(204, 868, "TV-STUE / SOFA ~18,4 m²", size=16, weight="800", fill="#059669")
     pb.text(204, 886, "(TV på romdeler/pipe • fri akse til sentrert dør)", size=10, weight="600", fill="#047857")
@@ -814,9 +814,9 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.dim_v(-wd - 95, wy1, wy2, "4,07 m (følger 1.etg!)", color="#0f172a", bold=True)
     pb.dim_v(-wd - 95, wy2, tl, "3,44 m", color="#059669", bold=True)
     pb.dim_v(965, wo, HS_Y, "3,59 m", text_offset=24)
-    pb.dim_v(965, HS_Y, BAD2_Y, "1,92 m", text_offset=24)
-    pb.dim_v(965, BAD2_Y, SOV2_Y, "2,56 m", text_offset=24)
-    pb.dim_v(965, SOV2_Y, tl - wo, "3,17 m", text_offset=24)
+    pb.dim_v(965, HS_Y, BAD2_Y, "2,03 m", text_offset=24)
+    pb.dim_v(965, BAD2_Y, SOV2_Y, "2,50 m", text_offset=24)
+    pb.dim_v(965, SOV2_Y, tl - wo, "3,12 m", text_offset=24)
     pb.dim_v(1045, 0, tl, "11,66 m (0 m syd-tilbygg i 2. etg!)", bold=True, text_offset=24)
     pb.dim_v(sv_x + sv_w + 45, tl, tl + sv_d, "2,30 m", color="#059669", text_offset=22)
 
