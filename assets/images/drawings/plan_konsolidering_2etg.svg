@@ -129,9 +129,9 @@
 <line x1="1038.0" y1="1710.5" x2="1038.0" y2="1635.5" stroke="#334155" stroke-width="3"/>
 <path d="M 888.0 1635.5 A 75.0 75.0 0 0 1 963.0 1710.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5,4"/>
 <path d="M 1038.0 1635.5 A 75.0 75.0 0 0 0 963.0 1710.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5,4"/>
-<rect x="710.0" y="555.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="710.0" y1="560.5" x2="830.0" y2="560.5" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="710.0" y1="570.5" x2="830.0" y2="570.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="670.0" y="555.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="670.0" y1="560.5" x2="790.0" y2="560.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="670.0" y1="570.5" x2="790.0" y2="570.5" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="530.0" y="655.0" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="535.5" y1="655.0" x2="535.5" y2="775.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="545.5" y1="655.0" x2="545.5" y2="775.0" stroke="#0284c7" stroke-width="3.5"/>

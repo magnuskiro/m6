@@ -695,7 +695,7 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.path(f"M {px_w - 62:.1f} {py_w2:.1f} A 62 62 0 0 1 {px_w:.1f} {py_w2 - 62:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
     pb.double_terrace_door_h(rx, tl - wo / 2, 150, wall_t=wo, swing_down=False)
 
-    pb.window_h(180, 300, wo / 2, wo)           # Hall/Trapp nord (M12×13 = 120×130, 87 cm over nord-overbygg!)
+    pb.window_h(140, 260, wo / 2, wo)           # Hall/Trapp nord (M12×14 = 120×140 -> flukter 100 % med 1.etg halvvindu 140..200 & klar av trapp!)
     pb.window_v(wo / 2, 100, 220, wo)           # Trapp vest (M12×13 = 120×130)
     pb.window_v(wo / 2, 305, 365, wo)           # Bod/Vask vest (M6×13 = 60×130 halvvindu)
     pb.window_v(wo / 2, 920, 1040, wo)          # Sofastue vest: KUN 1 vindu (M12×13 = 120×130 — 100 % linjert m/ 1.etg Spisestue!)

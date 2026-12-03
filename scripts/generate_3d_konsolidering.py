@@ -313,10 +313,10 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((0, L_MAIN + 0.5, sz), (W_MAIN, L_MAIN + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
-        # Main entrance door + sidefelt (288..432, 230 cm overkant!) + 1F Trapp M6×14 (140..200) + 2F Hall/Trapp M12×14 (180..300) + Loft M12×11 (373..493)!
+        # Main entrance door + sidefelt (288..432, 230 cm overkant!) + 1F Trapp M6×14 (140..200) aligned 100 % w/ 2F Hall/Trapp M12×14 (140..260) + Loft!
         add_entry_door_north(sc, L_MAIN, 288.0, 388.0, 432.0, 42.0, 268.0, layer=3)
         add_kors_north(sc, L_MAIN, 140, 200, 130, 270, single=True, layer=3)
-        add_kors_north(sc, L_MAIN, 180, 300, 410, 550, single=False, layer=3)
+        add_kors_north(sc, L_MAIN, 140, 260, 410, 550, single=False, layer=3)
         add_kors_north(sc, L_MAIN, 373, 493, 658, 768, single=False, layer=3)
 
         # 1) Open covered entrance portal floor (X=244..474, Y=1166..1376) + crisp corner column + short SW white picket rail

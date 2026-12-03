@@ -349,11 +349,11 @@ def draw_north_konsolidering(d: ElevDraw):
             (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
            fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # North gable windows: 1F Trapp M6×14 half-window (x_plan=140..200 -> x_plot=666..726), 2F Hall/Trapp M12×14 (566..686, 230 cm overkant!), Loft M12×11 (373..493)!
+    # North gable windows: 1F Trapp M6×14 (666..726) flushes 100 % under right half & center mullion of 2F Hall/Trapp M12×14 (606..726)!
     d.kors_win(666, -270, 60, 140, single=True)
     d.text(696, -95, "Trapp", size=9.5, weight="700", fill="#64748b")
-    d.kors_win(566, -550, 120, 140, single=False)
-    d.text(626, -568, "Hall / Trapp 2.etg", size=10, weight="700", fill="#64748b")
+    d.kors_win(606, -550, 120, 140, single=False)
+    d.text(666, -568, "Hall / Trapp 2.etg", size=10, weight="700", fill="#64748b")
     d.kors_win(373, -768, 120, 110, single=False)
 
     # UNIFIED 1-STORY NORTH OVERBYGG (6,22 × 2,10 m, x_plot = 0..622 -> 3,92 m enclosed Kjellernedgang/Utebod + 2,30 m open portal!)
