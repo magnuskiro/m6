@@ -212,8 +212,8 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.door(866 - ann_t / 2, -70, 100, "v_up_right", wall_t=ann_t)
     pb.text(918, -118, "Kjeller / Bod", size=9.6, weight="800", fill="#334155")
     pb.text(918, -104, "(100/210)", size=8.8, weight="600", fill="#64748b")
-    # Ett stort sentrert kors-sprosse nordvindu i bod/trappehus (X=608..732 -> eksakt sentrert i 3,92 m vegg 474..866!)
-    pb.window_h(608, 732, py1 + ann_t / 2, ann_t)
+    # Ett standard helvindu (M11×15 = 110×145) sentrert i 3,92 m nordvegg (X=615..725, eksakt senter 670!)
+    pb.window_h(615, 725, py1 + ann_t / 2, ann_t)
     pb.text(670, py1 - 14, "Innebygd kjeller + Utebod (3,92 × 2,10 m)", size=10.5, weight="800", fill="#ea580c")
 
     # =========================================================================
@@ -346,23 +346,24 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(-135, 314, "Verandadør NV", size=9.2, weight="800", fill="#0369a1")
 
     # =========================================================================
-    # 6. WINDOWS (4 MATCHING EAST WINDOWS 100 % ALIGNED BETWEEN 1. ETG & 2. ETG!)
+    # 6. WINDOWS (KUN 3 STANDARDMÅL PÅ HELE HUSET: M11×15 = 110×145 • M6×15 = 60×145 • M11×11 = 110×110!)
     # =========================================================================
     # (WC ligger bak innebygd kjellernedgang -> mekanisk avtrekk som i Alt 1, ingen nordvindu!)
-    pb.window_v(wo / 2, 100, 220, wo)           # Trapp vest
-    pb.window_v(wo / 2, 308, 363, wo)           # Garderobe / Vask vest (smalt 55 cm — rett under 2.etg Bod/Vask!)
-    pb.window_v(-wd + wo / 2, 448, 530, wo)     # Stue vest nord
-    pb.window_v(-wd + wo / 2, 554, 684, wo)     # Stue vest midtvindu (130 cm, eksakt sentrert på tverrgavl & 2F verandadør!)
-    pb.window_v(-wd + wo / 2, 708, 790, wo)     # Stue vest sør
-    pb.window_h(-215, -75, wy2 - wo / 2, wo)    # Vest-tilbygg sørvindu
-    pb.window_v(wo / 2, 915, 1045, wo)          # Spisestue vest (130 cm — 100 % likt 2.etg TV-stue!)
-    pb.window_h(85, 205, tl - wo / 2, wo)       # Sørgavl vest (speilet m/ 2.etg!)
-    pb.window_h(661, 781, tl - wo / 2, wo)      # Sørgavl øst — Kjøkken (speilet m/ 2.etg!)
-    # 4 100 % SPEILSYMMETRISKE ØSTVINDUER (100 cm hver: 148 | 100 | 206 | 100 | 58 | 100 | 206 | 100 | 148 = 1166 cm!)
-    pb.window_v(866 - wo / 2, 148, 248, wo)     # Øst 1: Bad 1.etg / Hovedsov 2.etg (148 cm fra nord!)
-    pb.window_v(866 - wo / 2, 454, 554, wo)     # Øst 2: Sov / Kontor 1.etg (#1) / Bad 2.etg (speilet m/ #3!)
-    pb.window_v(866 - wo / 2, 612, 712, wo)     # Øst 3: Sov / Kontor 1.etg (#2) / Sov 2 2.etg (speilet m/ #2!)
-    pb.window_v(866 - wo / 2, 918, 1018, wo)    # Øst 4: Kjøkken 1.etg (eksakt sentrert over Belfast-vask!) / Soverom 3 (148 cm fra sør!)
+    pb.window_h(145, 205, wo / 2, wo)           # Trapp nord — NYTT halvvindu (M6×15 = 60×145, rett ved takoverheng!)
+    pb.window_v(wo / 2, 105, 215, wo)           # Trapp vest (M11×15 = 110×145)
+    pb.window_v(wo / 2, 305, 365, wo)           # Garderobe / Vask vest (M6×15 = 60×145 halvvindu!)
+    pb.window_v(-wd + wo / 2, 480, 540, wo)     # Stue vest nord (M6×15 = 60×145 halvvindu)
+    pb.window_v(-wd + wo / 2, 564, 674, wo)     # Stue vest midtvindu (M11×15 = 110×145, sentrert på tverrgavl & 2F verandadør!)
+    pb.window_v(-wd + wo / 2, 698, 758, wo)     # Stue vest sør (M6×15 = 60×145 halvvindu)
+    pb.window_h(-205, -95, wy2 - wo / 2, wo)    # Vest-tilbygg sørvindu (M11×15 = 110×145, sentrert i 3,00 m vegg!)
+    pb.window_v(wo / 2, 925, 1035, wo)          # Spisestue vest (M11×15 = 110×145 — 100 % likt 2.etg Sofastue!)
+    pb.window_h(90, 200, tl - wo / 2, wo)       # Sørgavl vest (M11×15 = 110×145, speilet m/ 2.etg!)
+    pb.window_h(666, 776, tl - wo / 2, wo)      # Sørgavl øst — Kjøkken (M11×15 = 110×145, speilet m/ 2.etg!)
+    # 4 100 % SPEILSYMMETRISKE ØSTVINDUER (M11×15 = 110 cm hver: 144 | 110 | 197 | 110 | 44 | 110 | 197 | 110 | 144 = 1166 cm!)
+    pb.window_v(866 - wo / 2, 144, 254, wo)     # Øst 1: Bad 1.etg / Hovedsov 2.etg (144 cm fra nord!)
+    pb.window_v(866 - wo / 2, 451, 561, wo)     # Øst 2: Sov / Kontor 1.etg (#1) / Bad 2.etg (speilet m/ #3!)
+    pb.window_v(866 - wo / 2, 605, 715, wo)     # Øst 3: Sov / Kontor 1.etg (#2) / Sov 2 2.etg (speilet m/ #2!)
+    pb.window_v(866 - wo / 2, 912, 1022, wo)    # Øst 4: Kjøkken 1.etg (sentrert over Belfast-vask!) / Soverom 3 (144 cm fra sør!)
 
     # =========================================================================
     # 7. FIXTURES & FURNITURE
@@ -693,17 +694,17 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.path(f"M {px_w - 62:.1f} {py_w2:.1f} A 62 62 0 0 1 {px_w:.1f} {py_w2 - 62:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
     pb.double_terrace_door_h(rx, tl - wo / 2, 150, wall_t=wo, swing_down=False)
 
-    pb.window_h(185, 295, wo / 2, wo)           # Hall/Trapp nord (flyttet 90 cm vest -> 72 cm over nord-overbygg & klar av trappeløp!)
-    pb.window_v(wo / 2, 100, 220, wo)
-    pb.window_v(wo / 2, 308, 363, wo)
-    pb.window_v(wo / 2, 915, 1045, wo)          # Sofastue vest: KUN 1 vindu (130 cm — 100 % linjert m/ 1.etg Spisestue!)
-    pb.window_h(85, 205, tl - wo / 2, wo)
-    pb.window_h(661, 781, tl - wo / 2, wo)
-    # 4 100 % SPEILSYMMETRISKE ØSTVINDUER (100 cm hver — 100 % likt 1.etg: 148 | 100 | 206 | 100 | 58 | 100 | 206 | 100 | 148!)
-    pb.window_v(866 - wo / 2, 148, 248, wo)     # Øst 1: Hovedsov 2.etg / Bad 1.etg (148 cm fra nord)
-    pb.window_v(866 - wo / 2, 454, 554, wo)     # Øst 2: Bad 2.etg / Sov 1.etg (#1)
-    pb.window_v(866 - wo / 2, 612, 712, wo)     # Øst 3: Sov 2 2.etg / Sov 1.etg (#2)
-    pb.window_v(866 - wo / 2, 918, 1018, wo)    # Øst 4: Soverom 3 2.etg / Kjøkken 1.etg (148 cm fra sør)
+    pb.window_h(185, 295, wo / 2, wo)           # Hall/Trapp nord (M11×15 = 110×145, 72 cm over nord-overbygg!)
+    pb.window_v(wo / 2, 105, 215, wo)           # Trapp vest (M11×15 = 110×145)
+    pb.window_v(wo / 2, 305, 365, wo)           # Bod/Vask vest (M6×15 = 60×145 halvvindu)
+    pb.window_v(wo / 2, 925, 1035, wo)          # Sofastue vest: KUN 1 vindu (M11×15 = 110×145 — 100 % linjert m/ 1.etg Spisestue!)
+    pb.window_h(90, 200, tl - wo / 2, wo)       # Sørgavl vest (M11×15 = 110×145)
+    pb.window_h(666, 776, tl - wo / 2, wo)      # Sørgavl øst (M11×15 = 110×145)
+    # 4 100 % SPEILSYMMETRISKE ØSTVINDUER (M11×15 = 110 cm hver — 100 % likt 1.etg: 144 | 110 | 197 | 110 | 44 | 110 | 197 | 110 | 144!)
+    pb.window_v(866 - wo / 2, 144, 254, wo)     # Øst 1: Hovedsov 2.etg / Bad 1.etg (144 cm fra nord)
+    pb.window_v(866 - wo / 2, 451, 561, wo)     # Øst 2: Bad 2.etg / Sov 1.etg (#1)
+    pb.window_v(866 - wo / 2, 605, 715, wo)     # Øst 3: Sov 2 2.etg / Sov 1.etg (#2)
+    pb.window_v(866 - wo / 2, 912, 1022, wo)    # Øst 4: Soverom 3 2.etg / Kjøkken 1.etg (144 cm fra sør)
 
     pb.stairs_u(27, 27, 212, 212, floor=2)
     pb.line(130, 27, 195, 126, stroke="#0f172a", sw=2.0, dash="5,4")
