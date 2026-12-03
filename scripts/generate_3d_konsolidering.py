@@ -416,17 +416,34 @@ def add_main_house_shell(sc: Scene3D, view: str):
         sc.add_poly(near_ann, "#1e293b", stroke="#0f172a", sw=1.8, layer=8)
         sc.add_line((NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), stroke="#475569", sw=1.8, layer=8, depth_bias=-6.0)
     elif view == "so":
-        # Subtle clean east face of north overbygg + exterior landing peeking behind main east wall on layer=1!
-        sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.1, layer=1)
-        sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)], "#f8fafc", stroke="#1e293b", sw=1.4, layer=1)
-        sc.add_poly([(W_MAIN, L_MAIN + 40, 36), (W_MAIN + 130, L_MAIN + 40, 36), (W_MAIN + 130, L_MAIN + 170, 36), (W_MAIN, L_MAIN + 170, 36)],
-                    "#cbd5e1", stroke="#475569", sw=1.0, layer=1)
-        sc.add_poly([(W_MAIN, L_MAIN + 40, 0), (W_MAIN + 130, L_MAIN + 40, 0), (W_MAIN + 130, L_MAIN + 40, 36), (W_MAIN, L_MAIN + 40, 36)],
-                    "#94a3b8", stroke="#475569", sw=1.0, layer=1)
-        sc.add_poly([(W_MAIN + 130, L_MAIN + 40, 0), (W_MAIN + 130, L_MAIN + 170, 0), (W_MAIN + 130, L_MAIN + 170, 36), (W_MAIN + 130, L_MAIN + 40, 36)],
-                    "#94a3b8", stroke="#475569", sw=1.0, layer=1)
+        # Clean east face of north overbygg + centered 110/210 door + landing + 3 north steps + handrail peeking behind main east wall (layer < 2)!
+        sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.1, layer=1.0)
+        sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)], "#f8fafc", stroke="#1e293b", sw=1.4, layer=1.0)
+        for sz in range(68, int(NZ_EAVES) - 6, 28):
+            sc.add_line((W_MAIN + 0.4, L_MAIN, sz), (W_MAIN + 0.4, PY_N, sz), stroke="#cbd5e1", sw=0.6, layer=1.0, depth_bias=-2.0, opacity=0.65)
+        add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 42.0, 248.0, layer=1.2)
+        # Exterior landing (1,30 × 1,30 m) + 3 steps going north
+        x_r1, x_r2 = W_MAIN, W_MAIN + 130.0
+        y_r1, y_r2 = L_MAIN + 40.0, L_MAIN + 170.0
+        sc.add_poly([(x_r1, y_r1, 36), (x_r2, y_r1, 36), (x_r2, y_r2, 36), (x_r1, y_r2, 36)], "#cbd5e1", stroke="#475569", sw=1.0, layer=1.4)
+        sc.add_poly([(x_r1, y_r1, 0), (x_r2, y_r1, 0), (x_r2, y_r1, 36), (x_r1, y_r1, 36)], "#94a3b8", stroke="#475569", sw=1.0, layer=1.4)
+        sc.add_poly([(x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r2, y_r2, 36), (x_r2, y_r1, 36)], "#94a3b8", stroke="#475569", sw=1.0, layer=1.4)
+        for idx_s, z_top in enumerate([27.0, 18.0, 9.0]):
+            ya_s = y_r2 + idx_s * 25.0
+            yb_s = ya_s + 25.0
+            sc.add_poly([(x_r1, ya_s, z_top), (x_r2, ya_s, z_top), (x_r2, yb_s, z_top), (x_r1, yb_s, z_top)], "#cbd5e1", stroke="#475569", sw=0.9, layer=1.4)
+            sc.add_poly([(x_r2, ya_s, 0), (x_r2, yb_s, 0), (x_r2, yb_s, z_top), (x_r2, ya_s, z_top)], "#94a3b8", stroke="#475569", sw=0.9, layer=1.4)
+        # Matching slim handrail on south & east edges
+        xr_h, yr_s, yr_m, yr_n = x_r2 - 4.0, y_r1 + 4.0, y_r2 - 4.0, y_r2 + 71.0
+        for px_h, py_h, zb_h in [(W_MAIN + 6, yr_s, 36), (xr_h, yr_s, 36), (xr_h, yr_m, 36), (xr_h, yr_n, 9)]:
+            sc.add_line((px_h, py_h, zb_h), (px_h, py_h, zb_h + 84), stroke="#334155", sw=1.8, layer=1.6, depth_bias=-4.0)
+        for dz_h, sw_h in [(84.0, 2.0), (44.0, 1.2)]:
+            sc.add_line((W_MAIN + 6, yr_s, 36 + dz_h), (xr_h, yr_s, 36 + dz_h), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
+            sc.add_line((xr_h, yr_s, 36 + dz_h), (xr_h, yr_m, 36 + dz_h), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
+            sc.add_line((xr_h, yr_m, 36 + dz_h), (xr_h, yr_n, 9 + dz_h), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
+        # East roof slope of north annex
         sc.add_poly([(NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), (W_MAIN + N_OV_S, PY_N + N_OV, NZ_OV), (W_MAIN + N_OV_S, L_MAIN, NZ_OV)],
-                    "#1e293b", stroke="#0f172a", sw=1.5, layer=1)
+                    "#1e293b", stroke="#0f172a", sw=1.5, layer=1.8)
 
 
 def add_west_wing_and_veranda(sc: Scene3D, view: str):
