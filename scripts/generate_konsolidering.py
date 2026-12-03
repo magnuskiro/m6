@@ -212,9 +212,8 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.door(866 - ann_t / 2, -70, 100, "v_up_right", wall_t=ann_t)
     pb.text(918, -118, "Kjeller / Bod", size=9.6, weight="800", fill="#334155")
     pb.text(918, -104, "(100/210)", size=8.8, weight="600", fill="#64748b")
-    # To kors-sprosse nordvinduer i bod/trappehus (matcher render_4hjorner_nordost.jpg!)
-    pb.window_h(536, 660, py1 + ann_t / 2, ann_t)
-    pb.window_h(740, 802, py1 + ann_t / 2, ann_t)
+    # Ett stort sentrert kors-sprosse nordvindu i bod/trappehus (X=608..732 -> eksakt sentrert i 3,92 m vegg 474..866!)
+    pb.window_h(608, 732, py1 + ann_t / 2, ann_t)
     pb.text(670, py1 - 14, "Innebygd kjeller + Utebod (3,92 × 2,10 m)", size=10.5, weight="800", fill="#ea580c")
 
     # =========================================================================

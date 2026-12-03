@@ -353,9 +353,8 @@ def draw_north_konsolidering(d: ElevDraw):
     d.rect(0, -Z_NORTH_EAVES, px_l, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.6)
     d.siding(0, -Z_NORTH_EAVES, px_l, Z_NORTH_EAVES - 40)
     d.rect(0, -40, px_l, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # Matching render_4hjorner_nordost.jpg north windows: narrow single (64..126) + double kors-sprosse (206..330)
-    d.kors_win(64, -236, 62, 134, single=True)
-    d.kors_win(206, -236, 124, 134, single=False)
+    # Ett stort sentrert dobbelt kors-sprossevindu i 3,92 m vegg (x_plot = 134..258, eksakt midt = 196!)
+    d.kors_win(134, -236, 124, 134, single=False)
     d.text(196, -72, "Innebygd kjeller + Utebod (3,92 m)", size=10.2, weight="700", fill="#475569")
 
     # Right 2,30 m (x_plot = 392..622): Open covered entrance portal w/ recessed main north entrance door + sidefelt!

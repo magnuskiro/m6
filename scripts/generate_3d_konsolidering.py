@@ -358,8 +358,7 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.8, layer=4)
         for sz in range(68, int(NZ_EAVES) - 6, 28):
             sc.add_line((PX2, PY_N + 0.5, sz), (W_MAIN, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
-        add_kors_north(sc, PY_N, 536, 660, 102, 236, single=False, layer=5)
-        add_kors_north(sc, PY_N, 740, 802, 102, 236, single=True, layer=5)
+        add_kors_north(sc, PY_N, 608, 732, 102, 236, single=False, layer=5)
 
         # 3) Unified 32,7° parallel gable roof over FULL 6,22 × 2,10 m north overbygg (+40 cm overhang, proper painter's order!)
         east_ann_slope = [
