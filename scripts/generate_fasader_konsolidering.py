@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""
+Generate all 4 architectural facade elevations (Vest, Øst, Sør, Nord) for
+Myrteveien 6 — KONSOLIDERING (1. etg Utkast 17 / 2. etg Utkast 14):
+  - 100 % original 11,66 × 8,66 m main footprint (0 m north heated ext, 0 m south ext!)
+  - 1-story 4,07 × 3,00 m west living room wing (Y=415..822) topped by a covered 12,2 m²
+    2nd-floor West Veranda (white wooden picket railing + 2 corner columns supporting 32,7° cross-gable!)
+  - Exact 32,7° main roof (ridge Z=8,88 m) & 32,7° west cross-gable (ridge Z=7,41 m, +33 cm clear of chimney!)
+  - 4 identically aligned 100 cm kors-sprosse east windows (1F = 2F: Bad/Hovedsov, Sov/Bad2, Sov/Sov2, Kjøkken/Sov3!)
+  - Centered 9,0 m² South Veranda (3,90 × 2,30 m, 2 columns, white picket railing) over 4,0 m south slate terrace
+  - North gable: 2,30 × 1,90 m covered entrance porch roof (0 m heated ext) + open exterior basement stair (Ø→V)
+
+Output:
+  - assets/images/drawings/fasader_konsolidering_alle4.svg
+"""
+
+import math
+import os
+import sys
+
+sys.path.insert(0, "/home/kiro/repos/m6/scripts")
+from generate_fasader_alle4 import ElevDraw, esc
+
+OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
+
+TOTAL_L = 1166.0     # Original 11,66 m main length (0 m north, 0 m south!)
+W_MAIN = 866.0       # Original 8,66 m main width
+WY1 = 415.0          # West wing north wall (reuses existing 1946 bump-out north foundation!)
+WY2 = 822.0          # West wing south wall (reuses existing 1946 bump-out south foundation!)
+WMID = (WY1 + WY2) / 2.0   # 618,5 cm
+W_CW = WY2 - WY1           # 407,0 cm
+WEST_D = 300.0       # 3,00 m west wing & west veranda depth
+PORCH_X1 = 244.0     # Covered entrance roof west edge
+PORCH_X2 = 474.0     # Covered entrance roof east edge (2,30 m wide)
+PORCH_D = 190.0      # 1,90 m deep (+0,50 m overhang)
+Z_FLOOR2 = 320.0
+Z_EAVES = 610.0
+T_MAIN = math.tan(math.radians(32.7))
+Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN        # 888,0 cm
+Z_RIDGE_WING = Z_EAVES + (W_CW / 2.0) * T_MAIN # 740,6 cm (32,7° parallel gable!)
+X_STOP = W_CW / 2.0                            # 203,5 cm (exact 45° valley!)
+Z_PORCH_EAVES = 295.0
+Z_PORCH_RIDGE = Z_PORCH_EAVES + ((PORCH_X2 - PORCH_X1) / 2.0) * T_MAIN  # 368,8 cm
+
+# Exact 4 matched east windows (Y_plan from north=0 to south=1166)
+EAST_WINS = [
+    (148, 248, "Bad 1.etg", "Hovedsov"),
+    (425, 525, "Sov #1", "Bad 2.etg"),
+    (602, 702, "Sov #2", "Sov 2"),
+    (946, 1046, "Kjøkken", "Soverom 3"),
+]
+
+
+def draw_picket_railing(d: ElevDraw, x1, x2, z_floor=320.0, h=102.0):
+    """Classic Norwegian white vertical wooden picket railing on elevation (y = -z)."""
+    y_bot = -z_floor
+    y_top = -(z_floor + h)
+    d.rect(x1, y_top, x2 - x1, 8, fill="#ffffff", stroke="#334155", sw=1.3)
+    d.rect(x1, y_bot - 12, x2 - x1, 7, fill="#ffffff", stroke="#334155", sw=1.2)
+    step = 15
+    px = int(x1 + 9)
+    while px < x2 - 8:
+        d.rect(px, y_top + 8, 6, h - 20, fill="#ffffff", stroke="#475569", sw=0.85)
+        px += step
+
+
+def draw_west_konsolidering(d: ElevDraw):
+    """FASADE VEST — 11,66 m (4,15 | 4,07 | 3,44 m) + 1.etg Stue + overbygd 2.etg Vest-veranda under 32,7° tverrgavl!"""
+    d.rect(-260, -1020, 1620, 1020, fill="#f0f9ff", opacity=0.45)
+    d.rect(-260, 0, 1620, 42, fill="#dcfce7", opacity=0.8)
+    d.line(-260, 0, 1360, 0, stroke="#15803d", sw=3)
+
+    # Covered entrance porch roof peeking on NORTH (left: y = -190..0, +50 cm overhang)
+    d.rect(-PORCH_D, -Z_PORCH_EAVES, 16, Z_PORCH_EAVES - 22, fill="#ffffff", stroke="#334155", sw=1.5)
+    d.rect(-PORCH_D, -22, PORCH_D, 22, fill="#94a3b8", stroke="#334155", sw=1.4)
+    d.poly([(-PORCH_D - 50, -Z_PORCH_EAVES), (0, -Z_PORCH_EAVES), (0, -Z_PORCH_RIDGE), (-PORCH_D - 50, -Z_PORCH_RIDGE)],
+           fill="#1e293b", stroke="#0f172a", sw=2)
+    for ry in range(int(-Z_PORCH_RIDGE) + 20, int(-Z_PORCH_EAVES), 24):
+        d.line(-PORCH_D - 46, ry, -2, ry, stroke="#334155", sw=0.9)
+    d.text(-PORCH_D / 2 - 15, -Z_PORCH_RIDGE - 18, "Inngangstak (1,90 m)", size=10, weight="700", fill="#0369a1")
+
+    # Main 11,66 m west wall (y = 0..1166)
+    d.rect(0, -Z_EAVES, TOTAL_L, Z_EAVES, fill="#ffffff", stroke="#1e293b", sw=2.5)
+    d.siding(0, -Z_EAVES, TOTAL_L, Z_EAVES - 40)
+    d.rect(0, -40, TOTAL_L, 40, fill="#64748b", stroke="#334155", sw=1.5)
+
+    # Main roof (32,7°, 0,60 m overhang at gables: -60..1226)
+    d.poly([(-60, -600), (TOTAL_L + 60, -600), (TOTAL_L + 60, -Z_RIDGE_MAIN), (-60, -Z_RIDGE_MAIN)],
+           fill="#1e293b", stroke="#0f172a", sw=2.5)
+    for ry in range(-860, -600, 34):
+        d.line(-56, ry, TOTAL_L + 56, ry, stroke="#334155", sw=1)
+
+    # Original chimney on west roof slope (y = 720..775 -> +33 cm clear of west wing south valley!)
+    d.rect(720, -905, 55, 195, fill="#7c2d12", stroke="#431407", sw=2.2)
+    d.rect(714, -915, 67, 11, fill="#475569", stroke="#0f172a", sw=1.4)
+    d.text(748, -932, "Orig. pipe (+33 cm klar av kilrenne!)", size=11, weight="700", fill="#9a3412")
+
+    # Main wall windows NORTH of west wing (y = 0..415): Trapp (100..220) + Walk-in/Bod (308..363)
+    d.kors_win(100, -248, 120, 145, single=False)
+    d.kors_win(100, -528, 120, 145, single=False)
+    d.text(160, -75, "Trapp", size=10, weight="700", fill="#64748b")
+    d.kors_win(308, -248, 55, 145, single=True)
+    d.kors_win(308, -528, 55, 145, single=True)
+    d.text(335, -75, "Gard./Bod", size=9.5, weight="700", fill="#64748b")
+
+    # Main wall windows SOUTH of west wing (y = 822..1166): Spisestue 1F (915..1045) + TV-stue 2F (855..960, 995..1100)
+    d.kors_win(915, -248, 130, 145, single=False)
+    d.text(980, -75, "Spisestue", size=10, weight="700", fill="#64748b")
+    d.kors_win(842, -528, 110, 145, single=False)
+    d.kors_win(982, -528, 110, 145, single=False)
+    d.text(965, -356, "TV-stue 2.etg", size=10, weight="700", fill="#64748b")
+
+    # Subtle glimpse of South Veranda extending right (y = 1166..1396)
+    d.rect(TOTAL_L, -320, 230, 20, fill="#ffffff", stroke="#334155", sw=1.6)
+    d.rect(TOTAL_L + 210, -300, 14, 278, fill="#ffffff", stroke="#334155", sw=1.5)
+    draw_picket_railing(d, TOTAL_L, TOTAL_L + 230, 320, 102)
+    d.text(TOTAL_L + 115, -438, "Syd-veranda 2,30 m", size=9.8, weight="700", fill="#047857")
+
+    # 1-STORY WEST WING (y = 415..822, Z = 0..320) + COVERED 2.ETG WEST VERANDA (Z = 320..610) + 32,7° GABLE!
+    # Cast shadow on right of projecting wing
+    d.rect(WY2, -315, 20, 315, fill="#94a3b8", opacity=0.35)
+    # 1.etg Stue outer wall (Z = 0..320)
+    d.rect(WY1, -320, W_CW, 320, fill="#ffffff", stroke="#0f172a", sw=2.8)
+    d.siding(WY1, -320, W_CW, 280)
+    d.rect(WY1, -40, W_CW, 40, fill="#475569", stroke="#1e293b", sw=1.5)
+    # Symmetrical 3-bay kors-sprosse windows behind 3-seter (448..530, 555..685, 708..790)
+    d.kors_win(448, -248, 82, 145, single=True)
+    d.kors_win(555, -248, 130, 145, single=False)
+    d.kors_win(708, -248, 82, 145, single=True)
+    d.text(WMID, -75, "Stue 1.etg (3-fags vestvindu)", size=10, weight="700", fill="#047857")
+
+    # 2.etg OPEN COVERED WEST VERANDA (Z = 320..610): shaded recessed inner wall (X=0) w/ 132 cm veranda door!
+    d.rect(WY1, -Z_EAVES, W_CW, Z_EAVES - 320, fill="#e2e8f0", opacity=0.38, stroke="#334155", sw=1.2)
+    # Recessed 2.etg veranda door on main west wall (y = 540..672)
+    d.french_door_kors(540, -530, 132, 208)
+    # White fascia beam at Z=320 & Z=610 + 2 slim white corner columns supporting the 32,7° cross-gable!
+    d.rect(WY1 - 4, -320, W_CW + 8, 22, fill="#ffffff", stroke="#0f172a", sw=2.0)
+    d.rect(WY1 + 4, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
+    d.rect(WY2 - 22, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
+    draw_picket_railing(d, WY1 + 22, WY2 - 22, 320, 102)
+    d.text(WMID, -552, "Overbygd Vest-veranda 12,2 m²", size=10.5, weight="800", fill="#047857")
+
+    # 32,7° West cross-gable triangle (peak Z = 740,6 cm — 60 cm eaves overhang!)
+    z_rw = -Z_RIDGE_WING
+    z_ov_w = -(Z_EAVES - 60.0 * T_MAIN)  # -571,5
+    d.poly([(WY1 - 60, z_ov_w), (WMID, z_rw), (WY2 + 60, z_ov_w)], fill="#ffffff", stroke="#0f172a", sw=2.8)
+    for sy in range(-615, int(z_rw) + 8, -22):
+        frac = (-sy - (-z_ov_w)) / (Z_RIDGE_WING - (-z_ov_w))
+        hw = (W_CW / 2.0 + 60) * (1.0 - frac) - 12
+        if hw > 16:
+            d.line(WMID - hw, sy, WMID + hw, sy, stroke="#e2e8f0", sw=0.9)
+    # Roof verge fascia along 32,7° cross-gable
+    d.poly([(WY1 - 64, z_ov_w + 2), (WMID, z_rw - 15), (WY2 + 64, z_ov_w + 2),
+            (WY2 + 52, z_ov_w + 12), (WMID, z_rw + 4), (WY1 - 52, z_ov_w + 12)],
+           fill="#1e293b", stroke="#0f172a", sw=2)
+
+    # Slate terraces along ground line (NV 4,15 m + SV/Sør 3,44 + 4,00 m)
+    d.rect(0, -22, WY1, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
+    d.text(WY1 / 2, -6, "Skiferplatting NV (4,15 m)", size=9.5, weight="700", fill="#ffffff")
+    d.rect(WY2, -22, TOTAL_L - WY2 + 230, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
+    d.text((WY2 + TOTAL_L + 160) / 2, -6, "Solkrok SV + Skiferterrasse sør", size=9.5, weight="700", fill="#ffffff")
+
+    d.dim_h(-PORCH_D, 0, 70, "1,90 m", color="#0369a1", bold=True)
+    d.dim_h(0, WY1, 70, "4,15 m (NV)", color="#059669", bold=True)
+    d.dim_h(WY1, WY2, 70, "4,07 m (Stue + 12,2 m² Vest-veranda)", color="#0f172a", bold=True)
+    d.dim_h(WY2, TOTAL_L, 70, "3,44 m (SV)", color="#059669", bold=True)
+    d.dim_h(0, TOTAL_L, 120, "11,66 m (100 % eksisterende huslengde • 0 m nord- og syd-tilbygg • 32,7° tverrgavl = 7,41 m møne)", color="#1d4ed8", bold=True)
+    d.dim_v(-255, -Z_RIDGE_MAIN, 0, "8,88 m møne", bold=True, dx=-20)
+    d.text(560, -1055, "FASADE VEST — KONSOLIDERING (11,66 m + 4,07×3,00 m vest-fløy)", size=22, weight="800", fill="#0f172a")
+    d.text(560, -1024, "1.etg Stue (3-fags vestvindu) + overbygd 12,2 m² Vest-veranda i 2.etg under 32,7° tverrgavl (+33 cm klar av pipe!)", size=12, weight="600", fill="#059669")
+
+
+def draw_east_konsolidering(d: ElevDraw):
+    """FASADE ØST — 11,66 m ren, stram østfasade med 4 eksakt matchende 100 cm kors-sprosse vindusakser (1F = 2F)!
+    x_plot = 1166 - y_plan (Sør = 0, Nord = 1166)."""
+    d.rect(-260, -1020, 1680, 1020, fill="#f0f9ff", opacity=0.45)
+    d.rect(-260, 0, 1680, 42, fill="#dcfce7", opacity=0.8)
+    d.line(-260, 0, 1420, 0, stroke="#15803d", sw=3)
+
+    # Chimney top peeking behind main ridge (y_plan=720..775 -> x_plot=391..446)
+    d.rect(391, -905, 55, 45, fill="#7c2d12", stroke="#431407", sw=2)
+    d.rect(386, -915, 65, 10, fill="#475569", stroke="#0f172a", sw=1.3)
+    d.text(418, -932, "Orig. pipe (+17 cm over møne)", size=11, weight="700", fill="#9a3412")
+
+    # South Veranda peeking on LEFT (x_plot = -230..0)
+    d.rect(-230, -320, 230, 20, fill="#ffffff", stroke="#334155", sw=1.6)
+    d.rect(-224, -300, 14, 278, fill="#ffffff", stroke="#334155", sw=1.5)
+    draw_picket_railing(d, -230, 0, 320, 102)
+    d.text(-115, -438, "Syd-veranda 2,30 m", size=9.8, weight="700", fill="#047857")
+
+    # Open exterior basement stair railing on RIGHT (north side: x_plot = 1166..1278) + entrance porch roof behind
+    d.rect(TOTAL_L, -Z_PORCH_RIDGE, PORCH_D + 50, Z_PORCH_RIDGE - Z_PORCH_EAVES, fill="#1e293b", stroke="#0f172a", sw=1.6, opacity=0.82)
+    d.rect(TOTAL_L, -95, 112, 95, fill="#f1f5f9", stroke="#475569", sw=1.6)
+    d.line(TOTAL_L, -95, TOTAL_L + 112, -95, stroke="#1e293b", sw=2.4)
+    for rx_s in range(int(TOTAL_L) + 14, int(TOTAL_L) + 106, 16):
+        d.line(rx_s, -95, rx_s, -12, stroke="#64748b", sw=1.2)
+    d.text(TOTAL_L + 66, -112, "Utv. kjellertrapp", size=9.5, weight="700", fill="#334155")
+
+    # Main 11,66 m east wall
+    d.rect(0, -Z_EAVES, TOTAL_L, Z_EAVES, fill="#ffffff", stroke="#1e293b", sw=2.5)
+    d.siding(0, -Z_EAVES, TOTAL_L, Z_EAVES - 40)
+    d.rect(0, -40, TOTAL_L, 40, fill="#64748b", stroke="#334155", sw=1.5)
+
+    # Main roof (32,7°, 0,60 m overhang at gables: -60..1226)
+    d.poly([(-60, -600), (TOTAL_L + 60, -600), (TOTAL_L + 60, -Z_RIDGE_MAIN), (-60, -Z_RIDGE_MAIN)],
+           fill="#1e293b", stroke="#0f172a", sw=2.5)
+    for ry in range(-860, -600, 34):
+        d.line(-56, ry, TOTAL_L + 56, ry, stroke="#334155", sw=1)
+
+    # 4 PERFECTLY MATCHED 100 cm EAST WINDOWS (1F = 2F!)
+    for y1, y2, lbl1, lbl2 in EAST_WINS:
+        xa = TOTAL_L - y2
+        wb = y2 - y1
+        cx = xa + wb / 2.0
+        d.kors_win(xa, -248, wb, 145, single=False)
+        d.text(cx, -75, lbl1, size=10, weight="700", fill="#64748b")
+        d.kors_win(xa, -528, wb, 145, single=False)
+        d.text(cx, -355, lbl2, size=10, weight="700", fill="#64748b")
+
+    d.rect(-250, -22, 250, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
+    d.text(-125, -6, "Skiferterrasse sør", size=9.5, weight="700", fill="#ffffff")
+
+    d.dim_h(-230, 0, 70, "2,30 m", color="#059669", bold=True)
+    d.dim_h(0, TOTAL_L, 70, "11,66 m (4 eksakt matchende 100 cm vindusakser • 1F = 2F • 0 m nord- og syd-tilbygg!)", bold=True)
+    d.dim_h(TOTAL_L, TOTAL_L + 112, 70, "1,12 m", color="#475569", bold=True)
+    d.text(583, -1055, "FASADE ØST — KONSOLIDERING (4 sentrerte østvinduer 1F = 2F)", size=22, weight="800", fill="#0f172a")
+    d.text(583, -1024, "1 vindu Kjøkken • 2 vinduer Sov 1.etg (= Bad 2.etg + Sov 2) • 1 vindu Bad 1.etg (= Hovedsov) • ren 11,66 m østfasade", size=12, weight="600", fill="#059669")
+
+
+def draw_south_konsolidering(d: ElevDraw):
+    """FASADE SØR — 8,66 m gavl m/ sentrert 9,0 m² syd-veranda + 3,00 m vest-fløy (1.etg Stue + overbygd 2.etg Vest-veranda)!"""
+    d.rect(-420, -1020, 1420, 1020, fill="#f0f9ff", opacity=0.45)
+    d.rect(-420, 0, 1420, 42, fill="#dcfce7", opacity=0.8)
+    d.line(-420, 0, 1000, 0, stroke="#15803d", sw=3)
+
+    # 3,00 m WEST WING (left: x = -300..0): 1.etg Stue wall (0..320) + open 2.etg West Veranda (320..610) + 32,7° gable roof!
+    d.rect(-WEST_D, -320, WEST_D, 320, fill="#f8fafc", stroke="#1e293b", sw=2.5)
+    d.siding(-WEST_D, -320, WEST_D, 280)
+    d.rect(-WEST_D, -40, WEST_D, 40, fill="#64748b", stroke="#334155", sw=1.5)
+    # 1.etg Stue south window (x = -215..-75, 140 cm double!)
+    d.kors_win(-215, -248, 140, 145, single=False)
+    d.text(-145, -75, "Stue sør", size=10, weight="700", fill="#64748b")
+    # 2.etg West Veranda side elevation (open air between Z=320 and Z=610, white corner column + white picket railing!)
+    d.rect(-WEST_D, -320, WEST_D, 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
+    d.rect(-WEST_D + 6, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
+    draw_picket_railing(d, -WEST_D + 24, 0, 320, 102)
+    # 32,7° cross-gable roof side slope (x = -360..203,5 -> meets main roof slope cleanly!)
+    d.poly([(-WEST_D - 60, -595), (-WEST_D - 60, -Z_RIDGE_WING), (X_STOP, -Z_RIDGE_WING), (0, -595)],
+           fill="#1e293b", stroke="#0f172a", sw=2.2)
+    for ry in range(int(-Z_RIDGE_WING) + 24, -595, 28):
+        d.line(-WEST_D - 56, ry, 0, ry, stroke="#334155", sw=0.9)
+    d.text(-WEST_D / 2, -Z_RIDGE_WING - 18, "32,7° tverrgavl (7,41 m)", size=10.5, weight="700", fill="#0369a1")
+
+    # Original chimney on west roof slope (x = 135..230, top Z = 905)
+    d.rect(135, -905, 95, 195, fill="#7c2d12", stroke="#431407", sw=2.4)
+    d.rect(128, -915, 109, 11, fill="#475569", stroke="#0f172a", sw=1.4)
+    d.text(182, -932, "Orig. pipe 95 cm (+33 cm klar kilrenne!)", size=11, weight="700", fill="#9a3412")
+
+    # Main 8,66 m south gable (x = 0..866)
+    d.poly([(0, 0), (W_MAIN, 0), (W_MAIN, -Z_EAVES), (433, -Z_RIDGE_MAIN), (0, -Z_EAVES)],
+           fill="#ffffff", stroke="#0f172a", sw=3)
+    d.siding(0, -Z_EAVES, W_MAIN, Z_EAVES - 40)
+    d.rect(0, -40, W_MAIN, 40, fill="#64748b", stroke="#334155", sw=1.5)
+    # Main gable roof verge (0,60 m overhang!)
+    z_ov_m = -(Z_EAVES - 60.0 * T_MAIN)  # -571,5
+    d.poly([(-60, z_ov_m), (433, -Z_RIDGE_MAIN - 16), (W_MAIN + 60, z_ov_m),
+            (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
+           fill="#1e293b", stroke="#0f172a", sw=2)
+
+    # 100 % MIRRORED SOUTH GABLE WINDOWS & CENTERED 150 cm TERRACE DOORS (1F + 2F + Loft!)
+    d.kors_win(85, -248, 120, 145, single=False)
+    d.french_door_kors(358, -250, 150, 210)
+    d.kors_win(661, -248, 120, 145, single=False)
+    d.kors_win(85, -528, 120, 145, single=False)
+    d.french_door_kors(358, -530, 150, 208)
+    d.kors_win(661, -528, 120, 145, single=False)
+    d.kors_win(375, -768, 116, 115, single=False)
+
+    # Centered 9,0 m² South Veranda (3,90 × 2,30 m, x = 238..628, 2 white columns + white wooden picket railing!)
+    d.rect(246, -300, 14, 278, fill="#ffffff", stroke="#334155", sw=1.6)
+    d.rect(606, -300, 14, 278, fill="#ffffff", stroke="#334155", sw=1.6)
+    d.rect(238, -320, 390, 20, fill="#ffffff", stroke="#1e293b", sw=2.0)
+    draw_picket_railing(d, 238, 628, 320, 102)
+    d.text(433, -545, "Syd-veranda 9,0 m² (3,90 × 2,30 m • 2 søyler)", size=10.5, weight="700", fill="#047857")
+
+    # 4,0 m south slate terrace
+    d.rect(-WEST_D, -22, WEST_D + W_MAIN, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.8)
+    d.text((W_MAIN - WEST_D) / 2, -6, "Skiferterrasse sør (4,00 m dyp • ute-spisestue 10 pers SV + Grill/Utekjøkken SØ)", size=11, weight="700", fill="#ffffff")
+
+    d.dim_h(-WEST_D, 0, 70, "3,00 m vest", color="#059669", bold=True)
+    d.dim_h(0, W_MAIN, 70, "8,66 m (100 % symmetrisk sørgavl)", bold=True)
+    d.text(283, -1055, "FASADE SØR — KONSOLIDERING (Sentrert 9,0 m² syd-veranda + 3,00 m vest)", size=22, weight="800", fill="#0f172a")
+    d.text(283, -1024, "Speilsymmetrisk sørgavl • 1.etg Stue + overbygd 2.etg Vest-veranda under 32,7° tverrgavl • 0 m syd-tilbygg!", size=12, weight="600", fill="#059669")
+
+
+def draw_north_konsolidering(d: ElevDraw):
+    """FASADE NORD — 0 m nord-tilbygg! Kun overbygd inngangstak (2,30×1,90 m) + åpen utv. kjellertrapp (Ø→V) + Verandadør NV!
+    x_plot = 866 - x_plan (Øst = 0, Vest = 866, Vest-fløy = 866..1166)."""
+    d.rect(-100, -1020, 1440, 1020, fill="#f0f9ff", opacity=0.45)
+    d.rect(-100, 0, 1440, 42, fill="#dcfce7", opacity=0.8)
+    d.line(-100, 0, 1340, 0, stroke="#15803d", sw=3)
+
+    # 3,00 m WEST WING on RIGHT (x_plot = 866..1166): 1.etg Stue w/ VERANDADØR NV + open 2.etg West Veranda + 32,7° roof!
+    d.rect(W_MAIN, -320, WEST_D, 320, fill="#f8fafc", stroke="#1e293b", sw=2.5)
+    d.siding(W_MAIN, -320, WEST_D, 280)
+    d.rect(W_MAIN, -40, WEST_D, 40, fill="#64748b", stroke="#334155", sw=1.5)
+    # 100 cm outward glass Verandadør NV (x_plan = -185..-85 -> x_plot = 951..1051!)
+    d.solid_door(951, -248, 100, 208, glass_top=True)
+    d.rect(961, -234, 80, 132, fill="#dbeafe", stroke="#475569", sw=1.2)
+    d.line(961, -184, 1041, -184, stroke="#ffffff", sw=3.2)
+    d.text(1001, -264, "Verandadør NV", size=10, weight="800", fill="#0369a1")
+    # 2.etg West Veranda side elevation (white column + white picket railing!)
+    d.rect(W_MAIN, -320, WEST_D, 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
+    d.rect(W_MAIN + WEST_D - 24, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
+    draw_picket_railing(d, W_MAIN, W_MAIN + WEST_D - 24, 320, 102)
+    # 32,7° cross-gable roof north slope
+    d.poly([(W_MAIN - X_STOP, -Z_RIDGE_WING), (W_MAIN + WEST_D + 60, -Z_RIDGE_WING),
+            (W_MAIN + WEST_D + 60, -595), (W_MAIN, -595)], fill="#1e293b", stroke="#0f172a", sw=2.2)
+    for ry in range(int(-Z_RIDGE_WING) + 24, -595, 28):
+        d.line(W_MAIN, ry, W_MAIN + WEST_D + 56, ry, stroke="#334155", sw=0.9)
+
+    # Original chimney behind north gable (x_plan = 135..230 -> x_plot = 636..731)
+    d.rect(636, -905, 95, 195, fill="#7c2d12", stroke="#431407", sw=2.2)
+    d.rect(630, -915, 107, 11, fill="#475569", stroke="#0f172a", sw=1.4)
+    d.text(683, -932, "Orig. pipe (+17 cm over møne)", size=11, weight="700", fill="#9a3412")
+
+    # Main 8,66 m NORTH GABLE (x_plot = 0..866)
+    d.poly([(0, 0), (W_MAIN, 0), (W_MAIN, -Z_EAVES), (433, -Z_RIDGE_MAIN), (0, -Z_EAVES)],
+           fill="#ffffff", stroke="#0f172a", sw=3)
+    d.siding(0, -Z_EAVES, W_MAIN, Z_EAVES - 40)
+    d.rect(0, -40, W_MAIN, 40, fill="#64748b", stroke="#334155", sw=1.5)
+    z_ov_m = -(Z_EAVES - 60.0 * T_MAIN)
+    d.poly([(-60, z_ov_m), (433, -Z_RIDGE_MAIN - 16), (W_MAIN + 60, z_ov_m),
+            (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
+           fill="#1e293b", stroke="#0f172a", sw=2)
+
+    # North gable windows (1F WC: x_plan=508..562 -> x_plot=304..358; 2F Hall: x_plan=295..405 -> x_plot=461..571; Loft: 375..491)
+    d.kors_win(304, -248, 54, 145, single=True)
+    d.text(331, -118, "WC", size=9.2, weight="700", fill="#64748b")
+    d.kors_win(461, -528, 110, 145, single=False)
+    d.text(516, -546, "Hall / Repos 2.etg", size=10, weight="700", fill="#64748b")
+    d.kors_win(375, -768, 116, 115, single=False)
+
+    # OPEN EXTERIOR BASEMENT STAIR along north wall (Ø→V down to repos under entrance: x_plan=474..866 -> x_plot=0..392!)
+    d.rect(0, -96, 392, 96, fill="#f1f5f9", stroke="#475569", sw=1.6, opacity=0.88)
+    # Dashed descending stair profile behind concrete retaining wall
+    d.line(20, -18, 306, 8, stroke="#334155", sw=2.0, dash="6,4")
+    d.line(0, -96, 392, -96, stroke="#1e293b", sw=2.4)
+    for rx_s in range(18, 386, 22):
+        d.line(rx_s, -96, rx_s, -22, stroke="#64748b", sw=1.1)
+    d.text(196, -54, "Åpen utv. kjellertrapp (Ø→V ned mot repos)", size=9.8, weight="700", fill="#334155")
+
+    # COVERED ENTRANCE PORCH ROOF ONLY (2,30 × 1,90 m, x_plan=244..474 -> x_plot=392..622, +0,50 m overhang!)
+    px_l, px_r = W_MAIN - PORCH_X2, W_MAIN - PORCH_X1  # 392..622
+    px_m = (px_l + px_r) / 2.0                         # 507
+    d.rect(px_l, -Z_PORCH_EAVES, px_r - px_l, Z_PORCH_EAVES - 22, fill="#e2e8f0", opacity=0.25)
+    # Main entrance door (x_plan=288..388 -> x_plot=478..578) + sidefelt (x_plan=388..432 -> x_plot=434..478)!
+    d.solid_door(478, -248, 100, 208, glass_top=True)
+    d.rect(434, -248, 40, 208, fill="#f8fafc", stroke="#334155", sw=1.4)
+    d.rect(440, -236, 28, 130, fill="#dbeafe", stroke="#475569", sw=1.1)
+    d.line(440, -190, 468, -190, stroke="#ffffff", sw=2.5)
+    d.line(440, -148, 468, -148, stroke="#ffffff", sw=2.5)
+    # Two front white columns + 32,7° entrance gable canopy (+0,50 m overhang: px_l-50..px_r+50)
+    d.rect(px_l + 6, -Z_PORCH_EAVES, 16, Z_PORCH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
+    d.rect(px_r - 22, -Z_PORCH_EAVES, 16, Z_PORCH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
+    d.rect(px_l, -22, px_r - px_l, 22, fill="#94a3b8", stroke="#334155", sw=1.5)
+    z_p_ov = -(Z_PORCH_EAVES - 50.0 * T_MAIN)
+    d.poly([(px_l - 50, z_p_ov), (px_m, -Z_PORCH_RIDGE), (px_r + 50, z_p_ov)], fill="#ffffff", stroke="#0f172a", sw=2.2)
+    d.poly([(px_l - 54, z_p_ov + 2), (px_m, -Z_PORCH_RIDGE - 12), (px_r + 54, z_p_ov + 2),
+            (px_r + 44, z_p_ov + 10), (px_m, -Z_PORCH_RIDGE + 4), (px_l - 44, z_p_ov + 10)],
+           fill="#1e293b", stroke="#0f172a", sw=1.8)
+    d.text(px_m, -276, "Inngangstak 2,30×1,90 m", size=9.2, weight="800", fill="#0369a1")
+
+    d.rect(W_MAIN, -22, WEST_D, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
+    d.text(W_MAIN + WEST_D / 2, -6, "Skiferplatting NV", size=9.5, weight="700", fill="#ffffff")
+
+    d.dim_h(0, W_MAIN, 70, "8,66 m (0 m nord-tilbygg • kun inngangstak + utv. kjellertrapp)", bold=True)
+    d.dim_h(W_MAIN, W_MAIN + WEST_D, 70, "3,00 m vest", color="#059669", bold=True)
+    d.text(583, -1055, "FASADE NORD — KONSOLIDERING (Kun tak over inngang • Utv. kjellertrapp Ø→V)", size=22, weight="800", fill="#0f172a")
+    d.text(583, -1024, "0 m oppvarmet nord-tilbygg • Overbygd inngang m/ sidefelt • Verandadør NV rett ut på skiferplatting!", size=12, weight="600", fill="#0369a1")
+
+
+def main():
+    W, H = 3160, 2120
+    s = 0.72
+    d_vest = ElevDraw(ox=280, oy=945, scale=s)
+    d_ost = ElevDraw(ox=1830, oy=945, scale=s)
+    d_sor = ElevDraw(ox=410, oy=1875, scale=s)
+    d_nord = ElevDraw(ox=1830, oy=1875, scale=s)
+
+    draw_west_konsolidering(d_vest)
+    draw_east_konsolidering(d_ost)
+    draw_south_konsolidering(d_sor)
+    draw_north_konsolidering(d_nord)
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">',
+        f'<rect width="{W}" height="{H}" fill="#faf9f6"/>',
+        f'<rect x="0" y="0" width="{W}" height="122" fill="#0f172a"/>',
+        f'<rect x="0" y="116" width="{W}" height="6" fill="#059669"/>',
+        f'<text x="58" y="54" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — FASADETEGNINGER: KONSOLIDERING (ALLE 4 FASADER)")}</text>',
+        f'<text x="58" y="95" font-size="19" font-weight="500" fill="#cbd5e1">{esc("11,66 × 8,66 m hovedkropp (0 m nord/syd) • 4,07×3,00 m vest-fløy m/ overbygd 12,2 m² Vest-veranda (32,7° tverrgavl) • 4 matchende østvinduer 1F=2F • 9,0 m² syd-veranda")}</text>',
+        f'<line x1="1580" y1="145" x2="1580" y2="{H - 95}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
+        f'<line x1="48" y1="1085" x2="{W - 48}" y2="1085" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
+    ]
+    svg.extend(d_vest.els)
+    svg.extend(d_ost.els)
+    svg.extend(d_sor.els)
+    svg.extend(d_nord.els)
+
+    svg.append(f'<rect x="58" y="{H - 84}" width="{W - 116}" height="58" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
+    svg.append(f'<text x="86" y="{H - 48}" font-size="16" font-weight="600" fill="#1e293b">{esc("• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,41 m (32,7°, +33 cm klar pipe!) • 0,60 m takutstikk • 4 eksakt matchende 100 cm østvinduer • Hvitt spilerekkverk på vest- & syd-veranda")}</text>')
+    svg.append("</svg>")
+
+    out = os.path.join(OUT_DIR, "fasader_konsolidering_alle4.svg")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\n".join(svg))
+    print(f"Wrote {out}")
+
+
+if __name__ == "__main__":
+    main()
