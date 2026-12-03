@@ -1,0 +1,72 @@
+# M6 (#50) — Konsolidering: Låst Status & Tekniske Spesifikasjoner
+
+**Sist oppdatert:** 2026-12-03 (etter commit `96e5695`)  
+**Eiendom:** Myrteveien 6 (Gnr 140 / Bnr 371, 3152 Tolvsrød, Tønsberg)  
+**GitHub Issue:** `#50` (*M6 - arkitekt / hustegning*)
+
+Dette dokumentet er «single source of truth» for gjeldende låst utkast (**Konsolidering**) slik at nye arbeidsøkter og enheter kan fortsette umiddelbart uten konteksttap.
+
+---
+
+## 1. Hovedvolum & Konstruksjon (100 % synkronisert i plan, fasader og 3D)
+
+- **Hovedkropp:** `11,66 × 8,66 m` (eksisterende 1946-fotavtrykk: `0 m` syd-tilbygg, `0 m` oppvarmet nord-tilbygg).
+- **Høyder (fra opprinnelig snitt A/B):**
+  - 1. etg gulv: `C+26,8` (`Z = 0,40 m` over terreng)
+  - 2. etg gulv: `C+29,6` (`Z = 3,20 m`, innvendig takhøyde 1. etg `2,40–2,50 m`)
+  - Loftsgulv: `C+32,3` (`Z = 5,90 m`, innvendig takhøyde 2. etg `2,40 m`)
+  - Gesims hovedtak: `Z = 6,10 m` · Hovedmøne (`32,7°`): `Z = 8,88 m` (innvendig loftsmøne `2,38 m`)
+- **Vest-fløy (1. etg Stue + 2. etg overbygd Vest-veranda):** `4,07 × 3,00 m` (`Y = 4,15..8,22 m` — gjenbruker begge eksisterende 1946-grunnmurer). `32,7°` tverrgavl (`møne 7,41 m`, `+33 cm` klar av eksisterende pipe).
+- **Syd-veranda 2. etg:** Sentrert `9,0 m²` (`3,90 × 2,30 m`, 2 søyler, hvitt spilerekkverk) over `4,00 m` skiferterrasse sør.
+- **Nord-overbygg (1 etasje, kaldt/ubebodd):** **`5,80 × 2,10 m`** (`67 %` av `8,66 m` hovedgavl, `X = 2,86..8,66 m`):
+  - **Øst (`3,40 × 2,10 m`, `X = 5,26..8,66`):** Innebygd kjellernedgang (`Ø→V`) + Utebod/Sportsbod (`~3,0 m²`), sentrert `120×140` nordvindu, `90/210` boddør øst + **3 utetrinn (`60 cm`)** utenfor østveggen (`6,3 m` igjen til ny østgrense).
+  - **Vest (`2,40 × 2,10 m`, `X = 2,86..5,26`):** Overbygd inngangsportal med **`100 cm` ytterdør hengslet på østsiden (slår utover mot øst)** (`X = 3,66..4,66`), **`36 cm` glassfelt mot vest** (`X = 3,30..3,66`), **barnevognplass rett foran glassfeltet** (`X = 3,04..3,64`) og `Ø 1,50 m` snusirkel.
+  - **Tak:** Symmetrisk **`27°` underordnet saltak** (gesims `2,90 m`, møne **`4,38 m`** — `1,72 m` under hovedgesims, `20 cm` utstikk øst/vest, `30 cm` nord). Gir **`96 cm` fri vegg** (`76 cm` fri av takkant) til uendret 1. etg trappevindu.
+
+---
+
+## 2. Standardisert Vinduskatalog (Alt B — `230 cm` overkant)
+
+Kun **3 vindusmål** på hele huset (**27 vinduer totalt**) + **6 Velux takvinduer**:
+- **`20 stk` `120 × 140 cm` (`M12×14`)** — `230 cm` overkant (`Z = 130..270` i 1. etg, `Z = 410..550` i 2. etg; `~90 cm` brystning; ca. `10 cm` dipp bak kjøkkenbenk akseptert).
+- **`5 stk` `60 × 140 cm` (`M6×14`)** — halvvinduer (bl.a. 1. etg Trapp nord `X = 1,30..1,90`, linjert rett under 2. etg Hall/Trapp `X = 1,30..2,50`).
+- **`2 stk` `120 × 110 cm` (`M12×11`)** — loftsgavler nord og sør.
+- **`6 stk` takvinduer (Velux, `120 cm` brede):** `2` vest + `4` øst, 100 % linjert med vindusaksene.
+- **Østfasade (100 % speilsymmetrisk, `1F = 2F`):** `140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140 = 1166 cm`.
+
+---
+
+## 3. Låst Romprogram & Nøkkelmøblering
+
+### 1. etasje (`Utkast 17`)
+- **Felles sluse (`2,3 m²`, `X = 2,52..4,70`, `Y = 0,21..1,40`):** Ytterdør (`X = 3,66..4,66`, slår øst) + vestlig glassfelt (`X = 3,30..3,66`), `M8` WC-dør ut i sluse, `EI60 dør 1.etg (M10)` skjøvet `26 cm` vest (`X = 3,26..4,16`) for **`32 × 98 cm` skohylle** bak åpen dør.
+- **Bad 1. etg (`9,1 m²`):** **Badekar (`168×74`) snudd N–S langs østveggen**, vegghengt WC + **Vask/Tørk (`60×60`)** på nordvegg, **Servant `1,0 m` + speil** og **høyskap (`44×48`)** på fast sørvegg, **dusjnisje `90×120`** i NV + `Ø 1,50 m`.
+- **Sov / Kontor (`13,0 m²`):** Inntrukket dør på eksist. `Y = 4,35`, `180×200` seng + 2 nattbord + `2,7 m` garderobe + skrivepult.
+- **Walk-in Garderobe (`3,7 m²`)** + **Privat Hall (`8,5 m²`)** + **`122 cm` skofri sone Sov/Bad**.
+- **Stue (`~25,4 m²`):** `5,4 × 3,6 m` fri sone (`3+2+2`), rett TV-vegg `Y = 4,35`, Verandadør NV → skiferplatting.
+- **Spisestue (`~14,0 m²`):** 8-seters bord (`210×96`), lav **skjenk (`1,9 m`)** under vestvindu, **vitrineskap (`1,0 m`)** på NV murvegg, **vitrineskap (`1,1 m`)** på sørvegg.
+- **Herskapelig Kjøkken (`~16,8 m²`):** `4,02 m` nordvegg (90 cm komfyr + gruvehette, vitrineskap), Belfast-vask sentrert foran østvindu #4, kjøkkenøy `1,70 × 1,08 m` m/ 3 barstoler.
+
+### 2. etasje (`Utkast 14`)
+- **Hovedsoverom (`13,0 m²`)**, **Bad 2. etg (`7,6 m²`)**, to helt like barnerom (**Sov 2 = `9,8 m²`**, **Soverom 3 = `9,8 m²`**, delevegg `Y = 5,83` midt i huset), **Bod/Vask (`4,3 m²`)**, **Spisestue (`~12,9 m²`)** + **TV-stue (`~18,4 m²`)** + **12,2 m² Vest-veranda** + **9,0 m² Syd-veranda**.
+
+---
+
+## 4. Hovedfiler (Generatorer & Tegninger)
+
+| Type | Skript | Tegning (PNG) |
+|---|---|---|
+| Plan 1. + 2. etg | `scripts/generate_konsolidering.py` | `assets/images/drawings/plan_konsolidering.png`, `plan_konsolidering_1etg.png`, `plan_konsolidering_2etg.png` |
+| 4 Fasader | `scripts/generate_fasader_konsolidering.py` | `assets/images/drawings/fasader_konsolidering_alle4.png` |
+| 4 3D-hjørner | `scripts/generate_3d_konsolidering.py` | `assets/images/drawings/perspektiv_3d_konsolidering_alle4.png` (+ `_sv`, `_nv`, `_no`, `_so`) |
+| Sammenligning loftstrapp | `scripts/generate_loftstrapp_sammenligning.py` | `assets/images/drawings/sammenligning_loftstrapp.png` |
+
+---
+
+## 5. Åpne Beslutninger / Neste Steg
+
+1. **Valg av loftstrapp (avventer beslutning):** Se `assets/images/drawings/sammenligning_loftstrapp.png` — velg mellom:
+   - **Løsning A:** Arkitektens forlengede U-trapp (ut til `X = 3,05`) + dobbelt Velux takvindu (`212–216 cm` frihøyde i takvindusnisje, `176–180 cm` utenfor).
+   - **Løsning B:** 90° L-trapp i 2. etg `Hall / Repos` (`X = 2,40..4,63`) rett opp i mønet (`220–400 cm` frihøyde under vanlig tak, 0 fasadeendring).
+2. **Oppdatering av arkitektbrief / tegningsgrunnlag til KB Arkitekter** når loftstrapp er valgt.
+3. **Evt. fotorealistiske 4-hjørners renders** av den ferdig låste `Konsolidering`-versjonen.

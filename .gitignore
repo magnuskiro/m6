@@ -1,2 +1,4 @@
 # Ignore gdrive symlinked files
 arkitekt
+__pycache__/
+*.pyc
