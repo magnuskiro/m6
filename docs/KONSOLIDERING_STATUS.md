@@ -58,6 +58,7 @@ Kun **3 vindusmål** på hele huset (**27 vinduer totalt**) + **7 Velux takvindu
 | Type | Skript | Tegning (PNG) |
 |---|---|---|
 | Plan 1. + 2. etg | `scripts/generate_konsolidering.py` | `assets/images/drawings/plan_konsolidering.png`, `plan_konsolidering_1etg.png`, `plan_konsolidering_2etg.png` |
+| Plan Kjeller + Loft | `scripts/generate_kjeller_og_loft.py` | `assets/images/drawings/plan_konsolidering_kjeller_og_loft.png`, `plan_konsolidering_kjeller.png`, `plan_konsolidering_loft.png` |
 | 4 Fasader | `scripts/generate_fasader_konsolidering.py` | `assets/images/drawings/fasader_konsolidering_alle4.png` |
 | 4 3D-hjørner | `scripts/generate_3d_konsolidering.py` | `assets/images/drawings/perspektiv_3d_konsolidering_alle4.png` (+ `_sv`, `_nv`, `_no`, `_so`) |
 | Sammenligning loftstrapp | `scripts/generate_loftstrapp_sammenligning.py` | `assets/images/drawings/sammenligning_loftstrapp.png` |
