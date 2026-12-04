@@ -15,6 +15,9 @@
       flex-wrap: wrap;
     }
     .drawing-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-color);
       color: var(--text-muted);
@@ -30,6 +33,21 @@
       color: #ffffff;
       border-color: transparent;
       box-shadow: var(--shadow-glow);
+    }
+    .ag-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: url(#ag-grad);
+      transition: fill 0.2s ease;
+    }
+    .ag-icon-sm {
+      width: 13px;
+      height: 13px;
+    }
+    .drawing-tab-btn.active .ag-icon,
+    .drawing-tab-btn:hover .ag-icon {
+      fill: #ffffff;
     }
     .drawings-grid {
       display: grid;
@@ -73,6 +91,9 @@
       height: 500px;
     }
     .drawing-badge.badge-new {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       color: var(--accent-emerald, #34d399);
       border-color: rgba(52, 211, 153, 0.55);
     }
@@ -114,6 +135,21 @@
   </style>
 </head>
 <body>
+
+  <!-- Reusable Google Antigravity Icon Symbol -->
+  <svg aria-hidden="true" style="position:absolute; width:0; height:0; overflow:hidden;">
+    <defs>
+      <linearGradient id="ag-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#3186FF"/>
+        <stop offset="38%" stop-color="#00B95C"/>
+        <stop offset="72%" stop-color="#FBBC04"/>
+        <stop offset="100%" stop-color="#FC413D"/>
+      </linearGradient>
+      <symbol id="antigravity-icon" viewBox="0 0 24 24">
+        <path d="M21.751 22.607c1.34 1.005 3.35.335 1.508-1.508C17.73 15.74 18.904 1 12.037 1 5.17 1 6.342 15.74.815 21.1c-2.01 2.009.167 2.511 1.507 1.506 5.192-3.517 4.857-9.714 9.715-9.714 4.857 0 4.522 6.197 9.714 9.715z"/>
+      </symbol>
+    </defs>
+  </svg>
 
   <!-- Sticky Header Nav -->
   <header>
@@ -202,13 +238,13 @@
             ARKITEKTUR & DOKUMENTASJON
           </span>
           <h2 class="section-title" style="font-size:2rem; margin-top:0.3rem;">Arkitekttegninger, Plantegninger & Perspektiver</h2>
-          <p class="section-desc">Siste låste utkast (<strong>Konsolidering</strong>) med fotorealistiske perspektiver, 4-etasjers plantegninger, fasader og 3D-modeller — samt tidligere KB-utkast og 1946/1947-arkiv i fanene. Klikk på et bilde for fullskjerm.</p>
+          <p class="section-desc">Siste <strong>Gemini - generert</strong> utkast med fotorealistiske perspektiver, 4-etasjers plantegninger, fasader og 3D-modeller — samt tidligere KB-utkast og 1946/1947-arkiv i fanene. Klikk på et bilde for fullskjerm.</p>
         </div>
       </div>
 
       <!-- Category Filter Tabs -->
       <div class="drawings-category-tabs">
-        <button class="drawing-tab-btn active" onclick="filterDrawings('konsolidering', this)">✨ Konsolidering (Siste utkast)</button>
+        <button class="drawing-tab-btn active" onclick="filterDrawings('gemini', this)"><svg class="ag-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert</button>
         <button class="drawing-tab-btn" onclick="filterDrawings('render', this)">📸 Realistiske Perspektiver</button>
         <button class="drawing-tab-btn" onclick="filterDrawings('plan-ny', this)">🗺️ Nye Plantegninger (4 etg)</button>
         <button class="drawing-tab-btn" onclick="filterDrawings('modell3d', this)">🧊 3D-modeller & Fasader</button>
@@ -222,25 +258,25 @@
       <div class="drawings-grid" id="drawingsGrid">
 
         <!-- =============================================================== -->
-        <!-- KONSOLIDERING (SISTE LÅSTE UTKAST): REALISTISKE PERSPEKTIVER    -->
+        <!-- GEMINI - GENERERT: REALISTISKE PERSPEKTIVER                     -->
         <!-- =============================================================== -->
 
         <!-- Fotorealistiske Perspektiver — Alle 4 Hjørner -->
-        <div class="drawing-card drawing-card-wide" data-cat="konsolidering render">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_alle4.jpg', 'Konsolidering — Fotorealistiske perspektiver fra alle 4 hjørner (NV, NØ, SV, SØ)')">
-            <span class="drawing-badge badge-new">Konsolidering • Realistisk (Alle 4)</span>
+        <div class="drawing-card drawing-card-wide" data-cat="gemini render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_alle4.jpg', 'Gemini - generert — Fotorealistiske perspektiver fra alle 4 hjørner (NV, NØ, SV, SØ)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Realistisk (Alle 4)</span>
             <img src="assets/images/drawings/render_konsolidering_alle4.jpg" alt="Fotorealistiske perspektiver alle 4 hjørner" class="drawing-img">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Fotorealistiske Perspektiver — Alle 4 Hjørner (Konsolidering)</div>
-            <div class="drawing-desc">Samlet 4-hjørners visualisering av låst Konsolidering på naturtomt i Tolvsrød — liggende hvit trekledning, sort dobbeltkrummet takstein, rene korspost-vinduer, 7 Velux-takvinduer, 5,80 × 2,10 m nord-overbygg, overbygd Vest-veranda (32,7°) og symmetrisk 9,0 m² Syd-veranda.</div>
+            <div class="drawing-title">Fotorealistiske Perspektiver — Alle 4 Hjørner (Gemini - generert)</div>
+            <div class="drawing-desc">Samlet 4-hjørners visualisering på naturtomt i Tolvsrød — liggende hvit trekledning, sort dobbeltkrummet takstein, rene korspost-vinduer, 7 Velux-takvinduer, 5,80 × 2,10 m nord-overbygg, overbygd Vest-veranda (32,7°) og symmetrisk 9,0 m² Syd-veranda.</div>
           </div>
         </div>
 
         <!-- Realistisk Nordvest (NV) -->
-        <div class="drawing-card" data-cat="konsolidering render">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_nordvest.jpg', 'Konsolidering — Fotorealistisk perspektiv Nordvest (NV)')">
-            <span class="drawing-badge badge-new">Realistisk • Nordvest (NV)</span>
+        <div class="drawing-card" data-cat="gemini render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_nordvest.jpg', 'Gemini - generert — Fotorealistisk perspektiv Nordvest (NV)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Nordvest (NV)</span>
             <img src="assets/images/drawings/render_konsolidering_nordvest.jpg" alt="Fotorealistisk perspektiv Nordvest" class="drawing-img photo" loading="lazy">
           </div>
           <div class="drawing-body">
@@ -250,9 +286,9 @@
         </div>
 
         <!-- Realistisk Nordøst (NØ) -->
-        <div class="drawing-card" data-cat="konsolidering render">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_nordost.jpg', 'Konsolidering — Fotorealistisk perspektiv Nordøst (NØ)')">
-            <span class="drawing-badge badge-new">Realistisk • Nordøst (NØ)</span>
+        <div class="drawing-card" data-cat="gemini render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_nordost.jpg', 'Gemini - generert — Fotorealistisk perspektiv Nordøst (NØ)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Nordøst (NØ)</span>
             <img src="assets/images/drawings/render_konsolidering_nordost.jpg" alt="Fotorealistisk perspektiv Nordøst" class="drawing-img photo" loading="lazy">
           </div>
           <div class="drawing-body">
@@ -262,9 +298,9 @@
         </div>
 
         <!-- Realistisk Sørvest (SV) -->
-        <div class="drawing-card" data-cat="konsolidering render">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_sorvest.jpg', 'Konsolidering — Fotorealistisk perspektiv Sørvest (SV)')">
-            <span class="drawing-badge badge-new">Realistisk • Sørvest (SV)</span>
+        <div class="drawing-card" data-cat="gemini render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_sorvest.jpg', 'Gemini - generert — Fotorealistisk perspektiv Sørvest (SV)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Sørvest (SV)</span>
             <img src="assets/images/drawings/render_konsolidering_sorvest.jpg" alt="Fotorealistisk perspektiv Sørvest" class="drawing-img photo" loading="lazy">
           </div>
           <div class="drawing-body">
@@ -274,9 +310,9 @@
         </div>
 
         <!-- Realistisk Sørøst (SØ) -->
-        <div class="drawing-card" data-cat="konsolidering render">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_sorost.jpg', 'Konsolidering — Fotorealistisk perspektiv Sørøst (SØ)')">
-            <span class="drawing-badge badge-new">Realistisk • Sørøst (SØ)</span>
+        <div class="drawing-card" data-cat="gemini render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_sorost.jpg', 'Gemini - generert — Fotorealistisk perspektiv Sørøst (SØ)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Sørøst (SØ)</span>
             <img src="assets/images/drawings/render_konsolidering_sorost.jpg" alt="Fotorealistisk perspektiv Sørøst" class="drawing-img photo" loading="lazy">
           </div>
           <div class="drawing-body">
@@ -286,62 +322,62 @@
         </div>
 
         <!-- =============================================================== -->
-        <!-- KONSOLIDERING: NYE PLANTEGNINGER (ALLE 4 ETASJER)               -->
+        <!-- GEMINI - GENERERT: NYE PLANTEGNINGER (ALLE 4 ETASJER)           -->
         <!-- =============================================================== -->
 
         <!-- Plantegning 1. + 2. Etasje (Samlet) -->
-        <div class="drawing-card drawing-card-wide" data-cat="konsolidering plan-ny">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering.png', 'Konsolidering — Samlet plantegning 1. og 2. etasje')">
-            <span class="drawing-badge badge-new">Plan 1. + 2. etg (Samlet)</span>
-            <img src="assets/images/drawings/plan_konsolidering.png" alt="Plantegning Konsolidering 1. og 2. etasje" class="drawing-img" loading="lazy">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering.png', 'Gemini - generert — Samlet plantegning 1. og 2. etasje')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan 1. + 2. etg</span>
+            <img src="assets/images/drawings/plan_konsolidering.png" alt="Plantegning 1. og 2. etasje" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Plantegning 1. &amp; 2. Etasje — Samlet Oversikt (Konsolidering)</div>
+            <div class="drawing-title">Plantegning 1. &amp; 2. Etasje — Samlet Oversikt</div>
             <div class="drawing-desc">Komplett sammenstilling av 1. og 2. etasje på eksisterende 1946-fotavtrykk (11,66 × 8,66 m + 4,07 × 3,00 m vest-fløy + 5,80 × 2,10 m nord-overbygg). Klargjort for fleksibel bruk som én stor familiebolig eller fremtidig 2-generasjons-/utleieløsning.</div>
           </div>
         </div>
 
         <!-- Plantegning 1. Etasje -->
-        <div class="drawing-card" data-cat="konsolidering plan-ny">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_1etg.png', 'Konsolidering — Plantegning 1. etasje')">
-            <span class="drawing-badge badge-new">Plan 1. etg</span>
-            <img src="assets/images/drawings/plan_konsolidering_1etg.png" alt="Plantegning Konsolidering 1. etasje" class="drawing-img" loading="lazy">
+        <div class="drawing-card" data-cat="gemini plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_1etg.png', 'Gemini - generert — Plantegning 1. etasje')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan 1. etg</span>
+            <img src="assets/images/drawings/plan_konsolidering_1etg.png" alt="Plantegning 1. etasje" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Plantegning 1. Etasje (Konsolidering)</div>
+            <div class="drawing-title">Plantegning 1. Etasje</div>
             <div class="drawing-desc">Alderstilpasset 1. etasje med herskapelig kjøkken (16,8 m², kjøkkenøy 1,60 × 1,08 m), spisestue (14,0 m²), stue (25,4 m²) med Verandadør NV, Bad 1.etg (9,1 m², utadslående M10-dør, badekar + dusjnisje + Ø 1,50 m), Sov/Kontor (13,0 m²), walk-in garderobe og overbygd portal.</div>
           </div>
         </div>
 
         <!-- Plantegning 2. Etasje -->
-        <div class="drawing-card" data-cat="konsolidering plan-ny">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_2etg.png', 'Konsolidering — Plantegning 2. etasje (Låst Loftstrapp Løsning A)')">
-            <span class="drawing-badge badge-new">Plan 2. etg</span>
-            <img src="assets/images/drawings/plan_konsolidering_2etg.png" alt="Plantegning Konsolidering 2. etasje" class="drawing-img" loading="lazy">
+        <div class="drawing-card" data-cat="gemini plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_2etg.png', 'Gemini - generert — Plantegning 2. etasje (Låst Loftstrapp Løsning A)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan 2. etg</span>
+            <img src="assets/images/drawings/plan_konsolidering_2etg.png" alt="Plantegning 2. etasje" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Plantegning 2. Etasje (Konsolidering)</div>
+            <div class="drawing-title">Plantegning 2. Etasje</div>
             <div class="drawing-desc">Hovedsoverom (13,0 m²), to like barnerom (9,8 m² hver), Bad 2.etg (7,6 m² med 60×140 halvvindu klar av dusj), Bod/Vask (4,3 m²), spisestue + TV-stue, låst Loftstrapp Løsning A (ut til X=3,05 m under dobbelt Velux), 12,2 m² Vest-veranda og 9,0 m² Syd-veranda.</div>
           </div>
         </div>
 
         <!-- Plantegning Kjeller + Loft (Samlet) -->
-        <div class="drawing-card drawing-card-wide" data-cat="konsolidering plan-ny">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller_og_loft.png', 'Konsolidering — Samlet plantegning Kjeller (U.etg) og Loftsetasje')">
-            <span class="drawing-badge badge-new">Plan Kjeller + Loft (Samlet)</span>
-            <img src="assets/images/drawings/plan_konsolidering_kjeller_og_loft.png" alt="Plantegning Konsolidering Kjeller og Loft" class="drawing-img" loading="lazy">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller_og_loft.png', 'Gemini - generert — Samlet plantegning Kjeller (U.etg) og Loftsetasje')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan Kjeller + Loft</span>
+            <img src="assets/images/drawings/plan_konsolidering_kjeller_og_loft.png" alt="Plantegning Kjeller og Loft" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Plantegning Kjeller &amp; Loft — Samlet Oversikt (Konsolidering)</div>
+            <div class="drawing-title">Plantegning Kjeller &amp; Loft — Samlet Oversikt</div>
             <div class="drawing-desc">Komplett underetasje (100 % beholdte 1946-vegger U.01–U.08, ±1 cm mot 10e) og fullt utnyttet loftsetasje (~37,5 m² måleverdig BRA, 2,38 m hanebjelke, låst Loftstrapp Løsning A og alle 7 Velux-takvinduer).</div>
           </div>
         </div>
 
         <!-- Plantegning Kjeller (U.etg) -->
-        <div class="drawing-card" data-cat="konsolidering plan-ny">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller.png', 'Konsolidering — Plantegning Kjeller (100 % eksisterende 1946-vegger U.01–U.08)')">
-            <span class="drawing-badge badge-new">Plan Kjeller (100 % 1946-vegger)</span>
-            <img src="assets/images/drawings/plan_konsolidering_kjeller.png" alt="Plantegning Konsolidering Kjeller" class="drawing-img" loading="lazy">
+        <div class="drawing-card" data-cat="gemini plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller.png', 'Gemini - generert — Plantegning Kjeller (100 % eksisterende 1946-vegger U.01–U.08)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan Kjeller</span>
+            <img src="assets/images/drawings/plan_konsolidering_kjeller.png" alt="Plantegning Kjeller" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Plantegning Kjeller / U. etg (100 % 1946-vegger)</div>
@@ -350,10 +386,10 @@
         </div>
 
         <!-- Plantegning Loft -->
-        <div class="drawing-card" data-cat="konsolidering plan-ny">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_loft.png', 'Konsolidering — Plantegning Loftsetasje (C+32,3 • ~37,5 m² BRA)')">
-            <span class="drawing-badge badge-new">Plan Loft (~37,5 m² BRA)</span>
-            <img src="assets/images/drawings/plan_konsolidering_loft.png" alt="Plantegning Konsolidering Loft" class="drawing-img" loading="lazy">
+        <div class="drawing-card" data-cat="gemini plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_loft.png', 'Gemini - generert — Plantegning Loftsetasje (C+32,3 • ~37,5 m² BRA)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan Loft</span>
+            <img src="assets/images/drawings/plan_konsolidering_loft.png" alt="Plantegning Loft" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Plantegning Loftsetasje (C+32,3)</div>
@@ -362,26 +398,26 @@
         </div>
 
         <!-- =============================================================== -->
-        <!-- KONSOLIDERING: FASADER & EKSAKTE 3D-MODELLER                    -->
+        <!-- GEMINI - GENERERT: FASADER & EKSAKTE 3D-MODELLER                -->
         <!-- =============================================================== -->
 
         <!-- Alle 4 Fasader -->
-        <div class="drawing-card drawing-card-wide" data-cat="konsolidering modell3d fasade">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/fasader_konsolidering_alle4.png', 'Konsolidering — Alle 4 fasader (Vest, Øst, Sør, Nord)')">
-            <span class="drawing-badge badge-new">Fasader — Alle 4 sider</span>
-            <img src="assets/images/drawings/fasader_konsolidering_alle4.png" alt="Alle 4 fasader Konsolidering" class="drawing-img" loading="lazy">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini modell3d fasade">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/fasader_konsolidering_alle4.png', 'Gemini - generert — Alle 4 fasader (Vest, Øst, Sør, Nord)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Alle 4 Fasader</span>
+            <img src="assets/images/drawings/fasader_konsolidering_alle4.png" alt="Alle 4 fasader" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Fasadetegninger — Alle 4 Fasader (Konsolidering)</div>
+            <div class="drawing-title">Fasadetegninger — Alle 4 Fasader</div>
             <div class="drawing-desc">Målsatte oppriss av Vest-, Øst-, Sør- og Nordfasade: kun 3 standard vindusmål (27 vinduer totalt, 230 cm overkant) + 7 Velux-takvinduer, 8,88 m hovedmøne (32,7°), 7,41 m vestgavl (+33 cm klar av pipe) og 4,38 m nord-overbygg (27°).</div>
           </div>
         </div>
 
         <!-- 3D-perspektiver — Alle 4 Hjørner -->
-        <div class="drawing-card drawing-card-wide" data-cat="konsolidering modell3d perspektiv">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_alle4.png', 'Konsolidering — Eksakte 3D-modeller fra alle 4 hjørner')">
-            <span class="drawing-badge badge-new">3D-modell — Alle 4 hjørner</span>
-            <img src="assets/images/drawings/perspektiv_3d_konsolidering_alle4.png" alt="3D-modeller alle 4 hjørner Konsolidering" class="drawing-img" loading="lazy">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_alle4.png', 'Gemini - generert — Eksakte 3D-modeller fra alle 4 hjørner')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D Alle 4 hjørner</span>
+            <img src="assets/images/drawings/perspektiv_3d_konsolidering_alle4.png" alt="3D-modeller alle 4 hjørner" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">3D-modeller — Alle 4 Hjørner (Eksakt Geometri)</div>
@@ -390,9 +426,9 @@
         </div>
 
         <!-- 3D Nordvest -->
-        <div class="drawing-card" data-cat="konsolidering modell3d perspektiv">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_nv.png', 'Konsolidering — 3D-modell Nordvest (NV)')">
-            <span class="drawing-badge badge-new">3D • Nordvest (NV)</span>
+        <div class="drawing-card" data-cat="gemini modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_nv.png', 'Gemini - generert — 3D-modell Nordvest (NV)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D NV</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_nv.png" alt="3D-modell Nordvest" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
@@ -402,9 +438,9 @@
         </div>
 
         <!-- 3D Nordøst -->
-        <div class="drawing-card" data-cat="konsolidering modell3d perspektiv">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_no.png', 'Konsolidering — 3D-modell Nordøst (NØ)')">
-            <span class="drawing-badge badge-new">3D • Nordøst (NØ)</span>
+        <div class="drawing-card" data-cat="gemini modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_no.png', 'Gemini - generert — 3D-modell Nordøst (NØ)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D NØ</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_no.png" alt="3D-modell Nordøst" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
@@ -414,9 +450,9 @@
         </div>
 
         <!-- 3D Sørvest -->
-        <div class="drawing-card" data-cat="konsolidering modell3d perspektiv">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_sv.png', 'Konsolidering — 3D-modell Sørvest (SV)')">
-            <span class="drawing-badge badge-new">3D • Sørvest (SV)</span>
+        <div class="drawing-card" data-cat="gemini modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_sv.png', 'Gemini - generert — 3D-modell Sørvest (SV)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D SV</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_sv.png" alt="3D-modell Sørvest" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
@@ -426,9 +462,9 @@
         </div>
 
         <!-- 3D Sørøst -->
-        <div class="drawing-card" data-cat="konsolidering modell3d perspektiv">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_so.png', 'Konsolidering — 3D-modell Sørøst (SØ)')">
-            <span class="drawing-badge badge-new">3D • Sørøst (SØ)</span>
+        <div class="drawing-card" data-cat="gemini modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_so.png', 'Gemini - generert — 3D-modell Sørøst (SØ)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D SØ</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_so.png" alt="3D-modell Sørøst" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
@@ -898,8 +934,8 @@
       });
     }
 
-    // Vis siste låste Konsolidering-utkast som standard ved sidelasting
-    filterDrawings('konsolidering');
+    // Vis Gemini - generert utkast som standard ved sidelasting
+    filterDrawings('gemini');
 
     function openLightbox(src, caption) {
       const modal = document.getElementById('lightboxModal');
