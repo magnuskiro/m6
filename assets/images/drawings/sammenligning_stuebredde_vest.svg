@@ -13,14 +13,16 @@
 <rect x="1488" y="97" width="16" height="10" rx="2" fill="#2563eb"/>
 <text x="1510" y="107" font-size="13" font-weight="700" fill="#e2e8f0">Stiplet kongeblå = Tverrgavl-møne &amp; kilrenne mot orig. pipe</text>
 <rect x="36" y="146" width="1180" height="956" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-<path d="M 50 146 L 1202 146 Q 1216 146 1216 160 L 1216 204 L 36 204 L 36 160 Q 36 146 50 146 Z" fill="#f8fafc"/>
-<line x1="36" y1="204" x2="1216" y2="204" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="58" y="184" font-size="20" font-weight="800" fill="#0f172a">REFERANSE — I DAG (Konsolidering)</text>
-<rect x="963" y="160" width="235" height="32" rx="16" fill="#475569"/>
-<text x="1080.5" y="181" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">3,65 m innv. · 32,7° tak</text>
-<clipPath id="clip_REF"><rect x="54" y="214" width="1144" height="765" rx="8"/></clipPath>
-<rect x="54" y="214" width="1144" height="765" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-<g clip-path="url(#clip_REF)"><g transform="translate(639.8, -5.4) scale(0.920)">
+<path d="M 50 146 L 1202 146 Q 1216 146 1216 160 L 1216 200 L 36 200 L 36 160 Q 36 146 50 146 Z" fill="#f8fafc"/>
+<line x1="36" y1="200" x2="1216" y2="200" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="58" y="181" font-size="19.5" font-weight="800" fill="#0f172a">REFERANSE — I DAG (Konsolidering)</text>
+<rect x="944" y="157" width="254" height="32" rx="16" fill="#475569"/>
+<text x="1071.0" y="178" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">Stue 25,4 m² · 3,65 m innv.</text>
+<rect x="54" y="208" width="1144" height="30" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+<text x="626.0" y="228" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Stue: 25,4 m² (tilbygg 11,0 m²)  ·  Fasade vest (stamme): 4,15 | 4,07 | 3,44 m  ·  M/ isol.: 3,95 | 4,47 | 3,24 m  ·  Møne: 7,41 m (32,7°)  ·  Veranda 2.etg: 12,2 m²</text>
+<clipPath id="clip_REF"><rect x="54" y="244" width="1144" height="740" rx="8"/></clipPath>
+<rect x="54" y="244" width="1144" height="740" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<g clip-path="url(#clip_REF)"><g transform="translate(639.4, 29.9) scale(0.890)">
 <rect x="-450.0" y="248.0" width="150.0" height="817.0" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>
 <line x1="-450.0" y1="296.0" x2="-300.0" y2="296.0" stroke="#cbd5e1" stroke-width="0.8"/>
 <line x1="-450.0" y1="352.0" x2="-300.0" y2="352.0" stroke="#cbd5e1" stroke-width="0.8"/>
@@ -150,6 +152,9 @@
 <rect x="48.0" y="654.5" width="66.0" height="66.0" fill="#ffffff" stroke="#475569" stroke-width="1.6" rx="8"/>
 <rect x="98.0" y="654.5" width="16.0" height="66.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" rx="4"/>
 <text x="74.0" y="691.5" font-size="8.6" font-weight="700" fill="#475569" text-anchor="middle">Stol</text>
+<rect x="142.0" y="520.0" width="118.0" height="34.0" fill="#ffffff" stroke="#b45309" stroke-width="1.4" opacity="0.94" rx="6"/>
+<text x="201.0" y="535.0" font-size="10.2" font-weight="800" fill="#92400e" text-anchor="middle">STUE 25,4 m²</text>
+<text x="201.0" y="548.0" font-size="7.8" font-weight="700" fill="#64748b" text-anchor="middle">(referanse)</text>
 <line x1="-18.0" y1="436.0" x2="-18.0" y2="801.0" stroke="#059669" stroke-width="2.6"/>
 <line x1="-26.0" y1="436.0" x2="-10.0" y2="436.0" stroke="#059669" stroke-width="2.4"/>
 <line x1="-26.0" y1="801.0" x2="-10.0" y2="801.0" stroke="#059669" stroke-width="2.4"/>
@@ -166,14 +171,16 @@
 <text x="68" y="1045" font-size="13.5" font-weight="700" fill="#047857">+ 32,7° takvinkel (lik hovedtak), +23 cm pipeklaring i plan (+33 cm langs tak), 78 cm til SV-vindu</text>
 <text x="68" y="1073" font-size="13.5" font-weight="700" fill="#b91c1c">− Kun 3,65 m innvendig (1,87 m mellom sofaene — trang passasje rundt sofabordet)</text>
 <rect x="1244" y="146" width="1180" height="956" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-<path d="M 1258 146 L 2410 146 Q 2424 146 2424 160 L 2424 204 L 1244 204 L 1244 160 Q 1244 146 1258 146 Z" fill="#f8fafc"/>
-<line x1="1244" y1="204" x2="2424" y2="204" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="1266" y="184" font-size="20" font-weight="800" fill="#0f172a">ALT A — Utvide +65 cm NORDover (beholder 32,7°)</text>
-<rect x="2171" y="160" width="235" height="32" rx="16" fill="#0284c7"/>
-<text x="2288.5" y="181" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">4,30 m innv. · 32,7° tak</text>
-<clipPath id="clip_A"><rect x="1262" y="214" width="1144" height="765" rx="8"/></clipPath>
-<rect x="1262" y="214" width="1144" height="765" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-<g clip-path="url(#clip_A)"><g transform="translate(1847.8, -5.4) scale(0.920)">
+<path d="M 1258 146 L 2410 146 Q 2424 146 2424 160 L 2424 200 L 1244 200 L 1244 160 Q 1244 146 1258 146 Z" fill="#f8fafc"/>
+<line x1="1244" y1="200" x2="2424" y2="200" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1266" y="181" font-size="19.5" font-weight="800" fill="#0f172a">ALT A — Utvide +65 cm NORDover (beholder 32,7°)</text>
+<rect x="2095" y="157" width="311" height="32" rx="16" fill="#0284c7"/>
+<text x="2250.5" y="178" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">Stue 29,0 m² (+3,6) · 4,30 m innv.</text>
+<rect x="1262" y="208" width="1144" height="30" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+<text x="1834.0" y="228" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Stue: 29,0 m² (+3,6 m² • tilbygg 12,9 m²)  ·  Fasade vest (stamme): 3,50 | 4,72 | 3,44 m  ·  M/ isol.: 3,30 | 5,12 | 3,24 m  ·  Møne: 7,62 m (32,7°)  ·  Veranda: 14,2 m²</text>
+<clipPath id="clip_A"><rect x="1262" y="244" width="1144" height="740" rx="8"/></clipPath>
+<rect x="1262" y="244" width="1144" height="740" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<g clip-path="url(#clip_A)"><g transform="translate(1847.3, 29.9) scale(0.890)">
 <rect x="-450.0" y="248.0" width="150.0" height="817.0" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>
 <line x1="-450.0" y1="296.0" x2="-300.0" y2="296.0" stroke="#cbd5e1" stroke-width="0.8"/>
 <line x1="-450.0" y1="352.0" x2="-300.0" y2="352.0" stroke="#cbd5e1" stroke-width="0.8"/>
@@ -299,6 +306,9 @@
 <rect x="48.0" y="622.0" width="66.0" height="66.0" fill="#ffffff" stroke="#475569" stroke-width="1.6" rx="8"/>
 <rect x="98.0" y="622.0" width="16.0" height="66.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" rx="4"/>
 <text x="74.0" y="659.0" font-size="8.6" font-weight="700" fill="#475569" text-anchor="middle">Stol</text>
+<rect x="142.0" y="520.0" width="118.0" height="34.0" fill="#ffffff" stroke="#b45309" stroke-width="1.4" opacity="0.94" rx="6"/>
+<text x="201.0" y="535.0" font-size="10.2" font-weight="800" fill="#92400e" text-anchor="middle">STUE 29,0 m²</text>
+<text x="201.0" y="548.0" font-size="7.8" font-weight="700" fill="#059669" text-anchor="middle">(+3,6 m²)</text>
 <line x1="-18.0" y1="371.0" x2="-18.0" y2="801.0" stroke="#059669" stroke-width="2.6"/>
 <line x1="-26.0" y1="371.0" x2="-10.0" y2="371.0" stroke="#059669" stroke-width="2.4"/>
 <line x1="-26.0" y1="801.0" x2="-10.0" y2="801.0" stroke="#059669" stroke-width="2.4"/>
@@ -313,16 +323,18 @@
 <rect x="1262" y="992" width="1144" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
 <text x="1276" y="1017" font-size="13.5" font-weight="700" fill="#047857">+ Hele 4,30 m innv. stue (+65 cm!) — beholder 32,7° tak, +23 cm pipeklaring og 78 cm til SV-vindu!</text>
 <text x="1276" y="1045" font-size="13.5" font-weight="700" fill="#047857">+ Beholder eksisterende sør-mur (Y=8,22) &amp; peismur helt uendret</text>
-<text x="1276" y="1073" font-size="13.5" font-weight="700" fill="#b91c1c">− Krever ståldrager ved gammel Y=4,35 + Walk-in blir 2,2 m² garderobenisje mot Hall (mister 60×140 vestvindu)</text>
+<text x="1276" y="1073" font-size="13.5" font-weight="700" fill="#b91c1c">− Krever ståldrager ved gammel Y=4,35 + Walk-in blir 2,4 m² garderobenisje mot Hall (mister 60×140 vestvindu)</text>
 <rect x="36" y="1126" width="1180" height="956" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-<path d="M 50 1126 L 1202 1126 Q 1216 1126 1216 1140 L 1216 1184 L 36 1184 L 36 1140 Q 36 1126 50 1126 Z" fill="#f8fafc"/>
-<line x1="36" y1="1184" x2="1216" y2="1184" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="58" y="1164" font-size="20" font-weight="800" fill="#0f172a">ALT B — Ditt forslag (X=1,00 m): +65 cm NORD + L-Walk-in!</text>
-<rect x="851" y="1140" width="347" height="32" rx="16" fill="#059669"/>
-<text x="1024.5" y="1161" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">4,30 m innv. · 3,2 m² Walk-in · 65&quot; TV</text>
-<clipPath id="clip_B"><rect x="54" y="1194" width="1144" height="765" rx="8"/></clipPath>
-<rect x="54" y="1194" width="1144" height="765" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-<g clip-path="url(#clip_B)"><g transform="translate(639.8, 974.6) scale(0.920)">
+<path d="M 50 1126 L 1202 1126 Q 1216 1126 1216 1140 L 1216 1180 L 36 1180 L 36 1140 Q 36 1126 50 1126 Z" fill="#f8fafc"/>
+<line x1="36" y1="1180" x2="1216" y2="1180" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="58" y="1161" font-size="19.5" font-weight="800" fill="#0f172a">ALT B — Ditt forslag (X=1,00 m): +65 cm NORD + L-Walk-in!</text>
+<rect x="887" y="1137" width="311" height="32" rx="16" fill="#059669"/>
+<text x="1042.5" y="1158" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">Stue 27,9 m² (+2,5) · 4,30 m innv.</text>
+<rect x="54" y="1188" width="1144" height="30" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+<text x="626.0" y="1208" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Stue: 27,9 m² (+2,5 m² • tilbygg 12,9 m²)  ·  Fasade vest (stamme): 3,50 | 4,72 | 3,44 m  ·  M/ isol.: 3,30 | 5,12 | 3,24 m  ·  Møne: 7,62 m (32,7°)  ·  Veranda: 14,2 m²</text>
+<clipPath id="clip_B"><rect x="54" y="1224" width="1144" height="740" rx="8"/></clipPath>
+<rect x="54" y="1224" width="1144" height="740" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<g clip-path="url(#clip_B)"><g transform="translate(639.4, 1010.0) scale(0.890)">
 <rect x="-450.0" y="248.0" width="150.0" height="817.0" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>
 <line x1="-450.0" y1="296.0" x2="-300.0" y2="296.0" stroke="#cbd5e1" stroke-width="0.8"/>
 <line x1="-450.0" y1="352.0" x2="-300.0" y2="352.0" stroke="#cbd5e1" stroke-width="0.8"/>
@@ -461,6 +473,9 @@
 <rect x="48.0" y="622.0" width="66.0" height="66.0" fill="#ffffff" stroke="#475569" stroke-width="1.6" rx="8"/>
 <rect x="98.0" y="622.0" width="16.0" height="66.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" rx="4"/>
 <text x="74.0" y="659.0" font-size="8.6" font-weight="700" fill="#475569" text-anchor="middle">Stol</text>
+<rect x="142.0" y="520.0" width="118.0" height="34.0" fill="#ffffff" stroke="#b45309" stroke-width="1.4" opacity="0.94" rx="6"/>
+<text x="201.0" y="535.0" font-size="10.2" font-weight="800" fill="#92400e" text-anchor="middle">STUE 27,9 m²</text>
+<text x="201.0" y="548.0" font-size="7.8" font-weight="700" fill="#059669" text-anchor="middle">(+2,5 m²)</text>
 <line x1="-18.0" y1="371.0" x2="-18.0" y2="801.0" stroke="#059669" stroke-width="2.6"/>
 <line x1="-26.0" y1="371.0" x2="-10.0" y2="371.0" stroke="#059669" stroke-width="2.4"/>
 <line x1="-26.0" y1="801.0" x2="-10.0" y2="801.0" stroke="#059669" stroke-width="2.4"/>
@@ -477,14 +492,16 @@
 <text x="68" y="2025" font-size="13.5" font-weight="700" fill="#047857">+ Ekte ~3,2 m² L-formet Walk-in: 135×58 cm skap bak TV (139 cm nisje) + 2,1 m knagger/sko + benk + 100 cm åpning fra Hall</text>
 <text x="68" y="2053" font-size="13.5" font-weight="700" fill="#047857">+ 1,52 m TV-vegg på Y=4,35 (plass til 65&quot; TV!) + minimal ståldrager (kun 0,8 m spenn i vestre hjørne!)</text>
 <rect x="1244" y="1126" width="1180" height="956" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-<path d="M 1258 1126 L 2410 1126 Q 2424 1126 2424 1140 L 2424 1184 L 1244 1184 L 1244 1140 Q 1244 1126 1258 1126 Z" fill="#f8fafc"/>
-<line x1="1244" y1="1184" x2="2424" y2="1184" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="1266" y="1164" font-size="20" font-weight="800" fill="#0f172a">ALT C — Utvide +40 cm NORDover (kompakt Walk-in beholdt!)</text>
-<rect x="2171" y="1140" width="235" height="32" rx="16" fill="#d97706"/>
-<text x="2288.5" y="1161" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">4,05 m innv. · 32,7° tak</text>
-<clipPath id="clip_C"><rect x="1262" y="1194" width="1144" height="765" rx="8"/></clipPath>
-<rect x="1262" y="1194" width="1144" height="765" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-<g clip-path="url(#clip_C)"><g transform="translate(1847.8, 974.6) scale(0.920)">
+<path d="M 1258 1126 L 2410 1126 Q 2424 1126 2424 1140 L 2424 1180 L 1244 1180 L 1244 1140 Q 1244 1126 1258 1126 Z" fill="#f8fafc"/>
+<line x1="1244" y1="1180" x2="2424" y2="1180" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1266" y="1161" font-size="19.5" font-weight="800" fill="#0f172a">ALT C — Utvide +40 cm NORDover (kompakt Walk-in beholdt!)</text>
+<rect x="2095" y="1137" width="311" height="32" rx="16" fill="#d97706"/>
+<text x="2250.5" y="1158" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">Stue 27,7 m² (+2,3) · 4,05 m innv.</text>
+<rect x="1262" y="1188" width="1144" height="30" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+<text x="1834.0" y="1208" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Stue: 27,7 m² (+2,3 m² • tilbygg 12,2 m²)  ·  Fasade vest (stamme): 3,75 | 4,47 | 3,44 m  ·  M/ isol.: 3,55 | 4,87 | 3,24 m  ·  Møne: 7,53 m (32,7°)  ·  Veranda: 13,4 m²</text>
+<clipPath id="clip_C"><rect x="1262" y="1224" width="1144" height="740" rx="8"/></clipPath>
+<rect x="1262" y="1224" width="1144" height="740" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<g clip-path="url(#clip_C)"><g transform="translate(1847.3, 1010.0) scale(0.890)">
 <rect x="-450.0" y="248.0" width="150.0" height="817.0" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>
 <line x1="-450.0" y1="296.0" x2="-300.0" y2="296.0" stroke="#cbd5e1" stroke-width="0.8"/>
 <line x1="-450.0" y1="352.0" x2="-300.0" y2="352.0" stroke="#cbd5e1" stroke-width="0.8"/>
@@ -614,6 +631,9 @@
 <rect x="48.0" y="634.5" width="66.0" height="66.0" fill="#ffffff" stroke="#475569" stroke-width="1.6" rx="8"/>
 <rect x="98.0" y="634.5" width="16.0" height="66.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" rx="4"/>
 <text x="74.0" y="671.5" font-size="8.6" font-weight="700" fill="#475569" text-anchor="middle">Stol</text>
+<rect x="142.0" y="520.0" width="118.0" height="34.0" fill="#ffffff" stroke="#b45309" stroke-width="1.4" opacity="0.94" rx="6"/>
+<text x="201.0" y="535.0" font-size="10.2" font-weight="800" fill="#92400e" text-anchor="middle">STUE 27,7 m²</text>
+<text x="201.0" y="548.0" font-size="7.8" font-weight="700" fill="#059669" text-anchor="middle">(+2,3 m²)</text>
 <line x1="-18.0" y1="396.0" x2="-18.0" y2="801.0" stroke="#059669" stroke-width="2.6"/>
 <line x1="-26.0" y1="396.0" x2="-10.0" y2="396.0" stroke="#059669" stroke-width="2.4"/>
 <line x1="-26.0" y1="801.0" x2="-10.0" y2="801.0" stroke="#059669" stroke-width="2.4"/>

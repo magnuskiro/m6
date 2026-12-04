@@ -299,6 +299,13 @@ def draw_panel_plan(pb: PlanBuilder, cfg: dict):
     pb.rect(98, yc + 36, 16, 66, fill="#e2e8f0", stroke="#64748b", sw=1.2, rx=4)
     pb.text(74, yc + 73, "Stol", size=8.6, weight="700", fill="#475569")
 
+    # Room title & area stamp inside Stue (clean, high-visibility above chairs/passasje!)
+    stue_m2 = cfg["stue_m2"]
+    delta_txt = cfg["stue_delta"]
+    pb.rect(142, 520, 118, 34, fill="#ffffff", stroke="#b45309", sw=1.4, rx=6, opacity=0.94)
+    pb.text(201, 535, f"STUE {stue_m2}", size=10.2, weight="800", fill="#92400e")
+    pb.text(201, 548, delta_txt, size=7.8, weight="700", fill="#059669" if "+" in delta_txt else "#64748b")
+
     # --- 11. BIG BOLD DIMENSION LINES (Innvendig bredde + Utvendig mur + Utv. m/ isol.) ---
     # Inner width green arrow inside west wing at X = -18
     dim_x = -18
@@ -347,10 +354,12 @@ def build_comparison():
         {
             "id": "REF",
             "title": "REFERANSE — I DAG (Konsolidering)",
-            "badge": "3,65 m innv. · 32,7° tak",
+            "badge": "Stue 25,4 m² · 3,65 m innv.",
             "badge_bg": "#475569",
             "wy1": 415, "wy2": 822, "deg": 32.7, "stue_ny": 435,
             "north_moved": False, "pipe_cm": 23,
+            "stue_m2": "25,4 m²", "stue_delta": "(referanse)",
+            "metrics": "Stue: 25,4 m² (tilbygg 11,0 m²)  ·  Fasade vest (stamme): 4,15 | 4,07 | 3,44 m  ·  M/ isol.: 3,95 | 4,47 | 3,24 m  ·  Møne: 7,41 m (32,7°)  ·  Veranda 2.etg: 12,2 m²",
             "bullets": [
                 "+ 100 % gjenbruk av begge 1946-grunnmurer & 3,7 m² Walk-in Garderobe urørt",
                 "+ 32,7° takvinkel (lik hovedtak), +23 cm pipeklaring i plan (+33 cm langs tak), 78 cm til SV-vindu",
@@ -361,24 +370,28 @@ def build_comparison():
         {
             "id": "A",
             "title": "ALT A — Utvide +65 cm NORDover (beholder 32,7°)",
-            "badge": "4,30 m innv. · 32,7° tak",
+            "badge": "Stue 29,0 m² (+3,6) · 4,30 m innv.",
             "badge_bg": "#0284c7",
             "wy1": 350, "wy2": 822, "deg": 32.7, "stue_ny": 364,
             "north_moved": True, "pipe_cm": 23,
+            "stue_m2": "29,0 m²", "stue_delta": "(+3,6 m²)",
+            "metrics": "Stue: 29,0 m² (+3,6 m² • tilbygg 12,9 m²)  ·  Fasade vest (stamme): 3,50 | 4,72 | 3,44 m  ·  M/ isol.: 3,30 | 5,12 | 3,24 m  ·  Møne: 7,62 m (32,7°)  ·  Veranda: 14,2 m²",
             "bullets": [
                 "+ Hele 4,30 m innv. stue (+65 cm!) — beholder 32,7° tak, +23 cm pipeklaring og 78 cm til SV-vindu!",
                 "+ Beholder eksisterende sør-mur (Y=8,22) & peismur helt uendret",
-                "− Krever ståldrager ved gammel Y=4,35 + Walk-in blir 2,2 m² garderobenisje mot Hall (mister 60×140 vestvindu)",
+                "− Krever ståldrager ved gammel Y=4,35 + Walk-in blir 2,4 m² garderobenisje mot Hall (mister 60×140 vestvindu)",
             ],
             "px": 1244, "py": 146,
         },
         {
             "id": "B",
             "title": "ALT B — Ditt forslag (X=1,00 m): +65 cm NORD + L-Walk-in!",
-            "badge": "4,30 m innv. · 3,2 m² Walk-in · 65\" TV",
+            "badge": "Stue 27,9 m² (+2,5) · 4,30 m innv.",
             "badge_bg": "#059669",
             "wy1": 350, "wy2": 822, "deg": 32.7, "stue_ny": 364,
             "north_moved": True, "jog_x": 100, "pipe_cm": 23,
+            "stue_m2": "27,9 m²", "stue_delta": "(+2,5 m²)",
+            "metrics": "Stue: 27,9 m² (+2,5 m² • tilbygg 12,9 m²)  ·  Fasade vest (stamme): 3,50 | 4,72 | 3,44 m  ·  M/ isol.: 3,30 | 5,12 | 3,24 m  ·  Møne: 7,62 m (32,7°)  ·  Veranda: 14,2 m²",
             "bullets": [
                 "+ Full 4,30 m innv. stue (+65 cm!) + nesten 100 % symmetrisk 32,7° vestfasade (3,50 | 4,72 | 3,44 m), +33 cm pipeklaring!",
                 "+ Ekte ~3,2 m² L-formet Walk-in: 135×58 cm skap bak TV (139 cm nisje) + 2,1 m knagger/sko + benk + 100 cm åpning fra Hall",
@@ -389,10 +402,12 @@ def build_comparison():
         {
             "id": "C",
             "title": "ALT C — Utvide +40 cm NORDover (kompakt Walk-in beholdt!)",
-            "badge": "4,05 m innv. · 32,7° tak",
+            "badge": "Stue 27,7 m² (+2,3) · 4,05 m innv.",
             "badge_bg": "#d97706",
             "wy1": 375, "wy2": 822, "deg": 32.7, "stue_ny": 389,
             "north_moved": True, "pipe_cm": 23,
+            "stue_m2": "27,7 m²", "stue_delta": "(+2,3 m²)",
+            "metrics": "Stue: 27,7 m² (+2,3 m² • tilbygg 12,2 m²)  ·  Fasade vest (stamme): 3,75 | 4,47 | 3,44 m  ·  M/ isol.: 3,55 | 4,87 | 3,24 m  ·  Møne: 7,53 m (32,7°)  ·  Veranda: 13,4 m²",
             "bullets": [
                 "+ 4,05 m innv. stue (+40 cm, 2,27 m mellom sofaene!) — beholder 32,7° tak, +23 cm pipeklaring & 78 cm til SV-vindu!",
                 "+ Beholder kompakt 2,9 m² Walk-in Garderobe (1,31 × 2,25 m) + eksist. sør-mur (Y=8,22) & peismur uendret",
@@ -408,22 +423,25 @@ def build_comparison():
         # Card container
         els.append(f'<rect x="{px}" y="{py}" width="{CARD_W}" height="{CARD_H}" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>')
         # Card header
-        els.append(f'<path d="M {px+14} {py} L {px+CARD_W-14} {py} Q {px+CARD_W} {py} {px+CARD_W} {py+14} L {px+CARD_W} {py+58} L {px} {py+58} L {px} {py+14} Q {px} {py} {px+14} {py} Z" fill="#f8fafc"/>')
-        els.append(f'<line x1="{px}" y1="{py+58}" x2="{px+CARD_W}" y2="{py+58}" stroke="#e2e8f0" stroke-width="1.5"/>')
-        els.append(f'<text x="{px+22}" y="{py+38}" font-size="20" font-weight="800" fill="#0f172a">{esc(cfg["title"])}</text>')
+        els.append(f'<path d="M {px+14} {py} L {px+CARD_W-14} {py} Q {px+CARD_W} {py} {px+CARD_W} {py+14} L {px+CARD_W} {py+54} L {px} {py+54} L {px} {py+14} Q {px} {py} {px+14} {py} Z" fill="#f8fafc"/>')
+        els.append(f'<line x1="{px}" y1="{py+54}" x2="{px+CARD_W}" y2="{py+54}" stroke="#e2e8f0" stroke-width="1.2"/>')
+        els.append(f'<text x="{px+22}" y="{py+35}" font-size="19.5" font-weight="800" fill="#0f172a">{esc(cfg["title"])}</text>')
         # Badge
-        bw = max(235, int(len(cfg["badge"]) * 8.2 + 36))
-        els.append(f'<rect x="{px+CARD_W-bw-18}" y="{py+14}" width="{bw}" height="32" rx="16" fill="{cfg["badge_bg"]}"/>')
-        els.append(f'<text x="{px+CARD_W-bw/2-18}" y="{py+35}" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">{esc(cfg["badge"])}</text>')
+        bw = max(235, int(len(cfg["badge"]) * 8.1 + 36))
+        els.append(f'<rect x="{px+CARD_W-bw-18}" y="{py+11}" width="{bw}" height="32" rx="16" fill="{cfg["badge_bg"]}"/>')
+        els.append(f'<text x="{px+CARD_W-bw/2-18}" y="{py+32}" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">{esc(cfg["badge"])}</text>')
+
+        # Key metrics bar (m² Stue + exact West Facade dimensions + roof ridge + 2F veranda!)
+        els.append(f'<rect x="{px+18}" y="{py+62}" width="{CARD_W-36}" height="30" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>')
+        els.append(f'<text x="{px+CARD_W/2}" y="{py+82}" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">{esc(cfg["metrics"])}</text>')
 
         # Plan viewport inside card: X in [-470, 440] (910 cm), Y in [245, 1065] (820 cm)
-        # Scale = 0.90 px/cm -> 819 × 738 px, centered horizontally in card!
-        scale = 0.92
-        ox = px + 590 + 15 * scale  # shifts [-470..440] nicely into center of 1180 px card
-        oy = py + 74 - 245 * scale
+        scale = 0.89
+        ox = px + 590 + 15 * scale
+        oy = py + 102 - 245 * scale
         clip_id = f'clip_{cfg["id"]}'
-        els.append(f'<clipPath id="{clip_id}"><rect x="{px+18}" y="{py+68}" width="{CARD_W-36}" height="765" rx="8"/></clipPath>')
-        els.append(f'<rect x="{px+18}" y="{py+68}" width="{CARD_W-36}" height="765" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>')
+        els.append(f'<clipPath id="{clip_id}"><rect x="{px+18}" y="{py+98}" width="{CARD_W-36}" height="740" rx="8"/></clipPath>')
+        els.append(f'<rect x="{px+18}" y="{py+98}" width="{CARD_W-36}" height="740" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>')
 
         pb = PlanBuilder(ox=0, oy=0)
         draw_panel_plan(pb, cfg)
