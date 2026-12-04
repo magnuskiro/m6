@@ -210,29 +210,36 @@ def add_ground_and_terraces(sc: Scene3D):
     sc.add_poly([(-340, 1216, 4), (PX1_REPO, 1216, 4), (PX1_REPO, PY_N, 4), (-340, PY_N, 4)],
                 "#cbd5e1", stroke="#64748b", sw=1.0, layer=0, auto_shade=False)
 
-    # NW Slate Patio (X=-300..0, Y_3d=751..1166, 12,5 m²)
-    sc.add_poly([(-WEST_D, WY2_3D, 22), (0, WY2_3D, 22), (0, L_MAIN, 22), (-WEST_D, L_MAIN, 22)],
+    # Continuous Wrap-Around Slate Terrace: NW (X=-450..0, Y=751..1166) + 1,50 m West Patio (X=-450..-300, Y=344..751) + SV & South (X=-450..866, Y=-400..344)!
+    WEST_SLATE = 150.0
+    xs_w = -WEST_D - WEST_SLATE   # -450
+    # 1) NW + West patio strip (X=-450..0 north of WY2_3D, and X=-450..-300 along west wing)
+    sc.add_poly([(xs_w, WY2_3D, 22), (0, WY2_3D, 22), (0, L_MAIN, 22), (xs_w, L_MAIN, 22)],
                 "#64748b", stroke="#334155", sw=1.3, layer=1, auto_shade=True, ambient=0.72)
-    for gy in range(int(WY2_3D) + 70, int(L_MAIN), 70):
-        sc.add_line((-WEST_D, gy, 22.6), (0, gy, 22.6), stroke="#334155", sw=0.65, layer=1, depth_bias=-2.0, opacity=0.5)
-    for gx in range(-225, 0, 75):
-        sc.add_line((gx, WY2_3D, 22.6), (gx, L_MAIN, 22.6), stroke="#334155", sw=0.65, layer=1, depth_bias=-2.0, opacity=0.5)
-    sc.add_poly([(-WEST_D, WY2_3D, 0), (-WEST_D, L_MAIN, 0), (-WEST_D, L_MAIN, 22), (-WEST_D, WY2_3D, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
-    sc.add_poly([(-WEST_D, L_MAIN, 0), (0, L_MAIN, 0), (0, L_MAIN, 22), (-WEST_D, L_MAIN, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
+    sc.add_poly([(xs_w, WY1_3D, 22), (-WEST_D, WY1_3D, 22), (-WEST_D, WY2_3D, 22), (xs_w, WY2_3D, 22)],
+                "#64748b", stroke="#334155", sw=1.3, layer=1, auto_shade=True, ambient=0.72)
+    for gy in range(int(WY1_3D) + 65, int(L_MAIN), 68):
+        x_end = 0 if gy >= WY2_3D else -WEST_D
+        sc.add_line((xs_w, gy, 22.6), (x_end, gy, 22.6), stroke="#334155", sw=0.65, layer=1, depth_bias=-2.0, opacity=0.5)
+    for gx in range(-375, 0, 75):
+        y_start = WY1_3D if gx < -WEST_D else WY2_3D
+        sc.add_line((gx, y_start, 22.6), (gx, L_MAIN, 22.6), stroke="#334155", sw=0.65, layer=1, depth_bias=-2.0, opacity=0.5)
+    sc.add_poly([(xs_w, WY1_3D, 0), (xs_w, L_MAIN, 0), (xs_w, L_MAIN, 22), (xs_w, WY1_3D, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
+    sc.add_poly([(xs_w, L_MAIN, 0), (0, L_MAIN, 0), (0, L_MAIN, 22), (xs_w, L_MAIN, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
 
-    # South + SW Solkrok Slate Terrace (Y=-400..0 full width -300..866 + SW -300..0, Y=0..344!)
-    sc.add_poly([(-WEST_D, -400, 22), (W_MAIN, -400, 22), (W_MAIN, 0, 22),
-                 (0, 0, 22), (0, WY1_3D, 22), (-WEST_D, WY1_3D, 22)],
+    # 2) South + SW Solkrok Slate Terrace (Y=-400..0 full width -450..866 + SW -450..0, Y=0..344!)
+    sc.add_poly([(xs_w, -400, 22), (W_MAIN, -400, 22), (W_MAIN, 0, 22),
+                 (0, 0, 22), (0, WY1_3D, 22), (xs_w, WY1_3D, 22)],
                 "#64748b", stroke="#334155", sw=1.4, layer=1, auto_shade=True, ambient=0.72)
-    for gx in range(-240, 866, 80):
+    for gx in range(-375, 866, 80):
         y_end = WY1_3D if gx < 0 else 0.0
         sc.add_line((gx, -400, 22.6), (gx, y_end, 22.6), stroke="#334155", sw=0.7, layer=1, depth_bias=-2.0, opacity=0.55)
     for gy in range(-320, int(WY1_3D), 80):
         x_end = W_MAIN if gy <= 0 else 0.0
-        sc.add_line((-WEST_D, gy, 22.6), (x_end, gy, 22.6), stroke="#334155", sw=0.7, layer=1, depth_bias=-2.0, opacity=0.55)
+        sc.add_line((xs_w, gy, 22.6), (x_end, gy, 22.6), stroke="#334155", sw=0.7, layer=1, depth_bias=-2.0, opacity=0.55)
     # Terrace vertical riser edges
-    sc.add_poly([(-WEST_D, -400, 0), (W_MAIN, -400, 0), (W_MAIN, -400, 22), (-WEST_D, -400, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
-    sc.add_poly([(-WEST_D, -400, 0), (-WEST_D, WY1_3D, 0), (-WEST_D, WY1_3D, 22), (-WEST_D, -400, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
+    sc.add_poly([(xs_w, -400, 0), (W_MAIN, -400, 0), (W_MAIN, -400, 22), (xs_w, -400, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
+    sc.add_poly([(xs_w, -400, 0), (xs_w, WY1_3D, 0), (xs_w, WY1_3D, 22), (xs_w, -400, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
     sc.add_poly([(W_MAIN, -400, 0), (W_MAIN, 0, 0), (W_MAIN, 0, 22), (W_MAIN, -400, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
 
 
@@ -275,7 +282,7 @@ def add_main_house_shell(sc: Scene3D, view: str):
         # Main west windows north & south of west wing (STANDARD M12×14 = 120×140 & M6×14 = 60×140, 230 cm overkant!) + 2F veranda door!
         sc.add_kors_window_west(0, 126, 246, 130, 270, layer=3)            # Spisestue 1F (M12×14 = 120×140)
         sc.add_kors_window_west(0, 126, 246, 410, 550, layer=3)            # Sofastue 2F (KUN 1 vindu M12×14 — 100 % linjert m/ 1F!)
-        add_kors_west_door(sc, 0, 482, 612, 322, 550, layer=3)             # 2F Vest-veranda double door (230 cm overkant!)
+        add_kors_west_door(sc, 0, 467, 627, 322, 550, layer=3)             # 2F Vest-veranda M16×23 double door (160 cm, >=150 åpn. — lik 1F & Syd!)
         sc.add_kors_window_west(0, 801, 861, 130, 270, single=True, layer=3)  # Garderobe 1F (M6×14 = 60×140)
         sc.add_kors_window_west(0, 801, 861, 410, 550, single=True, layer=3)  # Bod/Vask 2F (M6×14 = 60×140)
         sc.add_kors_window_west(0, 946, 1066, 130, 270, layer=3)           # Trapp 1F (M12×14 = 120×140)
@@ -302,10 +309,10 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         sc.add_siding_south(0, 0, W_MAIN, 40, Z_EAVES, step=28, layer=2)
         sc.add_kors_window_south(0, 85, 205, 130, 270, layer=3)
-        sc.add_kors_window_south(0, 358, 508, 42, 270, is_door=True, layer=3)
+        sc.add_kors_window_south(0, 353, 513, 42, 270, is_door=True, layer=3)
         sc.add_kors_window_south(0, 661, 781, 130, 270, layer=3)
         sc.add_kors_window_south(0, 85, 205, 410, 550, layer=3)
-        sc.add_kors_window_south(0, 358, 508, 322, 550, is_door=True, layer=3)
+        sc.add_kors_window_south(0, 353, 513, 322, 550, is_door=True, layer=3)
         sc.add_kors_window_south(0, 661, 781, 410, 550, layer=3)
         sc.add_kors_window_south(0, 373, 493, 658, 768, layer=3)
         # Centered 9,0 m² South Veranda (3,90 × 2,30 m, white picket railing + 2 columns!)
@@ -460,10 +467,10 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
         sc.add_poly([(-WEST_D, WY1_3D, 40), (-WEST_D, WY2_3D, 40), (-WEST_D, WY2_3D, Z_FLOOR2), (-WEST_D, WY1_3D, Z_FLOOR2)],
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=l_wing)
         sc.add_siding_west(-WEST_D, WY1_3D, WY2_3D, 40, Z_FLOOR2, step=28, layer=l_wing)
-        # 3 symmetrical STANDARD kors-sprosse windows on west gable 1F: M6×14 (403..463) + M12×14 (487..607) + M6×14 (631..691), 230 cm overkant!
-        sc.add_kors_window_west(-WEST_D, 403, 463, 130, 270, single=True, layer=l_det)
-        sc.add_kors_window_west(-WEST_D, 487, 607, 130, 270, single=False, layer=l_det)
-        sc.add_kors_window_west(-WEST_D, 631, 691, 130, 270, single=True, layer=l_det)
+        # Symmetrical west gable 1F: M6×14 (391..451) + M16×23 160 cm DOUBLE DOOR (467..627, >=150 åpn.) + M6×14 (643..703), 230 cm overkant!
+        sc.add_kors_window_west(-WEST_D, 391, 451, 130, 270, single=True, layer=l_det)
+        add_kors_west_door(sc, -WEST_D, 467, 627, 42, 270, layer=l_det)
+        sc.add_kors_window_west(-WEST_D, 643, 703, 130, 270, single=True, layer=l_det)
 
     if view in ("sv", "so"):
         # South wall of 1F west wing (Y_3d = 344) — STANDARD M12×14 centered at X=-210..-90, 230 cm overkant!
@@ -474,11 +481,11 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
         sc.add_kors_window_south(WY1_3D, -210, -90, 130, 270, layer=l_det)
 
     if view in ("nv", "no"):
-        # North wall of 1F west wing (Y_3d = 751) w/ VERANDADØR NV (230 cm overkant)!
+        # North wall of 1F west wing (Y_3d = 751) — STANDARD M12×14 window centered at X=-210..-90 (mirrors south wall 100 %!)
         sc.add_poly([(-WEST_D, WY2_3D, 0), (0, WY2_3D, 0), (0, WY2_3D, 40), (-WEST_D, WY2_3D, 40)], "#64748b", stroke="#334155", sw=1.3, layer=l_wing)
         sc.add_poly([(-WEST_D, WY2_3D, 40), (0, WY2_3D, 40), (0, WY2_3D, Z_FLOOR2), (-WEST_D, WY2_3D, Z_FLOOR2)],
                     "#f8fafc", stroke="#1e293b", sw=1.8, layer=l_wing)
-        add_kors_north(sc, WY2_3D, -185, -85, 42, 270, single=True, is_door=True, layer=l_det)
+        add_kors_north(sc, WY2_3D, -210, -90, 130, 270, single=False, is_door=False, layer=l_det)
 
     # 2.etg COVERED WEST VERANDA (12,2 m², Z_floor = 320, timber deck + white fascia + 2 corner columns + white picket railing!)
     sc.add_poly([(-WEST_D, WY1_3D, Z_FLOOR2), (0, WY1_3D, Z_FLOOR2), (0, WY2_3D, Z_FLOOR2), (-WEST_D, WY2_3D, Z_FLOOR2)],
@@ -632,7 +639,7 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — 5,80×2,10 m nord-overbygg (3,40 + 2,40 m • 27°) + Verandadør NV + 32,7° Vestgavl",
+            "title": "NORDVEST (NV) — 5,80×2,10 m nord-overbygg (27°) + 160 cm verandadør vest (4 like) + 32,7° Vestgavl",
         },
         "no": {
             "pos": (3240.0, 3420.0, 940.0),

@@ -25,11 +25,12 @@ Dette dokumentet er «single source of truth» for gjeldende låst utkast (**Kon
 
 ---
 
-## 2. Standardisert Vinduskatalog (Alt B — `230 cm` overkant)
+## 2. Standardisert Vindus- & Verandadørkatalog (Alt B — `230 cm` overkant)
 
-Kun **3 vindusmål** på hele huset (**27 vinduer totalt**) + **7 Velux takvinduer**:
-- **`19 stk` `120 × 140 cm` (`M12×14`)** — `230 cm` overkant (`Z = 130..270` i 1. etg, `Z = 410..550` i 2. etg; `~90 cm` brystning; ca. `10 cm` dipp bak kjøkkenbenk akseptert).
-- **`6 stk` `60 × 140 cm` (`M6×14`)** — halvvinduer (bl.a. 1. etg Trapp nord `X = 1,30..1,90` linjert rett under 2. etg Hall/Trapp `X = 1,30..2,50`, og **Bad 2.etg øst `Y = 5,10..5,70`**, `34 cm` klar av dusjen i NØ og flukter 100 % med søndre halvdel av 1. etg Sov #1).
+Kun **3 vindusmål** (**27 vinduer totalt**) + **4 helt like doble verandadører** + **7 Velux takvinduer**:
+- **`4 stk` doble verandadører `160 × 230 cm` (`M16×23`, `≥ 150 cm` fri åpning)** — **4 helt like dører**: Vest 1. etg (sentrert på tverrgavl mellom 2× `60×140`), Vest 2. etg (100 % linjert rett over), Syd 1. etg og Syd 2. etg!
+- **`19 stk` `120 × 140 cm` (`M12×14`)** — `230 cm` overkant (`Z = 130..270` i 1. etg, `Z = 410..550` i 2. etg; inkl. symmetrisk `120×140` på både nord- og sørveggen av 1. etg vest-fløy).
+- **`6 stk` `60 × 140 cm` (`M6×14`)** — halvvinduer (bl.a. 2× sidefelt ved 1. etg vest-verandadør, 1. etg Trapp nord, og **Bad 2.etg øst `Y = 5,10..5,70`**).
 - **`2 stk` `120 × 110 cm` (`M12×11`)** — loftsgavler nord og sør.
 - **`7 stk` takvinduer (Velux, `120 cm` brede):** `1` enkelt vest (Spisestue/Sofastue) + **`1` dobbelt stablet Velux kombi-takvindu vest over Trapp (Loftstrapp Løsning A: `X = 0,60..3,25 m`, `Y = 1,00..2,20 m`)** + `4` øst — alle 100 % linjert med vindusaksene.
 - **Østfasade (4 linjerte akser):** `140 | 120 | 190 | 120 | 26 | 120 (60 i Bad 2.etg) | 190 | 120 | 140 = 1166 cm`.

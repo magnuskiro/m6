@@ -135,16 +135,16 @@ def draw_west_konsolidering(d: ElevDraw):
     d.rect(WY1, -320, W_CW, 320, fill="#ffffff", stroke="#0f172a", sw=2.8)
     d.siding(WY1, -320, W_CW, 280)
     d.rect(WY1, -40, W_CW, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # Symmetrical 3-bay kors-sprosse using STANDARD modules: M6×14 (475..535) + M12×14 (559..679) + M6×14 (703..763), 230 cm overkant!
-    d.kors_win(475, -270, 60, 140, single=True)
-    d.kors_win(559, -270, 120, 140, single=False)
-    d.kors_win(703, -270, 60, 140, single=True)
-    d.text(WMID, -95, "Stue 1.etg (60 + 120 + 60 cm)", size=10, weight="700", fill="#047857")
+    # Symmetrical 3-bay w/ CENTERED M16×23 DOUBLE VERANDA DOOR (160×230 cm = >=150 cm fri åpning — 100 % lik 2F & Syd!):
+    # M6×14 (463..523) + M16×23 dobbeldør (539..699) + M6×14 (715..775), 230 cm overkant!
+    d.kors_win(463, -270, 60, 140, single=True)
+    d.french_door_kors(539, -270, 160, 228)
+    d.kors_win(715, -270, 60, 140, single=True)
 
-    # 2.etg OPEN COVERED WEST VERANDA (Z = 320..610): shaded recessed inner wall (X=0) w/ 130 cm veranda door (230 cm overkant!)
+    # 2.etg OPEN COVERED WEST VERANDA (Z = 320..610): shaded recessed inner wall (X=0) w/ M16×23 160 cm veranda door (230 cm overkant!)
     d.rect(WY1, -Z_EAVES, W_CW, Z_EAVES - 320, fill="#e2e8f0", opacity=0.38, stroke="#334155", sw=1.2)
-    # Recessed 2.etg veranda door on main west wall (y = 554..684 — 100 % aligned with 1.etg mid-window & 32,7° gable ridge!)
-    d.french_door_kors(554, -550, 130, 228)
+    # Recessed 2.etg veranda door on main west wall (y = 539..699 — 100 % identical & aligned with 1.etg door & 32,7° gable ridge!)
+    d.french_door_kors(539, -550, 160, 228)
     # White fascia beam at Z=320 & Z=610 + 2 slim white corner columns supporting the 32,7° cross-gable!
     d.rect(WY1 - 4, -320, W_CW + 8, 22, fill="#ffffff", stroke="#0f172a", sw=2.0)
     d.rect(WY1 + 4, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
@@ -166,11 +166,11 @@ def draw_west_konsolidering(d: ElevDraw):
             (WY2 + 52, z_ov_w + 12), (WMID, z_rw + 4), (WY1 - 52, z_ov_w + 12)],
            fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # Slate terraces along ground line (NV 4,15 m + SV/Sør 3,44 + 4,00 m)
-    d.rect(0, -22, WY1, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
-    d.text(WY1 / 2, -6, "Skiferplatting NV (4,15 m)", size=9.5, weight="700", fill="#ffffff")
-    d.rect(WY2, -22, TOTAL_L - WY2 + 230, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
-    d.text((WY2 + TOTAL_L + 160) / 2, -6, "Solkrok SV + Skiferterrasse sør", size=9.5, weight="700", fill="#ffffff")
+    # Continuous slate terrace along ENTIRE west side (NV + 1,50 m west patio + SV + 4,0 m south)
+    d.rect(0, -22, TOTAL_L + 230, 22, fill="#64748b", opacity=0.78, stroke="#334155", sw=1.4)
+    d.text(WY1 / 2, -6, "Skifer NV (4,15 m)", size=9.2, weight="700", fill="#ffffff")
+    d.text(WMID, -6, "Sammenhengende skifer vest (1,50 m)", size=9.2, weight="700", fill="#ffffff")
+    d.text((WY2 + TOTAL_L + 160) / 2, -6, "Solkrok SV + Skiferterrasse sør", size=9.2, weight="700", fill="#ffffff")
 
     d.dim_h(-NORTH_D, 0, 70, "2,10 m", color="#ea580c", bold=True)
     d.dim_h(0, WY1, 70, "4,15 m (NV)", color="#059669", bold=True)
@@ -179,7 +179,7 @@ def draw_west_konsolidering(d: ElevDraw):
     d.dim_h(0, TOTAL_L, 120, "11,66 m (hovedkropp • 2,10 m samlet nord-overbygg • 32,7° tverrgavl = 7,41 m møne)", color="#1d4ed8", bold=True)
     d.dim_v(-255, -Z_RIDGE_MAIN, 0, "8,88 m møne", bold=True, dx=-20)
     d.text(560, -1055, "FASADE VEST — KONSOLIDERING (11,66 m + 4,07×3,00 m vest-fløy)", size=22, weight="800", fill="#0f172a")
-    d.text(560, -1024, "1.etg Stue (3-fags vestvindu) + overbygd 12,2 m² Vest-veranda i 2.etg under 32,7° tverrgavl (+33 cm klar av pipe!)", size=12, weight="600", fill="#059669")
+    d.text(560, -1024, "1.etg Stue (60 + 160 dobbeldør + 60) + overbygd 12,2 m² Vest-veranda (160 dobbeldør) under 32,7° tverrgavl — 4 like verandadører!", size=11.5, weight="600", fill="#059669")
 
 
 def draw_east_konsolidering(d: ElevDraw):
@@ -310,12 +310,12 @@ def draw_south_konsolidering(d: ElevDraw):
             (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
            fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # 100 % MIRRORED SOUTH GABLE WINDOWS (STANDARD M12×14 = 120×140, 230 cm overkant + M12×11 Loft = 120×110!) & CENTERED 150 cm TERRACE DOORS!
+    # 100 % MIRRORED SOUTH GABLE WINDOWS (M12×14 = 120×140 + M12×11 Loft = 120×110) & CENTERED M16×23 (160 cm, >=150 åpn.) DOORS — 4 LIKE DØRER!
     d.kors_win(85, -270, 120, 140, single=False)
-    d.french_door_kors(358, -270, 150, 230)
+    d.french_door_kors(353, -270, 160, 230)
     d.kors_win(661, -270, 120, 140, single=False)
     d.kors_win(85, -550, 120, 140, single=False)
-    d.french_door_kors(358, -550, 150, 228)
+    d.french_door_kors(353, -550, 160, 228)
     d.kors_win(661, -550, 120, 140, single=False)
     d.kors_win(373, -768, 120, 110, single=False)
 
@@ -347,11 +347,9 @@ def draw_north_konsolidering(d: ElevDraw):
     d.rect(W_MAIN, -320, WEST_D, 320, fill="#f8fafc", stroke="#1e293b", sw=2.5)
     d.siding(W_MAIN, -320, WEST_D, 280)
     d.rect(W_MAIN, -40, WEST_D, 40, fill="#64748b", stroke="#334155", sw=1.5)
-    # 100 cm outward glass Verandadør NV (x_plan = -185..-85 -> x_plot = 951..1051, 230 cm overkant!)
-    d.solid_door(951, -270, 100, 230, glass_top=True)
-    d.rect(961, -254, 80, 146, fill="#dbeafe", stroke="#475569", sw=1.2)
-    d.line(961, -198, 1041, -198, stroke="#ffffff", sw=3.2)
-    d.text(1001, -286, "Verandadør NV", size=10, weight="800", fill="#0369a1")
+    # Symmetric M12×14 window on north wall of west wing (x_plan = -210..-90 -> x_plot = 956..1076, mirrors south wall 100 %!)
+    d.kors_win(956, -270, 120, 140, single=False)
+    d.text(1016, -95, "Stue nord (120×140)", size=9.6, weight="700", fill="#047857")
     # 2.etg West Veranda side elevation (white column + white picket railing!)
     d.rect(W_MAIN, -320, WEST_D, 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(W_MAIN + WEST_D - 24, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
