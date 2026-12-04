@@ -317,9 +317,9 @@
 <rect x="36" y="1126" width="1180" height="956" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
 <path d="M 50 1126 L 1202 1126 Q 1216 1126 1216 1140 L 1216 1184 L 36 1184 L 36 1140 Q 36 1126 50 1126 Z" fill="#f8fafc"/>
 <line x1="36" y1="1184" x2="1216" y2="1184" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="58" y="1164" font-size="20" font-weight="800" fill="#0f172a">ALT B — Ditt forslag: +65 cm NORD + L-formet Walk-in!</text>
-<rect x="903" y="1140" width="295" height="32" rx="16" fill="#059669"/>
-<text x="1050.5" y="1161" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">4,30 m innv. · 32,7° tak · ~3,0 m² Walk-in</text>
+<text x="58" y="1164" font-size="20" font-weight="800" fill="#0f172a">ALT B — Ditt forslag (X=1,00 m): +65 cm NORD + L-Walk-in!</text>
+<rect x="851" y="1140" width="347" height="32" rx="16" fill="#059669"/>
+<text x="1024.5" y="1161" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">4,30 m innv. · 3,2 m² Walk-in · 65&quot; TV</text>
 <clipPath id="clip_B"><rect x="54" y="1194" width="1144" height="765" rx="8"/></clipPath>
 <rect x="54" y="1194" width="1144" height="765" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
 <g clip-path="url(#clip_B)"><g transform="translate(639.8, 974.6) scale(0.920)">
@@ -345,15 +345,15 @@
 <text x="-150.0" y="961.5" font-size="10.5" font-weight="800" fill="#475569" text-anchor="middle">SOLKROK SV</text>
 <rect x="0.0" y="248.0" width="427.0" height="116.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
 <rect x="21.0" y="258.0" width="231.0" height="106.0" fill="#ecfdf5" stroke="none" stroke-width="1" opacity="0.88"/>
-<rect x="125.0" y="364.0" width="127.0" height="71.0" fill="#ecfdf5" stroke="none" stroke-width="1" opacity="0.88"/>
+<rect x="100.0" y="364.0" width="152.0" height="71.0" fill="#ecfdf5" stroke="none" stroke-width="1" opacity="0.88"/>
 <rect x="252.0" y="248.0" width="175.0" height="187.0" fill="#f8fafc" stroke="none" stroke-width="1" opacity="0.92"/>
 <rect x="0.0" y="775.0" width="427.0" height="290.0" fill="#fefce8" stroke="#94a3b8" stroke-width="1.2"/>
 <text x="255.0" y="975.0" font-size="11" font-weight="700" fill="#854d0e" text-anchor="middle">Spisestue (~14,0 m²)</text>
 <rect x="146.0" y="912.0" width="168.0" height="86.0" fill="#ffffff" stroke="#a16207" stroke-width="1.5" rx="4"/>
 <text x="230.0" y="959.0" font-size="9.2" font-weight="700" fill="#854d0e" text-anchor="middle">Spisebord 8 pers.</text>
 <rect x="-279.0" y="371.0" width="300.0" height="430.0" fill="#fffbeb" stroke="none" stroke-width="1" opacity="0.96"/>
-<rect x="21.0" y="364.0" width="104.0" height="451.0" fill="#fffbeb" stroke="none" stroke-width="1" opacity="0.96"/>
-<rect x="125.0" y="435.0" width="127.0" height="380.0" fill="#fffbeb" stroke="none" stroke-width="1" opacity="0.96"/>
+<rect x="21.0" y="364.0" width="79.0" height="451.0" fill="#fffbeb" stroke="none" stroke-width="1" opacity="0.96"/>
+<rect x="100.0" y="435.0" width="152.0" height="380.0" fill="#fffbeb" stroke="none" stroke-width="1" opacity="0.96"/>
 <rect x="252.0" y="435.0" width="175.0" height="340.0" fill="#fffbeb" stroke="none" stroke-width="1" opacity="0.96"/>
 <rect x="268.0" y="435.0" width="118.0" height="340.0" fill="#f1f5f9" stroke="none" stroke-width="1" opacity="0.78"/>
 <line x1="268.0" y1="435.0" x2="268.0" y2="775.0" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,6"/>
@@ -372,24 +372,28 @@
 <rect x="21.0" y="252.0" width="231.0" height="12.0" fill="#475569" stroke="none" stroke-width="1"/>
 <rect x="246.0" y="248.0" width="12.0" height="187.0" fill="#475569" stroke="none" stroke-width="1"/>
 <rect x="420.0" y="248.0" width="14.0" height="817.0" fill="#1e293b" stroke="none" stroke-width="1"/>
-<rect x="21.0" y="357.0" width="104.0" height="14.0" fill="#1e293b" stroke="none" stroke-width="1"/>
-<rect x="118.0" y="364.0" width="14.0" height="71.0" fill="#1e293b" stroke="none" stroke-width="1"/>
-<rect x="125.0" y="428.0" width="302.0" height="14.0" fill="#1e293b" stroke="none" stroke-width="1"/>
-<line x1="21.0" y1="435.0" x2="125.0" y2="435.0" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="5,4"/>
-<text x="73.0" y="428.0" font-size="7.6" font-weight="800" fill="#6d28d9" text-anchor="middle">Kort drager (1.0 m)</text>
+<rect x="21.0" y="357.0" width="79.0" height="14.0" fill="#1e293b" stroke="none" stroke-width="1"/>
+<rect x="93.0" y="364.0" width="14.0" height="71.0" fill="#1e293b" stroke="none" stroke-width="1"/>
+<rect x="100.0" y="428.0" width="327.0" height="14.0" fill="#1e293b" stroke="none" stroke-width="1"/>
+<rect x="246.0" y="266.0" width="12.0" height="100.0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="252.0" y1="266.0" x2="252.0" y2="366.0" stroke="#059669" stroke-width="2.0" stroke-dasharray="5,4"/>
+<text x="266.0" y="316.0" font-size="7.6" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 266.0 316.0)">Åpning 100 cm</text>
+<line x1="21.0" y1="435.0" x2="100.0" y2="435.0" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="5,4"/>
+<text x="60.5" y="428.0" font-size="7.4" font-weight="800" fill="#6d28d9" text-anchor="middle">Drager 0.8 m</text>
 <rect x="28.0" y="265.0" width="210.0" height="24.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.2" rx="2"/>
 <text x="133.0" y="280.0" font-size="7.6" font-weight="700" fill="#475569" text-anchor="middle">Knagger / grunne skohyller (2,1 m)</text>
 <rect x="28.0" y="294.0" width="38.0" height="60.0" fill="#ffffff" stroke="#475569" stroke-width="1.3" rx="3"/>
 <text x="47.0" y="324.0" font-size="7.4" font-weight="700" fill="#475569" text-anchor="middle" transform="rotate(-90 47.0 324.0)">Benk</text>
-<rect x="134.0" y="370.0" width="111.0" height="56.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
-<line x1="134.0" y1="370.0" x2="245.0" y2="426.0" stroke="#cbd5e1" stroke-width="1.2"/>
-<line x1="245.0" y1="370.0" x2="134.0" y2="426.0" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="189.5" y="403.0" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Skap 1,1 m</text>
-<text x="162.0" y="322.0" font-size="8.5" font-weight="800" fill="#047857" text-anchor="middle">L-formet Walk-in</text>
-<text x="162.0" y="336.0" font-size="7.8" font-weight="800" fill="#059669" text-anchor="middle">~3,0 m² (80 cm gang!)</text>
-<rect x="128.5" y="446.0" width="116.0" height="32.0" fill="#334155" stroke="#0f172a" stroke-width="2" rx="3"/>
-<line x1="153.5" y1="456.0" x2="219.5" y2="456.0" stroke="#38bdf8" stroke-width="4"/>
-<text x="186.5" y="478.0" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">TV-VEGG</text>
+<rect x="109.0" y="370.0" width="135.0" height="58.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+<line x1="109.0" y1="370.0" x2="244.0" y2="428.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="244.0" y1="370.0" x2="109.0" y2="428.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="176.5" y="404.0" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Skap 135 × 58 cm</text>
+<text x="154.0" y="322.0" font-size="8.4" font-weight="800" fill="#047857" text-anchor="middle">L-formet Walk-in ~3,2 m²</text>
+<text x="154.0" y="336.0" font-size="7.6" font-weight="700" fill="#059669" text-anchor="middle">(82 cm fri gang foran skap)</text>
+<rect x="103.0" y="446.0" width="144.0" height="32.0" fill="#334155" stroke="#0f172a" stroke-width="2" rx="3"/>
+<line x1="128.0" y1="456.0" x2="222.0" y2="456.0" stroke="#38bdf8" stroke-width="4"/>
+<text x="175.0" y="478.0" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">TV-VEGG</text>
+<text x="175.0" y="491.0" font-size="7.6" font-weight="800" fill="#0f172a" text-anchor="middle">1,52 m vegg (65&quot; TV)</text>
 <text x="338.0" y="345.0" font-size="9.8" font-weight="700" fill="#475569" text-anchor="middle">Privat Hall</text>
 <rect x="275.0" y="428.0" width="136.0" height="14.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
 <text x="343.0" y="420.0" font-size="8.4" font-weight="700" fill="#0369a1" text-anchor="middle">Glassdør 135</text>
@@ -469,9 +473,9 @@
 <text x="-392.0" y="586.0" font-size="8.4" font-weight="800" fill="#0f172a" text-anchor="middle" transform="rotate(-90 -392.0 586.0)">Stamme: 4.72 m (m/ isol: 5.12 m)</text>
 </g></g>
 <rect x="54" y="1972" width="1144" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-<text x="68" y="1997" font-size="13.5" font-weight="700" fill="#047857">+ Full 4,30 m innv. stue (+65 cm!) + samme nesten symmetriske 32,7° vestfasade som Alt A (3,50 | 4,72 | 3,44 m)!</text>
-<text x="68" y="2025" font-size="13.5" font-weight="700" fill="#047857">+ Beholder ekte ~3,0 m² L-formet Walk-in Garderobe + halvert dragerspenn (kun ~1,0 m over vestre del av Y=4,35!)</text>
-<text x="68" y="2053" font-size="13.5" font-weight="700" fill="#b91c1c">− TV-veggen på Y=4,35 blir ca. 1,27 m bred (passer 55&quot; TV; flytt hjørnet 25 cm vest til X=1,00 m for 65&quot; TV!)</text>
+<text x="68" y="1997" font-size="13.5" font-weight="700" fill="#047857">+ Full 4,30 m innv. stue (+65 cm!) + nesten 100 % symmetrisk 32,7° vestfasade (3,50 | 4,72 | 3,44 m), +33 cm pipeklaring!</text>
+<text x="68" y="2025" font-size="13.5" font-weight="700" fill="#047857">+ Ekte ~3,2 m² L-formet Walk-in: 135×58 cm skap bak TV (139 cm nisje) + 2,1 m knagger/sko + benk + 100 cm åpning fra Hall</text>
+<text x="68" y="2053" font-size="13.5" font-weight="700" fill="#047857">+ 1,52 m TV-vegg på Y=4,35 (plass til 65&quot; TV!) + minimal ståldrager (kun 0,8 m spenn i vestre hjørne!)</text>
 <rect x="1244" y="1126" width="1180" height="956" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
 <path d="M 1258 1126 L 2410 1126 Q 2424 1126 2424 1140 L 2424 1184 L 1244 1184 L 1244 1140 Q 1244 1126 1258 1126 Z" fill="#f8fafc"/>
 <line x1="1244" y1="1184" x2="2424" y2="1184" stroke="#e2e8f0" stroke-width="1.5"/>

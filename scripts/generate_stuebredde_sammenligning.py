@@ -130,24 +130,30 @@ def draw_panel_plan(pb: PlanBuilder, cfg: dict):
     pb.wall_v(427, y_top, y_bot, 14, fill="#1e293b")  # Center ridge wall
 
     if jog_x is not None:
-        # USER PROPOSAL (L-step): north wall continues east at stue_ny only to jog_x, then steps south to kept Y=435!
+        # USER PROPOSAL (L-step at X=1,00 m): north wall continues east at stue_ny only to jog_x, then steps south to kept Y=435!
         pb.wall_h(wo, jog_x, stue_ny, 14, fill="#1e293b")
         pb.wall_v(jog_x, stue_ny, 435, 14, fill="#1e293b")
         pb.wall_h(jog_x, 427, 435, 14, fill="#1e293b")
-        # Short steel beam only across X=0..jog_x (halved span!)
+        # Show clean 100 cm entrance opening from Privat Hall (Y=266..366, clear north of 58 cm wardrobe!)
+        pb.rect(252 - 6, 266, 12, 100, fill="#f8fafc")
+        pb.line(252, 266, 252, 366, stroke="#059669", sw=2.0, dash="5,4")
+        pb.text(266, 316, "Åpning 100 cm", size=7.6, weight="800", fill="#047857", rotate=-90)
+        # Short steel beam only across X=21..jog_x (only ~0,8 m span!)
         pb.line(wo, 435, jog_x, 435, stroke="#7c3aed", sw=2.4, dash="5,4")
-        pb.text((wo + jog_x) / 2, 428, f"Kort drager ({(jog_x-wo)/100:.1f} m)", size=7.6, weight="800", fill="#6d28d9")
-        # L-shaped Walk-in Garderobe (~3,0 m²): 25 cm hooks/shoes north + 56 cm wardrobe SE behind TV + 78 cm open walking floor!
+        pb.text((wo + jog_x) / 2, 428, f"Drager {(jog_x-wo)/100:.1f} m", size=7.4, weight="800", fill="#6d28d9")
+        # L-shaped Walk-in Garderobe (~3,2 m²): 24 cm hooks/shoes north + 135×58 cm wardrobe SE behind TV + 82 cm walking floor!
         pb.rect(28, 265, 210, 24, fill="#f8fafc", stroke="#64748b", sw=1.2, rx=2)
         pb.text(133, 280, "Knagger / grunne skohyller (2,1 m)", size=7.6, weight="700", fill="#475569")
         pb.rect(28, 294, 38, 60, fill="#ffffff", stroke="#475569", sw=1.3, rx=3)
         pb.text(47, 324, "Benk", size=7.4, weight="700", fill="#475569", rotate=-90)
-        pb.wardrobe(jog_x + 9, 370, 245 - (jog_x + 9), 56, "Skap 1,1 m")
-        pb.text(162, 322, "L-formet Walk-in", size=8.5, weight="800", fill="#047857")
-        pb.text(162, 336, "~3,0 m² (80 cm gang!)", size=7.8, weight="800", fill="#059669")
-        # TV bench centered on kept Y=435 wall (X=jog_x..252 -> ~127 cm wide!)
-        tv_w = min(116, 242 - jog_x)
-        pb.tv_bench(jog_x + (248 - jog_x - tv_w) / 2, 446, tv_w, 32)
+        skap_w = 244 - (jog_x + 9)
+        pb.wardrobe(jog_x + 9, 370, skap_w, 58, f"Skap {skap_w:.0f} × 58 cm")
+        pb.text(154, 322, "L-formet Walk-in ~3,2 m²", size=8.4, weight="800", fill="#047857")
+        pb.text(154, 336, "(82 cm fri gang foran skap)", size=7.6, weight="700", fill="#059669")
+        # Full 144 cm TV bench centered on kept 152 cm Y=435 wall (fits 65" TV!)
+        tv_w = min(144, 244 - jog_x)
+        pb.tv_bench(jog_x + (250 - jog_x - tv_w) / 2, 446, tv_w, 32)
+        pb.text(jog_x + (250 - jog_x) / 2, 491, '1,52 m vegg (65" TV)', size=7.6, weight="800", fill="#0f172a")
     elif cfg["north_moved"]:
         # TV wall moved north to flush with new wy1 + 14 (straight north wall of Stue!)
         pb.wall_h(wo, 252, stue_ny, 14, fill="#1e293b")
@@ -368,15 +374,15 @@ def build_comparison():
         },
         {
             "id": "B",
-            "title": "ALT B — Ditt forslag: +65 cm NORD + L-formet Walk-in!",
-            "badge": "4,30 m innv. · 32,7° tak · ~3,0 m² Walk-in",
+            "title": "ALT B — Ditt forslag (X=1,00 m): +65 cm NORD + L-Walk-in!",
+            "badge": "4,30 m innv. · 3,2 m² Walk-in · 65\" TV",
             "badge_bg": "#059669",
             "wy1": 350, "wy2": 822, "deg": 32.7, "stue_ny": 364,
-            "north_moved": True, "jog_x": 125, "pipe_cm": 23,
+            "north_moved": True, "jog_x": 100, "pipe_cm": 23,
             "bullets": [
-                "+ Full 4,30 m innv. stue (+65 cm!) + samme nesten symmetriske 32,7° vestfasade som Alt A (3,50 | 4,72 | 3,44 m)!",
-                "+ Beholder ekte ~3,0 m² L-formet Walk-in Garderobe + halvert dragerspenn (kun ~1,0 m over vestre del av Y=4,35!)",
-                "− TV-veggen på Y=4,35 blir ca. 1,27 m bred (passer 55\" TV; flytt hjørnet 25 cm vest til X=1,00 m for 65\" TV!)",
+                "+ Full 4,30 m innv. stue (+65 cm!) + nesten 100 % symmetrisk 32,7° vestfasade (3,50 | 4,72 | 3,44 m), +33 cm pipeklaring!",
+                "+ Ekte ~3,2 m² L-formet Walk-in: 135×58 cm skap bak TV (139 cm nisje) + 2,1 m knagger/sko + benk + 100 cm åpning fra Hall",
+                "+ 1,52 m TV-vegg på Y=4,35 (plass til 65\" TV!) + minimal ståldrager (kun 0,8 m spenn i vestre hjørne!)",
             ],
             "px": 36, "py": 1126,
         },
@@ -406,7 +412,7 @@ def build_comparison():
         els.append(f'<line x1="{px}" y1="{py+58}" x2="{px+CARD_W}" y2="{py+58}" stroke="#e2e8f0" stroke-width="1.5"/>')
         els.append(f'<text x="{px+22}" y="{py+38}" font-size="20" font-weight="800" fill="#0f172a">{esc(cfg["title"])}</text>')
         # Badge
-        bw = 295 if len(cfg["badge"]) > 26 else 235
+        bw = max(235, int(len(cfg["badge"]) * 8.2 + 36))
         els.append(f'<rect x="{px+CARD_W-bw-18}" y="{py+14}" width="{bw}" height="32" rx="16" fill="{cfg["badge_bg"]}"/>')
         els.append(f'<text x="{px+CARD_W-bw/2-18}" y="{py+35}" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">{esc(cfg["badge"])}</text>')
 
