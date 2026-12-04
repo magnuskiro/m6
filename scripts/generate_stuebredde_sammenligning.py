@@ -128,10 +128,18 @@ def draw_panel_plan(pb: PlanBuilder, cfg: dict):
         # Steel beam across X=0..252 at old Y=435 (dashed purple)
         pb.line(wo, 435, 252, 435, stroke="#7c3aed", sw=2.4, dash="5,4")
         pb.text(136, 428, "Ståldrager (bæring)", size=8.0, weight="800", fill="#6d28d9")
-        # Compact built-in wardrobe niche opening east into Hall (depth = stue_ny - 258)
         g_depth = stue_ny - 266
-        g_m2 = g_depth / 100.0 * 2.25
-        pb.wardrobe(32, 270, 206, max(54, g_depth - 16), f"Garderobenisje {g_m2:.1f} m² (mot Hall)")
+        g_m2 = (stue_ny - 258) / 100.0 * 2.25
+        if g_depth >= 115:
+            # Compact WALK-IN Garderobe (2,9 m² — 54 cm wardrobe + 68 cm floor + west bench!)
+            pb.wardrobe(28, stue_ny - 61, 208, 52, "Garderobeskap 2,1 m")
+            pb.rect(28, 266, 38, stue_ny - 331, fill="#ffffff", stroke="#475569", sw=1.3, rx=3)
+            pb.text(47, (266 + stue_ny - 65) / 2, "Benk", size=7.6, weight="700", fill="#475569", rotate=-90)
+            pb.text(154, 294, f"Kompakt Walk-in {g_m2:.1f} m²", size=8.6, weight="800", fill="#047857")
+            pb.text(154, 308, "(1,31 × 2,25 m • uten vindu)", size=7.6, weight="700", fill="#059669")
+        else:
+            # Built-in wardrobe niche opening east into Hall
+            pb.wardrobe(32, 270, 206, max(54, g_depth - 16), f"Garderobenisje {g_m2:.1f} m² (mot Hall)")
         # Hall south wall / Glass door stays at Y=435 from X=252..427
         pb.wall_h(252, 427, 435, 14, fill="#1e293b")
         # Short return wall connecting X=252 from stue_ny down to 435 is already wall_v(252)
@@ -350,15 +358,15 @@ def build_comparison():
         },
         {
             "id": "C",
-            "title": "ALT C — Utvide +45 cm SØRover (beholder Garderobe)",
-            "badge": "4,10 m innv. · 25° tak",
+            "title": "ALT C — Utvide +40 cm NORDover (kompakt Walk-in beholdt!)",
+            "badge": "4,05 m innv. · 32,7° tak",
             "badge_bg": "#d97706",
-            "wy1": 415, "wy2": 867, "deg": 25.0, "stue_ny": 435,
-            "north_moved": False, "pipe_cm": 23,
+            "wy1": 375, "wy2": 822, "deg": 32.7, "stue_ny": 389,
+            "north_moved": True, "pipe_cm": 23,
             "bullets": [
-                "+ 4,10 m innv. stue (+45 cm) — 3,7 m² Walk-in Garderobe, vestvindu & bærevegg Y=4,35 100 % URØRT!",
-                "+ Fjerner liten murvegg Y=8,15 vest for pipa (åpner enda mer mellom Stue og Spisestue)",
-                "− Krever 25° tak (32,7° treffer pipa) + KUN 33 cm vegg igjen til SV-vinduet etter 20 cm utv. isolering!",
+                "+ 4,05 m innv. stue (+40 cm, 2,27 m mellom sofaene!) — beholder 32,7° tak, +23 cm pipeklaring & 78 cm til SV-vindu!",
+                "+ Beholder kompakt 2,9 m² Walk-in Garderobe (1,31 × 2,25 m) + eksist. sør-mur (Y=8,22) & peismur uendret",
+                "− Krever ståldrager ved gammel Y=4,35 + Walk-in mister 60×140 vestvinduet (men gir roligere vestfasade!)",
             ],
             "px": 1244, "py": 1126,
         },
