@@ -63,8 +63,11 @@ def draw_panel_plan(pb: PlanBuilder, cfg: dict):
     # --- 2. Interior base zones ---
     # North zone above Stue (Garderobe + Privat Hall)
     stue_ny = cfg["stue_ny"]  # Interior north wall of Stue (centerline)
+    jog_x = cfg.get("jog_x", None)  # Optional L-step back to Y=435 at X=jog_x (keeps L-shaped Walk-in!)
     pb.rect(0, y_top, 427, stue_ny - y_top, fill="#f8fafc", stroke="#94a3b8", sw=1.2)
     pb.rect(wo, 258, 231, stue_ny - 258, fill="#ecfdf5", opacity=0.88)
+    if jog_x is not None:
+        pb.rect(jog_x, stue_ny, 252 - jog_x, 435 - stue_ny, fill="#ecfdf5", opacity=0.88)
     pb.rect(252, y_top, 175, 435 - y_top, fill="#f8fafc", opacity=0.92)
 
     # Spisestue south zone
@@ -76,7 +79,11 @@ def draw_panel_plan(pb: PlanBuilder, cfg: dict):
 
     # Stue interior floor
     pb.rect(-wd + wo, wy1 + wo, wd, (wy2 - wo) - (wy1 + wo), fill="#fffbeb", opacity=0.96)
-    pb.rect(wo, stue_ny, 252 - wo, max(wy2 - wo, 815) - stue_ny, fill="#fffbeb", opacity=0.96)
+    if jog_x is not None:
+        pb.rect(wo, stue_ny, jog_x - wo, max(wy2 - wo, 815) - stue_ny, fill="#fffbeb", opacity=0.96)
+        pb.rect(jog_x, 435, 252 - jog_x, max(wy2 - wo, 815) - 435, fill="#fffbeb", opacity=0.96)
+    else:
+        pb.rect(wo, stue_ny, 252 - wo, max(wy2 - wo, 815) - stue_ny, fill="#fffbeb", opacity=0.96)
     pb.rect(252, 435, 427 - 252, 775 - 435, fill="#fffbeb", opacity=0.96)
 
     # Passage 120 cm along east bookcase wall
@@ -122,7 +129,26 @@ def draw_panel_plan(pb: PlanBuilder, cfg: dict):
     pb.wall_v(252, y_top, 435, 12)  # Hall / Garderobe wall
     pb.wall_v(427, y_top, y_bot, 14, fill="#1e293b")  # Center ridge wall
 
-    if cfg["north_moved"]:
+    if jog_x is not None:
+        # USER PROPOSAL (L-step): north wall continues east at stue_ny only to jog_x, then steps south to kept Y=435!
+        pb.wall_h(wo, jog_x, stue_ny, 14, fill="#1e293b")
+        pb.wall_v(jog_x, stue_ny, 435, 14, fill="#1e293b")
+        pb.wall_h(jog_x, 427, 435, 14, fill="#1e293b")
+        # Short steel beam only across X=0..jog_x (halved span!)
+        pb.line(wo, 435, jog_x, 435, stroke="#7c3aed", sw=2.4, dash="5,4")
+        pb.text((wo + jog_x) / 2, 428, f"Kort drager ({(jog_x-wo)/100:.1f} m)", size=7.6, weight="800", fill="#6d28d9")
+        # L-shaped Walk-in Garderobe (~3,0 m²): 25 cm hooks/shoes north + 56 cm wardrobe SE behind TV + 78 cm open walking floor!
+        pb.rect(28, 265, 210, 24, fill="#f8fafc", stroke="#64748b", sw=1.2, rx=2)
+        pb.text(133, 280, "Knagger / grunne skohyller (2,1 m)", size=7.6, weight="700", fill="#475569")
+        pb.rect(28, 294, 38, 60, fill="#ffffff", stroke="#475569", sw=1.3, rx=3)
+        pb.text(47, 324, "Benk", size=7.4, weight="700", fill="#475569", rotate=-90)
+        pb.wardrobe(jog_x + 9, 370, 245 - (jog_x + 9), 56, "Skap 1,1 m")
+        pb.text(162, 322, "L-formet Walk-in", size=8.5, weight="800", fill="#047857")
+        pb.text(162, 336, "~3,0 m² (80 cm gang!)", size=7.8, weight="800", fill="#059669")
+        # TV bench centered on kept Y=435 wall (X=jog_x..252 -> ~127 cm wide!)
+        tv_w = min(116, 242 - jog_x)
+        pb.tv_bench(jog_x + (248 - jog_x - tv_w) / 2, 446, tv_w, 32)
+    elif cfg["north_moved"]:
         # TV wall moved north to flush with new wy1 + 14 (straight north wall of Stue!)
         pb.wall_h(wo, 252, stue_ny, 14, fill="#1e293b")
         # Steel beam across X=0..252 at old Y=435 (dashed purple)
@@ -143,6 +169,7 @@ def draw_panel_plan(pb: PlanBuilder, cfg: dict):
         # Hall south wall / Glass door stays at Y=435 from X=252..427
         pb.wall_h(252, 427, 435, 14, fill="#1e293b")
         # Short return wall connecting X=252 from stue_ny down to 435 is already wall_v(252)
+        pb.tv_bench(62, stue_ny + 11, 178, 32)
     else:
         # Original straight Y=435 wall + full 3,7 m² Walk-in Garderobe preserved 100 %!
         pb.wall_h(wo, 427, 435, 14, fill="#1e293b")
@@ -153,15 +180,12 @@ def draw_panel_plan(pb: PlanBuilder, cfg: dict):
         pb.text(154, 341, "3,7 m² (URØRT!)", size=8.6, weight="800", fill="#059669")
         # Garderobe west window (M6×14: Y=305..365) preserved!
         pb.window_v(wo / 2, 305, 365, wo)
+        pb.tv_bench(62, stue_ny + 11, 178, 32)
 
     # Privat Hall label + Glass door
     pb.text(338, 345, "Privat Hall", size=9.8, weight="700", fill="#475569")
     pb.rect(275, 428, 136, 14, fill="#e0f2fe", stroke="#0284c7", sw=1.5)
     pb.text(343, 420, "Glassdør 135", size=8.4, weight="700", fill="#0369a1")
-
-    # TV bench on north Stue wall
-    tv_y = stue_ny + 11
-    pb.tv_bench(62, tv_y, 178, 32)
 
     # South SW masonry wall next to chimney
     if wy2 <= 835:
@@ -344,15 +368,15 @@ def build_comparison():
         },
         {
             "id": "B",
-            "title": "ALT B — Sentrert 5,00 m m/ 25° tak (100 % symmetri)",
-            "badge": "4,58 m innv. · 25° tak · ANBEFALT",
+            "title": "ALT B — Ditt forslag: +65 cm NORD + L-formet Walk-in!",
+            "badge": "4,30 m innv. · 32,7° tak · ~3,0 m² Walk-in",
             "badge_bg": "#059669",
-            "wy1": 333, "wy2": 833, "deg": 25.0, "stue_ny": 347,
-            "north_moved": True, "pipe_cm": 43,
+            "wy1": 350, "wy2": 822, "deg": 32.7, "stue_ny": 364,
+            "north_moved": True, "jog_x": 125, "pipe_cm": 23,
             "bullets": [
-                "+ Romslige 4,58 m innv. stue (2,80 m mellom sofaene!) + 15,0 m² Vest-veranda i 2. etg",
-                "+ 100 % symmetrisk vestfasade (3,33 | 5,00 | 3,33), BESTE pipeklaring (+43 cm!) og 67 cm til SV-vindu",
-                "− Underordnet 25° takvinkel på tverrfløy + samme Garderobe-tilpasning mot Hall som Alt A",
+                "+ Full 4,30 m innv. stue (+65 cm!) + samme nesten symmetriske 32,7° vestfasade som Alt A (3,50 | 4,72 | 3,44 m)!",
+                "+ Beholder ekte ~3,0 m² L-formet Walk-in Garderobe + halvert dragerspenn (kun ~1,0 m over vestre del av Y=4,35!)",
+                "− TV-veggen på Y=4,35 blir ca. 1,27 m bred (passer 55\" TV; flytt hjørnet 25 cm vest til X=1,00 m for 65\" TV!)",
             ],
             "px": 36, "py": 1126,
         },
