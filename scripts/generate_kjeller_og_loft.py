@@ -39,36 +39,42 @@ OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
 
 def draw_konsolidering_kjeller(pb: PlanBuilder):
-    """KJELLER (U. etg) — 100 % synkronisert med 1946 grunnmur & Konsolidering 1. etg."""
+    """KJELLER (U. etg) — 100 % BEHOLDTE EKSISTERENDE 1946-VEGGER (fra plan_eksisterende_kjeller_10e.jpg: U.01–U.08)!
+    Kun 2 nye tilkoblinger:
+      1) Ny innvendig kjellertrapp i NV (lander i nordenden av eksist. U.03, bruker eksist. dør til U.02 Gang)
+      2) Ny innebygd kjellernedgang Ø→V i NØ (ny M10 kjellerdør inn i nordveggen av eksist. U.05, helt klar av 'Ikke utgravd' NØ!)"""
     tl = TOTAL_L
-    fw = 36                 # Eksisterende ~36–39 cm støpt betonggrunnmur
-    iw = 26                 # Eksisterende bærende innvendige betongvegger i kjeller
-    cw = CX_WALL            # 426,5 (sentral bærevegg N–S gjennom hele kjelleren)
+    fw = 38                 # Eksisterende 39 cm støpt betonggrunnmur
+    iw = 26                 # Eksisterende bærende innvendige betongvegger i kjeller (~28–31 cm)
+    tw = 16                 # Eksisterende tynnere kjellerskillevegger (U.03/U.04, U.05/Ikke utgravd)
     wy1, wy2, wd = WEST_Y1, WEST_Y2, WEST_D
 
+    # Exact existing 1946 wall lines from plan_eksisterende_kjeller_10e.jpg (mapped to X=0..866 V->Ø, Y=0..1166 N->S):
+    X_U34 = 242             # Eksist. vegg mellom U.03 Bod (vest) og U.04 Husholdningsrom (midt-vest)
+    X_SPINE = 450           # Eksist. sentral betong-bærevegg (skiller U.04/U.02/U.08 vest fra U.05/U.06/U.07 øst)
+    X_ROCK_NE = 675         # Eksist. vegg mot 'Ikke utgravd' fjell i NØ (X=675..828, Y=38..425)
+    Y_N = 432               # Eksist. nordre tverrmur (4 170 mm fra nord: skiller U.03/U.04/U.05 fra U.02/U.06)
+    Y_S = 728               # Eksist. søndre tverrmur (skiller U.02/U.06 fra U.08 Vaskerom / U.07 Rulle- og tørkerom)
+
     # =========================================================================
-    # 1. NORTH OVERBYGG FOOTPRINT + INNEBYGD KJELLERNEDGANG (Ø→V) + 110/210 DØR
+    # 1. NORTH OVERBYGG FOOTPRINT + INNEBYGD KJELLERNEDGANG (Ø→V)
     # =========================================================================
     px1, px2, py1 = 286, 526, -210
-    # 2,40 m portal foundation outline (dashed — open over terrace/frost-free slab)
     pb.rect(px1, py1, px2 - px1, -py1, fill="#f8fafc", stroke="#94a3b8", sw=1.5, dash="6,4", opacity=0.70)
     pb.text((px1 + px2) / 2, py1 / 2 + 4, "Portal over (1.etg)", size=9.2, weight="700", fill="#64748b")
     pb.text((px1 + px2) / 2, py1 / 2 + 18, "(markisolert såle)", size=8.2, weight="600", fill="#94a3b8")
 
-    # 3,40 × 2,10 m Kjellernedgang (X=526..866, Y=-210..0) — går ned fra øst (110/210) til kjellerdør ved X=480..570!
+    # 3,40 × 2,10 m Kjellernedgang (X=526..866) -> ned til nedre repos ved X=480..560 -> NY kjellerdør inn i U.05!
     ann_t = 24
-    pb.rect(px2 - 46, -110, 866 - (px2 - 46), 110, fill="#334155", stroke="#0f172a", sw=2.4)
-    pb.rect(px2 - 22, -96, 866 - (px2 - 22) - ann_t, 96, fill="#f1f5f9", stroke="#334155", sw=1.5)
-    # North bod-strip over basement stair (dashed reference for 1.etg Utebod)
+    pb.rect(476, -110, 866 - 476, 110, fill="#334155", stroke="#0f172a", sw=2.4)
+    pb.rect(500, -96, 866 - 500 - ann_t, 96, fill="#f1f5f9", stroke="#334155", sw=1.5)
     pb.rect(px2, py1, 866 - px2, 100, fill="#fefce8", stroke="#94a3b8", sw=1.4, dash="6,4", opacity=0.65)
     pb.text(696, -162, "Utebod over (1.etg • ~3,0 m²)", size=9.0, weight="700", fill="#854d0e")
-    # Basement stair flight descending Ø→V from east door landing down to lower basement landing!
-    pb.basement_stairs_h(556, -94, 214, 90)
-    pb.text(518, -56, "Nedre", size=8.0, weight="700", fill="#475569")
-    pb.text(518, -44, "repos", size=8.0, weight="700", fill="#475569")
+    pb.basement_stairs_h(564, -94, 206, 90)
+    pb.text(532, -56, "Nedre", size=8.0, weight="700", fill="#475569")
+    pb.text(532, -44, "repos", size=8.0, weight="700", fill="#475569")
     pb.text(808, -50, "Øvre", size=8.0, weight="700", fill="#475569")
-    pb.text(662, -18, "Kjellertrapp ned (Ø→V)", size=8.4, weight="800", fill="#334155")
-    # Exterior east landing (1,30×1,30 m) + 3 steps north (reference dashed from 1.etg)
+    pb.text(666, -18, "Ny kjellertrapp ned (Ø→V)", size=8.2, weight="800", fill="#047857")
     pb.rect(866, -170, 130, 130, fill="#e2e8f0", stroke="#64748b", sw=1.4, dash="5,4", opacity=0.75)
     pb.rect(866, -245, 130, 75, fill="#f1f5f9", stroke="#64748b", sw=1.3, dash="5,4", opacity=0.75)
     pb.text(931, -104, "Utv. repos", size=7.8, weight="700", fill="#475569")
@@ -76,148 +82,139 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.text(696, py1 - 14, "Innebygd kjellernedgang (3,40 m) → 110/210 østdør", size=9.6, weight="800", fill="#ea580c")
 
     # =========================================================================
-    # 2. WEST WING FOUNDATION (X=-300..0, Y=415..822): EX. 1946 BUMP-OUT + NEW 68 cm STRIP
+    # 2. EXISTING 1946 WEST BUMP-OUT (U.01: X=-232..0) + NEW 68 cm RING BEAM
     # =========================================================================
-    # New outer perimeter ring beam / slab-on-grade strip (-300..-232)
     pb.rect(-wd, wy1, 68, wy2 - wy1, fill="#e2e8f0", stroke="#475569", sw=2.0, dash="8,4")
     pb.text(-266, (wy1 + wy2) / 2, "Ny ringmur / såle (+68 cm)", size=8.4, weight="700", fill="#475569", rotate=-90)
-    # Existing 1946 west bump-out basement wall (-232..0, Y=415..822)
     pb.rect(-232, wy1, 232 + fw, wy2 - wy1, fill="#475569", stroke="#0f172a", sw=2.8)
     pb.rect(-232 + 32, wy1 + 32, 200, (wy2 - wy1) - 64, fill="#f1f5f9", stroke="#334155", sw=1.5)
-    pb.text(-116, (wy1 + wy2) / 2 - 12, "Eksist. vest-kjeller", size=9.8, weight="800", fill="#334155")
-    pb.text(-116, (wy1 + wy2) / 2 + 4, "~6,8 m² (gjenbrukt)", size=8.8, weight="700", fill="#475569")
-    pb.text(-116, (wy1 + wy2) / 2 + 20, "(lager / sykkel / ved)", size=8.0, weight="600", fill="#64748b")
+    pb.text(-116, (wy1 + wy2) / 2 - 14, "U.01 Eksist. rom", size=9.8, weight="800", fill="#334155")
+    pb.text(-116, (wy1 + wy2) / 2 + 2, "7,1 m² (gl. trapp fjernet)", size=8.4, weight="700", fill="#475569")
+    pb.text(-116, (wy1 + wy2) / 2 + 18, "(sykkel / ved / lager)", size=8.0, weight="600", fill="#64748b")
 
     # =========================================================================
-    # 3. MAIN 1946 CONCRETE FOUNDATION SHELL (8,66 × 11,66 m, 36 cm walls)
+    # 3. MAIN 1946 CONCRETE FOUNDATION SHELL (8,66 × 11,66 m, 38 cm walls)
     # =========================================================================
     pb.rect(0, 0, 866, tl, fill="#475569", stroke="#0f172a", sw=3.0)
     pb.rect(fw, fw, 866 - 2 * fw, tl - 2 * fw, fill="#f8fafc", stroke="#334155", sw=1.8)
 
-    # Room zone fills
-    pb.rect(fw, fw, 246 - fw, 246 - fw, fill="#f1f5f9", opacity=0.95)                                  # Trapperom NV
-    pb.rect(246, fw, (cw - iw / 2) - 246, EX_Y435 - iw / 2 - fw, fill="#fefce8", opacity=0.70)        # Kjellergang / Sluse
-    pb.rect(fw, 246, 246 - fw, EX_Y435 - iw / 2 - 246, fill="#fefce8", opacity=0.70)                  # Kjellergang sør for trapp
-    pb.rect(cw + iw / 2, fw, 866 - fw - (cw + iw / 2), EX_Y435 - iw / 2 - fw, fill="#ecfdf5", opacity=0.75)   # Grovbod / Kjellerinngang NØ
-    pb.rect(cw + iw / 2, EX_Y435 + iw / 2, 866 - fw - (cw + iw / 2), EX_Y725 - iw / 2 - (EX_Y435 + iw / 2), fill="#eff6ff", opacity=0.90)  # Teknisk rom
-    pb.rect(cw + iw / 2, EX_Y725 + iw / 2, 866 - fw - (cw + iw / 2), tl - fw - (EX_Y725 + iw / 2), fill="#fef3c7", opacity=0.55)            # Kjellerbod SØ
-    pb.rect(fw, EX_Y435 + iw / 2, (cw - iw / 2) - fw, EX_Y725 - iw / 2 - (EX_Y435 + iw / 2), fill="#f1f5f9", opacity=0.85)                  # Verksted / Bod V
-    pb.rect(fw, EX_Y725 + iw / 2, (cw - iw / 2) - fw, tl - fw - (EX_Y725 + iw / 2), fill="#fffbeb", opacity=0.90)                           # Hobbyrom / Trim SV
+    # Exact existing 1946 room fills (U.02 – U.08)
+    pb.rect(fw, fw, X_U34 - fw, Y_N - fw, fill="#f1f5f9", opacity=0.92)                                # U.03 Bod + Ny trapp NV
+    pb.rect(X_U34, fw, X_SPINE - X_U34, Y_N - fw, fill="#fefce8", opacity=0.80)                        # U.04 Husholdningsrom / Bod
+    pb.rect(X_SPINE, fw, X_ROCK_NE - X_SPINE, Y_N - fw, fill="#ecfdf5", opacity=0.82)                  # U.05 Inngang / Grovbod NØ
+    pb.rect(fw, Y_N, X_SPINE - fw, Y_S - Y_N, fill="#fffbeb", opacity=0.85)                            # U.02 Sentral Gang
+    pb.rect(X_SPINE, Y_N, 866 - fw - X_SPINE, Y_S - Y_N, fill="#eff6ff", opacity=0.88)                 # U.06 Bod / Teknisk rom
+    pb.rect(fw, Y_S, X_SPINE - fw, tl - fw - Y_S, fill="#e0f2fe", opacity=0.72)                        # U.08 Eksist. Vaskerom
+    pb.rect(X_SPINE, Y_S, 866 - fw - X_SPINE, tl - fw - Y_S, fill="#fef3c7", opacity=0.55)             # U.07 Rulle- og tørkerom / Bod
+
+    # 'IKKE UTGRAVD' (EXISTING UNEXCAVATED BEDROCK IN NE & SE CORNERS — KEPT UNTOUCHED!)
+    # 1) NØ Ikke utgravd (X=675..828, Y=38..420)
+    pb.rect(X_ROCK_NE, fw, 866 - fw - X_ROCK_NE, Y_N - fw - iw / 2, fill="#e2e8f0", stroke="#64748b", sw=1.6)
+    pb.line(X_ROCK_NE, fw, 866 - fw, Y_N - iw / 2, stroke="#94a3b8", sw=1.4, dash="6,4")
+    pb.text((X_ROCK_NE + 866 - fw) / 2, 228, "Ikke utgravd", size=9.6, weight="800", fill="#475569", rotate=-90)
+    pb.text((X_ROCK_NE + 866 - fw) / 2 + 16, 228, "(eksist. fjell)", size=8.0, weight="600", fill="#64748b", rotate=-90)
+    # 2) SØ Ikke utgravd (skrå fjellkote langs østvegg i U.07, X=695..828, Y=742..1128)
+    pb.poly([(866 - fw, Y_S + iw / 2), (866 - fw, tl - fw), (695, tl - fw)], fill="#e2e8f0", stroke="#64748b", sw=1.5)
+    pb.text(786, 1020, "Ikke utgravd", size=8.6, weight="800", fill="#475569", rotate=-62)
 
     # =========================================================================
-    # 4. EXISTING 1946 INTERIOR LOAD-BEARING CONCRETE WALLS (X=427, Y=435, Y=725)
+    # 4. 100 % KEPT EXISTING 1946 INTERIOR CONCRETE WALLS (ZERO DEMOLITION!)
     # =========================================================================
-    pb.wall_v(cw, fw, tl - fw, iw, fill="#334155")             # Sentral bærende kjellermur (X=427)
-    pb.wall_h(fw, 866 - fw, EX_Y435, iw, fill="#334155")       # Nordre tverrmur (Y=435)
-    pb.wall_h(fw, 866 - fw, EX_Y725, iw, fill="#334155")       # Søndre tverrmur (Y=725)
+    pb.wall_v(X_SPINE, fw, tl - fw, iw, fill="#334155")        # Eksist. sentral bæremur N–S
+    pb.wall_h(fw, 866 - fw, Y_N, iw, fill="#334155")           # Eksist. nordre tverrmur (Y=432)
+    pb.wall_h(fw, 866 - fw, Y_S, iw, fill="#334155")           # Eksist. søndre tverrmur (Y=728)
+    pb.wall_v(X_U34, fw, Y_N, tw, fill="#475569")              # Eksist. skillevegg U.03 / U.04
+    pb.wall_v(X_ROCK_NE, fw, Y_N, tw, fill="#475569")          # Eksist. vegg mot Ikke utgravd NØ
 
-    # Interior stair enclosure walls (Trapp NV X=27..246, Y=27..246)
-    pb.wall_v(EX_252, fw, 250, 14, fill="#475569")
-    # Original chimney base (X=135..230, Y=720..775) + feieluke
+    # Original chimney base (X=135..230, Y=720..775) + feieluke (EXACT 1946 spot!)
     pb.rect(135, 720, 95, 55, fill="#b45309", stroke="#78350f", sw=2.6)
     pb.rect(147, 732, 28, 31, fill="#fef3c7", stroke="#78350f", sw=1.8)
     pb.rect(189, 732, 28, 31, fill="#fef3c7", stroke="#78350f", sw=1.8)
-    pb.text(182, 792, "Orig. pipe + feieluke", size=9.2, weight="800", fill="#9a3412")
+    pb.text(182, 792, "Orig. pipe + feieluke", size=9.0, weight="800", fill="#9a3412")
 
     # =========================================================================
-    # 5. DOORS & BASEMENT WINDOWS (LYSGRAVER)
+    # 5. EXISTING DOORS (KEPT!) + ONLY 1 NEW EXTERIOR BASEMENT DOOR IN U.05!
     # =========================================================================
-    # Utvendig kjellerdør (M10 = 90 cm) fra nedre repos gjennom nord-grunnmur (X=480..570, Y=0)
-    pb.door(480, fw / 2, 90, "h_right_down", wall_t=fw)
-    pb.text(525, 118, "Kjellerdør (M10)", size=8.4, weight="800", fill="#047857")
-    # Innvendige dører / åpninger mellom kjellerrom
-    pb.door(cw, 360, 90, "v_up_left", wall_t=iw)               # Kjellergang <-> Grovbod NØ
-    pb.door(cw, 550, 90, "v_up_right", wall_t=iw)              # Verksted/Gang <-> Teknisk rom
-    pb.door(280, EX_Y435, 90, "h_right_down", wall_t=iw)       # Kjellergang -> Verksted V
-    pb.door(280, EX_Y725, 90, "h_right_down", wall_t=iw)       # Verksted V -> Hobbyrom SV
-    pb.door(cw, 850, 90, "v_up_right", wall_t=iw)              # Hobbyrom SV -> Kjellerbod SØ
-    pb.door(fw / 2, 620, 90, "v_up_left", wall_t=fw)           # Verksted V -> Eksist. vest-kjeller
+    # NY kjellerdør (M10 = 90 cm) fra ny innebygd kjellernedgang (Ø→V) rett inn i nordveggen av eksist. U.05 (klar av fjell!)
+    pb.door(502, fw / 2, 90, "h_right_down", wall_t=fw)
+    pb.text(552, 118, "NY kjellerdør (M10)", size=8.2, weight="800", fill="#047857")
+    # Eksisterende innvendige kjellerdører (fra plan_eksisterende_kjeller_10e.jpg):
+    pb.door(110, Y_N, 82, "h_right_up", wall_t=iw)             # Eksist. dør U.02 Gang -> U.03 (brukes fra ny kjellertrapp!)
+    pb.door(310, Y_N, 82, "h_right_up", wall_t=iw)             # Eksist. dør U.02 Gang -> U.04
+    pb.door(520, Y_N, 82, "h_right_up", wall_t=iw)             # Eksist. dør U.06 -> U.05 (kobler ny utvendig nedgang til resten av kjeller!)
+    pb.door(X_SPINE, 560, 82, "v_up_right", wall_t=iw)         # Eksist. dør U.02 Gang -> U.06 Bod / Teknisk
+    pb.door(330, Y_S, 82, "h_right_down", wall_t=iw)           # Eksist. dør U.02 Gang -> U.08 Vaskerom
+    pb.door(X_SPINE, 910, 82, "v_up_right", wall_t=iw)         # Eksist. dør U.08 Vaskerom -> U.07 Rulle- og tørkerom
+    # Eksisterende åpning fra U.02 Gang vestover inn i U.01 (gjenbrukt vest-kjeller)
+    pb.rect(0, 485, fw + 4, 110, fill="#f8fafc")
+    pb.line(fw / 2, 485, fw / 2, 595, stroke="#64748b", sw=1.4, dash="5,4")
 
-    # Kjellervinduer i lysgraver (60–100 cm brede topphengslede)
-    pb.window_v(866 - fw / 2, 160, 240, fw)                    # Grovbod NØ øst
-    pb.window_v(866 - fw / 2, 540, 620, fw)                    # Teknisk rom øst
-    pb.window_v(866 - fw / 2, 920, 1000, fw)                   # Kjellerbod SØ øst
-    pb.window_h(110, 210, tl - fw / 2, fw)                     # Hobbyrom SV sør
-    pb.window_h(660, 760, tl - fw / 2, fw)                     # Kjellerbod SØ sør
-    pb.window_v(fw / 2, 940, 1020, fw)                         # Hobbyrom SV vest
-
-    # =========================================================================
-    # 6. STAIRS, TECHNICAL EQUIPMENT & FIXTURES
-    # =========================================================================
-    # Innvendig U-trapp OPP til 1. etg (eksakt under 1. etg Trapp X=36..242, Y=36..242 — ren kjellertrapp uten 'OPP 2.etg'!)
-    pb.rect(36, 36, 206, 206, fill="#e2e8f0", stroke="#334155", sw=1.8)
-    for tx_k in [120, 144, 168, 192, 216]:
-        pb.line(tx_k, 36, tx_k, 134, stroke="#64748b", sw=1.2)
-        pb.line(tx_k, 144, tx_k, 242, stroke="#64748b", sw=1.2)
-    pb.rect(120, 134, 122, 10, fill="#64748b")
-    for wx, wy in [(72, 36), (36, 72), (36, 139), (36, 206), (72, 242)]:
-        pb.line(120, 139, wx, wy, stroke="#64748b", sw=1.2)
-    pb.line(236, 193, 95, 193, stroke="#0369a1", sw=2.0)
-    pb.line(95, 193, 95, 85, stroke="#0369a1", sw=2.0)
-    pb.line(95, 85, 232, 85, stroke="#0369a1", sw=2.0)
-    pb.poly([(236, 85), (225, 79), (225, 91)], fill="#0369a1", stroke="none")
-    pb.text(139, 260, "OPP 1. etg (M9 dør oppe)", size=8.6, weight="800", fill="#0369a1")
-
-    # Vertical plumbing shaft from 1. & 2. etg at EXACT (427, 456) -> right inside Teknisk rom!
-    pb.rect(cw - 7, 456, 14, 20, fill="#0284c7", stroke="#ffffff", sw=1.4, rx=2)
-    pb.text(448, 469, "← Hovedrørsjakt 1F+2F", size=8.6, weight="800", fill="#0369a1", anchor="start")
-
-    # Teknisk rom equipment (Varmepumpe/VVB, Balansert ventilasjon, Fordelerskap, Sikringsskap, Radonsug!)
-    pb.rect(734, 464, 82, 74, fill="#ffffff", stroke="#0284c7", sw=1.8, rx=4)
-    pb.text(775, 496, "Varmepumpe", size=8.0, weight="800", fill="#0369a1")
-    pb.text(775, 510, "+ 300 L VVB", size=7.8, weight="700", fill="#0369a1")
-    pb.rect(620, 464, 96, 60, fill="#ffffff", stroke="#334155", sw=1.6, rx=4)
-    pb.text(668, 491, "Ventilasjon", size=8.2, weight="800", fill="#334155")
-    pb.text(668, 505, "(balansert)", size=7.6, weight="600", fill="#64748b")
-    pb.rect(456, 650, 120, 46, fill="#ffffff", stroke="#334155", sw=1.5, rx=3)
-    pb.text(516, 677, "El-skap + Fordeler", size=8.0, weight="700", fill="#334155")
-    draw_circle(pb, 636, 672, 18, fill="#fef3c7", stroke="#d97706", sw=1.6, dash=None)
-    pb.text(636, 676, "Radon", size=7.4, weight="800", fill="#b45309")
-    pb.text(636, 700, "Radonsug", size=7.4, weight="700", fill="#b45309")
-
-    # Grovbod NØ: Arbeidsbenk + fryseboks + sykkel/ski
-    pb.rect(748, 60, 74, 240, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
-    pb.text(785, 180, "Reoler / Skismøring / Sykler", size=8.4, weight="700", fill="#475569", rotate=-90)
-    pb.rect(584, 52, 118, 60, fill="#ffffff", stroke="#475569", sw=1.5, rx=3)
-    pb.text(643, 86, "Fryseboks", size=8.6, weight="700", fill="#475569")
-
-    # Kjellerbod SØ: Lagringsreoler
-    pb.rect(762, 760, 60, 340, fill="#ffffff", stroke="#64748b", sw=1.4, rx=3)
-    pb.text(792, 930, "Lagerreoler / Sesongutstyr", size=8.6, weight="700", fill="#475569", rotate=-90)
-    pb.rect(456, 1068, 180, 52, fill="#ffffff", stroke="#64748b", sw=1.4, rx=3)
-    pb.text(546, 1098, "Vin / Matbod-reol", size=8.4, weight="700", fill="#475569")
-
-    # Verksted V: Arbeidsbenk
-    pb.rect(52, 464, 175, 58, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
-    pb.text(139, 497, "Arbeidsbenk / Verktøy", size=8.6, weight="700", fill="#334155")
-
-    # Hobbyrom / Trim SV: Sofakrok / treningsmatte + reol
-    pb.rect(62, 860, 170, 96, fill="#ffffff", stroke="#475569", sw=1.6, rx=5)
-    pb.text(147, 912, "Trim / Hobby / Bordtennis", size=8.8, weight="700", fill="#475569")
-
-    # Subtle note on original unexcavated NE/SE bedrock corners (from 1946 plan)
-    pb.line(710, fw, 866 - fw, 155, stroke="#ea580c", sw=1.4, dash="5,4")
-    pb.text(792, 78, "Fjellkote?", size=7.4, weight="700", fill="#c2410c", rotate=42)
+    # Eksisterende kjellervinduer (fra plan_eksisterende_kjeller_10e.jpg)
+    pb.window_h(105, 185, fw / 2, fw)                          # U.03 nord
+    pb.window_h(310, 390, fw / 2, fw)                          # U.04 nord
+    pb.window_v(866 - fw / 2, 535, 615, fw)                    # U.06 øst
+    pb.window_h(110, 210, tl - fw / 2, fw)                     # U.08 sør
+    pb.window_h(545, 625, tl - fw / 2, fw)                     # U.07 sør
+    pb.window_v(fw / 2, 860, 940, fw)                          # U.08 vest (gl. kjellerdør erstattes av kjellervindu under SV-terrasse!)
 
     # =========================================================================
-    # 7. ROOM LABELS & DIMENSIONS
+    # 6. NEW NW INTERIOR STAIR (DROPPING INTO EX. U.03) + TECHNICAL GEAR IN EX. U.06
     # =========================================================================
-    pb.room_label(138, 138, "Trapp", "4,8 m²")
-    pb.room_label(330, 210, "Kjellergang", "8,2 m²", "(innv. + utv. adkomst)")
-    pb.room_label(610, 240, "Grovbod / Inngang NØ", "14,2 m²", "(rett inn fra øst-trapp)")
-    pb.room_label(626, 582, "Teknisk rom", "10,0 m²", "(VVB • Vent • El • Radon)")
-    pb.room_label(610, 920, "Kjellerbod SØ", "14,6 m²", "(lager / vin / sesong)")
-    pb.room_label(228, 592, "Verksted / Bod V", "9,6 m²")
-    pb.room_label(228, 1020, "Hobbyrom / Trim SV", "14,2 m²")
+    # Ny innvendig U-trapp OPP til 1. etg (plassert i nordenden av eksist. U.03: X=42..232, Y=42..240!)
+    pb.rect(42, 42, 190, 198, fill="#e2e8f0", stroke="#334155", sw=1.8)
+    for tx_k in [120, 142, 164, 186, 208]:
+        pb.line(tx_k, 42, tx_k, 136, stroke="#64748b", sw=1.2)
+        pb.line(tx_k, 146, tx_k, 240, stroke="#64748b", sw=1.2)
+    pb.rect(120, 136, 112, 10, fill="#64748b")
+    for wx, wy in [(76, 42), (42, 78), (42, 141), (42, 204), (76, 240)]:
+        pb.line(120, 141, wx, wy, stroke="#64748b", sw=1.2)
+    pb.line(226, 193, 95, 193, stroke="#0369a1", sw=2.0)
+    pb.line(95, 193, 95, 89, stroke="#0369a1", sw=2.0)
+    pb.line(95, 89, 222, 89, stroke="#0369a1", sw=2.0)
+    pb.poly([(226, 89), (215, 83), (215, 95)], fill="#0369a1", stroke="none")
+    pb.text(138, 258, "NY trapp OPP 1.etg", size=8.4, weight="800", fill="#0369a1")
+
+    # Vertical plumbing shaft from 1. & 2. etg at (427, 456) -> right along U.06 west wall!
+    pb.rect(X_SPINE - 12, 456, 14, 20, fill="#0284c7", stroke="#ffffff", sw=1.4, rx=2)
+    pb.text(468, 470, "← Rørsjakt 1F+2F", size=8.2, weight="800", fill="#0369a1", anchor="start")
+
+    # Teknisk utstyr plassert rett i eksist. U.06 Bod (null veggriving!)
+    pb.rect(734, 462, 82, 68, fill="#ffffff", stroke="#0284c7", sw=1.6, rx=4)
+    pb.text(775, 492, "Varmepumpe", size=7.8, weight="800", fill="#0369a1")
+    pb.text(775, 506, "+ 300 L VVB", size=7.6, weight="700", fill="#0369a1")
+    pb.rect(632, 462, 92, 56, fill="#ffffff", stroke="#334155", sw=1.5, rx=4)
+    pb.text(678, 488, "Ventilasjon", size=8.0, weight="800", fill="#334155")
+    pb.text(678, 501, "(balansert)", size=7.4, weight="600", fill="#64748b")
+    pb.rect(476, 650, 116, 44, fill="#ffffff", stroke="#334155", sw=1.4, rx=3)
+    pb.text(534, 676, "El-skap + Fordeler", size=7.8, weight="700", fill="#334155")
+    draw_circle(pb, 636, 672, 16, fill="#fef3c7", stroke="#d97706", sw=1.5, dash=None)
+    pb.text(636, 675, "Radon", size=7.2, weight="800", fill="#b45309")
+
+    # Eksist. sluk & utslagsvask i U.08 Vaskerom
+    draw_circle(pb, 240, 910, 12, fill="#ffffff", stroke="#0284c7", sw=1.5, dash=None)
+    pb.text(240, 932, "Eksist. sluk", size=7.8, weight="700", fill="#0369a1")
+    pb.rect(280, 1068, 128, 48, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)
+    pb.text(344, 1096, "Eksist. kum / benk", size=8.0, weight="700", fill="#475569")
+
+    # =========================================================================
+    # 7. EXISTING 1946 ROOM LABELS (U.02 – U.08) & DIMENSIONS
+    # =========================================================================
+    pb.room_label(138, 300, "U.03 Bod + Trapp", "9,1 m²", "(ny trapp i nord)")
+    pb.room_label(346, 224, "U.04 Bod / Lager", "9,6 m²", "(eksist. vegger)")
+    pb.room_label(562, 248, "U.05 Inngang NØ", "7,8 m²", "(ny dør fra øst-trapp)")
+    pb.room_label(245, 578, "U.02 Gang", "4,8 m²", "(eksist. knutepunkt)")
+    pb.room_label(638, 580, "U.06 Bod / Teknisk", "9,7 m²", "(VVB • Vent • El • Radon)")
+    pb.room_label(240, 860, "U.08 Vaskerom", "10,0 m²", "(eksist. grovkjeller/sluk)")
+    pb.room_label(595, 970, "U.07 Kjellerbod SØ", "12,9 m²", "(eksist. rulle-/tørkerom)")
 
     # Dimensions
-    pb.dim_h(0, 866, -300, "8,66 m (eksist. 1946 støpt grunnmur • 5,80 m nord-overbygg over)", bold=True)
+    pb.dim_h(0, 866, -300, "8,66 m (100 % beholdte 1946 støpte grunnmurer & kjellervegger)", bold=True)
     pb.dim_h(-wd, 0, -300, "3,00 m vest", color="#059669", bold=True)
     pb.dim_v(1042, -210, 0, "2,10 m nord", color="#ea580c", bold=True, text_offset=24)
-    pb.dim_v(1042, 0, EX_Y435, "4,35 m", bold=True, text_offset=24)
-    pb.dim_v(1042, EX_Y435, EX_Y725, "2,90 m", bold=True, text_offset=24)
-    pb.dim_v(1042, EX_Y725, tl, "4,41 m", bold=True, text_offset=24)
-    pb.dim_v(1110, 0, tl, "11,66 m (totalt ~82 m² kjeller + ~6,8 m² vest-kjeller)", bold=True, text_offset=24)
+    pb.dim_v(1042, 0, Y_N, "4,32 m", bold=True, text_offset=24)
+    pb.dim_v(1042, Y_N, Y_S, "2,96 m", bold=True, text_offset=24)
+    pb.dim_v(1042, Y_S, tl, "4,38 m", bold=True, text_offset=24)
+    pb.dim_v(1110, 0, tl, "11,66 m (U.01–U.08 beholdt uendret • 0 betongriving • ~71 m² utgravd)", bold=True, text_offset=24)
 
 
 def draw_konsolidering_loft(pb: PlanBuilder):
@@ -405,12 +402,12 @@ def write_kjeller_only():
         f'<rect x="0" y="0" width="{W}" height="140" fill="#0f172a"/>',
         f'<rect x="0" y="134" width="{W}" height="6" fill="#059669"/>',
         f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING: KJELLER (U. ETG)")}</text>',
-        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Gjenbruker 1946 støpt grunnmur & bærevegger • Innebygd kjellernedgang NØ (110/210 østdør) • Teknisk rom ved rørsjakt • ~82 m² + 6,8 m² vest")}</text>',
+        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("100 % beholdte 1946 kjellervegger (U.01–U.08) & Ikke utgravd fjell • Kun ny innv. trapp i U.03 + ny kjellerdør inn i U.05 • Teknisk i U.06")}</text>',
         f'<g transform="translate({W - 115}, 70)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
         '<text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="{W / 2}" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — Teknisk rom • Grovbod NØ • Kjellerbod SØ • Verksted V • Hobby/Trim SV</text>',
+        f'<text x="{W / 2}" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — 100 % beholdte 1946-vegger (U.01–U.08) • 0 betongriving!</text>',
     ]
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 110}" width="{W - 116}" height="82" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
@@ -482,7 +479,7 @@ def write_combined_kjeller_og_loft():
         '<circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-24 10,14 0,6 -10,14" fill="#ffffff"/>'
         '<text x="0" y="29" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="860" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — ~82 m² + 6,8 m² vest • Teknisk • Grovbod NØ • Verksted • Hobby</text>',
+        f'<text x="860" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — 100 % beholdte 1946-vegger (U.01–U.08) • 0 betongriving</text>',
         f'<text x="2550" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">LOFTSETASJE (C+32,3) — ~37,5 m² BRA • Løsning A • 7 Velux + 2 gavl-vinduer</text>',
         f'<line x1="1685" y1="168" x2="1685" y2="{H - 120}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
