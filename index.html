@@ -63,6 +63,24 @@
       object-fit: contain;
       transition: var(--transition);
     }
+    .drawing-img.photo {
+      object-fit: cover;
+    }
+    .drawing-card-wide {
+      grid-column: 1 / -1;
+    }
+    .drawing-card-wide .drawing-img-wrapper {
+      height: 500px;
+    }
+    .drawing-badge.badge-new {
+      color: var(--accent-emerald, #34d399);
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+    @media (max-width: 640px) {
+      .drawing-card-wide .drawing-img-wrapper {
+        height: 240px;
+      }
+    }
     .drawing-card:hover .drawing-img {
       transform: scale(1.02);
     }
@@ -184,27 +202,247 @@
             ARKITEKTUR & DOKUMENTASJON
           </span>
           <h2 class="section-title" style="font-size:2rem; margin-top:0.3rem;">Arkitekttegninger, Plantegninger & Perspektiver</h2>
-          <p class="section-desc">Offisielle arkitekttegninger for Myrteveien 6. Klikk på tegningene for å se i fullskjerm.</p>
+          <p class="section-desc">Siste låste utkast (<strong>Konsolidering</strong>) med fotorealistiske perspektiver, 4-etasjers plantegninger, fasader og 3D-modeller — samt tidligere KB-utkast og 1946/1947-arkiv i fanene. Klikk på et bilde for fullskjerm.</p>
         </div>
       </div>
 
       <!-- Category Filter Tabs -->
       <div class="drawings-category-tabs">
-        <button class="drawing-tab-btn active" onclick="filterDrawings('all')">Alle Tegninger & Dokumenter</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('perspektiv')">🏢 3D Perspektiver</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('plan')">🗺️ Nyeste Plantegninger (2026-04-21)</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('malsatt')">📏 Målsatte Plantegninger</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('kommune')">📜 Tønsberg Kommune Byggearkiv</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('eksisterende')">🏛️ Eksisterende Tegninger (1947)</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('fasade')">📐 Fasader & Situasjon</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('snitt')">✂️ Snittegninger</button>
+        <button class="drawing-tab-btn active" onclick="filterDrawings('konsolidering', this)">✨ Konsolidering (Siste utkast)</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('render', this)">📸 Realistiske Perspektiver</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('plan-ny', this)">🗺️ Nye Plantegninger (4 etg)</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('modell3d', this)">🧊 3D-modeller & Fasader</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('kb-arkiv', this)">📁 Tidligere KB-utkast (2026-04)</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('eksisterende', this)">🏛️ Eksisterende (1947)</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('kommune', this)">📜 Byggearkiv (1946–1965)</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('all', this)">Alle Tegninger</button>
       </div>
 
       <!-- Drawings Grid -->
       <div class="drawings-grid" id="drawingsGrid">
 
+        <!-- =============================================================== -->
+        <!-- KONSOLIDERING (SISTE LÅSTE UTKAST): REALISTISKE PERSPEKTIVER    -->
+        <!-- =============================================================== -->
+
+        <!-- Fotorealistiske Perspektiver — Alle 4 Hjørner -->
+        <div class="drawing-card drawing-card-wide" data-cat="konsolidering render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_alle4.jpg', 'Konsolidering — Fotorealistiske perspektiver fra alle 4 hjørner (NV, NØ, SV, SØ)')">
+            <span class="drawing-badge badge-new">Konsolidering • Realistisk (Alle 4)</span>
+            <img src="assets/images/drawings/render_konsolidering_alle4.jpg" alt="Fotorealistiske perspektiver alle 4 hjørner" class="drawing-img">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Fotorealistiske Perspektiver — Alle 4 Hjørner (Konsolidering)</div>
+            <div class="drawing-desc">Samlet 4-hjørners visualisering av låst Konsolidering på naturtomt i Tolvsrød — liggende hvit trekledning, sort dobbeltkrummet takstein, rene korspost-vinduer, 7 Velux-takvinduer, 5,80 × 2,10 m nord-overbygg, overbygd Vest-veranda (32,7°) og symmetrisk 9,0 m² Syd-veranda.</div>
+          </div>
+        </div>
+
+        <!-- Realistisk Nordvest (NV) -->
+        <div class="drawing-card" data-cat="konsolidering render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_nordvest.jpg', 'Konsolidering — Fotorealistisk perspektiv Nordvest (NV)')">
+            <span class="drawing-badge badge-new">Realistisk • Nordvest (NV)</span>
+            <img src="assets/images/drawings/render_konsolidering_nordvest.jpg" alt="Fotorealistisk perspektiv Nordvest" class="drawing-img photo" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Realistisk Perspektiv — Nordvest (NV)</div>
+            <div class="drawing-desc">Inngangsportal med 27° underordnet saltak og sideglass mot vest, dobbelt stablet Velux over loftstrapp (Løsning A), rød teglpipe klar av kilrenna, Verandadør NV mot skiferplatting, 3-fags stuevindu og overbygd Vest-veranda.</div>
+          </div>
+        </div>
+
+        <!-- Realistisk Nordøst (NØ) -->
+        <div class="drawing-card" data-cat="konsolidering render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_nordost.jpg', 'Konsolidering — Fotorealistisk perspektiv Nordøst (NØ)')">
+            <span class="drawing-badge badge-new">Realistisk • Nordøst (NØ)</span>
+            <img src="assets/images/drawings/render_konsolidering_nordost.jpg" alt="Fotorealistisk perspektiv Nordøst" class="drawing-img photo" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Realistisk Perspektiv — Nordøst (NØ)</div>
+            <div class="drawing-desc">4 speilsymmetriske østvindusakser med 4 Velux-takvinduer, halvvindu i Bad 2.etg klar av dusjen, samt 5,80 × 2,10 m nord-overbygg med sentrert 110/210 østdør til kjellernedgang/utebod, flatt repos, 3 nordgående trinn og sort rekkverk.</div>
+          </div>
+        </div>
+
+        <!-- Realistisk Sørvest (SV) -->
+        <div class="drawing-card" data-cat="konsolidering render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_sorvest.jpg', 'Konsolidering — Fotorealistisk perspektiv Sørvest (SV)')">
+            <span class="drawing-badge badge-new">Realistisk • Sørvest (SV)</span>
+            <img src="assets/images/drawings/render_konsolidering_sorvest.jpg" alt="Fotorealistisk perspektiv Sørvest" class="drawing-img photo" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Realistisk Perspektiv — Sørvest (SV)</div>
+            <div class="drawing-desc">Solrik hageside mot sørvest med 32,7° overbygd Vest-veranda (12,2 m²), 3-fags stuevindu (60+120+60), symmetrisk 9,0 m² Syd-veranda på 2 søyler og 4,0 m skiferterrasse.</div>
+          </div>
+        </div>
+
+        <!-- Realistisk Sørøst (SØ) -->
+        <div class="drawing-card" data-cat="konsolidering render">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_konsolidering_sorost.jpg', 'Konsolidering — Fotorealistisk perspektiv Sørøst (SØ)')">
+            <span class="drawing-badge badge-new">Realistisk • Sørøst (SØ)</span>
+            <img src="assets/images/drawings/render_konsolidering_sorost.jpg" alt="Fotorealistisk perspektiv Sørøst" class="drawing-img photo" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Realistisk Perspektiv — Sørøst (SØ)</div>
+            <div class="drawing-desc">100 % symmetrisk sørgavl med 9,0 m² Syd-veranda og skiferterrasse, østfasade med 4 linjerte vindusakser, halvvindu på Bad 2.etg, 4 Velux-takvinduer og øst-inngang til kjellernedgang/utebod i bakkant.</div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- KONSOLIDERING: NYE PLANTEGNINGER (ALLE 4 ETASJER)               -->
+        <!-- =============================================================== -->
+
+        <!-- Plantegning 1. + 2. Etasje (Samlet) -->
+        <div class="drawing-card drawing-card-wide" data-cat="konsolidering plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering.png', 'Konsolidering — Samlet plantegning 1. og 2. etasje')">
+            <span class="drawing-badge badge-new">Plan 1. + 2. etg (Samlet)</span>
+            <img src="assets/images/drawings/plan_konsolidering.png" alt="Plantegning Konsolidering 1. og 2. etasje" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Plantegning 1. &amp; 2. Etasje — Samlet Oversikt (Konsolidering)</div>
+            <div class="drawing-desc">Komplett sammenstilling av 1. og 2. etasje på eksisterende 1946-fotavtrykk (11,66 × 8,66 m + 4,07 × 3,00 m vest-fløy + 5,80 × 2,10 m nord-overbygg). Klargjort for fleksibel bruk som én stor familiebolig eller fremtidig 2-generasjons-/utleieløsning.</div>
+          </div>
+        </div>
+
+        <!-- Plantegning 1. Etasje -->
+        <div class="drawing-card" data-cat="konsolidering plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_1etg.png', 'Konsolidering — Plantegning 1. etasje')">
+            <span class="drawing-badge badge-new">Plan 1. etg</span>
+            <img src="assets/images/drawings/plan_konsolidering_1etg.png" alt="Plantegning Konsolidering 1. etasje" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Plantegning 1. Etasje (Konsolidering)</div>
+            <div class="drawing-desc">Alderstilpasset 1. etasje med herskapelig kjøkken (16,8 m², kjøkkenøy 1,60 × 1,08 m), spisestue (14,0 m²), stue (25,4 m²) med Verandadør NV, Bad 1.etg (9,1 m², utadslående M10-dør, badekar + dusjnisje + Ø 1,50 m), Sov/Kontor (13,0 m²), walk-in garderobe og overbygd portal.</div>
+          </div>
+        </div>
+
+        <!-- Plantegning 2. Etasje -->
+        <div class="drawing-card" data-cat="konsolidering plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_2etg.png', 'Konsolidering — Plantegning 2. etasje (Låst Loftstrapp Løsning A)')">
+            <span class="drawing-badge badge-new">Plan 2. etg</span>
+            <img src="assets/images/drawings/plan_konsolidering_2etg.png" alt="Plantegning Konsolidering 2. etasje" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Plantegning 2. Etasje (Konsolidering)</div>
+            <div class="drawing-desc">Hovedsoverom (13,0 m²), to like barnerom (9,8 m² hver), Bad 2.etg (7,6 m² med 60×140 halvvindu klar av dusj), Bod/Vask (4,3 m²), spisestue + TV-stue, låst Loftstrapp Løsning A (ut til X=3,05 m under dobbelt Velux), 12,2 m² Vest-veranda og 9,0 m² Syd-veranda.</div>
+          </div>
+        </div>
+
+        <!-- Plantegning Kjeller + Loft (Samlet) -->
+        <div class="drawing-card drawing-card-wide" data-cat="konsolidering plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller_og_loft.png', 'Konsolidering — Samlet plantegning Kjeller (U.etg) og Loftsetasje')">
+            <span class="drawing-badge badge-new">Plan Kjeller + Loft (Samlet)</span>
+            <img src="assets/images/drawings/plan_konsolidering_kjeller_og_loft.png" alt="Plantegning Konsolidering Kjeller og Loft" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Plantegning Kjeller &amp; Loft — Samlet Oversikt (Konsolidering)</div>
+            <div class="drawing-desc">Komplett underetasje (100 % beholdte 1946-vegger U.01–U.08, ±1 cm mot 10e) og fullt utnyttet loftsetasje (~37,5 m² måleverdig BRA, 2,38 m hanebjelke, låst Loftstrapp Løsning A og alle 7 Velux-takvinduer).</div>
+          </div>
+        </div>
+
+        <!-- Plantegning Kjeller (U.etg) -->
+        <div class="drawing-card" data-cat="konsolidering plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller.png', 'Konsolidering — Plantegning Kjeller (100 % eksisterende 1946-vegger U.01–U.08)')">
+            <span class="drawing-badge badge-new">Plan Kjeller (100 % 1946-vegger)</span>
+            <img src="assets/images/drawings/plan_konsolidering_kjeller.png" alt="Plantegning Konsolidering Kjeller" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Plantegning Kjeller / U. etg (100 % 1946-vegger)</div>
+            <div class="drawing-desc">Null betongriving: 8,50 × 11,50 m eksisterende grunnmur (U.01–U.08) og begge uutgravde fjellhjørner beholdt uendret. Ny innvendig U-trapp lander i U.03 (185 cm bredde), ny utvendig kjellernedgang (Ø→V) treffer eksisterende nordvindu i U.05, og teknisk utstyr samles i U.06 ved rørsjakten.</div>
+          </div>
+        </div>
+
+        <!-- Plantegning Loft -->
+        <div class="drawing-card" data-cat="konsolidering plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_loft.png', 'Konsolidering — Plantegning Loftsetasje (C+32,3 • ~37,5 m² BRA)')">
+            <span class="drawing-badge badge-new">Plan Loft (~37,5 m² BRA)</span>
+            <img src="assets/images/drawings/plan_konsolidering_loft.png" alt="Plantegning Konsolidering Loft" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Plantegning Loftsetasje (C+32,3)</div>
+            <div class="drawing-desc">Åpen trappehall/kontorkrok + loftsstue/hobbyrom og lukket privat loftsrom i sør, med eksakte høydekurver (2,38 m møne, 2,00 m ståhøyde, NS 3940 BRA og 1,20 m kneveggskott), dobbelt Velux over trapp og 2 gavl-vinduer (120×110).</div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- KONSOLIDERING: FASADER & EKSAKTE 3D-MODELLER                    -->
+        <!-- =============================================================== -->
+
+        <!-- Alle 4 Fasader -->
+        <div class="drawing-card drawing-card-wide" data-cat="konsolidering modell3d fasade">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/fasader_konsolidering_alle4.png', 'Konsolidering — Alle 4 fasader (Vest, Øst, Sør, Nord)')">
+            <span class="drawing-badge badge-new">Fasader — Alle 4 sider</span>
+            <img src="assets/images/drawings/fasader_konsolidering_alle4.png" alt="Alle 4 fasader Konsolidering" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Fasadetegninger — Alle 4 Fasader (Konsolidering)</div>
+            <div class="drawing-desc">Målsatte oppriss av Vest-, Øst-, Sør- og Nordfasade: kun 3 standard vindusmål (27 vinduer totalt, 230 cm overkant) + 7 Velux-takvinduer, 8,88 m hovedmøne (32,7°), 7,41 m vestgavl (+33 cm klar av pipe) og 4,38 m nord-overbygg (27°).</div>
+          </div>
+        </div>
+
+        <!-- 3D-perspektiver — Alle 4 Hjørner -->
+        <div class="drawing-card drawing-card-wide" data-cat="konsolidering modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_alle4.png', 'Konsolidering — Eksakte 3D-modeller fra alle 4 hjørner')">
+            <span class="drawing-badge badge-new">3D-modell — Alle 4 hjørner</span>
+            <img src="assets/images/drawings/perspektiv_3d_konsolidering_alle4.png" alt="3D-modeller alle 4 hjørner Konsolidering" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">3D-modeller — Alle 4 Hjørner (Eksakt Geometri)</div>
+            <div class="drawing-desc">100 % matematisk synkronisert 3D-modell mot plan- og fasadetegningene (NV, NØ, SV, SØ) — benyttet som eksakt geometrisk grunnlag for de fotorealistiske perspektivene.</div>
+          </div>
+        </div>
+
+        <!-- 3D Nordvest -->
+        <div class="drawing-card" data-cat="konsolidering modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_nv.png', 'Konsolidering — 3D-modell Nordvest (NV)')">
+            <span class="drawing-badge badge-new">3D • Nordvest (NV)</span>
+            <img src="assets/images/drawings/perspektiv_3d_konsolidering_nv.png" alt="3D-modell Nordvest" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">3D-modell — Nordvest (NV)</div>
+            <div class="drawing-desc">Eksakt 3D-geometri av nord-overbygg (5,80 × 2,10 m • 27°), dobbelt stablet Velux over loftstrapp, pipe, Verandadør NV og 32,7° vestgavl.</div>
+          </div>
+        </div>
+
+        <!-- 3D Nordøst -->
+        <div class="drawing-card" data-cat="konsolidering modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_no.png', 'Konsolidering — 3D-modell Nordøst (NØ)')">
+            <span class="drawing-badge badge-new">3D • Nordøst (NØ)</span>
+            <img src="assets/images/drawings/perspektiv_3d_konsolidering_no.png" alt="3D-modell Nordøst" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">3D-modell — Nordøst (NØ)</div>
+            <div class="drawing-desc">Eksakt 3D-geometri av østfasadens 4 linjerte vindusakser (inkl. 60×140 halvvindu Bad 2.etg), 4 Velux-takvinduer og øst-inngang til kjellernedgang/utebod med flatt repos og 3 nordgående trinn.</div>
+          </div>
+        </div>
+
+        <!-- 3D Sørvest -->
+        <div class="drawing-card" data-cat="konsolidering modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_sv.png', 'Konsolidering — 3D-modell Sørvest (SV)')">
+            <span class="drawing-badge badge-new">3D • Sørvest (SV)</span>
+            <img src="assets/images/drawings/perspektiv_3d_konsolidering_sv.png" alt="3D-modell Sørvest" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">3D-modell — Sørvest (SV)</div>
+            <div class="drawing-desc">Eksakt 3D-geometri av overbygd 12,2 m² Vest-veranda, sentrert 9,0 m² Syd-veranda på 2 søyler og 4,0 m skiferterrasse.</div>
+          </div>
+        </div>
+
+        <!-- 3D Sørøst -->
+        <div class="drawing-card" data-cat="konsolidering modell3d perspektiv">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_so.png', 'Konsolidering — 3D-modell Sørøst (SØ)')">
+            <span class="drawing-badge badge-new">3D • Sørøst (SØ)</span>
+            <img src="assets/images/drawings/perspektiv_3d_konsolidering_so.png" alt="3D-modell Sørøst" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">3D-modell — Sørøst (SØ)</div>
+            <div class="drawing-desc">Eksakt 3D-geometri av 100 % symmetrisk sørgavl, østfasade med halvvindu Bad 2.etg og østdør m/ repos og rekkverk i nordøst.</div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TIDLIGERE KB-UTKAST (2026-04-21) & HISTORISK ARKIV              -->
+        <!-- =============================================================== -->
+
         <!-- Perspektiv Sørvest A-901 -->
-        <div class="drawing-card" data-cat="perspektiv">
+        <div class="drawing-card" data-cat="kb-arkiv perspektiv">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_sorvest-1.jpg', 'Tegning A-901 (2026-04-21): Perspektiv Sørvest (PS)')">
             <span class="drawing-badge">A-901 (2026-04-21)</span>
             <img src="assets/images/drawings/perspektiv_sorvest-1.jpg" alt="Perspektiv Sørvest A-901" class="drawing-img">
@@ -216,10 +454,10 @@
         </div>
 
         <!-- Perspektiv Nordøst A-903 -->
-        <div class="drawing-card" data-cat="perspektiv">
+        <div class="drawing-card" data-cat="kb-arkiv perspektiv">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_nordost-1.jpg', 'Tegning A-903 (2026-04-21): Perspektiv Nordøst (PS)')">
             <span class="drawing-badge">A-903 (2026-04-21)</span>
-            <img src="assets/images/drawings/perspektiv_nordost-1.jpg" alt="Perspektiv Nordøst A-903" class="drawing-img">
+            <img src="assets/images/drawings/perspektiv_nordost-1.jpg" alt="Perspektiv Nordøst A-903" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Perspektiv Nordøst (A-903)</div>
@@ -228,10 +466,10 @@
         </div>
 
         <!-- Perspektiv Sydøst A-902 -->
-        <div class="drawing-card" data-cat="perspektiv">
+        <div class="drawing-card" data-cat="kb-arkiv perspektiv">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_sydost-1.jpg', 'Tegning A-902 (2026-04-21): Perspektiv Sydøst (PS)')">
             <span class="drawing-badge">A-902 (2026-04-21)</span>
-            <img src="assets/images/drawings/perspektiv_sydost-1.jpg" alt="Perspektiv Sydøst A-902" class="drawing-img">
+            <img src="assets/images/drawings/perspektiv_sydost-1.jpg" alt="Perspektiv Sydøst A-902" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Perspektiv Sydøst (A-902)</div>
@@ -240,10 +478,10 @@
         </div>
 
         <!-- Perspektiv Nordvest A-900 -->
-        <div class="drawing-card" data-cat="perspektiv">
+        <div class="drawing-card" data-cat="kb-arkiv perspektiv">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_nordvest-1.jpg', 'Tegning A-900 (2026-04-21): Perspektiv Nordvest (PS)')">
             <span class="drawing-badge">A-900 (2026-04-21)</span>
-            <img src="assets/images/drawings/perspektiv_nordvest-1.jpg" alt="Perspektiv Nordvest A-900" class="drawing-img">
+            <img src="assets/images/drawings/perspektiv_nordvest-1.jpg" alt="Perspektiv Nordvest A-900" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Perspektiv Nordvest (A-900)</div>
@@ -252,10 +490,10 @@
         </div>
 
         <!-- Før-bilde (Google Photos) -->
-        <div class="drawing-card" data-cat="perspektiv">
+        <div class="drawing-card" data-cat="eksisterende">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/exterior_before.jpg', 'Opprinnelig Tilstand Myrteveien 6 (Google Photos)')">
             <span class="drawing-badge" style="color:var(--accent-amber);">Opprinnelig Foto</span>
-            <img src="assets/images/exterior_before.jpg" alt="Opprinnelig foto Myrteveien 6" class="drawing-img">
+            <img src="assets/images/exterior_before.jpg" alt="Opprinnelig foto Myrteveien 6" class="drawing-img photo" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Opprinnelig Tilstand (Før-bilde)</div>
@@ -432,22 +670,22 @@
         </div>
 
         <!-- Plantegning 1. Etasje A-101PS -->
-        <div class="drawing-card" data-cat="plan">
+        <div class="drawing-card" data-cat="kb-arkiv plan">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_1etasje-1.jpg', 'Tegning A-101PS (2026-04-21): 1. Etasje Plan')">
             <span class="drawing-badge">A-101PS (2026-04-21)</span>
-            <img src="assets/images/drawings/plan_1etasje-1.jpg" alt="Plantegning 1. Etasje A-101PS" class="drawing-img">
+            <img src="assets/images/drawings/plan_1etasje-1.jpg" alt="Plantegning 1. Etasje A-101PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Plantegning 1. Etasje (A-101PS)</div>
-            <div class="drawing-desc">Siste godkjente planløsning for 1. etasje med åpent allrom (65 m² stue/kjøkken), bærende stålkonstruksjon og utgang til markterrasse.</div>
+            <div class="drawing-desc">Tidligere KB-utkast (2026-04-21) for 1. etasje med åpent allrom (65 m² stue/kjøkken), bærende stålkonstruksjon og utgang til markterrasse.</div>
           </div>
         </div>
 
         <!-- Målsatt Plantegning 1. Etasje A-11PS -->
-        <div class="drawing-card" data-cat="plan malsatt">
+        <div class="drawing-card" data-cat="kb-arkiv plan malsatt">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_1etasje_malsatt.jpg', 'Målsatt Tegning A-11PS: 1. Etasje Målsatt Plan med Målstreker')">
             <span class="drawing-badge" style="color:var(--accent-purple); border-color:var(--accent-purple);">A-11PS (Målsatt)</span>
-            <img src="assets/images/drawings/plan_1etasje_malsatt.jpg" alt="Målsatt Plantegning 1. Etasje A-11PS" class="drawing-img">
+            <img src="assets/images/drawings/plan_1etasje_malsatt.jpg" alt="Målsatt Plantegning 1. Etasje A-11PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">1. Etasje Målsatt Plan (A-11PS)</div>
@@ -456,10 +694,10 @@
         </div>
 
         <!-- Plantegning 2. Etasje A-102PS -->
-        <div class="drawing-card" data-cat="plan">
+        <div class="drawing-card" data-cat="kb-arkiv plan">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_2etasje-1.jpg', 'Tegning A-102PS (2026-04-21): 2. Etasje Plan')">
             <span class="drawing-badge">A-102PS (2026-04-21)</span>
-            <img src="assets/images/drawings/plan_2etasje-1.jpg" alt="Plantegning 2. Etasje A-102PS" class="drawing-img">
+            <img src="assets/images/drawings/plan_2etasje-1.jpg" alt="Plantegning 2. Etasje A-102PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Plantegning 2. Etasje (A-102PS)</div>
@@ -468,10 +706,10 @@
         </div>
 
         <!-- Målsatt Plantegning 2. Etasje A-12PS -->
-        <div class="drawing-card" data-cat="plan malsatt">
+        <div class="drawing-card" data-cat="kb-arkiv plan malsatt">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_2etasje_malsatt.jpg', 'Målsatt Tegning A-12PS: 2. Etasje Målsatt Plan med Målstreker')">
             <span class="drawing-badge" style="color:var(--accent-purple); border-color:var(--accent-purple);">A-12PS (Målsatt)</span>
-            <img src="assets/images/drawings/plan_2etasje_malsatt.jpg" alt="Målsatt Plantegning 2. Etasje A-12PS" class="drawing-img">
+            <img src="assets/images/drawings/plan_2etasje_malsatt.jpg" alt="Målsatt Plantegning 2. Etasje A-12PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">2. Etasje Målsatt Plan (A-12PS)</div>
@@ -480,10 +718,10 @@
         </div>
 
         <!-- Plantegning Kjeller / U.Etg A-100PS -->
-        <div class="drawing-card" data-cat="plan">
+        <div class="drawing-card" data-cat="kb-arkiv plan">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_kjeller-1.jpg', 'Tegning A-100PS (2026-04-21): Underetasje / Kjeller Plan')">
             <span class="drawing-badge">A-100PS (2026-04-21)</span>
-            <img src="assets/images/drawings/plan_kjeller-1.jpg" alt="Plantegning Kjeller A-100PS" class="drawing-img">
+            <img src="assets/images/drawings/plan_kjeller-1.jpg" alt="Plantegning Kjeller A-100PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Plantegning Underetasje / Kjeller (A-100PS)</div>
@@ -492,10 +730,10 @@
         </div>
 
         <!-- Målsatt Plantegning Kjeller A-10PS -->
-        <div class="drawing-card" data-cat="plan malsatt">
+        <div class="drawing-card" data-cat="kb-arkiv plan malsatt">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_kjeller_malsatt.jpg', 'Målsatt Tegning A-10PS: Underetasje / Kjeller Målsatt Plan med Målstreker')">
             <span class="drawing-badge" style="color:var(--accent-purple); border-color:var(--accent-purple);">A-10PS (Målsatt)</span>
-            <img src="assets/images/drawings/plan_kjeller_malsatt.jpg" alt="Målsatt Plantegning Kjeller A-10PS" class="drawing-img">
+            <img src="assets/images/drawings/plan_kjeller_malsatt.jpg" alt="Målsatt Plantegning Kjeller A-10PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Underetasje / Kjeller Målsatt Plan (A-10PS)</div>
@@ -504,10 +742,10 @@
         </div>
 
         <!-- Plantegning Garasje A-105PS -->
-        <div class="drawing-card" data-cat="plan">
+        <div class="drawing-card" data-cat="kb-arkiv plan">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_garasje_105.jpg', 'Tegning A-105PS (2026-04-21): Garasje Plan')">
             <span class="drawing-badge">A-105PS (2026-04-21)</span>
-            <img src="assets/images/drawings/plan_garasje_105.jpg" alt="Plantegning Garasje A-105PS" class="drawing-img">
+            <img src="assets/images/drawings/plan_garasje_105.jpg" alt="Plantegning Garasje A-105PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Plantegning Garasje & Uthus (A-105PS)</div>
@@ -516,10 +754,10 @@
         </div>
 
         <!-- Snittegning A-200PS -->
-        <div class="drawing-card" data-cat="snitt">
+        <div class="drawing-card" data-cat="kb-arkiv snitt">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/snitt_a_bolig_200.jpg', 'Tegning A-200PS (2026-04-21): Snitt A - Bolig')">
             <span class="drawing-badge">A-200PS (2026-04-21)</span>
-            <img src="assets/images/drawings/snitt_a_bolig_200.jpg" alt="Snitt A Bolig A-200PS" class="drawing-img">
+            <img src="assets/images/drawings/snitt_a_bolig_200.jpg" alt="Snitt A Bolig A-200PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Snittegning A - Bolig (A-200PS)</div>
@@ -528,10 +766,10 @@
         </div>
 
         <!-- Snittegning A-201PS -->
-        <div class="drawing-card" data-cat="snitt">
+        <div class="drawing-card" data-cat="kb-arkiv snitt">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/snitt_b_bolig_201.jpg', 'Tegning A-201PS (2026-04-21): Snitt B - Bolig')">
             <span class="drawing-badge">A-201PS (2026-04-21)</span>
-            <img src="assets/images/drawings/snitt_b_bolig_201.jpg" alt="Snitt B Bolig A-201PS" class="drawing-img">
+            <img src="assets/images/drawings/snitt_b_bolig_201.jpg" alt="Snitt B Bolig A-201PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Snittegning B - Bolig (A-201PS)</div>
@@ -540,10 +778,10 @@
         </div>
 
         <!-- Snittegning A-202PS -->
-        <div class="drawing-card" data-cat="snitt">
+        <div class="drawing-card" data-cat="kb-arkiv snitt">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/snitt_cd_garasje_202.jpg', 'Tegning A-202PS (2026-04-21): Snitt C og D - Garasje')">
             <span class="drawing-badge">A-202PS (2026-04-21)</span>
-            <img src="assets/images/drawings/snitt_cd_garasje_202.jpg" alt="Snitt C og D Garasje A-202PS" class="drawing-img">
+            <img src="assets/images/drawings/snitt_cd_garasje_202.jpg" alt="Snitt C og D Garasje A-202PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Snittegning C & D - Garasje (A-202PS)</div>
@@ -552,22 +790,22 @@
         </div>
 
         <!-- Fasadetegninger A-301PS -->
-        <div class="drawing-card" data-cat="fasade">
+        <div class="drawing-card" data-cat="kb-arkiv fasade">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/fasader-1.jpg', 'Tegning A-301PS (2026-04-21): Fasader Bolig Nord/Øst')">
             <span class="drawing-badge">A-301PS (2026-04-21)</span>
-            <img src="assets/images/drawings/fasader-1.jpg" alt="Fasadetegninger A-301PS" class="drawing-img">
+            <img src="assets/images/drawings/fasader-1.jpg" alt="Fasadetegninger A-301PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Fasader Bolig - Nord & Øst (A-301PS)</div>
-            <div class="drawing-desc">Siste fasadeoppriss for Nord- og Østfasade med terrengkoter og kledningsdetaljer.</div>
+            <div class="drawing-desc">Tidligere fasadeoppriss for Nord- og Østfasade med terrengkoter og kledningsdetaljer.</div>
           </div>
         </div>
 
         <!-- Fasadetegninger A-300PS -->
-        <div class="drawing-card" data-cat="fasade">
+        <div class="drawing-card" data-cat="kb-arkiv fasade">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/fasader_bolig_300.jpg', 'Tegning A-300PS (2026-04-21): Fasader Bolig Sør/Vest')">
             <span class="drawing-badge">A-300PS (2026-04-21)</span>
-            <img src="assets/images/drawings/fasader_bolig_300.jpg" alt="Fasadetegninger A-300PS" class="drawing-img">
+            <img src="assets/images/drawings/fasader_bolig_300.jpg" alt="Fasadetegninger A-300PS" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Fasader Bolig - Sør & Vest (A-300PS)</div>
@@ -576,10 +814,10 @@
         </div>
 
         <!-- Fasadetegninger Garasje A-302 -->
-        <div class="drawing-card" data-cat="fasade">
+        <div class="drawing-card" data-cat="kb-arkiv fasade">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/fasader_garasje_302.jpg', 'Tegning A-302 (2026-04-21): Fasader Garasje')">
             <span class="drawing-badge">A-302 (2026-04-21)</span>
-            <img src="assets/images/drawings/fasader_garasje_302.jpg" alt="Fasadetegninger Garasje A-302" class="drawing-img">
+            <img src="assets/images/drawings/fasader_garasje_302.jpg" alt="Fasadetegninger Garasje A-302" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Fasader Garasje (A-302)</div>
@@ -588,10 +826,10 @@
         </div>
 
         <!-- Situasjonsplan A-001 -->
-        <div class="drawing-card" data-cat="fasade">
+        <div class="drawing-card" data-cat="kb-arkiv fasade">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/situasjonsplan-1.jpg', 'Tegning A-001 (2026-04-21): Situasjonsplan (PS)')">
             <span class="drawing-badge">A-001 (2026-04-21)</span>
-            <img src="assets/images/drawings/situasjonsplan-1.jpg" alt="Situasjonsplan A-001" class="drawing-img">
+            <img src="assets/images/drawings/situasjonsplan-1.jpg" alt="Situasjonsplan A-001" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
             <div class="drawing-title">Situasjonsplan (A-001)</div>
@@ -642,22 +880,26 @@
   <script src="app.js"></script>
   <script>
     lucide.createIcons();
-    function filterDrawings(cat) {
+    function filterDrawings(cat, btn) {
       const cards = document.querySelectorAll('.drawing-card');
       const btns = document.querySelectorAll('.drawing-tab-btn');
-      btns.forEach(b => b.classList.remove('active'));
-      if (event && event.currentTarget) event.currentTarget.classList.add('active');
+      if (btn) {
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
 
       cards.forEach(card => {
-        if (cat === 'all') {
-          card.style.display = 'flex';
-        } else if (card.dataset.cat && card.dataset.cat.includes(cat)) {
+        const cats = (card.dataset.cat || '').trim().split(/\s+/);
+        if (cat === 'all' || cats.includes(cat)) {
           card.style.display = 'flex';
         } else {
           card.style.display = 'none';
         }
       });
     }
+
+    // Vis siste låste Konsolidering-utkast som standard ved sidelasting
+    filterDrawings('konsolidering');
 
     function openLightbox(src, caption) {
       const modal = document.getElementById('lightboxModal');
