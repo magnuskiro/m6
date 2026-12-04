@@ -61,11 +61,19 @@ Kun **3 vindusmål** på hele huset (**27 vinduer totalt**) + **7 Velux takvindu
 | Plan Kjeller + Loft | `scripts/generate_kjeller_og_loft.py` | `assets/images/drawings/plan_konsolidering_kjeller_og_loft.png`, `plan_konsolidering_kjeller.png`, `plan_konsolidering_loft.png` |
 | 4 Fasader | `scripts/generate_fasader_konsolidering.py` | `assets/images/drawings/fasader_konsolidering_alle4.png` |
 | 4 3D-hjørner | `scripts/generate_3d_konsolidering.py` | `assets/images/drawings/perspektiv_3d_konsolidering_alle4.png` (+ `_sv`, `_nv`, `_no`, `_so`) |
+| Fotorealistisk render | `image-generator` | `assets/images/drawings/render_konsolidering_nordvest.jpg` |
 | Sammenligning loftstrapp | `scripts/generate_loftstrapp_sammenligning.py` | `assets/images/drawings/sammenligning_loftstrapp.png` |
 
 ---
 
-## 5. Åpne Beslutninger / Neste Steg
+## 5. Regler for Fotorealistiske Renders (LÅST)
+
+- **Naturtomt — INGEN andre hus i bakgrunnen:** Omgivelsene skal vise ren norsk kystnatur/naturtomt (furu, bjørk, skogkant, svaberg/vegetasjon rundt gressplen og grusinnkjørsel) — aldri nabohus i bakgrunnen.
+- **Vindussprosser — kun ett rent kors (korspost):** Alle 2-fags vinduer (`120×140`, `120×110`) skal ha **kun ett rent kors** (1 vertikal midtpost + 1 horisontal øvre tverrpost = 4 ruter totalt, ingen ekstra småruter/gitter). Smale 1-fags halvvinduer (`60×140`) har kun 1 horisontal øvre sprosse (2 ruter totalt).
+
+---
+
+## 6. Åpne Beslutninger / Neste Steg
 
 1. **Loftstrapp Løsning A er nå LÅST** og innarbeidet i 2. etasje plan, fasader og 3D-perspektiver.
 2. **Oppdatering av arkitektbrief / tegningsgrunnlag til KB Arkitekter** basert på ferdig låst `Konsolidering`.
