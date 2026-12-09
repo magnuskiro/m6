@@ -207,6 +207,13 @@ def draw_floor2_moblering(pb: PlanBuilder):
     draw_module(pb, 540, 592, 142, 50, "besta", "O10b", "MICKE 142×50", "nordvegg 410 cm")
     draw_module(pb, 692, 592, 80, 28, "billy", "O10c", "BILLY 80", "28 dyp")
 
+    # O12 & O13: Hall / Repos 2.etg (4,4 m²):
+    #   - Østvegg mot Hovedsov (X=463, Y=21..252 = 231 cm helt fri vegg!): 2×BILLY 80 + 40 = 200×28 cm (130 cm fri til loftstrapp!)
+    #   - Nordvegg øst for nordvindu (Y=21, X=250..435 = 185 cm): BILLY 80×28 / STÄLL skoskap (holder 87+ cm fri repos!)
+    draw_module(pb, 435, 36, 28, 200, "billy", "O12", "2×80+40 BILLY", "200×28 (231)", vertical=True)
+    draw_clearance_h(pb, 305, 435, 190, "130 cm til trapp", color="#047857")
+    draw_module(pb, 295, 22, 120, 28, "billy", "O13", "BILLY 120×28", "nordvegg 185 cm")
+
     # O11: Soverom 3 (9,8 m²): Vestvegg 210 cm -> 2×PAX 100 = 200×58 + Nordvegg 311 cm -> ALEX 160×50 + BILLY 80
     draw_module(pb, 536, 940, 58, 200, "pax", "O11a", "2×PAX 100", "200×58 (210)", vertical=True)
     draw_module(pb, 598, 842, 160, 50, "besta", "O11b", "ALEX 160×50", "nordvegg 311 cm")
@@ -236,6 +243,7 @@ ROWS_2F = [
     ("O7a/b", "Vegg mot Sov 2 & Sov 3", "156 + 216 cm", "BILLY 120 (Sov 2) + 2×BILLY 80 (Sov 3)", "161 cm fri passasje!"),
     ("O8/O9", "Hovedsoverom (13,0 m²)", "254 + 368 cm", "PAX 250×58 + MALM 160×48 + BILLY 80", "90 cm til seng"),
     ("O10/11", "Sov 2 & Sov 3 (9,8 m² × 2)", "353 + 721 cm", "PAX 125/200 + MICKE/ALEX + 2×BILLY 80", "Klar av dør/vindu"),
+    ("O12/13", "Hall / Repos 2.etg (4,4 m²)", "231 Ø + 185 N", "BILLY 200×28 (Ø) + BILLY 120×28 (N)", "130 cm til loftstrapp!"),
 ]
 
 
@@ -287,7 +295,7 @@ def build_single_floor(floor: int):
     else:
         draw_floor2_moblering(pb)
         title = "M6 (#50) — 2. ETASJE (ALT B): MØBLERING, BOKHYLLER & ÅPNE VEGGER (IKEA-MÅL)"
-        sub = "Inkl. romdeler ved pipe (N & S) og veggen mot Sov 2 & Sov 3! • Total bokhylleplass 2. etg: ~15,6 løpemeter!"
+        sub = "Inkl. Hall/Repos (+3,2 m), romdeler ved pipe (N & S) og vegg mot Sov 2 & 3! • Total bokhylleplass 2. etg: ~18,8 løpemeter!"
         rows = ROWS_2F
         tbl_title = "2. ETASJE — OVERSIKT ÅPNE VEGGER & STANDARD IKEA-MODULER"
         out = os.path.join(OUT_DIR, "plan_moblering_bokhyller_2etg.svg")
@@ -303,7 +311,7 @@ def build_single_floor(floor: int):
     ]
     render_legend(svg, 54, 152)
     svg.extend(pb.els)
-    render_table(svg, 54, H - 385, W - 108, tbl_title, rows)
+    render_table(svg, 54, H - 410, W - 108, tbl_title, rows)
     svg.append("</svg>")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(svg))
@@ -325,16 +333,16 @@ def build_combined_overview():
         f'<rect x="0" y="0" width="{W}" height="138" fill="#0f172a"/>',
         f'<rect x="0" y="132" width="{W}" height="6" fill="#7c3aed"/>',
         f'<text x="60" y="58" font-size="36" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KOMPLETT MØBLERINGS- & BOKHYLLEPLAN (1. + 2. ETASJE • IKEA-MODULER)")}</text>',
-        f'<text x="60" y="102" font-size="20" font-weight="500" fill="#ddd6fe">{esc("Sofaer trukket ut + romdeler ved pipe (N & S) + vegg mot Sov 2 & Sov 3 • Totalt ~26,4 løpemeter BILLY/bokhyller + ~10,25 m PAX!")}</text>',
+        f'<text x="60" y="102" font-size="20" font-weight="500" fill="#ddd6fe">{esc("Inkl. sofaer trukket ut + Hall/Repos (+3,2 m) + romdeler + Sov-vegger • Totalt ~29,6 løpemeter BILLY/bokhyller + ~10,25 m PAX!")}</text>',
         f'<text x="860" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE — ~10,8 m BILLY/bokhyller • 4,5 m PAX • 2,4 m BESTÅ</text>',
-        f'<text x="2550" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (ALT B) — ~15,6 m BILLY/bokhyller • 5,75 m PAX • 1,8 m BESTÅ</text>',
+        f'<text x="2550" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (ALT B) — ~18,8 m BILLY/bokhyller • 5,75 m PAX • 1,8 m BESTÅ</text>',
         f'<line x1="1680" y1="196" x2="1680" y2="{H - 395}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
     render_legend(svg, 60, 156)
     svg.extend(pb1.els)
     svg.extend(pb2.els)
-    render_table(svg, 60, H - 375, 1590, "1. ETASJE — ÅPNE VEGGER & STANDARD IKEA-MODULER", ROWS_1F)
-    render_table(svg, 1710, H - 375, 1590, "2. ETASJE (ALT B) — ÅPNE VEGGER & STANDARD IKEA-MODULER", ROWS_2F)
+    render_table(svg, 60, H - 405, 1590, "1. ETASJE — ÅPNE VEGGER & STANDARD IKEA-MODULER", ROWS_1F)
+    render_table(svg, 1710, H - 405, 1590, "2. ETASJE (ALT B) — ÅPNE VEGGER & STANDARD IKEA-MODULER", ROWS_2F)
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_moblering_bokhyller_oversikt.svg")
