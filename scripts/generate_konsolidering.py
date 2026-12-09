@@ -529,8 +529,8 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(cx + 54, cy + 12, 28, 31, fill="#fef3c7", stroke="#78350f", sw=2)
     pb.text(cx + cw_p / 2, cy - 8, "Orig. pipe 95×55", size=10, weight="700", fill="#9a3412")
 
-    # SPISESTUE (14,0 m² — 8-pers bord + Skjenk 1,90 m under vestvindu + 2 Vitrineskap!) & HERSKAPELIG KJØKKEN (16,8 m²)!
-    pb.dining_table(250, 964, 210, 96, seats=8)
+    # SPISESTUE (14,0 m² — 12-pers langbord 300×100 cm + Skjenk 1,90 m under vestvindu + 2 Vitrineskap!) & HERSKAPELIG KJØKKEN (16,8 m²)!
+    pb.dining_table(285, 964, 300, 100, seats=12)
     # Lav skjenk (1,90 × 0,42 m) under vestvinduet (90 cm brystning -> går rett under vindu Y=920..1040, 75 cm til bordkant!)
     pb.rect(28, 885, 42, 190, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
     pb.text(49, 980, "Skjenk 1,9 m", size=8.6, weight="700", fill="#475569", rotate=-90)
