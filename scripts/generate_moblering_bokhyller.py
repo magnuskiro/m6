@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Egen plantegningssett: MØBLERING, BOKHYLLER & ÅPNE VEGGER (IKEA-MODULER + EKSAKTE CM-MÅL)
+Basert på ALT B (2-etg innebygd vest-fløy: 3×100 over 80+160+80, rett 27,5 m² Stue, 210×80 Hall-skap).
+
+Outputs:
+  - assets/images/drawings/plan_moblering_bokhyller_1etg.{svg,png}
+  - assets/images/drawings/plan_moblering_bokhyller_2etg.{svg,png}
+  - assets/images/drawings/plan_moblering_bokhyller_oversikt.{svg,png}
+"""
+
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, "/home/kiro/repos/m6/scripts")
+from generate_vest_alternativer import PlanBuilder, esc
+import generate_konsolidering as gk
+
+OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
+
+# Color palette for furniture categories
+CAT = {
+    "billy": ("#ede9fe", "#7c3aed", "#5b21b6"),   # Bokhyller (BILLY / KALLAX)
+    "besta": ("#e0f2fe", "#0284c7", "#0369a1"),   # Skjenk / TV-benk / Vitrine (BESTÅ / HAVSTA)
+    "pax":   ("#d1fae5", "#059669", "#047857"),   # Garderobe / Kommode (PAX / MALM)
+    "sofa":  ("#fef3c7", "#d97706", "#92400e"),   # Sofa / Bord / Seng
+}
+
+
+def draw_module(pb: PlanBuilder, x, y, w, h, cat, code, label, sub="", vertical=False):
+    fill, stroke, tcol = CAT[cat]
+    pb.rect(x, y, w, h, fill=fill, stroke=stroke, sw=2.0, rx=3)
+    cx, cy = x + w / 2.0, y + h / 2.0
+    if vertical:
+        pb.text(cx - (4 if sub else 0), cy, f"{code}: {label}", size=8.0, weight="800", fill=tcol, rotate=-90)
+        if sub:
+            pb.text(cx + 6, cy, sub, size=7.0, weight="700", fill="#334155", rotate=-90)
+    else:
+        pb.text(cx, cy - (4 if sub else -3), f"{code}: {label}", size=8.0, weight="800", fill=tcol)
+        if sub:
+            pb.text(cx, cy + 7, sub, size=7.0, weight="700", fill="#334155")
+
+
+def draw_clearance_h(pb: PlanBuilder, x1, x2, y, label, color="#dc2626"):
+    pb.line(x1, y, x2, y, stroke=color, sw=1.5)
+    pb.line(x1, y - 6, x1, y + 6, stroke=color, sw=1.5)
+    pb.line(x2, y - 6, x2, y + 6, stroke=color, sw=1.5)
+    pb.text((x1 + x2) / 2.0, y - 5, label, size=7.8, weight="800", fill=color)
+
+
+def draw_clearance_v(pb: PlanBuilder, x, y1, y2, label, color="#dc2626", dx=-7):
+    pb.line(x, y1, x, y2, stroke=color, sw=1.5)
+    pb.line(x - 6, y1, x + 6, y1, stroke=color, sw=1.5)
+    pb.line(x - 6, y2, x + 6, y2, stroke=color, sw=1.5)
+    pb.text(x + dx, (y1 + y2) / 2.0, label, size=7.8, weight="800", fill=color, rotate=-90)
+
+
+def draw_wall_highlight_h(pb: PlanBuilder, x1, x2, y, label, color="#7c3aed", dy=-8):
+    pb.line(x1, y, x2, y, stroke=color, sw=4.0, opacity=0.85)
+    pb.text((x1 + x2) / 2.0, y + dy, label, size=8.2, weight="800", fill=color)
+
+
+def draw_wall_highlight_v(pb: PlanBuilder, x, y1, y2, label, color="#7c3aed", dx=-9):
+    pb.line(x, y1, x, y2, stroke=color, sw=4.0, opacity=0.85)
+    pb.text(x + dx, (y1 + y2) / 2.0, label, size=8.2, weight="800", fill=color, rotate=-90)
+
+
+# =============================================================================
+# 1. ETASJE — MØBLERING & BOKHYLLE-OVERSIKT (ALT B)
+# =============================================================================
+def draw_floor1_moblering(pb: PlanBuilder):
+    # Clean base floor plan
+    gk.draw_konsolidering_floor1(pb)
+
+    wy1, wy2, wd, wo = gk.WEST_Y1, gk.WEST_Y2, gk.WEST_D, gk.WALL_OUT  # 345, 822, 300, 21
+    # Update 1F west wall openings to ALT B (80 + 160 door + 80)
+    pb.rect(-wd, wy1 + wo, wo, (wy2 - wy1) - 2 * wo, fill="#334155", stroke="#0f172a", sw=2.2)
+    pb.window_v(-wd + wo / 2, 407.5, 487.5, wo)
+    pb.window_v(-wd + wo / 2, 679.5, 759.5, wo)
+    pb.rect(-wd - 2, 503.5, wo + 4, 160, fill="#fffbeb", stroke="none", sw=0)
+    pb.line(-wd + wo / 2, 503.5, -wd + wo / 2, 663.5, stroke="#0284c7", sw=3.0)
+
+    # --- ÅPNE VEGGER & IKEA-MODULER I 1. ETG ---
+    # V1: Stue østvegg (X=419,5, Y=491..725 = 234 cm fri vegg!) -> 2×BILLY 80 + 1×BILLY 40 = 200×28 cm (eller 3×80=240!)
+    draw_module(pb, 391, 504, 28, 200, "billy", "V1", "2×BILLY 80+40", "200×28 (vegg 234)", vertical=True)
+    draw_clearance_h(pb, 268, 391, 610, "123 cm fri gang", color="#047857")
+
+    # V2: Stue nordvegg / TV-vegg (Y=366, X=21..156 = 135–156 cm) -> BESTÅ TV-benk 120×40 (65" TV!)
+    draw_module(pb, 24, 368, 128, 40, "besta", "V2", "BESTÅ 120×40", "65\" TV (vegg 156)")
+
+    # V3: Stue bakvegg mot 210×80 Hall-skap (X=156, Y=366..484 = 118 cm) -> BILLY 80×28!
+    draw_module(pb, 128, 402, 28, 80, "billy", "V3", "BILLY 80", "80×28 (118)", vertical=True)
+
+    # V4: Stue vest-fløy — Sittegruppe m/ eksist. 180×100 stuebord + 2-seter (180×90) + 3-seter (220×95)
+    draw_clearance_v(pb, -155, 366, 801, "435 cm innv. stuebredde", color="#047857", dx=-12)
+    draw_clearance_v(pb, -100, 456, 534, "78 cm", color="#dc2626", dx=-8)
+    draw_clearance_v(pb, -100, 634, 706, "72 cm", color="#dc2626", dx=-8)
+    draw_clearance_h(pb, -279, -172, 584, "107 cm til dør", color="#047857")
+
+    # V5: Privat Hall — 210×80 skyvedørsskap -> 2×PAX 100×58 (200 cm!) + STÄLL skoskap 96×17
+    draw_module(pb, 174, 268, 76, 200, "pax", "V5", "2×PAX 100×58", "200 cm (+10 foring)", vertical=True)
+    draw_module(pb, 434, 148, 28, 96, "pax", "V6", "STÄLL 96", "96×17", vertical=True)
+
+    # V7: Spisestue nordvegg mot murvegg SV (Y=822, X=21..138 = 117 cm) -> HAVSTA 81×36 (X=54..135, 100 % klar av V8a!)
+    draw_module(pb, 54, 824, 81, 36, "besta", "V7", "HAVSTA 81", "vegg 117 cm")
+
+    # V8: Spisestue vestvegg (nord for vindu Y=822..920 = 98 cm, sør Y=1040..1145 = 105 cm) -> 2×BILLY 80×28!
+    draw_module(pb, 22, 832, 28, 80, "billy", "V8a", "BILLY 80", "98 cm", vertical=True)
+    draw_module(pb, 22, 1052, 28, 80, "billy", "V8b", "BILLY 80", "105 cm", vertical=True)
+
+    # V9: Spisestue sørvegg mellom vindu & dør (Y=1145, X=205..353 = 148 cm) -> BESTÅ skjenk 120×40
+    draw_module(pb, 218, 1104, 120, 40, "besta", "V9", "BESTÅ 120×40", "vegg 148 cm")
+    draw_clearance_v(pb, 278, 1018, 1104, "86 cm", color="#047857", dx=10)
+
+    # V10: Sov / Kontor 1.etg vestvegg (X=435, Y=442..718 = 276 cm) -> 2×PAX 100 + PAX 50 = 250×58!
+    draw_module(pb, 436, 452, 58, 250, "pax", "V10", "PAX 250×58", "2×100+50 (vegg 276)", vertical=True)
+    # V11: Sov / Kontor nord-nisje (Y=368, X=610..845 = 235 cm) -> MICKE/ALEX pult 140×50 + BILLY 80×28
+    draw_module(pb, 616, 368, 136, 50, "besta", "V11", "ALEX 140×50", "nisje 235 cm")
+    draw_module(pb, 760, 368, 80, 28, "billy", "V11b", "BILLY 80", "28 dyp")
+
+
+# =============================================================================
+# 2. ETASJE — MØBLERING & BOKHYLLE-OVERSIKT (ALT B INNEBYGD VEST-FLØY)
+# =============================================================================
+def draw_floor2_moblering(pb: PlanBuilder):
+    gk.draw_konsolidering_floor2(pb)
+
+    wy1, wy2, wd, wo = gk.WEST_Y1, gk.WEST_Y2, gk.WEST_D, gk.WALL_OUT  # 345, 822, 300, 21
+    # Replace veranda with ALT B solid walls + 3×100 west + 1×120 N/S
+    outer_v = [(-wd, wy1), (0, wy1), (0, wy2), (-wd, wy2)]
+    inner_v = [(-wd + wo, wy1 + wo), (0, wy1 + wo), (0, wy2 - wo), (-wd + wo, wy2 - wo)]
+    pb.poly(outer_v, fill="#334155", stroke="#0f172a", sw=2.8)
+    pb.poly(inner_v, fill="#fffbeb", stroke="#334155", sw=1.8)
+    for y1, y2 in [(407.5, 507.5), (533.5, 633.5), (659.5, 759.5)]:
+        pb.window_v(-wd + wo / 2, y1, y2, wo)
+    pb.window_h(-210, -90, wy1 + wo / 2, wo)
+    pb.window_h(-210, -90, wy2 - wo / 2, wo)
+
+    # --- ÅPNE VEGGER & IKEA-MODULER I 2. ETG ---
+    # O1 & O2: Innebygd vest-fløy østvegg på hver side av 160-dør (Y=366..503,5 = 137 cm & Y=663,5..801 = 137 cm!)
+    draw_module(pb, -30, 374, 28, 120, "billy", "O1", "BILLY 120", "80+40 (137)", vertical=True)
+    draw_module(pb, -30, 672, 28, 120, "billy", "O2", "BILLY 120", "80+40 (137)", vertical=True)
+    # Innebygd vest-fløy møblering (279 × 435 cm = 12,1 m²): 2-seter nord + 2×STRANDMON sør + bord!
+    draw_module(pb, -258, 376, 180, 82, "sofa", "O3a", "2-seter 180×85", "under N-vindu")
+    draw_module(pb, -254, 704, 82, 86, "sofa", "O3b", "Stol", "82×86")
+    draw_module(pb, -152, 704, 82, 86, "sofa", "O3c", "Stol", "82×86")
+    draw_clearance_h(pb, -279, -30, 584, "249 cm fri dybde", color="#047857")
+
+    # O4: Spisestue 2.etg nordvegg mot Bod/Vask (Y=442, X=21..307 = 286 cm SAMMENHENGENDE LANGVEGG!)
+    draw_module(pb, 26, 444, 240, 36, "billy", "O4", "3×BILLY 80 (240×28) / BESTÅ 240×40", "Fri vegg: 286 cm!")
+    draw_clearance_v(pb, 200, 480, 586, "106 cm til bord", color="#047857", dx=10)
+
+    # O5: TV-stue 2.etg nordvegg romdeler + pipe (Y=775, X=21..230 = 209 cm!) -> BESTÅ TV-benk 180×40
+    draw_module(pb, 32, 780, 180, 40, "besta", "O5", "BESTÅ TV 180×40", "vegg+pipe 209 cm")
+
+    # O6: TV-stue 2.etg vestvegg nord for vindu (X=21, Y=755..920 = 165 cm!) -> 2×BILLY 80 = 160×28
+    draw_module(pb, 22, 760, 28, 156, "billy", "O6", "2×BILLY 80", "160×28 (165)", vertical=True)
+
+    # O7: TV-stue 2.etg østvegg mot Soverom 3 (X=522, Y=935..1110 = 175 cm klar av dør!) -> 2×BILLY 80 = 160×28
+    draw_module(pb, 493, 942, 28, 160, "billy", "O7", "2×BILLY 80", "160×28 (175)", vertical=True)
+    draw_clearance_h(pb, 304, 493, 1020, "189 cm fri passasje", color="#047857")
+
+    # O8 & O9: Hovedsoverom (13,0 m²): Vestvegg 254 cm -> PAX 250×58 + Sørvegg 368 cm -> MALM 160×48 + BILLY 80×28!
+    draw_module(pb, 478, 28, 58, 250, "pax", "O8", "PAX 250×58", "2×100+50 (254)", vertical=True)
+    draw_module(pb, 560, 324, 160, 48, "pax", "O9a", "MALM 160×48", "sørvegg 368 cm")
+    draw_module(pb, 732, 344, 80, 28, "billy", "O9b", "BILLY 80", "28 dyp")
+    draw_clearance_v(pb, 680, 234, 324, "90 cm", color="#047857", dx=10)
+
+    # O10: Sov 2 (9,8 m²): Vestvegg 143 cm -> PAX 125×58 + Nordvegg 410 cm -> MICKE 142×50 + BILLY 80×28
+    draw_module(pb, 436, 690, 58, 125, "pax", "O10a", "PAX 125", "75+50 (143)", vertical=True)
+    draw_module(pb, 540, 592, 142, 50, "besta", "O10b", "MICKE 142×50", "nordvegg 410 cm")
+    draw_module(pb, 692, 592, 80, 28, "billy", "O10c", "BILLY 80", "28 dyp")
+
+    # O11: Soverom 3 (9,8 m²): Vestvegg 210 cm -> 2×PAX 100 = 200×58 + Nordvegg 311 cm -> ALEX 160×50 + BILLY 80
+    draw_module(pb, 536, 940, 58, 200, "pax", "O11a", "2×PAX 100", "200×58 (210)", vertical=True)
+    draw_module(pb, 598, 842, 160, 50, "besta", "O11b", "ALEX 160×50", "nordvegg 311 cm")
+    draw_module(pb, 764, 842, 80, 28, "billy", "O11c", "BILLY 80", "28 dyp")
+
+
+# =============================================================================
+# SUMMARY TABLE DATA
+# =============================================================================
+ROWS_1F = [
+    ("V1", "Stue — østvegg", "234 cm", "2×BILLY 80 + 1×40 (200×28)", "123 cm fri gang"),
+    ("V2", "Stue — TV-vegg N", "156 cm", "BESTÅ TV-benk 120×40 (65\" TV)", "Rett overfor sofa"),
+    ("V3", "Stue — bak Hall-skap", "118 cm", "BILLY 80×28 / KALLAX 77×39", "38 cm luft"),
+    ("V5/6", "Privat Hall", "210 + 100 cm", "2×PAX 100×58 + STÄLL 96×17", "Ø 1,50 m fri snu"),
+    ("V7", "Spisestue — murvegg N", "117 cm", "HAVSTA vitrine 81×37 / BILLY 80", "100+ cm til bord"),
+    ("V8", "Spisestue — vestvegg", "98 + 105 cm", "2 × BILLY 80×28 (N & S for vindu)", "Flukter m/ vindu"),
+    ("V9", "Spisestue — sørvegg", "148 cm", "BESTÅ skjenk 120×40", "86 cm til bord"),
+    ("V10/11", "Sov / Kontor 1.etg", "276 + 235 cm", "PAX 250×58 + ALEX 140 + BILLY 80", "Full kontor-nisje"),
+]
+
+ROWS_2F = [
+    ("O1/O2", "Vest-fløy 2.etg — øst", "137 + 137 cm", "2 × BILLY 120×28 (80+40 på hver side)", "249 cm fri dybde"),
+    ("O4", "Spisestue 2.etg — nord", "286 cm", "3×BILLY 80 (240×28) el. BESTÅ 240×40", "106 cm til bord"),
+    ("O5", "TV-stue 2.etg — romdeler", "209 cm", "BESTÅ TV-benk 180×40 (65–75\" TV)", "Rett overfor sofa"),
+    ("O6", "TV-stue 2.etg — vest N", "165 cm", "2 × BILLY 80×28 (160 cm)", "Klar av vindu"),
+    ("O7", "TV-stue 2.etg — øst S", "175 cm", "2 × BILLY 80×28 (160 cm)", "189 cm fri passasje"),
+    ("O8/O9", "Hovedsoverom (13,0 m²)", "254 + 368 cm", "PAX 250×58 + MALM 160×48 + BILLY 80", "90 cm til seng"),
+    ("O10", "Sov 2 (9,8 m²)", "143 + 410 cm", "PAX 125×58 + MICKE 142×50 + BILLY 80", "Klar av dør/vindu"),
+    ("O11", "Soverom 3 (9,8 m²)", "210 + 311 cm", "2×PAX 100×58 + ALEX 160×50 + BILLY 80", "Klar av dør/vindu"),
+]
+
+
+def render_table(svg, x, y, w, title, rows):
+    rh = 36
+    h = 46 + len(rows) * rh + 12
+    svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
+    svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="42" fill="#0f172a" rx="10"/>')
+    svg.append(f'<rect x="{x}" y="{y + 28}" width="{w}" height="14" fill="#0f172a"/>')
+    svg.append(f'<text x="{x + 18}" y="{y + 27}" font-size="17" font-weight="800" fill="#ffffff">{esc(title)}</text>')
+    cols = [18, 95, 345, 495, 920]
+    for i, (code, room, length, ikea, clr) in enumerate(rows):
+        ry = y + 44 + i * rh
+        if i % 2 == 1:
+            svg.append(f'<rect x="{x + 2}" y="{ry}" width="{w - 4}" height="{rh}" fill="#f8fafc"/>')
+        ty = ry + 24
+        svg.append(f'<text x="{x + cols[0]}" y="{ty}" font-size="14.5" font-weight="800" fill="#7c3aed">{esc(code)}</text>')
+        svg.append(f'<text x="{x + cols[1]}" y="{ty}" font-size="14.5" font-weight="700" fill="#0f172a">{esc(room)}</text>')
+        svg.append(f'<text x="{x + cols[2]}" y="{ty}" font-size="14.5" font-weight="800" fill="#047857">{esc(length)}</text>')
+        svg.append(f'<text x="{x + cols[3]}" y="{ty}" font-size="14.5" font-weight="700" fill="#0369a1">{esc(ikea)}</text>')
+        svg.append(f'<text x="{x + cols[4]}" y="{ty}" font-size="13.5" font-weight="600" fill="#475569">{esc(clr)}</text>')
+
+
+def render_legend(svg, x, y):
+    items = [
+        ("billy", "Bokhyller (BILLY 80/40×28 • KALLAX)", 385),
+        ("besta", "TV-benk / Skjenk / Pult (BESTÅ • HAVSTA • ALEX)", 465),
+        ("pax",   "Garderobe / Kommode (PAX 100/75/50×58 • MALM)", 480),
+        ("sofa",  "Sittegruppe / Bord / Seng", 260),
+    ]
+    cx = x
+    for key, label, step in items:
+        fill, stroke, tcol = CAT[key]
+        svg.append(f'<rect x="{cx}" y="{y}" width="24" height="18" fill="{fill}" stroke="{stroke}" stroke-width="2" rx="3"/>')
+        svg.append(f'<text x="{cx + 32}" y="{y + 14}" font-size="15" font-weight="700" fill="#0f172a">{esc(label)}</text>')
+        cx += step
+
+
+def build_single_floor(floor: int):
+    W, H = 1920, 2690
+    pb = PlanBuilder(ox=550, oy=560)
+    if floor == 1:
+        draw_floor1_moblering(pb)
+        title = "M6 (#50) — 1. ETASJE: MØBLERING, BOKHYLLER & ÅPNE VEGGER (IKEA-MÅL)"
+        sub = "Eksakte åpne vegglengder (cm), BILLY/BESTÅ/PAX-moduler og frie gangpassasjer • Total bokhylleplass 1. etg: ~6,0 løpemeter!"
+        rows = ROWS_1F
+        tbl_title = "1. ETASJE — OVERSIKT ÅPNE VEGGER & STANDARD IKEA-MODULER"
+        out = os.path.join(OUT_DIR, "plan_moblering_bokhyller_1etg.svg")
+    else:
+        draw_floor2_moblering(pb)
+        title = "M6 (#50) — 2. ETASJE (ALT B): MØBLERING, BOKHYLLER & ÅPNE VEGGER (IKEA-MÅL)"
+        sub = "Inkl. innebygd 2-etg vest-fløy (12,1 m²) • Eksakte åpne vegglengder (cm), BILLY/BESTÅ/PAX-moduler • Total bokhylleplass 2. etg: ~10,4 løpemeter!"
+        rows = ROWS_2F
+        tbl_title = "2. ETASJE — OVERSIKT ÅPNE VEGGER & STANDARD IKEA-MODULER"
+        out = os.path.join(OUT_DIR, "plan_moblering_bokhyller_2etg.svg")
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">',
+        f'<rect width="{W}" height="{H}" fill="#faf9f6"/>',
+        f'<rect x="0" y="0" width="{W}" height="132" fill="#0f172a"/>',
+        f'<rect x="0" y="126" width="{W}" height="6" fill="#7c3aed"/>',
+        f'<text x="54" y="56" font-size="31" font-weight="800" fill="#ffffff">{esc(title)}</text>',
+        f'<text x="54" y="98" font-size="18" font-weight="500" fill="#ddd6fe">{esc(sub)}</text>',
+    ]
+    render_legend(svg, 54, 152)
+    svg.extend(pb.els)
+    render_table(svg, 54, H - 385, W - 108, tbl_title, rows)
+    svg.append("</svg>")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\n".join(svg))
+    print(f"Wrote {out}")
+    return out
+
+
+def build_combined_overview():
+    W, H = 3360, 2790
+    pb1 = PlanBuilder(ox=545, oy=610)
+    pb2 = PlanBuilder(ox=2175, oy=610)
+    draw_floor1_moblering(pb1)
+    draw_floor2_moblering(pb2)
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">',
+        f'<rect width="{W}" height="{H}" fill="#faf9f6"/>',
+        f'<rect x="0" y="0" width="{W}" height="138" fill="#0f172a"/>',
+        f'<rect x="0" y="132" width="{W}" height="6" fill="#7c3aed"/>',
+        f'<text x="60" y="58" font-size="36" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KOMPLETT MØBLERINGS- & BOKHYLLEPLAN (1. + 2. ETASJE • IKEA-MODULER)")}</text>',
+        f'<text x="60" y="102" font-size="20" font-weight="500" fill="#ddd6fe">{esc("Basert på ALT B • Eksakte vegglengder (cm), BILLY / BESTÅ / PAX / MALM / ALEX-moduler og frie gangpassasjer • Totalt ~16,4 løpemeter bokhyller + ~10,2 m PAX!")}</text>',
+        f'<text x="860" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE — ~6,0 m BILLY/bokhyller • 4,5 m PAX • 2,4 m BESTÅ</text>',
+        f'<text x="2550" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (ALT B) — ~10,4 m BILLY/bokhyller • 5,75 m PAX • 1,8 m BESTÅ</text>',
+        f'<line x1="1680" y1="196" x2="1680" y2="{H - 395}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
+    ]
+    render_legend(svg, 60, 156)
+    svg.extend(pb1.els)
+    svg.extend(pb2.els)
+    render_table(svg, 60, H - 375, 1590, "1. ETASJE — ÅPNE VEGGER & STANDARD IKEA-MODULER", ROWS_1F)
+    render_table(svg, 1710, H - 375, 1590, "2. ETASJE (ALT B) — ÅPNE VEGGER & STANDARD IKEA-MODULER", ROWS_2F)
+    svg.append("</svg>")
+
+    out = os.path.join(OUT_DIR, "plan_moblering_bokhyller_oversikt.svg")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\n".join(svg))
+    print(f"Wrote {out}")
+    return out
+
+
+def main():
+    svgs = [
+        (build_single_floor(1), 2200),
+        (build_single_floor(2), 2200),
+        (build_combined_overview(), 2800),
+    ]
+    for svg_path, width in svgs:
+        png_path = svg_path.replace(".svg", ".png")
+        subprocess.run(
+            ["/usr/bin/inkscape", "--export-type=png", f"--export-width={width}", f"--export-filename={png_path}", svg_path],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        print(f"Exported {png_path}")
+
+
+if __name__ == "__main__":
+    main()
