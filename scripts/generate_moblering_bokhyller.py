@@ -166,8 +166,11 @@ def draw_floor2_moblering(pb: PlanBuilder):
     # O5–O7: TV-stue 2.etg — TREKK HJØRNESOFAEN UT FRA VEST- & SØRVEGG -> 4,8 m BOKHYLLER BAK SOFAEN!
     # Cover base wall-hugging corner sofa cleanly with warm floor tint, then draw pulled-out sofa + bookshelves behind!
     pb.rect(22, 840, 320, 303, fill="#fffbeb", stroke="none", sw=0)
-    # O5: TV-stue 2.etg nordvegg romdeler + pipe (Y=775, X=21..230 = 209 cm!) -> BESTÅ TV-benk 180×40
-    draw_module(pb, 32, 780, 180, 40, "besta", "O5", "BESTÅ TV 180×40", "vegg+pipe 209 cm")
+    # O5a/b: Begge sider av romdeleren ved pipa (Y=748):
+    #   - Nordsiden (Spisestue, X=21..135 = 114 cm): BILLY 80×28! (Klar av pipa X=135..230!)
+    #   - Sørsiden (TV-stue, X=50..230 = 180 cm klar av O6a): BESTÅ TV-benk 180×40 (eller 120×40)!
+    draw_module(pb, 26, 712, 80, 28, "billy", "O5b", "BILLY 80", "114 cm (N)")
+    draw_module(pb, 52, 780, 178, 40, "besta", "O5a", "BESTÅ TV 180×40", "romdeler+pipe (S)")
 
     # O6a–c: Hel bokhyllevegg langs vestveggen (360 cm!): 2×BILLY 80 (N) + lav BILLY 120 (u/vindu) + BILLY 80 (S)!
     draw_module(pb, 22, 760, 28, 158, "billy", "O6a", "2×BILLY 80", "160×28 (N)", vertical=True)
@@ -176,7 +179,7 @@ def draw_floor2_moblering(pb: PlanBuilder):
     # O6d: Sørvegg øst for sørvindu (X=205..353 = 148 cm) -> BILLY 120 (80+40) × 28!
     draw_module(pb, 212, 1115, 120, 28, "billy", "O6d", "BILLY 120×28", "sørvegg 148 cm")
 
-    # Pulled-out L-sofa (65 cm fra vestvegg / 65 cm fra sørvegg -> 37 cm passasje til hyller, 160 cm til TV!)
+    # Pulled-out L-sofa (65 cm fra vestvegg / 65 cm fra sørvegg -> 42 cm passasje til hyller, 160 cm til TV!)
     pb.rect(92, 995, 240, 78, fill="#fef3c7", stroke="#d97706", sw=2.0, rx=5)
     pb.rect(92, 905, 76, 168, fill="#fef3c7", stroke="#d97706", sw=2.0, rx=5)
     pb.text(218, 1038, "Sofa trukket ut (240×168)", size=8.4, weight="800", fill="#92400e")
@@ -185,8 +188,12 @@ def draw_floor2_moblering(pb: PlanBuilder):
     draw_clearance_v(pb, 250, 1073, 1115, "42", color="#dc2626", dx=9)
     draw_clearance_v(pb, 150, 820, 905, "85 cm", color="#047857", dx=10)
 
-    # O7: TV-stue 2.etg østvegg mot Soverom 3 (X=522, Y=935..1110 = 175 cm klar av dør!) -> 2×BILLY 80 = 160×28
-    draw_module(pb, 493, 942, 28, 160, "billy", "O7", "2×BILLY 80", "160×28 (175)", vertical=True)
+    # O7a: Veggen mot Sov 2 (X=419,5, Y=677..833 = 156 cm sør for Sov 2-dør!) -> BILLY 120 (80+40) × 28 (161 cm fri passasje til pipe!)
+    draw_module(pb, 391, 692, 28, 132, "billy", "O7a", "BILLY 120", "120×28 (156)", vertical=True)
+    draw_clearance_h(pb, 230, 391, 750, "161 cm til pipe", color="#047857")
+
+    # O7b: Veggen mot Soverom 3 (X=522, Y=929..1145 = 216 cm sør for Sov 3-dør!) -> 2×BILLY 80 = 160×28
+    draw_module(pb, 493, 942, 28, 160, "billy", "O7b", "2×BILLY 80", "160×28 (216)", vertical=True)
     draw_clearance_h(pb, 332, 493, 1020, "161 cm fri passasje", color="#047857")
 
     # O8 & O9: Hovedsoverom (13,0 m²): Vestvegg 254 cm -> PAX 250×58 + Sørvegg 368 cm -> MALM 160×48 + BILLY 80×28!
@@ -223,10 +230,10 @@ ROWS_1F = [
 ROWS_2F = [
     ("O1/O2", "Vest-fløy 2.etg — øst", "137 + 137 cm", "2 × BILLY 120×28 (80+40 på hver side)", "249 cm fri dybde"),
     ("O4", "Spisestue 2.etg — nord", "286 cm", "3×BILLY 80 (240×28) el. BESTÅ 240×40", "106 cm til bord"),
-    ("O5", "TV-stue 2.etg — romdeler", "209 cm", "BESTÅ TV-benk 180×40 (65–75\" TV)", "160 cm til sofa"),
+    ("O5a/b", "Romdeler ved pipe (N & S)", "114 N + 180 S", "BILLY 80×28 (N) + BESTÅ TV 180×40 (S)", "Klar av pipe & O6a"),
     ("O6a–c", "TV-stue — hel vestvegg", "360 cm", "2×80 + lav 120 u/vindu + 80 (360×28)", "42 cm bak trukket sofa"),
     ("O6d", "TV-stue — sørvegg Ø", "148 cm", "BILLY 120×28 (80+40 bak sofa)", "42 cm bak trukket sofa"),
-    ("O7", "TV-stue 2.etg — øst S", "175 cm", "2 × BILLY 80×28 (160 cm)", "161 cm fri passasje"),
+    ("O7a/b", "Vegg mot Sov 2 & Sov 3", "156 + 216 cm", "BILLY 120 (Sov 2) + 2×BILLY 80 (Sov 3)", "161 cm fri passasje!"),
     ("O8/O9", "Hovedsoverom (13,0 m²)", "254 + 368 cm", "PAX 250×58 + MALM 160×48 + BILLY 80", "90 cm til seng"),
     ("O10/11", "Sov 2 & Sov 3 (9,8 m² × 2)", "353 + 721 cm", "PAX 125/200 + MICKE/ALEX + 2×BILLY 80", "Klar av dør/vindu"),
 ]
@@ -280,7 +287,7 @@ def build_single_floor(floor: int):
     else:
         draw_floor2_moblering(pb)
         title = "M6 (#50) — 2. ETASJE (ALT B): MØBLERING, BOKHYLLER & ÅPNE VEGGER (IKEA-MÅL)"
-        sub = "Hjørnesofa trukket ut -> +3,2 m bokhyller langs vest- & sørvegg! • Total bokhylleplass 2. etg: ~13,6 løpemeter!"
+        sub = "Inkl. romdeler ved pipe (N & S) og veggen mot Sov 2 & Sov 3! • Total bokhylleplass 2. etg: ~15,6 løpemeter!"
         rows = ROWS_2F
         tbl_title = "2. ETASJE — OVERSIKT ÅPNE VEGGER & STANDARD IKEA-MODULER"
         out = os.path.join(OUT_DIR, "plan_moblering_bokhyller_2etg.svg")
@@ -318,9 +325,9 @@ def build_combined_overview():
         f'<rect x="0" y="0" width="{W}" height="138" fill="#0f172a"/>',
         f'<rect x="0" y="132" width="{W}" height="6" fill="#7c3aed"/>',
         f'<text x="60" y="58" font-size="36" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KOMPLETT MØBLERINGS- & BOKHYLLEPLAN (1. + 2. ETASJE • IKEA-MODULER)")}</text>',
-        f'<text x="60" y="102" font-size="20" font-weight="500" fill="#ddd6fe">{esc("Sofaer trukket ut fra veggene -> +8,0 m ekstra bokhylleplass! • Totalt ~24,4 løpemeter BILLY/bokhyller + ~10,25 m PAX!")}</text>',
+        f'<text x="60" y="102" font-size="20" font-weight="500" fill="#ddd6fe">{esc("Sofaer trukket ut + romdeler ved pipe (N & S) + vegg mot Sov 2 & Sov 3 • Totalt ~26,4 løpemeter BILLY/bokhyller + ~10,25 m PAX!")}</text>',
         f'<text x="860" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE — ~10,8 m BILLY/bokhyller • 4,5 m PAX • 2,4 m BESTÅ</text>',
-        f'<text x="2550" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (ALT B) — ~13,6 m BILLY/bokhyller • 5,75 m PAX • 1,8 m BESTÅ</text>',
+        f'<text x="2550" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (ALT B) — ~15,6 m BILLY/bokhyller • 5,75 m PAX • 1,8 m BESTÅ</text>',
         f'<line x1="1680" y1="196" x2="1680" y2="{H - 395}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
     render_legend(svg, 60, 156)
