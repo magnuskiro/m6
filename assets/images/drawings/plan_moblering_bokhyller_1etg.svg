@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="1920" height="132" fill="#0f172a"/>
 <rect x="0" y="126" width="1920" height="6" fill="#7c3aed"/>
 <text x="54" y="56" font-size="31" font-weight="800" fill="#ffffff">M6 (#50) — 1. ETASJE: MØBLERING, BOKHYLLER &amp; ÅPNE VEGGER (IKEA-MÅL)</text>
-<text x="54" y="98" font-size="18" font-weight="500" fill="#ddd6fe">Eksakte åpne vegglengder (cm), BILLY/BESTÅ/PAX-moduler og frie gangpassasjer • Total bokhylleplass 1. etg: ~6,0 løpemeter!</text>
+<text x="54" y="98" font-size="18" font-weight="500" fill="#ddd6fe">Sofaer trukket ut 30 cm -&gt; +4,8 m bokhyller bak sofaer! • Total bokhylleplass 1. etg: ~10,8 løpemeter!</text>
 <rect x="54" y="152" width="24" height="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" rx="3"/>
 <text x="86" y="166" font-size="15" font-weight="700" fill="#0f172a">Bokhyller (BILLY 80/40×28 • KALLAX)</text>
 <rect x="439" y="152" width="24" height="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="3"/>
@@ -602,22 +602,43 @@
 <rect x="678.0" y="962.0" width="28.0" height="80.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
 <text x="688.0" y="1002.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle" transform="rotate(-90 688.0 1002.0)">V3: BILLY 80</text>
 <text x="698.0" y="1002.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 698.0 1002.0)">80×28 (118)</text>
-<line x1="395.0" y1="926.0" x2="395.0" y2="1361.0" stroke="#047857" stroke-width="1.5"/>
-<line x1="389.0" y1="926.0" x2="401.0" y2="926.0" stroke="#047857" stroke-width="1.5"/>
-<line x1="389.0" y1="1361.0" x2="401.0" y2="1361.0" stroke="#047857" stroke-width="1.5"/>
-<text x="383.0" y="1143.5" font-size="7.8" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 383.0 1143.5)">435 cm innv. stuebredde</text>
-<line x1="450.0" y1="1016.0" x2="450.0" y2="1094.0" stroke="#dc2626" stroke-width="1.5"/>
-<line x1="444.0" y1="1016.0" x2="456.0" y2="1016.0" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="273.0" y="928.0" width="286.0" height="431.0" fill="#fffbeb" stroke="none" stroke-width="0"/>
+<rect x="280.0" y="927.0" width="56.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="308.0" y="944.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V4a: 40</text>
+<rect x="340.0" y="927.0" width="120.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="400.0" y="937.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V4a: Lav BILLY 120</text>
+<text x="400.0" y="948.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">h=106 (u/vindu)</text>
+<rect x="464.0" y="927.0" width="80.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="504.0" y="937.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V4a: BILLY 80</text>
+<text x="504.0" y="948.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">28 dyp</text>
+<rect x="280.0" y="1333.0" width="56.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="308.0" y="1350.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V4b: 40</text>
+<rect x="340.0" y="1333.0" width="120.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="400.0" y="1343.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V4b: Lav BILLY 120</text>
+<text x="400.0" y="1354.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">h=106 (u/vindu)</text>
+<rect x="464.0" y="1333.0" width="80.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="504.0" y="1343.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V4b: BILLY 80</text>
+<text x="504.0" y="1354.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">28 dyp</text>
+<rect x="368.0" y="960.0" width="178.0" height="82.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.0" rx="3"/>
+<text x="457.0" y="997.0" font-size="8.0" font-weight="800" fill="#92400e" text-anchor="middle">Sofa: 2-seter 180×82</text>
+<text x="457.0" y="1008.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">(34 cm fra vegg)</text>
+<rect x="368.0" y="1094.0" width="180.0" height="100.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.0" rx="3"/>
+<text x="458.0" y="1147.0" font-size="8.0" font-weight="800" fill="#92400e" text-anchor="middle">Bord: Eksist. 180×100</text>
+<rect x="348.0" y="1246.0" width="210.0" height="84.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.0" rx="3"/>
+<text x="453.0" y="1284.0" font-size="8.0" font-weight="800" fill="#92400e" text-anchor="middle">Sofa: 3-seter 210×84</text>
+<text x="453.0" y="1295.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">(31 cm fra vegg)</text>
+<line x1="450.0" y1="1042.0" x2="450.0" y2="1094.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="444.0" y1="1042.0" x2="456.0" y2="1042.0" stroke="#dc2626" stroke-width="1.5"/>
 <line x1="444.0" y1="1094.0" x2="456.0" y2="1094.0" stroke="#dc2626" stroke-width="1.5"/>
-<text x="442.0" y="1055.0" font-size="7.8" font-weight="800" fill="#dc2626" text-anchor="middle" transform="rotate(-90 442.0 1055.0)">78 cm</text>
-<line x1="450.0" y1="1194.0" x2="450.0" y2="1266.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="442.0" y="1068.0" font-size="7.8" font-weight="800" fill="#dc2626" text-anchor="middle" transform="rotate(-90 442.0 1068.0)">52 cm</text>
+<line x1="450.0" y1="1194.0" x2="450.0" y2="1246.0" stroke="#dc2626" stroke-width="1.5"/>
 <line x1="444.0" y1="1194.0" x2="456.0" y2="1194.0" stroke="#dc2626" stroke-width="1.5"/>
-<line x1="444.0" y1="1266.0" x2="456.0" y2="1266.0" stroke="#dc2626" stroke-width="1.5"/>
-<text x="442.0" y="1230.0" font-size="7.8" font-weight="800" fill="#dc2626" text-anchor="middle" transform="rotate(-90 442.0 1230.0)">72 cm</text>
-<line x1="271.0" y1="1144.0" x2="378.0" y2="1144.0" stroke="#047857" stroke-width="1.5"/>
+<line x1="444.0" y1="1246.0" x2="456.0" y2="1246.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="442.0" y="1220.0" font-size="7.8" font-weight="800" fill="#dc2626" text-anchor="middle" transform="rotate(-90 442.0 1220.0)">52 cm</text>
+<line x1="271.0" y1="1144.0" x2="368.0" y2="1144.0" stroke="#047857" stroke-width="1.5"/>
 <line x1="271.0" y1="1138.0" x2="271.0" y2="1150.0" stroke="#047857" stroke-width="1.5"/>
-<line x1="378.0" y1="1138.0" x2="378.0" y2="1150.0" stroke="#047857" stroke-width="1.5"/>
-<text x="324.5" y="1139.0" font-size="7.8" font-weight="800" fill="#047857" text-anchor="middle">107 cm til dør</text>
+<line x1="368.0" y1="1138.0" x2="368.0" y2="1150.0" stroke="#047857" stroke-width="1.5"/>
+<text x="319.5" y="1139.0" font-size="7.8" font-weight="800" fill="#047857" text-anchor="middle">97 cm til dør</text>
 <rect x="724.0" y="828.0" width="76.0" height="200.0" fill="#d1fae5" stroke="#059669" stroke-width="2.0" rx="3"/>
 <text x="758.0" y="928.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 758.0 928.0)">V5: 2×PAX 100×58</text>
 <text x="768.0" y="928.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 768.0 928.0)">200 cm (+10 foring)</text>
@@ -670,22 +691,22 @@
 <text x="549" y="2445" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 80×28 / KALLAX 77×39</text>
 <text x="974" y="2445" font-size="13.5" font-weight="600" fill="#475569">38 cm luft</text>
 <rect x="56" y="2457" width="1808" height="36" fill="#f8fafc"/>
-<text x="72" y="2481" font-size="14.5" font-weight="800" fill="#7c3aed">V5/6</text>
-<text x="149" y="2481" font-size="14.5" font-weight="700" fill="#0f172a">Privat Hall</text>
-<text x="399" y="2481" font-size="14.5" font-weight="800" fill="#047857">210 + 100 cm</text>
-<text x="549" y="2481" font-size="14.5" font-weight="700" fill="#0369a1">2×PAX 100×58 + STÄLL 96×17</text>
-<text x="974" y="2481" font-size="13.5" font-weight="600" fill="#475569">Ø 1,50 m fri snu</text>
-<text x="72" y="2517" font-size="14.5" font-weight="800" fill="#7c3aed">V7</text>
-<text x="149" y="2517" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue — murvegg N</text>
-<text x="399" y="2517" font-size="14.5" font-weight="800" fill="#047857">117 cm</text>
-<text x="549" y="2517" font-size="14.5" font-weight="700" fill="#0369a1">HAVSTA vitrine 81×37 / BILLY 80</text>
-<text x="974" y="2517" font-size="13.5" font-weight="600" fill="#475569">100+ cm til bord</text>
+<text x="72" y="2481" font-size="14.5" font-weight="800" fill="#7c3aed">V4a/b</text>
+<text x="149" y="2481" font-size="14.5" font-weight="700" fill="#0f172a">Stue — bak trukket sofa N/S</text>
+<text x="399" y="2481" font-size="14.5" font-weight="800" fill="#047857">240 + 240 cm</text>
+<text x="549" y="2481" font-size="14.5" font-weight="700" fill="#0369a1">2× (40 + lav 120 u/vindu + 80) = 480 cm</text>
+<text x="974" y="2481" font-size="13.5" font-weight="600" fill="#475569">52 cm benplass til bord!</text>
+<text x="72" y="2517" font-size="14.5" font-weight="800" fill="#7c3aed">V5/6</text>
+<text x="149" y="2517" font-size="14.5" font-weight="700" fill="#0f172a">Privat Hall</text>
+<text x="399" y="2517" font-size="14.5" font-weight="800" fill="#047857">210 + 100 cm</text>
+<text x="549" y="2517" font-size="14.5" font-weight="700" fill="#0369a1">2×PAX 100×58 + STÄLL 96×17</text>
+<text x="974" y="2517" font-size="13.5" font-weight="600" fill="#475569">Ø 1,50 m fri snu</text>
 <rect x="56" y="2529" width="1808" height="36" fill="#f8fafc"/>
-<text x="72" y="2553" font-size="14.5" font-weight="800" fill="#7c3aed">V8</text>
-<text x="149" y="2553" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue — vestvegg</text>
-<text x="399" y="2553" font-size="14.5" font-weight="800" fill="#047857">98 + 105 cm</text>
-<text x="549" y="2553" font-size="14.5" font-weight="700" fill="#0369a1">2 × BILLY 80×28 (N &amp; S for vindu)</text>
-<text x="974" y="2553" font-size="13.5" font-weight="600" fill="#475569">Flukter m/ vindu</text>
+<text x="72" y="2553" font-size="14.5" font-weight="800" fill="#7c3aed">V7/8</text>
+<text x="149" y="2553" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue — mur + vestvegg</text>
+<text x="399" y="2553" font-size="14.5" font-weight="800" fill="#047857">117 + 203 cm</text>
+<text x="549" y="2553" font-size="14.5" font-weight="700" fill="#0369a1">HAVSTA 81×37 + 2×BILLY 80×28</text>
+<text x="974" y="2553" font-size="13.5" font-weight="600" fill="#475569">100+ cm til bord</text>
 <text x="72" y="2589" font-size="14.5" font-weight="800" fill="#7c3aed">V9</text>
 <text x="149" y="2589" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue — sørvegg</text>
 <text x="399" y="2589" font-size="14.5" font-weight="800" fill="#047857">148 cm</text>
