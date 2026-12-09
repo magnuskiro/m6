@@ -36,12 +36,12 @@ NORTH_D = 210.0      # Unified 2,10 m deep 1-story north overbygg (X=286..866 = 
 Z_FLOOR2 = 320.0
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
-T_NORTH = math.tan(math.radians(27.0))         # 27° underordnet saltak (nær hovedtak 32,7°, møne 4,42 m — 1,72 m under hovedgesims!)
+T_NORTH = math.tan(math.radians(32.7))         # 32,7° parallelt saltak (100 % likt hovedtak & vestgavl! møne 5,11 m — 0,99 m under hovedgesims!)
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN        # 888,0 cm
 Z_RIDGE_WING = Z_EAVES + (W_CW / 2.0) * T_MAIN # 740,6 cm (32,7° parallel gable!)
 X_STOP = W_CW / 2.0                            # 203,5 cm (exact 45° valley!)
-Z_NORTH_EAVES = 290.0
-Z_NORTH_RIDGE = Z_NORTH_EAVES + ((W_MAIN - PORCH_X1) / 2.0) * T_NORTH  # 437,8 cm (27° underordnet saltak!)
+Z_NORTH_EAVES = 320.0
+Z_NORTH_RIDGE = Z_NORTH_EAVES + ((W_MAIN - PORCH_X1) / 2.0) * T_NORTH  # 511,0 cm (32,7° parallelt saltak!)
 
 # Exact 4 100 % MIRROR-SYMMETRIC east windows — STANDARD M12×14 (120 × 140 cm, 230 cm overkant!): 140 | 120 | 190 | 120 | 26 | 120 | 190 | 120 | 140 = 1166 cm!
 EAST_WINS = [
@@ -78,7 +78,7 @@ def draw_west_konsolidering(d: ElevDraw):
            fill="#1e293b", stroke="#0f172a", sw=2)
     for ry in range(int(-Z_NORTH_RIDGE) + 22, int(-Z_NORTH_EAVES), 26):
         d.line(-NORTH_D - 26, ry, -2, ry, stroke="#334155", sw=0.9)
-    d.text(-NORTH_D / 2 - 15, -Z_NORTH_RIDGE - 18, "Nord-overbygg (27°)", size=10, weight="700", fill="#0369a1")
+    d.text(-NORTH_D / 2 - 15, -Z_NORTH_RIDGE - 18, "Nord-overbygg (32,7°)", size=10, weight="700", fill="#0369a1")
 
     # Main 11,66 m west wall (y = 0..1166)
     d.rect(0, -Z_EAVES, TOTAL_L, Z_EAVES, fill="#ffffff", stroke="#1e293b", sw=2.5)
@@ -415,7 +415,7 @@ def draw_north_konsolidering(d: ElevDraw):
     d.rect(px_l, -22, px_r - px_l, 22, fill="#94a3b8", stroke="#334155", sw=1.5)
     d.text((px_l + px_r) / 2, -278, "Portal 2,55 m (dør øst • glass vest)", size=8.4, weight="800", fill="#0369a1")
 
-    # Unified 100 % symmetric 27° subordinate saltak gable triangle (møne 4,42 m — 1,72 m under hovedgesims! 20 cm utstikk -> 76 cm fri til 1F Trapp!)
+    # Unified 100 % symmetric 27° subordinate saltak gable triangle (møne 5,11 m — 1,72 m under hovedgesims! 20 cm utstikk -> 76 cm fri til 1F Trapp!)
     ov_n = 20.0
     z_ov_n = -(Z_NORTH_EAVES - ov_n * T_NORTH)         # -279,8 cm (76 cm clear horizontally & 10 cm ABOVE 1F Trapp window!)
     d.poly([(0, -Z_NORTH_EAVES), (nx_mid, -Z_NORTH_RIDGE), (px_r, -Z_NORTH_EAVES)],
@@ -425,10 +425,12 @@ def draw_north_konsolidering(d: ElevDraw):
         hw = nx_mid * (1.0 - frac) - 10
         if hw > 16:
             d.line(nx_mid - hw, sy, nx_mid + hw, sy, stroke="#e2e8f0", sw=0.9)
+    # Sentrert 80×80 cm 4-ruts gavlvindu i det nye, høye 32,7° nord-overbygget (bryter gavlflaten & gir dagslys til kaldtloft/bod!)
+    d.kors_win(nx_mid - 40, -442, 80, 80, single=False)
     d.poly([(-ov_n, z_ov_n), (nx_mid, -Z_NORTH_RIDGE - 13), (px_r + ov_n, z_ov_n),
             (px_r + ov_n - 9, z_ov_n + 9), (nx_mid, -Z_NORTH_RIDGE + 4), (-ov_n + 9, z_ov_n + 9)],
            fill="#1e293b", stroke="#0f172a", sw=1.9)
-    d.text(nx_mid, -Z_NORTH_RIDGE - 24, "27° underordnet saltak (5,95 × 2,10 m • møne 4,42 m)", size=10.5, weight="700", fill="#ea580c")
+    d.text(nx_mid, -Z_NORTH_RIDGE - 24, "32,7° parallelt saltak (5,95 × 2,10 m • møne 5,11 m • likt hovedtak!)", size=10.5, weight="700", fill="#ea580c")
 
     d.rect(W_MAIN, -22, WEST_D, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
     d.text(W_MAIN + WEST_D / 2, -6, "Skiferplatting NV", size=9.5, weight="700", fill="#ffffff")
@@ -437,8 +439,8 @@ def draw_north_konsolidering(d: ElevDraw):
     d.dim_h(px_l, px_r, 70, "2,55 m (Portal+vogn)", color="#0369a1", bold=True)
     d.dim_h(px_r, W_MAIN, 70, "2,71 m (31 % fri)", color="#047857", bold=True)
     d.dim_h(W_MAIN, W_MAIN + WEST_D, 70, "3,00 m vest", color="#059669", bold=True)
-    d.text(583, -1055, "FASADE NORD — KONSOLIDERING (5,95×2,10 m nord-overbygg: 3,40 + 2,55 m • 27° saltak)", size=21.5, weight="800", fill="#0f172a")
-    d.text(583, -1024, "3,40 m bod/kjeller (+3 utetrinn øst) + 2,55 m portal (dør slår øst, glassfelt vest + barnevogn) • Møne 4,42 m • 81 cm fri vegg til trappevindu!", size=11.8, weight="600", fill="#ea580c")
+    d.text(583, -1055, "FASADE NORD — KONSOLIDERING (5,95×2,10 m nord-overbygg: 3,40 + 2,55 m • 32,7° saltak)", size=21.5, weight="800", fill="#0f172a")
+    d.text(583, -1024, "3,40 m bod/kjeller (+3 utetrinn øst) + 2,55 m portal (dør slår øst, glassfelt vest + barnevogn) • Møne 5,11 m • 81 cm fri vegg til trappevindu!", size=11.8, weight="600", fill="#ea580c")
 
 
 def main():
@@ -461,7 +463,7 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="122" fill="#0f172a"/>',
         f'<rect x="0" y="116" width="{W}" height="6" fill="#059669"/>',
         f'<text x="58" y="54" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — FASADETEGNINGER: KONSOLIDERING (ALLE 4 FASADER)")}</text>',
-        f'<text x="58" y="95" font-size="19" font-weight="500" fill="#cbd5e1">{esc("11,66 × 8,66 m hovedkropp • 5,95×2,10 m nord-overbygg (27°) • 4,77×3,00 m vest-fløy (14,3 m² Vest-veranda • symmetrisk vestfasade) • 4 østvinduer • 9,0 m² syd-veranda")}</text>',
+        f'<text x="58" y="95" font-size="19" font-weight="500" fill="#cbd5e1">{esc("11,66 × 8,66 m hovedkropp • 5,95×2,10 m nord-overbygg (32,7°) • 4,77×3,00 m vest-fløy (14,3 m² Vest-veranda • symmetrisk vestfasade) • 4 østvinduer • 9,0 m² syd-veranda")}</text>',
         f'<line x1="1580" y1="145" x2="1580" y2="{H - 95}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
         f'<line x1="48" y1="1085" x2="{W - 48}" y2="1085" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
     ]

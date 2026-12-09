@@ -21,7 +21,7 @@ Dette dokumentet er «single source of truth» for gjeldende låst utkast (**Kon
 - **Nord-overbygg (1 etasje, kaldt/ubebodd):** **`5,95 × 2,10 m`** (`67 %` av `8,66 m` hovedgavl, `X = 2,86..8,66 m`):
   - **Øst (`3,40 × 2,10 m`, `X = 5,26..8,66`):** Innebygd kjellernedgang (`Ø→V`) + Utebod/Sportsbod (`~3,0 m²`), sentrert `120×140` nordvindu, **sentrert `110/210` dør på østveggen** (én dør betjener både utebod og kjellernedgang via felles repos) + **flatt utvendig `1,30 × 1,30 m` repos** (100 % utadslående dør mot sør) + **3 utetrinn nordover** ned mot gårdsplassen med slankt rekkverk (`5,6 m` igjen til ny østgrense).
   - **Vest (`2,55 × 2,10 m`, `X = 2,86..5,26`):** Overbygd inngangsportal med **`100 cm` ytterdør hengslet på østsiden (slår utover mot øst)** (`X = 3,66..4,66`), **`36 cm` glassfelt mot vest** (`X = 3,30..3,66`), **barnevognplass rett foran glassfeltet** (`X = 3,04..3,64`) og `Ø 1,50 m` snusirkel.
-  - **Tak:** Symmetrisk **`27°` underordnet saltak** (gesims `2,90 m`, møne **`4,42 m`** — `1,72 m` under hovedgesims, `20 cm` utstikk øst/vest, `30 cm` nord). Gir **`96 cm` fri vegg** (`76 cm` fri av takkant) til uendret 1. etg trappevindu.
+  - **Tak:** Symmetrisk **`32,7°` parallelt saltak** (gesims `3,20 m` (flukter 2. etg), møne **`5,11 m`** — `0,99 m` under hovedgesims + sentrert `80×80` gavlvindu, `20 cm` utstikk øst/vest, `30 cm` nord). Gir **`96 cm` fri vegg** (`76 cm` fri av takkant) til uendret 1. etg trappevindu.
 
 ---
 

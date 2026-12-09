@@ -49,9 +49,9 @@ PX1_REPO = 271.0                                   # Portal west edge & column (
 PX1, PX2 = 271.0, 526.0                            # Full 5,80 m symmetric gable west edge (286) | Divider wall (526)
 NM_X = (PX1 + W_MAIN) / 2.0                        # 568,5 (exact center of 5,80 m symmetric gable!)
 PY_N = L_MAIN + 210.0                              # 1376,0 (2,10 m north of main house!)
-T_NORTH = math.tan(math.radians(27.0))             # 27° subordinate gable roof (harmonizes w/ 32,7° main roof!)
-NZ_EAVES = 290.0
-NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_NORTH  # 437,8 cm (1,72 m below main eaves!)
+T_NORTH = math.tan(math.radians(32.7))             # 32,7° parallel gable roof (100 % matches main roof & west cross-gable!)
+NZ_EAVES = 320.0                                   # Flushes 100 % with 2. etg floor deck Z=320 cm!
+NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_NORTH  # 511,0 cm (0,99 m below main eaves!)
 N_OV = 30.0                                        # 30 cm north gable overhang
 N_OV_S = 20.0                                      # 20 cm symmetric east/west eaves overhang (76 cm clear of 1F Trapp window!)
 NZ_OV = NZ_EAVES - N_OV_S * T_NORTH                # 279,8 cm (symmetric east & west eaves overhang!)
@@ -418,6 +418,8 @@ def add_main_house_shell(sc: Scene3D, view: str):
             hw = ((W_MAIN - PX1) / 2.0) * (1.0 - frac) - 6
             if hw > 14:
                 sc.add_line((NM_X - hw, PY_N + 0.5, sz), (NM_X + hw, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=7, depth_bias=-2.0, opacity=0.65)
+        # Sentrert 80×80 cm 4-ruts gavlvindu i 32,7° nord-overbygg-gavlen (Z=362..442)
+        add_kors_north(sc, PY_N, NM_X - 40, NM_X + 40, 362, 442, single=False, layer=7.5)
         sc.add_poly(near_ann, "#1e293b", stroke="#0f172a", sw=1.8, layer=8)
         sc.add_line((NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), stroke="#475569", sw=1.8, layer=8, depth_bias=-6.0)
     elif view == "so":
@@ -637,7 +639,7 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — 5,95×2,10 m nord-overbygg (27°) + 160 cm verandadør vest (4 like) + 32,7° Vestgavl",
+            "title": "NORDVEST (NV) — 5,95×2,10 m nord-overbygg (32,7°) + 160 cm verandadør vest (4 like) + 32,7° Vestgavl",
         },
         "no": {
             "pos": (3240.0, 3420.0, 940.0),

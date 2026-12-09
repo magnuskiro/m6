@@ -608,7 +608,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # 4) Unified 27° subordinate symmetric saltak over 1-etg nord-overbygg (5,95 × 2,10 m = 68,7 % av 8,66 m, møne X=568,5 / Z=4,42 m, 20 cm utstikk!)
     pb.rect(px1 - 20, py1 - 30, (866 + 20) - (px1 - 20), -py1 + 30, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
     pb.line(568.5, py1 - 30, 568.5, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
-    pb.text(568.5, py1 - 40, "27° underordnet saltak (5,95 × 2,10 m • møne 4,42 m)", size=9.2, weight="800", fill="#0369a1")
+    pb.text(568.5, py1 - 40, "32,7° parallelt saltak (5,95 × 2,10 m • møne 5,11 m)", size=9.2, weight="800", fill="#0369a1")
 
     # =========================================================================
     # 9. ROOM LABELS
@@ -854,7 +854,7 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.rect(271, -210, 866 - 271, 210, fill="#f1f5f9", stroke="#94a3b8", sw=1.4, dash="6,4", opacity=0.55)
     pb.rect(271 - 20, -240, (866 + 20) - (271 - 20), 240, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
     pb.line(568.5, -240, 568.5, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.82)
-    pb.text(568.5, -162, "27° underordnet saltak (5,95 × 2,10 m)", size=10.2, weight="800", fill="#0369a1")
+    pb.text(568.5, -162, "32,7° parallelt saltak (5,95 × 2,10 m • møne 5,11 m)", size=10.2, weight="800", fill="#0369a1")
     pb.text(568.5, -145, "(2,55 m portal + 3,40 m bod/kjeller)", size=9.0, weight="600", fill="#475569")
     pb.text(786, tl + ov + 20, "Blå stiplet = tak 32,7° inkl. 0,60 m utstikk", size=9.8, weight="800", fill="#0369a1")
 
