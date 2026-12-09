@@ -14,14 +14,14 @@ Dette dokumentet er «single source of truth» for gjeldende låst utkast (**Kon
 - **Høyder (fra opprinnelig snitt A/B):**
   - 1. etg gulv: `C+26,8` (`Z = 0,40 m` over terreng)
   - 2. etg gulv: `C+29,6` (`Z = 3,20 m`, innvendig takhøyde 1. etg `2,40–2,50 m`)
-  - Loftsgulv: `C+32,3` (`Z = 5,90 m`, innvendig takhøyde 2. etg `2,40 m`)
+  - Loftsgulv: `C+32,3` (`Z = 5,90 m`, innvendig takhøyde 2. etg `2,55 m`)
   - Gesims hovedtak: `Z = 6,10 m` · Hovedmøne (`32,7°`): `Z = 8,88 m` (innvendig loftsmøne `2,38 m`)
 - **Vest-fløy (1. etg Stue + 2. etg overbygd Vest-veranda):** `4,77 × 3,00 m` (`Y = 4,15..8,22 m` — gjenbruker begge eksisterende 1946-grunnmurer). `32,7°` tverrgavl (`møne 7,63 m`, `+33 cm` klar av eksisterende pipe).
 - **Syd-veranda 2. etg:** Sentrert `9,0 m²` (`3,90 × 2,30 m`, 2 søyler, hvitt spilerekkverk) over `4,00 m` skiferterrasse sør.
-- **Nord-overbygg (1 etasje, kaldt/ubebodd):** **`5,80 × 2,10 m`** (`67 %` av `8,66 m` hovedgavl, `X = 2,86..8,66 m`):
+- **Nord-overbygg (1 etasje, kaldt/ubebodd):** **`5,95 × 2,10 m`** (`67 %` av `8,66 m` hovedgavl, `X = 2,86..8,66 m`):
   - **Øst (`3,40 × 2,10 m`, `X = 5,26..8,66`):** Innebygd kjellernedgang (`Ø→V`) + Utebod/Sportsbod (`~3,0 m²`), sentrert `120×140` nordvindu, **sentrert `110/210` dør på østveggen** (én dør betjener både utebod og kjellernedgang via felles repos) + **flatt utvendig `1,30 × 1,30 m` repos** (100 % utadslående dør mot sør) + **3 utetrinn nordover** ned mot gårdsplassen med slankt rekkverk (`5,6 m` igjen til ny østgrense).
-  - **Vest (`2,40 × 2,10 m`, `X = 2,86..5,26`):** Overbygd inngangsportal med **`100 cm` ytterdør hengslet på østsiden (slår utover mot øst)** (`X = 3,66..4,66`), **`36 cm` glassfelt mot vest** (`X = 3,30..3,66`), **barnevognplass rett foran glassfeltet** (`X = 3,04..3,64`) og `Ø 1,50 m` snusirkel.
-  - **Tak:** Symmetrisk **`27°` underordnet saltak** (gesims `2,90 m`, møne **`4,38 m`** — `1,72 m` under hovedgesims, `20 cm` utstikk øst/vest, `30 cm` nord). Gir **`96 cm` fri vegg** (`76 cm` fri av takkant) til uendret 1. etg trappevindu.
+  - **Vest (`2,55 × 2,10 m`, `X = 2,86..5,26`):** Overbygd inngangsportal med **`100 cm` ytterdør hengslet på østsiden (slår utover mot øst)** (`X = 3,66..4,66`), **`36 cm` glassfelt mot vest** (`X = 3,30..3,66`), **barnevognplass rett foran glassfeltet** (`X = 3,04..3,64`) og `Ø 1,50 m` snusirkel.
+  - **Tak:** Symmetrisk **`27°` underordnet saltak** (gesims `2,90 m`, møne **`4,42 m`** — `1,72 m` under hovedgesims, `20 cm` utstikk øst/vest, `30 cm` nord). Gir **`96 cm` fri vegg** (`76 cm` fri av takkant) til uendret 1. etg trappevindu.
 
 ---
 
@@ -44,7 +44,7 @@ Kun **3 vindusmål** (**27 vinduer totalt**) + **4 helt like doble verandadører
 - **Bad 1. etg (`9,1 m²`):** **Utadslående `M10` dør** (mot NV inn i `121 cm` gang), **badekar (`168×74`) snudd N–S langs østveggen**, vegghengt **WC `40 cm` fra vestvegg** (`98 cm` fri sideplass om V/T fjernes i alderdom) + **Vask/Tørk (`60×60`)** på nordvegg, **Servant `1,0 m` + speil** og **høyskap (`44×48`)** på fast sørvegg, **dusjnisje `90×120` m/ innfellbare glassdører** i NV + `Ø 1,50 m`.
 - **Sov / Kontor (`13,0 m²`):** Inntrukket dør på eksist. `Y = 4,35`, `180×200` seng + 2 nattbord + `2,7 m` garderobe + skrivepult.
 - **Walk-in Garderobe (`3,7 m²`, fliser m/ varme)** + **Privat Hall (`8,5 m²`)** + **`122 cm` skofri sone Sov/Bad**.
-- **Stue (`~28,9 m²`, `4,35 m` innv.):** `5,4 × 3,6 m` fri sone (`3+2+2`), rett TV-vegg `Y = 4,35`, Verandadør NV → skiferplatting.
+- **Firkantet Stue (`~27,5 m²`, `4,35 m` innv.):** `5,4 × 3,6 m` fri sone (`3+2+2`), rett TV-vegg `Y = 4,35`, Verandadør NV → skiferplatting.
 - **Spisestue (`~14,0 m²`):** 8-seters bord (`210×96`), lav **skjenk (`1,9 m`)** under vestvindu, **vitrineskap (`1,0 m`)** på NV murvegg, **vitrineskap (`1,1 m`)** på sørvegg.
 - **Herskapelig Kjøkken (`~16,8 m²`):** `4,02 m` nordvegg (90 cm komfyr + gruvehette, vitrineskap), Belfast-vask sentrert foran østvindu #4, **kjøkkenøy `1,60 × 1,08 m`** m/ 3 barstoler (`116 cm` foran komfyr + `126 cm` mot østbenk).
 

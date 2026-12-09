@@ -44,10 +44,10 @@ Z_RIDGE_WING = Z_EAVES + 238.5 * T_MAIN            # 763,1 cm (4,77 m bred tverr
 X_VALLEY_TOP = 238.5                               # Exact 45° valley meeting main slope (+33 cm clear chimney!)
 Z_OV = Z_EAVES - OV * T_MAIN                       # 571,5 cm
 
-# Unified 1-story north overbygg (5,80 × 2,10 m = 67 % av 8,66 m: 2,40 m portal + 3,40 m bod/kjeller + 3 ext. steps east — 27° subordinate symmetric gable!)
-PX1_REPO = 286.0                                   # Portal west edge & column (X=286 -> 96 cm free wall to 1F Trapp window!)
-PX1, PX2 = 286.0, 526.0                            # Full 5,80 m symmetric gable west edge (286) | Divider wall (526)
-NM_X = (PX1 + W_MAIN) / 2.0                        # 576,0 (exact center of 5,80 m symmetric gable!)
+# Unified 1-story north overbygg (5,95 × 2,10 m = 67 % av 8,66 m: 2,40 m portal + 3,40 m bod/kjeller + 3 ext. steps east — 27° subordinate symmetric gable!)
+PX1_REPO = 271.0                                   # Portal west edge & column (X=286 -> 96 cm free wall to 1F Trapp window!)
+PX1, PX2 = 271.0, 526.0                            # Full 5,80 m symmetric gable west edge (286) | Divider wall (526)
+NM_X = (PX1 + W_MAIN) / 2.0                        # 568,5 (exact center of 5,80 m symmetric gable!)
 PY_N = L_MAIN + 210.0                              # 1376,0 (2,10 m north of main house!)
 T_NORTH = math.tan(math.radians(27.0))             # 27° subordinate gable roof (harmonizes w/ 32,7° main roof!)
 NZ_EAVES = 290.0
@@ -637,7 +637,7 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — 5,80×2,10 m nord-overbygg (27°) + 160 cm verandadør vest (4 like) + 32,7° Vestgavl",
+            "title": "NORDVEST (NV) — 5,95×2,10 m nord-overbygg (27°) + 160 cm verandadør vest (4 like) + 32,7° Vestgavl",
         },
         "no": {
             "pos": (3240.0, 3420.0, 940.0),
