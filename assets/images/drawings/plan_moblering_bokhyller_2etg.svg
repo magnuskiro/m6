@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 2690" width="1920" height="2690" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
-<rect width="1920" height="2690" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 2760" width="1920" height="2760" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+<rect width="1920" height="2760" fill="#faf9f6"/>
 <rect x="0" y="0" width="1920" height="132" fill="#0f172a"/>
 <rect x="0" y="126" width="1920" height="6" fill="#7c3aed"/>
 <text x="54" y="56" font-size="31" font-weight="800" fill="#ffffff">M6 (#50) — 2. ETASJE (ALT B): MØBLERING, BOKHYLLER &amp; ÅPNE VEGGER (IKEA-MÅL)</text>
@@ -516,6 +516,18 @@
 <rect x="845.0" y="582.0" width="120.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
 <text x="905.0" y="592.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">O13: BILLY 120×28</text>
 <text x="905.0" y="603.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">nordvegg 185 cm</text>
+<rect x="1098.0" y="948.0" width="158.0" height="48.0" fill="#d1fae5" stroke="#059669" stroke-width="2.0" rx="3"/>
+<text x="1177.0" y="968.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle">B3a: TÄNNFORSEN 160</text>
+<text x="1177.0" y="979.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">2×80 + 2×FAXÄLVEN</text>
+<rect x="1108.0" y="1094.0" width="172.0" height="38.0" fill="#d1fae5" stroke="#059669" stroke-width="2.0" rx="3"/>
+<text x="1194.0" y="1109.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle">B3b: PAX 150×35 / 2×80</text>
+<text x="1194.0" y="1120.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">linskap (175 cm)</text>
+<rect x="708.0" y="826.0" width="86.0" height="48.0" fill="#d1fae5" stroke="#059669" stroke-width="2.0" rx="3"/>
+<text x="751.0" y="846.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle">B4a: METOD 80</text>
+<text x="751.0" y="857.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">høyskap</text>
+<rect x="578.0" y="944.0" width="178.0" height="42.0" fill="#d1fae5" stroke="#059669" stroke-width="2.0" rx="3"/>
+<text x="667.0" y="961.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle">B4b: 2×METOD 80</text>
+<text x="667.0" y="972.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">EKBACKEN 180</text>
 <rect x="1086.0" y="1500.0" width="58.0" height="200.0" fill="#d1fae5" stroke="#059669" stroke-width="2.0" rx="3"/>
 <text x="1111.0" y="1600.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 1111.0 1600.0)">O11a: 2×PAX 100</text>
 <text x="1121.0" y="1600.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1121.0 1600.0)">200×58 (210)</text>
@@ -525,57 +537,63 @@
 <rect x="1314.0" y="1402.0" width="80.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
 <text x="1354.0" y="1412.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">O11c: BILLY 80</text>
 <text x="1354.0" y="1423.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">28 dyp</text>
-<rect x="54" y="2280" width="1812" height="382" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
-<rect x="54" y="2280" width="1812" height="42" fill="#0f172a" rx="10"/>
-<rect x="54" y="2308" width="1812" height="14" fill="#0f172a"/>
-<text x="72" y="2307" font-size="17" font-weight="800" fill="#ffffff">2. ETASJE — OVERSIKT ÅPNE VEGGER &amp; STANDARD IKEA-MODULER</text>
-<text x="72" y="2348" font-size="14.5" font-weight="800" fill="#7c3aed">O1/O2</text>
-<text x="149" y="2348" font-size="14.5" font-weight="700" fill="#0f172a">Vest-fløy 2.etg — øst</text>
-<text x="399" y="2348" font-size="14.5" font-weight="800" fill="#047857">137 + 137 cm</text>
-<text x="549" y="2348" font-size="14.5" font-weight="700" fill="#0369a1">2 × BILLY 120×28 (80+40 på hver side)</text>
-<text x="974" y="2348" font-size="13.5" font-weight="600" fill="#475569">249 cm fri dybde</text>
-<rect x="56" y="2360" width="1808" height="36" fill="#f8fafc"/>
-<text x="72" y="2384" font-size="14.5" font-weight="800" fill="#7c3aed">O4</text>
-<text x="149" y="2384" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue 2.etg — nord</text>
-<text x="399" y="2384" font-size="14.5" font-weight="800" fill="#047857">286 cm</text>
-<text x="549" y="2384" font-size="14.5" font-weight="700" fill="#0369a1">3×BILLY 80 (240×28) el. BESTÅ 240×40</text>
-<text x="974" y="2384" font-size="13.5" font-weight="600" fill="#475569">106 cm til bord</text>
-<text x="72" y="2420" font-size="14.5" font-weight="800" fill="#7c3aed">O5a/b</text>
-<text x="149" y="2420" font-size="14.5" font-weight="700" fill="#0f172a">Romdeler ved pipe (N &amp; S)</text>
-<text x="399" y="2420" font-size="14.5" font-weight="800" fill="#047857">114 N + 180 S</text>
-<text x="549" y="2420" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 80×28 (N) + BESTÅ TV 180×40 (S)</text>
-<text x="974" y="2420" font-size="13.5" font-weight="600" fill="#475569">Klar av pipe &amp; O6a</text>
-<rect x="56" y="2432" width="1808" height="36" fill="#f8fafc"/>
-<text x="72" y="2456" font-size="14.5" font-weight="800" fill="#7c3aed">O6a–c</text>
-<text x="149" y="2456" font-size="14.5" font-weight="700" fill="#0f172a">TV-stue — hel vestvegg</text>
-<text x="399" y="2456" font-size="14.5" font-weight="800" fill="#047857">360 cm</text>
-<text x="549" y="2456" font-size="14.5" font-weight="700" fill="#0369a1">2×80 + lav 120 u/vindu + 80 (360×28)</text>
-<text x="974" y="2456" font-size="13.5" font-weight="600" fill="#475569">42 cm bak trukket sofa</text>
-<text x="72" y="2492" font-size="14.5" font-weight="800" fill="#7c3aed">O6d</text>
-<text x="149" y="2492" font-size="14.5" font-weight="700" fill="#0f172a">TV-stue — sørvegg Ø</text>
-<text x="399" y="2492" font-size="14.5" font-weight="800" fill="#047857">148 cm</text>
-<text x="549" y="2492" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 120×28 (80+40 bak sofa)</text>
-<text x="974" y="2492" font-size="13.5" font-weight="600" fill="#475569">42 cm bak trukket sofa</text>
-<rect x="56" y="2504" width="1808" height="36" fill="#f8fafc"/>
-<text x="72" y="2528" font-size="14.5" font-weight="800" fill="#7c3aed">O7a/b</text>
-<text x="149" y="2528" font-size="14.5" font-weight="700" fill="#0f172a">Vegg mot Sov 2 &amp; Sov 3</text>
-<text x="399" y="2528" font-size="14.5" font-weight="800" fill="#047857">156 + 216 cm</text>
-<text x="549" y="2528" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 120 (Sov 2) + 2×BILLY 80 (Sov 3)</text>
-<text x="974" y="2528" font-size="13.5" font-weight="600" fill="#475569">161 cm fri passasje!</text>
-<text x="72" y="2564" font-size="14.5" font-weight="800" fill="#7c3aed">O8/O9</text>
-<text x="149" y="2564" font-size="14.5" font-weight="700" fill="#0f172a">Hovedsoverom (13,0 m²)</text>
-<text x="399" y="2564" font-size="14.5" font-weight="800" fill="#047857">254 + 368 cm</text>
-<text x="549" y="2564" font-size="14.5" font-weight="700" fill="#0369a1">PAX 250×58 + MALM 160×48 + BILLY 80</text>
-<text x="974" y="2564" font-size="13.5" font-weight="600" fill="#475569">90 cm til seng</text>
-<rect x="56" y="2576" width="1808" height="36" fill="#f8fafc"/>
-<text x="72" y="2600" font-size="14.5" font-weight="800" fill="#7c3aed">O10/11</text>
-<text x="149" y="2600" font-size="14.5" font-weight="700" fill="#0f172a">Sov 2 &amp; Sov 3 (9,8 m² × 2)</text>
-<text x="399" y="2600" font-size="14.5" font-weight="800" fill="#047857">353 + 721 cm</text>
-<text x="549" y="2600" font-size="14.5" font-weight="700" fill="#0369a1">PAX 125/200 + MICKE/ALEX + 2×BILLY 80</text>
-<text x="974" y="2600" font-size="13.5" font-weight="600" fill="#475569">Klar av dør/vindu</text>
-<text x="72" y="2636" font-size="14.5" font-weight="800" fill="#7c3aed">O12/13</text>
-<text x="149" y="2636" font-size="14.5" font-weight="700" fill="#0f172a">Hall / Repos 2.etg (4,4 m²)</text>
-<text x="399" y="2636" font-size="14.5" font-weight="800" fill="#047857">231 Ø + 185 N</text>
-<text x="549" y="2636" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 200×28 (Ø) + BILLY 120×28 (N)</text>
-<text x="974" y="2636" font-size="13.5" font-weight="600" fill="#475569">130 cm til loftstrapp!</text>
+<rect x="54" y="2305" width="1812" height="418" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
+<rect x="54" y="2305" width="1812" height="42" fill="#0f172a" rx="10"/>
+<rect x="54" y="2333" width="1812" height="14" fill="#0f172a"/>
+<text x="72" y="2332" font-size="17" font-weight="800" fill="#ffffff">2. ETASJE — OVERSIKT ÅPNE VEGGER &amp; STANDARD IKEA-MODULER</text>
+<text x="72" y="2373" font-size="14.5" font-weight="800" fill="#7c3aed">O1/O2</text>
+<text x="149" y="2373" font-size="14.5" font-weight="700" fill="#0f172a">Vest-fløy 2.etg — øst</text>
+<text x="399" y="2373" font-size="14.5" font-weight="800" fill="#047857">137 + 137 cm</text>
+<text x="549" y="2373" font-size="14.5" font-weight="700" fill="#0369a1">2 × BILLY 120×28 (80+40 på hver side)</text>
+<text x="974" y="2373" font-size="13.5" font-weight="600" fill="#475569">249 cm fri dybde</text>
+<rect x="56" y="2385" width="1808" height="36" fill="#f8fafc"/>
+<text x="72" y="2409" font-size="14.5" font-weight="800" fill="#7c3aed">O4</text>
+<text x="149" y="2409" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue 2.etg — nord</text>
+<text x="399" y="2409" font-size="14.5" font-weight="800" fill="#047857">286 cm</text>
+<text x="549" y="2409" font-size="14.5" font-weight="700" fill="#0369a1">3×BILLY 80 (240×28) el. BESTÅ 240×40</text>
+<text x="974" y="2409" font-size="13.5" font-weight="600" fill="#475569">106 cm til bord</text>
+<text x="72" y="2445" font-size="14.5" font-weight="800" fill="#7c3aed">O5a/b</text>
+<text x="149" y="2445" font-size="14.5" font-weight="700" fill="#0f172a">Romdeler ved pipe (N &amp; S)</text>
+<text x="399" y="2445" font-size="14.5" font-weight="800" fill="#047857">114 N + 180 S</text>
+<text x="549" y="2445" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 80×28 (N) + BESTÅ TV 180×40 (S)</text>
+<text x="974" y="2445" font-size="13.5" font-weight="600" fill="#475569">Klar av pipe &amp; O6a</text>
+<rect x="56" y="2457" width="1808" height="36" fill="#f8fafc"/>
+<text x="72" y="2481" font-size="14.5" font-weight="800" fill="#7c3aed">O6a–c</text>
+<text x="149" y="2481" font-size="14.5" font-weight="700" fill="#0f172a">TV-stue — hel vestvegg</text>
+<text x="399" y="2481" font-size="14.5" font-weight="800" fill="#047857">360 cm</text>
+<text x="549" y="2481" font-size="14.5" font-weight="700" fill="#0369a1">2×80 + lav 120 u/vindu + 80 (360×28)</text>
+<text x="974" y="2481" font-size="13.5" font-weight="600" fill="#475569">42 cm bak trukket sofa</text>
+<text x="72" y="2517" font-size="14.5" font-weight="800" fill="#7c3aed">O6d</text>
+<text x="149" y="2517" font-size="14.5" font-weight="700" fill="#0f172a">TV-stue — sørvegg Ø</text>
+<text x="399" y="2517" font-size="14.5" font-weight="800" fill="#047857">148 cm</text>
+<text x="549" y="2517" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 120×28 (80+40 bak sofa)</text>
+<text x="974" y="2517" font-size="13.5" font-weight="600" fill="#475569">42 cm bak trukket sofa</text>
+<rect x="56" y="2529" width="1808" height="36" fill="#f8fafc"/>
+<text x="72" y="2553" font-size="14.5" font-weight="800" fill="#7c3aed">O7a/b</text>
+<text x="149" y="2553" font-size="14.5" font-weight="700" fill="#0f172a">Vegg mot Sov 2 &amp; Sov 3</text>
+<text x="399" y="2553" font-size="14.5" font-weight="800" fill="#047857">156 + 216 cm</text>
+<text x="549" y="2553" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 120 (Sov 2) + 2×BILLY 80 (Sov 3)</text>
+<text x="974" y="2553" font-size="13.5" font-weight="600" fill="#475569">161 cm fri passasje!</text>
+<text x="72" y="2589" font-size="14.5" font-weight="800" fill="#7c3aed">O8/O9</text>
+<text x="149" y="2589" font-size="14.5" font-weight="700" fill="#0f172a">Hovedsoverom (13,0 m²)</text>
+<text x="399" y="2589" font-size="14.5" font-weight="800" fill="#047857">254 + 368 cm</text>
+<text x="549" y="2589" font-size="14.5" font-weight="700" fill="#0369a1">PAX 250×58 + MALM 160×48 + BILLY 80</text>
+<text x="974" y="2589" font-size="13.5" font-weight="600" fill="#475569">90 cm til seng</text>
+<rect x="56" y="2601" width="1808" height="36" fill="#f8fafc"/>
+<text x="72" y="2625" font-size="14.5" font-weight="800" fill="#7c3aed">O10/11</text>
+<text x="149" y="2625" font-size="14.5" font-weight="700" fill="#0f172a">Sov 2 &amp; Sov 3 (9,8 m² × 2)</text>
+<text x="399" y="2625" font-size="14.5" font-weight="800" fill="#047857">353 + 721 cm</text>
+<text x="549" y="2625" font-size="14.5" font-weight="700" fill="#0369a1">PAX 125/200 + MICKE/ALEX + 2×BILLY 80</text>
+<text x="974" y="2625" font-size="13.5" font-weight="600" fill="#475569">Klar av dør/vindu</text>
+<text x="72" y="2661" font-size="14.5" font-weight="800" fill="#7c3aed">O12/13</text>
+<text x="149" y="2661" font-size="14.5" font-weight="700" fill="#0f172a">Hall / Repos 2.etg (4,4 m²)</text>
+<text x="399" y="2661" font-size="14.5" font-weight="800" fill="#047857">231 Ø + 185 N</text>
+<text x="549" y="2661" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 200×28 (Ø) + BILLY 120×28 (N)</text>
+<text x="974" y="2661" font-size="13.5" font-weight="600" fill="#475569">130 cm til loftstrapp!</text>
+<rect x="56" y="2673" width="1808" height="36" fill="#f8fafc"/>
+<text x="72" y="2697" font-size="14.5" font-weight="800" fill="#7c3aed">B3/B4</text>
+<text x="149" y="2697" font-size="14.5" font-weight="700" fill="#0f172a">Bad 2.etg + Bod/Vask</text>
+<text x="399" y="2697" font-size="14.5" font-weight="800" fill="#047857">156+175 / 178</text>
+<text x="549" y="2697" font-size="14.5" font-weight="700" fill="#0369a1">TÄNNFORSEN 160 + PAX 150×35 + METOD</text>
+<text x="974" y="2697" font-size="13.5" font-weight="600" fill="#475569">2×FAXÄLVEN + EKBACKEN</text>
 </svg>

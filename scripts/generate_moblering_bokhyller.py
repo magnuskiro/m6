@@ -138,6 +138,16 @@ def draw_floor1_moblering(pb: PlanBuilder):
     draw_module(pb, 616, 368, 136, 50, "besta", "V11", "ALEX 140×50", "nisje 235 cm")
     draw_module(pb, 760, 368, 80, 28, "billy", "V11b", "BILLY 80", "28 dyp")
 
+    # K1–K3: KJØKKEN 1. ETG (IKEA METOD / BODBYN + HAVSEN)
+    draw_module(pb, 444, 738, 394, 52, "besta", "K1", "METOD/BODBYN 390 cm", "60 kjøl+60 ovn+90 komf+60 skaf+60 frys+60 kaffe")
+    draw_module(pb, 784, 802, 56, 332, "besta", "K2", "METOD 280 + HAVSEN 82", "vask + 60 oppv + 80 skuff", vertical=True)
+    draw_module(pb, 550, 912, 104, 156, "besta", "K3", "2×METOD 80", "3×INGOLF", vertical=True)
+
+    # B1–B2: BAD 1. ETG & WC (IKEA TÄNNFORSEN / FAXÄLVEN / NYSJÖN)
+    draw_module(pb, 698, 309, 98, 48, "pax", "B1a", "TÄNNFORSEN", "100×48 + FAXÄLVEN")
+    draw_module(pb, 798, 309, 44, 48, "pax", "B1b", "40×35", "høy")
+    draw_module(pb, 544, 96, 50, 32, "pax", "B2", "NYSJÖN", "40×27")
+
 
 # =============================================================================
 # 2. ETASJE — MØBLERING & BOKHYLLE-OVERSIKT (ALT B INNEBYGD VEST-FLØY)
@@ -216,10 +226,16 @@ def draw_floor2_moblering(pb: PlanBuilder):
 
     # O12 & O13: Hall / Repos 2.etg (4,4 m²):
     #   - Østvegg mot Hovedsov (X=463, Y=21..252 = 231 cm helt fri vegg!): 2×BILLY 80 + 40 = 200×28 cm (130 cm fri til loftstrapp!)
-    #   - Nordvegg øst for nordvindu (Y=21, X=250..435 = 185 cm): BILLY 80×28 / STÄLL skoskap (holder 87+ cm fri repos!)
+    #   - Nordvegg øst for nordvindu (Y=21, X=250..435 = 185 cm): BILLY 120×28 / STÄLL skoskap
     draw_module(pb, 435, 36, 28, 200, "billy", "O12", "2×80+40 BILLY", "200×28 (231)", vertical=True)
     draw_clearance_h(pb, 305, 435, 190, "130 cm til trapp", color="#047857")
     draw_module(pb, 295, 22, 120, 28, "billy", "O13", "BILLY 120×28", "nordvegg 185 cm")
+
+    # B3–B4: BAD 2. ETG & BOD/VASK (IKEA TÄNNFORSEN / PAX 150×35 / METOD)
+    draw_module(pb, 548, 388, 158, 48, "pax", "B3a", "TÄNNFORSEN 160", "2×80 + 2×FAXÄLVEN")
+    draw_module(pb, 558, 534, 172, 38, "pax", "B3b", "PAX 150×35 / 2×80", "linskap (175 cm)")
+    draw_module(pb, 158, 266, 86, 48, "pax", "B4a", "METOD 80", "høyskap")
+    draw_module(pb, 28, 384, 178, 42, "pax", "B4b", "2×METOD 80", "EKBACKEN 180")
 
     # O11: Soverom 3 (9,8 m²): Vestvegg 210 cm -> 2×PAX 100 = 200×58 + Nordvegg 311 cm -> ALEX 160×50 + BILLY 80
     draw_module(pb, 536, 940, 58, 200, "pax", "O11a", "2×PAX 100", "200×58 (210)", vertical=True)
@@ -239,6 +255,8 @@ ROWS_1F = [
     ("V7/8", "Spisestue — pipe/mur + vest", "88 + 117 + 203", "Metall 80 (pipe) + HAVSTA 81 + 2×BILLY 80", "NB: brannkrav teglpipe"),
     ("V9/12", "Sørvegg V & Ø for dør", "148 + 148 cm", "BESTÅ 120×40 (V) + BILLY 120×28 (Kjøkken Ø)", "Skyv øy 25 cm N -> 82 cm"),
     ("V10/11", "Sov / Kontor 1.etg", "276 + 235 cm", "PAX 250×58 + ALEX 140 + BILLY 80", "Full kontor-nisje"),
+    ("K1–K3", "Kjøkken 1.etg (16,8 m²)", "402 + 288 cm", "METOD/BODBYN + HAVSEN 82 + 2×80 øy", "3×INGOLF barkrakker"),
+    ("B1/B2", "Bad 1.etg (9,1) + WC", "144 + 48 cm", "TÄNNFORSEN 100 + 40 høy + NYSJÖN WC", "FAXÄLVEN 100 speil"),
 ]
 
 ROWS_2F = [
@@ -251,6 +269,7 @@ ROWS_2F = [
     ("O8/O9", "Hovedsoverom (13,0 m²)", "254 + 368 cm", "PAX 250×58 + MALM 160×48 + BILLY 80", "90 cm til seng"),
     ("O10/11", "Sov 2 & Sov 3 (9,8 m² × 2)", "353 + 721 cm", "PAX 125/200 + MICKE/ALEX + 2×BILLY 80", "Klar av dør/vindu"),
     ("O12/13", "Hall / Repos 2.etg (4,4 m²)", "231 Ø + 185 N", "BILLY 200×28 (Ø) + BILLY 120×28 (N)", "130 cm til loftstrapp!"),
+    ("B3/B4", "Bad 2.etg + Bod/Vask", "156+175 / 178", "TÄNNFORSEN 160 + PAX 150×35 + METOD", "2×FAXÄLVEN + EKBACKEN"),
 ]
 
 
@@ -290,7 +309,7 @@ def render_legend(svg, x, y):
 
 
 def build_single_floor(floor: int):
-    W, H = 1920, 2690
+    W, H = 1920, 2760
     pb = PlanBuilder(ox=550, oy=560)
     if floor == 1:
         draw_floor1_moblering(pb)
@@ -318,7 +337,7 @@ def build_single_floor(floor: int):
     ]
     render_legend(svg, 54, 152)
     svg.extend(pb.els)
-    render_table(svg, 54, H - 410, W - 108, tbl_title, rows)
+    render_table(svg, 54, H - 455, W - 108, tbl_title, rows)
     svg.append("</svg>")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(svg))
@@ -327,7 +346,7 @@ def build_single_floor(floor: int):
 
 
 def build_combined_overview():
-    W, H = 3360, 2790
+    W, H = 3360, 2860
     pb1 = PlanBuilder(ox=545, oy=610)
     pb2 = PlanBuilder(ox=2175, oy=610)
     draw_floor1_moblering(pb1)
@@ -348,8 +367,8 @@ def build_combined_overview():
     render_legend(svg, 60, 156)
     svg.extend(pb1.els)
     svg.extend(pb2.els)
-    render_table(svg, 60, H - 405, 1590, "1. ETASJE — ÅPNE VEGGER & STANDARD IKEA-MODULER", ROWS_1F)
-    render_table(svg, 1710, H - 405, 1590, "2. ETASJE (ALT B) — ÅPNE VEGGER & STANDARD IKEA-MODULER", ROWS_2F)
+    render_table(svg, 60, H - 455, 1590, "1. ETASJE — ÅPNE VEGGER, KJØKKEN, BAD & IKEA-MODULER", ROWS_1F)
+    render_table(svg, 1710, H - 455, 1590, "2. ETASJE (ALT B) — ÅPNE VEGGER, BAD, VASK & IKEA-MODULER", ROWS_2F)
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_moblering_bokhyller_oversikt.svg")
