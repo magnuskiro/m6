@@ -32,16 +32,16 @@ L_MAIN = 1166.0
 W_MAIN = 866.0
 RIDGE_X = 433.0
 WY1_3D = 344.0       # Y_plan = 822 -> Y_3d = 344 (west wing south wall)
-WY2_3D = 751.0       # Y_plan = 415 -> Y_3d = 751 (west wing north wall)
-WMID_3D = 547.5      # Center of 4,07 m west wing
+WY2_3D = 821.0       # Y_plan = 345 -> Y_3d = 821 (west wing north wall, +70 cm nordover!)
+WMID_3D = 582.5      # Center of 4,77 m west wing (kun 0,5 cm fra husets midtakse 583!)
 WEST_D = 300.0       # 3,00 m west wing & 12,2 m² covered west veranda
 OV = 60.0            # 0,60 m roof overhang
 Z_FLOOR2 = 320.0
 Z_EAVES = 610.0
 T_MAIN = math.tan(math.radians(32.7))
 Z_RIDGE_MAIN = Z_EAVES + 433.0 * T_MAIN            # 888,0 cm
-Z_RIDGE_WING = Z_EAVES + 203.5 * T_MAIN            # 740,6 cm
-X_VALLEY_TOP = 203.5                               # Exact 45° valley meeting main slope (+33 cm clear chimney!)
+Z_RIDGE_WING = Z_EAVES + 238.5 * T_MAIN            # 763,1 cm (4,77 m bred tverrgavl, 32,7°)
+X_VALLEY_TOP = 238.5                               # Exact 45° valley meeting main slope (+33 cm clear chimney!)
 Z_OV = Z_EAVES - OV * T_MAIN                       # 571,5 cm
 
 # Unified 1-story north overbygg (5,80 × 2,10 m = 67 % av 8,66 m: 2,40 m portal + 3,40 m bod/kjeller + 3 ext. steps east — 27° subordinate symmetric gable!)
@@ -282,11 +282,9 @@ def add_main_house_shell(sc: Scene3D, view: str):
         # Main west windows north & south of west wing (STANDARD M12×14 = 120×140 & M6×14 = 60×140, 230 cm overkant!) + 2F veranda door!
         sc.add_kors_window_west(0, 126, 246, 130, 270, layer=3)            # Spisestue 1F (M12×14 = 120×140)
         sc.add_kors_window_west(0, 126, 246, 410, 550, layer=3)            # Sofastue 2F (KUN 1 vindu M12×14 — 100 % linjert m/ 1F!)
-        add_kors_west_door(sc, 0, 467, 627, 322, 550, layer=3)             # 2F Vest-veranda M16×23 double door (160 cm, >=150 åpn. — lik 1F & Syd!)
-        sc.add_kors_window_west(0, 801, 861, 130, 270, single=True, layer=3)  # Garderobe 1F (M6×14 = 60×140)
-        sc.add_kors_window_west(0, 801, 861, 410, 550, single=True, layer=3)  # Bod/Vask 2F (M6×14 = 60×140)
-        sc.add_kors_window_west(0, 946, 1066, 130, 270, layer=3)           # Trapp 1F (M12×14 = 120×140)
-        sc.add_kors_window_west(0, 946, 1066, 410, 550, layer=3)           # Trapp 2F (M12×14 = 120×140)
+        add_kors_west_door(sc, 0, 502.5, 662.5, 322, 550, layer=3)             # 2F Vest-veranda M16×23 double door (160 cm, >=150 åpn. — lik 1F & Syd!)
+        sc.add_kors_window_west(0, 920, 1040, 130, 270, layer=3)           # Trapp 1F (M12×14, 126 cm fra nord = speiler Spisestue!)
+        sc.add_kors_window_west(0, 920, 1040, 410, 550, layer=3)           # Trapp 2F (M12×14, 126 cm fra nord = speiler Sofastue!)
 
     # EAST WALL (X=866, Y=0..1166)
     if view in ("no", "so"):
@@ -467,10 +465,10 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
         sc.add_poly([(-WEST_D, WY1_3D, 40), (-WEST_D, WY2_3D, 40), (-WEST_D, WY2_3D, Z_FLOOR2), (-WEST_D, WY1_3D, Z_FLOOR2)],
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=l_wing)
         sc.add_siding_west(-WEST_D, WY1_3D, WY2_3D, 40, Z_FLOOR2, step=28, layer=l_wing)
-        # Symmetrical west gable 1F: M6×14 (391..451) + M16×23 160 cm DOUBLE DOOR (467..627, >=150 åpn.) + M6×14 (643..703), 230 cm overkant!
-        sc.add_kors_window_west(-WEST_D, 391, 451, 130, 270, single=True, layer=l_det)
-        add_kors_west_door(sc, -WEST_D, 467, 627, 42, 270, layer=l_det)
-        sc.add_kors_window_west(-WEST_D, 643, 703, 130, 270, single=True, layer=l_det)
+        # Symmetrical west gable 1F: M6×14 (416..476) + M16×23 160 cm DOUBLE DOOR (500..660, >=150 åpn.) + M6×14 (684..744) — ALT B symmetri 72|60|24|160|24|60|72, 230 cm overkant!
+        sc.add_kors_window_west(-WEST_D, 418.5, 478.5, 130, 270, single=True, layer=l_det)
+        add_kors_west_door(sc, -WEST_D, 502.5, 662.5, 42, 270, layer=l_det)
+        sc.add_kors_window_west(-WEST_D, 686.5, 746.5, 130, 270, single=True, layer=l_det)
 
     if view in ("sv", "so"):
         # South wall of 1F west wing (Y_3d = 344) — STANDARD M12×14 centered at X=-210..-90, 230 cm overkant!
@@ -564,7 +562,7 @@ def add_main_roof(sc: Scene3D, view: str):
     ], "#1e293b", stroke="#0f172a", sw=2.0, layer=l_west)
     # West roof skylights (layer=6.5 always above roof=6 & below wing=7..9!):
     #   1) South-west over Spisestue/Sofastue (Y_3d=126..246): single 120 cm Velux (X=165..330)
-    #   2) North-west over Trapp (Y_3d=946..1066): STACKED DOUBLE Velux combi-skylight (Løsning A loftstrapp: X=65..192 + X=198..330!)
+    #   2) North-west over Trapp (Y_3d=920..1040): STACKED DOUBLE Velux combi-skylight (Løsning A loftstrapp: X=65..192 + X=198..330!)
     if view in ("sv", "nv"):
         l_sky_w = 6.5
         # 1) South-west single skylight
@@ -583,7 +581,7 @@ def add_main_roof(sc: Scene3D, view: str):
                     "#dbeafe", stroke="none", sw=0, layer=l_sky_w, auto_shade=False, opacity=0.45, depth_bias=-8.0)
 
         # 2) North-west STACKED DOUBLE Velux over Trapp (Løsning A: X=65..330 — flashing on layer=6.4, panes on layer=6.6 so both panes always render cleanly above flashing!)
-        sy1, sy2 = 946.0, 1066.0
+        sy1, sy2 = 920.0, 1040.0
         xa0, xb0 = 65.0, 330.0
         za0 = Z_EAVES + xa0 * T_MAIN + 3.5
         zb0 = Z_EAVES + xb0 * T_MAIN + 3.5
@@ -633,7 +631,7 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2620.0, -2140.0, 960.0),
             "target": (240.0, 420.0, 310.0),
             "sun": (-0.72, -0.50, 0.48),
-            "title": "SØRVEST (SV) — Overbygd 12,2 m² Vest-veranda + 9,0 m² Syd-veranda + 4,0 m Skiferterrasse",
+            "title": "SØRVEST (SV) — Overbygd 14,3 m² Vest-veranda + 9,0 m² Syd-veranda + 4,0 m Skiferterrasse",
         },
         "nv": {
             "pos": (-2580.0, 3380.0, 960.0),
@@ -704,7 +702,7 @@ def main():
         f'<rect x="0" y="0" width="{CW}" height="110" fill="#0f172a"/>',
         f'<rect x="0" y="104" width="{CW}" height="6" fill="#059669"/>',
         f'<text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING: 3D-PERSPEKTIVER FRA ALLE 4 HJØRNER")}</text>',
-        f'<text x="48" y="86" font-size="18" font-weight="500" fill="#cbd5e1">{esc("Eksakt matematisk 3D-projeksjon i sann målestokk • 11,66×8,66 m + 4,07×3,00 m vest-fløy m/ overbygd 12,2 m² Vest-veranda • 9,0 m² Syd-veranda • 4 matchende østvinduer")}</text>',
+        f'<text x="48" y="86" font-size="18" font-weight="500" fill="#cbd5e1">{esc("Eksakt matematisk 3D-projeksjon i sann målestokk • 11,66×8,66 m + 4,77×3,00 m vest-fløy (+70 cm N) m/ overbygd 14,3 m² Vest-veranda • 9,0 m² Syd-veranda • 4 matchende østvinduer")}</text>',
     ]
     positions = [("sv", 28, 130), ("nv", 1452, 130), ("no", 28, 1054), ("so", 1452, 1054)]
     for view, tx, ty in positions:

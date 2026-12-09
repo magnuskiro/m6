@@ -16,7 +16,7 @@ Dette dokumentet er «single source of truth» for gjeldende låst utkast (**Kon
   - 2. etg gulv: `C+29,6` (`Z = 3,20 m`, innvendig takhøyde 1. etg `2,40–2,50 m`)
   - Loftsgulv: `C+32,3` (`Z = 5,90 m`, innvendig takhøyde 2. etg `2,40 m`)
   - Gesims hovedtak: `Z = 6,10 m` · Hovedmøne (`32,7°`): `Z = 8,88 m` (innvendig loftsmøne `2,38 m`)
-- **Vest-fløy (1. etg Stue + 2. etg overbygd Vest-veranda):** `4,07 × 3,00 m` (`Y = 4,15..8,22 m` — gjenbruker begge eksisterende 1946-grunnmurer). `32,7°` tverrgavl (`møne 7,41 m`, `+33 cm` klar av eksisterende pipe).
+- **Vest-fløy (1. etg Stue + 2. etg overbygd Vest-veranda):** `4,77 × 3,00 m` (`Y = 4,15..8,22 m` — gjenbruker begge eksisterende 1946-grunnmurer). `32,7°` tverrgavl (`møne 7,63 m`, `+33 cm` klar av eksisterende pipe).
 - **Syd-veranda 2. etg:** Sentrert `9,0 m²` (`3,90 × 2,30 m`, 2 søyler, hvitt spilerekkverk) over `4,00 m` skiferterrasse sør.
 - **Nord-overbygg (1 etasje, kaldt/ubebodd):** **`5,80 × 2,10 m`** (`67 %` av `8,66 m` hovedgavl, `X = 2,86..8,66 m`):
   - **Øst (`3,40 × 2,10 m`, `X = 5,26..8,66`):** Innebygd kjellernedgang (`Ø→V`) + Utebod/Sportsbod (`~3,0 m²`), sentrert `120×140` nordvindu, **sentrert `110/210` dør på østveggen** (én dør betjener både utebod og kjellernedgang via felles repos) + **flatt utvendig `1,30 × 1,30 m` repos** (100 % utadslående dør mot sør) + **3 utetrinn nordover** ned mot gårdsplassen med slankt rekkverk (`5,6 m` igjen til ny østgrense).
@@ -44,13 +44,13 @@ Kun **3 vindusmål** (**27 vinduer totalt**) + **4 helt like doble verandadører
 - **Bad 1. etg (`9,1 m²`):** **Utadslående `M10` dør** (mot NV inn i `121 cm` gang), **badekar (`168×74`) snudd N–S langs østveggen**, vegghengt **WC `40 cm` fra vestvegg** (`98 cm` fri sideplass om V/T fjernes i alderdom) + **Vask/Tørk (`60×60`)** på nordvegg, **Servant `1,0 m` + speil** og **høyskap (`44×48`)** på fast sørvegg, **dusjnisje `90×120` m/ innfellbare glassdører** i NV + `Ø 1,50 m`.
 - **Sov / Kontor (`13,0 m²`):** Inntrukket dør på eksist. `Y = 4,35`, `180×200` seng + 2 nattbord + `2,7 m` garderobe + skrivepult.
 - **Walk-in Garderobe (`3,7 m²`, fliser m/ varme)** + **Privat Hall (`8,5 m²`)** + **`122 cm` skofri sone Sov/Bad**.
-- **Stue (`~25,4 m²`):** `5,4 × 3,6 m` fri sone (`3+2+2`), rett TV-vegg `Y = 4,35`, Verandadør NV → skiferplatting.
+- **Stue (`~28,9 m²`, `4,35 m` innv.):** `5,4 × 3,6 m` fri sone (`3+2+2`), rett TV-vegg `Y = 4,35`, Verandadør NV → skiferplatting.
 - **Spisestue (`~14,0 m²`):** 8-seters bord (`210×96`), lav **skjenk (`1,9 m`)** under vestvindu, **vitrineskap (`1,0 m`)** på NV murvegg, **vitrineskap (`1,1 m`)** på sørvegg.
 - **Herskapelig Kjøkken (`~16,8 m²`):** `4,02 m` nordvegg (90 cm komfyr + gruvehette, vitrineskap), Belfast-vask sentrert foran østvindu #4, **kjøkkenøy `1,60 × 1,08 m`** m/ 3 barstoler (`116 cm` foran komfyr + `126 cm` mot østbenk).
 
 ### 2. etasje (`Utkast 14`)
 - **Loftstrapp (LÅST — Løsning A):** Forlenget U-svingtrapp opp mot loft ut til `X = 3,05 m` (`37 cm` klar av 2. etg leilighetsdør på `X = 3,42`) + dobbelt stablet Velux takvindu (`X = 0,60..3,25 m` -> `+36 cm` frihøyde over øvre trappeløp). **Hall / Repos (`4,4 m²`, `1,65 m` bred øst)**.
-- **Hovedsoverom (`13,0 m²`)**, **Bad 2. etg (`7,6 m²`)**, to helt like barnerom (**Sov 2 = `9,8 m²`**, **Soverom 3 = `9,8 m²`**, delevegg `Y = 5,83` midt i huset), **Bod/Vask (`4,3 m²`)**, **Spisestue (`~12,9 m²`)** + **TV-stue (`~18,4 m²`)** + **12,2 m² Vest-veranda** + **9,0 m² Syd-veranda**.
+- **Hovedsoverom (`13,0 m²`)**, **Bad 2. etg (`7,6 m²`)**, to helt like barnerom (**Sov 2 = `9,8 m²`**, **Soverom 3 = `9,8 m²`**, delevegg `Y = 5,83` midt i huset), **Bod/Vask (`4,3 m²`)**, **Spisestue (`~12,9 m²`)** + **TV-stue (`~18,4 m²`)** + **14,3 m² Vest-veranda** + **9,0 m² Syd-veranda**.
 
 ---
 

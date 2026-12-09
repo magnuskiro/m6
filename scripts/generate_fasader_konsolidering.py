@@ -25,10 +25,10 @@ OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
 TOTAL_L = 1166.0     # Original 11,66 m main length (0 m north, 0 m south!)
 W_MAIN = 866.0       # Original 8,66 m main width
-WY1 = 415.0          # West wing north wall (reuses existing 1946 bump-out north foundation!)
+WY1 = 345.0          # +70 cm north -> 4,77 m stamme / 4,35 m innv., 3,45|4,77|3,44 m (0,5 cm fra midtakse!)
 WY2 = 822.0          # West wing south wall (reuses existing 1946 bump-out south foundation!)
-WMID = (WY1 + WY2) / 2.0   # 618,5 cm
-W_CW = WY2 - WY1           # 407,0 cm
+WMID = (WY1 + WY2) / 2.0   # 583,5 cm (0,5 cm fra husets midtpunkt 583,0 cm!)
+W_CW = WY2 - WY1           # 477,0 cm
 WEST_D = 300.0       # 3,00 m west wing & west veranda depth
 PORCH_X1 = 286.0     # 5,80 m nord-overbygg (67 % av 8,66 m gavl: 3,40 m bod/kjeller + 2,40 m portal!)
 PORCH_X2 = 526.0     # Divider between 2,40 m open portal & 3,40 m enclosed bod/kjeller
@@ -92,12 +92,12 @@ def draw_west_konsolidering(d: ElevDraw):
            fill="#1e293b", stroke="#0f172a", sw=2.5)
     for ry in range(-860, -600, 34):
         d.line(-56, ry, TOTAL_L + 56, ry, stroke="#334155", sw=1)
-    # 1) Stacked DOUBLE Velux over Trapp (y=100..220, unified flashing Z=648..825, upper + lower glass panes!)
-    d.rect(96, -829, 128, 185, fill="#0f172a", stroke="#334155", sw=1.5)
-    d.rect(100, -825, 120, 86, fill="#93c5fd", stroke="#1e293b", sw=1.6)
-    d.rect(106, -819, 108, 34, fill="#dbeafe", stroke="none", opacity=0.45)
-    d.rect(100, -733, 120, 85, fill="#93c5fd", stroke="#1e293b", sw=1.6)
-    d.rect(106, -727, 108, 34, fill="#dbeafe", stroke="none", opacity=0.45)
+    # 1) Stacked DOUBLE Velux over Trapp (y=126..246 — 100 % mirrors SV Velux 920..1040 at 126 cm from both gables!)
+    d.rect(122, -829, 128, 185, fill="#0f172a", stroke="#334155", sw=1.5)
+    d.rect(126, -825, 120, 86, fill="#93c5fd", stroke="#1e293b", sw=1.6)
+    d.rect(132, -819, 108, 34, fill="#dbeafe", stroke="none", opacity=0.45)
+    d.rect(126, -733, 120, 85, fill="#93c5fd", stroke="#1e293b", sw=1.6)
+    d.rect(132, -727, 108, 34, fill="#dbeafe", stroke="none", opacity=0.45)
     # 2) Single Velux over Spisestue/Sofastue (y=920..1040, top-aligned Z=690..825!)
     d.rect(916, -829, 128, 143, fill="#0f172a", stroke="#334155", sw=1.4)
     d.rect(920, -825, 120, 135, fill="#93c5fd", stroke="#1e293b", sw=1.6)
@@ -108,13 +108,10 @@ def draw_west_konsolidering(d: ElevDraw):
     d.rect(714, -915, 67, 11, fill="#475569", stroke="#0f172a", sw=1.4)
     d.text(748, -932, "Orig. pipe (+33 cm klar av kilrenne!)", size=11, weight="700", fill="#9a3412")
 
-    # Main wall windows NORTH of west wing (y = 0..415): Trapp (M12×14: 100..220, 230 cm overkant!) + Walk-in/Bod (M6×14: 305..365)
-    d.kors_win(100, -270, 120, 140, single=False)
-    d.kors_win(100, -550, 120, 140, single=False)
-    d.text(160, -95, "Trapp", size=10, weight="700", fill="#64748b")
-    d.kors_win(305, -270, 60, 140, single=True)
-    d.kors_win(305, -550, 60, 140, single=True)
-    d.text(335, -95, "Gard./Bod", size=9.5, weight="700", fill="#64748b")
+    # Main wall windows NORTH of west wing (y = 0..350): Trapp (M12×14: 126..246 -> 100 % MIRROR of SV 920..1040! Gard/Bod window removed!)
+    d.kors_win(126, -270, 120, 140, single=False)
+    d.kors_win(126, -550, 120, 140, single=False)
+    d.text(186, -95, "Trapp (126 cm fra N)", size=9.6, weight="700", fill="#64748b")
 
     # Main wall windows SOUTH of west wing (y = 822..1166): 100 % MATCHED M12×14 (120 × 140 cm, 230 cm overkant!) in BOTH 1.etg & 2.etg!
     d.kors_win(920, -270, 120, 140, single=False)
@@ -135,22 +132,22 @@ def draw_west_konsolidering(d: ElevDraw):
     d.rect(WY1, -320, W_CW, 320, fill="#ffffff", stroke="#0f172a", sw=2.8)
     d.siding(WY1, -320, W_CW, 280)
     d.rect(WY1, -40, W_CW, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # Symmetrical 3-bay w/ CENTERED M16×23 DOUBLE VERANDA DOOR (160×230 cm = >=150 cm fri åpning — 100 % lik 2F & Syd!):
-    # M6×14 (463..523) + M16×23 dobbeldør (539..699) + M6×14 (715..775), 230 cm overkant!
-    d.kors_win(463, -270, 60, 140, single=True)
-    d.french_door_kors(539, -270, 160, 228)
-    d.kors_win(715, -270, 60, 140, single=True)
+    # 100 % SYMMETRICAL 3-bay w/ CENTERED M16×23 DOUBLE VERANDA DOOR (72 | 60 | 24 | 160 | 24 | 60 | 72 = 472 cm!):
+    # M6×14 (422..482) + M16×23 dobbeldør (506..666) + M6×14 (690..750), 230 cm overkant!
+    d.kors_win(419.5, -270, 60, 140, single=True)
+    d.french_door_kors(503.5, -270, 160, 228)
+    d.kors_win(687.5, -270, 60, 140, single=True)
 
-    # 2.etg OPEN COVERED WEST VERANDA (Z = 320..610): shaded recessed inner wall (X=0) w/ M16×23 160 cm veranda door (230 cm overkant!)
+    # 2.etg OPEN COVERED WEST VERANDA (14,3 m², Z = 320..610): shaded recessed inner wall (X=0) w/ M16×23 160 cm veranda door!
     d.rect(WY1, -Z_EAVES, W_CW, Z_EAVES - 320, fill="#e2e8f0", opacity=0.38, stroke="#334155", sw=1.2)
-    # Recessed 2.etg veranda door on main west wall (y = 539..699 — 100 % identical & aligned with 1.etg door & 32,7° gable ridge!)
-    d.french_door_kors(539, -550, 160, 228)
+    # Recessed 2.etg veranda door on main west wall (y = 506..666 — 100 % identical & aligned with 1.etg door & 32,7° gable ridge!)
+    d.french_door_kors(503.5, -550, 160, 228)
     # White fascia beam at Z=320 & Z=610 + 2 slim white corner columns supporting the 32,7° cross-gable!
     d.rect(WY1 - 4, -320, W_CW + 8, 22, fill="#ffffff", stroke="#0f172a", sw=2.0)
     d.rect(WY1 + 4, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(WY2 - 22, -Z_EAVES + 14, 18, Z_EAVES - 334, fill="#ffffff", stroke="#1e293b", sw=1.8)
     draw_picket_railing(d, WY1 + 22, WY2 - 22, 320, 102)
-    d.text(WMID, -572, "Overbygd Vest-veranda 12,2 m²", size=10.5, weight="800", fill="#047857")
+    d.text(WMID, -572, "Overbygd Vest-veranda 14,3 m²", size=10.5, weight="800", fill="#047857")
 
     # 32,7° West cross-gable triangle (peak Z = 740,6 cm — 60 cm eaves overhang!)
     z_rw = -Z_RIDGE_WING
@@ -168,18 +165,18 @@ def draw_west_konsolidering(d: ElevDraw):
 
     # Continuous slate terrace along ENTIRE west side (NV + 1,50 m west patio + SV + 4,0 m south)
     d.rect(0, -22, TOTAL_L + 230, 22, fill="#64748b", opacity=0.78, stroke="#334155", sw=1.4)
-    d.text(WY1 / 2, -6, "Skifer NV (4,15 m)", size=9.2, weight="700", fill="#ffffff")
+    d.text(WY1 / 2, -6, "Skifer NV (3,45 m)", size=9.2, weight="700", fill="#ffffff")
     d.text(WMID, -6, "Sammenhengende skifer vest (1,50 m)", size=9.2, weight="700", fill="#ffffff")
     d.text((WY2 + TOTAL_L + 160) / 2, -6, "Solkrok SV + Skiferterrasse sør", size=9.2, weight="700", fill="#ffffff")
 
     d.dim_h(-NORTH_D, 0, 70, "2,10 m", color="#ea580c", bold=True)
-    d.dim_h(0, WY1, 70, "4,15 m (NV)", color="#059669", bold=True)
-    d.dim_h(WY1, WY2, 70, "4,07 m (Stue + 12,2 m² Vest-veranda)", color="#0f172a", bold=True)
+    d.dim_h(0, WY1, 70, "3,45 m (NV)", color="#059669", bold=True)
+    d.dim_h(WY1, WY2, 70, "4,77 m (Stue 4,35 innv. + 14,3 m² Vest-veranda)", color="#0f172a", bold=True)
     d.dim_h(WY2, TOTAL_L, 70, "3,44 m (SV)", color="#059669", bold=True)
-    d.dim_h(0, TOTAL_L, 120, "11,66 m (hovedkropp • 2,10 m samlet nord-overbygg • 32,7° tverrgavl = 7,41 m møne)", color="#1d4ed8", bold=True)
+    d.dim_h(0, TOTAL_L, 120, "11,66 m (100 % speilsymmetrisk vindusrytme: 126 | 120 | 99 || 74,5|60|24|160|24|60|74,5 || 98 | 120 | 126 • møne 7,63 m)", color="#1d4ed8", bold=True)
     d.dim_v(-255, -Z_RIDGE_MAIN, 0, "8,88 m møne", bold=True, dx=-20)
-    d.text(560, -1055, "FASADE VEST — KONSOLIDERING (11,66 m + 4,07×3,00 m vest-fløy)", size=22, weight="800", fill="#0f172a")
-    d.text(560, -1024, "1.etg Stue (60 + 160 dobbeldør + 60) + overbygd 12,2 m² Vest-veranda (160 dobbeldør) under 32,7° tverrgavl — 4 like verandadører!", size=11.5, weight="600", fill="#059669")
+    d.text(560, -1055, "FASADE VEST — KONSOLIDERING (+70 cm N) (11,66 m + 4,77×3,00 m vest-fløy)", size=22, weight="800", fill="#0f172a")
+    d.text(560, -1024, "100 % ryddet, symmetrisk vestfasade (3,45 | 4,77 | 3,44 m) • 126 cm fra begge gavler • 14,3 m² Vest-veranda under 32,7° tverrgavl!", size=11.5, weight="600", fill="#059669")
 
 
 def draw_east_konsolidering(d: ElevDraw):
@@ -292,7 +289,7 @@ def draw_south_konsolidering(d: ElevDraw):
            fill="#1e293b", stroke="#0f172a", sw=2.2)
     for ry in range(int(-Z_RIDGE_WING) + 24, -595, 28):
         d.line(-WEST_D - 56, ry, 0, ry, stroke="#334155", sw=0.9)
-    d.text(-WEST_D / 2, -Z_RIDGE_WING - 18, "32,7° tverrgavl (7,41 m)", size=10.5, weight="700", fill="#0369a1")
+    d.text(-WEST_D / 2, -Z_RIDGE_WING - 18, "32,7° tverrgavl (7,63 m)", size=10.5, weight="700", fill="#0369a1")
 
     # Original chimney on west roof slope (x = 135..230, top Z = 905)
     d.rect(135, -905, 95, 195, fill="#7c2d12", stroke="#431407", sw=2.4)
@@ -464,7 +461,7 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="122" fill="#0f172a"/>',
         f'<rect x="0" y="116" width="{W}" height="6" fill="#059669"/>',
         f'<text x="58" y="54" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — FASADETEGNINGER: KONSOLIDERING (ALLE 4 FASADER)")}</text>',
-        f'<text x="58" y="95" font-size="19" font-weight="500" fill="#cbd5e1">{esc("11,66 × 8,66 m hovedkropp • 5,80×2,10 m nord-overbygg (3,40 m bod + 2,40 m portal • 27° saltak) • 4,07×3,00 m vest-fløy m/ 12,2 m² Vest-veranda • 4 østvinduer 1F=2F • 9,0 m² syd-veranda")}</text>',
+        f'<text x="58" y="95" font-size="19" font-weight="500" fill="#cbd5e1">{esc("11,66 × 8,66 m hovedkropp • 5,80×2,10 m nord-overbygg (27°) • 4,77×3,00 m vest-fløy (14,3 m² Vest-veranda • symmetrisk vestfasade) • 4 østvinduer • 9,0 m² syd-veranda")}</text>',
         f'<line x1="1580" y1="145" x2="1580" y2="{H - 95}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
         f'<line x1="48" y1="1085" x2="{W - 48}" y2="1085" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
     ]
@@ -474,7 +471,7 @@ def main():
     svg.extend(d_nord.els)
 
     svg.append(f'<rect x="58" y="{H - 84}" width="{W - 116}" height="58" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="86" y="{H - 48}" font-size="16" font-weight="600" fill="#1e293b">{esc("• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,41 m (+33 cm klar pipe!) • Kun 3 vindusmål (19× 120×140 • 6× 60×140 • 2× 120×110 • 230 cm overkant) + 7 takvinduer (inkl. dobbelt Velux over loftstrapp A)")}</text>')
+    svg.append(f'<text x="86" y="{H - 48}" font-size="16" font-weight="600" fill="#1e293b">{esc("• Gesims 6,10 m • Hovedmøne 8,88 m (32,7°) • Vest tverrgavl 7,63 m (+33 cm klar pipe!) • Kun 3 vindusmål (19× 120×140 • 4× 60×140 • 2× 120×110 • 230 cm overkant) + 7 takvinduer (symmetrisk vestfasade!)")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "fasader_konsolidering_alle4.svg")
