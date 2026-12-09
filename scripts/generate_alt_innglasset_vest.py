@@ -151,10 +151,10 @@ def build_facade_vest_sor():
         hw = (gf.W_CW / 2.0) * (1.0 - frac) - 4
         if hw > 14:
             d_vest.line(gf.WMID - hw, sy, gf.WMID + hw, sy, stroke="#e2e8f0", sw=0.9)
-    # 1.etg Stue 60 + 240 door + 60 (100 % flush w/ 2.etg outer edges 387,5..779,5 = 392 cm!) + 2.etg 3 × 120×140
-    d_vest.kors_win(387.5, -270, 60, 140, single=True)
-    d_vest.french_door_kors(463.5, -270, 240, 228)
-    d_vest.kors_win(719.5, -270, 60, 140, single=True)
+    # 1.etg Stue 100 + 160 door + 100 (100 % flush w/ 2.etg outer edges 387,5..779,5 = 392 cm!) + 2.etg 3 × 120×140
+    d_vest.kors_win(387.5, -270, 100, 140, single=False)
+    d_vest.french_door_kors(503.5, -270, 160, 228)
+    d_vest.kors_win(679.5, -270, 100, 140, single=False)
     for y1, y2, single in WEST_WINS_PLAN:
         d_vest.kors_win(y1, -550, y2 - y1, 140, single=single)
     # Dark 32,7° gable roof verge (60 cm eaves overhang — identical to South gable!)
@@ -162,7 +162,7 @@ def build_facade_vest_sor():
         (gf.WY1 - 60, z_ov_w), (gf.WMID, z_rw - 15), (gf.WY2 + 60, z_ov_w),
         (gf.WY2 + 48, z_ov_w + 11), (gf.WMID, z_rw + 4), (gf.WY1 - 48, z_ov_w + 11),
     ], fill="#1e293b", stroke="#0f172a", sw=2)
-    d_vest.text(gf.WMID, -365, "2.etg: 3×120 | 1.etg: 60 + 240 dør + 60 (flukter 100 %!)", size=9.6, weight="800", fill="#0369a1")
+    d_vest.text(gf.WMID, -365, "2.etg: 3×120 | 1.etg: 100 + 160 dør + 100 (flukter 100 %!)", size=9.5, weight="800", fill="#0369a1")
 
     # --- SOUTH ELEVATION: Seamless continuous 2-story white clapboard side wall (Z=40..610, NO belt trim!) ---
     d_sor.rect(-gf.WEST_D, -gf.Z_EAVES, gf.WEST_D, gf.Z_EAVES - 40, fill="#f8fafc", stroke="#1e293b", sw=2.5)
@@ -185,7 +185,7 @@ def build_facade_vest_sor():
         f'<rect x="0" y="0" width="{W}" height="118" fill="#0f172a"/>',
         f'<rect x="0" y="112" width="{W}" height="6" fill="#0284c7"/>',
         f'<text x="54" y="52" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — FASADE VEST & SØR: 2-ETG VEST-FLØY (3 STANDARD VINDUER VEST)")}</text>',
-        f'<text x="54" y="92" font-size="18.5" font-weight="500" fill="#bae6fd">{esc("2.etg: 3 × 120×140 (42,5 | 120 | 16 | 120 | 16 | 120 | 42,5) • 1.etg: 60 | 16 | 240 dør | 16 | 60 (flukter 100 %!) • Ubrutt gavlvegg")}</text>',
+        f'<text x="54" y="92" font-size="18.5" font-weight="500" fill="#bae6fd">{esc("2.etg: 3 × 120×140 (42,5 | 120 | 16 | 120 | 16 | 120 | 42,5) • 1.etg: 100 | 16 | 160 dør | 16 | 100 (flukter 100 %!) • Ubrutt gavlvegg")}</text>',
         f'<line x1="1585" y1="140" x2="1585" y2="{H - 36}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
     ]
     svg.extend(d_vest.els)
@@ -245,10 +245,10 @@ def build_3d_classic_sunroom_view(view: str, W=1400, H=900):
         (-wd, g3.WMID_3D, g3.Z_RIDGE_WING), (-wd, wy1, z2),
     ], "#ffffff", stroke="#1e293b", sw=1.9, layer=8.2)
     sc.add_siding_west(-wd, wy1, wy2, z_bot, z2, step=28, layer=8.2)
-    # 1.etg: 60 + 240 double door + 60 (100 % flush w/ 2.etg outer edges 386,5..778,5 = 392 cm!)
-    sc.add_kors_window_west(-wd, 386.5, 446.5, 130, 270, single=True, layer=8.4)
-    g3.add_kors_west_door(sc, -wd, 462.5, 702.5, 42, 270, layer=8.4)
-    sc.add_kors_window_west(-wd, 718.5, 778.5, 130, 270, single=True, layer=8.4)
+    # 1.etg: 100 + 160 double door + 100 (100 % flush w/ 2.etg outer edges 386,5..778,5 = 392 cm!)
+    sc.add_kors_window_west(-wd, 386.5, 486.5, 130, 270, single=False, layer=8.4)
+    g3.add_kors_west_door(sc, -wd, 502.5, 662.5, 42, 270, layer=8.4)
+    sc.add_kors_window_west(-wd, 678.5, 778.5, 130, 270, single=False, layer=8.4)
     # 2.etg: 3 × standard 120×140 korspost windows!
     for y1, y2, single in WEST_WINS_3D:
         sc.add_kors_window_west(-wd, y1, y2, 410, 550, single=single, layer=8.4)
@@ -289,7 +289,7 @@ def build_3d_sheet():
         f'<rect x="0" y="0" width="{CW}" height="106" fill="#0f172a"/>',
         f'<rect x="0" y="100" width="{CW}" height="6" fill="#0284c7"/>',
         f'<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — 3D (NV & SV): 2-ETG VEST-FLØY (3 STANDARD VINDUER VEST • UBRUTT KLEDNING)")}</text>',
-        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("2.etg: 3 × 120×140 vest • 1.etg: 60 + 240 dør + 60 (flukter 100 % på begge sider!) • 1 × 120×140 nord/sør • Hel ubrutt vestgavl")}</text>',
+        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("2.etg: 3 × 120×140 vest • 1.etg: 100 + 160 dør + 100 (flukter 100 % på begge sider!) • 1 × 120×140 nord/sør • Hel ubrutt vestgavl")}</text>',
     ]
     for view, els, title, tx in [("nv", els_nv, title_nv, 28), ("sv", els_sv, title_sv, 1452)]:
         clip_id = f"clip_gl_{view}"
