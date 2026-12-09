@@ -255,7 +255,7 @@ def add_chimney(sc: Scene3D, view: str, layer=10):
         sc.add_poly([(x1, y1, z1), (x2, y1, z2), (x2, y1, zt), (x1, y1, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
         # Flashing collar along south roof joint
         sc.add_line((x1, y1, z1), (x2, y1, z2), stroke="#0f172a", sw=3.0, layer=layer, depth_bias=-8.0)
-    if view in ("nv", "no"):
+    if view in ("nv", "no", "n"):
         # North face (sloped bottom edge flush with 32,7° roof!)
         sc.add_poly([(x1, y2, z1), (x2, y2, z2), (x2, y2, zt), (x1, y2, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
         sc.add_line((x1, y2, z1), (x2, y2, z2), stroke="#0f172a", sw=3.0, layer=layer, depth_bias=-8.0)
@@ -317,7 +317,7 @@ def add_main_house_shell(sc: Scene3D, view: str):
         sc.add_south_balcony(238.0, 628.0, depth=230.0, z_floor=320.0, layer=5, columns=True, rail_style="picket_white")
 
     # NORTH GABLE (Y=1166, X=0..866) + UNIFIED 1-STORY NORTH OVERBYGG (6,22 × 2,10 m — mal: render_4hjorner_nordost.jpg!)
-    if view in ("nv", "no"):
+    if view in ("nv", "no", "n"):
         sc.add_poly([(0, L_MAIN, 0), (W_MAIN, L_MAIN, 0), (W_MAIN, L_MAIN, 40), (0, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.3, layer=2)
         sc.add_poly([(0, L_MAIN, 40), (W_MAIN, L_MAIN, 40), (W_MAIN, L_MAIN, Z_EAVES), (RIDGE_X, L_MAIN, Z_RIDGE_MAIN), (0, L_MAIN, Z_EAVES)],
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
@@ -344,13 +344,13 @@ def add_main_house_shell(sc: Scene3D, view: str):
 
         # 2) Enclosed Innebygd kjellernedgang + Utebod (X=474..866, Y=1166..1376, Z=0..278)
         # West divider wall (X=474, Y=1166..1376) — visible from NV!
-        if view == "nv":
+        if view in ("nv", "n"):
             sc.add_poly([(PX2, L_MAIN, 0), (PX2, PY_N, 0), (PX2, PY_N, 40), (PX2, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.2, layer=4)
             sc.add_poly([(PX2, L_MAIN, 40), (PX2, PY_N, 40), (PX2, PY_N, NZ_EAVES), (PX2, L_MAIN, NZ_EAVES)],
                         "#f8fafc", stroke="#1e293b", sw=1.6, layer=4)
             sc.add_siding_west(PX2, L_MAIN, PY_N, 40, NZ_EAVES, step=28, layer=4)
-        # East wall flush with main east facade (X=866, Y=1166..1376) + 100/210 Kjeller/Bod door + entry step — visible from NØ!
-        if view == "no":
+        # East wall flush with main east facade (X=866, Y=1166..1376) + 100/210 Kjeller/Bod door + entry step — visible from NØ & N!
+        if view in ("no", "n"):
             sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.3, layer=4)
             sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)],
                         "#f8fafc", stroke="#1e293b", sw=1.8, layer=4)
@@ -408,18 +408,32 @@ def add_main_house_shell(sc: Scene3D, view: str):
             (NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE),
             (PX1 - N_OV_S, PY_N + N_OV, NZ_OV), (PX1 - N_OV_S, L_MAIN, NZ_OV),
         ]
-        far_ann = east_ann_slope if view == "nv" else west_ann_slope
-        near_ann = west_ann_slope if view == "nv" else east_ann_slope
-        sc.add_poly(far_ann, "#1e293b", stroke="#0f172a", sw=1.7, layer=6)
-        sc.add_poly([(PX1, PY_N, NZ_EAVES), (W_MAIN, PY_N, NZ_EAVES), (NM_X, PY_N, NZ_RIDGE)],
-                    "#ffffff", stroke="#1e293b", sw=1.8, layer=7)
-        for sz in range(int(NZ_EAVES) + 26, int(NZ_RIDGE) - 10, 26):
-            frac = (sz - NZ_EAVES) / (NZ_RIDGE - NZ_EAVES)
-            hw = ((W_MAIN - PX1) / 2.0) * (1.0 - frac) - 6
-            if hw > 14:
-                sc.add_line((NM_X - hw, PY_N + 0.5, sz), (NM_X + hw, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=7, depth_bias=-2.0, opacity=0.65)
-        sc.add_poly(near_ann, "#1e293b", stroke="#0f172a", sw=1.8, layer=8)
-        sc.add_line((NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), stroke="#475569", sw=1.8, layer=8, depth_bias=-6.0)
+        if view == "n":
+            sc.add_poly(east_ann_slope, "#1e293b", stroke="#0f172a", sw=1.7, layer=6)
+            sc.add_poly(west_ann_slope, "#1e293b", stroke="#0f172a", sw=1.7, layer=6)
+            sc.add_poly([(PX1, PY_N, NZ_EAVES), (W_MAIN, PY_N, NZ_EAVES), (NM_X, PY_N, NZ_RIDGE)],
+                        "#ffffff", stroke="#1e293b", sw=1.8, layer=7)
+            for sz in range(int(NZ_EAVES) + 26, int(NZ_RIDGE) - 10, 26):
+                frac = (sz - NZ_EAVES) / (NZ_RIDGE - NZ_EAVES)
+                hw = ((W_MAIN - PX1) / 2.0) * (1.0 - frac) - 6
+                if hw > 14:
+                    sc.add_line((NM_X - hw, PY_N + 0.5, sz), (NM_X + hw, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=7, depth_bias=-2.0, opacity=0.65)
+            # Crisp dark gable verge bargeboards on front of north overbygg
+            sc.add_line((PX1 - N_OV_S, PY_N + N_OV, NZ_OV), (NM_X, PY_N + N_OV, NZ_RIDGE), stroke="#0f172a", sw=4.2, layer=8)
+            sc.add_line((W_MAIN + N_OV_S, PY_N + N_OV, NZ_OV), (NM_X, PY_N + N_OV, NZ_RIDGE), stroke="#0f172a", sw=4.2, layer=8)
+        else:
+            far_ann = east_ann_slope if view == "nv" else west_ann_slope
+            near_ann = west_ann_slope if view == "nv" else east_ann_slope
+            sc.add_poly(far_ann, "#1e293b", stroke="#0f172a", sw=1.7, layer=6)
+            sc.add_poly([(PX1, PY_N, NZ_EAVES), (W_MAIN, PY_N, NZ_EAVES), (NM_X, PY_N, NZ_RIDGE)],
+                        "#ffffff", stroke="#1e293b", sw=1.8, layer=7)
+            for sz in range(int(NZ_EAVES) + 26, int(NZ_RIDGE) - 10, 26):
+                frac = (sz - NZ_EAVES) / (NZ_RIDGE - NZ_EAVES)
+                hw = ((W_MAIN - PX1) / 2.0) * (1.0 - frac) - 6
+                if hw > 14:
+                    sc.add_line((NM_X - hw, PY_N + 0.5, sz), (NM_X + hw, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=7, depth_bias=-2.0, opacity=0.65)
+            sc.add_poly(near_ann, "#1e293b", stroke="#0f172a", sw=1.8, layer=8)
+            sc.add_line((NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), stroke="#475569", sw=1.8, layer=8, depth_bias=-6.0)
     elif view == "so":
         # Clean east face of north overbygg + centered 110/210 door + landing + 3 north steps + handrail peeking behind main east wall (layer < 2)!
         sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.1, layer=1.0)
@@ -455,8 +469,8 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
     """ALT B: 2-story enclosed 4,77×3,00 m West Wing (seamless continuous gable + 3×100 over 80+160+80 + 1×120 N/S) + 32,7° roof."""
     # CRITICAL: When viewed from East (no/so), ENTIRE west wing stays on layer=1 BEHIND main house (layer=2)!
     is_west_view = view in ("sv", "nv")
-    l_wing = 4 if is_west_view else 1
-    l_det = 5 if is_west_view else 1
+    l_wing = 4 if is_west_view else 1.0
+    l_det = 5 if is_west_view else 1.2
 
     # Plinth (Z = 0..40) + seamless 2-story side walls (Z = 40..Z_EAVES = 610, ZERO belt trim!)
     if view in ("sv", "so"):
@@ -467,7 +481,7 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
         sc.add_kors_window_south(WY1_3D, -210, -90, 130, 270, layer=l_det)
         sc.add_kors_window_south(WY1_3D, -210, -90, 410, 550, layer=l_det)
 
-    if view in ("nv", "no"):
+    if view in ("nv", "no", "n"):
         sc.add_poly([(-WEST_D, WY2_3D, 0), (0, WY2_3D, 0), (0, WY2_3D, 40), (-WEST_D, WY2_3D, 40)], "#64748b", stroke="#334155", sw=1.3, layer=l_wing)
         sc.add_poly([(-WEST_D, WY2_3D, 40), (0, WY2_3D, 40), (0, WY2_3D, Z_EAVES), (-WEST_D, WY2_3D, Z_EAVES)],
                     "#f8fafc", stroke="#1e293b", sw=1.8, layer=l_wing)
@@ -528,7 +542,7 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
 def add_main_roof(sc: Scene3D, view: str):
     """Main 32,7° gable roof (0,60 m overhang on all 4 sides) + flush skylights aligned with west (2) & east (4) window axes!"""
     # West slope
-    l_west = 6 if view in ("sv", "nv") else 2
+    l_west = 6 if view in ("sv", "nv") else (1.5 if view == "n" else 2)
     sc.add_poly([
         (RIDGE_X, -OV, Z_RIDGE_MAIN),
         (RIDGE_X, L_MAIN + OV, Z_RIDGE_MAIN),
@@ -574,7 +588,7 @@ def add_main_roof(sc: Scene3D, view: str):
                         "#dbeafe", stroke="none", sw=0, layer=6.65, auto_shade=False, opacity=0.45, depth_bias=-8.0)
 
     # East slope
-    l_east = 6 if view in ("no", "so") else 2
+    l_east = 6 if view in ("no", "so") else (1.5 if view == "n" else 2)
     sc.add_poly([
         (RIDGE_X, -OV, Z_RIDGE_MAIN),
         (RIDGE_X, L_MAIN + OV, Z_RIDGE_MAIN),
@@ -626,6 +640,12 @@ def build_view(view: str, W=1400, H=900):
             "sun": (0.58, -0.62, 0.53),
             "title": "SØRØST (SØ) — 100 % symmetrisk sørgavl + 4 matchende østvinduer + 4,0 m Skiferterrasse",
         },
+        "n": {
+            "pos": (420.0, 4150.0, 200.0),
+            "target": (370.0, 1166.0, 390.0),
+            "sun": (-0.52, 0.65, 0.55),
+            "title": "ADKOMST NORD (N) — Ankomstperspektiv i øyehøyde mot nordfasade, portal & vest-fløy",
+        },
     }
     cfg = configs[view]
     cam = Camera3D(pos=cfg["pos"], target=cfg["target"], fov_deg=36.0, cx=W / 2.0, cy=H * 0.54, width=W)
@@ -636,6 +656,9 @@ def build_view(view: str, W=1400, H=900):
     add_main_house_shell(sc, view)
     add_main_roof(sc, view)
     add_west_wing_and_veranda(sc, view)
+    if view == "n":
+        sc.add_line((-OV, L_MAIN + OV, Z_OV), (RIDGE_X, L_MAIN + OV, Z_RIDGE_MAIN), stroke="#0f172a", sw=5.0, layer=2.6)
+        sc.add_line((W_MAIN + OV, L_MAIN + OV, Z_OV), (RIDGE_X, L_MAIN + OV, Z_RIDGE_MAIN), stroke="#0f172a", sw=5.0, layer=2.6)
     # CRITICAL 3D OCCLUSION: In SV, chimney is SOUTH of cross-gable (in front -> layer=10).
     # In NV, chimney sits BEHIND the cross-gable's north roof slope (layer=9) -> chimney MUST be layer=8 so roof occludes its base cleanly!
     chim_layer = 10 if view == "sv" else (8 if view == "nv" else 1)
@@ -667,6 +690,9 @@ def main():
         els, title = build_view(view, W, H)
         panels[view] = (els, title)
         save_single(os.path.join(OUT_DIR, f"perspektiv_3d_konsolidering_{view}.svg"), W, H, els, title)
+
+    els_n, title_n = build_view("n", W, H)
+    save_single(os.path.join(OUT_DIR, "perspektiv_3d_konsolidering_nord.svg"), W, H, els_n, title_n)
 
     # Combined 2×2 sheet (2880 × 1980)
     CW, CH = 2880, 1980
