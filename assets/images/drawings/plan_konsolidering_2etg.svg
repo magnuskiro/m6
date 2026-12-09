@@ -92,7 +92,7 @@
 <rect x="993.0" y="576.0" width="14.0" height="414.0" fill="#1e293b" stroke="none" stroke-width="1"/>
 <rect x="956.5" y="983.0" width="43.5" height="14.0" fill="#1e293b" stroke="none" stroke-width="1"/>
 <rect x="949.0" y="990.0" width="15.0" height="398.0" fill="#1e293b" stroke="none" stroke-width="1"/>
-<text x="963.0" y="481.0" font-size="12.5" font-weight="800" fill="#0369a1" text-anchor="middle">Hovedmøne 32,7° = bærevegg Bad &amp; Sov 2 (3 980 | 150 | 4 110 mm)</text>
+<text x="963.0" y="301.0" font-size="11.5" font-weight="800" fill="#0369a1" text-anchor="middle">Hovedmøne 32,7° = bærevegg Bad &amp; Sov 2 (3 980 | 150 | 4 110 mm)</text>
 <rect x="950.5" y="1011.0" width="12.0" height="18.0" fill="#0284c7" stroke="#ffffff" stroke-width="1.2" rx="2"/>
 <text x="942.0" y="1024.0" font-size="8.8" font-weight="700" fill="#0369a1" text-anchor="end">Rør → 1.etg</text>
 <text x="977.0" y="1540.0" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle" transform="rotate(-90 977.0 1540.0)">Mønebjelke i tak (3,17 m spenn)</text>
@@ -297,11 +297,25 @@
 <line x1="170.0" y1="1138.5" x2="768.5" y2="1138.5" stroke="#0284c7" stroke-width="2.3" stroke-dasharray="12,6" opacity="0.88"/>
 <line x1="470.0" y1="840.0" x2="768.5" y2="1138.5" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="8,5" opacity="0.88"/>
 <line x1="470.0" y1="1437.0" x2="768.5" y2="1138.5" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="8,5" opacity="0.88"/>
-<rect x="801.0" y="345.0" width="595.0" height="210.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,4" opacity="0.55"/>
-<rect x="781.0" y="315.0" width="635.0" height="240.0" fill="none" stroke="#0284c7" stroke-width="1.9" stroke-dasharray="10,5" opacity="0.82"/>
-<line x1="1098.5" y1="315.0" x2="1098.5" y2="555.0" stroke="#0284c7" stroke-width="1.9" stroke-dasharray="10,5" opacity="0.82"/>
-<text x="1098.5" y="393.0" font-size="10.2" font-weight="800" fill="#0369a1" text-anchor="middle">32,7° parallelt saltak (5,95 × 2,10 m • møne 5,11 m)</text>
-<text x="1098.5" y="410.0" font-size="9.0" font-weight="600" fill="#475569" text-anchor="middle">(2,55 m portal + 3,40 m bod/kjeller)</text>
+<rect x="801.0" y="345.0" width="595.0" height="210.0" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+<rect x="819.0" y="363.0" width="559.0" height="192.0" fill="#fefce8" stroke="#475569" stroke-width="1.4" opacity="0.92"/>
+<line x1="996.0" y1="363.0" x2="996.0" y2="555.0" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,4"/>
+<line x1="1201.0" y1="363.0" x2="1201.0" y2="555.0" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="990.0" y="459.0" font-size="7.6" font-weight="700" fill="#b45309" text-anchor="middle" transform="rotate(-90 990.0 459.0)">h=1,0m</text>
+<text x="1213.0" y="459.0" font-size="7.6" font-weight="700" fill="#b45309" text-anchor="middle" transform="rotate(-90 1213.0 459.0)">h=1,0m</text>
+<rect x="1058.5" y="345.0" width="80.0" height="18.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1058.5" y1="349.0" x2="1138.5" y2="349.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1058.5" y1="359.0" x2="1138.5" y2="359.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1068.0" y="554.0" width="70.0" height="23.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="1068.0" y1="565.5" x2="1068.0" y2="495.5" stroke="#334155" stroke-width="3.5"/>
+<path d="M 1068.0 495.5 A 70 70 0 0 1 1138.0 565.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<text x="1103.0" y="545.0" font-size="8.0" font-weight="800" fill="#c2410c" text-anchor="middle">Kottdør 70×140</text>
+<rect x="781.0" y="315.0" width="635.0" height="240.0" fill="none" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="10,5" opacity="0.88"/>
+<line x1="1098.5" y1="315.0" x2="1098.5" y2="555.0" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="10,5" opacity="0.88"/>
+<text x="1098.5" y="397.0" font-size="10.0" font-weight="800" fill="#0f172a" text-anchor="middle">KOTT / LOFT NORD (~10,5 m² gulv)</text>
+<text x="1098.5" y="413.0" font-size="8.6" font-weight="700" fill="#0369a1" text-anchor="middle">32,7° tak • 1,66 m møne (3,9 m² ≥1,0 m)</text>
+<text x="908.0" y="459.0" font-size="8.2" font-weight="600" fill="#64748b" text-anchor="middle">Skråtak &lt;1,0 m</text>
+<text x="1290.0" y="459.0" font-size="8.2" font-weight="600" fill="#64748b" text-anchor="middle">Skråtak &lt;1,0 m</text>
 <text x="1316.0" y="1801.0" font-size="9.8" font-weight="800" fill="#0369a1" text-anchor="middle">Blå stiplet = tak 32,7° inkl. 0,60 m utstikk</text>
 <text x="624.0" y="685.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Trapp</text>
 <text x="624.0" y="709.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">4,8 m²</text>
