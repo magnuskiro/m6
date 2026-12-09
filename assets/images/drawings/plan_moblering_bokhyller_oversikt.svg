@@ -3,8 +3,8 @@
 <rect x="0" y="0" width="3360" height="138" fill="#0f172a"/>
 <rect x="0" y="132" width="3360" height="6" fill="#7c3aed"/>
 <text x="60" y="58" font-size="36" font-weight="800" fill="#ffffff">M6 (#50) — KOMPLETT MØBLERINGS- &amp; BOKHYLLEPLAN (1. + 2. ETASJE • IKEA-MODULER)</text>
-<text x="60" y="102" font-size="20" font-weight="500" fill="#ddd6fe">Inkl. sofaer trukket ut + Hall/Repos + vest for glassdør + pipe-sone • Totalt ~31,2 løpemeter bokhyller + ~10,25 m PAX!</text>
-<text x="860" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE — ~12,4 m BILLY/hyller • 4,5 m PAX • 2,4 m BESTÅ</text>
+<text x="60" y="102" font-size="20" font-weight="500" fill="#ddd6fe">Inkl. trukket sofa + Hall/Repos + V for glassdør + pipe + Kjøkken Ø for dør • Totalt ~32,4 løpemeter bokhyller + ~10,25 m PAX!</text>
+<text x="860" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE — ~13,6 m BILLY/hyller • 4,5 m PAX • 2,4 m BESTÅ</text>
 <text x="2550" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (ALT B) — ~18,8 m BILLY/bokhyller • 5,75 m PAX • 1,8 m BESTÅ</text>
 <line x1="1680" y1="196" x2="1680" y2="2395" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>
 <rect x="60" y="156" width="24" height="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" rx="3"/>
@@ -670,6 +670,9 @@
 <line x1="817.0" y1="1628.0" x2="829.0" y2="1628.0" stroke="#047857" stroke-width="1.5"/>
 <line x1="817.0" y1="1714.0" x2="829.0" y2="1714.0" stroke="#047857" stroke-width="1.5"/>
 <text x="833.0" y="1671.0" font-size="7.8" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 833.0 1671.0)">86 cm</text>
+<rect x="1071.0" y="1726.0" width="120.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="1131.0" y="1736.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V12: BILLY 120×28</text>
+<text x="1131.0" y="1747.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">vegg 148 (øy -25cm)</text>
 <rect x="981.0" y="1062.0" width="58.0" height="250.0" fill="#d1fae5" stroke="#059669" stroke-width="2.0" rx="3"/>
 <text x="1006.0" y="1187.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 1006.0 1187.0)">V10: PAX 250×58</text>
 <text x="1016.0" y="1187.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1016.0 1187.0)">2×100+50 (vegg 276)</text>
@@ -1229,11 +1232,11 @@
 <text x="405" y="2633" font-size="14.5" font-weight="800" fill="#047857">88 + 117 + 203</text>
 <text x="555" y="2633" font-size="14.5" font-weight="700" fill="#0369a1">Metall 80 (pipe) + HAVSTA 81 + 2×BILLY 80</text>
 <text x="980" y="2633" font-size="13.5" font-weight="600" fill="#475569">NB: brannkrav teglpipe</text>
-<text x="78" y="2669" font-size="14.5" font-weight="800" fill="#7c3aed">V9</text>
-<text x="155" y="2669" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue — sørvegg</text>
-<text x="405" y="2669" font-size="14.5" font-weight="800" fill="#047857">148 cm</text>
-<text x="555" y="2669" font-size="14.5" font-weight="700" fill="#0369a1">BESTÅ skjenk 120×40</text>
-<text x="980" y="2669" font-size="13.5" font-weight="600" fill="#475569">86 cm til bord</text>
+<text x="78" y="2669" font-size="14.5" font-weight="800" fill="#7c3aed">V9/12</text>
+<text x="155" y="2669" font-size="14.5" font-weight="700" fill="#0f172a">Sørvegg V &amp; Ø for dør</text>
+<text x="405" y="2669" font-size="14.5" font-weight="800" fill="#047857">148 + 148 cm</text>
+<text x="555" y="2669" font-size="14.5" font-weight="700" fill="#0369a1">BESTÅ 120×40 (V) + BILLY 120×28 (Kjøkken Ø)</text>
+<text x="980" y="2669" font-size="13.5" font-weight="600" fill="#475569">Skyv øy 25 cm N -&gt; 82 cm</text>
 <rect x="62" y="2681" width="1586" height="36" fill="#f8fafc"/>
 <text x="78" y="2705" font-size="14.5" font-weight="800" fill="#7c3aed">V10/11</text>
 <text x="155" y="2705" font-size="14.5" font-weight="700" fill="#0f172a">Sov / Kontor 1.etg</text>

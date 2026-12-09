@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="1920" height="132" fill="#0f172a"/>
 <rect x="0" y="126" width="1920" height="6" fill="#7c3aed"/>
 <text x="54" y="56" font-size="31" font-weight="800" fill="#ffffff">M6 (#50) — 1. ETASJE: MØBLERING, BOKHYLLER &amp; ÅPNE VEGGER (IKEA-MÅL)</text>
-<text x="54" y="98" font-size="18" font-weight="500" fill="#ddd6fe">Inkl. sofaer trukket ut (+4,8 m), vest for glassdør (V3b) &amp; pipe-sone (V7b) • Total bokhylleplass 1. etg: ~12,4 løpemeter!</text>
+<text x="54" y="98" font-size="18" font-weight="500" fill="#ddd6fe">Inkl. trukket sofa (+4,8 m), V for glassdør (V3b), pipe (V7b) &amp; kjøkken Ø for dør (V12) • Total bokhylleplass 1. etg: ~13,6 løpemeter!</text>
 <rect x="54" y="152" width="24" height="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" rx="3"/>
 <text x="86" y="166" font-size="15" font-weight="700" fill="#0f172a">Bokhyller (BILLY 80/40×28 • KALLAX)</text>
 <rect x="439" y="152" width="24" height="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="3"/>
@@ -667,6 +667,9 @@
 <line x1="822.0" y1="1578.0" x2="834.0" y2="1578.0" stroke="#047857" stroke-width="1.5"/>
 <line x1="822.0" y1="1664.0" x2="834.0" y2="1664.0" stroke="#047857" stroke-width="1.5"/>
 <text x="838.0" y="1621.0" font-size="7.8" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 838.0 1621.0)">86 cm</text>
+<rect x="1076.0" y="1676.0" width="120.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="1136.0" y="1686.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V12: BILLY 120×28</text>
+<text x="1136.0" y="1697.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">vegg 148 (øy -25cm)</text>
 <rect x="986.0" y="1012.0" width="58.0" height="250.0" fill="#d1fae5" stroke="#059669" stroke-width="2.0" rx="3"/>
 <text x="1011.0" y="1137.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 1011.0 1137.0)">V10: PAX 250×58</text>
 <text x="1021.0" y="1137.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1021.0 1137.0)">2×100+50 (vegg 276)</text>
@@ -713,11 +716,11 @@
 <text x="399" y="2528" font-size="14.5" font-weight="800" fill="#047857">88 + 117 + 203</text>
 <text x="549" y="2528" font-size="14.5" font-weight="700" fill="#0369a1">Metall 80 (pipe) + HAVSTA 81 + 2×BILLY 80</text>
 <text x="974" y="2528" font-size="13.5" font-weight="600" fill="#475569">NB: brannkrav teglpipe</text>
-<text x="72" y="2564" font-size="14.5" font-weight="800" fill="#7c3aed">V9</text>
-<text x="149" y="2564" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue — sørvegg</text>
-<text x="399" y="2564" font-size="14.5" font-weight="800" fill="#047857">148 cm</text>
-<text x="549" y="2564" font-size="14.5" font-weight="700" fill="#0369a1">BESTÅ skjenk 120×40</text>
-<text x="974" y="2564" font-size="13.5" font-weight="600" fill="#475569">86 cm til bord</text>
+<text x="72" y="2564" font-size="14.5" font-weight="800" fill="#7c3aed">V9/12</text>
+<text x="149" y="2564" font-size="14.5" font-weight="700" fill="#0f172a">Sørvegg V &amp; Ø for dør</text>
+<text x="399" y="2564" font-size="14.5" font-weight="800" fill="#047857">148 + 148 cm</text>
+<text x="549" y="2564" font-size="14.5" font-weight="700" fill="#0369a1">BESTÅ 120×40 (V) + BILLY 120×28 (Kjøkken Ø)</text>
+<text x="974" y="2564" font-size="13.5" font-weight="600" fill="#475569">Skyv øy 25 cm N -&gt; 82 cm</text>
 <rect x="56" y="2576" width="1808" height="36" fill="#f8fafc"/>
 <text x="72" y="2600" font-size="14.5" font-weight="800" fill="#7c3aed">V10/11</text>
 <text x="149" y="2600" font-size="14.5" font-weight="700" fill="#0f172a">Sov / Kontor 1.etg</text>
