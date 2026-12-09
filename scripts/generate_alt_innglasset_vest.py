@@ -30,13 +30,17 @@ from generate_3d_perspektiv_eksakt import Camera3D, Scene3D
 
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
-# Exact window spans for 7 × M12×14 (120 × 140 cm) korspost windows around 2F Glassveranda:
-# West wall (Y_plan = 345..822, W = 477 cm): 42,5 | 120 | 16 | 120 | 16 | 120 | 42,5
-WEST_WINS_PLAN = [(387.5, 507.5), (523.5, 643.5), (659.5, 779.5)]
+# Exact 100 % vertically aligned 1F = 2F window spans on 2F West Wing (4,77 × 3,00 m):
+# West wall (Y_plan = 345..822, W = 477 cm): 74,5 | [60] | 24 | [160] | 24 | [60] | 74,5 (EXACT match to 1F 60+160dør+60!)
+WEST_WINS_PLAN = [
+    (419.5, 479.5, True),    # M6×14 (60×140, single)
+    (503.5, 663.5, False),   # 160×140 korspost (centered directly over 160 cm 1F double door!)
+    (687.5, 747.5, True),    # M6×14 (60×140, single)
+]
 # In 3D (Y_3d = 1166 - Y_plan):
-WEST_WINS_3D = [(1166.0 - y2, 1166.0 - y1) for (y1, y2) in reversed(WEST_WINS_PLAN)]
-# South & North side walls (X = -300..0, D = 300 cm): 23 | 120 | 14 | 120 | 23
-SIDE_WINS_X = [(-277.0, -157.0), (-143.0, -23.0)]
+WEST_WINS_3D = [(1166.0 - y2, 1166.0 - y1, single) for (y1, y2, single) in reversed(WEST_WINS_PLAN)]
+# South & North side walls (X = -300..0, D = 300 cm): ONLY 1 centered M12×14 (120×140) matching 1F!
+SIDE_WINS_X = [(-210.0, -90.0)]
 
 
 # =============================================================================
@@ -63,23 +67,23 @@ def build_plan_2etg():
     pb.rect(-wd + 46, wy2 - 104, 64, 64, fill="#ffffff", stroke="#475569", sw=1.4, rx=8)
     pb.rect(-wd + 148, wy2 - 104, 64, 64, fill="#ffffff", stroke="#475569", sw=1.4, rx=8)
 
-    # 7 × standard 120×140 cm korspost windows (3 west + 2 north + 2 south!)
-    for y1, y2 in WEST_WINS_PLAN:
+    # 100 % vertically aligned 1F = 2F windows (60 + 160 + 60 west + 1 × 120×140 north + 1 × 120×140 south!)
+    for y1, y2, _ in WEST_WINS_PLAN:
         pb.window_v(-wd + wo / 2, y1, y2, wo)
     for x1, x2 in SIDE_WINS_X:
         pb.window_h(x1, x2, wy1 + wo / 2, wo)
         pb.window_h(x1, x2, wy2 - wo / 2, wo)
 
     # Labels
-    pb.text(-wd - 20, wmid, "3 × 120×140 korspost (82 % glass)", size=9.2, weight="800", fill="#0369a1", rotate=-90)
-    pb.text(-wd / 2, wy1 - 14, "2 × 120×140 korspost (nord)", size=8.8, weight="800", fill="#0369a1")
-    pb.text(-wd / 2, wy2 + 20, "2 × 120×140 korspost (sør)", size=8.8, weight="800", fill="#0369a1")
+    pb.text(-wd - 20, wmid, "60 + 160 + 60 (100 % likt 1. etg!)", size=9.2, weight="800", fill="#0369a1", rotate=-90)
+    pb.text(-wd / 2, wy1 - 14, "1 × 120×140 (likt 1. etg)", size=8.8, weight="800", fill="#0369a1")
+    pb.text(-wd / 2, wy2 + 20, "1 × 120×140 (likt 1. etg)", size=8.8, weight="800", fill="#0369a1")
 
     pb.rect(-wd + 30, wmid - 44, wd - 60, 82, fill="#ffffff", stroke="#0284c7", sw=1.8, rx=8, opacity=0.94)
-    pb.text(-wd / 2, wmid - 19, "GLASSVERANDA / HAGESTUE", size=12.5, weight="800", fill="#0369a1")
+    pb.text(-wd / 2, wmid - 19, "INNEBYGD STUE / VERANDA", size=12.2, weight="800", fill="#0369a1")
     pb.text(-wd / 2, wmid - 1, "12,1 m² innv. (14,3 m² BTA • 4,77×3,00 m)", size=10.2, weight="700", fill="#0f172a")
-    pb.text(-wd / 2, wmid + 16, "7 stk 120×140 korspost-vinduer • hvit kledning", size=8.4, weight="700", fill="#047857")
-    pb.text(-wd / 2, wmid + 30, "(beholder 160 cm glassdør mot Spisestue 2.etg)", size=8.2, weight="600", fill="#475569")
+    pb.text(-wd / 2, wmid + 16, "60+160+60 vest • 1×120 nord • 1×120 sør", size=8.4, weight="700", fill="#047857")
+    pb.text(-wd / 2, wmid + 30, "(100 % loddrett linjert med 1. etg!)", size=8.2, weight="600", fill="#475569")
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -91,13 +95,13 @@ def build_plan_2etg():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="136" fill="#0f172a"/>',
         f'<rect x="0" y="130" width="{W}" height="6" fill="#0284c7"/>',
-        f'<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — KLASSISK GLASSVERANDA I 2. ETG MOT VEST (7 × 120×140)")}</text>',
-        f'<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">{esc("Samme hvite liggende kledning & korspost-stil som 1. etg og resten av huset, men med 8,4 meter løpende vindusflater (3 vest + 2 sør + 2 nord)!")}</text>',
+        f'<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — 2-ETG VEST-FLØY (LIKE VINDUER OPPE SOM NEDE)")}</text>',
+        f'<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">{esc("100 % loddrett linjert med 1. etg: 60 + 160 + 60 mot vest, 1 × 120×140 mot nord og 1 × 120×140 mot sør • 12,1 m² innv. (14,3 m² BTA)")}</text>',
         f'<g transform="translate({W - 115}, 68)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
         '<text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="{W / 2}" y="182" font-size="22.5" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — Klassisk Glassveranda / Hagestue (12,1 m² innv. / 14,3 m² BTA) • 7 × 120×140 korspost-vinduer</text>',
+        f'<text x="{W / 2}" y="182" font-size="22.5" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — Innebygd 2. etg vest-fløy (12,1 m² innv.) • 60+160+60 vest + 1×120 nord + 1×120 sør</text>',
     ]
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 116}" width="{W - 116}" height="86" fill="#ffffff" stroke="#bae6fd" stroke-width="2" rx="10"/>')
@@ -137,9 +141,9 @@ def build_facade_vest_sor():
     d_vest.siding(gf.WY1, -gf.Z_EAVES, gf.W_CW, gf.Z_EAVES - 320)
     # Subtle horizontal belt trim between 1F and 2F (Z=320)
     d_vest.rect(gf.WY1 - 3, -324, gf.W_CW + 6, 10, fill="#ffffff", stroke="#334155", sw=1.4)
-    # 3 × M12×14 (120 × 140 cm) korspost windows at Z=410..550 (top = -550, height = 140 — 100 % aligned w/ 2F!)
-    for y1, y2 in WEST_WINS_PLAN:
-        d_vest.kors_win(y1, -550, 120, 140, single=False)
+    # 60 + 160 + 60 korspost windows at Z=410..550 (100 % vertically aligned over 1F 60 + 160 door + 60!)
+    for y1, y2, single in WEST_WINS_PLAN:
+        d_vest.kors_win(y1, -550, y2 - y1, 140, single=single)
     # Re-draw crisp 32,7° gable triangle & dark roof verge on top of Z=610
     z_rw = -gf.Z_RIDGE_WING
     z_ov_w = -(gf.Z_EAVES - 60.0 * gf.T_MAIN)
@@ -153,7 +157,7 @@ def build_facade_vest_sor():
         (gf.WY1 - 64, z_ov_w + 2), (gf.WMID, z_rw - 15), (gf.WY2 + 64, z_ov_w + 2),
         (gf.WY2 + 52, z_ov_w + 12), (gf.WMID, z_rw + 4), (gf.WY1 - 52, z_ov_w + 12),
     ], fill="#1e293b", stroke="#0f172a", sw=2)
-    d_vest.text(gf.WMID, -365, "Glassveranda 2.etg (3 × 120×140 korspost)", size=10.5, weight="800", fill="#0369a1")
+    d_vest.text(gf.WMID, -365, "2.etg vest (60 + 160 + 60 — 100 % likt 1.etg!)", size=10.2, weight="800", fill="#0369a1")
 
     # --- SOUTH ELEVATION: Enclosed 2F classic white clapboard side wall (-300..0, Z=320..610) + 2 × 120×140 korspost! ---
     d_sor.rect(-gf.WEST_D, -gf.Z_EAVES, gf.WEST_D, gf.Z_EAVES - 320, fill="#f8fafc", stroke="#1e293b", sw=2.5)
@@ -166,7 +170,7 @@ def build_facade_vest_sor():
                fill="#1e293b", stroke="#0f172a", sw=2.2)
     for ry in range(int(-gf.Z_RIDGE_WING) + 24, -595, 28):
         d_sor.line(-gf.WEST_D - 56, ry, 0, ry, stroke="#334155", sw=0.9)
-    d_sor.text(-gf.WEST_D / 2, -365, "2 × 120×140 korspost", size=9.8, weight="800", fill="#0369a1")
+    d_sor.text(-gf.WEST_D / 2, -365, "1 × 120×140 (likt 1.etg)", size=9.8, weight="800", fill="#0369a1")
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -174,8 +178,8 @@ def build_facade_vest_sor():
         f'<rect width="{W}" height="{H}" fill="#faf9f6"/>',
         f'<rect x="0" y="0" width="{W}" height="118" fill="#0f172a"/>',
         f'<rect x="0" y="112" width="{W}" height="6" fill="#0284c7"/>',
-        f'<text x="54" y="52" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — FASADE VEST & SØR: KLASSISK GLASSVERANDA 2. ETG (7 × 120×140)")}</text>',
-        f'<text x="54" y="92" font-size="18.5" font-weight="500" fill="#bae6fd">{esc("Samme hvite liggende trekledning & korspost-vinduer som 1. etg (Z=4,10..5,50 m = 100 % linjert med 2. etg!) • 3 vinduer vest + 2 sør + 2 nord")}</text>',
+        f'<text x="54" y="52" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — FASADE VEST & SØR: 2-ETG VEST-FLØY (LIKE VINDUER 1F = 2F)")}</text>',
+        f'<text x="54" y="92" font-size="18.5" font-weight="500" fill="#bae6fd">{esc("100 % loddrett linjert: 60 + 160 + 60 mot vest (74,5 | 60 | 24 | 160 | 24 | 60 | 74,5) + 1 × 120×140 mot sør & nord!")}</text>',
         f'<line x1="1585" y1="140" x2="1585" y2="{H - 36}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
     ]
     svg.extend(d_vest.els)
@@ -198,13 +202,13 @@ def build_3d_classic_sunroom_view(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — Klassisk glassveranda 2. etg (hvit kledning + 7 × 120×140 korspost)",
+            "title": "NORDVEST (NV) — 2-etg vest-fløy (60+160+60 vest • 1×120 nord, 100 % likt 1. etg)",
         },
         "sv": {
             "pos": (-2620.0, -2140.0, 960.0),
             "target": (240.0, 420.0, 310.0),
             "sun": (-0.72, -0.50, 0.48),
-            "title": "SØRVEST (SV) — Klassisk glassveranda 2. etg + åpen 9,0 m² Syd-veranda",
+            "title": "SØRVEST (SV) — 2-etg vest-fløy (60+160+60 vest • 1×120 sør) + åpen 9,0 m² Syd-veranda",
         },
     }
     cfg = configs[view]
@@ -234,8 +238,8 @@ def build_3d_classic_sunroom_view(view: str, W=1400, H=900):
     sc.add_siding_west(-wd, wy1, wy2, z1, z2, step=28, layer=5.6)
     # Crisp horizontal belt trim at Z=320
     sc.add_line((-wd - 1.0, wy1, z1), (-wd - 1.0, wy2, z1), stroke="#475569", sw=2.2, layer=5.8, depth_bias=-5.0)
-    for y1, y2 in WEST_WINS_3D:
-        sc.add_kors_window_west(-wd, y1, y2, 410, 550, layer=6.2)
+    for y1, y2, single in WEST_WINS_3D:
+        sc.add_kors_window_west(-wd, y1, y2, 410, 550, single=single, layer=6.2)
 
     if view == "sv":
         # Enclosed 2F South side wall (Y_3d = wy1, X = -300..0, Z = 320..610) + 2 × 120×140 korspost windows!
@@ -272,8 +276,8 @@ def build_3d_sheet():
         f'<rect width="{CW}" height="{CH}" fill="#faf9f6"/>',
         f'<rect x="0" y="0" width="{CW}" height="106" fill="#0f172a"/>',
         f'<rect x="0" y="100" width="{CW}" height="6" fill="#0284c7"/>',
-        f'<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — 3D (NV & SV): KLASSISK GLASSVERANDA 2. ETG (HVIT KLEDNING + 7 × 120×140)")}</text>',
-        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("100 % samme stil som 1. etg og resten av huset (hvit liggende kledning, 90 cm brystning, 230 cm overkant) — men tett med store korspost-vinduer rundt hele rommet!")}</text>',
+        f'<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — 3D (NV & SV): 2-ETG VEST-FLØY (LIKE VINDUER OPPE SOM NEDE)")}</text>',
+        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("100 % loddrett linjert med 1. etg: 60 + 160 + 60 mot vest • 1 × 120×140 mot nord & sør • 100 % symmetrisk vestfasade (3,45 | 4,77 | 3,44 m)")}</text>',
     ]
     for view, els, title, tx in [("nv", els_nv, title_nv, 28), ("sv", els_sv, title_sv, 1452)]:
         clip_id = f"clip_gl_{view}"
