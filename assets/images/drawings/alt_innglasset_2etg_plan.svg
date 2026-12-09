@@ -4,10 +4,10 @@
 <rect width="1920" height="2320" fill="url(#grid)" opacity="0.6"/>
 <rect x="0" y="0" width="1920" height="136" fill="#0f172a"/>
 <rect x="0" y="130" width="1920" height="6" fill="#0284c7"/>
-<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">ALTERNATIV — INNGLASSET VEST-VERANDA (2. ETASJE • 14,3 m²)</text>
-<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">Basert på siste låste plan (+70 cm N, Kott/Loft Nord 10,5 m², 32,7° nord-tak) • Fullhøyde skyveglass i 2. etg vest (kaldsone/hagestue)</text>
+<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">ALTERNATIV — KLASSISK GLASSVERANDA I 2. ETG MOT VEST (7 × 120×140)</text>
+<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">Samme hvite liggende kledning &amp; korspost-stil som 1. etg og resten av huset, men med 8,4 meter løpende vindusflater (3 vest + 2 sør + 2 nord)!</text>
 <g transform="translate(1805, 68)"><circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/><text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>
-<text x="960.0" y="182" font-size="23" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — Innglasset 14,3 m² Vest-veranda (skyveglass V+N+S) • Beholder isolert 160 cm verandadør mot Spisestue</text>
+<text x="960.0" y="182" font-size="22.5" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — Klassisk Glassveranda / Hagestue (12,1 m² innv. / 14,3 m² BTA) • 7 × 120×140 korspost-vinduer</text>
 <polygon points="530.0,555.0 1396.0,555.0 1396.0,1721.0 530.0,1721.0" fill="#334155" stroke="#0f172a" stroke-width="3" stroke-linejoin="miter"/>
 <polygon points="551.0,576.0 1375.0,576.0 1375.0,1700.0 551.0,1700.0" fill="#ffffff" stroke="#334155" stroke-width="2" stroke-linejoin="miter"/>
 <rect x="230.0" y="900.0" width="300.0" height="477.0" fill="#fef3c7" stroke="#334155" stroke-width="2.6" opacity="0.76"/>
@@ -390,22 +390,43 @@
 <line x1="1189.0" y1="1721.0" x2="1217.0" y2="1721.0" stroke="#059669" stroke-width="2"/>
 <line x1="1189.0" y1="1951.0" x2="1217.0" y2="1951.0" stroke="#059669" stroke-width="2"/>
 <text x="1225.0" y="1836.0" font-size="20" font-weight="600" fill="#059669" text-anchor="middle" transform="rotate(-90 1225.0 1836.0)">2,30 m</text>
-<rect x="230.0" y="900.0" width="300.0" height="477.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.2" opacity="0.32"/>
-<rect x="227.0" y="897.0" width="12.0" height="483.0" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
-<rect x="227.0" y="897.0" width="306.0" height="12.0" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
-<rect x="227.0" y="1368.0" width="306.0" height="12.0" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
-<line x1="233.0" y1="906.0" x2="233.0" y2="1371.0" stroke="#0284c7" stroke-width="2.6"/>
-<line x1="236.0" y1="903.0" x2="524.0" y2="903.0" stroke="#0284c7" stroke-width="2.6"/>
-<line x1="236.0" y1="1374.0" x2="524.0" y2="1374.0" stroke="#0284c7" stroke-width="2.6"/>
-<text x="212.0" y="1138.5" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 212.0 1138.5)">4-felts skyveglass (100 % åpningsbart)</text>
-<text x="380.0" y="886.0" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">Skyveglass nord (3 felt)</text>
-<text x="380.0" y="1397.0" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">Skyveglass sør (3 felt)</text>
-<rect x="256.0" y="1092.5" width="248.0" height="86.0" fill="#ffffff" stroke="#0284c7" stroke-width="2.0" opacity="0.94" rx="8"/>
-<text x="380.0" y="1118.5" font-size="13.5" font-weight="800" fill="#0369a1" text-anchor="middle">INNGLASSET VERANDA</text>
-<text x="380.0" y="1137.5" font-size="11.0" font-weight="700" fill="#0f172a" text-anchor="middle">Hagestue • 14,3 m² (4,77 × 3,00 m)</text>
-<text x="380.0" y="1154.5" font-size="8.6" font-weight="700" fill="#047857" text-anchor="middle">(uoppvarmet kaldsone • 160 cm isolert dør inne)</text>
-<text x="380.0" y="1169.5" font-size="8.4" font-weight="600" fill="#475569" text-anchor="middle">Skyveglass V + N + S • lunt vår/høst/kveld!</text>
+<polygon points="230.0,900.0 530.0,900.0 530.0,1377.0 230.0,1377.0" fill="#334155" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="miter"/>
+<polygon points="251.0,921.0 530.0,921.0 530.0,1356.0 251.0,1356.0" fill="#fffbeb" stroke="#334155" stroke-width="1.8" stroke-linejoin="miter"/>
+<rect x="272.0" y="936.0" width="178.0" height="66.0" fill="#ffffff" stroke="#475569" stroke-width="1.5" rx="6"/>
+<rect x="272.0" y="936.0" width="178.0" height="18.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" rx="3"/>
+<rect x="306.0" y="1022.0" width="110.0" height="48.0" fill="#ffffff" stroke="#475569" stroke-width="1.4" rx="4"/>
+<rect x="276.0" y="1273.0" width="64.0" height="64.0" fill="#ffffff" stroke="#475569" stroke-width="1.4" rx="8"/>
+<rect x="378.0" y="1273.0" width="64.0" height="64.0" fill="#ffffff" stroke="#475569" stroke-width="1.4" rx="8"/>
+<rect x="230.0" y="942.5" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="235.5" y1="942.5" x2="235.5" y2="1062.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="245.5" y1="942.5" x2="245.5" y2="1062.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="230.0" y="1078.5" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="235.5" y1="1078.5" x2="235.5" y2="1198.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="245.5" y1="1078.5" x2="245.5" y2="1198.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="230.0" y="1214.5" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="235.5" y1="1214.5" x2="235.5" y2="1334.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="245.5" y1="1214.5" x2="245.5" y2="1334.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="253.0" y="900.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="253.0" y1="905.5" x2="373.0" y2="905.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="253.0" y1="915.5" x2="373.0" y2="915.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="253.0" y="1356.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="253.0" y1="1361.5" x2="373.0" y2="1361.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="253.0" y1="1371.5" x2="373.0" y2="1371.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="387.0" y="900.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="387.0" y1="905.5" x2="507.0" y2="905.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="387.0" y1="915.5" x2="507.0" y2="915.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="387.0" y="1356.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="387.0" y1="1361.5" x2="507.0" y2="1361.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="387.0" y1="1371.5" x2="507.0" y2="1371.5" stroke="#0284c7" stroke-width="3.5"/>
+<text x="210.0" y="1138.5" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 210.0 1138.5)">3 × 120×140 korspost (82 % glass)</text>
+<text x="380.0" y="886.0" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">2 × 120×140 korspost (nord)</text>
+<text x="380.0" y="1397.0" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">2 × 120×140 korspost (sør)</text>
+<rect x="260.0" y="1094.5" width="240.0" height="82.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" opacity="0.94" rx="8"/>
+<text x="380.0" y="1119.5" font-size="12.5" font-weight="800" fill="#0369a1" text-anchor="middle">GLASSVERANDA / HAGESTUE</text>
+<text x="380.0" y="1137.5" font-size="10.2" font-weight="700" fill="#0f172a" text-anchor="middle">12,1 m² innv. (14,3 m² BTA • 4,77×3,00 m)</text>
+<text x="380.0" y="1154.5" font-size="8.4" font-weight="700" fill="#047857" text-anchor="middle">7 stk 120×140 korspost-vinduer • hvit kledning</text>
+<text x="380.0" y="1168.5" font-size="8.2" font-weight="600" fill="#475569" text-anchor="middle">(beholder 160 cm glassdør mot Spisestue 2.etg)</text>
 <rect x="58" y="2204" width="1804" height="86" fill="#ffffff" stroke="#bae6fd" stroke-width="2" rx="10"/>
-<text x="90" y="2240" font-size="15.5" font-weight="800" fill="#0369a1">• Innglasset uoppvarmet hagestue (14,3 m²): 4-felts skyveglass vest + 3-felts nord/sør • Åpnes helt om sommeren, forlenger sesongen april–oktober!</text>
-<text x="90" y="2272" font-size="15" font-weight="600" fill="#1e293b">• Beholder isolert M16×23 verandadør i klimaskallet (X=0) -&gt; null TEK17 energikrav på hagestua, samme 32,7° tverrgavl &amp; +33 cm pipeklaring!</text>
+<text x="90" y="2240" font-size="15.5" font-weight="800" fill="#0369a1">• 100 % helhetlig kystvilla-stil: hvit liggende kledning (90 cm brystning) + 7 standard 120×140 korspost-vinduer i eksakt 230 cm overkant som resten av 2. etg!</text>
+<text x="90" y="2272" font-size="15" font-weight="600" fill="#1e293b">• Kan bygges uoppvarmet (kaldsone m/ isolert 160 cm dør i X=0) ELLER fullisolert som ekstra utsiktsstue/vinterhage • Samme 32,7° tverrgavl &amp; +33 cm pipeklaring!</text>
 </svg>
