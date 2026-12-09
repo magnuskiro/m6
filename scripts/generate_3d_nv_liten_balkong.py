@@ -20,13 +20,14 @@ OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
 
 def add_discreet_nw_balcony(sc: Scene3D, view: str):
-    """Cantilevered 3,00 × 1,40 m (4,2 m² — full depth of west wing!) with frameless clear glass railing.
-    - 120 × 228 cm double glass balcony door (X = -210..-90, Z = 322..550) aligned 100 % over 1F 120×140 window!
-    - Zero columns (1,40 m cantilever from floor joists) -> super light & floating!
-    - Deck Z=320 sits 50 cm ABOVE 1F Trapp window (270) & 90 cm BELOW 2F Trapp window (410) — zero window clash!
+    """3,00 × 2,40 m (7,2 m²) NV glass balcony extending cleanly past the Trapp west window (Y_3d=920..1040).
+    - North edge at Y_3d = 1061 (21 cm clear north of Trapp window frame -> glass railing lands on solid white wall!)
+    - Full 3,00 m width flush with west wing (X = -300..0)
+    - Supported on both house walls + ONLY 1 slim white corner column at NW outer corner (-290, 1051)!
+    - Frameless clear tempered glass railing + 120×228 balcony door aligned over 1F 120×140 window.
     """
-    bx1, bx2 = -g3.WEST_D, 0.0              # -300 .. 0 (full 3,00 m depth of west wing!)
-    by1, by2 = g3.WY2_3D, g3.WY2_3D + 140.0 # 821 .. 961 (1,40 m deep -> plenty of room for 2 chairs + table!)
+    bx1, bx2 = -g3.WEST_D, 0.0              # -300 .. 0 (3,00 m)
+    by1, by2 = g3.WY2_3D, 1061.0            # 821 .. 1061 (2,40 m — 21 cm clear past Trapp window at 1040!)
     zf = g3.Z_FLOOR2                         # 320.0
     rh = 100.0
     l_base = 5.4 if view == "nv" else 1.35
@@ -35,7 +36,10 @@ def add_discreet_nw_balcony(sc: Scene3D, view: str):
     # 1) 120 × 228 cm double glass balcony door on north wall of 2F hagestue (X = -210..-90, Z = 322..550)
     g3.add_kors_north(sc, by1, -210, -90, 322, 550, single=False, is_door=True, layer=l_base)
 
-    # 2) Slim cantilevered timber deck + thin 18 cm white fascia (ZERO columns!)
+    # 2) Single slim white square column at outer NW corner (-292, 1053) from slate terrace (Z=12) to fascia (Z=302)
+    g3.add_column(sc, bx1 + 8, by2 - 8, 12.0, zf - 18.0, w=15.0, layer=l_base)
+
+    # 3) Timber deck + thin 18 cm white fascia
     sc.add_poly([(bx1, by1, zf), (bx2, by1, zf), (bx2, by2, zf), (bx1, by2, zf)],
                 "#d6b084", stroke="#78350f", sw=1.0, layer=l_base + 0.1, ambient=0.78)
     sc.add_poly([(bx1, by2, zf - 18), (bx2, by2, zf - 18), (bx2, by2, zf), (bx1, by2, zf)],
@@ -45,13 +49,14 @@ def add_discreet_nw_balcony(sc: Scene3D, view: str):
     sc.add_poly([(bx1, by1, zf - 18), (bx2, by1, zf - 18), (bx2, by2, zf - 18), (bx1, by2, zf - 18)],
                 "#94a3b8", stroke="#475569", sw=1.0, layer=l_base)
 
-    # 3) Frameless clear tempered glass railing (subtle translucent glass + thin top handrail!)
+    # 4) Frameless clear tempered glass railing (subtle translucent glass + thin top handrail!)
     zr = zf + rh
-    # West glass panel (X = bx1, Y = by1..by2)
+    # West glass panel (X = bx1, Y = 821..1061 = 2,40 m) w/ 1 subtle center seam
     sc.add_poly([(bx1 + 2, by1 + 2, zf + 2), (bx1 + 2, by2 - 2, zf + 2), (bx1 + 2, by2 - 2, zr), (bx1 + 2, by1 + 2, zr)],
                 "#bae6fd", stroke="#38bdf8", sw=1.0, layer=l_rail, auto_shade=False, opacity=0.34)
     sc.add_line((bx1 + 2, by1 + 2, zr), (bx1 + 2, by2 - 2, zr), stroke="#334155", sw=2.2, layer=l_rail + 0.05)
-    # North glass panel (Y = by2, X = bx1..bx2) with 1 subtle center glass seam
+    sc.add_line((bx1 + 2, (by1 + by2) / 2.0, zf + 2), (bx1 + 2, (by1 + by2) / 2.0, zr), stroke="#64748b", sw=0.9, layer=l_rail + 0.04, opacity=0.65)
+    # North glass panel (Y = by2 = 1061, X = -300..0 = 3,00 m) — lands squarely on solid wall 21 cm north of Trapp window!
     sc.add_poly([(bx1 + 2, by2 - 2, zf + 2), (bx2 - 2, by2 - 2, zf + 2), (bx2 - 2, by2 - 2, zr), (bx1 + 2, by2 - 2, zr)],
                 "#bae6fd", stroke="#38bdf8", sw=1.0, layer=l_rail + 0.02, auto_shade=False, opacity=0.34)
     sc.add_line((bx1 + 2, by2 - 2, zr), (bx2 - 2, by2 - 2, zr), stroke="#334155", sw=2.2, layer=l_rail + 0.06)
@@ -65,13 +70,13 @@ def build_view_with_nw_balcony(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — Utkraget balkong i glass (3,00 × 1,40 m = 4,2 m²) i hele tverrfløyens dybde",
+            "title": "NORDVEST (NV) — Glassbalkong (3,00 × 2,40 m = 7,2 m²) forbi trappevinduet • 1 slank hjørnesøyle",
         },
         "n": {
             "pos": (420.0, 4150.0, 200.0),
             "target": (370.0, 1166.0, 390.0),
             "sun": (-0.52, 0.65, 0.55),
-            "title": "ADKOMST NORD (N) — 3,00 × 1,40 m utkraget glassbalkong (0 søyler • plass til 2 stoler & bord)",
+            "title": "ADKOMST NORD (N) — 3,00 × 2,40 m glassbalkong (+21 cm forbi trappevindu • 1 hjørnesøyle)",
         },
     }
     cfg = configs[view]
@@ -104,8 +109,8 @@ def main():
         f'<rect width="{CW}" height="{CH}" fill="#faf9f6"/>',
         f'<rect x="0" y="0" width="{CW}" height="106" fill="#0f172a"/>',
         f'<rect x="0" y="100" width="{CW}" height="6" fill="#0284c7"/>',
-        f'<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — UTKRAGET GLASSBALKONG (3,00 × 1,40 m) UT FRA HAGESTUE 2. ETG MOT NORD")}</text>',
-        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("4,2 m² i hele tverrfløyens dybde • Rammeløst glassrekkverk & 0 søyler • Plass til 2 stoler + kafébord • 120×228 balkongdør linjert over 1.etg vindu!")}</text>',
+        f'<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — GLASSBALKONG (3,00 × 2,40 m = 7,2 m²) FORBI TRAPPEVINDUET I NV")}</text>',
+        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("Rekkverket treffer fast vegg 21 cm nord for trappevinduet • Rammeløst glassrekkverk • 1 slank hjørnesøyle • Overbygd skifer-uteplass under i 1. etg!")}</text>',
     ]
     for idx, (els, title, tx) in enumerate([(els_nv, title_nv, 28), (els_n, title_n, 1452)]):
         cid = f"clip_nwb_{idx}"
