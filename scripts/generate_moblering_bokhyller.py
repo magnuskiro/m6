@@ -88,8 +88,10 @@ def draw_floor1_moblering(pb: PlanBuilder):
     # V2: Stue nordvegg / TV-vegg (Y=366, X=21..156 = 135–156 cm) -> BESTÅ TV-benk 120×40 (65" TV!)
     draw_module(pb, 24, 368, 128, 40, "besta", "V2", "BESTÅ 120×40", "65\" TV (vegg 156)")
 
-    # V3: Stue bakvegg mot 210×80 Hall-skap (X=156, Y=366..484 = 118 cm) -> BILLY 80×28!
-    draw_module(pb, 128, 402, 28, 80, "billy", "V3", "BILLY 80", "80×28 (118)", vertical=True)
+    # V3a: Stue bakvegg mot 210×80 Hall-skap (X=156, Y=366..484 = 118 cm) -> BILLY 80×28!
+    draw_module(pb, 128, 402, 28, 80, "billy", "V3a", "BILLY 80", "80×28 (118)", vertical=True)
+    # V3b: Stue vest for glassdøra (sørgavl av 210×80 Hall-skap, Y=491, X=162..275 = 113 cm!) -> BILLY 80×28!
+    draw_module(pb, 178, 492, 80, 28, "billy", "V3b", "BILLY 80", "113 cm (V dør)")
 
     # V4: Stue vest-fløy — TREKK SOFAENE UT 30 cm FRA VEGGENE -> BOKHYLLER BAK BEGGE SOFAER!
     # Cover base wall-hugging sofas cleanly with warm floor tint, then draw pulled-out sofas + bookshelves behind!
@@ -114,8 +116,10 @@ def draw_floor1_moblering(pb: PlanBuilder):
     draw_module(pb, 174, 268, 76, 200, "pax", "V5", "2×PAX 100×58", "200 cm (+10 foring)", vertical=True)
     draw_module(pb, 434, 148, 28, 96, "pax", "V6", "STÄLL 96", "96×17", vertical=True)
 
-    # V7: Spisestue nordvegg mot murvegg SV (Y=822, X=21..138 = 117 cm) -> HAVSTA 81×36 (X=54..135, 100 % klar av V8a!)
-    draw_module(pb, 54, 824, 81, 36, "besta", "V7", "HAVSTA 81", "vegg 117 cm")
+    # V7a: Spisestue nordvegg mot murvegg SV (Y=822, X=21..138 = 117 cm) -> HAVSTA 81×36 (X=54..135, 100 % klar av V8a!)
+    draw_module(pb, 54, 824, 81, 36, "besta", "V7a", "HAVSTA 81", "vegg 117 cm")
+    # V7b: Sørsiden av pipa (X=140..228 = 88 cm) -> Ubrennbar metall/glasshylle (VITTSJÖ/FJÄLLBO 80×32 — NB brannkrav pipe!)
+    draw_module(pb, 144, 782, 82, 32, "billy", "V7b", "Metall 80", "pipe (brannkrav)")
 
     # V8: Spisestue vestvegg (nord for vindu Y=822..920 = 98 cm, sør Y=1040..1145 = 105 cm) -> 2×BILLY 80×28!
     draw_module(pb, 22, 832, 28, 80, "billy", "V8a", "BILLY 80", "98 cm", vertical=True)
@@ -226,10 +230,10 @@ def draw_floor2_moblering(pb: PlanBuilder):
 ROWS_1F = [
     ("V1", "Stue — østvegg", "234 cm", "2×BILLY 80 + 1×40 (200×28)", "123 cm fri gang"),
     ("V2", "Stue — TV-vegg N", "156 cm", "BESTÅ TV-benk 120×40 (65\" TV)", "Rett overfor sofa"),
-    ("V3", "Stue — bak Hall-skap", "118 cm", "BILLY 80×28 / KALLAX 77×39", "38 cm luft"),
+    ("V3a/b", "Stue — bak skap + V for dør", "118 + 113 cm", "2 × BILLY 80×28 (hjørne rundt Hall-skap!)", "100 % klar av glassdør"),
     ("V4a/b", "Stue — bak trukket sofa N/S", "240 + 240 cm", "2× (40 + lav 120 u/vindu + 80) = 480 cm", "52 cm benplass til bord!"),
     ("V5/6", "Privat Hall", "210 + 100 cm", "2×PAX 100×58 + STÄLL 96×17", "Ø 1,50 m fri snu"),
-    ("V7/8", "Spisestue — mur + vestvegg", "117 + 203 cm", "HAVSTA 81×37 + 2×BILLY 80×28", "100+ cm til bord"),
+    ("V7/8", "Spisestue — pipe/mur + vest", "88 + 117 + 203", "Metall 80 (pipe) + HAVSTA 81 + 2×BILLY 80", "NB: brannkrav teglpipe"),
     ("V9", "Spisestue — sørvegg", "148 cm", "BESTÅ skjenk 120×40", "86 cm til bord"),
     ("V10/11", "Sov / Kontor 1.etg", "276 + 235 cm", "PAX 250×58 + ALEX 140 + BILLY 80", "Full kontor-nisje"),
 ]
@@ -288,7 +292,7 @@ def build_single_floor(floor: int):
     if floor == 1:
         draw_floor1_moblering(pb)
         title = "M6 (#50) — 1. ETASJE: MØBLERING, BOKHYLLER & ÅPNE VEGGER (IKEA-MÅL)"
-        sub = "Sofaer trukket ut 30 cm -> +4,8 m bokhyller bak sofaer! • Total bokhylleplass 1. etg: ~10,8 løpemeter!"
+        sub = "Inkl. sofaer trukket ut (+4,8 m), vest for glassdør (V3b) & pipe-sone (V7b) • Total bokhylleplass 1. etg: ~12,4 løpemeter!"
         rows = ROWS_1F
         tbl_title = "1. ETASJE — OVERSIKT ÅPNE VEGGER & STANDARD IKEA-MODULER"
         out = os.path.join(OUT_DIR, "plan_moblering_bokhyller_1etg.svg")
@@ -333,8 +337,8 @@ def build_combined_overview():
         f'<rect x="0" y="0" width="{W}" height="138" fill="#0f172a"/>',
         f'<rect x="0" y="132" width="{W}" height="6" fill="#7c3aed"/>',
         f'<text x="60" y="58" font-size="36" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KOMPLETT MØBLERINGS- & BOKHYLLEPLAN (1. + 2. ETASJE • IKEA-MODULER)")}</text>',
-        f'<text x="60" y="102" font-size="20" font-weight="500" fill="#ddd6fe">{esc("Inkl. sofaer trukket ut + Hall/Repos (+3,2 m) + romdeler + Sov-vegger • Totalt ~29,6 løpemeter BILLY/bokhyller + ~10,25 m PAX!")}</text>',
-        f'<text x="860" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE — ~10,8 m BILLY/bokhyller • 4,5 m PAX • 2,4 m BESTÅ</text>',
+        f'<text x="60" y="102" font-size="20" font-weight="500" fill="#ddd6fe">{esc("Inkl. sofaer trukket ut + Hall/Repos + vest for glassdør + pipe-sone • Totalt ~31,2 løpemeter bokhyller + ~10,25 m PAX!")}</text>',
+        f'<text x="860" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">1. ETASJE — ~12,4 m BILLY/hyller • 4,5 m PAX • 2,4 m BESTÅ</text>',
         f'<text x="2550" y="226" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE (ALT B) — ~18,8 m BILLY/bokhyller • 5,75 m PAX • 1,8 m BESTÅ</text>',
         f'<line x1="1680" y1="196" x2="1680" y2="{H - 395}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]

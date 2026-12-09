@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="1920" height="132" fill="#0f172a"/>
 <rect x="0" y="126" width="1920" height="6" fill="#7c3aed"/>
 <text x="54" y="56" font-size="31" font-weight="800" fill="#ffffff">M6 (#50) — 1. ETASJE: MØBLERING, BOKHYLLER &amp; ÅPNE VEGGER (IKEA-MÅL)</text>
-<text x="54" y="98" font-size="18" font-weight="500" fill="#ddd6fe">Sofaer trukket ut 30 cm -&gt; +4,8 m bokhyller bak sofaer! • Total bokhylleplass 1. etg: ~10,8 løpemeter!</text>
+<text x="54" y="98" font-size="18" font-weight="500" fill="#ddd6fe">Inkl. sofaer trukket ut (+4,8 m), vest for glassdør (V3b) &amp; pipe-sone (V7b) • Total bokhylleplass 1. etg: ~12,4 løpemeter!</text>
 <rect x="54" y="152" width="24" height="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" rx="3"/>
 <text x="86" y="166" font-size="15" font-weight="700" fill="#0f172a">Bokhyller (BILLY 80/40×28 • KALLAX)</text>
 <rect x="439" y="152" width="24" height="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="3"/>
@@ -600,8 +600,11 @@
 <text x="638.0" y="944.0" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">V2: BESTÅ 120×40</text>
 <text x="638.0" y="955.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">65&quot; TV (vegg 156)</text>
 <rect x="678.0" y="962.0" width="28.0" height="80.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
-<text x="688.0" y="1002.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle" transform="rotate(-90 688.0 1002.0)">V3: BILLY 80</text>
+<text x="688.0" y="1002.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle" transform="rotate(-90 688.0 1002.0)">V3a: BILLY 80</text>
 <text x="698.0" y="1002.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 698.0 1002.0)">80×28 (118)</text>
+<rect x="728.0" y="1052.0" width="80.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="768.0" y="1062.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V3b: BILLY 80</text>
+<text x="768.0" y="1073.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">113 cm (V dør)</text>
 <rect x="273.0" y="928.0" width="286.0" height="431.0" fill="#fffbeb" stroke="none" stroke-width="0"/>
 <rect x="280.0" y="927.0" width="56.0" height="28.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
 <text x="308.0" y="944.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V4a: 40</text>
@@ -646,8 +649,11 @@
 <text x="994.0" y="756.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 994.0 756.0)">V6: STÄLL 96</text>
 <text x="1004.0" y="756.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1004.0 756.0)">96×17</text>
 <rect x="604.0" y="1384.0" width="81.0" height="36.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.0" rx="3"/>
-<text x="644.5" y="1398.0" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">V7: HAVSTA 81</text>
+<text x="644.5" y="1398.0" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">V7a: HAVSTA 81</text>
 <text x="644.5" y="1409.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">vegg 117 cm</text>
+<rect x="694.0" y="1342.0" width="82.0" height="32.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
+<text x="735.0" y="1354.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle">V7b: Metall 80</text>
+<text x="735.0" y="1365.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">pipe (brannkrav)</text>
 <rect x="572.0" y="1392.0" width="28.0" height="80.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.0" rx="3"/>
 <text x="582.0" y="1432.0" font-size="8.0" font-weight="800" fill="#5b21b6" text-anchor="middle" transform="rotate(-90 582.0 1432.0)">V8a: BILLY 80</text>
 <text x="592.0" y="1432.0" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 592.0 1432.0)">98 cm</text>
@@ -685,11 +691,11 @@
 <text x="399" y="2384" font-size="14.5" font-weight="800" fill="#047857">156 cm</text>
 <text x="549" y="2384" font-size="14.5" font-weight="700" fill="#0369a1">BESTÅ TV-benk 120×40 (65&quot; TV)</text>
 <text x="974" y="2384" font-size="13.5" font-weight="600" fill="#475569">Rett overfor sofa</text>
-<text x="72" y="2420" font-size="14.5" font-weight="800" fill="#7c3aed">V3</text>
-<text x="149" y="2420" font-size="14.5" font-weight="700" fill="#0f172a">Stue — bak Hall-skap</text>
-<text x="399" y="2420" font-size="14.5" font-weight="800" fill="#047857">118 cm</text>
-<text x="549" y="2420" font-size="14.5" font-weight="700" fill="#0369a1">BILLY 80×28 / KALLAX 77×39</text>
-<text x="974" y="2420" font-size="13.5" font-weight="600" fill="#475569">38 cm luft</text>
+<text x="72" y="2420" font-size="14.5" font-weight="800" fill="#7c3aed">V3a/b</text>
+<text x="149" y="2420" font-size="14.5" font-weight="700" fill="#0f172a">Stue — bak skap + V for dør</text>
+<text x="399" y="2420" font-size="14.5" font-weight="800" fill="#047857">118 + 113 cm</text>
+<text x="549" y="2420" font-size="14.5" font-weight="700" fill="#0369a1">2 × BILLY 80×28 (hjørne rundt Hall-skap!)</text>
+<text x="974" y="2420" font-size="13.5" font-weight="600" fill="#475569">100 % klar av glassdør</text>
 <rect x="56" y="2432" width="1808" height="36" fill="#f8fafc"/>
 <text x="72" y="2456" font-size="14.5" font-weight="800" fill="#7c3aed">V4a/b</text>
 <text x="149" y="2456" font-size="14.5" font-weight="700" fill="#0f172a">Stue — bak trukket sofa N/S</text>
@@ -703,10 +709,10 @@
 <text x="974" y="2492" font-size="13.5" font-weight="600" fill="#475569">Ø 1,50 m fri snu</text>
 <rect x="56" y="2504" width="1808" height="36" fill="#f8fafc"/>
 <text x="72" y="2528" font-size="14.5" font-weight="800" fill="#7c3aed">V7/8</text>
-<text x="149" y="2528" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue — mur + vestvegg</text>
-<text x="399" y="2528" font-size="14.5" font-weight="800" fill="#047857">117 + 203 cm</text>
-<text x="549" y="2528" font-size="14.5" font-weight="700" fill="#0369a1">HAVSTA 81×37 + 2×BILLY 80×28</text>
-<text x="974" y="2528" font-size="13.5" font-weight="600" fill="#475569">100+ cm til bord</text>
+<text x="149" y="2528" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue — pipe/mur + vest</text>
+<text x="399" y="2528" font-size="14.5" font-weight="800" fill="#047857">88 + 117 + 203</text>
+<text x="549" y="2528" font-size="14.5" font-weight="700" fill="#0369a1">Metall 80 (pipe) + HAVSTA 81 + 2×BILLY 80</text>
+<text x="974" y="2528" font-size="13.5" font-weight="600" fill="#475569">NB: brannkrav teglpipe</text>
 <text x="72" y="2564" font-size="14.5" font-weight="800" fill="#7c3aed">V9</text>
 <text x="149" y="2564" font-size="14.5" font-weight="700" fill="#0f172a">Spisestue — sørvegg</text>
 <text x="399" y="2564" font-size="14.5" font-weight="800" fill="#047857">148 cm</text>
