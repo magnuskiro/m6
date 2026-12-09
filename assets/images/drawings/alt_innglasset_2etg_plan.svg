@@ -4,10 +4,10 @@
 <rect width="1920" height="2320" fill="url(#grid)" opacity="0.6"/>
 <rect x="0" y="0" width="1920" height="136" fill="#0f172a"/>
 <rect x="0" y="130" width="1920" height="6" fill="#0284c7"/>
-<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">ALTERNATIV — 2-ETG VEST-FLØY (LIKE VINDUER OPPE SOM NEDE)</text>
-<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">100 % loddrett linjert med 1. etg: 60 + 160 + 60 mot vest, 1 × 120×140 mot nord og 1 × 120×140 mot sør • 12,1 m² innv. (14,3 m² BTA)</text>
+<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">ALTERNATIV — 2-ETG VEST-FLØY (3 STANDARD VINDUER MOT VEST)</text>
+<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">3 × 120×140 standard korspost mot vest + 1 × 120×140 mot nord &amp; sør • Ubrutt hvit kledning uten utvendig etasjeskille • 12,1 m² innv.</text>
 <g transform="translate(1805, 68)"><circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/><text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>
-<text x="960.0" y="182" font-size="22.5" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — Innebygd 2. etg vest-fløy (12,1 m² innv.) • 60+160+60 vest + 1×120 nord + 1×120 sør</text>
+<text x="960.0" y="182" font-size="22.5" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — Innebygd 2. etg vest-fløy (12,1 m² innv.) • 3 × 120×140 vest + 1×120 nord + 1×120 sør</text>
 <polygon points="530.0,555.0 1396.0,555.0 1396.0,1721.0 530.0,1721.0" fill="#334155" stroke="#0f172a" stroke-width="3" stroke-linejoin="miter"/>
 <polygon points="551.0,576.0 1375.0,576.0 1375.0,1700.0 551.0,1700.0" fill="#ffffff" stroke="#334155" stroke-width="2" stroke-linejoin="miter"/>
 <rect x="230.0" y="900.0" width="300.0" height="477.0" fill="#fef3c7" stroke="#334155" stroke-width="2.6" opacity="0.76"/>
@@ -397,29 +397,29 @@
 <rect x="306.0" y="1022.0" width="110.0" height="48.0" fill="#ffffff" stroke="#475569" stroke-width="1.4" rx="4"/>
 <rect x="276.0" y="1273.0" width="64.0" height="64.0" fill="#ffffff" stroke="#475569" stroke-width="1.4" rx="8"/>
 <rect x="378.0" y="1273.0" width="64.0" height="64.0" fill="#ffffff" stroke="#475569" stroke-width="1.4" rx="8"/>
-<rect x="230.0" y="974.5" width="21.0" height="60.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="235.5" y1="974.5" x2="235.5" y2="1034.5" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="245.5" y1="974.5" x2="245.5" y2="1034.5" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="230.0" y="1058.5" width="21.0" height="160.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="235.5" y1="1058.5" x2="235.5" y2="1218.5" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="245.5" y1="1058.5" x2="245.5" y2="1218.5" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="230.0" y="1242.5" width="21.0" height="60.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="235.5" y1="1242.5" x2="235.5" y2="1302.5" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="245.5" y1="1242.5" x2="245.5" y2="1302.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="230.0" y="942.5" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="235.5" y1="942.5" x2="235.5" y2="1062.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="245.5" y1="942.5" x2="245.5" y2="1062.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="230.0" y="1078.5" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="235.5" y1="1078.5" x2="235.5" y2="1198.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="245.5" y1="1078.5" x2="245.5" y2="1198.5" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="230.0" y="1214.5" width="21.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="235.5" y1="1214.5" x2="235.5" y2="1334.5" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="245.5" y1="1214.5" x2="245.5" y2="1334.5" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="320.0" y="900.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="320.0" y1="905.5" x2="440.0" y2="905.5" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="320.0" y1="915.5" x2="440.0" y2="915.5" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="320.0" y="1356.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="320.0" y1="1361.5" x2="440.0" y2="1361.5" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="320.0" y1="1371.5" x2="440.0" y2="1371.5" stroke="#0284c7" stroke-width="3.5"/>
-<text x="210.0" y="1138.5" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 210.0 1138.5)">60 + 160 + 60 (100 % likt 1. etg!)</text>
+<text x="210.0" y="1138.5" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 210.0 1138.5)">3 × 120×140 standard vinduer</text>
 <text x="380.0" y="886.0" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">1 × 120×140 (likt 1. etg)</text>
 <text x="380.0" y="1397.0" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">1 × 120×140 (likt 1. etg)</text>
 <rect x="260.0" y="1094.5" width="240.0" height="82.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" opacity="0.94" rx="8"/>
 <text x="380.0" y="1119.5" font-size="12.2" font-weight="800" fill="#0369a1" text-anchor="middle">INNEBYGD STUE / VERANDA</text>
 <text x="380.0" y="1137.5" font-size="10.2" font-weight="700" fill="#0f172a" text-anchor="middle">12,1 m² innv. (14,3 m² BTA • 4,77×3,00 m)</text>
-<text x="380.0" y="1154.5" font-size="8.4" font-weight="700" fill="#047857" text-anchor="middle">60+160+60 vest • 1×120 nord • 1×120 sør</text>
-<text x="380.0" y="1168.5" font-size="8.2" font-weight="600" fill="#475569" text-anchor="middle">(100 % loddrett linjert med 1. etg!)</text>
+<text x="380.0" y="1154.5" font-size="8.4" font-weight="700" fill="#047857" text-anchor="middle">3 × 120×140 vest • 1×120 nord • 1×120 sør</text>
+<text x="380.0" y="1168.5" font-size="8.2" font-weight="600" fill="#475569" text-anchor="middle">(glatt, ubrutt trekledning uten etasjeskille!)</text>
 <rect x="58" y="2204" width="1804" height="86" fill="#ffffff" stroke="#bae6fd" stroke-width="2" rx="10"/>
 <text x="90" y="2240" font-size="15.5" font-weight="800" fill="#0369a1">• 100 % helhetlig kystvilla-stil: hvit liggende kledning (90 cm brystning) + 7 standard 120×140 korspost-vinduer i eksakt 230 cm overkant som resten av 2. etg!</text>
 <text x="90" y="2272" font-size="15" font-weight="600" fill="#1e293b">• Kan bygges uoppvarmet (kaldsone m/ isolert 160 cm dør i X=0) ELLER fullisolert som ekstra utsiktsstue/vinterhage • Samme 32,7° tverrgavl &amp; +33 cm pipeklaring!</text>

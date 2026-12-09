@@ -30,12 +30,12 @@ from generate_3d_perspektiv_eksakt import Camera3D, Scene3D
 
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
-# Exact 100 % vertically aligned 1F = 2F window spans on 2F West Wing (4,77 × 3,00 m):
-# West wall (Y_plan = 345..822, W = 477 cm): 74,5 | [60] | 24 | [160] | 24 | [60] | 74,5 (EXACT match to 1F 60+160dør+60!)
+# West wing 2F windows (4,77 × 3,00 m):
+# West wall (Y_plan = 345..822, W = 477 cm): 3 × standard M12×14 (120×140): 42,5 | 120 | 16 | 120 | 16 | 120 | 42,5
 WEST_WINS_PLAN = [
-    (419.5, 479.5, True),    # M6×14 (60×140, single)
-    (503.5, 663.5, False),   # 160×140 korspost (centered directly over 160 cm 1F double door!)
-    (687.5, 747.5, True),    # M6×14 (60×140, single)
+    (387.5, 507.5, False),   # M12×14 (120×140)
+    (523.5, 643.5, False),   # M12×14 (120×140, sentrert!)
+    (659.5, 779.5, False),   # M12×14 (120×140)
 ]
 # In 3D (Y_3d = 1166 - Y_plan):
 WEST_WINS_3D = [(1166.0 - y2, 1166.0 - y1, single) for (y1, y2, single) in reversed(WEST_WINS_PLAN)]
@@ -75,15 +75,15 @@ def build_plan_2etg():
         pb.window_h(x1, x2, wy2 - wo / 2, wo)
 
     # Labels
-    pb.text(-wd - 20, wmid, "60 + 160 + 60 (100 % likt 1. etg!)", size=9.2, weight="800", fill="#0369a1", rotate=-90)
+    pb.text(-wd - 20, wmid, "3 × 120×140 standard vinduer", size=9.2, weight="800", fill="#0369a1", rotate=-90)
     pb.text(-wd / 2, wy1 - 14, "1 × 120×140 (likt 1. etg)", size=8.8, weight="800", fill="#0369a1")
     pb.text(-wd / 2, wy2 + 20, "1 × 120×140 (likt 1. etg)", size=8.8, weight="800", fill="#0369a1")
 
     pb.rect(-wd + 30, wmid - 44, wd - 60, 82, fill="#ffffff", stroke="#0284c7", sw=1.8, rx=8, opacity=0.94)
     pb.text(-wd / 2, wmid - 19, "INNEBYGD STUE / VERANDA", size=12.2, weight="800", fill="#0369a1")
     pb.text(-wd / 2, wmid - 1, "12,1 m² innv. (14,3 m² BTA • 4,77×3,00 m)", size=10.2, weight="700", fill="#0f172a")
-    pb.text(-wd / 2, wmid + 16, "60+160+60 vest • 1×120 nord • 1×120 sør", size=8.4, weight="700", fill="#047857")
-    pb.text(-wd / 2, wmid + 30, "(100 % loddrett linjert med 1. etg!)", size=8.2, weight="600", fill="#475569")
+    pb.text(-wd / 2, wmid + 16, "3 × 120×140 vest • 1×120 nord • 1×120 sør", size=8.4, weight="700", fill="#047857")
+    pb.text(-wd / 2, wmid + 30, "(glatt, ubrutt trekledning uten etasjeskille!)", size=8.2, weight="600", fill="#475569")
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -95,13 +95,13 @@ def build_plan_2etg():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="136" fill="#0f172a"/>',
         f'<rect x="0" y="130" width="{W}" height="6" fill="#0284c7"/>',
-        f'<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — 2-ETG VEST-FLØY (LIKE VINDUER OPPE SOM NEDE)")}</text>',
-        f'<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">{esc("100 % loddrett linjert med 1. etg: 60 + 160 + 60 mot vest, 1 × 120×140 mot nord og 1 × 120×140 mot sør • 12,1 m² innv. (14,3 m² BTA)")}</text>',
+        f'<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — 2-ETG VEST-FLØY (3 STANDARD VINDUER MOT VEST)")}</text>',
+        f'<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">{esc("3 × 120×140 standard korspost mot vest + 1 × 120×140 mot nord & sør • Ubrutt hvit kledning uten utvendig etasjeskille • 12,1 m² innv.")}</text>',
         f'<g transform="translate({W - 115}, 68)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
         '<text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="{W / 2}" y="182" font-size="22.5" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — Innebygd 2. etg vest-fløy (12,1 m² innv.) • 60+160+60 vest + 1×120 nord + 1×120 sør</text>',
+        f'<text x="{W / 2}" y="182" font-size="22.5" font-weight="800" fill="#0f172a" text-anchor="middle">2. ETASJE — Innebygd 2. etg vest-fløy (12,1 m² innv.) • 3 × 120×140 vest + 1×120 nord + 1×120 sør</text>',
     ]
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 116}" width="{W - 116}" height="86" fill="#ffffff" stroke="#bae6fd" stroke-width="2" rx="10"/>')
@@ -136,12 +136,14 @@ def build_facade_vest_sor():
     finally:
         gf.draw_picket_railing = orig_picket_f
 
-    # --- WEST ELEVATION: Enclosed 2F classic white clapboard wall (Z=320..610) + 3 × 120×140 korspost windows! ---
-    d_vest.rect(gf.WY1, -gf.Z_EAVES, gf.W_CW, gf.Z_EAVES - 320, fill="#ffffff", stroke="#0f172a", sw=2.6)
-    d_vest.siding(gf.WY1, -gf.Z_EAVES, gf.W_CW, gf.Z_EAVES - 320)
-    # Subtle horizontal belt trim between 1F and 2F (Z=320)
-    d_vest.rect(gf.WY1 - 3, -324, gf.W_CW + 6, 10, fill="#ffffff", stroke="#334155", sw=1.4)
-    # 60 + 160 + 60 korspost windows at Z=410..550 (100 % vertically aligned over 1F 60 + 160 door + 60!)
+    # --- WEST ELEVATION: Seamless continuous 2-story white clapboard wall (Z=40..610, NO horizontal belt trim!) ---
+    d_vest.rect(gf.WY1, -gf.Z_EAVES, gf.W_CW, gf.Z_EAVES - 40, fill="#ffffff", stroke="#0f172a", sw=2.6)
+    d_vest.siding(gf.WY1, -gf.Z_EAVES, gf.W_CW, gf.Z_EAVES - 40)
+    # Re-draw 1.etg Stue 60 + 160 door + 60 cleanly on the seamless wall
+    d_vest.kors_win(419.5, -270, 60, 140, single=True)
+    d_vest.french_door_kors(503.5, -270, 160, 228)
+    d_vest.kors_win(687.5, -270, 60, 140, single=True)
+    # 3 × standard M12×14 (120×140) korspost windows at Z=410..550!
     for y1, y2, single in WEST_WINS_PLAN:
         d_vest.kors_win(y1, -550, y2 - y1, 140, single=single)
     # Re-draw crisp 32,7° gable triangle & dark roof verge on top of Z=610
@@ -157,12 +159,13 @@ def build_facade_vest_sor():
         (gf.WY1 - 64, z_ov_w + 2), (gf.WMID, z_rw - 15), (gf.WY2 + 64, z_ov_w + 2),
         (gf.WY2 + 52, z_ov_w + 12), (gf.WMID, z_rw + 4), (gf.WY1 - 52, z_ov_w + 12),
     ], fill="#1e293b", stroke="#0f172a", sw=2)
-    d_vest.text(gf.WMID, -365, "2.etg vest (60 + 160 + 60 — 100 % likt 1.etg!)", size=10.2, weight="800", fill="#0369a1")
+    d_vest.text(gf.WMID, -365, "2.etg vest (3 × 120×140 • ubrutt kledning)", size=10.2, weight="800", fill="#0369a1")
 
-    # --- SOUTH ELEVATION: Enclosed 2F classic white clapboard side wall (-300..0, Z=320..610) + 2 × 120×140 korspost! ---
-    d_sor.rect(-gf.WEST_D, -gf.Z_EAVES, gf.WEST_D, gf.Z_EAVES - 320, fill="#f8fafc", stroke="#1e293b", sw=2.5)
-    d_sor.siding(-gf.WEST_D, -gf.Z_EAVES, gf.WEST_D, gf.Z_EAVES - 320)
-    d_sor.rect(-gf.WEST_D, -324, gf.WEST_D, 10, fill="#ffffff", stroke="#334155", sw=1.4)
+    # --- SOUTH ELEVATION: Seamless continuous 2-story white clapboard side wall (Z=40..610, NO belt trim!) ---
+    d_sor.rect(-gf.WEST_D, -gf.Z_EAVES, gf.WEST_D, gf.Z_EAVES - 40, fill="#f8fafc", stroke="#1e293b", sw=2.5)
+    d_sor.siding(-gf.WEST_D, -gf.Z_EAVES, gf.WEST_D, gf.Z_EAVES - 40)
+    # 1.etg & 2.etg matching centered 120×140 korspost windows
+    d_sor.kors_win(-210, -270, 120, 140, single=False)
     for x1, x2 in SIDE_WINS_X:
         d_sor.kors_win(x1, -550, 120, 140, single=False)
     # Re-draw dark roof side slope cleanly on top
@@ -178,8 +181,8 @@ def build_facade_vest_sor():
         f'<rect width="{W}" height="{H}" fill="#faf9f6"/>',
         f'<rect x="0" y="0" width="{W}" height="118" fill="#0f172a"/>',
         f'<rect x="0" y="112" width="{W}" height="6" fill="#0284c7"/>',
-        f'<text x="54" y="52" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — FASADE VEST & SØR: 2-ETG VEST-FLØY (LIKE VINDUER 1F = 2F)")}</text>',
-        f'<text x="54" y="92" font-size="18.5" font-weight="500" fill="#bae6fd">{esc("100 % loddrett linjert: 60 + 160 + 60 mot vest (74,5 | 60 | 24 | 160 | 24 | 60 | 74,5) + 1 × 120×140 mot sør & nord!")}</text>',
+        f'<text x="54" y="52" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — FASADE VEST & SØR: 2-ETG VEST-FLØY (3 STANDARD VINDUER VEST)")}</text>',
+        f'<text x="54" y="92" font-size="18.5" font-weight="500" fill="#bae6fd">{esc("3 × 120×140 standard korspost mot vest (42,5 | 120 | 16 | 120 | 16 | 120 | 42,5) + 1 × 120×140 sør/nord • Ubrutt kledning uten etasjeskille!")}</text>',
         f'<line x1="1585" y1="140" x2="1585" y2="{H - 36}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
     ]
     svg.extend(d_vest.els)
@@ -202,13 +205,13 @@ def build_3d_classic_sunroom_view(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — 2-etg vest-fløy (60+160+60 vest • 1×120 nord, 100 % likt 1. etg)",
+            "title": "NORDVEST (NV) — 2-etg vest-fløy (3 × 120×140 vest • 1×120 nord • ubrutt kledning)",
         },
         "sv": {
             "pos": (-2620.0, -2140.0, 960.0),
             "target": (240.0, 420.0, 310.0),
             "sun": (-0.72, -0.50, 0.48),
-            "title": "SØRVEST (SV) — 2-etg vest-fløy (60+160+60 vest • 1×120 sør) + åpen 9,0 m² Syd-veranda",
+            "title": "SØRVEST (SV) — 2-etg vest-fløy (3 × 120×140 vest • 1×120 sør • ubrutt kledning)",
         },
     }
     cfg = configs[view]
@@ -230,32 +233,35 @@ def build_3d_classic_sunroom_view(view: str, W=1400, H=900):
 
     wd = g3.WEST_D
     wy1, wy2 = g3.WY1_3D, g3.WY2_3D
-    z1, z2 = g3.Z_FLOOR2, g3.Z_EAVES
+    z_bot, z2 = 40.0, g3.Z_EAVES
 
-    # Enclosed 2F West gable wall (X = -300, Z = 320..610) + 3 × 120×140 korspost windows!
-    sc.add_poly([(-wd, wy1, z1), (-wd, wy2, z1), (-wd, wy2, z2), (-wd, wy1, z2)],
+    # Seamless continuous 2-story West gable wall (X = -300, Z = 40..610 — ZERO horizontal belt trim!) + 1F & 2F windows!
+    sc.add_poly([(-wd, wy1, z_bot), (-wd, wy2, z_bot), (-wd, wy2, z2), (-wd, wy1, z2)],
                 "#ffffff", stroke="#1e293b", sw=1.9, layer=5.6)
-    sc.add_siding_west(-wd, wy1, wy2, z1, z2, step=28, layer=5.6)
-    # Crisp horizontal belt trim at Z=320
-    sc.add_line((-wd - 1.0, wy1, z1), (-wd - 1.0, wy2, z1), stroke="#475569", sw=2.2, layer=5.8, depth_bias=-5.0)
+    sc.add_siding_west(-wd, wy1, wy2, z_bot, z2, step=28, layer=5.6)
+    # 1.etg: 60 + 160 double door + 60
+    sc.add_kors_window_west(-wd, 418.5, 478.5, 130, 270, single=True, layer=6.2)
+    g3.add_kors_west_door(sc, -wd, 502.5, 662.5, 42, 270, layer=6.2)
+    sc.add_kors_window_west(-wd, 686.5, 746.5, 130, 270, single=True, layer=6.2)
+    # 2.etg: 3 × standard 120×140 korspost windows!
     for y1, y2, single in WEST_WINS_3D:
         sc.add_kors_window_west(-wd, y1, y2, 410, 550, single=single, layer=6.2)
 
     if view == "sv":
-        # Enclosed 2F South side wall (Y_3d = wy1, X = -300..0, Z = 320..610) + 2 × 120×140 korspost windows!
-        sc.add_poly([(-wd, wy1, z1), (0, wy1, z1), (0, wy1, z2), (-wd, wy1, z2)],
+        # Seamless continuous 2-story South side wall (Y_3d = wy1, Z = 40..610 — ZERO belt trim!) + 1F & 2F 120×140 windows!
+        sc.add_poly([(-wd, wy1, z_bot), (0, wy1, z_bot), (0, wy1, z2), (-wd, wy1, z2)],
                     "#f8fafc", stroke="#1e293b", sw=1.8, layer=5.6)
-        sc.add_siding_south(wy1, -wd, 0, z1, z2, step=28, layer=5.6)
-        sc.add_line((-wd, wy1 - 1.0, z1), (0, wy1 - 1.0, z1), stroke="#475569", sw=2.0, layer=5.8, depth_bias=-5.0)
+        sc.add_siding_south(wy1, -wd, 0, z_bot, z2, step=28, layer=5.6)
+        sc.add_kors_window_south(wy1, -210, -90, 130, 270, layer=6.2)
         for x1, x2 in SIDE_WINS_X:
             sc.add_kors_window_south(wy1, x1, x2, 410, 550, layer=6.2)
     else:
-        # Enclosed 2F North side wall (Y_3d = wy2, X = -300..0, Z = 320..610) + 2 × 120×140 korspost windows!
-        sc.add_poly([(-wd, wy2, z1), (0, wy2, z1), (0, wy2, z2), (-wd, wy2, z2)],
+        # Seamless continuous 2-story North side wall (Y_3d = wy2, Z = 40..610 — ZERO belt trim!) + 1F & 2F 120×140 windows!
+        sc.add_poly([(-wd, wy2, z_bot), (0, wy2, z_bot), (0, wy2, z2), (-wd, wy2, z2)],
                     "#f8fafc", stroke="#1e293b", sw=1.8, layer=5.6)
-        for sz in range(int(z1) + 28, int(z2) - 6, 28):
+        for sz in range(int(z_bot) + 28, int(z2) - 6, 28):
             sc.add_line((-wd, wy2 + 0.5, sz), (0, wy2 + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=5.6, depth_bias=-2.0, opacity=0.65)
-        sc.add_line((-wd, wy2 + 1.0, z1), (0, wy2 + 1.0, z1), stroke="#475569", sw=2.0, layer=5.8, depth_bias=-5.0)
+        g3.add_kors_north(sc, wy2, -210, -90, 130, 270, single=False, is_door=False, layer=6.2)
         for x1, x2 in SIDE_WINS_X:
             g3.add_kors_north(sc, wy2, x1, x2, 410, 550, single=False, is_door=False, layer=6.2)
 
@@ -276,8 +282,8 @@ def build_3d_sheet():
         f'<rect width="{CW}" height="{CH}" fill="#faf9f6"/>',
         f'<rect x="0" y="0" width="{CW}" height="106" fill="#0f172a"/>',
         f'<rect x="0" y="100" width="{CW}" height="6" fill="#0284c7"/>',
-        f'<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — 3D (NV & SV): 2-ETG VEST-FLØY (LIKE VINDUER OPPE SOM NEDE)")}</text>',
-        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("100 % loddrett linjert med 1. etg: 60 + 160 + 60 mot vest • 1 × 120×140 mot nord & sør • 100 % symmetrisk vestfasade (3,45 | 4,77 | 3,44 m)")}</text>',
+        f'<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — 3D (NV & SV): 2-ETG VEST-FLØY (3 STANDARD VINDUER VEST • UBRUTT KLEDNING)")}</text>',
+        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("3 × 120×140 standard korspost mot vest • 1 × 120×140 mot nord & sør • Glatt, ubrutt trekledning uten etasjeskille • 3,45 | 4,77 | 3,44 m")}</text>',
     ]
     for view, els, title, tx in [("nv", els_nv, title_nv, 28), ("sv", els_sv, title_sv, 1452)]:
         clip_id = f"clip_gl_{view}"
