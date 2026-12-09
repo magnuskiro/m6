@@ -773,14 +773,6 @@
 <line x1="1965.1" y1="1562.5" x2="2123.3" y2="1562.5" stroke="#e2e8f0" stroke-width="0.9"/>
 <line x1="1992.0" y1="1545.2" x2="2096.4" y2="1545.2" stroke="#e2e8f0" stroke-width="0.9"/>
 <line x1="2018.9" y1="1528.0" x2="2069.5" y2="1528.0" stroke="#e2e8f0" stroke-width="0.9"/>
-<rect x="2010.4" y="1551.7" width="67.7" height="67.7" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
-<rect x="2007.5" y="1548.1" width="73.4" height="4.3" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
-<rect x="2015.4" y="1556.8" width="57.6" height="57.6" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
-<rect x="2016.8" y="1558.2" width="54.7" height="54.7" fill="#dbeafe" stroke="none" stroke-width="1.5" opacity="0.75"/>
-<line x1="2015.4" y1="1576.3" x2="2073.0" y2="1576.3" stroke="#ffffff" stroke-width="4.2"/>
-<line x1="2015.4" y1="1576.3" x2="2073.0" y2="1576.3" stroke="#475569" stroke-width="1.1"/>
-<line x1="2044.2" y1="1556.8" x2="2044.2" y2="1614.4" stroke="#ffffff" stroke-width="4.2"/>
-<line x1="2044.2" y1="1556.8" x2="2044.2" y2="1614.4" stroke="#475569" stroke-width="1.1"/>
 <polygon points="1815.6,1653.8 2044.2,1497.7 2272.8,1653.8 2266.3,1660.3 2044.2,1510.0 1822.1,1660.3" fill="#1e293b" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="miter"/>
 <text x="2044.2" y="1489.8" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle">32,7° parallelt saltak (5,95 × 2,10 m • møne 5,11 m • likt hovedtak!)</text>
 <rect x="2453.5" y="1859.2" width="216.0" height="15.8" fill="#64748b" stroke="#334155" stroke-width="1.4" opacity="0.72"/>

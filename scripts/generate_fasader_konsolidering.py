@@ -425,8 +425,6 @@ def draw_north_konsolidering(d: ElevDraw):
         hw = nx_mid * (1.0 - frac) - 10
         if hw > 16:
             d.line(nx_mid - hw, sy, nx_mid + hw, sy, stroke="#e2e8f0", sw=0.9)
-    # Sentrert 80×80 cm 4-ruts gavlvindu i det nye, høye 32,7° nord-overbygget (bryter gavlflaten & gir dagslys til kaldtloft/bod!)
-    d.kors_win(nx_mid - 40, -442, 80, 80, single=False)
     d.poly([(-ov_n, z_ov_n), (nx_mid, -Z_NORTH_RIDGE - 13), (px_r + ov_n, z_ov_n),
             (px_r + ov_n - 9, z_ov_n + 9), (nx_mid, -Z_NORTH_RIDGE + 4), (-ov_n + 9, z_ov_n + 9)],
            fill="#1e293b", stroke="#0f172a", sw=1.9)

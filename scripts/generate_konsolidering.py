@@ -859,8 +859,6 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.line(671, -192, 671, 0, stroke="#d97706", sw=1.4, dash="5,4")
     pb.text(460, -96, "h=1,0m", size=7.6, weight="700", fill="#b45309", rotate=-90)
     pb.text(683, -96, "h=1,0m", size=7.6, weight="700", fill="#b45309", rotate=-90)
-    # Sentrert 80×80 cm 4-ruts gavlvindu i nordveggen (X=528,5..608,5, Y=-210)
-    pb.window_h(528.5, 608.5, -201, 18)
     # Isolert kottdør (70 × 140 cm, X=538..608, Y=0) fra Hovedsoverom inn på nord-loftet (slår inn i kottet!)
     pb.door(538, wo / 2, 70, "h_right_up", wall_t=wo)
     pb.text(573, -10, "Kottdør 70×140", size=8.0, weight="800", fill="#c2410c")

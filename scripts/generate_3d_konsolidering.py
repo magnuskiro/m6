@@ -418,8 +418,6 @@ def add_main_house_shell(sc: Scene3D, view: str):
             hw = ((W_MAIN - PX1) / 2.0) * (1.0 - frac) - 6
             if hw > 14:
                 sc.add_line((NM_X - hw, PY_N + 0.5, sz), (NM_X + hw, PY_N + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=7, depth_bias=-2.0, opacity=0.65)
-        # Sentrert 80×80 cm 4-ruts gavlvindu i 32,7° nord-overbygg-gavlen (Z=362..442)
-        add_kors_north(sc, PY_N, NM_X - 40, NM_X + 40, 362, 442, single=False, layer=7.5)
         sc.add_poly(near_ann, "#1e293b", stroke="#0f172a", sw=1.8, layer=8)
         sc.add_line((NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), stroke="#475569", sw=1.8, layer=8, depth_bias=-6.0)
     elif view == "so":

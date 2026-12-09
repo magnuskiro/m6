@@ -136,30 +136,33 @@ def build_facade_vest_sor():
     finally:
         gf.draw_picket_railing = orig_picket_f
 
-    # --- WEST ELEVATION: Seamless continuous 2-story white clapboard wall (Z=40..610, NO horizontal belt trim!) ---
-    d_vest.rect(gf.WY1, -gf.Z_EAVES, gf.W_CW, gf.Z_EAVES - 40, fill="#ffffff", stroke="#0f172a", sw=2.6)
+    # --- WEST ELEVATION: ONE seamless continuous gable pentagon (Z=40 -> eaves -> 32,7° ridge, NO line at Z=320 or Z=610! Same as South gable!) ---
+    z_rw = -gf.Z_RIDGE_WING
+    z_ov_w = -(gf.Z_EAVES - 60.0 * gf.T_MAIN)
+    # 1) Single continuous white gable pentagon from plinth (-40) straight up to ridge peak (z_rw) — ZERO seam between 1F/2F/Loft!
+    d_vest.poly([
+        (gf.WY1, -40), (gf.WY2, -40), (gf.WY2, -gf.Z_EAVES),
+        (gf.WMID, z_rw), (gf.WY1, -gf.Z_EAVES),
+    ], fill="#ffffff", stroke="#0f172a", sw=2.6)
+    # Continuous horizontal clapboard siding from plinth (-40) to eaves (-610) AND up into the gable triangle!
     d_vest.siding(gf.WY1, -gf.Z_EAVES, gf.W_CW, gf.Z_EAVES - 40)
-    # Re-draw 1.etg Stue 60 + 160 door + 60 cleanly on the seamless wall
+    for sy in range(-628, int(z_rw) + 8, -22):
+        frac = (-sy - gf.Z_EAVES) / (gf.Z_RIDGE_WING - gf.Z_EAVES)
+        hw = (gf.W_CW / 2.0) * (1.0 - frac) - 4
+        if hw > 14:
+            d_vest.line(gf.WMID - hw, sy, gf.WMID + hw, sy, stroke="#e2e8f0", sw=0.9)
+    # 1.etg Stue 60 + 160 door + 60 + 2.etg 3 × standard 120×140 korspost windows
     d_vest.kors_win(419.5, -270, 60, 140, single=True)
     d_vest.french_door_kors(503.5, -270, 160, 228)
     d_vest.kors_win(687.5, -270, 60, 140, single=True)
-    # 3 × standard M12×14 (120×140) korspost windows at Z=410..550!
     for y1, y2, single in WEST_WINS_PLAN:
         d_vest.kors_win(y1, -550, y2 - y1, 140, single=single)
-    # Re-draw crisp 32,7° gable triangle & dark roof verge on top of Z=610
-    z_rw = -gf.Z_RIDGE_WING
-    z_ov_w = -(gf.Z_EAVES - 60.0 * gf.T_MAIN)
-    d_vest.poly([(gf.WY1 - 60, z_ov_w), (gf.WMID, z_rw), (gf.WY2 + 60, z_ov_w)], fill="#ffffff", stroke="#0f172a", sw=2.8)
-    for sy in range(-615, int(z_rw) + 8, -22):
-        frac = (-sy - (-z_ov_w)) / (gf.Z_RIDGE_WING - (-z_ov_w))
-        hw = (gf.W_CW / 2.0 + 60) * (1.0 - frac) - 12
-        if hw > 16:
-            d_vest.line(gf.WMID - hw, sy, gf.WMID + hw, sy, stroke="#e2e8f0", sw=0.9)
+    # Dark 32,7° gable roof verge (60 cm eaves overhang — identical to South gable!)
     d_vest.poly([
-        (gf.WY1 - 64, z_ov_w + 2), (gf.WMID, z_rw - 15), (gf.WY2 + 64, z_ov_w + 2),
-        (gf.WY2 + 52, z_ov_w + 12), (gf.WMID, z_rw + 4), (gf.WY1 - 52, z_ov_w + 12),
+        (gf.WY1 - 60, z_ov_w), (gf.WMID, z_rw - 15), (gf.WY2 + 60, z_ov_w),
+        (gf.WY2 + 48, z_ov_w + 11), (gf.WMID, z_rw + 4), (gf.WY1 - 48, z_ov_w + 11),
     ], fill="#1e293b", stroke="#0f172a", sw=2)
-    d_vest.text(gf.WMID, -365, "2.etg vest (3 × 120×140 • ubrutt kledning)", size=10.2, weight="800", fill="#0369a1")
+    d_vest.text(gf.WMID, -365, "2.etg vest (3 × 120×140 • hel ubrutt gavlvegg)", size=10.0, weight="800", fill="#0369a1")
 
     # --- SOUTH ELEVATION: Seamless continuous 2-story white clapboard side wall (Z=40..610, NO belt trim!) ---
     d_sor.rect(-gf.WEST_D, -gf.Z_EAVES, gf.WEST_D, gf.Z_EAVES - 40, fill="#f8fafc", stroke="#1e293b", sw=2.5)
@@ -235,17 +238,20 @@ def build_3d_classic_sunroom_view(view: str, W=1400, H=900):
     wy1, wy2 = g3.WY1_3D, g3.WY2_3D
     z_bot, z2 = 40.0, g3.Z_EAVES
 
-    # Seamless continuous 2-story West gable wall (X = -300, Z = 40..610 — ZERO horizontal belt trim!) + 1F & 2F windows!
-    sc.add_poly([(-wd, wy1, z_bot), (-wd, wy2, z_bot), (-wd, wy2, z2), (-wd, wy1, z2)],
-                "#ffffff", stroke="#1e293b", sw=1.9, layer=5.6)
-    sc.add_siding_west(-wd, wy1, wy2, z_bot, z2, step=28, layer=5.6)
+    # Seamless continuous 2-story + gable pentagon West wall (X = -300, Z = 40..610..763 — ZERO seam at Z=320 or Z=610!)
+    # Draw on layer=8.2 (above base gable triangle=8, below near roof slope=9!)
+    sc.add_poly([
+        (-wd, wy1, z_bot), (-wd, wy2, z_bot), (-wd, wy2, z2),
+        (-wd, g3.WMID_3D, g3.Z_RIDGE_WING), (-wd, wy1, z2),
+    ], "#ffffff", stroke="#1e293b", sw=1.9, layer=8.2)
+    sc.add_siding_west(-wd, wy1, wy2, z_bot, z2, step=28, layer=8.2)
     # 1.etg: 60 + 160 double door + 60
-    sc.add_kors_window_west(-wd, 418.5, 478.5, 130, 270, single=True, layer=6.2)
-    g3.add_kors_west_door(sc, -wd, 502.5, 662.5, 42, 270, layer=6.2)
-    sc.add_kors_window_west(-wd, 686.5, 746.5, 130, 270, single=True, layer=6.2)
+    sc.add_kors_window_west(-wd, 418.5, 478.5, 130, 270, single=True, layer=8.4)
+    g3.add_kors_west_door(sc, -wd, 502.5, 662.5, 42, 270, layer=8.4)
+    sc.add_kors_window_west(-wd, 686.5, 746.5, 130, 270, single=True, layer=8.4)
     # 2.etg: 3 × standard 120×140 korspost windows!
     for y1, y2, single in WEST_WINS_3D:
-        sc.add_kors_window_west(-wd, y1, y2, 410, 550, single=single, layer=6.2)
+        sc.add_kors_window_west(-wd, y1, y2, 410, 550, single=single, layer=8.4)
 
     if view == "sv":
         # Seamless continuous 2-story South side wall (Y_3d = wy1, Z = 40..610 — ZERO belt trim!) + 1F & 2F 120×140 windows!
