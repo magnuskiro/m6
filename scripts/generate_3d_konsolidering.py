@@ -452,71 +452,35 @@ def add_main_house_shell(sc: Scene3D, view: str):
 
 
 def add_west_wing_and_veranda(sc: Scene3D, view: str):
-    """1.etg 4,07×3,00 m Stue + 2.etg 12,2 m² Covered West Veranda + 32,7° West Cross-Gable Roof."""
+    """ALT B: 2-story enclosed 4,77×3,00 m West Wing (seamless continuous gable + 3×100 over 80+160+80 + 1×120 N/S) + 32,7° roof."""
     # CRITICAL: When viewed from East (no/so), ENTIRE west wing stays on layer=1 BEHIND main house (layer=2)!
     is_west_view = view in ("sv", "nv")
     l_wing = 4 if is_west_view else 1
     l_det = 5 if is_west_view else 1
-    l_rail = 6 if is_west_view else 1
-    # 1.etg enclosed Stue walls (Z = 0..320, X = -300..0, Y_3d = 344..751)
-    if is_west_view:
-        # West gable wall 1F (X = -300)
-        sc.add_poly([(-WEST_D, WY1_3D, 0), (-WEST_D, WY2_3D, 0), (-WEST_D, WY2_3D, 40), (-WEST_D, WY1_3D, 40)], "#64748b", stroke="#334155", sw=1.3, layer=l_wing)
-        sc.add_poly([(-WEST_D, WY1_3D, 40), (-WEST_D, WY2_3D, 40), (-WEST_D, WY2_3D, Z_FLOOR2), (-WEST_D, WY1_3D, Z_FLOOR2)],
-                    "#ffffff", stroke="#1e293b", sw=1.9, layer=l_wing)
-        sc.add_siding_west(-WEST_D, WY1_3D, WY2_3D, 40, Z_FLOOR2, step=28, layer=l_wing)
-        # Symmetrical west gable 1F: M6×14 (416..476) + M16×23 160 cm DOUBLE DOOR (500..660, >=150 åpn.) + M6×14 (684..744) — ALT B symmetri 72|60|24|160|24|60|72, 230 cm overkant!
-        sc.add_kors_window_west(-WEST_D, 418.5, 478.5, 130, 270, single=True, layer=l_det)
-        add_kors_west_door(sc, -WEST_D, 502.5, 662.5, 42, 270, layer=l_det)
-        sc.add_kors_window_west(-WEST_D, 686.5, 746.5, 130, 270, single=True, layer=l_det)
 
+    # Plinth (Z = 0..40) + seamless 2-story side walls (Z = 40..Z_EAVES = 610, ZERO belt trim!)
     if view in ("sv", "so"):
-        # South wall of 1F west wing (Y_3d = 344) — STANDARD M12×14 centered at X=-210..-90, 230 cm overkant!
         sc.add_poly([(-WEST_D, WY1_3D, 0), (0, WY1_3D, 0), (0, WY1_3D, 40), (-WEST_D, WY1_3D, 40)], "#64748b", stroke="#334155", sw=1.3, layer=l_wing)
-        sc.add_poly([(-WEST_D, WY1_3D, 40), (0, WY1_3D, 40), (0, WY1_3D, Z_FLOOR2), (-WEST_D, WY1_3D, Z_FLOOR2)],
+        sc.add_poly([(-WEST_D, WY1_3D, 40), (0, WY1_3D, 40), (0, WY1_3D, Z_EAVES), (-WEST_D, WY1_3D, Z_EAVES)],
                     "#f8fafc", stroke="#1e293b", sw=1.8, layer=l_wing)
-        sc.add_siding_south(WY1_3D, -WEST_D, 0, 40, Z_FLOOR2, step=28, layer=l_wing)
+        sc.add_siding_south(WY1_3D, -WEST_D, 0, 40, Z_EAVES, step=28, layer=l_wing)
         sc.add_kors_window_south(WY1_3D, -210, -90, 130, 270, layer=l_det)
+        sc.add_kors_window_south(WY1_3D, -210, -90, 410, 550, layer=l_det)
 
     if view in ("nv", "no"):
-        # North wall of 1F west wing (Y_3d = 751) — STANDARD M12×14 window centered at X=-210..-90 (mirrors south wall 100 %!)
         sc.add_poly([(-WEST_D, WY2_3D, 0), (0, WY2_3D, 0), (0, WY2_3D, 40), (-WEST_D, WY2_3D, 40)], "#64748b", stroke="#334155", sw=1.3, layer=l_wing)
-        sc.add_poly([(-WEST_D, WY2_3D, 40), (0, WY2_3D, 40), (0, WY2_3D, Z_FLOOR2), (-WEST_D, WY2_3D, Z_FLOOR2)],
+        sc.add_poly([(-WEST_D, WY2_3D, 40), (0, WY2_3D, 40), (0, WY2_3D, Z_EAVES), (-WEST_D, WY2_3D, Z_EAVES)],
                     "#f8fafc", stroke="#1e293b", sw=1.8, layer=l_wing)
+        for sz in range(68, int(Z_EAVES) - 6, 28):
+            sc.add_line((-WEST_D, WY2_3D + 0.5, sz), (0, WY2_3D + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=l_wing, depth_bias=-2.0, opacity=0.65)
         add_kors_north(sc, WY2_3D, -210, -90, 130, 270, single=False, is_door=False, layer=l_det)
+        add_kors_north(sc, WY2_3D, -210, -90, 410, 550, single=False, is_door=False, layer=l_det)
 
-    # 2.etg COVERED WEST VERANDA (12,2 m², Z_floor = 320, timber deck + white fascia + 2 corner columns + white picket railing!)
-    sc.add_poly([(-WEST_D, WY1_3D, Z_FLOOR2), (0, WY1_3D, Z_FLOOR2), (0, WY2_3D, Z_FLOOR2), (-WEST_D, WY2_3D, Z_FLOOR2)],
-                "#d6b084", stroke="#78350f", sw=1.1, layer=l_wing, ambient=0.78)
-    # White fascia band around veranda floor slab (Z=300..320) & eaves beam (Z=592..610)
-    sc.add_poly([(-WEST_D, WY1_3D, 300), (-WEST_D, WY2_3D, 300), (-WEST_D, WY2_3D, Z_FLOOR2), (-WEST_D, WY1_3D, Z_FLOOR2)],
-                "#ffffff", stroke="#1e293b", sw=1.5, layer=l_det)
-    sc.add_poly([(-WEST_D, WY1_3D, 300), (0, WY1_3D, 300), (0, WY1_3D, Z_FLOOR2), (-WEST_D, WY1_3D, Z_FLOOR2)],
-                "#f1f5f9", stroke="#1e293b", sw=1.4, layer=l_det)
-    sc.add_poly([(-WEST_D, WY2_3D, 300), (0, WY2_3D, 300), (0, WY2_3D, Z_FLOOR2), (-WEST_D, WY2_3D, Z_FLOOR2)],
-                "#f1f5f9", stroke="#1e293b", sw=1.4, layer=l_det)
-    # Clean white header beam at Z=592..610 tying the 2 veranda columns into the gable!
-    sc.add_poly([(-WEST_D, WY1_3D, 592), (-WEST_D, WY2_3D, 592), (-WEST_D, WY2_3D, Z_EAVES), (-WEST_D, WY1_3D, Z_EAVES)],
-                "#ffffff", stroke="#1e293b", sw=1.4, layer=l_det)
-    sc.add_poly([(-WEST_D, WY1_3D, 592), (0, WY1_3D, 592), (0, WY1_3D, Z_EAVES), (-WEST_D, WY1_3D, Z_EAVES)],
-                "#f1f5f9", stroke="#1e293b", sw=1.3, layer=l_det)
-    sc.add_poly([(-WEST_D, WY2_3D, 592), (0, WY2_3D, 592), (0, WY2_3D, Z_EAVES), (-WEST_D, WY2_3D, Z_EAVES)],
-                "#f1f5f9", stroke="#1e293b", sw=1.3, layer=l_det)
-    # Two slim white timber corner columns from veranda deck (320) to header beam (592)
-    add_column(sc, -WEST_D + 10, WY1_3D + 10, Z_FLOOR2, 592.0, w=16.0, layer=l_det)
-    add_column(sc, -WEST_D + 10, WY2_3D - 10, Z_FLOOR2, 592.0, w=16.0, layer=l_det)
-    # White vertical picket railing on west, south, north sides of 2F west veranda (ONLY visible from west views!)
-    if is_west_view:
-        add_picket_segment(sc, (-WEST_D + 6, WY1_3D + 10), (-WEST_D + 6, WY2_3D - 10), Z_FLOOR2, 102.0, step=18.0, layer=l_rail)
-        add_picket_segment(sc, (-WEST_D + 10, WY1_3D + 6), (0, WY1_3D + 6), Z_FLOOR2, 102.0, step=18.0, layer=l_rail)
-        add_picket_segment(sc, (-WEST_D + 10, WY2_3D - 6), (0, WY2_3D - 6), Z_FLOOR2, 102.0, step=18.0, layer=l_rail)
-
-    # 32,7° WEST CROSS-GABLE TRIANGLE + CLEANLY LAYERED ROOF SLOPES (zero painter's-order bleed in SV & NV!):
+    # 32,7° WEST CROSS-GABLE + SEAMLESS FULL-HEIGHT WEST WALL (Z=40..610..763, ZERO horizontal seam!)
     if is_west_view:
         l_far = 7
         l_gable = 8
         l_near = 9
-        # Draw FAR slope first (layer 7), then WHITE GABLE TRIANGLE (layer 8), then NEAR slope + ridge/valley highlights (layer 9)!
         south_slope = [
             (-WEST_D - OV, WMID_3D, Z_RIDGE_WING),
             (X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING),
@@ -532,9 +496,20 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
         far_pts = north_slope if view == "sv" else south_slope
         near_pts = south_slope if view == "sv" else north_slope
         sc.add_poly(far_pts, "#1e293b", stroke="#0f172a", sw=1.8, layer=l_far)
-        # White gable triangle (X = -300) + crisp white eaves soffit bands
-        sc.add_poly([(-WEST_D, WY1_3D, Z_EAVES), (-WEST_D, WY2_3D, Z_EAVES), (-WEST_D, WMID_3D, Z_RIDGE_WING)],
-                    "#ffffff", stroke="#1e293b", sw=1.8, layer=l_gable)
+        # West plinth + SINGLE seamless white gable pentagon from Z=40 straight to ridge Z_RIDGE_WING!
+        sc.add_poly([(-WEST_D, WY1_3D, 0), (-WEST_D, WY2_3D, 0), (-WEST_D, WY2_3D, 40), (-WEST_D, WY1_3D, 40)], "#64748b", stroke="#334155", sw=1.3, layer=l_gable)
+        sc.add_poly([
+            (-WEST_D, WY1_3D, 40), (-WEST_D, WY2_3D, 40), (-WEST_D, WY2_3D, Z_EAVES),
+            (-WEST_D, WMID_3D, Z_RIDGE_WING), (-WEST_D, WY1_3D, Z_EAVES),
+        ], "#ffffff", stroke="#1e293b", sw=1.9, layer=l_gable)
+        sc.add_siding_west(-WEST_D, WY1_3D, WY2_3D, 40, Z_EAVES, step=28, layer=l_gable)
+        # ALT B 1.etg (80 + 160 door + 80 = 352 cm, 62,5 cm corners)
+        sc.add_kors_window_west(-WEST_D, 406.5, 486.5, 130, 270, single=True, layer=l_gable + 0.3)
+        add_kors_west_door(sc, -WEST_D, 502.5, 662.5, 42, 270, layer=l_gable + 0.3)
+        sc.add_kors_window_west(-WEST_D, 678.5, 758.5, 130, 270, single=True, layer=l_gable + 0.3)
+        # ALT B 2.etg (3 × 100×140 = 352 cm, 62,5 cm corners — 100 % flush w/ 1.etg!)
+        for wy_a, wy_b in [(406.5, 506.5), (532.5, 632.5), (658.5, 758.5)]:
+            sc.add_kors_window_west(-WEST_D, wy_a, wy_b, 410, 550, single=False, layer=l_gable + 0.3)
         # Near roof slope on top (layer 9) + crisp ridge & valley flashing highlight lines!
         sc.add_poly(near_pts, "#1e293b", stroke="#0f172a", sw=1.9, layer=l_near)
         sc.add_line((-WEST_D - OV, WMID_3D, Z_RIDGE_WING), (X_VALLEY_TOP, WMID_3D, Z_RIDGE_WING),
@@ -631,7 +606,7 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2620.0, -2140.0, 960.0),
             "target": (240.0, 420.0, 310.0),
             "sun": (-0.72, -0.50, 0.48),
-            "title": "SØRVEST (SV) — Overbygd 14,3 m² Vest-veranda + 9,0 m² Syd-veranda + 4,0 m Skiferterrasse",
+            "title": "SØRVEST (SV) — 2-etg vest-fløy (ALT B: 3×100 over 80+160+80) + 9,0 m² Syd-veranda",
         },
         "nv": {
             "pos": (-2580.0, 3380.0, 960.0),
@@ -702,7 +677,7 @@ def main():
         f'<rect x="0" y="0" width="{CW}" height="110" fill="#0f172a"/>',
         f'<rect x="0" y="104" width="{CW}" height="6" fill="#059669"/>',
         f'<text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING: 3D-PERSPEKTIVER FRA ALLE 4 HJØRNER")}</text>',
-        f'<text x="48" y="86" font-size="18" font-weight="500" fill="#cbd5e1">{esc("Eksakt matematisk 3D-projeksjon i sann målestokk • 11,66×8,66 m + 4,77×3,00 m vest-fløy (+70 cm N) m/ overbygd 14,3 m² Vest-veranda • 9,0 m² Syd-veranda • 4 matchende østvinduer")}</text>',
+        f'<text x="48" y="86" font-size="18" font-weight="500" fill="#cbd5e1">{esc("Eksakt matematisk 3D-projeksjon i sann målestokk • Låst ALT B: 2-etg vest-fløy (3×100 over 80+160+80 • hel vestgavl) • 32,7° nord-overbygg • 9,0 m² Syd-veranda")}</text>',
     ]
     positions = [("sv", 28, 130), ("nv", 1452, 130), ("no", 28, 1054), ("so", 1452, 1054)]
     for view, tx, ty in positions:
