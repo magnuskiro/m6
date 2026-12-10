@@ -25,7 +25,14 @@ Dette dokumentet er «single source of truth» for gjeldende låst utkast (**Kon
 
 ---
 
-## 2. Standardisert Vindus- & Verandadørkatalog (Alt B — `230 cm` overkant)
+## 2. Standardisert Vindus- & Verandadørkatalog (Låst ALT B — `230 cm` overkant)
+
+### LÅSTE SPROSSEREGLER (GJELDER ALLE VINDUER, DØRER & RENDRINGER!)
+- **Alle 2-rammers vinduer & doble glass-/verandadører:** Kun rene **kors-sprosser (`+`)** — dvs. **1 vertikal midtpost + 1 horisontal tverrsprosse i øvre tredjedel (`1:2` høydeforhold)** = **4 glassfelt totalt**. **ALDRI** ekstra vertikale sprosser i øvre felt (aldri 6 eller 8 ruter!).
+- **Alle halve / smale 1-rammers vinduer (`60×140` og `80×140`):** Kun **1:2-deling med én horisontal tverrsprosse øverst** (ett lite horisontalt glassfelt på toppen + ett stort felt nederst) = **2 glassfelt totalt**. **ALDRI** vertikal sprosse!
+- **Trappevinduer mot vest (1. + 2. etg, `120×140`):** **Fastkarm m/ sikkerhetsglass** (samme rene 4-ruts korspost utvendig; lufting via dobbelt Velux over trappa).
+
+### Katalog (ALT B + NV glassbalkong):
 
 Kun **3 vindusmål** (**27 vinduer totalt**) + **4 helt like doble verandadører** + **7 Velux takvinduer**:
 - **`4 stk` doble verandadører `160 × 230 cm` (`M16×23`, `≥ 150 cm` fri åpning)** — **4 helt like dører**: Vest 1. etg (sentrert på tverrgavl mellom 2× `60×140`), Vest 2. etg (100 % linjert rett over), Syd 1. etg og Syd 2. etg!
