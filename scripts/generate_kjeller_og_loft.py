@@ -158,8 +158,10 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # Middle vertical walls:
     # 26,5 cm hoved bærevegg midt — ØSTDØR I U.11 TEKNISK ROM ER LUKKET (HEL BÆREVEGG!)
     pb.rect(XM_D2, YW1_N, 26.5, YW2_N - YW1_N, fill=wc, stroke=ws, sw=1.6)
-    # EKSISTERENDE 26 cm betongvegg mellom U.10 Matbod og U.11 Teknisk rom (X=118..144 -> D = 2 754 mm & K = 2 719 mm — skrå NØ-inngang!)
-    pb.rect(XM_U10_E, 520.0, 26.0, YS_7N - 520.0, fill=wc, stroke=ws, sw=1.6)
+    # EKSISTERENDE 26 cm betongvegg mellom U.10 Matbod og U.11 Teknisk rom:
+    # Laser-mål 9 = 1 804 mm fra YW2_N (726,2) nordover til Y = 545,8 cm -> skrå NØ-dør definert av N=71, O=64, P=38!
+    YU10_DOOR_S = YW2_N - 180.4    # 545.8 cm (exact north end of 9 = 1 804 mm concrete wall!)
+    pb.rect(XM_U10_E, YU10_DOOR_S, 26.0, YS_7N - YU10_DOOR_S, fill=wc, stroke=ws, sw=1.6)
     # EKSISTERENDE sørvegg i U.10 Matbod mot U.08 Verksted (Y=787..825 -> 7 = 2 935 mm vest i U.08 — IKKE FLYTTET!)
     pb.rect(IX0, WY2_EX - 38, XM_D1 - IX0, 38.0, fill=wc, stroke=ws, sw=1.6)
     # Clean open west connection inside U.10 (X=FX0..IX0, Y=463..787)
@@ -177,14 +179,15 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.rect(XM_D1, YW2_N, XM_E1 - XM_D1, 30.9, fill=wc, stroke=ws, sw=1.6)
     pb.rect(XM_E1, YE2_N, IX1 - XM_E1, 30.9, fill=wc, stroke=ws, sw=1.6)
 
-    # SKRÅ DØRINNGANG I NORD-ØST HJØRNET AV U.10 MATBOD (45° skråstilt karm fra (60, 463) til (132, 520) -> ~90 cm åpning rett mot U.02!)
-    pb.poly([(58, 433), (144, 433), (144, 520)], fill="#e0f2fe", stroke="none", opacity=0.72)
-    pb.line(58, 460, 122, 520, stroke="#334155", sw=2.6)   # Dørblad 45° skrå dør (hengslet ved 122,520)
-    pb.line(122, 520, 62, 582, stroke="#334155", sw=2.2)   # Åpent dørblad slår inn i U.10
-    px_d1, py_d1 = pb.p(58, 460)
-    px_d2, py_d2 = pb.p(62, 582)
-    pb.path(f"M {px_d1:.1f} {py_d1:.1f} A 86 86 0 0 0 {px_d2:.1f} {py_d2:.1f}", stroke="#64748b", sw=1.3, dash="5,4")
-    pb.text(106, 468, "Skrå dør", size=6.8, weight="800", fill="#047857", rotate=43)
+    # SKRÅ DØRINNGANG I NØ-HJØRNET AV U.10 MATBOD — definert av lasermål 9=1804, N=71, O=64, P=38!
+    # Nord-vest karmpunkt: (IX0 + 18 = 64, WY1_EX + 38 = 463) -> Sør-øst karmpunkt: (XM_U10_E = 118, YU10_DOOR_S = 546) => ~99 cm skrå åpning!
+    pb.poly([(64, 433), (XM_D1, 433), (XM_D1, YU10_DOOR_S), (XM_U10_E, YU10_DOOR_S), (64, 463)], fill="#e0f2fe", stroke="none", opacity=0.72)
+    pb.line(64, 463, XM_U10_E, YU10_DOOR_S, stroke="#334155", sw=2.6)   # Dørblad skrå karm (hengslet ved 118, 546)
+    pb.line(XM_U10_E, YU10_DOOR_S, 42, 608, stroke="#334155", sw=2.2)  # Åpent dørblad slår inn i U.10
+    px_d1, py_d1 = pb.p(64, 463)
+    px_d2, py_d2 = pb.p(42, 608)
+    pb.path(f"M {px_d1:.1f} {py_d1:.1f} A 98 98 0 0 0 {px_d2:.1f} {py_d2:.1f}", stroke="#64748b", sw=1.3, dash="5,4")
+    pb.text(105, 488, "Skrå dør (N=71/9=1804)", size=6.6, weight="800", fill="#047857", rotate=56)
 
     # =========================================================================
     # 5. DOORS (NY DØR SYD I U.02 + ØSTDØR U.11 LUKKET + 1,0 m PASSASJE TIL U.06!)

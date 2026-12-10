@@ -63,7 +63,7 @@
 <text x="1211.1" y="775.0" font-size="6.8" font-weight="800" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1211.1 775.0)">Ny 15 cm Leca/betong (#96)</text>
 <rect x="980.5" y="918.2" width="223.1" height="10.0" fill="#334155" stroke="#0f172a" stroke-width="1.3"/>
 <rect x="939.6" y="1000.5" width="26.5" height="305.7" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
-<rect x="638.2" y="1100.0" width="26.0" height="305.3" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="638.2" y="1125.8" width="26.0" height="279.5" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
 <rect x="566.0" y="1367.3" width="98.1" height="38.0" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
 <rect x="526.0" y="1043.0" width="42.0" height="324.3" fill="#f0fdf4" stroke="none" stroke-width="1"/>
 <rect x="940.4" y="1337.1" width="13.1" height="361.7" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
@@ -73,11 +73,11 @@
 <text x="1080.0" y="1057.6" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">Åpen inn i U.05 (drager)</text>
 <rect x="664.2" y="1306.2" width="301.9" height="30.9" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
 <rect x="966.1" y="1311.3" width="373.9" height="30.9" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
-<polygon points="578.0,1013.0 664.0,1013.0 664.0,1100.0" fill="#e0f2fe" stroke="none" stroke-width="2" stroke-linejoin="miter" opacity="0.72"/>
-<line x1="578.0" y1="1040.0" x2="642.0" y2="1100.0" stroke="#334155" stroke-width="2.6"/>
-<line x1="642.0" y1="1100.0" x2="582.0" y2="1162.0" stroke="#334155" stroke-width="2.2"/>
-<path d="M 578.0 1040.0 A 86 86 0 0 0 582.0 1162.0" fill="none" stroke="#64748b" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4"/>
-<text x="626.0" y="1048.0" font-size="6.8" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(43 626.0 1048.0)">Skrå dør</text>
+<polygon points="584.0,1013.0 664.2,1013.0 664.2,1125.8 638.2,1125.8 584.0,1043.0" fill="#e0f2fe" stroke="none" stroke-width="2" stroke-linejoin="miter" opacity="0.72"/>
+<line x1="584.0" y1="1043.0" x2="638.2" y2="1125.8" stroke="#334155" stroke-width="2.6"/>
+<line x1="638.2" y1="1125.8" x2="562.0" y2="1188.0" stroke="#334155" stroke-width="2.2"/>
+<path d="M 584.0 1043.0 A 98 98 0 0 0 562.0 1188.0" fill="none" stroke="#64748b" stroke-width="1.3" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<text x="625.0" y="1068.0" font-size="6.6" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(56 625.0 1068.0)">Skrå dør (N=71/9=1804)</text>
 <rect x="850.0" y="586.0" width="90.0" height="42.0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <line x1="850.0" y1="607.0" x2="850.0" y2="697.0" stroke="#334155" stroke-width="3.5"/>
 <path d="M 850.0 697.0 A 90 90 0 0 0 940.0 607.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
