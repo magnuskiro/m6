@@ -5,16 +5,15 @@
 <rect x="0" y="0" width="1920" height="140" fill="#0f172a"/>
 <rect x="0" y="134" width="1920" height="6" fill="#059669"/>
 <text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">M6 (#50) — KONSOLIDERING: KJELLER (U. ETG)</text>
-<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">A-10PS grunnlag (uten 2,31 m syd-tilbygg) • Utv. dør rett inn i U.02 • U.03 Sov/Kontor • U.05 Kjøkken • U.11 Teknisk • U.12 1.etg trapp</text>
+<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">A-10PS grunnlag (uten 2,31 m syd-tilbygg) • Full kjeller under hele 5,95 × 2,10 m nord-tilbygget (U.01 → U.02) • U.03 Sov/Kontor • U.05 Kjøkken • U.11 Teknisk</text>
 <g transform="translate(1805, 70)"><circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/><text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>
 <text x="960.0" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — A-10PS grunnlag (minus syd-tilbygg) • Inngang rett i U.02</text>
-<rect x="791.0" y="370.0" width="255.0" height="210.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.7"/>
-<text x="918.5" y="453.0" font-size="9.0" font-weight="700" fill="#64748b" text-anchor="middle">Portal over (1.etg)</text>
-<text x="918.5" y="465.0" font-size="7.6" font-weight="600" fill="#94a3b8" text-anchor="middle">(nedre repos under såle)</text>
-<rect x="838.0" y="470.0" width="548.0" height="118.0" fill="#334155" stroke="#0f172a" stroke-width="2.4"/>
-<rect x="854.0" y="484.0" width="508.0" height="104.0" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
-<rect x="1046.0" y="370.0" width="340.0" height="100.0" fill="#fefce8" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,4" opacity="0.65"/>
-<text x="1216.0" y="418.0" font-size="9.0" font-weight="700" fill="#854d0e" text-anchor="middle">Utebod over (1.etg • ~3,0 m²)</text>
+<rect x="791.0" y="370.0" width="595.0" height="218.0" fill="#475569" stroke="#0f172a" stroke-width="2.6"/>
+<rect x="821.0" y="400.0" width="535.0" height="188.0" fill="#f0fdf4" stroke="#334155" stroke-width="1.5"/>
+<rect x="821.0" y="400.0" width="259.0" height="188.0" fill="#ecfdf5" stroke="none" stroke-width="1" opacity="0.95"/>
+<rect x="1080.0" y="400.0" width="276.0" height="84.0" fill="#fefce8" stroke="none" stroke-width="1" opacity="0.88"/>
+<line x1="1080.0" y1="484.0" x2="1356.0" y2="484.0" stroke="#475569" stroke-width="2.0"/>
+<text x="1218.0" y="438.0" font-size="8.0" font-weight="700" fill="#854d0e" text-anchor="middle">Lagring / Bod under utebod (~2,3 m²)</text>
 <rect x="1084.0" y="486.0" width="206.0" height="90.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
 <line x1="1104.6" y1="486.0" x2="1104.6" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
 <line x1="1125.2" y1="486.0" x2="1125.2" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
@@ -27,15 +26,19 @@
 <line x1="1269.4" y1="486.0" x2="1269.4" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
 <path d="M 1272.0 531.0 L 1106.0 531.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
 <path d="M 1118.0 521.0 L 1106.0 531.0 L 1118.0 541.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
-<text x="968.0" y="524.0" font-size="8.0" font-weight="700" fill="#475569" text-anchor="middle">Nedre repos</text>
-<text x="968.0" y="536.0" font-size="7.2" font-weight="700" fill="#047857" text-anchor="middle">(inn til U.02)</text>
-<text x="1328.0" y="530.0" font-size="8.0" font-weight="700" fill="#475569" text-anchor="middle">Øvre</text>
+<text x="1323.0" y="530.0" font-size="8.0" font-weight="700" fill="#475569" text-anchor="middle">Øvre</text>
 <text x="1188.0" y="564.0" font-size="8.2" font-weight="800" fill="#047857" text-anchor="middle">8 trinn ned (Ø→V)</text>
+<text x="950.0" y="475.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.01 Kjellerentré</text>
+<text x="950.0" y="500.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~4,9 m²</text>
+<text x="950.0" y="522.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(full kjeller under portal)</text>
 <rect x="1386.0" y="410.0" width="130.0" height="130.0" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.78"/>
 <rect x="1386.0" y="335.0" width="130.0" height="75.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.75"/>
 <text x="1451.0" y="472.0" font-size="7.6" font-weight="700" fill="#334155" text-anchor="middle">Repos -0,54 m</text>
 <text x="1451.0" y="487.0" font-size="7.2" font-weight="600" fill="#0369a1" text-anchor="middle">3 trinn NED + sluk</text>
-<text x="1216.0" y="356.0" font-size="9.6" font-weight="800" fill="#ea580c" text-anchor="middle">Innebygd kjellernedgang (Ø→V) → M10 dør inn i U.02 Gang</text>
+<line x1="791.0" y1="334.0" x2="1386.0" y2="334.0" stroke="#ea580c" stroke-width="2"/>
+<line x1="791.0" y1="320.0" x2="791.0" y2="348.0" stroke="#ea580c" stroke-width="2"/>
+<line x1="1386.0" y1="320.0" x2="1386.0" y2="348.0" stroke="#ea580c" stroke-width="2"/>
+<text x="1088.5" y="322.0" font-size="20" font-weight="700" fill="#ea580c" text-anchor="middle">5,95 m full kjeller under hele nord-tilbygget (~9,5 m² netto)</text>
 <rect x="220.0" y="925.0" width="77.0" height="477.0" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" stroke-dasharray="8,4"/>
 <text x="258.0" y="1163.5" font-size="8.0" font-weight="700" fill="#475569" text-anchor="middle" transform="rotate(-90 258.0 1163.5)">Ny ringmur / såle (+77 cm)</text>
 <rect x="520.0" y="580.0" width="866.0" height="1166.0" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6,4"/>
@@ -238,8 +241,8 @@
 <line x1="1630.0" y1="588.0" x2="1630.0" y2="1738.0" stroke="#334155" stroke-width="2"/>
 <line x1="1616.0" y1="588.0" x2="1644.0" y2="588.0" stroke="#334155" stroke-width="2"/>
 <line x1="1616.0" y1="1738.0" x2="1644.0" y2="1738.0" stroke="#334155" stroke-width="2"/>
-<text x="1654.0" y="1163.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1654.0 1163.0)">11,50 m grunnmur (A-10PS grunnlag • ~80 m² netto kjellerareal)</text>
+<text x="1654.0" y="1163.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1654.0 1163.0)">11,50 m hovedgrunnmur + 2,10 m nord-kjeller (~90 m² netto)</text>
 <rect x="58" y="2070" width="1804" height="82" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
-<text x="90" y="2104" font-size="15.5" font-weight="700" fill="#1e293b">• Begge innganger rett i U.02 Gang: Innvendig 1. etg U-trapp (U.12) fra vest + utvendig nedgang (Ø→V → nedre repos) fra nord — 0 inngrep i bærevegger</text>
+<text x="90" y="2104" font-size="15.5" font-weight="700" fill="#1e293b">• Full kjeller under hele nord-tilbygget (5,95 × 2,10 m): U.01 Kjellerentré (~4,9 m²) + lagring (~2,3 m²) + 8 trinn (Ø→V) → M10 dør rett inn i U.02 Gang</text>
 <text x="90" y="2134" font-size="15" font-weight="600" fill="#475569">• Romfordeling: U.03 Soverom / Kontor (nordvindu) • U.05 Kjøkken (~13 m²) • U.11 Teknisk rom (VVB/Vent/El/Radon ved rørsjakt) • U.08 Vask SV • U.06 SØ</text>
 </svg>
