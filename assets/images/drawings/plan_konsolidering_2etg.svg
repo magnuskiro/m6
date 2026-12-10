@@ -314,6 +314,8 @@
 <text x="908.0" y="459.0" font-size="8.2" font-weight="600" fill="#64748b" text-anchor="middle">Skråtak &lt;1,0 m</text>
 <text x="1290.0" y="459.0" font-size="8.2" font-weight="600" fill="#64748b" text-anchor="middle">Skråtak &lt;1,0 m</text>
 <text x="1316.0" y="1801.0" font-size="9.8" font-weight="800" fill="#0369a1" text-anchor="middle">Blå stiplet = tak 32,7° inkl. 0,60 m utstikk</text>
+<rect x="578.0" y="815.0" width="66.0" height="26.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3" rx="2"/>
+<text x="611.0" y="832.0" font-size="6.4" font-weight="800" fill="#ffffff" text-anchor="middle">Sjakt El+Vent</text>
 <text x="624.0" y="685.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Trapp</text>
 <text x="624.0" y="709.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">4,8 m²</text>
 <text x="644.0" y="911.0" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">Bod / Vask 4,2 m²</text>

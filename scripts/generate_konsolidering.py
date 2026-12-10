@@ -420,12 +420,14 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     pb.stairs_u(27, 27, 212, 212, floor=1)
 
-    # SKYVEDØRSSKAP 210 × 80 cm (X=172..252, Y=264..474) + SKJULT KOTT 1,4 m² (X=21..162, Y=264..352) bak nordre skyvedør!
+    # SKYVEDØRSSKAP 210 × 80 cm (X=172..252, Y=264..474) + SKJULT KOTT 1,4 m² (X=21..162, Y=264..352) + VERTIKAL TEKNISK SJAKT (El+Vent)!
     pb.wardrobe(172, 264, 80, 210, "Skyvedørsskap 210×80")
     pb.line(166, 272, 166, 348, stroke="#059669", sw=1.8, dash="5,4")
-    pb.text(94, 304, "Kott / Bøttekott", size=8.8, weight="800", fill="#047857")
-    pb.text(94, 318, "1,4 m² (1,41×0,95 m)", size=7.6, weight="700", fill="#059669")
-    pb.text(94, 331, "(bak nordre skyvedør)", size=7.0, weight="600", fill="#047857")
+    pb.rect(48, 260, 66, 26, fill="#7c3aed", stroke="#ffffff", sw=1.3, rx=2)
+    pb.text(81, 277, "Sjakt El+Vent", size=6.4, weight="800", fill="#ffffff")
+    pb.text(94, 308, "Kott / Bøttekott", size=8.6, weight="800", fill="#047857")
+    pb.text(94, 321, "1,4 m² (1,41×0,95 m)", size=7.4, weight="700", fill="#059669")
+    pb.text(94, 333, "(bak nordre skyvedør)", size=6.8, weight="600", fill="#047857")
     # TV-benk (144 × 34 cm — plass til 65" TV!) på den nye, rette nordveggen av firkantet Stue (Y=359, X=10..154, vendt rett mot 3-seter!)
     pb.tv_bench(10, STUE_NY + 10, 144, 32)
 
@@ -615,6 +617,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     # 9. ROOM LABELS
     # =========================================================================
+    # Vertikal teknisk sjakt (El + Vent) langs trappens sørvegg (Y=258..286 — 100 % på linje fra Kjeller → 1.etg Kott → 2.etg Bod/Vask → Loft!)
+    pb.rect(48, 260, 66, 26, fill="#7c3aed", stroke="#ffffff", sw=1.3, rx=2)
+    pb.text(81, 277, "Sjakt El+Vent", size=6.4, weight="800", fill="#ffffff")
+
     pb.room_label(94, 134, "Trapp", "4,8 m²")
     pb.text(350, 68, "SLUSE / FLIS", size=10.6, weight="800", fill="#c2410c")
     pb.text(350, 83, "2,3 m² (fliser m/ varme)", size=8.6, weight="700", fill="#9a3412")
@@ -872,6 +878,10 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.text(378, -96, "Skråtak <1,0 m", size=8.2, weight="600", fill="#64748b")
     pb.text(760, -96, "Skråtak <1,0 m", size=8.2, weight="600", fill="#64748b")
     pb.text(786, tl + ov + 20, "Blå stiplet = tak 32,7° inkl. 0,60 m utstikk", size=9.8, weight="800", fill="#0369a1")
+
+    # Vertikal teknisk sjakt (El + Vent) langs trappens sørvegg (Y=258..286 — 100 % på linje fra Kjeller → 1.etg Kott → 2.etg Bod/Vask → Loft!)
+    pb.rect(48, 260, 66, 26, fill="#7c3aed", stroke="#ffffff", sw=1.3, rx=2)
+    pb.text(81, 277, "Sjakt El+Vent", size=6.4, weight="800", fill="#ffffff")
 
     pb.room_label(94, 134, "Trapp", "4,8 m²")
     pb.text(114, 356, "Bod / Vask 4,2 m²", size=12, weight="800", fill="#0f172a")

@@ -228,8 +228,23 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.line(100, 98, 100, 208, stroke="#1d4ed8", sw=2.2)
     pb.line(100, 208, 244, 208, stroke="#1d4ed8", sw=2.2)
     pb.poly([(248, 208), (236, 201), (236, 215)], fill="#1d4ed8", stroke="none")
-    pb.text(150, 276, "NY trapp OPP 1. etg", size=8.4, weight="800", fill="#1d4ed8")
-    pb.text(150, 289, "(Kjeller M9 • lander mot U.02!)", size=7.2, weight="700", fill="#0284c7")
+    pb.text(150, 246, "NY trapp OPP 1. etg (Kjeller M9)", size=7.6, weight="800", fill="#1d4ed8")
+
+    # TØRR-TEKNISK NISJE UNDER / SØR FOR TRAPPA (U.12: X=48..252, Y=260..356 -> Balansert ventilasjon + El-tavle + Nettverk + Vertikal sjakt opp til loft!)
+    pb.rect(48, 260, 204, 96, fill="#f1f5f9", stroke="#334155", sw=1.5, rx=3)
+    # Vertikal teknisk sjakt (El + Vent) langs trappens sørvegg (Y=258..286) — eksakt samme posisjon i Kjeller, 1.etg, 2.etg og Loft!
+    pb.rect(48, 258, 66, 28, fill="#7c3aed", stroke="#ffffff", sw=1.4, rx=2)
+    pb.text(81, 276, "Sjakt El+Vent", size=6.6, weight="800", fill="#ffffff")
+    pb.rect(52, 290, 74, 60, fill="#ffffff", stroke="#334155", sw=1.3, rx=3)
+    pb.text(89, 317, "Balansert", size=6.8, weight="800", fill="#334155")
+    pb.text(89, 329, "ventilasjon", size=6.8, weight="700", fill="#475569")
+    pb.rect(130, 266, 62, 42, fill="#ffffff", stroke="#b45309", sw=1.3, rx=2)
+    pb.text(161, 285, "El-tavle", size=6.8, weight="800", fill="#92400e")
+    pb.text(161, 297, "400V", size=6.4, weight="700", fill="#b45309")
+    pb.rect(130, 312, 62, 38, fill="#ffffff", stroke="#0284c7", sw=1.2, rx=2)
+    pb.text(161, 334, "Nettverk", size=6.6, weight="700", fill="#0369a1")
+    pb.text(222, 308, "Tørr-tekn.", size=6.8, weight="800", fill="#475569", rotate=-90)
+
     # Clear width dimension between stair and bearing wall (~145–190 cm!)
     pb.line(254, 195, XN_C2 - 4, 195, stroke="#047857", sw=1.5, dash="4,3")
     pb.text((254 + XN_C2) / 2, 188, "190 cm (~145 m/ skap)", size=7.6, weight="800", fill="#047857")
@@ -302,14 +317,32 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.text(-17, WY1_EX + 64, "Hyller 40", size=6.8, weight="700", fill="#047857")
     pb.text(-35, WY2_EX - 57, "Hyller / Fryser / Vin (2,9 m)", size=6.8, weight="700", fill="#047857")
 
-    # U.11 Teknisk rom (EXACT laser D=2,754 × 5=2,935 m = 8,1 m²: VP+VVB, Ventilasjon, SLUK, rørsjakt, pipe!)
+    # U.11 VÅT-TEKNISK ROM (EXACT laser D=2,754 × 5=2,935 m = 8,1 m²):
+    # Varmepumpe + VVB 300 L + Akkumulatortank + Fordelingsskap Vann & Vannbåren varme (VBV) + Rørsjakt 1F+2F + SLUK + Radon!
     pb.rect(402, 456, 16, 22, fill="#0284c7", stroke="#ffffff", sw=1.3, rx=2)
-    pb.rect(152, 444, 78, 56, fill="#ffffff", stroke="#0284c7", sw=1.3, rx=3)
-    pb.text(191, 475, "VP + VVB", size=7.0, weight="700", fill="#0369a1")
-    pb.rect(236, 444, 72, 46, fill="#ffffff", stroke="#334155", sw=1.3, rx=3)
-    pb.text(272, 470, "Vent.", size=7.0, weight="700", fill="#334155")
-    draw_circle(pb, 345, 480, 14, fill="#ffffff", stroke="#0284c7", sw=1.5)
-    pb.text(372, 484, "SLUK", size=7.4, weight="800", fill="#0369a1", anchor="start")
+    pb.text(398, 452, "Rørsjakt 1F/2F", size=6.4, weight="800", fill="#0369a1", anchor="end")
+    # Varmepumpe (68 × 62 cm) nord-vest i U.11
+    pb.rect(152, 442, 68, 60, fill="#ffffff", stroke="#0284c7", sw=1.4, rx=4)
+    pb.text(186, 469, "Varme-", size=6.8, weight="800", fill="#0369a1")
+    pb.text(186, 481, "pumpe", size=6.8, weight="800", fill="#0369a1")
+    # VVB 300 L (Ø 60 cm)
+    draw_circle(pb, 256, 472, 29, fill="#ffffff", stroke="#0284c7", sw=1.4)
+    pb.text(256, 470, "VVB", size=7.0, weight="800", fill="#0369a1")
+    pb.text(256, 481, "300 L", size=6.4, weight="700", fill="#0369a1")
+    # Akkumulatortank (Ø 64 cm — rett ved varmepumpe, VVB & pipe/peis m/ vannkappe!)
+    draw_circle(pb, 184, 650, 31, fill="#fff7ed", stroke="#ea580c", sw=1.5)
+    pb.text(184, 648, "Akkum.", size=6.8, weight="800", fill="#c2410c")
+    pb.text(184, 659, "tank", size=6.6, weight="700", fill="#c2410c")
+    # Fordelingsskap Tappevann + Fordelingsskap Vannbåren varme (VBV) langs østveggen rett ved rørsjakten!
+    pb.rect(384, 492, 34, 92, fill="#ffffff", stroke="#0284c7", sw=1.3, rx=2)
+    pb.text(401, 538, "Ford. Vann", size=6.5, weight="800", fill="#0369a1", rotate=-90)
+    pb.rect(384, 592, 34, 108, fill="#fff7ed", stroke="#ea580c", sw=1.3, rx=2)
+    pb.text(401, 646, "Ford. VBV", size=6.5, weight="800", fill="#c2410c", rotate=-90)
+    # Radonsug + eksisterende SLUK
+    draw_circle(pb, 246, 668, 14, fill="#fef3c7", stroke="#d97706", sw=1.3)
+    pb.text(246, 671, "Radon", size=6.2, weight="800", fill="#b45309")
+    draw_circle(pb, 326, 540, 14, fill="#ffffff", stroke="#0284c7", sw=1.5)
+    pb.text(326, 566, "SLUK", size=7.2, weight="800", fill="#0369a1")
     draw_circle(pb, 325, 895, 16, fill="#ffffff", stroke="#0284c7", sw=1.5)
     pb.text(325, 924, "SLUK", size=7.6, weight="800", fill="#0369a1")
 
@@ -330,10 +363,10 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # =========================================================================
     # 7. ARCHITECT'S ROOM NUMBERING (U.01–U.12) & LASER DIMENSIONS
     # =========================================================================
-    pb.room_label(345, 350, "U.02 / U.12 Gang & Trapp", "~14,4 m²", "(145–190 cm gang • ny dør syd!)")
+    pb.room_label(345, 378, "U.02 / U.12 Gang & Trapp", "~14,4 m²", "(tørr-teknisk El/Vent under trapp!)")
     pb.room_label(572, 348, "U.03 Kjøkken", "~9,1 m²", "(åpent til U.05 • våtvegg m/ Bad)")
     pb.room_label(759, 360, "U.04 Bad", "~5,0 m²", "(1,21 × 4,11 m)")
-    pb.room_label(282, 590, "U.11 Teknisk rom", "~8,1 m²", "(D: 2,754 × 5: 2,935 m)")
+    pb.room_label(282, 608, "U.11 Våt-teknisk", "~8,1 m²", "(VP • VVB • Akk • Vann • VBV)")
     pb.room_label(620, 555, "U.05 Stue", "~9,0 m²", "(~18 m² m/ U.03 • østvindu)")
     pb.room_label(-40, 625, "U.10 Matbod", "~8,5 m²", "(eksist. betongvegger • skrå dør)")
     pb.room_label(230, 965, "U.08 Verksted", "~12,8 m²", "(J: 3,743 • K: 2,719 • 7: 2,935)")
@@ -504,9 +537,11 @@ def draw_konsolidering_loft(pb: PlanBuilder):
     pb.rect(368, 1090, 130, 48, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
     pb.text(433, 1118, "Skrivepult", size=8.6, weight="700", fill="#475569")
 
-    # Exact 5 red load-bearing reference points from 1. & 2. etg (vertical structural alignment reference on Loft!)
+    # Exact 5 red load-bearing reference points from 1. & 2. etg + vertical technical shaft (El+Vent) at stair south wall!
     for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:
         pb.rect(rx_c - 7, ry_c - 7, 14, 14, fill="#dc2626", stroke="#7f1d1d", sw=1.4)
+    pb.rect(48, 258, 66, 28, fill="#7c3aed", stroke="#ffffff", sw=1.4, rx=2)
+    pb.text(81, 276, "Sjakt El+Vent", size=6.6, weight="800", fill="#ffffff")
 
     # =========================================================================
     # 8. ROOM LABELS & DIMENSIONS
