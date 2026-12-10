@@ -39,38 +39,67 @@ OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
 
 def draw_konsolidering_kjeller(pb: PlanBuilder):
-    """KJELLER (U. etg) — Basert på A-10PS U. Etg plan (plan_kjeller_malsatt.jpg, rotert 90° med Nord = OPP),
-    MINUS 2,31 m syd-tilbygg (U.09 + søndre del av U.07/U.08 fjernet -> 8,50 × 11,50 m hovedgrunnmur),
-    MED oppdatert trapperom U.12 som matcher eksakt U-trapp fra 1. etg (Kjeller M9 sør -> vest-repos -> lander NØ inn i U.02)
-    OG vår innebygde kjellernedgang NØ (3 trinn NED -> Repos -0,54 m m/ sluk -> 8 trinn ned Ø→V -> M10 dør inn i U.03)!"""
+    """KJELLER (U. etg) — TILPASNING BASERT 100 % PÅ LASER-OPPMÅLT GRUNNLAG (8 = 10 716 mm, L = 7 739 mm) + ISSUE #96:
+    - Full kjeller under hele 5,95 × 2,10 m nord-tilbygget (U.01 Kjellerentré → M10 dør inn i U.02 Gang)
+    - NØ åpnet (I = 3 595 mm): Ny 15 cm Leca-/betongvegg (m/ M9×20 dør iht. #96) gir U.04 Bad (~1,22 m) + U.03 Kontor/Sov (~2,22 m)
+    - Østdør i U.11 Teknisk rom LUKKET — ny dør i sydenden av U.02 Gang ("Ved og diverse") inn mot U.05 Kjøkken!
+    - Arkitektens romnummerering (U.01–U.12) + 5 røde bærepunkter fra 1./2. etg + eksakt 95×55 pipe."""
     tl = TOTAL_L
     wy1, wy2, wd = WEST_Y1, WEST_Y2, WEST_D
 
-    # Exact A-10PS outer & inner foundation boundaries (minus 2,31 m south extension: 8,50 × 11,50 m!)
-    FX0, FX1 = 8, 858       # 850 cm outer foundation E-W
-    FY0, FY1 = 8, 1158      # 1150 cm outer foundation N-S (13 810 - 2 310 = 11 500 mm!)
-    IX0, IX1 = 47, 819      # Inner foundation faces (390 mm outer concrete walls from A-10PS!)
-    IY0, IY1 = 47, 1119
+    # Exact laser-measured outer & inner foundation boundaries (8,50 × 11,50 m -> inner L=7 739 mm, 8=10 716 mm!)
+    FX0, FX1 = 8.0, 858.0
+    FY0, FY1 = 8.0, 1158.0
+    WT_X, WT_Y = 38.05, 39.2
+    IX0, IX1 = FX0 + WT_X, FX1 - WT_X   # 46.05 .. 819.95 (773.9 cm)
+    IY0, IY1 = FY0 + WT_Y, FY1 - WT_Y   # 47.20 .. 1118.80 (1071.6 cm)
+
+    # Exact laser-measured N-S coordinates (cm):
+    YE1_N = IY0 + 411.4            # 458.6 (south inner face of U.03 Kontor / U.04 Bad)
+    YE1_S = YE1_N + 30.9           # 489.5 (north inner face of U.05 Kjøkken)
+    YE2_N = YE1_S + 241.8          # 731.3 (south inner face of U.05 Kjøkken)
+    YE2_S = YE2_N + 30.9           # 762.2 (north inner face of U.06/U.07 SØ)
+
+    YW1_N = IY0 + 373.3            # 420.5 (south inner face of U.12 / U.02)
+    YW1_S = YW1_N + 12.2           # 432.7 (north inner face of U.11 Teknisk rom)
+    YW2_N = YW1_S + 293.5          # 726.2 (south inner face of U.11 Teknisk rom)
+    YW2_S = YW2_N + 30.9           # 757.1 (north inner face of U.08 Vaskerom SV)
+
+    # Exact laser-measured E-W coordinates (cm):
+    XN_C2 = IX0 + 396.5            # 442.55 (west face of north center bearing wall)
+    XN_B1 = XN_C2 + 17.9           # 460.45 (east face -> west inner face of U.03 Kontor!)
+    XN_V1 = IX0 + 195.0            # 241.05 (12,3 cm divider between U.12 & U.02)
+
+    # NEW 15 cm Leca/concrete wall between U.03 Kontor (~2,22 m) & U.04 Bad (~1,22 m) per Issue #96!
+    XN_BAD_E = IX1 - 121.4         # 698.55 (west face of U.04 Bad = 1,214 m wide!)
+    XN_BAD_W = XN_BAD_E - 15.0     # 683.55 (15 cm Leca/concrete wall -> U.03 Kontor = 223,1 cm wide!)
+
+    XM_E1 = IX1 - 373.9            # 446.05 (east face of 26,5 cm center bearing wall)
+    XM_D2 = XM_E1 - 26.5           # 419.55 (west face of 26,5 cm center bearing wall)
+    XM_D1 = XM_D2 - 275.4          # 144.15 (east wall of U.10 Vest-utstikk)
+
+    XS_J2 = IX0 + 374.3            # 420.35 (west face of 13,1 cm south partition)
+    XS_F1 = XS_J2 + 13.1           # 433.45 (east face -> F = 386,5 cm to IX1)
+    XS_G1 = IX1 - 120.8            # 699.15 (opened SØ corner G = 120,8 cm)
+    XS_H2 = XS_G1 - 28.6           # 670.55
+
+    WX0, WY1_EX, WY2_EX = -224.0, 425.0, 819.0
 
     # =========================================================================
     # 1. FULL KJELLER UNDER HELE NORD-TILBYGGET (5,95 × 2,10 m: X=271..866, Y=-210..8!)
     # =========================================================================
     px1, px2, py1 = 271, 526, -210
-    ann_t = 30  # 30 cm isolert betong-/Leca-grunnmur rundt hele 5,95 × 2,10 m nord-tilbygget!
+    ann_t = 30
     pb.rect(px1, py1, 866 - px1, -py1 + 8, fill="#475569", stroke="#0f172a", sw=2.6)
     pb.rect(px1 + ann_t, py1 + ann_t, 866 - px1 - 2 * ann_t, -py1 + 8 - ann_t, fill="#f0fdf4", stroke="#334155", sw=1.5)
-    # Vestlig del under 1.etg portal = fullverdig U.01 Kjellerentré / Bod Nord (~4,9 m², X=301..560, Y=-180..8) -> M10 dør rett inn i U.02!
     pb.rect(px1 + ann_t, py1 + ann_t, 560 - (px1 + ann_t), -py1 + 8 - ann_t, fill="#ecfdf5", stroke="none", opacity=0.95)
-    # Nordre bodstripe langs nordvegg øst (Y=-180..-96, ~2,3 m²) under Utebod 1.etg (lagring/fryser/sykkel!)
     pb.rect(560, py1 + ann_t, 836 - 560, 84, fill="#fefce8", stroke="none", opacity=0.88)
     pb.line(560, -96, 836, -96, stroke="#475569", sw=2.0)
     pb.text(698, -142, "Lagring / Bod under utebod (~2,3 m²)", size=8.0, weight="700", fill="#854d0e")
-    # 8 innvendige kjellertrinn NED (Ø→V: X=564..770, Y=-94..-4) fra senket 110/210 østdør til full kjellerhøyde i U.01!
     pb.basement_stairs_h(564, -94, 206, 90)
     pb.text(803, -50, "Øvre", size=8.0, weight="700", fill="#475569")
     pb.text(668, -16, "8 trinn ned (Ø→V)", size=8.2, weight="800", fill="#047857")
     pb.room_label(430, -95, "U.01 Kjellerentré", "~4,9 m²", "(full kjeller under portal)")
-    # Utvendig nedtrappet repos (3 trinn NED -> -0,54 m m/ sluk) utenfor senket 110/210 østdør
     pb.rect(866, -170, 130, 130, fill="#cbd5e1", stroke="#475569", sw=1.4, dash="5,4", opacity=0.78)
     pb.rect(866, -245, 130, 75, fill="#f1f5f9", stroke="#64748b", sw=1.3, dash="5,4", opacity=0.75)
     pb.text(931, -108, "Repos -0,54 m", size=7.6, weight="700", fill="#334155")
@@ -78,200 +107,163 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.dim_h(px1, 866, -246, "5,95 m full kjeller under hele nord-tilbygget (~9,5 m² netto)", color="#ea580c", bold=True)
 
     # =========================================================================
-    # 2. NEW +77 cm WEST RING BEAM & REMOVED SOUTH EXTENSION NOTE
+    # 2. OUTER CONCRETE SHELL + RING BEAM UNDER 3,00 m WEST WING
     # =========================================================================
-    # Ny ringmur/såle ytterst under 3,00 m vest-fløy (-300..-223)
-    pb.rect(-wd, wy1, 77, wy2 - wy1, fill="#e2e8f0", stroke="#475569", sw=1.8, dash="8,4")
-    pb.text(-262, (wy1 + wy2) / 2, "Ny ringmur / såle (+77 cm)", size=8.0, weight="700", fill="#475569", rotate=-90)
-    # Subtle dashed 1. etg outer timber frame (8,66 × 11,66 m)
+    pb.rect(-wd, wy1, 76, wy2 - wy1, fill="#e2e8f0", stroke="#475569", sw=1.6, dash="8,4")
+    pb.text(-262, (wy1 + wy2) / 2, "Ny ringmur / såle (+76 cm)", size=7.8, weight="700", fill="#475569", rotate=-90)
     pb.rect(0, 0, 866, tl, fill="none", stroke="#94a3b8", sw=1.2, dash="6,4")
 
-    # =========================================================================
-    # 3. CONCRETE FOUNDATION SHELL (A-10PS MINUS 2,31 m SYD-TILBYGG!)
-    # =========================================================================
-    # Main 850 × 1150 foundation body
     pb.rect(FX0, FY0, FX1 - FX0, FY1 - FY0, fill="#475569", stroke="#0f172a", sw=2.6)
-    # U.10 West wing basement (A-10PS: 4 370 mm inner N-S × 1 920 mm inner E-W -> outer X=-223..8, Y=345..822!)
-    pb.rect(-223, wy1, 231 + 39, wy2 - wy1, fill="#475569", stroke="#0f172a", sw=2.6)
+    pb.rect(WX0, WY1_EX, 232 + 38, WY2_EX - WY1_EX, fill="#475569", stroke="#0f172a", sw=2.6)
 
-    # Clear main interior cavity + U.10 interior cavity
+    # Clear interior cavities
     pb.rect(IX0, IY0, IX1 - IX0, IY1 - IY0, fill="#f8fafc", stroke="none")
-    pb.rect(-184, wy1 + 39, 192 + 40, (wy2 - wy1) - 78, fill="#f1f5f9", stroke="none")
-
-    # Exact A-10PS room fills (rotated 90° CW: N=top, E=right, S=bottom, W=left, minus 2,31 m south extension!)
-    # U.12 Trapperom NV (250 × 373 cm = 9,3 m²: X=47..297, Y=47..420)
-    pb.rect(47, 47, 250, 373, fill="#eff6ff", opacity=0.92)
-    # U.02 Gang / Knutepunkt (141 × 373 cm = 5,2 m²: X=307..448, Y=47..420)
-    pb.rect(307, 47, 141, 373, fill="#fffbeb", opacity=0.92)
-    # U.03 Soverom / Kontor NØ (198 × 251 cm = 5,0 m²: X=460..658, Y=47..298 — skjermet, eget rom!)
-    pb.rect(460, 47, 198, 251, fill="#f0fdf4", opacity=0.92)
-    # U.04 Bod NØ (121 × 251 cm = 3,0 m²: X=698..819, Y=47..298 — excavated per A-10PS!)
-    pb.rect(698, 47, 121, 251, fill="#f1f5f9", opacity=0.95)
-    # U.05 Kjøkken (L-shape: X=460..819, Y=451..693 + north alcove X=460..658, Y=308..451 + X=698..819, Y=308..451 -> ~13,0 m²!)
-    pb.poly([(460, 308), (658, 308), (658, 451), (819, 451), (819, 693), (460, 693)], fill="#fefce8", stroke="none", opacity=0.90)
-    pb.rect(698, 308, 121, 143, fill="#fefce8", opacity=0.90)
-    # U.11 Teknisk rom (X=47..429, Y=451..745 -> ~7,5 m², rett ved rørsjakt & pipe!)
-    pb.rect(47, 451, 382, 294, fill="#e0f2fe", opacity=0.82)
-    # U.10 Kjellerrom Vest (192 × 437 cm = 8,4 m² + passasje ~10,5 m²: X=-184..47, Y=384..783)
-    pb.rect(-184, wy1 + 39, 231, (wy2 - wy1) - 78, fill="#f1f5f9", opacity=0.95)
-    # U.08 Kjellerrom / Vaskerom SV (382 × 343 cm = ~13,1 m²: X=47..429, Y=776..1119 — A-10PS minus 2,31 m south!)
-    pb.rect(47, 776, 382, 343, fill="#e0f2fe", opacity=0.70)
-    # U.06 Kjellerrom SØ (359 × 395 cm = ~14,2 m²: X=460..819, Y=724..1119 — A-10PS U.06+U.07 minus 2,31 m south!)
-    pb.rect(460, 724, 359, 395, fill="#fef3c7", opacity=0.65)
+    pb.rect(WX0 + 38, WY1_EX + 38, 232 + 12, (WY2_EX - WY1_EX) - 76, fill="#eff6ff", stroke="none")
 
     # =========================================================================
-    # 4. A-10PS INTERIOR STRUCTURAL & PARTITION WALLS (EXACT MILLIMETER GRID!)
+    # 3. LASER-EXACT ROOM FILLS (MED ARKITEKTENS NUMMERERING U.01–U.12!)
     # =========================================================================
-    wall_c = "#475569"
-    wall_s = "#0f172a"
-    # Vertical (N-S) walls:
-    # 1) U.12 / U.02 vegg (100 mm: X=297..307, Y=47..420)
-    pb.rect(297, 47, 10, 373, fill=wall_c, stroke=wall_s, sw=1.2)
-    # 2) U.02 / U.03+U.05 skillevegg (123 mm: X=448..460, Y=47..420)
-    pb.rect(448, 47, 12, 373, fill=wall_c, stroke=wall_s, sw=1.2)
-    # 3) U.03 / U.04 tykk vegg (399 mm fra A-10PS: X=658..698, Y=47..298)
-    pb.rect(658, 47, 40, 251, fill=wall_c, stroke=wall_s, sw=1.6)
-    # 4) Hoved bærevegg midt (311 mm fra A-10PS: X=429..460, Y=420..1119)
-    pb.rect(429, 420, 31, 699, fill=wall_c, stroke=wall_s, sw=1.6)
-
-    # Horizontal (E-W) walls:
-    # 5) U.03+U.04 / U.05 vegg (100 mm: Y=298..308, X=460..819)
-    pb.rect(460, 298, 359, 10, fill=wall_c, stroke=wall_s, sw=1.2)
-    # 6) Bæremur nord/midt (311 mm fra A-10PS: Y=420..451, X=47..460)
-    pb.rect(47, 420, 413, 31, fill=wall_c, stroke=wall_s, sw=1.6)
-    # 7) Bæremur øst U.05 / U.06 (311 mm fra A-10PS: Y=693..724, X=460..819)
-    pb.rect(460, 693, 359, 31, fill=wall_c, stroke=wall_s, sw=1.6)
-    # 8) Bæremur vest U.11 / U.08 (311 mm fra A-10PS: Y=745..776, X=47..429)
-    pb.rect(47, 745, 382, 31, fill=wall_c, stroke=wall_s, sw=1.6)
-
-    # Clean open west connection into U.10 (between U.11 and U.10 at Y=460..690)
-    pb.rect(6, 460, 43, 220, fill="#f1f5f9", stroke="none")
-    pb.text(28, 570, "Åpning U.10", size=7.2, weight="700", fill="#64748b", rotate=-90)
-
-    # Original 2-flue chimney base (EXACT position: X=141..228, Y=715..763)
-    pb.rect(141, 715, 87, 48, fill="#b45309", stroke="#78350f", sw=2.2)
-    pb.rect(154, 727, 24, 24, fill="#fef3c7", stroke="#78350f", sw=1.6)
-    pb.rect(191, 727, 24, 24, fill="#fef3c7", stroke="#78350f", sw=1.6)
-    pb.text(184, 704, "Orig. 2-løps pipe + feieluke", size=8.0, weight="800", fill="#9a3412")
+    pb.rect(IX0, IY0, XN_V1 - IX0, YW1_N - IY0, fill="#f1f5f9", opacity=0.95)                      # U.12 Trapperom / Bod NV
+    pb.rect(XN_V1 + 12.3, IY0, XN_C2 - (XN_V1 + 12.3), YW1_N - IY0, fill="#fffbeb", opacity=0.92)  # U.02 Gang (Ved og diverse)
+    pb.rect(XN_B1, IY0, XN_BAD_W - XN_B1, 411.4, fill="#f0fdf4", opacity=0.92)                     # U.03 Kontor / Soverom (~2,23 × 4,11 m = 9,1 m²)
+    pb.rect(XN_BAD_E, IY0, IX1 - XN_BAD_E, 411.4, fill="#e0f2fe", opacity=0.88)                    # U.04 Bad NØ (~1,21 × 4,11 m = 5,0 m²)
+    pb.rect(XM_D1, YW1_S, 275.4, 293.5, fill="#e0f2fe", opacity=0.72)                              # U.11 Teknisk rom (østdør lukket!)
+    pb.rect(IX0, YW1_S, XM_D1 - IX0, YW2_N - YW1_S, fill="#eff6ff", opacity=0.92)                  # Overgang U.10
+    pb.rect(XM_E1, YE1_S, 373.9, 241.8, fill="#fefce8", opacity=0.92)                              # U.05 Kjøkken / Øst-midt
+    pb.rect(IX0, YW2_S, 374.3, 361.7, fill="#e0f2fe", opacity=0.62)                                # U.08 Vaskerom / Fyr-rum SV
+    pb.rect(XS_F1, YE2_S, IX1 - XS_F1, 356.6, fill="#fef3c7", opacity=0.65)                        # U.06/U.07 Kjellerrom SØ (inkl. åpnet hjørne!)
 
     # =========================================================================
-    # 5. DOORS & WINDOWS (A-10PS + NY M10 KJELLERDØR RETT INN I U.02 GANG!)
+    # 4. LASER-EXACT WALLS + NY 15 cm LECA-/BETONGVEGG NØ (ISSUE #96)
     # =========================================================================
-    # NY M10 kjellerdør (X=338..428) — RETT inn i U.02 Gang fra nedre repos (null inngrep i bærevegger eller U.03)!
-    pb.door(338, 27, 90, "h_right_down", wall_t=40)
-    pb.text(377, 134, "M10 dør", size=8.0, weight="800", fill="#047857")
-    pb.text(377, 146, "(utv. inngang)", size=6.8, weight="600", fill="#059669")
+    wc, ws = "#475569", "#0f172a"
+    # North vertical walls:
+    pb.rect(XN_V1, IY0, 12.3, YW1_N - IY0, fill=wc, stroke=ws, sw=1.2)                     # 12,3 cm U.12 / U.02
+    pb.rect(XN_C2, IY0, 17.9, YE1_N - IY0, fill=wc, stroke=ws, sw=1.5)                     # Bærevegg U.02 / U.03
+    # NY 15 cm Leca/betongvegg mellom U.03 Kontor og U.04 Bad (erstatter gammel 39,9 cm vegg iht. #96!)
+    pb.rect(XN_BAD_W, IY0, 15.0, 411.4, fill="#0284c7", stroke="#0f172a", sw=1.6)
+    pb.text(XN_BAD_W + 7.5, 195, "Ny 15 cm Leca/betong (#96)", size=6.8, weight="800", fill="#ffffff", rotate=-90)
 
-    # Innvendige kjellerdører (iht. A-10PS + åpen forbindelse fra ny trapp U.12 til U.02!):
-    pb.rect(295, 56, 14, 96, fill="#eff6ff", stroke="none")    # Åpen 96 cm utstigning fra U.12 trapp rett inn i U.02!
-    pb.door(454, 150, 86, "v_down_right", wall_t=14)           # U.02 -> U.03 Soverom / Kontor
-    pb.door(706, 303, 86, "h_right_up", wall_t=12)             # U.05 -> U.04
-    pb.door(454, 325, 86, "v_down_right", wall_t=14)           # U.02 -> U.05 Kjøkken
-    pb.door(325, 435, 88, "h_right_down", wall_t=33)           # U.02 -> U.11 Teknisk rom
-    pb.door(445, 560, 88, "v_down_right", wall_t=33)           # U.11 -> U.05 Kjøkken
-    pb.door(275, 760, 88, "h_right_down", wall_t=33)           # U.11 -> U.08
-    pb.door(445, 820, 88, "v_down_right", wall_t=33)           # U.08 -> U.06
+    # Middle vertical walls:
+    # 26,5 cm hoved bærevegg midt — ØSTDØR I U.11 TEKNISK ROM ER LUKKET (HEL BÆREVEGG!)
+    pb.rect(XM_D2, YW1_N, 26.5, YW2_N - YW1_N, fill=wc, stroke=ws, sw=1.6)
+    pb.rect(XM_D1 - 12.3, 520.0, 12.3, YW2_N - 520.0, fill=wc, stroke=ws, sw=1.3)
 
-    # Kjellervinduer (beholdte 1946/A-10PS vinduer — 0 sørvinduer):
-    pb.window_h(95, 195, 27, 39)                               # U.12 nord (trapperom)
-    pb.window_h(505, 605, 27, 39)                              # U.03 nord (Soverom / Kontor — dagslys!)
-    pb.window_v(838, 130, 225, 39)                             # U.04 øst
-    pb.window_v(838, 530, 625, 39)                             # U.05 øst (Kjøkken)
-    pb.window_v(838, 890, 985, 39)                             # U.06 øst
-    pb.window_v(-203, 540, 638, 39)                            # U.10 vest
+    # South vertical walls:
+    pb.rect(XS_J2, YW2_S, 13.1, 361.7, fill=wc, stroke=ws, sw=1.2)
+    pb.rect(XS_H2, YE2_S + 85, 28.6, 271.6, fill="#94a3b8", stroke="#475569", sw=1.1, dash="6,4")
 
-    # =========================================================================
-    # 6. EXACT 1. ETG U-TRAPP IN U.12 (MATCHES 1F STAIR 100 %!)
-    #    1. etg: Kjeller M9 (X=252, Y=155..245) -> Sør-løp vestover -> Vest-repos -> Nord-løp østover -> LANDER NØ i U.12 (X=240, Y=47..145)!
-    # =========================================================================
-    pb.rect(48, 48, 192, 202, fill="#dbeafe", stroke="#1e40af", sw=2.0)
-    # Horizontal flights (north flight Y=48..144, south flight Y=154..250, center stringer Y=144..154)
-    for tx_k in [124, 146, 168, 190, 212, 234]:
-        pb.line(tx_k, 48, tx_k, 144, stroke="#475569", sw=1.2)
-        pb.line(tx_k, 154, tx_k, 250, stroke="#475569", sw=1.2)
-    pb.rect(124, 144, 116, 10, fill="#475569")
-    # West winder/landing turn (X=48..124, Y=48..250)
-    for wx, wy in [(84, 48), (48, 86), (48, 149), (48, 212), (84, 250)]:
-        pb.line(124, 149, wx, wy, stroke="#475569", sw=1.2)
-    # Arrow showing walking UP to 1. etg (enter at NE X=240, Y=96 -> go WEST -> turn SOUTH -> go EAST up to Kjeller M9!)
-    pb.line(240, 96, 98, 96, stroke="#1d4ed8", sw=2.2)
-    pb.line(98, 96, 98, 202, stroke="#1d4ed8", sw=2.2)
-    pb.line(98, 202, 234, 202, stroke="#1d4ed8", sw=2.2)
-    pb.poly([(238, 202), (226, 195), (226, 209)], fill="#1d4ed8", stroke="none")
-    pb.text(144, 268, "OPP 1. etg (Kjeller M9)", size=8.4, weight="800", fill="#1d4ed8")
-    pb.text(144, 281, "(lander i NØ rett mot U.02!)", size=7.2, weight="700", fill="#0284c7")
-    pb.text(172, 384, "Fri bodplass under trapp (~4,0 m²)", size=7.6, weight="700", fill="#475569")
+    # Horizontal E-W walls:
+    pb.rect(IX0, YW1_N, XN_C2 - IX0, 12.2, fill=wc, stroke=ws, sw=1.2)
+    pb.rect(XN_B1, YE1_N, IX1 - XN_B1, 30.9, fill=wc, stroke=ws, sw=1.6)
+    pb.rect(IX0, YW2_N, XM_E1 - IX0, 30.9, fill=wc, stroke=ws, sw=1.6)
+    pb.rect(XM_E1, YE2_N, IX1 - XM_E1, 30.9, fill=wc, stroke=ws, sw=1.6)
 
-    # Vertical plumbing shaft from 1F + 2F at (427, 456) -> right inside U.11 Teknisk rom!
-    pb.rect(410, 456, 18, 22, fill="#0284c7", stroke="#ffffff", sw=1.4, rx=2)
-    pb.text(404, 471, "Rørsjakt 1F+2F →", size=7.4, weight="800", fill="#0369a1", anchor="end")
-
-    # Teknisk utstyr samlet i U.11 Teknisk rom (rett ved rørsjakt og pipe!)
-    pb.rect(58, 464, 92, 66, fill="#ffffff", stroke="#0284c7", sw=1.5, rx=4)
-    pb.text(104, 494, "Varmepumpe", size=7.4, weight="800", fill="#0369a1")
-    pb.text(104, 507, "+ 300 L VVB", size=7.2, weight="700", fill="#0369a1")
-    pb.rect(158, 464, 96, 54, fill="#ffffff", stroke="#334155", sw=1.4, rx=4)
-    pb.text(206, 489, "Ventilasjon", size=7.6, weight="800", fill="#334155")
-    pb.text(206, 502, "(balansert)", size=7.0, weight="600", fill="#64748b")
-    pb.rect(58, 632, 118, 42, fill="#ffffff", stroke="#334155", sw=1.4, rx=3)
-    pb.text(117, 657, "El-skap + Fordeler", size=7.4, weight="700", fill="#334155")
-    draw_circle(pb, 198, 653, 15, fill="#fef3c7", stroke="#d97706", sw=1.5, dash=None)
-    pb.text(198, 656, "Radon", size=7.0, weight="800", fill="#b45309")
-
-    # Kjøkkeninnredning (L-benk øst + sør) i U.05 Kjøkken (~13,0 m²)!
-    pb.rect(756, 456, 60, 232, fill="#ffffff", stroke="#475569", sw=1.4)
-    pb.rect(556, 630, 200, 60, fill="#ffffff", stroke="#475569", sw=1.4)
-    pb.rect(764, 548, 44, 58, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=2)
-    pb.text(786, 581, "Vask", size=7.0, weight="700", fill="#0369a1")
-    pb.rect(624, 638, 62, 44, fill="#f1f5f9", stroke="#334155", sw=1.2, rx=2)
-    pb.text(655, 664, "Komfyr", size=7.0, weight="700", fill="#334155")
-
-    # Skrivepult / Seng i U.03 Soverom / Kontor (198 × 251 cm)
-    pb.rect(544, 66, 106, 52, fill="#ffffff", stroke="#475569", sw=1.3, rx=2)
-    pb.text(597, 96, "Pult / Seng", size=7.0, weight="700", fill="#475569")
-
-    # Eksist. sluk & dobbel vaskekum i U.08 SV
-    draw_circle(pb, 195, 845, 16, fill="#ffffff", stroke="#0284c7", sw=1.5, dash=None)
-    pb.text(195, 874, "Eksist. sluk", size=7.4, weight="700", fill="#0369a1")
-    pb.rect(128, 1040, 141, 70, fill="#f8fafc", stroke="#475569", sw=1.5, rx=2)
-    pb.rect(136, 1048, 60, 54, fill="#ffffff", stroke="#64748b", sw=1.2, rx=2)
-    pb.rect(202, 1048, 60, 54, fill="#ffffff", stroke="#64748b", sw=1.2, rx=2)
-    pb.text(198, 1030, "Vaskekum / Vask", size=7.4, weight="700", fill="#475569")
+    # Clean open west connection into U.10 (Y=463..781)
+    pb.rect(FX0 - 2, WY1_EX + 38, WT_X + 4, (WY2_EX - WY1_EX) - 76, fill="#eff6ff", stroke="none")
 
     # =========================================================================
-    # 7. A-10PS ROOM LABELS (MINUS 2,31 m SYD-TILBYGG!) & EXACT DIMENSIONS
+    # 5. DOORS (NY DØR I SYDENDEN AV U.02 + ØSTDØR I U.11 LUKKET + M9×20 BAD-DØR!)
     # =========================================================================
-    pb.room_label(172, 316, "U.12 Trapperom", "9,3 m²", "(250 × 373 cm)")
-    pb.room_label(377, 265, "U.02 Gang", "5,2 m²", "(innv. + utv. inngang)")
-    pb.room_label(559, 196, "U.03 Sov / Kontor", "5,0 m²", "(198 × 251 cm)")
-    pb.room_label(758, 175, "U.04 Bod", "3,0 m²", "(utgravd NØ)")
-    pb.room_label(618, 540, "U.05 Kjøkken", "~13,0 m²", "(L-kjøkken + spiseplass)")
-    pb.room_label(280, 588, "U.11 Teknisk rom", "7,5 m²", "(VVB • Vent • El • Radon)")
-    pb.room_label(-88, 585, "U.10 Kjeller Vest", "~10,5 m²", "(192 × 437 cm)")
-    pb.room_label(238, 945, "U.08 Vask / Rom SV", "~13,1 m²", "(382 × 343 cm)")
-    pb.room_label(640, 920, "U.06 Kjellerrom SØ", "~14,2 m²", "(359 × 395 cm)")
+    # M10 utvendig kjellerdør rett inn i U.02 Gang fra U.01 Kjellerentré!
+    pb.door(330, 27, 90, "h_right_down", wall_t=40)
+    pb.text(375, 134, "M10 dør (fra U.01)", size=7.6, weight="800", fill="#047857")
+
+    # NY DØR I SYDENDEN AV U.02 ("Ved og diverse") ØSTOVER MOT U.03 / U.05 (erstatter lukket østdør i U.11!)
+    pb.door(XN_C2 + 9, YW1_N - 8, 86, "v_up_right", wall_t=19)
+    pb.text(508, 376, "NY dør fra U.02", size=7.4, weight="800", fill="#0369a1")
+
+    # M9×20 døråpning i ny 15 cm Leca-vegg mellom U.03 Kontor og U.04 Bad (iht. #96!)
+    pb.door(XN_BAD_W + 7.5, 442, 86, "v_up_right", wall_t=16)
+
+    # Øvrige dører:
+    pb.door(115, YW1_N + 6, 80, "h_right_up", wall_t=12)          # U.11 -> U.12
+    pb.door(285, YW1_N + 6, 80, "h_right_up", wall_t=12)          # U.11 -> U.02
+    pb.door(530, YE1_N + 15, 80, "h_right_up", wall_t=31)         # U.05 -> U.03 Kontor
+    pb.door(265, YW2_N + 15, 82, "h_right_down", wall_t=31)       # U.11 -> U.08 Vaskerom
+    pb.door(XS_J2 + 6, 830, 82, "v_down_right", wall_t=13)        # U.08 -> U.06/U.07 SØ
+    # (Østdør i U.11 Teknisk rom LUKKET — hel bærevegg!)
+
+    # =========================================================================
+    # 6. EXACT 95 × 55 cm CHIMNEY, ANGLED STAIR IN U.10, BATH & KITCHEN FIXTURES
+    # =========================================================================
+    PX1, PX2, PY1, PY2 = 135.0, 230.0, 702.0, 757.0
+    pb.rect(PX1, PY1, PX2 - PX1, PY2 - PY1, fill="#b45309", stroke="#78350f", sw=2.2)
+    pb.rect(PX1 + 14, PY1 + 14, 26, 27, fill="#fef3c7", stroke="#78350f", sw=1.5)
+    pb.rect(PX1 + 54, PY1 + 14, 26, 27, fill="#fef3c7", stroke="#78350f", sw=1.5)
+    pb.text((PX1 + PX2) / 2, PY1 - 9, "PIPE 95×55", size=8.0, weight="800", fill="#9a3412")
+
+    # U.04 Bad fixtures (1,21 × 4,11 m = 5,0 m²: dusj nord, WC + servant langs ny 15 cm vegg!)
+    pb.rect(XN_BAD_E + 6, IY0 + 6, 110, 95, fill="#bae6fd", stroke="#0284c7", sw=1.3, rx=3)
+    pb.text(XN_BAD_E + 61, IY0 + 56, "Dusj 90×110", size=7.2, weight="700", fill="#0369a1")
+    pb.rect(XN_BAD_E + 8, 178, 52, 36, fill="#ffffff", stroke="#475569", sw=1.2, rx=4)
+    pb.text(XN_BAD_E + 34, 200, "WC", size=7.0, weight="700", fill="#334155")
+    pb.rect(XN_BAD_E + 8, 240, 48, 86, fill="#ffffff", stroke="#475569", sw=1.2, rx=3)
+    pb.text(XN_BAD_E + 32, 286, "Servant", size=6.8, weight="700", fill="#334155", rotate=-90)
+
+    # U.03 Kontor pult
+    pb.rect(520, 68, 145, 62, fill="#ffffff", stroke="#475569", sw=1.3, rx=2)
+    pb.text(592, 103, "Hjemmekontor / Pult", size=7.4, weight="700", fill="#334155")
+
+    # U.05 Kjøkken (L-benk øst + sør)
+    pb.rect(756, YE1_S + 8, 58, 224, fill="#ffffff", stroke="#475569", sw=1.3)
+    pb.rect(566, YE2_N - 62, 190, 56, fill="#ffffff", stroke="#475569", sw=1.3)
+    pb.text(785, 600, "Vask", size=7.0, weight="700", fill="#0369a1")
+    pb.text(660, YE2_N - 30, "Komfyr", size=7.0, weight="700", fill="#334155")
+
+    # U.11 Teknisk rom (sluk + rørsjakt)
+    pb.rect(402, 456, 16, 22, fill="#0284c7", stroke="#ffffff", sw=1.3, rx=2)
+    draw_circle(pb, 320, 480, 14, fill="#ffffff", stroke="#0284c7", sw=1.5)
+    pb.text(348, 484, "SLUK", size=7.6, weight="800", fill="#0369a1", anchor="start")
+    draw_circle(pb, 325, 895, 16, fill="#ffffff", stroke="#0284c7", sw=1.5)
+    pb.text(325, 924, "SLUK", size=7.6, weight="800", fill="#0369a1")
+
+    # Angled stair (vinkeltrapp) + west window in U.10 Vest-utstikk
+    pb.poly([(-105, 700), (45, 700), (45, 570), (130, 570), (130, 779), (-105, 779)],
+            fill="#dbeafe", stroke="#1e40af", sw=1.8)
+    for sy in [594, 616, 638, 660, 682]:
+        pb.line(45, sy, 130, sy, stroke="#475569", sw=1.2)
+    for wx, wy in [(130, 724), (130, 779), (74, 779)]:
+        pb.line(45, 700, wx, wy, stroke="#475569", sw=1.2)
+    for sx in [20, -6, -32, -58, -84]:
+        pb.line(sx, 700, sx, 779, stroke="#475569", sw=1.2)
+    pb.window_v(WX0 + 19, 560, 658, 38)
+    pb.window_v(FX1 - 19, 180, 275, 38)
+    pb.window_v(FX1 - 19, 560, 655, 38)
+    pb.window_v(FX1 - 19, 890, 985, 38)
 
     # Exact 5 red load-bearing reference points from 1. & 2. etg
     for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:
         pb.rect(rx_c - 7, ry_c - 7, 14, 14, fill="#dc2626", stroke="#7f1d1d", sw=1.4)
 
-    # Exact A-10PS dimensions (minus 2,31 m south extension!)
-    pb.dim_h(FX0, FX1, -300, "8,50 m hovedgrunnmur (A-10PS • 8,66 m 1.etg • 0 m syd-tilbygg)", bold=True)
-    pb.dim_h(-223, FX0, -300, "2,31 m vest", color="#475569", bold=True)
-    pb.dim_h(-wd, -223, -264, "+0,77", color="#059669")
+    # =========================================================================
+    # 7. ARCHITECT'S ROOM NUMBERING (U.01–U.12) & LASER DIMENSIONS
+    # =========================================================================
+    pb.room_label(144, 225, "U.12 Bod / Trapp NV", "~7,3 m²", "(1,95 × 3,73 m)")
+    pb.room_label(348, 250, "U.02 Gang", "~7,1 m²", "(ny dør i sydenden!)")
+    pb.room_label(572, 240, "U.03 Kontor / Sov", "~9,1 m²", "(2,23 × 4,11 m)")
+    pb.room_label(759, 360, "U.04 Bad", "~5,0 m²", "(1,21 × 4,11 m)")
+    pb.room_label(280, 585, "U.11 Teknisk rom", "~8,1 m²", "(østdør lukket!)")
+    pb.room_label(605, 575, "U.05 Kjøkken", "~9,0 m²", "(3,74 × 2,42 m)")
+    pb.room_label(-95, 555, "U.10 Vest-utstikk", "~7,1 m²", "(vinkeltrapp + vindu)")
+    pb.room_label(230, 965, "U.08 Vask / Rom SV", "~13,5 m²", "(3,74 × 3,62 m)")
+    pb.room_label(626, 940, "U.06/U.07 Kjeller SØ", "~13,8 m²", "(3,87 × 3,57 m)")
 
-    # Left dimension chain
-    pb.dim_v(-335, FY0, wy1, "3,37 m", color="#475569", text_offset=-24)
-    pb.dim_v(-335, wy1, wy2, "4,77 m (U.10)", color="#475569", text_offset=-24)
-    pb.dim_v(-335, wy2, FY1, "3,36 m", color="#475569", text_offset=-24)
-    pb.dim_v(-388, FY0, FY1, "11,50 m grunnmur (A-10PS minus 2,31 m syd-tilbygg!)", bold=True, text_offset=-24)
+    # Outer & laser dimensions
+    pb.dim_h(FX0, FX1, -296, "8,50 m hovedgrunnmur (innv. L = 7,739 m • 0 m syd-tilbygg)", bold=True)
+    pb.dim_h(WX0, FX0, -296, "2,32 m vest", color="#475569", bold=True)
+    pb.dim_h(-wd, WX0, -264, "+0,76", color="#059669")
 
-    # Right dimension chain
+    pb.dim_v(-335, IY0, YW1_N, "4: 3,733 m", color="#b91c1c", bold=True, text_offset=-24)
+    pb.dim_v(-335, YW1_S, YW2_N, "5: 2,935 m", color="#b91c1c", bold=True, text_offset=-24)
+    pb.dim_v(-335, YW2_S, IY1, "6: 3,617 m", color="#b91c1c", bold=True, text_offset=-24)
+    pb.dim_v(-395, IY0, IY1, "8: 10,716 m innvendig (11,50 m ytre grunnmur)", bold=True, text_offset=-24)
+
     pb.dim_v(1042, -210, 0, "2,10 m nord", color="#ea580c", bold=True, text_offset=24)
-    pb.dim_v(1042, FY0, 435, "4,27 m", bold=True, text_offset=24)
-    pb.dim_v(1042, 435, 709, "2,74 m", bold=True, text_offset=24)
-    pb.dim_v(1042, 709, FY1, "4,49 m", bold=True, text_offset=24)
-    pb.dim_v(1110, FY0, FY1, "11,50 m hovedgrunnmur + 2,10 m nord-kjeller (~90 m² netto)", bold=True, text_offset=24)
+    pb.dim_v(1042, IY0, YE1_N, "1: 4,114 m", color="#b91c1c", bold=True, text_offset=24)
+    pb.dim_v(1042, YE1_S, YE2_N, "2: 2,418 m", color="#b91c1c", bold=True, text_offset=24)
+    pb.dim_v(1042, YE2_S, IY1, "3: 3,566 m", color="#b91c1c", bold=True, text_offset=24)
+    pb.dim_v(1110, IY0, IY1, "8: 10,716 m innvendig + 2,10 m nord-kjeller", bold=True, text_offset=24)
 
 
 def draw_konsolidering_loft(pb: PlanBuilder):
