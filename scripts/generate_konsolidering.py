@@ -128,7 +128,7 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     BAD_X = 604         # Clean west wall of Bad 1.etg (south of shower niche) -> EXACT 121 cm (>=120 cm!) Skofri Sov/Bad!
     BAD_ALCOVE_Y = 245  # Bad 1.etg NW shower niche (Y=147..239 = 92 cm clear -> 90×120 walk-in rain shower!)
     SOV_NORTH_Y = 365   # Bad 1.etg south wall (Y=365 -> efficient 9,1 m² Bad & FULL 13,0 m² Sov/Kontor!)
-    PRIVACY_Y = 373     # Kept X=470 privacy screen (Y=373..435 = 62 cm shield!) -> EXACT 122 cm (>=120 cm!) green opening!
+    PRIVACY_Y = 358     # Extended X=470 privacy screen (+15 cm north: Y=358..435 = 77 cm shield — blocks sightline from door & stair to Sov!) -> 107 cm opening!
 
     # =========================================================================
     # 1. OUTDOOR SLATE TERRACES (NV + 1,50 m VEST-PLATTING + SV SOLKROK + 4,00 m SØR)
@@ -271,10 +271,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # Built-in 210×80 cm sliding-door wardrobe + hidden 1,4 m² Kott (X=21..162, Y=264..352) behind north sliding door!
     pb.rect(wo, STAIR_Y, EX_252 - wo, STUE_NY - STAIR_Y, fill="#ecfdf5", opacity=0.92)
     pb.rect(WARD_X1, STUE_NY, EX_252 - WARD_X1, WARD_Y2 - STUE_NY, fill="#ecfdf5", opacity=0.92)
-    # Shoe-free private Sov+Bad vestibule (121 cm wide, 122 cm >=120 cm green passage from Privat Hall, runs down to Y=435!)
+    # Shoe-free private Sov+Bad vestibule (121 cm wide, 107 cm green passage from Privat Hall, runs down to Y=435!)
     pb.rect(EX_470 + 7, BAD_ALCOVE_Y + 6, BAD_X - (EX_470 + 7), EX_Y435 - (BAD_ALCOVE_Y + 6), fill="#f0fdf4", opacity=0.82)
     pb.line(EX_470, BAD_ALCOVE_Y + 8, EX_470, PRIVACY_Y - 3, stroke="#059669", sw=2.4, dash="6,4")
-    pb.text(484, 312, "122 cm åpning", size=8.4, weight="800", fill="#047857", rotate=-90)
+    pb.text(484, 305, "107 cm åpning", size=8.4, weight="800", fill="#047857", rotate=-90)
     pb.text(544, 326, "Skofri Sov/Bad", size=8.6, weight="800", fill="#047857")
     pb.line(EX_470 + 10, 346, BAD_X - 9, 346, stroke="#047857", sw=1.1)
     pb.text(544, 341, "121 cm", size=8.5, weight="800", fill="#047857")
@@ -429,10 +429,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # TV-benk (144 × 34 cm — plass til 65" TV!) på den nye, rette nordveggen av firkantet Stue (Y=359, X=10..154, vendt rett mot 3-seter!)
     pb.tv_bench(10, STUE_NY + 10, 144, 32)
 
-    # Speil + Kommode vis-à-vis Walk-in Garderobe på soverommets skjermvegg X=470 (Y=374..430 -> 122 cm grønn åpning over!)
-    pb.rect(430, 374, 32, 54, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
-    pb.line(460, 380, 460, 422, stroke="#0284c7", sw=3.2)   # Veggmontert speil
-    pb.text(445, 401, "Komm.+Sp.", size=7.2, weight="700", fill="#334155", rotate=-90)
+    # Speil + Kommode (68 × 32 cm) vis-à-vis skyvedørsskap på forlenget skjermvegg X=470 (Y=358..435 = 77 cm -> bryter siktlinje fra dør/trapp til Sov!)
+    pb.rect(430, 360, 32, 68, fill="#ffffff", stroke="#475569", sw=1.6, rx=3)
+    pb.line(460, 366, 460, 422, stroke="#0284c7", sw=3.2)   # Veggmontert speil
+    pb.text(445, 394, "Komm.+Sp.", size=7.2, weight="700", fill="#334155", rotate=-90)
     draw_circle(pb, 342, 336, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
     pb.text(342, 286, "Ø 1,50 m", size=9.5, weight="700", fill="#0284c7")
 
