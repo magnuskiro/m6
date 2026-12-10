@@ -136,11 +136,8 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # U.08 Verksted SV (EXACT L-shape from laser: J=3743 × 6=3617, north K=2719, west 7=2935!)
     pb.poly([(IX0, YS_7N), (XS_K1, YS_7N), (XS_K1, YW2_S), (XS_J2, YW2_S), (XS_J2, IY1), (IX0, IY1)], fill="#e0f2fe", stroke="none", opacity=0.65)
     pb.rect(XS_F1, YE2_S, IX1 - XS_F1, 356.6, fill="#f0fdf4", opacity=0.90)                        # U.06/U.07 Soverom / Kontor SØ (~13,8 m², m/ rømningsvindu øst!)
-    # U.10 Matbod (EXACT existing concrete shell: X=-186..118, Y=463..787 -> 3,04 × 3,24 m minus eksist. NV-sjakt = ~8,5 m²!)
+    # U.10 Matbod (EXACT existing concrete shell: X=-186..118, Y=463..787 -> 3,04 × 3,24 m = ~9,5 m² helt åpent gulvareal!)
     pb.rect(WX0 + 38, WY1_EX + 38, XM_U10_E - (WX0 + 38), (WY2_EX - WY1_EX) - 76, fill="#f0fdf4", opacity=0.95)
-    # Existing NW masonry shaft inside U.10 (untouched!)
-    pb.rect(-208, 441, 118, 92, fill="#ffffff", stroke="#475569", sw=1.4)
-    pb.text(-149, 491, "Eksist. sjakt", size=6.8, weight="600", fill="#64748b")
 
     # =========================================================================
     # 4. LASER-EXACT EXISTING CONCRETE WALLS (0 BÆREVEGGER FLYTTET!) + NY 15 cm LECA NØ (#96)
@@ -311,10 +308,10 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.rect(XS_F1 + 6, 895, 56, 200, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
     pb.text(XS_F1 + 34, 995, "Garderobe 200×58", size=7.0, weight="700", fill="#047857", rotate=-90)
 
-    # U.10 NY MATBOD (eksist. uendrede betongvegger + skrå NØ-dør! Hyller langs nord- og sørvegg klar av skrå dør!)
-    pb.rect(-82, WY1_EX + 42, 130, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
+    # U.10 NY MATBOD (eksist. uendrede betongvegger + skrå NØ-dør! 2,3 m hyller nord + 2,9 m sør!)
+    pb.rect(WX0 + 42, WY1_EX + 42, 232, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
     pb.rect(WX0 + 42, WY2_EX - 80, 294, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
-    pb.text(-17, WY1_EX + 64, "Hyller 40", size=6.8, weight="700", fill="#047857")
+    pb.text(WX0 + 158, WY1_EX + 64, "Matbod-hyller 40 (2,3 m)", size=6.8, weight="700", fill="#047857")
     pb.text(-35, WY2_EX - 57, "Hyller / Fryser / Vin (2,9 m)", size=6.8, weight="700", fill="#047857")
 
     # U.11 VÅT-TEKNISK ROM (EXACT laser D=2,754 × 5=2,935 m = 8,1 m²):
@@ -368,7 +365,7 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.room_label(759, 360, "U.04 Bad", "~5,0 m²", "(1,21 × 4,11 m)")
     pb.room_label(282, 608, "U.11 Våt-teknisk", "~8,1 m²", "(VP • VVB • Akk • Vann • VBV)")
     pb.room_label(620, 555, "U.05 Stue", "~9,0 m²", "(~18 m² m/ U.03 • østvindu)")
-    pb.room_label(-40, 625, "U.10 Matbod", "~8,5 m²", "(eksist. betongvegger • skrå dør)")
+    pb.room_label(-40, 625, "U.10 Matbod", "~9,5 m²", "(helt åpent • skrå NØ-dør)")
     pb.room_label(230, 965, "U.08 Verksted", "~12,8 m²", "(J: 3,743 • K: 2,719 • 7: 2,935)")
     pb.room_label(595, 868, "U.06/U.07 Soverom", "~13,8 m²", "(3,87 × 3,57 m • rømningsvindu Ø)")
 
