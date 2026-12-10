@@ -87,4 +87,19 @@ Kun **3 vindusmål** (**27 vinduer totalt**) + **4 helt like doble verandadører
 
 1. **Loftstrapp Løsning A er nå LÅST** og innarbeidet i 2. etasje plan, fasader og 3D-perspektiver.
 2. **Oppdatering av arkitektbrief / tegningsgrunnlag til KB Arkitekter** basert på ferdig låst `Konsolidering`.
-3. **Evt. fotorealistiske 4-hjørners renders** av den ferdig låste `Konsolidering`-versjonen.
+3. **Fotorealistiske 5-perspektivs renders** av den ferdig låste `Konsolidering`-versjonen (planlagt lørdag).
+
+---
+
+## 7. Verifisert Teknisk Historikk & Eksakte Grunnmursmål (fra huslogg + oppdateringer)
+
+- **Grunnmur (ytre kontrollmål fra opprinnelig kjellerplan):**
+  - Bredde nord & sør: **`8,55 m`** (vs. `8,50 m` på oppmåling `10e` / `8,66 m` utv. kledning 1. etg)
+  - Lengde øst: **`11,50 m`**
+  - Lengde vest: **`4,10 m` (nord) + `4,00 m` (vest-utstikk) + `3,40 m` (sør) = `11,50 m`** (gammel utvendig kjellertrapp vest `2,40 m`)
+  - Tidligere avstengt NØ-rom (`4,00 m`, gl. oljetankrom) og SØ-rom (`2,65 m`, gl. blindrom) er **begge gravd ut i 2023** og åpnet opp mot resten av kjelleren.
+- **Drenering (2023):** Nord- og østvegg drenert i 2023.
+- **Avløp & overvann (2014):** Separert i egne ledninger (kloakk og overvann) etter kommunalt påbud i 2014.
+- **Strøm (2018):** Ny hovedkabel klargjort for **400 V** gravd i 2018 (gammel trefasekabel og garasjekabel ligger fortsatt i bakken — må påvises før graving).
+- **Vann:** `1"` galvanisert jernrør (`~1,5 m` dypt) inn fra Trollheggveien (vest), med utvendig stoppekran `12,5 m` fra kjellermur (`16 m` fra vestgrense). Innvendige rør i kobber i hjørnekasser (fra kjeller til loft).
+- **Tomtegrenser (2007):** Offisielt verifisert ved fradeling/oppdeling i 2007.
