@@ -72,11 +72,11 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.text(536, -56, "Nedre", size=8.0, weight="700", fill="#475569")
     pb.text(536, -44, "repos", size=8.0, weight="700", fill="#475569")
     pb.text(808, -50, "Øvre", size=8.0, weight="700", fill="#475569")
-    pb.text(672, -16, "Ny kjellertrapp ned (Ø→V)", size=8.2, weight="800", fill="#047857")
-    pb.rect(866, -170, 130, 130, fill="#e2e8f0", stroke="#64748b", sw=1.4, dash="5,4", opacity=0.75)
+    pb.text(672, -16, "8 trinn ned (Ø→V)", size=8.2, weight="800", fill="#047857")
+    pb.rect(866, -170, 130, 130, fill="#cbd5e1", stroke="#475569", sw=1.4, dash="5,4", opacity=0.78)
     pb.rect(866, -245, 130, 75, fill="#f1f5f9", stroke="#64748b", sw=1.3, dash="5,4", opacity=0.75)
-    pb.text(931, -104, "Utv. repos", size=7.8, weight="700", fill="#475569")
-    pb.text(931, -90, "+ 3 trinn N", size=7.4, weight="600", fill="#64748b")
+    pb.text(931, -108, "Repos -0,54 m", size=7.6, weight="700", fill="#334155")
+    pb.text(931, -93, "3 trinn NED + sluk", size=7.2, weight="600", fill="#0369a1")
     pb.text(696, py1 - 14, "Innebygd kjellernedgang (3,40 m) → 110/210 østdør", size=9.6, weight="800", fill="#ea580c")
 
     # =========================================================================
