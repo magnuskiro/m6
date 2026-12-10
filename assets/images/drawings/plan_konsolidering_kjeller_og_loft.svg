@@ -173,6 +173,8 @@
 <rect x="900.0" y="1008.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
 <rect x="900.0" y="1298.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
 <rect x="705.0" y="1298.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="544.0" y="1630.8" width="280.0" height="58.0" fill="#ffffff" stroke="#475569" stroke-width="1.4" rx="2"/>
+<text x="684.0" y="1663.8" font-size="7.6" font-weight="700" fill="#334155" text-anchor="middle">Arbeidsbenk / Verktøy</text>
 <text x="825.0" y="920.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.02 / U.12 Gang &amp; Trapp</text>
 <text x="825.0" y="945.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~14,4 m²</text>
 <text x="825.0" y="967.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(145–190 cm gang • ny dør syd!)</text>
@@ -191,12 +193,12 @@
 <text x="425.0" y="1180.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.10 Matbod</text>
 <text x="425.0" y="1205.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~7,1 m²</text>
 <text x="425.0" y="1227.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(gl. trapp fjernet • nær trapp!)</text>
-<text x="710.0" y="1535.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.08 Vask / Rom SV</text>
+<text x="710.0" y="1535.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.08 Verksted</text>
 <text x="710.0" y="1560.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~13,5 m²</text>
-<text x="710.0" y="1582.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(3,74 × 3,62 m)</text>
-<text x="1106.0" y="1510.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.06/U.07 Kjeller SØ</text>
+<text x="710.0" y="1582.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(3,74 × 3,62 m • eksist. sluk)</text>
+<text x="1106.0" y="1510.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.06/U.07 Stue / Sov</text>
 <text x="1106.0" y="1535.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~13,8 m²</text>
-<text x="1106.0" y="1557.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(3,87 × 3,57 m)</text>
+<text x="1106.0" y="1557.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(3,87 × 3,57 m • egen adkomst)</text>
 <line x1="488.0" y1="284.0" x2="1338.0" y2="284.0" stroke="#334155" stroke-width="2"/>
 <line x1="488.0" y1="270.0" x2="488.0" y2="298.0" stroke="#334155" stroke-width="2"/>
 <line x1="1338.0" y1="270.0" x2="1338.0" y2="298.0" stroke="#334155" stroke-width="2"/>

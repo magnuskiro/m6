@@ -171,6 +171,8 @@
 <rect x="940.0" y="1008.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
 <rect x="940.0" y="1298.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
 <rect x="745.0" y="1298.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="584.0" y="1630.8" width="280.0" height="58.0" fill="#ffffff" stroke="#475569" stroke-width="1.4" rx="2"/>
+<text x="724.0" y="1663.8" font-size="7.6" font-weight="700" fill="#334155" text-anchor="middle">Arbeidsbenk / Verktøy</text>
 <text x="865.0" y="920.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.02 / U.12 Gang &amp; Trapp</text>
 <text x="865.0" y="945.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~14,4 m²</text>
 <text x="865.0" y="967.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(145–190 cm gang • ny dør syd!)</text>
@@ -189,12 +191,12 @@
 <text x="465.0" y="1180.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.10 Matbod</text>
 <text x="465.0" y="1205.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~7,1 m²</text>
 <text x="465.0" y="1227.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(gl. trapp fjernet • nær trapp!)</text>
-<text x="750.0" y="1535.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.08 Vask / Rom SV</text>
+<text x="750.0" y="1535.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.08 Verksted</text>
 <text x="750.0" y="1560.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~13,5 m²</text>
-<text x="750.0" y="1582.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(3,74 × 3,62 m)</text>
-<text x="1146.0" y="1510.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.06/U.07 Kjeller SØ</text>
+<text x="750.0" y="1582.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(3,74 × 3,62 m • eksist. sluk)</text>
+<text x="1146.0" y="1510.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.06/U.07 Stue / Sov</text>
 <text x="1146.0" y="1535.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~13,8 m²</text>
-<text x="1146.0" y="1557.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(3,87 × 3,57 m)</text>
+<text x="1146.0" y="1557.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(3,87 × 3,57 m • egen adkomst)</text>
 <line x1="528.0" y1="284.0" x2="1378.0" y2="284.0" stroke="#334155" stroke-width="2"/>
 <line x1="528.0" y1="270.0" x2="528.0" y2="298.0" stroke="#334155" stroke-width="2"/>
 <line x1="1378.0" y1="270.0" x2="1378.0" y2="298.0" stroke="#334155" stroke-width="2"/>
@@ -245,5 +247,5 @@
 <text x="1654.0" y="1163.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1654.0 1163.0)">8: 10,716 m innvendig + 2,10 m nord-kjeller</text>
 <rect x="58" y="2070" width="1804" height="82" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
 <text x="90" y="2104" font-size="15.5" font-weight="700" fill="#1e293b">• Full kjeller under hele nord-tilbygget (5,95 × 2,10 m): U.01 Kjellerentré (~4,9 m²) + lagring (~2,3 m²) + 8 trinn (Ø→V) → M10 dør rett inn i U.02 Gang</text>
-<text x="90" y="2134" font-size="15" font-weight="600" fill="#475569">• Romfordeling: U.03 Soverom / Kontor (nordvindu) • U.05 Kjøkken (~13 m²) • U.11 Teknisk rom (VVB/Vent/El/Radon ved rørsjakt) • U.08 Vask SV • U.06 SØ</text>
+<text x="90" y="2134" font-size="15" font-weight="600" fill="#475569">• Romfordeling: U.03 Kontor/Sov (~6,5 m²) • U.04 Bad (1,21 m) • U.05 Kjøkken • U.06/U.07 Stue/Sov • U.08 Verksted • U.10 Matbod • U.11 Teknisk</text>
 </svg>

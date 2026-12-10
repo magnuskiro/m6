@@ -272,6 +272,10 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:
         pb.rect(rx_c - 7, ry_c - 7, 14, 14, fill="#dc2626", stroke="#7f1d1d", sw=1.4)
 
+    # U.08 Verksted arbeidsbenk langs sørvegg (klar av SLUK!)
+    pb.rect(IX0 + 18, IY1 - 68, 280, 58, fill="#ffffff", stroke="#475569", sw=1.4, rx=2)
+    pb.text(IX0 + 158, IY1 - 35, "Arbeidsbenk / Verktøy", size=7.6, weight="700", fill="#334155")
+
     # =========================================================================
     # 7. ARCHITECT'S ROOM NUMBERING (U.01–U.12) & LASER DIMENSIONS
     # =========================================================================
@@ -281,8 +285,8 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.room_label(280, 585, "U.11 Teknisk rom", "~8,1 m²", "(østdør lukket!)")
     pb.room_label(650, 570, "U.05 Kjøkken", "~9,0 m²", "(åpent fra gang + 1 m → U.06)")
     pb.room_label(-55, 610, "U.10 Matbod", "~7,1 m²", "(gl. trapp fjernet • nær trapp!)")
-    pb.room_label(230, 965, "U.08 Vask / Rom SV", "~13,5 m²", "(3,74 × 3,62 m)")
-    pb.room_label(626, 940, "U.06/U.07 Kjeller SØ", "~13,8 m²", "(3,87 × 3,57 m)")
+    pb.room_label(230, 965, "U.08 Verksted", "~13,5 m²", "(3,74 × 3,62 m • eksist. sluk)")
+    pb.room_label(626, 940, "U.06/U.07 Stue / Sov", "~13,8 m²", "(3,87 × 3,57 m • egen adkomst)")
 
     # Outer & laser dimensions
     pb.dim_h(FX0, FX1, -296, "8,50 m hovedgrunnmur (innv. L = 7,739 m • 0 m syd-tilbygg)", bold=True)
@@ -500,7 +504,7 @@ def write_kjeller_only():
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 110}" width="{W - 116}" height="82" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     svg.append(f'<text x="90" y="{H - 76}" font-size="15.5" font-weight="700" fill="#1e293b">{esc("• Full kjeller under hele nord-tilbygget (5,95 × 2,10 m): U.01 Kjellerentré (~4,9 m²) + lagring (~2,3 m²) + 8 trinn (Ø→V) → M10 dør rett inn i U.02 Gang")}</text>')
-    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="600" fill="#475569">{esc("• Romfordeling: U.03 Soverom / Kontor (nordvindu) • U.05 Kjøkken (~13 m²) • U.11 Teknisk rom (VVB/Vent/El/Radon ved rørsjakt) • U.08 Vask SV • U.06 SØ")}</text>')
+    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="600" fill="#475569">{esc("• Romfordeling: U.03 Kontor/Sov (~6,5 m²) • U.04 Bad (1,21 m) • U.05 Kjøkken • U.06/U.07 Stue/Sov • U.08 Verksted • U.10 Matbod • U.11 Teknisk")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_konsolidering_kjeller.svg")
