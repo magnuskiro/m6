@@ -128,15 +128,14 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # 3. LASER-EXACT ROOM FILLS (MED ARKITEKTENS NUMMERERING U.01–U.12!)
     # =========================================================================
     pb.rect(IX0, IY0, XN_C2 - IX0, YW1_N - IY0, fill="#fffbeb", opacity=0.92)                      # U.02 / U.12 Åpen Gang & Ny Trapp (C: 3,965 m!)
-    pb.rect(XN_B1, IY0, XN_BAD_W - XN_B1, YU3_S - IY0, fill="#f0fdf4", opacity=0.92)               # U.03 Kontor / Sov (~6,5 m²: 2,23 × 2,91 m mot nord!)
-    pb.rect(XN_B1, YU3_S + 10, XN_BAD_W - XN_B1, YE1_N - (YU3_S + 10), fill="#fefce8", opacity=0.92)  # Åpen gang sør for U.03 -> rett inn i U.05 Kjøkken!
+    pb.rect(XN_B1, IY0, XN_BAD_W - XN_B1, 411.4, fill="#fefce8", opacity=0.92)                     # U.03 Åpent Kjøkken (vegg-i-vegg m/ U.04 Bad -> rett inn i U.05 Stue!)
     pb.rect(XN_BAD_E, IY0, IX1 - XN_BAD_E, 411.4, fill="#e0f2fe", opacity=0.88)                    # U.04 Bad NØ (~1,21 × 4,11 m = 5,0 m²)
     pb.rect(XM_D1, YW1_S, 275.4, 293.5, fill="#e0f2fe", opacity=0.72)                              # U.11 Teknisk rom (EXACT D=2754 × 5=2935 = 8,1 m², østdør lukket!)
-    pb.rect(XM_E1, YE1_S, 373.9, 241.8, fill="#fefce8", opacity=0.92)                              # U.05 Kjøkken + 1,0 m gangpassasje langs U.11 -> U.06!
-    pb.rect(XM_E1, YE1_S, 100.0, 241.8, fill="#fffbeb", opacity=0.90)                              # 1,00 m gangpassasje langs bærevegg mot U.11 -> U.06!
+    pb.rect(XM_E1, YE1_S, 373.9, 241.8, fill="#fef9c3", opacity=0.78)                              # U.05 Stue (~9,0 m², åpent fra U.03 Kjøkken -> ~18 m² samlet!)
+    pb.rect(XM_E1, YE1_S, 100.0, 241.8, fill="#fffbeb", opacity=0.88)                              # 1,00 m gangpassasje langs bærevegg mot U.11 -> U.06 Soverom!
     # U.08 Verksted SV (EXACT L-shape from laser: J=3743 × 6=3617, north K=2719, west 7=2935!)
     pb.poly([(IX0, YS_7N), (XS_K1, YS_7N), (XS_K1, YW2_S), (XS_J2, YW2_S), (XS_J2, IY1), (IX0, IY1)], fill="#e0f2fe", stroke="none", opacity=0.65)
-    pb.rect(XS_F1, YE2_S, IX1 - XS_F1, 356.6, fill="#fef3c7", opacity=0.65)                        # U.06/U.07 Stue / Sov SØ (helt åpent etter 2023!)
+    pb.rect(XS_F1, YE2_S, IX1 - XS_F1, 356.6, fill="#f0fdf4", opacity=0.90)                        # U.06/U.07 Soverom / Kontor SØ (~13,8 m², m/ rømningsvindu øst!)
     # U.10 Matbod (EXACT existing concrete shell: X=-186..118, Y=463..787 -> 3,04 × 3,24 m minus eksist. NV-sjakt = ~8,5 m²!)
     pb.rect(WX0 + 38, WY1_EX + 38, XM_U10_E - (WX0 + 38), (WY2_EX - WY1_EX) - 76, fill="#f0fdf4", opacity=0.95)
     # Existing NW masonry shaft inside U.10 (untouched!)
@@ -149,11 +148,10 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     wc, ws = "#475569", "#0f172a"
     # North vertical walls:
     pb.rect(XN_C2, IY0, 17.9, YE1_N - IY0, fill=wc, stroke=ws, sw=1.5)                     # Bærevegg U.02 / U.03
-    # NY 15 cm Leca/betongvegg mellom U.03 Kontor og U.04 Bad (erstatter gammel 39,9 cm vegg iht. #96!)
+    # NY 15 cm Leca/betongvegg mellom U.03 Kjøkken og U.04 Bad (felles våtsone/vann/avløp iht. #96!)
     pb.rect(XN_BAD_W, IY0, 15.0, 411.4, fill="#0284c7", stroke="#0f172a", sw=1.6)
-    pb.text(XN_BAD_W + 7.5, 195, "Ny 15 cm Leca/betong (#96)", size=6.8, weight="800", fill="#ffffff", rotate=-90)
-    # NY 10 cm sørvegg for U.03 Kontor/Sov (Y = 338..348 -> gir ~6,5 m² kontor + åpen gang sør for U.03 inn i U.05!)
-    pb.rect(XN_B1, YU3_S, XN_BAD_W - XN_B1, 10.0, fill="#334155", stroke="#0f172a", sw=1.3)
+    pb.text(XN_BAD_W + 7.5, 195, "Ny 15 cm Leca/våtvegg (#96)", size=6.6, weight="800", fill="#ffffff", rotate=-90)
+    # (Åpent mellom U.03 Kjøkken og U.05 Stue -> ~18 m² sammenhengende Kjøkken + Stue!)
 
     # Middle vertical walls:
     # 26,5 cm hoved bærevegg midt — ØSTDØR I U.11 TEKNISK ROM ER LUKKET (HEL BÆREVEGG!)
@@ -196,26 +194,22 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.door(330, 27, 90, "h_right_down", wall_t=40)
     pb.text(375, 134, "M10 dør (fra U.01)", size=7.6, weight="800", fill="#047857")
 
-    # NY DØR I SYDENDEN AV U.02 ØSTOVER INN I GANG SØR FOR U.03 -> U.04 BAD / U.05 KJØKKEN / U.06!
+    # NY DØR I SYDENDEN AV U.02 ØSTOVER INN I ÅPEN KJØKKEN/STUE-SONE (U.03 / U.04 BAD / U.05 STUE / U.06 SOV)!
     pb.door(XN_C2 + 9, YW1_N - 4, 86, "v_up_right", wall_t=19)
     pb.text(508, 405, "NY dør fra U.02", size=7.4, weight="800", fill="#0369a1")
 
-    # Dør til U.03 Kontor/Sov (6,5 m²) fra gangen sør for U.03
-    pb.door(520, YU3_S + 5, 86, "h_right_up", wall_t=12)
-
-    # M9×20 døråpning i ny 15 cm Leca-vegg fra gangen inn til U.04 Bad (iht. #96 — privat tilgang uten å gå via kontor!)
+    # M9×20 døråpning i ny 15 cm Leca-vegg inn til U.04 Bad (iht. #96)
     pb.door(XN_BAD_W + 7.5, 444, 86, "v_up_right", wall_t=16)
 
-    # Dør i 1,0 m gangpassasje langs U.11-veggen rett inn i U.06/U.07 Kjeller SØ!
+    # Dør i 1,0 m gangpassasje langs U.11-veggen rett inn i U.06/U.07 Soverom SØ!
     pb.door(XM_E1 + 10, YE2_N + 15, 86, "h_right_down", wall_t=31)
     pb.line(XM_E1 + 50, YE1_S + 10, XM_E1 + 50, YE2_N - 10, stroke="#059669", sw=1.8, dash="6,4")
-    pb.text(XM_E1 + 42, 610, "1,0 m gang → U.06", size=7.6, weight="800", fill="#047857", rotate=-90)
+    pb.text(XM_E1 + 42, 610, "1,0 m gang → U.06 Sov", size=7.4, weight="800", fill="#047857", rotate=-90)
 
     # Øvrige dører:
     pb.door(285, YW1_N + 6, 84, "h_right_up", wall_t=12)          # U.02 -> U.11 Teknisk rom & U.10 Matbod
-    pb.door(265, YW2_N + 15, 82, "h_right_down", wall_t=31)       # U.11 -> U.08 Vaskerom
-    pb.door(XS_J2 + 6, 830, 82, "v_down_right", wall_t=13)        # U.08 -> U.06/U.07 SØ
-    # (Østdør i U.11 Teknisk rom LUKKET — hel bærevegg!)
+    pb.door(265, YW2_N + 15, 82, "h_right_down", wall_t=31)       # U.11 -> U.08 Verksted
+    # (Dør mellom U.08 Verksted og U.06 Soverom LUKKET for støy/støv/privatliv! Østdør i U.11 LUKKET!)
 
     # =========================================================================
     # 6. NY 1. ETG U-TRAPP I U.12/U.02 (GL. VINKELTRAPP I U.10 FJERNET!), 95×55 PIPE & INNREDNING
@@ -258,49 +252,49 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.rect(XN_BAD_E + 8, 240, 48, 86, fill="#ffffff", stroke="#475569", sw=1.2, rx=3)
     pb.text(XN_BAD_E + 32, 286, "Servant", size=6.8, weight="700", fill="#334155", rotate=-90)
 
-    # U.03 Kontor / Sov (~6,5 m²: 2,23 × 2,91 m) — fullt møblert: pult + kontorstol + dagseng 90×200 + bokhylle/skap!
-    pb.rect(528, 56, 140, 62, fill="#ffffff", stroke="#475569", sw=1.3, rx=2)
-    pb.text(598, 91, "Skrivepult 140×62", size=7.2, weight="700", fill="#334155")
-    draw_circle(pb, 598, 134, 14, fill="#f1f5f9", stroke="#64748b", sw=1.1)
-    pb.rect(466, 135, 86, 196, fill="#ffffff", stroke="#059669", sw=1.3, rx=4)
-    pb.rect(472, 142, 74, 34, fill="#ecfdf5", stroke="#64748b", sw=1.0, rx=3)
-    pb.text(509, 250, "Dagseng 90×200", size=7.0, weight="700", fill="#047857", rotate=-90)
-    pb.rect(646, 170, 32, 120, fill="#ffffff", stroke="#475569", sw=1.2, rx=2)
-    pb.text(662, 230, "Hylle/Skap", size=6.6, weight="700", fill="#475569", rotate=-90)
+    # U.03 KJØKKEN (~6,5 m² + gangovergang = ~9,1 m²) — L-kjøkken langs nordvegg + ny 15 cm Leca-våtvegg (vegg-i-vegg m/ U.04 Bad!)
+    pb.rect(464, 52, 60, 60, fill="#f1f5f9", stroke="#334155", sw=1.3, rx=2)
+    pb.text(494, 86, "Kjøl", size=6.8, weight="700", fill="#334155")
+    pb.rect(526, 52, 154, 58, fill="#ffffff", stroke="#475569", sw=1.3)
+    pb.rect(544, 58, 60, 44, fill="#f1f5f9", stroke="#334155", sw=1.2, rx=2)
+    pb.text(574, 84, "Komfyr", size=6.8, weight="700", fill="#334155")
+    pb.rect(622, 110, 58, 224, fill="#ffffff", stroke="#475569", sw=1.3)
+    pb.rect(628, 165, 44, 60, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=2)
+    pb.text(650, 198, "Vask", size=6.8, weight="700", fill="#0369a1")
+    pb.text(650, 272, "Oppv.", size=6.6, weight="600", fill="#64748b")
+    # Lite spisebord (105 × 65 cm) m/ 3 stoler langs vestveggen i U.03 Kjøkken!
+    pb.rect(468, 185, 68, 110, fill="#ffffff", stroke="#b45309", sw=1.4, rx=4)
+    pb.text(502, 240, "Spisebord", size=7.0, weight="700", fill="#92400e", rotate=-90)
+    for chy in [202, 254]:
+        pb.rect(538, chy, 16, 28, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
 
-    # U.05 Kjøkken — komplett L-kjøkken (kjøl/frys + vask + oppvask + komfyr) + lite spisebord (115×70 m/ 3 stoler) klar av 1,0 m gang!
-    pb.rect(756, YE1_S + 6, 58, 58, fill="#f1f5f9", stroke="#334155", sw=1.3, rx=2)
-    pb.text(785, YE1_S + 38, "Kjøl", size=6.8, weight="700", fill="#334155")
-    pb.rect(756, YE1_S + 66, 58, 166, fill="#ffffff", stroke="#475569", sw=1.3)
-    pb.rect(764, YE1_S + 95, 42, 56, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=2)
-    pb.text(785, YE1_S + 126, "Vask", size=6.8, weight="700", fill="#0369a1")
-    pb.rect(572, YE2_N - 60, 184, 56, fill="#ffffff", stroke="#475569", sw=1.3)
-    pb.rect(624, YE2_N - 52, 62, 42, fill="#f1f5f9", stroke="#334155", sw=1.2, rx=2)
-    pb.text(655, YE2_N - 27, "Komfyr", size=6.8, weight="700", fill="#334155")
-    # Spisebord (115 × 70 cm) + stoler i U.05 Kjøkken (klar av 1,0 m gangpassasje!)
-    pb.rect(584, YE1_S + 42, 112, 66, fill="#ffffff", stroke="#b45309", sw=1.4, rx=4)
-    pb.text(640, YE1_S + 78, "Spisebord", size=7.2, weight="700", fill="#92400e")
-    for chx in [602, 650]:
-        pb.rect(chx, YE1_S + 24, 28, 16, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
-        pb.rect(chx, YE1_S + 110, 28, 16, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
+    # U.05 STUE (~9,0 m² — åpen fra U.03 Kjøkken -> ~18 m² samlet Stue/Kjøkken med østvindu!)
+    # TV-benk (145 × 38 cm) på nord-øst veggstubbe YE1_S
+    pb.rect(665, YE1_S + 8, 146, 38, fill="#ffffff", stroke="#334155", sw=1.3, rx=2)
+    pb.text(738, YE1_S + 30, "TV-benk 145×38", size=7.0, weight="700", fill="#334155")
+    # 3-seter sofa (205 × 84 cm) langs sørveggen YE2_N vendt mot TV + stuebord (100 × 52 cm)
+    pb.rect(598, YE2_N - 92, 206, 84, fill="#ffffff", stroke="#475569", sw=1.5, rx=6)
+    pb.rect(606, YE2_N - 26, 190, 16, fill="#e2e8f0", stroke="#64748b", sw=1.0, rx=3)
+    pb.text(701, YE2_N - 50, "3-seter Sofa (205×84)", size=7.4, weight="700", fill="#334155")
+    pb.rect(646, YE1_S + 78, 102, 50, fill="#ffffff", stroke="#b45309", sw=1.3, rx=4)
+    pb.text(697, YE1_S + 106, "Stuebord", size=7.0, weight="700", fill="#92400e")
 
-    # U.06/U.07 Stue / Soverom (~13,8 m²: 3,87 × 3,57 m) — fullt møblert med TV-benk, 3-seter sovesofa, stuebord, lenestol & garderobe!
-    # TV-benk (160 × 40 cm) på nordveggen YE2_S
-    pb.rect(580, YE2_S + 8, 160, 38, fill="#ffffff", stroke="#334155", sw=1.3, rx=2)
-    pb.text(660, YE2_S + 30, "TV-benk 160×40", size=7.2, weight="700", fill="#334155")
-    # 3-seter sovesofa (210 × 90 cm) langs sørveggen vendt mot TV
-    pb.rect(565, IY1 - 102, 210, 88, fill="#ffffff", stroke="#475569", sw=1.5, rx=6)
-    pb.rect(572, IY1 - 36, 196, 18, fill="#e2e8f0", stroke="#64748b", sw=1.0, rx=3)
-    pb.text(670, IY1 - 56, "3-seter Sovesofa (210×90)", size=7.6, weight="700", fill="#334155")
-    # Stuebord (110 × 60 cm) + teppe
-    pb.rect(615, IY1 - 184, 110, 56, fill="#ffffff", stroke="#b45309", sw=1.3, rx=4)
-    pb.text(670, IY1 - 152, "Stuebord", size=7.2, weight="700", fill="#92400e")
-    # Lenestol ved østvindu
-    pb.rect(748, IY1 - 210, 62, 64, fill="#ffffff", stroke="#475569", sw=1.3, rx=6)
-    pb.text(779, IY1 - 175, "Stol", size=7.0, weight="700", fill="#475569")
-    # Garderobeskap / bokhylle (150 × 55 cm) langs vestveggen XS_F1 (sør for dør fra U.08)
-    pb.rect(XS_F1 + 6, 940, 54, 160, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
-    pb.text(XS_F1 + 33, 1020, "Garderobe 150×55", size=6.8, weight="700", fill="#047857", rotate=-90)
+    # U.06/U.07 SOVEROM / KONTOR (~13,8 m²: 3,87 × 3,57 m) — dobbeltseng 160×200, skrivepult ved rømningsvindu øst & 2,0 m garderobe!
+    # Dobbeltseng 160 × 200 cm langs sørveggen (hodegavl sør) + 2 nattbord
+    pb.rect(565, IY1 - 208, 160, 196, fill="#ffffff", stroke="#059669", sw=1.5, rx=5)
+    pb.rect(575, IY1 - 52, 66, 36, fill="#ecfdf5", stroke="#64748b", sw=1.0, rx=3)
+    pb.rect(649, IY1 - 52, 66, 36, fill="#ecfdf5", stroke="#64748b", sw=1.0, rx=3)
+    pb.text(645, IY1 - 115, "Dobbeltseng 160×200", size=7.6, weight="700", fill="#047857")
+    pb.rect(520, IY1 - 48, 38, 36, fill="#f8fafc", stroke="#64748b", sw=1.0, rx=2)
+    pb.rect(732, IY1 - 48, 38, 36, fill="#f8fafc", stroke="#64748b", sw=1.0, rx=2)
+    # Skrivepult / hjemmekontor (135 × 60 cm) i NØ ved godkjent rømningsvindu øst!
+    pb.rect(670, YE2_S + 10, 136, 58, fill="#ffffff", stroke="#475569", sw=1.3, rx=2)
+    pb.text(738, YE2_S + 42, "Skrivepult / Kontor", size=7.2, weight="700", fill="#334155")
+    draw_circle(pb, 738, YE2_S + 84, 14, fill="#f1f5f9", stroke="#64748b", sw=1.1)
+    pb.text(808, 938, "Rømningsvindu", size=6.6, weight="800", fill="#047857", rotate=-90)
+    # 2,0 m garderobeskap (58 × 200 cm) langs vestveggen XS_F1 (hel vegg mot U.08 Verksted!)
+    pb.rect(XS_F1 + 6, 895, 56, 200, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
+    pb.text(XS_F1 + 34, 995, "Garderobe 200×58", size=7.0, weight="700", fill="#047857", rotate=-90)
 
     # U.10 NY MATBOD (eksist. uendrede betongvegger + skrå NØ-dør! Hyller langs nord- og sørvegg klar av skrå dør!)
     pb.rect(-82, WY1_EX + 42, 130, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
@@ -337,13 +331,13 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # 7. ARCHITECT'S ROOM NUMBERING (U.01–U.12) & LASER DIMENSIONS
     # =========================================================================
     pb.room_label(345, 350, "U.02 / U.12 Gang & Trapp", "~14,4 m²", "(145–190 cm gang • ny dør syd!)")
-    pb.room_label(595, 225, "U.03 Kontor / Sov", "~6,5 m²", "(2,23 × 2,91 m)")
+    pb.room_label(572, 348, "U.03 Kjøkken", "~9,1 m²", "(åpent til U.05 • våtvegg m/ Bad)")
     pb.room_label(759, 360, "U.04 Bad", "~5,0 m²", "(1,21 × 4,11 m)")
     pb.room_label(282, 590, "U.11 Teknisk rom", "~8,1 m²", "(D: 2,754 × 5: 2,935 m)")
-    pb.room_label(650, 640, "U.05 Kjøkken", "~9,0 m²", "(åpent + 1 m → U.06)")
-    pb.room_label(-40, 625, "U.10 Matbod", "~8,5 m²", "(eksist. betongvegger!)")
+    pb.room_label(620, 555, "U.05 Stue", "~9,0 m²", "(~18 m² m/ U.03 • østvindu)")
+    pb.room_label(-40, 625, "U.10 Matbod", "~8,5 m²", "(eksist. betongvegger • skrå dør)")
     pb.room_label(230, 965, "U.08 Verksted", "~12,8 m²", "(J: 3,743 • K: 2,719 • 7: 2,935)")
-    pb.room_label(610, 882, "U.06/U.07 Stue / Sov", "~13,8 m²", "(3,87 × 3,57 m • åpent SØ)")
+    pb.room_label(595, 868, "U.06/U.07 Soverom", "~13,8 m²", "(3,87 × 3,57 m • rømningsvindu Ø)")
 
     # Outer & laser dimensions
     pb.dim_h(FX0, FX1, -296, "8,50 m hovedgrunnmur (innv. L = 7,739 m • 0 m syd-tilbygg)", bold=True)
@@ -561,7 +555,7 @@ def write_kjeller_only():
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 110}" width="{W - 116}" height="82" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     svg.append(f'<text x="90" y="{H - 76}" font-size="15.5" font-weight="700" fill="#1e293b">{esc("• Full kjeller under hele nord-tilbygget (5,95 × 2,10 m): U.01 Kjellerentré (~4,9 m²) + lagring (~2,3 m²) + 8 trinn (Ø→V) → M10 dør rett inn i U.02 Gang")}</text>')
-    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="600" fill="#475569">{esc("• Romfordeling: U.03 Kontor/Sov (~6,5 m²) • U.04 Bad (1,21 m) • U.05 Kjøkken • U.06/U.07 Stue/Sov • U.08 Verksted • U.10 Matbod • U.11 Teknisk")}</text>')
+    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="600" fill="#475569">{esc("• Romfordeling: U.03 Kjøkken (åpent mot U.05 Stue = ~18 m²) • U.04 Bad (felles 15 cm våtvegg) • U.06/U.07 Soverom (m/ rømningsvindu Ø) • U.08 Verksted • U.10 Matbod")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_konsolidering_kjeller.svg")
