@@ -251,31 +251,37 @@ def add_ground_and_terraces(sc: Scene3D):
 
 
 def add_chimney(sc: Scene3D, view: str, layer=10):
-    """Exact original 95 × 55 cm brick chimney seated FLUSH on the 32,7° west roof slope (X=135..230, Y_3d=391..446, Z_top=905)!"""
+    """Exact original 95 × 55 cm chimney w/ matte black powder-coated sheet-metal cladding (svart pipebeslag + svart pipehatt) seated FLUSH on 32,7° west roof slope (X=135..230, Y_3d=391..446, Z_top=905)!"""
     x1, x2, y1, y2, zt = 135.0, 230.0, 391.0, 446.0, 905.0
+    xm, ym = (x1 + x2) / 2.0, (y1 + y2) / 2.0
     # Exact 3D intersection heights with main west roof slope Z_roof(X) = 610 + X * tan(32.7°):
     z1 = Z_EAVES + x1 * T_MAIN   # 696,7 cm (west face bottom on roof!)
     z2 = Z_EAVES + x2 * T_MAIN   # 757,7 cm (east face bottom on roof!)
+    zm = (z1 + z2) / 2.0
     # Only draw visible front-facing faces per camera angle (zero back-face bleed!)
     if view in ("sv", "so"):
-        # South face (sloped bottom edge flush with 32,7° roof!)
-        sc.add_poly([(x1, y1, z1), (x2, y1, z2), (x2, y1, zt), (x1, y1, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
-        # Flashing collar along south roof joint
-        sc.add_line((x1, y1, z1), (x2, y1, z2), stroke="#0f172a", sw=3.0, layer=layer, depth_bias=-8.0)
+        # South face — matte black sheet-metal cladding w/ subtle vertical standing seam
+        sc.add_poly([(x1, y1, z1), (x2, y1, z2), (x2, y1, zt), (x1, y1, zt)], "#1e293b", stroke="#0f172a", sw=1.5, layer=layer)
+        sc.add_line((xm, y1, zm), (xm, y1, zt), stroke="#475569", sw=1.0, layer=layer, depth_bias=-4.0)
+        sc.add_line((x1, y1, z1), (x2, y1, z2), stroke="#020617", sw=3.0, layer=layer, depth_bias=-8.0)
     if view in ("nv", "no", "n"):
-        # North face (sloped bottom edge flush with 32,7° roof!)
-        sc.add_poly([(x1, y2, z1), (x2, y2, z2), (x2, y2, zt), (x1, y2, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
-        sc.add_line((x1, y2, z1), (x2, y2, z2), stroke="#0f172a", sw=3.0, layer=layer, depth_bias=-8.0)
+        # North face — matte black sheet-metal cladding w/ subtle vertical standing seam
+        sc.add_poly([(x1, y2, z1), (x2, y2, z2), (x2, y2, zt), (x1, y2, zt)], "#1e293b", stroke="#0f172a", sw=1.5, layer=layer)
+        sc.add_line((xm, y2, zm), (xm, y2, zt), stroke="#475569", sw=1.0, layer=layer, depth_bias=-4.0)
+        sc.add_line((x1, y2, z1), (x2, y2, z2), stroke="#020617", sw=3.0, layer=layer, depth_bias=-8.0)
     if view in ("sv", "nv"):
-        # West face (bottom at z1 = 696,7 cm flush with roof!)
-        sc.add_poly([(x1, y1, z1), (x1, y2, z1), (x1, y2, zt), (x1, y1, zt)], "#9a3412", stroke="#431407", sw=1.5, layer=layer)
-        sc.add_line((x1, y1, z1), (x1, y2, z1), stroke="#0f172a", sw=3.0, layer=layer, depth_bias=-8.0)
+        # West face — slightly lighter dark charcoal sheen for 3D depth
+        sc.add_poly([(x1, y1, z1), (x1, y2, z1), (x1, y2, zt), (x1, y1, zt)], "#273449", stroke="#0f172a", sw=1.5, layer=layer)
+        sc.add_line((x1, ym, z1), (x1, ym, zt), stroke="#475569", sw=1.0, layer=layer, depth_bias=-4.0)
+        sc.add_line((x1, y1, z1), (x1, y2, z1), stroke="#020617", sw=3.0, layer=layer, depth_bias=-8.0)
     if view in ("no", "so"):
         # East face (peeking above main ridge from east views!)
-        sc.add_poly([(x2, y1, z2), (x2, y2, z2), (x2, y2, zt), (x2, y1, zt)], "#7c2d12", stroke="#431407", sw=1.5, layer=layer)
-    # Stone/metal chimney cap on top
+        sc.add_poly([(x2, y1, z2), (x2, y2, z2), (x2, y2, zt), (x2, y1, zt)], "#1e293b", stroke="#0f172a", sw=1.5, layer=layer)
+    # Matching black powder-coated chimney cap (svart toppbeslag + lav pipehatt)
     sc.add_poly([(x1 - 5, y1 - 5, zt), (x2 + 5, y1 - 5, zt), (x2 + 5, y2 + 5, zt), (x1 - 5, y2 + 5, zt)],
-                "#475569", stroke="#0f172a", sw=1.3, layer=layer, depth_bias=-6.0)
+                "#0f172a", stroke="#475569", sw=1.3, layer=layer, depth_bias=-6.0)
+    sc.add_poly([(x1 - 7, y1 - 7, zt + 16), (x2 + 7, y1 - 7, zt + 16), (x2 + 7, y2 + 7, zt + 16), (x1 - 7, y2 + 7, zt + 16)],
+                "#0f172a", stroke="#334155", sw=1.2, layer=layer, depth_bias=-9.0)
 
 
 def add_main_house_shell(sc: Scene3D, view: str):

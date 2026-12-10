@@ -103,10 +103,11 @@ def draw_west_konsolidering(d: ElevDraw):
     d.rect(920, -825, 120, 135, fill="#93c5fd", stroke="#1e293b", sw=1.6)
     d.rect(926, -819, 108, 54, fill="#dbeafe", stroke="none", opacity=0.45)
 
-    # Original chimney on west roof slope (y = 720..775 -> +33 cm clear of west wing south valley!)
-    d.rect(720, -905, 55, 195, fill="#7c2d12", stroke="#431407", sw=2.2)
-    d.rect(714, -915, 67, 11, fill="#475569", stroke="#0f172a", sw=1.4)
-    d.text(748, -932, "Orig. pipe (+33 cm klar av kilrenne!)", size=11, weight="700", fill="#9a3412")
+    # Original chimney on west roof slope (y = 720..775 -> svart heldekkende pipebeslag + svart pipehatt!)
+    d.rect(720, -905, 55, 195, fill="#1e293b", stroke="#0f172a", sw=2.2)
+    d.line(747.5, -905, 747.5, -710, stroke="#475569", sw=1.0)
+    d.rect(714, -915, 67, 11, fill="#0f172a", stroke="#334155", sw=1.4)
+    d.text(748, -932, "Orig. pipe — svart beslag (+33 cm klar kilrenne)", size=11, weight="700", fill="#1e293b")
 
     # Main wall windows NORTH of west wing (y = 0..350): Trapp (M12×14: 126..246 -> 100 % MIRROR of SV 920..1040! Gard/Bod window removed!)
     d.kors_win(126, -270, 120, 140, single=False)
@@ -186,10 +187,10 @@ def draw_east_konsolidering(d: ElevDraw):
     d.rect(-260, 0, 1680, 42, fill="#dcfce7", opacity=0.8)
     d.line(-260, 0, 1420, 0, stroke="#15803d", sw=3)
 
-    # Chimney top peeking behind main ridge (y_plan=720..775 -> x_plot=391..446)
-    d.rect(391, -905, 55, 45, fill="#7c2d12", stroke="#431407", sw=2)
-    d.rect(386, -915, 65, 10, fill="#475569", stroke="#0f172a", sw=1.3)
-    d.text(418, -932, "Orig. pipe (+17 cm over møne)", size=11, weight="700", fill="#9a3412")
+    # Chimney top peeking behind main ridge (y_plan=720..775 -> x_plot=391..446, svart pipebeslag)
+    d.rect(391, -905, 55, 45, fill="#1e293b", stroke="#0f172a", sw=2)
+    d.rect(386, -915, 65, 10, fill="#0f172a", stroke="#334155", sw=1.3)
+    d.text(418, -932, "Orig. pipe — svart beslag (+17 cm over møne)", size=11, weight="700", fill="#1e293b")
 
     # South Veranda peeking on LEFT (x_plot = -230..0)
     d.rect(-230, -320, 230, 20, fill="#ffffff", stroke="#334155", sw=1.6)
@@ -291,10 +292,11 @@ def draw_south_konsolidering(d: ElevDraw):
         d.line(-WEST_D - 56, ry, 0, ry, stroke="#334155", sw=0.9)
     d.text(-WEST_D / 2, -Z_RIDGE_WING - 18, "32,7° tverrgavl (7,63 m)", size=10.5, weight="700", fill="#0369a1")
 
-    # Original chimney on west roof slope (x = 135..230, top Z = 905)
-    d.rect(135, -905, 95, 195, fill="#7c2d12", stroke="#431407", sw=2.4)
-    d.rect(128, -915, 109, 11, fill="#475569", stroke="#0f172a", sw=1.4)
-    d.text(182, -932, "Orig. pipe 95 cm (+33 cm klar kilrenne!)", size=11, weight="700", fill="#9a3412")
+    # Original chimney on west roof slope (x = 135..230, top Z = 905, svart pipebeslag)
+    d.rect(135, -905, 95, 195, fill="#1e293b", stroke="#0f172a", sw=2.4)
+    d.line(182.5, -905, 182.5, -710, stroke="#475569", sw=1.0)
+    d.rect(128, -915, 109, 11, fill="#0f172a", stroke="#334155", sw=1.4)
+    d.text(182, -932, "Orig. pipe 95 cm — svart beslag (+33 cm klar kilrenne)", size=11, weight="700", fill="#1e293b")
 
     # Main 8,66 m south gable (x = 0..866)
     d.poly([(0, 0), (W_MAIN, 0), (W_MAIN, -Z_EAVES), (433, -Z_RIDGE_MAIN), (0, -Z_EAVES)],
@@ -357,10 +359,11 @@ def draw_north_konsolidering(d: ElevDraw):
     for ry in range(int(-Z_RIDGE_WING) + 24, -595, 28):
         d.line(W_MAIN, ry, W_MAIN + WEST_D + 56, ry, stroke="#334155", sw=0.9)
 
-    # Original chimney behind north gable (x_plan = 135..230 -> x_plot = 636..731)
-    d.rect(636, -905, 95, 195, fill="#7c2d12", stroke="#431407", sw=2.2)
-    d.rect(630, -915, 107, 11, fill="#475569", stroke="#0f172a", sw=1.4)
-    d.text(683, -932, "Orig. pipe (+17 cm over møne)", size=11, weight="700", fill="#9a3412")
+    # Original chimney behind north gable (x_plan = 135..230 -> x_plot = 636..731, svart pipebeslag)
+    d.rect(636, -905, 95, 195, fill="#1e293b", stroke="#0f172a", sw=2.2)
+    d.line(683.5, -905, 683.5, -710, stroke="#475569", sw=1.0)
+    d.rect(630, -915, 107, 11, fill="#0f172a", stroke="#334155", sw=1.4)
+    d.text(683, -932, "Orig. pipe — svart beslag (+17 cm over møne)", size=11, weight="700", fill="#1e293b")
 
     # Main 8,66 m NORTH GABLE (x_plot = 0..866)
     d.poly([(0, 0), (W_MAIN, 0), (W_MAIN, -Z_EAVES), (433, -Z_RIDGE_MAIN), (0, -Z_EAVES)],

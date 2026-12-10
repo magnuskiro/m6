@@ -261,11 +261,14 @@
 <line x1="326.2" y1="445.3" x2="243.1" y2="429.5" stroke="#cbd5e1" stroke-width="0.65" opacity="0.65"/>
 <line x1="312.1" y1="427.5" x2="255.0" y2="417.1" stroke="#cbd5e1" stroke-width="0.65" opacity="0.65"/>
 <line x1="298.3" y1="409.9" x2="267.2" y2="404.5" stroke="#cbd5e1" stroke-width="0.65" opacity="0.65"/>
-<line x1="839.7" y1="265.4" x2="802.8" y2="230.3" stroke="#0f172a" stroke-width="3.0"/>
-<polygon points="839.7,265.4 802.8,230.3 803.4,150.7 841.0,151.2" fill="#68250f" stroke="#431407" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="865.1,150.9 823.6,150.4 799.6,150.7 841.1,151.3" fill="#3c4859" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>
-<line x1="859.8" y1="264.1" x2="839.7" y2="265.4" stroke="#0f172a" stroke-width="3.0"/>
-<polygon points="859.8,264.1 839.7,265.4 841.0,151.2 861.2,150.9" fill="#8a2e10" stroke="#431407" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="839.7" y1="265.4" x2="802.8" y2="230.3" stroke="#020617" stroke-width="3.0"/>
+<polygon points="839.7,265.4 802.8,230.3 803.4,150.7 841.0,151.2" fill="#192231" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="865.1,150.9 823.6,150.4 799.6,150.7 841.1,151.3" fill="#0c1323" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="859.8" y1="264.1" x2="839.7" y2="265.4" stroke="#020617" stroke-width="3.0"/>
+<line x1="821.1" y1="247.7" x2="822.0" y2="151.0" stroke="#475569" stroke-width="1.0"/>
+<polygon points="866.7,142.2 823.6,141.8 798.2,142.0 841.3,142.4" fill="#0c1323" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="859.8,264.1 839.7,265.4 841.0,151.2 861.2,150.9" fill="#232e41" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="849.8" y1="264.7" x2="851.1" y2="151.1" stroke="#475569" stroke-width="1.0"/>
 <line x1="383.4" y1="377.0" x2="267.1" y2="388.4" stroke="#475569" stroke-width="1.8"/>
 <polygon points="1053.2,665.4 874.4,715.3 874.7,691.7 1053.8,643.6" fill="#59687c" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
 <line x1="1054.5" y1="628.3" x2="875.2" y2="675.1" stroke="#cbd5e1" stroke-width="0.65" opacity="0.65"/>
@@ -360,11 +363,13 @@
 <line x1="1134.2" y1="719.3" x2="891.3" y2="719.4" stroke="#334155" stroke-width="0.7" opacity="0.55"/>
 <line x1="1143.8" y1="721.2" x2="895.9" y2="721.4" stroke="#334155" stroke-width="0.7" opacity="0.55"/>
 <line x1="1153.8" y1="723.3" x2="900.8" y2="723.5" stroke="#334155" stroke-width="0.7" opacity="0.55"/>
-<polygon points="828.5,223.2 769.0,223.0 770.9,216.1 831.3,216.3" fill="#303947" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="828.5,223.2 769.0,223.0 770.9,216.1 831.3,216.3" fill="#0a0f1c" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="829.5,214.5 767.8,214.3 769.8,206.8 832.5,207.0" fill="#0a0f1c" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
 <polygon points="1129.9,286.3 772.9,285.4 930.0,417.0 1095.6,417.2" fill="#141b28" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
-<polygon points="828.7,335.9 773.8,300.8 773.6,216.7 828.2,216.8" fill="#6e270f" stroke="#431407" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="828.7,335.9 773.8,300.8 773.6,216.7 828.2,216.8" fill="#1a2434" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="801.2" y1="318.3" x2="800.9" y2="216.7" stroke="#475569" stroke-width="1.0"/>
 <line x1="1165.5" y1="725.7" x2="1079.2" y2="725.7" stroke="#334155" stroke-width="0.65" opacity="0.5"/>
-<line x1="828.7" y1="335.9" x2="773.8" y2="300.8" stroke="#0f172a" stroke-width="3.0"/>
+<line x1="828.7" y1="335.9" x2="773.8" y2="300.8" stroke="#020617" stroke-width="3.0"/>
 <line x1="1174.7" y1="727.6" x2="1086.9" y2="727.6" stroke="#334155" stroke-width="0.65" opacity="0.5"/>
 <line x1="1184.4" y1="729.5" x2="1094.9" y2="729.6" stroke="#334155" stroke-width="0.65" opacity="0.5"/>
 <polygon points="1156.9,724.2 1072.1,724.3 1130.6,738.8 1227.5,738.7" fill="#576579" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
