@@ -120,37 +120,44 @@ def add_kors_north(sc: Scene3D, y_wall, x1, x2, z1, z2, single=False, is_door=Fa
         sc.add_line((xm, yo + 1.2, z1), (xm, yo + 1.2, z2), stroke="#ffffff", sw=2.4, layer=layer, depth_bias=-9.0)
 
 
-def add_entry_door_north(sc: Scene3D, y_wall, x_s1=330.0, x_d1=366.0, x_d2=466.0, z1=42.0, z2=268.0, layer=3):
-    """Crisp unified Norwegian main entry door (ytterdør, hinged EAST -> handle WEST) + glass sidelight on WEST (x_s1..x_d1)!"""
+def add_entry_door_north(sc: Scene3D, y_wall, x_s1=328.0, x_d1=370.0, x_d2=466.0, z1=42.0, z2=268.0, layer=3):
+    """Unified Norwegian 1,5-ytterdør (M14×23 = 138×228 cm: 42 cm openable side leaf WEST + 96 cm main leaf EAST in ONE frame!).
+    Both leaves share identical upper glass height (1:2 transom line!) and identical lower solid panel height."""
     yo = y_wall + 1.5
     # Single unified white outer casing & drip cap
     sc.add_poly([(x_s1 - 7, yo, z1 - 2), (x_d2 + 7, yo, z1 - 2), (x_d2 + 7, yo, z2 + 8), (x_s1 - 7, yo, z2 + 8)],
                 "#ffffff", stroke="#334155", sw=1.1, layer=layer, auto_shade=False, depth_bias=-4.0)
     sc.add_poly([(x_s1 - 11, yo + 0.4, z2 + 8), (x_d2 + 11, yo + 0.4, z2 + 8), (x_d2 + 11, yo + 0.4, z2 + 14), (x_s1 - 11, yo + 0.4, z2 + 14)],
                 "#f1f5f9", stroke="#1e293b", sw=1.1, layer=layer, auto_shade=False, depth_bias=-5.0)
-    # Matching vertical glass sidelight on WEST (x_s1 .. x_d1 - 3)
-    sx2 = x_d1 - 3
+
+    # Shared glass band & lower panel elevations across BOTH leaves of the 1,5-door!
+    gz1, gz2 = z1 + 112.0, z2 - 16.0          # Matching 98 cm upper glass on BOTH leaves
+    zm = gz2 - 34.0                           # Matching 1:2 horizontal transom line across BOTH leaves
+    pz1, pz2 = z1 + 16.0, z1 + 96.0           # Matching lower recessed white panel on BOTH leaves
+
+    # 1) 42 cm side leaf on WEST (x_s1 .. x_d1 - 2) — single 1:2 horizontal transom (2 panes!)
+    sx2 = x_d1 - 2.0
     sc.add_poly([(x_s1, yo + 0.6, z1), (sx2, yo + 0.6, z1), (sx2, yo + 0.6, z2), (x_s1, yo + 0.6, z2)],
-                "#f8fafc", stroke="#1e293b", sw=1.2, layer=layer, auto_shade=False, depth_bias=-6.0)
-    sc.add_poly([(x_s1 + 4, yo + 1.0, z1 + 104), (sx2 - 4, yo + 1.0, z1 + 104), (sx2 - 4, yo + 1.0, z2 - 12), (x_s1 + 4, yo + 1.0, z2 - 12)],
+                "#f8fafc", stroke="#1e293b", sw=1.3, layer=layer, auto_shade=False, depth_bias=-6.0)
+    sc.add_poly([(x_s1 + 9, yo + 1.0, gz1), (sx2 - 9, yo + 1.0, gz1), (sx2 - 9, yo + 1.0, gz2), (x_s1 + 9, yo + 1.0, gz2)],
                 "#64748b", stroke="#334155", sw=0.9, layer=layer, auto_shade=False, depth_bias=-7.0)
-    sc.add_poly([(x_s1 + 6, yo + 1.2, z1 + 150), (sx2 - 6, yo + 1.2, z1 + 150), (sx2 - 6, yo + 1.2, z2 - 14), (x_s1 + 6, yo + 1.2, z2 - 14)],
+    sc.add_poly([(x_s1 + 10, yo + 1.2, zm), (sx2 - 10, yo + 1.2, zm), (sx2 - 10, yo + 1.2, gz2 - 2), (x_s1 + 10, yo + 1.2, gz2 - 2)],
                 "#bae6fd", stroke="none", sw=0, layer=layer, auto_shade=False, opacity=0.55, depth_bias=-7.5)
-    for zm_s in [z1 + 144, z1 + 186]:
-        sc.add_line((x_s1 + 4, yo + 1.5, zm_s), (sx2 - 4, yo + 1.5, zm_s), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
-    sc.add_poly([(x_s1 + 5, yo + 1.0, z1 + 16), (sx2 - 5, yo + 1.0, z1 + 16), (sx2 - 5, yo + 1.0, z1 + 98), (x_s1 + 5, yo + 1.0, z1 + 98)],
+    sc.add_line((x_s1 + 9, yo + 1.5, zm), (sx2 - 9, yo + 1.5, zm), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
+    sc.add_poly([(x_s1 + 9, yo + 1.0, pz1), (sx2 - 9, yo + 1.0, pz1), (sx2 - 9, yo + 1.0, pz2), (x_s1 + 9, yo + 1.0, pz2)],
                 "#f1f5f9", stroke="#94a3b8", sw=0.9, layer=layer, auto_shade=False, depth_bias=-7.0)
-    # Main solid white paneled door on EAST (x_d1..x_d2, hinged east -> handle on west!)
+
+    # 2) 96 cm main leaf on EAST (x_d1 .. x_d2, hinged east -> handle on west!) — clean korspost (+)
     sc.add_poly([(x_d1, yo + 0.6, z1), (x_d2, yo + 0.6, z1), (x_d2, yo + 0.6, z2), (x_d1, yo + 0.6, z2)],
                 "#f8fafc", stroke="#1e293b", sw=1.4, layer=layer, auto_shade=False, depth_bias=-6.0)
-    gx1, gx2, gz1, gz2 = x_d1 + 16, x_d2 - 16, z2 - 88, z2 - 16
+    gx1, gx2 = x_d1 + 14.0, x_d2 - 14.0
     sc.add_poly([(gx1, yo + 1.0, gz1), (gx2, yo + 1.0, gz1), (gx2, yo + 1.0, gz2), (gx1, yo + 1.0, gz2)],
                 "#64748b", stroke="#334155", sw=1.0, layer=layer, auto_shade=False, depth_bias=-7.0)
-    sc.add_poly([(gx1 + 2, yo + 1.2, (gz1 + gz2) / 2), (gx2 - 2, yo + 1.2, (gz1 + gz2) / 2), (gx2 - 2, yo + 1.2, gz2 - 2), (gx1 + 2, yo + 1.2, gz2 - 2)],
+    sc.add_poly([(gx1 + 2, yo + 1.2, zm), (gx2 - 2, yo + 1.2, zm), (gx2 - 2, yo + 1.2, gz2 - 2), (gx1 + 2, yo + 1.2, gz2 - 2)],
                 "#bae6fd", stroke="none", sw=0, layer=layer, auto_shade=False, opacity=0.55, depth_bias=-7.5)
-    sc.add_line((gx1, yo + 1.5, (gz1 + gz2) / 2), (gx2, yo + 1.5, (gz1 + gz2) / 2), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
-    sc.add_line(((gx1 + gx2) / 2, yo + 1.5, gz1), ((gx1 + gx2) / 2, yo + 1.5, gz2), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
-    sc.add_poly([(x_d1 + 16, yo + 1.0, z1 + 16), (x_d2 - 16, yo + 1.0, z1 + 16), (x_d2 - 16, yo + 1.0, z1 + 98), (x_d1 + 16, yo + 1.0, z1 + 98)],
+    sc.add_line((gx1, yo + 1.5, zm), (gx2, yo + 1.5, zm), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
+    sc.add_line(((gx1 + gx2) / 2.0, yo + 1.5, gz1), ((gx1 + gx2) / 2.0, yo + 1.5, gz2), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-8.5)
+    sc.add_poly([(x_d1 + 14, yo + 1.0, pz1), (x_d2 - 14, yo + 1.0, pz1), (x_d2 - 14, yo + 1.0, pz2), (x_d1 + 14, yo + 1.0, pz2)],
                 "#f1f5f9", stroke="#94a3b8", sw=1.0, layer=layer, auto_shade=False, depth_bias=-7.0)
     sc.add_line((x_d1 + 6, yo + 1.8, z1 + 102), (x_d1 + 14, yo + 1.8, z1 + 102), stroke="#1e293b", sw=2.4, layer=layer, depth_bias=-9.0)
 
@@ -323,8 +330,8 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((0, L_MAIN + 0.5, sz), (W_MAIN, L_MAIN + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
-        # Main entrance: glass sidelight WEST (330..366) + entry door EAST hinged east (366..466, 230 cm overkant!) + 1F/2F Trapp windows + Loft!
-        add_entry_door_north(sc, L_MAIN, 330.0, 366.0, 466.0, 42.0, 268.0, layer=3)
+        # Unified 1,5-ytterdør (M14×23: 42 cm side leaf WEST 328..370 + 96 cm main leaf EAST 370..466!)
+        add_entry_door_north(sc, L_MAIN, 328.0, 370.0, 466.0, 42.0, 268.0, layer=3)
         add_kors_north(sc, L_MAIN, 130, 190, 130, 270, single=True, layer=3)
         add_kors_north(sc, L_MAIN, 130, 250, 410, 550, single=False, layer=3)
         add_kors_north(sc, L_MAIN, 373, 493, 658, 768, single=False, layer=3)
@@ -356,41 +363,32 @@ def add_main_house_shell(sc: Scene3D, view: str):
                         "#f8fafc", stroke="#1e293b", sw=1.8, layer=4)
             for sz in range(68, int(NZ_EAVES) - 6, 28):
                 sc.add_line((W_MAIN + 0.4, L_MAIN, sz), (W_MAIN + 0.4, PY_N, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
-            # SENTRERT 110/210 Bod/Kjeller-dør midt på 2,10 m østvegg (Y_3d=L_MAIN+50..L_MAIN+160 -> 50 cm vegg på hver side!)
-            add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 42.0, 248.0, layer=5)
-            # Flatt utvendig betong-/skifer-REPOS (1,30 × 1,30 m, X=866..996, Y_3d=L_MAIN+40..L_MAIN+170, Z=0..36) -> 100 % utadslående 110 cm dør!
+            # NEDTRAPPET KJELLERNEDGANG ØST (3 trinn NED fra gårdsplass Z=0 -> utvendig repos Z=-54 cm -> 8 innv. trinn i 3,40 m!)
+            # Senket 110/210 Bod/Kjeller-dør (Z=-50..+160) ned på det nedtrappede reposet!
+            add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 4.0, 210.0, layer=5)
+            # Lav betongkant/støttemur (Z=0..+16) rundt nedtrappet utvendig kjellertrapp (3 trinn NED fra nord til repos!)
             x_r1, x_r2 = W_MAIN, W_MAIN + 130.0
-            y_r1, y_r2 = L_MAIN + 40.0, L_MAIN + 170.0
-            sc.add_poly([(x_r1, y_r1, 36), (x_r2, y_r1, 36), (x_r2, y_r2, 36), (x_r1, y_r2, 36)],
-                        "#cbd5e1", stroke="#475569", sw=1.2, layer=4.5)
-            sc.add_poly([(x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r2, y_r2, 36), (x_r2, y_r1, 36)],
-                        "#94a3b8", stroke="#475569", sw=1.1, layer=4.5)
-            sc.add_poly([(x_r1, y_r2, 27), (x_r2, y_r2, 27), (x_r2, y_r2, 36), (x_r1, y_r2, 36)],
-                        "#64748b", stroke="#475569", sw=1.0, layer=4.5)
-            # 3 rene 3D-utetrinn NORDOVER ned mot gårdsplassen (Y_3d=L_MAIN+170..L_MAIN+245, 3 × 25 cm inntrinn, Z=27 / 18 / 9!)
-            for idx_s, z_top in enumerate([27.0, 18.0, 9.0]):
-                ya_s = y_r2 + idx_s * 25.0
-                yb_s = ya_s + 25.0
-                z_bot = z_top - 9.0
-                sc.add_poly([(x_r1, ya_s, z_top), (x_r2, ya_s, z_top), (x_r2, yb_s, z_top), (x_r1, yb_s, z_top)],
-                            "#cbd5e1", stroke="#475569", sw=1.1, layer=4.5)
-                sc.add_poly([(x_r1, yb_s, z_bot), (x_r2, yb_s, z_bot), (x_r2, yb_s, z_top), (x_r1, yb_s, z_top)],
-                            "#64748b", stroke="#475569", sw=1.0, layer=4.5)
-                sc.add_poly([(x_r2, ya_s, 0), (x_r2, yb_s, 0), (x_r2, yb_s, z_top), (x_r2, ya_s, z_top)],
-                            "#94a3b8", stroke="#475569", sw=1.0, layer=4.5)
-            # Stramt, slankt rekkverk/håndløper langs ytterkant (sør + øst av repos og ned langs utetrinnene)
-            xr_h = x_r2 - 4.0
-            yr_s = y_r1 + 4.0
-            yr_m = y_r2 - 4.0
-            yr_n = y_r2 + 71.0
-            # Vertical posts
-            for px_h, py_h, zb_h in [(W_MAIN + 6, yr_s, 36), (xr_h, yr_s, 36), (xr_h, yr_m, 36), (xr_h, yr_n, 9)]:
-                sc.add_line((px_h, py_h, zb_h), (px_h, py_h, zb_h + 84), stroke="#334155", sw=2.2, layer=5.2, depth_bias=-4.0)
-            # Top & mid rails (south edge + east landing edge + sloping stair edge)
-            for dz_h, sw_h in [(84.0, 2.4), (44.0, 1.4)]:
-                sc.add_line((W_MAIN + 6, yr_s, 36 + dz_h), (xr_h, yr_s, 36 + dz_h), stroke="#334155", sw=sw_h, layer=5.2, depth_bias=-5.0)
-                sc.add_line((xr_h, yr_s, 36 + dz_h), (xr_h, yr_m, 36 + dz_h), stroke="#334155", sw=sw_h, layer=5.2, depth_bias=-5.0)
-                sc.add_line((xr_h, yr_m, 36 + dz_h), (xr_h, yr_n, 9 + dz_h), stroke="#334155", sw=sw_h, layer=5.2, depth_bias=-5.0)
+            y_r1, y_r2 = L_MAIN + 40.0, L_MAIN + 225.0
+            sc.add_poly([(x_r1, y_r1, 0), (x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r1, y_r2, 0)],
+                        "#64748b", stroke="#334155", sw=1.1, layer=4.4)
+            # Neat low concrete retaining curb around sunken steps (south & east edge, Z=0..+16)
+            sc.add_poly([(x_r2 - 12, y_r1, 16), (x_r2, y_r1, 16), (x_r2, y_r2, 16), (x_r2 - 12, y_r2, 16)],
+                        "#cbd5e1", stroke="#475569", sw=1.1, layer=4.6)
+            sc.add_poly([(x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r2, y_r2, 16), (x_r2, y_r1, 16)],
+                        "#94a3b8", stroke="#475569", sw=1.1, layer=4.6)
+            sc.add_poly([(x_r1, y_r1, 16), (x_r2, y_r1, 16), (x_r2, y_r1 + 12, 16), (x_r1, y_r1 + 12, 16)],
+                        "#cbd5e1", stroke="#475569", sw=1.1, layer=4.6)
+            # 3 step lines descending southward into sunken landing
+            for idx_s in range(3):
+                ys = y_r2 - idx_s * 26.0
+                sc.add_line((x_r1 + 4, ys, 2), (x_r2 - 12, ys, 2), stroke="#334155", sw=1.3, layer=4.7)
+            # Slim dark safety handrail along south & east curb of sunken basement steps
+            xr_h, yr_s, yr_n = x_r2 - 6.0, y_r1 + 6.0, y_r2 - 6.0
+            for px_h, py_h in [(W_MAIN + 6, yr_s), (xr_h, yr_s), (xr_h, (yr_s + yr_n) / 2.0), (xr_h, yr_n)]:
+                sc.add_line((px_h, py_h, 16), (px_h, py_h, 102), stroke="#334155", sw=2.1, layer=5.2, depth_bias=-4.0)
+            for zh, sw_h in [(102.0, 2.4), (60.0, 1.4)]:
+                sc.add_line((W_MAIN + 6, yr_s, zh), (xr_h, yr_s, zh), stroke="#334155", sw=sw_h, layer=5.2, depth_bias=-5.0)
+                sc.add_line((xr_h, yr_s, zh), (xr_h, yr_n, zh), stroke="#334155", sw=sw_h, layer=5.2, depth_bias=-5.0)
         # North wall of enclosed Kjellernedgang + Utebod (Y=1376, X=526..866 = 3,40 m) + centered M12×14 kors-sprosse window (X=636..756)!
         sc.add_poly([(PX2, PY_N, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (PX2, PY_N, 40)], "#64748b", stroke="#334155", sw=1.3, layer=4)
         sc.add_poly([(PX2, PY_N, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (PX2, PY_N, NZ_EAVES)],

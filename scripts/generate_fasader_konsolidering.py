@@ -401,13 +401,22 @@ def draw_north_konsolidering(d: ElevDraw):
     d.kors_win(110, -268, 120, 140, single=False)
     d.text(170, -72, "Kjeller + Bod (3,40 m)", size=9.8, weight="700", fill="#475569")
 
-    # Right 2,55 m (x_plot = 340..580): Open covered entrance portal — DØR MOT ØST (400..500, slår øst) + GLASSFELT MOT VEST (502..538)!
+    # Right 2,55 m (x_plot = 340..595): Open covered entrance portal — UNIFIED 1,5-YTTERDØR (M14×23: 96 cm hovedblad + 42 cm sideblad i én karm!)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, Z_NORTH_EAVES - 22, fill="#e2e8f0", opacity=0.30)
-    d.solid_door(400, -268, 100, 228, glass_top=True)
-    d.rect(502, -268, 36, 228, fill="#f8fafc", stroke="#334155", sw=1.4)
-    d.rect(507, -256, 26, 146, fill="#dbeafe", stroke="#475569", sw=1.1)
-    d.line(507, -206, 533, -206, stroke="#ffffff", sw=2.4)
-    d.line(507, -158, 533, -158, stroke="#ffffff", sw=2.4)
+    # Single unified white casing for 1,5-door (x_plot = 400..538 = 138 cm, z = -268..-40)
+    d.rect(394, -274, 150, 234, fill="#ffffff", stroke="#334155", sw=1.4)
+    # 96 cm main leaf (east, x_plot = 400..496) + 42 cm side leaf (west, x_plot = 496..538) sharing exact glass & panel lines!
+    d.rect(400, -268, 96, 228, fill="#f8fafc", stroke="#1e293b", sw=1.6)
+    d.rect(496, -268, 42, 228, fill="#f8fafc", stroke="#1e293b", sw=1.5)
+    # Matching upper glass (z = -252..-154) with continuous 1:2 horizontal transom (-218) + center muntin on main leaf!
+    d.rect(414, -252, 68, 98, fill="#dbeafe", stroke="#475569", sw=1.2)
+    d.line(414, -218, 482, -218, stroke="#ffffff", sw=2.6)
+    d.line(448, -252, 448, -154, stroke="#ffffff", sw=2.6)
+    d.rect(505, -252, 24, 98, fill="#dbeafe", stroke="#475569", sw=1.1)
+    d.line(505, -218, 529, -218, stroke="#ffffff", sw=2.6)
+    # Matching lower solid panels (z = -138..-56)
+    d.rect(414, -138, 68, 82, fill="none", stroke="#94a3b8", sw=1.2)
+    d.rect(505, -138, 24, 82, fill="none", stroke="#94a3b8", sw=1.1)
     # Crisp white portal columns (east at px_l=340, west at px_r=580!) + full-width level header beam + porch slab
     d.rect(px_l, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_r - 16, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)

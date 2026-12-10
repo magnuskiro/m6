@@ -347,9 +347,9 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # =========================================================================
     # 5. DOORS (OUTWARD YTTERDØR + M8 WC DOOR IN SLUSE + FULL M9 KJELLERDØR W/ MARGINS!)
     # =========================================================================
-    # Standard Norwegian outward-swinging M10 ytterdør: GLASSFELT MOT VEST (X=330..366) + DØR HENGSLER ØST / SLÅR MOT ØST (X=366..466)!
-    pb.window_h(330, 366, wo / 2, wo)                       # Glassfelt (sidefelt 36 cm) mot VEST
-    pb.door(466, wo / 2, 100, "h_left_up", wall_t=wo)       # Ytterdør (100 cm) hengslet på ØSTsiden -> slår utover mot øst!
+    # Unified 1,5-ytterdør (M14×23 = 138 cm: 42 cm openable side leaf WEST 328..370 + 96 cm main leaf EAST 370..466, both outward!)
+    pb.door(328, wo / 2, 42, "h_right_up", wall_t=wo)       # 42 cm åpningsbart sideblad (1,5-dør) mot vest
+    pb.door(466, wo / 2, 96, "h_left_up", wall_t=wo)        # 96 cm hovedblad (1,5-dør) hengslet på østsiden -> slår utover mot øst!
     pb.rect(EX_252 - 7, 27, 14, 104, fill="#ffedd5")        # Open 104 cm access from Felles sluse into Trapp OPP 2.etg
     # WC door (M8 = 80 cm, Y=40..120 -> 19 cm top / 13 cm bottom margin!) opening OUT into Felles sluse
     pb.door(SLUSE_X, 120, 80, "v_up_left", wall_t=14)

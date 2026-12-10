@@ -235,12 +235,12 @@
 <rect x="701.0" y="1335.0" width="14.0" height="40.0" fill="#334155" stroke="none" stroke-width="1"/>
 <rect x="591.0" y="1368.0" width="117.0" height="14.0" fill="#334155" stroke="none" stroke-width="1"/>
 <text x="718.0" y="1392.0" font-size="8.8" font-weight="800" fill="#334155" text-anchor="start">Eksist. murvegg SV (åpent øst for pipe)</text>
-<rect x="900.0" y="560.0" width="36.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="900.0" y1="565.5" x2="936.0" y2="565.5" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="900.0" y1="575.5" x2="936.0" y2="575.5" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="936.0" y="559.0" width="100.0" height="23.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="1036.0" y1="570.5" x2="1036.0" y2="470.5" stroke="#334155" stroke-width="3.5"/>
-<path d="M 1036.0 470.5 A 100 100 0 0 0 936.0 570.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="898.0" y="559.0" width="42.0" height="23.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="898.0" y1="570.5" x2="898.0" y2="528.5" stroke="#334155" stroke-width="3.5"/>
+<path d="M 898.0 528.5 A 42 42 0 0 1 940.0 570.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="940.0" y="559.0" width="96.0" height="23.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="1036.0" y1="570.5" x2="1036.0" y2="474.5" stroke="#334155" stroke-width="3.5"/>
+<path d="M 1036.0 474.5 A 96 96 0 0 0 940.0 570.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
 <rect x="815.0" y="587.0" width="14.0" height="104.0" fill="#ffedd5" stroke="none" stroke-width="1"/>
 <rect x="1032.0" y="600.0" width="16.0" height="80.0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <line x1="1040.0" y1="680.0" x2="960.0" y2="680.0" stroke="#334155" stroke-width="3.5"/>
