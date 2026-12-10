@@ -28,9 +28,8 @@
 <rect x="765.0" y="398.0" width="210.0" height="372.0" fill="#fefce8" stroke="none" stroke-width="1" opacity="0.9"/>
 <rect x="1005.0" y="398.0" width="195.0" height="400.0" fill="#ecfdf5" stroke="none" stroke-width="1" opacity="0.9"/>
 <rect x="1212.0" y="398.0" width="125.0" height="400.0" fill="#fff7ed" stroke="none" stroke-width="1" opacity="0.92"/>
-<rect x="558.0" y="780.0" width="447.0" height="86.0" fill="#fffbeb" stroke="none" stroke-width="1" opacity="0.92"/>
+<rect x="558.0" y="780.0" width="417.0" height="296.0" fill="#e0f2fe" stroke="none" stroke-width="1" opacity="0.72"/>
 <rect x="1005.0" y="808.0" width="125.0" height="252.0" fill="#fffbeb" stroke="none" stroke-width="1" opacity="0.92"/>
-<rect x="680.0" y="866.0" width="295.0" height="210.0" fill="#fef2f2" stroke="none" stroke-width="1" opacity="0.72"/>
 <rect x="1140.0" y="808.0" width="197.0" height="252.0" fill="#f1f5f9" stroke="none" stroke-width="1" opacity="0.95"/>
 <rect x="558.0" y="1130.0" width="407.0" height="342.0" fill="#e0f2fe" stroke="none" stroke-width="1" opacity="0.72"/>
 <rect x="977.0" y="1060.0" width="223.0" height="412.0" fill="#fefce8" stroke="none" stroke-width="1" opacity="0.75"/>
@@ -43,7 +42,6 @@
 <rect x="1130.0" y="808.0" width="10.0" height="252.0" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
 <rect x="1130.0" y="1050.0" width="207.0" height="10.0" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
 <rect x="668.0" y="866.0" width="12.0" height="264.0" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
-<rect x="668.0" y="866.0" width="307.0" height="12.0" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
 <rect x="558.0" y="1110.0" width="447.0" height="22.0" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
 <rect x="965.0" y="1132.0" width="12.0" height="340.0" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
 <rect x="1200.0" y="1207.0" width="12.0" height="265.0" fill="#94a3b8" stroke="#475569" stroke-width="1.2" stroke-dasharray="6,4"/>
@@ -52,8 +50,6 @@
 <rect x="722.0" y="1072.0" width="34.0" height="30.0" fill="#fef3c7" stroke="#78350f" stroke-width="1.6"/>
 <rect x="788.0" y="1072.0" width="34.0" height="30.0" fill="#fef3c7" stroke="#78350f" stroke-width="1.6"/>
 <text x="774.0" y="1091.0" font-size="7.6" font-weight="800" fill="#ffffff" text-anchor="middle">PIPE</text>
-<circle cx="775.0" cy="1010.0" r="26.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
-<text x="775.0" y="1013.0" font-size="6.8" font-weight="700" fill="#334155" text-anchor="middle">Gl. kjele</text>
 <rect x="718.0" y="1140.0" width="72.0" height="92.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.5" rx="3"/>
 <text x="754.0" y="1190.0" font-size="7.6" font-weight="700" fill="#334155" text-anchor="middle">Oljefyr</text>
 <circle cx="856.0" cy="822.0" r="14.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
@@ -92,9 +88,6 @@
 <rect x="1128.0" y="870.0" width="14.0" height="80.0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <line x1="1135.0" y1="870.0" x2="1215.0" y2="870.0" stroke="#334155" stroke-width="3.5"/>
 <path d="M 1215.0 870.0 A 80 80 0 0 1 1135.0 950.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
-<rect x="974.0" y="970.0" width="32.0" height="80.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="990.0" y1="1050.0" x2="910.0" y2="1050.0" stroke="#334155" stroke-width="3.5"/>
-<path d="M 910.0 1050.0 A 80 80 0 0 1 990.0 970.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
 <rect x="983.0" y="1150.0" width="14.0" height="80.0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <line x1="990.0" y1="1150.0" x2="910.0" y2="1150.0" stroke="#334155" stroke-width="3.5"/>
 <path d="M 910.0 1150.0 A 80 80 0 0 0 990.0 1230.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
@@ -113,8 +106,9 @@
 <text x="1274.0" y="585.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Gl. Oljetank</text>
 <text x="1274.0" y="610.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">3000 L</text>
 <text x="1274.0" y="632.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(utgravd 2023!)</text>
-<text x="800.0" y="941.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Fyr-rum</text>
-<text x="800.0" y="965.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">ved og koks</text>
+<text x="820.0" y="935.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Teknisk rom</text>
+<text x="820.0" y="960.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">(gjennomgang i dag)</text>
+<text x="820.0" y="982.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">gl. fyrrom — åpen nord</text>
 <text x="1238.0" y="925.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Rote rom</text>
 <text x="1238.0" y="950.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle"></text>
 <text x="1238.0" y="972.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(Øst-midt)</text>

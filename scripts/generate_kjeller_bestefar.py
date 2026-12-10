@@ -62,9 +62,9 @@ def draw_bestefar_kjeller(pb: PlanBuilder):
     pb.rect(692, 38, 125, 400, fill="#fff7ed", opacity=0.92)        # Gl. Oljetank 3000 L (utgravd/åpnet 2023)
 
     # Middle zone (Y = 410..760)
-    pb.rect(38, 420, 447, 86, fill="#fffbeb", opacity=0.92)         # Ø-V gang med sluk
+    # Center Teknisk rom / Gjennomgang (no north wall — open to E-W passage all the way from west bump-out to X=455!)
+    pb.rect(38, 420, 417, 296, fill="#e0f2fe", opacity=0.72)        # Teknisk rom / Gjennomgang (m/ SLUK)
     pb.rect(485, 448, 125, 252, fill="#fffbeb", opacity=0.92)       # N-S midtgang
-    pb.rect(160, 506, 295, 210, fill="#fef2f2", opacity=0.72)       # Fyr-rum for ved og koks
     pb.rect(620, 448, 197, 252, fill="#f1f5f9", opacity=0.95)       # Rote rom
 
     # South zone (Y = 760..1112)
@@ -95,10 +95,8 @@ def draw_bestefar_kjeller(pb: PlanBuilder):
     pb.rect(610, 690, 207, 10, fill=wc, stroke=ws, sw=1.2)
 
     # --- Boiler room & old stairwell walls ---
-    # 7) Wall between west stair room and Fyr-rum for ved og koks (X=148..160, Y=506..770)
+    # 7) Wall between west stair room and Teknisk rom (X=148..160, Y=506..770) — north wall REMOVED (open walkthrough!)
     pb.rect(148, 506, 12, 264, fill=wc, stroke=ws, sw=1.4)
-    # 8) North wall of Fyr-rum for ved og koks (Y=506..518, X=148..455)
-    pb.rect(148, 506, 307, 12, fill=wc, stroke=ws, sw=1.4)
     # 9) Thick E-W wall at chimney south side (Y=750..772, X=38..485)
     pb.rect(38, 750, 447, 22, fill=wc, stroke=ws, sw=1.6)
 
@@ -118,9 +116,7 @@ def draw_bestefar_kjeller(pb: PlanBuilder):
     pb.rect(268, 712, 34, 30, fill="#fef3c7", stroke="#78350f", sw=1.6)
     pb.text(254, 731, "PIPE", size=7.6, weight="800", fill="#ffffff")
 
-    # Gammel kjele (north of chimney) & Ny fyrkjel (south of chimney)
-    draw_circle(pb, 255, 650, 26, fill="#e2e8f0", stroke="#334155", sw=1.5)
-    pb.text(255, 653, "Gl. kjele", size=6.8, weight="700", fill="#334155")
+    # Ny fyrkjel (south of chimney) — gammel vedkjele nord for pipa fjernet
     pb.rect(198, 780, 72, 92, fill="#e2e8f0", stroke="#334155", sw=1.5, rx=3)
     pb.text(234, 830, "Oljefyr", size=7.6, weight="700", fill="#334155")
 
@@ -150,7 +146,7 @@ def draw_bestefar_kjeller(pb: PlanBuilder):
     pb.door(470, 440, 80, "v_down_right", wall_t=30)            # Ø-V gang -> Midtgang
     pb.door(550, 443, 80, "h_right_up", wall_t=12)              # Midtgang -> Mat bod
     pb.door(615, 510, 80, "v_down_right", wall_t=12)            # Midtgang -> Rote rom
-    pb.door(470, 690, 80, "v_up_left", wall_t=30)               # Midtgang -> Fyr-rum ved/koks
+    # (Østdør i fyrrommet FJERNET — hel bærevegg X=455..485!)
     pb.door(470, 790, 80, "v_down_left", wall_t=12)             # Midt-sør -> Fyr-rum oljefyr
     pb.door(19, 892, 82, "v_up_right", wall_t=38)               # Utv. vesttrapp -> Fyr-rum oljefyr
 
@@ -161,7 +157,7 @@ def draw_bestefar_kjeller(pb: PlanBuilder):
     pb.room_label(350, 220, "Ved og diverse", "", "(N-midt)")
     pb.room_label(582, 235, "Mat bod", "4,00 m", "(NØ-midt)")
     pb.room_label(754, 235, "Gl. Oljetank", "3000 L", "(utgravd 2023!)")
-    pb.room_label(280, 585, "Fyr-rum", "ved og koks", "")
+    pb.room_label(300, 585, "Teknisk rom", "(gjennomgang i dag)", "gl. fyrrom — åpen nord")
     pb.room_label(718, 575, "Rote rom", "", "(Øst-midt)")
     pb.room_label(220, 965, "Fyr-rum", "oljefyr", "(SV)")
     pb.room_label(575, 920, "Kjellerrom", "midt-sør", "")
