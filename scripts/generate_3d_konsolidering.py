@@ -277,11 +277,26 @@ def add_chimney(sc: Scene3D, view: str, layer=10):
     if view in ("no", "so"):
         # East face (peeking above main ridge from east views!)
         sc.add_poly([(x2, y1, z2), (x2, y2, z2), (x2, y2, zt), (x2, y1, zt)], "#1e293b", stroke="#0f172a", sw=1.5, layer=layer)
-    # Matching black powder-coated chimney cap (svart toppbeslag + lav pipehatt)
+    # Matching black powder-coated top flashing plate (svart toppbeslag)
     sc.add_poly([(x1 - 5, y1 - 5, zt), (x2 + 5, y1 - 5, zt), (x2 + 5, y2 + 5, zt), (x1 - 5, y2 + 5, zt)],
                 "#0f172a", stroke="#475569", sw=1.3, layer=layer, depth_bias=-6.0)
-    sc.add_poly([(x1 - 7, y1 - 7, zt + 16), (x2 + 7, y1 - 7, zt + 16), (x2 + 7, y2 + 7, zt + 16), (x1 - 7, y2 + 7, zt + 16)],
-                "#0f172a", stroke="#334155", sw=1.2, layer=layer, depth_bias=-9.0)
+    # TWO FLUES (2 løp side om side øst-vest: X=148..176 & X=189..217, Y=405..432, Z=905..921) under raised black rain cap!
+    for fx1, fx2 in ((148.0, 176.0), (189.0, 217.0)):
+        fy1, fy2, zf = 405.0, 432.0, zt + 16.0
+        if view in ("sv", "so"):
+            sc.add_poly([(fx1, fy1, zt), (fx2, fy1, zt), (fx2, fy1, zf), (fx1, fy1, zf)], "#334155", stroke="#020617", sw=1.1, layer=layer, depth_bias=-7.5)
+        if view in ("nv", "no", "n"):
+            sc.add_poly([(fx1, fy2, zt), (fx2, fy2, zt), (fx2, fy2, zf), (fx1, fy2, zf)], "#334155", stroke="#020617", sw=1.1, layer=layer, depth_bias=-7.5)
+        if view in ("sv", "nv"):
+            sc.add_poly([(fx1, fy1, zt), (fx1, fy2, zt), (fx1, fy2, zf), (fx1, fy1, zf)], "#475569", stroke="#020617", sw=1.1, layer=layer, depth_bias=-7.5)
+        if view in ("no", "so"):
+            sc.add_poly([(fx2, fy1, zt), (fx2, fy2, zt), (fx2, fy2, zf), (fx2, fy1, zf)], "#334155", stroke="#020617", sw=1.1, layer=layer, depth_bias=-7.5)
+    # 4 slim corner brackets supporting the raised black sheet-metal rain cap (hevet svart pipehatt, Z=926)
+    z_cap = zt + 21.0
+    for cx, cy in ((x1, y1), (x2, y1), (x2, y2), (x1, y2)):
+        sc.add_line((cx, cy, zt), (cx, cy, z_cap), stroke="#0f172a", sw=1.8, layer=layer, depth_bias=-8.5)
+    sc.add_poly([(x1 - 8, y1 - 8, z_cap), (x2 + 8, y1 - 8, z_cap), (x2 + 8, y2 + 8, z_cap), (x1 - 8, y2 + 8, z_cap)],
+                "#0f172a", stroke="#475569", sw=1.4, layer=layer, depth_bias=-10.0)
 
 
 def add_main_house_shell(sc: Scene3D, view: str):

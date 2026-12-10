@@ -376,14 +376,22 @@
 <line x1="633.0" y1="230.8" x2="639.9" y2="361.0" stroke="#64748b" stroke-width="1.8"/>
 <line x1="377.6" y1="244.7" x2="633.0" y2="230.8" stroke="#475569" stroke-width="2.0"/>
 <polygon points="377.6,244.7 633.0,230.8 639.9,361.0 506.0,376.9" fill="#1a2434" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="round"/>
+<line x1="685.2" y1="152.8" x2="685.2" y2="140.7" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="708.5" y1="153.1" x2="708.6" y2="140.9" stroke="#0f172a" stroke-width="1.8"/>
 <line x1="672.0" y1="275.3" x2="708.5" y2="237.8" stroke="#020617" stroke-width="3.0"/>
+<polygon points="686.9,153.3 697.6,153.1 697.6,143.8 686.9,143.9" fill="#2a3647" stroke="#020617" stroke-width="1.1" stroke-linejoin="round"/>
 <polygon points="672.0,275.3 708.5,237.8 708.5,153.1 671.8,153.7" fill="#192231" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="686.9,153.3 675.4,153.1 675.4,143.8 686.9,143.9" fill="#404d5f" stroke="#020617" stroke-width="1.1" stroke-linejoin="round"/>
 <polygon points="672.0,153.7 712.6,153.1 685.1,152.7 644.3,153.4" fill="#0c1323" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
 <line x1="690.4" y1="256.4" x2="690.3" y2="153.4" stroke="#475569" stroke-width="1.0"/>
 <line x1="672.0" y1="275.3" x2="648.9" y2="273.9" stroke="#020617" stroke-width="3.0"/>
-<polygon points="672.0,144.3 714.2,143.8 685.0,143.5 642.7,144.0" fill="#0c1323" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="672.0,141.3 715.0,140.9 684.9,140.7 641.8,141.1" fill="#0c1323" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
 <polygon points="672.0,275.3 648.9,273.9 648.4,153.4 671.8,153.7" fill="#232f42" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
 <line x1="660.4" y1="274.6" x2="660.0" y2="153.5" stroke="#475569" stroke-width="1.0"/>
+<line x1="648.4" y1="153.4" x2="648.4" y2="141.1" stroke="#0f172a" stroke-width="1.8"/>
+<polygon points="670.9,153.5 681.8,153.3 681.8,144.0 670.9,144.1" fill="#2a3647" stroke="#020617" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="670.9,153.5 659.4,153.4 659.4,144.0 670.9,144.1" fill="#404d5f" stroke="#020617" stroke-width="1.1" stroke-linejoin="round"/>
+<line x1="671.8" y1="153.7" x2="671.8" y2="141.3" stroke="#0f172a" stroke-width="1.8"/>
 <rect x="0" y="0" width="1400" height="52" fill="#0f172a" opacity="0.90"/>
 <rect x="0" y="48" width="1400" height="4" fill="#059669"/>
 <text x="26" y="34" font-size="20" font-weight="800" fill="#ffffff">M6 KONSOLIDERING (3D) — SØRVEST (SV) — 2-etg vest-fløy (ALT B: 3×100 over 80+160+80) + 9,0 m² Syd-veranda</text>

@@ -78,7 +78,7 @@ Kun **3 vindusmål** (**27 vinduer totalt**) + **4 helt like doble verandadører
 
 - **Naturtomt — INGEN andre hus i bakgrunnen:** Omgivelsene skal vise ren norsk kystnatur/naturtomt (furu, bjørk, skogkant, svaberg/vegetasjon rundt gressplen og grusinnkjørsel) — aldri nabohus i bakgrunnen.
 - **Vindussprosser — kun ett rent kors (korspost):** Alle 2-fags vinduer (`120×140`, `120×110`) skal ha **kun ett rent kors** (1 vertikal midtpost + 1 horisontal øvre tverrpost = 4 ruter totalt, ingen ekstra småruter/gitter). Smale 1-fags halvvinduer (`60×140`, `80×140`) har kun 1 horisontal øvre sprosse (2 ruter totalt).
-- **Pipe — svart heldekkende beslag + svart pipehatt:** Eksisterende skorstein over tak skal kles med **matt svart heldekkende blikkenslagerbeslag (stående fals) og svart pipehatt**, likt eksisterende beslag (vurderes gjenbrukt og pulverlakkert for 50 års levetid; nytt svart pulverlakkert beslag der nødvendig). ALDRI rød murstein eller hvitpusset pipe i renders!
+- **Pipe — 2-løps skorstein med svart heldekkende beslag + hevet svart pipehatt:** Eksisterende **2-løps skorstein (`95 × 55 cm`, to synlige røykløp side om side øst–vest)** over tak skal kles med **matt svart heldekkende blikkenslagerbeslag (stående fals) og hevet svart pipehatt på 4 hjørnestøtter**, likt eksisterende beslag (sideplater/hatt vurderes gjenbrukt og pulverlakkert for 50 års levetid; nytt svart pulverlakkert fotbeslag ved takomlegging). ALDRI rød murstein eller hvitpusset pipe i renders — og begge løpene skal være synlige under pipehatten!
 
 ---
 
