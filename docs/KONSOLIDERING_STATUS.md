@@ -68,6 +68,7 @@ Kun **3 vindusmål** (**27 vinduer totalt**) + **4 helt like doble verandadører
 |---|---|---|
 | Plan 1. + 2. etg | `scripts/generate_konsolidering.py` | `assets/images/drawings/plan_konsolidering.png`, `plan_konsolidering_1etg.png`, `plan_konsolidering_2etg.png` |
 | Plan Kjeller + Loft | `scripts/generate_kjeller_og_loft.py` | `assets/images/drawings/plan_konsolidering_kjeller_og_loft.png`, `plan_konsolidering_kjeller.png`, `plan_konsolidering_loft.png` |
+| Tekniske føringer (4 etg) | `scripts/generate_tekniske_foringer.py` | `assets/images/drawings/plan_teknisk_alle4.svg`, `plan_teknisk_{kjeller,1etg,2etg,loft}.svg` |
 | 4 Fasader | `scripts/generate_fasader_konsolidering.py` | `assets/images/drawings/fasader_konsolidering_alle4.png` |
 | 4 3D-hjørner | `scripts/generate_3d_konsolidering.py` | `assets/images/drawings/perspektiv_3d_konsolidering_alle4.png` (+ `_sv`, `_nv`, `_no`, `_so`) |
 | Fotorealistiske 4-hjørners renders | `image-generator` | `assets/images/drawings/render_konsolidering_alle4.jpg` (+ `_nordvest.jpg`, `_nordost.jpg`, `_sorvest.jpg`, `_sorost.jpg`) |
