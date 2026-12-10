@@ -12,8 +12,9 @@ import subprocess
 import sys
 
 sys.path.insert(0, "/home/kiro/repos/m6/scripts")
-from generate_vest_alternativer import esc
+from generate_vest_alternativer import PlanBuilder, esc
 from generate_3d_perspektiv_eksakt import Camera3D, Scene3D
+import generate_konsolidering as gk
 import generate_3d_konsolidering as g3
 
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
@@ -105,8 +106,116 @@ def build_view_with_nw_balcony(view: str, W=1400, H=900):
     return sc.render(), cfg["title"]
 
 
+def build_plan_2etg_with_nw_balcony():
+    W, H = 1920, 2320
+    pb = PlanBuilder(ox=530, oy=555)
+    gk.draw_konsolidering_floor2(pb)
+
+    wy1, wy2, wd, wo = gk.WEST_Y1, gk.WEST_Y2, gk.WEST_D, gk.WALL_OUT  # 345, 822, 300, 21
+    wmid = (wy1 + wy2) / 2.0
+
+    # 1) Enclosed 2F Hagestue / Vest-fløy (ALT B: 3×100 vest + 1×120 sør + 120×228 balkongdør nord!)
+    outer_v = [(-wd, wy1), (0, wy1), (0, wy2), (-wd, wy2)]
+    inner_v = [(-wd + wo, wy1 + wo), (0, wy1 + wo), (0, wy2 - wo), (-wd + wo, wy2 - wo)]
+    pb.poly(outer_v, fill="#334155", stroke="#0f172a", sw=2.8)
+    pb.poly(inner_v, fill="#fffbeb", stroke="#334155", sw=1.8)
+
+    # Cozy sunroom furniture inside 12,1 m² hagestue (kept clear of north balcony door at X=-210..-90!)
+    pb.rect(-wd + 44, wy2 - 104, 180, 66, fill="#ffffff", stroke="#475569", sw=1.5, rx=6)
+    pb.rect(-wd + 44, wy2 - 56, 180, 18, fill="#e2e8f0", stroke="#64748b", sw=1.2, rx=3)
+    pb.rect(-wd + 76, wmid - 16, 110, 48, fill="#ffffff", stroke="#475569", sw=1.4, rx=4)
+    pb.rect(-wd + 44, wy1 + 42, 62, 62, fill="#ffffff", stroke="#475569", sw=1.4, rx=8)
+
+    # West ALT B windows (3 × 100×140) + South centered 120×140
+    for y1, y2 in [(407.5, 507.5), (533.5, 633.5), (659.5, 759.5)]:
+        pb.window_v(-wd + wo / 2, y1, y2, wo)
+    pb.window_h(-210, -90, wy2 - wo / 2, wo)
+
+    # 2) FLOATING CANTILEVERED GLASS BALCONY (3,00 × 1,35 m = 3,9 m², 0 columns, 50 cm 45° chamfer!)
+    #    Y_plan = 210 .. 345 (135 cm north), 45° chamfer (-50, 210) -> (0, 260) = 14 cm clear south of Trapp window (126..246)!
+    by_n = wy1 - 135.0  # 210.0
+    yc = by_n + 50.0    # 260.0 (14 cm south of Trapp west window Y=126..246!)
+    xc = -50.0
+    balc_pts = [(-wd, wy1), (0, wy1), (0, yc), (xc, by_n), (-wd, by_n)]
+    pb.poly(balc_pts, fill="#fef3c7", stroke="#334155", sw=2.2, opacity=0.88)
+    # Subtle wood deck plank lines
+    for py_b in range(int(by_n) + 18, int(wy1), 18):
+        x_right = 0 if py_b >= yc else (xc + (py_b - by_n))
+        pb.line(-wd + 3, py_b, x_right - 3, py_b, stroke="#d97706", sw=0.8, opacity=0.45)
+    # Frameless clear glass railing contour (thick cyan glass line along West -> North -> 45° Chamfer!)
+    pb.line(-wd + 3, wy1, -wd + 3, by_n + 3, stroke="#0284c7", sw=3.6)
+    pb.line(-wd + 3, by_n + 3, xc, by_n + 3, stroke="#0284c7", sw=3.6)
+    pb.line(xc, by_n + 3, -2, yc, stroke="#0284c7", sw=3.6)
+
+    # 3) Double 120×228 outward-swinging balcony door (X = -210..-90, Y = 345)
+    pb.double_terrace_door_h(-150, wy1 + wo / 2, 120, wall_t=wo, swing_down=False)
+
+    # 4) TWO COZY LOUNGE/CAFÉ CHAIRS (60×60 cm) + SMALL ROUND CAFÉ TABLE (Ø 52 cm) on the 3,00×1,35 m deck!
+    # Left chair (west, angled slightly toward evening sun/table): X = -282..-222, Y = 228..288
+    pb.rect(-282, 228, 60, 60, fill="#ffffff", stroke="#334155", sw=1.7, rx=8)
+    pb.rect(-280, 230, 16, 56, fill="#e2e8f0", stroke="#64748b", sw=1.2, rx=4)
+    pb.text(-248, 261, "Stol", size=8.0, weight="800", fill="#334155")
+    # Small round café table between chairs: center (-186, 256), r = 26 cm (Ø 52 cm)
+    tx_c, ty_c = pb.p(-186, 256)
+    pb.els.append(f'<circle cx="{tx_c:.1f}" cy="{ty_c:.1f}" r="26" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>')
+    pb.text(-186, 259, "Bord", size=7.4, weight="700", fill="#475569")
+    # Right chair (east, clear of 45° chamfer & balcony door): X = -148..-88, Y = 228..288
+    pb.rect(-148, 228, 60, 60, fill="#ffffff", stroke="#334155", sw=1.7, rx=8)
+    pb.rect(-106, 230, 16, 56, fill="#e2e8f0", stroke="#64748b", sw=1.2, rx=4)
+    pb.text(-122, 261, "Stol", size=8.0, weight="800", fill="#334155")
+
+    # Exact dimensions & callouts on the balcony
+    pb.dim_h(-wd, xc, by_n - 26, "2,50 m (full 1,35 m dybde)", color="#0369a1", bold=True)
+    pb.dim_v(-wd - 36, by_n, wy1, "1,35 m", color="#0369a1", bold=True)
+    pb.text(-150, by_n - 54, "FRITTHENGENDE GLASSBALKONG — 3,9 m² (3,00 × 1,35 m • 0 stolper!)", size=10.5, weight="800", fill="#0369a1")
+    pb.text(-28, 252, "14 cm klar", size=7.6, weight="800", fill="#059669", anchor="end")
+    pb.text(-28, 264, "av vindu (45°)", size=7.4, weight="700", fill="#059669", anchor="end")
+    pb.text(-150, wy1 + 36, "Balkongdør 120×228", size=8.4, weight="800", fill="#0369a1")
+
+    pb.text(-wd - 20, wmid, "ALT B: 3 × 100×140", size=9.2, weight="800", fill="#059669", rotate=-90)
+    pb.text(-wd / 2, wy2 + 20, "1 × 120×140 (likt 1. etg)", size=8.8, weight="800", fill="#0369a1")
+    pb.rect(-wd + 34, wmid + 34, wd - 68, 58, fill="#ffffff", stroke="#059669", sw=1.8, rx=8, opacity=0.95)
+    pb.text(-wd / 2, wmid + 58, "HAGESTUE / VEST-FLØY (12,1 m²)", size=10.6, weight="800", fill="#047857")
+    pb.text(-wd / 2, wmid + 76, "ALT B: 3×100 vest • 1×120 sør • 120 dør nord", size=8.2, weight="700", fill="#334155")
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">',
+        f'<rect width="{W}" height="{H}" fill="#faf9f6"/>',
+        '<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">'
+        '<path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e2e8f0" stroke-width="0.9"/>'
+        '</pattern></defs>',
+        f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
+        f'<rect x="0" y="0" width="{W}" height="136" fill="#0f172a"/>',
+        f'<rect x="0" y="130" width="{W}" height="6" fill="#0284c7"/>',
+        f'<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">{esc("2. ETASJE (ALT B) — MED FRITTHENGENDE GLASSBALKONG (3,9 m²) MOT NORD")}</text>',
+        f'<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">{esc("3,00 × 1,35 m utkraget balkong (0 stolper) • 2 stoler (60×60) + kafébord • 45° avfasing 14 cm klar av trappevindu • 120×228 balkongdør")}</text>',
+        f'<g transform="translate({W - 115}, 68)">'
+        '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
+        '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
+        '<text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
+    ]
+    svg.extend(pb.els)
+    svg.append(f'<rect x="58" y="{H - 108}" width="{W - 116}" height="78" fill="#ffffff" stroke="#bae6fd" stroke-width="2" rx="10"/>')
+    svg.append(f'<text x="90" y="{H - 74}" font-size="15.5" font-weight="800" fill="#0369a1">{esc("• 3,00 × 1,35 m (3,9 m²) fritthengende glassbalkong: god plass til 2 komfortable stoler (60×60) + Ø 52 cm kafébord i kveldssola mot vest/nordvest!")}</text>')
+    svg.append(f'<text x="90" y="{H - 44}" font-size="15" font-weight="600" fill="#1e293b">{esc("• 50 cm 45°-avfasing gjør at rammeløst glassrekkverk treffer fast hvit vegg 14 cm sør for trappevinduet (Y=1,26–2,46) • 120×228 balkongdør fra Hagestue!")}</text>')
+    svg.append("</svg>")
+
+    out_svg = os.path.join(OUT_DIR, "alt_nv_liten_balkong_2etg_plan.svg")
+    out_png = os.path.join(OUT_DIR, "alt_nv_liten_balkong_2etg_plan.png")
+    with open(out_svg, "w", encoding="utf-8") as f:
+        f.write("\n".join(svg))
+    print(f"Wrote {out_svg}")
+    subprocess.run(
+        ["/usr/bin/inkscape", "--export-type=png", "--export-width=2400", f"--export-filename={out_png}", out_svg],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    print(f"Exported {out_png}")
+
+
 def main():
     W, H = 1400, 900
+    build_plan_2etg_with_nw_balcony()
     els_nv, title_nv = build_view_with_nw_balcony("nv", W, H)
     els_n, title_n = build_view_with_nw_balcony("n", W, H)
 
