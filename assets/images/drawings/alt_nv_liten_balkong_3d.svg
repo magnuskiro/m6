@@ -2,8 +2,8 @@
 <rect width="2880" height="1060" fill="#faf9f6"/>
 <rect x="0" y="0" width="2880" height="106" fill="#0f172a"/>
 <rect x="0" y="100" width="2880" height="6" fill="#0284c7"/>
-<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">ALTERNATIV — RETT FRITTHENGENDE GLASSBALKONG (3,00 × 1,35 m = 4,05 m²) • 0 STOLPER</text>
-<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">Utkraget 1,35 m uten stolpe • Fastkarm sikkerhetsglass på begge trappevinduer vest -&gt; helt rett balkongkant &amp; gulvmontert glassrekkverk!</text>
+<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">ALTERNATIV — FRITTHENGENDE GLASSBALKONG (3,00 × 1,59 m = 4,77 m²) • LINJERT MED MIDTSPROSSE</text>
+<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">Rekkverket går nøyaktig ut til midtsprossen på trappevinduet (Y=1,86 m) • 0 stolper • Fastkarm sikkerhetsglass på begge trappevinduer vest!</text>
 <defs><clipPath id="clip_nwb_0"><rect x="0" y="0" width="1400" height="900" rx="10"/></clipPath></defs>
 <g transform="translate(28, 128)"><g clip-path="url(#clip_nwb_0)">
 <rect width="1400" height="900" fill="#e0f2fe"/>
@@ -234,16 +234,16 @@
 <line x1="808.5" y1="510.2" x2="809.7" y2="373.7" stroke="#ffffff" stroke-width="2.4"/>
 <line x1="836.2" y1="407.4" x2="783.4" y2="400.5" stroke="#ffffff" stroke-width="2.4"/>
 <polygon points="835.4,407.2 784.4,400.6 784.6,372.0 835.7,377.9" fill="#bae6fd" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
-<polygon points="876.9,534.2 746.1,510.2 688.7,520.1 819.4,545.4" fill="#7d8a9c" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="877.1,523.2 746.1,499.8 688.7,509.5 819.5,534.2" fill="#bf9d76" stroke="#78350f" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="819.4,545.4 688.7,520.1 688.7,509.5 819.5,534.2" fill="#d6d6d6" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="876.9,534.2 819.4,545.4 819.5,534.2 877.1,523.2" fill="#d8dbdf" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="875.3,522.0 819.5,532.6 820.1,471.0 876.2,462.0" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.0" stroke-linejoin="round" opacity="0.34"/>
-<polygon points="819.5,532.6 690.8,508.4 690.7,450.4 820.1,471.0" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.0" stroke-linejoin="round" opacity="0.34"/>
-<line x1="876.2" y1="462.0" x2="820.1" y2="471.0" stroke="#334155" stroke-width="2.2"/>
-<line x1="753.0" y1="520.1" x2="753.2" y2="460.3" stroke="#475569" stroke-width="1.1" opacity="0.7"/>
-<line x1="820.1" y1="471.0" x2="690.7" y2="450.4" stroke="#334155" stroke-width="2.2"/>
-<line x1="819.5" y1="532.6" x2="820.1" y2="471.0" stroke="#475569" stroke-width="1.1" opacity="0.7"/>
+<polygon points="876.9,534.2 746.1,510.2 678.2,521.9 808.9,547.5" fill="#7d8a9c" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="877.1,523.2 746.1,499.8 678.2,511.3 809.0,536.2" fill="#bf9d76" stroke="#78350f" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="808.9,547.5 678.2,521.9 678.2,511.3 809.0,536.2" fill="#d6d6d6" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="876.9,534.2 808.9,547.5 809.0,536.2 877.1,523.2" fill="#d8dbdf" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="875.3,522.0 808.9,534.6 809.5,472.7 876.2,462.0" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.0" stroke-linejoin="round" opacity="0.34"/>
+<polygon points="808.9,534.6 680.3,510.2 680.2,451.9 809.5,472.7" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.0" stroke-linejoin="round" opacity="0.34"/>
+<line x1="876.2" y1="462.0" x2="809.5" y2="472.7" stroke="#334155" stroke-width="2.2"/>
+<line x1="742.4" y1="522.0" x2="742.6" y2="461.9" stroke="#475569" stroke-width="1.1" opacity="0.7"/>
+<line x1="809.5" y1="472.7" x2="680.2" y2="451.9" stroke="#334155" stroke-width="2.2"/>
+<line x1="808.9" y1="534.6" x2="809.5" y2="472.7" stroke="#475569" stroke-width="1.1" opacity="0.7"/>
 <polygon points="900.8,155.7 395.5,164.1 587.8,375.8 1089.2,322.8" fill="#1c2637" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round"/>
 <polygon points="383.4,377.0 267.1,388.4 175.9,484.0 288.5,469.5" fill="#141b28" stroke="#0f172a" stroke-width="1.7" stroke-linejoin="round"/>
 <polygon points="681.8,306.6 623.7,311.3 516.7,199.0 574.7,197.1" fill="#0f172a" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
@@ -324,7 +324,7 @@
 <line x1="1006.0" y1="243.0" x2="747.9" y2="229.7" stroke="#475569" stroke-width="2.0"/>
 <polygon points="1006.0,243.0 747.9,229.7 746.4,359.0 882.3,374.3" fill="#1b2535" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="round"/>
 <rect x="0" y="0" width="1400" height="46" fill="#0f172a" opacity="0.88"/>
-<text x="20" y="30" font-size="17.5" font-weight="800" fill="#ffffff">NORDVEST (NV) — Rett fritthengende glassbalkong (3,00 × 1,35 m = 4,05 m²) • 0 stolper • Fastkarm trappevinduer</text>
+<text x="20" y="30" font-size="17.5" font-weight="800" fill="#ffffff">NORDVEST (NV) — Fritthengende glassbalkong (3,00 × 1,59 m = 4,77 m²) i flukt med midtsprossen på trappevinduet!</text>
 </g><rect width="1400" height="900" fill="none" stroke="#94a3b8" stroke-width="2" rx="10"/></g>
 <defs><clipPath id="clip_nwb_1"><rect x="0" y="0" width="1400" height="900" rx="10"/></clipPath></defs>
 <g transform="translate(1452, 128)"><g clip-path="url(#clip_nwb_1)">
@@ -425,18 +425,18 @@
 <polygon points="1070.6,544.3 993.3,544.2 992.0,397.7 1069.0,397.8" fill="#475569" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
 <line x1="1032.0" y1="544.2" x2="1030.6" y2="397.7" stroke="#ffffff" stroke-width="2.4"/>
 <polygon points="1069.3,543.0 994.6,542.9 994.3,510.7 1069.0,510.7" fill="#f8fafc" stroke="#64748b" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="1128.3,557.2 935.2,557.1 946.6,554.4 1147.9,554.5" fill="#646e7d" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="1128.2,545.6 935.1,545.5 946.6,542.2 1147.7,542.4" fill="#a68966" stroke="#78350f" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="1128.3,557.2 935.2,557.1 948.8,553.8 1151.5,554.0" fill="#646e7d" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="1128.2,545.6 935.1,545.5 948.7,541.6 1151.3,541.8" fill="#a68966" stroke="#78350f" stroke-width="1.0" stroke-linejoin="round"/>
 <polygon points="657.6,273.2 654.9,121.6 1014.8,351.3 908.4,433.7" fill="#141b28" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round"/>
 <polygon points="657.6,273.2 654.9,121.6 292.4,349.7 405.4,432.9" fill="#141b28" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round"/>
-<polygon points="1128.3,557.2 1147.9,554.5 1147.7,542.4 1128.2,545.6" fill="#a3a6a9" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="1147.9,554.5 946.6,554.4 946.6,542.2 1147.7,542.4" fill="#e2e2e2" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="1127.2,544.3 1146.0,541.1 1145.2,475.4 1126.4,481.2" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.0" stroke-linejoin="round" opacity="0.34"/>
-<polygon points="1146.0,541.1 948.4,541.0 947.9,475.2 1145.2,475.4" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.0" stroke-linejoin="round" opacity="0.34"/>
-<line x1="1126.4" y1="481.2" x2="1145.2" y2="475.4" stroke="#334155" stroke-width="2.2"/>
-<line x1="1145.2" y1="475.4" x2="947.9" y2="475.2" stroke="#334155" stroke-width="2.2"/>
-<line x1="1146.0" y1="541.1" x2="1145.2" y2="475.4" stroke="#475569" stroke-width="1.1" opacity="0.7"/>
-<line x1="1047.0" y1="541.0" x2="1046.3" y2="475.3" stroke="#475569" stroke-width="1.1" opacity="0.7"/>
+<polygon points="1128.3,557.2 1151.5,554.0 1151.3,541.8 1128.2,545.6" fill="#a3a6a9" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="1151.5,554.0 948.8,553.8 948.7,541.6 1151.3,541.8" fill="#e2e2e2" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="1127.2,544.3 1149.7,540.5 1148.8,474.3 1126.4,481.2" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.0" stroke-linejoin="round" opacity="0.34"/>
+<polygon points="1149.7,540.5 950.5,540.3 950.0,474.1 1148.8,474.3" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.0" stroke-linejoin="round" opacity="0.34"/>
+<line x1="1126.4" y1="481.2" x2="1148.8" y2="474.3" stroke="#334155" stroke-width="2.2"/>
+<line x1="1148.8" y1="474.3" x2="950.0" y2="474.1" stroke="#334155" stroke-width="2.2"/>
+<line x1="1149.7" y1="540.5" x2="1148.8" y2="474.3" stroke="#475569" stroke-width="1.1" opacity="0.7"/>
+<line x1="1049.8" y1="540.4" x2="1049.2" y2="474.2" stroke="#475569" stroke-width="1.1" opacity="0.7"/>
 <line x1="964.8" y1="336.2" x2="343.3" y2="334.8" stroke="#cbd5e1" stroke-width="0.65" opacity="0.65"/>
 <line x1="965.0" y1="356.2" x2="343.1" y2="354.9" stroke="#cbd5e1" stroke-width="0.65" opacity="0.65"/>
 <line x1="965.2" y1="376.1" x2="342.8" y2="374.9" stroke="#cbd5e1" stroke-width="0.65" opacity="0.65"/>
@@ -578,6 +578,6 @@
 <line x1="796.4" y1="539.0" x2="548.0" y2="379.5" stroke="#0f172a" stroke-width="4.2"/>
 <line x1="297.1" y1="538.6" x2="548.0" y2="379.5" stroke="#0f172a" stroke-width="4.2"/>
 <rect x="0" y="0" width="1400" height="46" fill="#0f172a" opacity="0.88"/>
-<text x="20" y="30" font-size="17.5" font-weight="800" fill="#ffffff">ADKOMST NORD (N) — Rett 3,00 × 1,35 m fritthengende glassbalkong (0 stolper • fastkarm i trapp)</text>
+<text x="20" y="30" font-size="17.5" font-weight="800" fill="#ffffff">ADKOMST NORD (N) — 3,00 × 1,59 m fritthengende glassbalkong (0 stolper • linjert med midtsprosse)</text>
 </g><rect width="1400" height="900" fill="none" stroke="#94a3b8" stroke-width="2" rx="10"/></g>
 </svg>
