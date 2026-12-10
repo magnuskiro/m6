@@ -194,6 +194,11 @@
 <text x="1160.0" y="1490.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.06 Kjellerrom SØ</text>
 <text x="1160.0" y="1515.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~14,2 m²</text>
 <text x="1160.0" y="1537.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(359 × 395 cm)</text>
+<rect x="983.0" y="601.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="983.0" y="1008.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="940.0" y="1008.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="940.0" y="1298.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="745.0" y="1298.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
 <line x1="528.0" y1="280.0" x2="1378.0" y2="280.0" stroke="#334155" stroke-width="2"/>
 <line x1="528.0" y1="266.0" x2="528.0" y2="294.0" stroke="#334155" stroke-width="2"/>
 <line x1="1378.0" y1="266.0" x2="1378.0" y2="294.0" stroke="#334155" stroke-width="2"/>

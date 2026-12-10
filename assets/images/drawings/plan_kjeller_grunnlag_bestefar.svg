@@ -123,6 +123,11 @@
 <rect x="296.0" y="987.0" width="38.0" height="98.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="310.0" y1="987.0" x2="310.0" y2="1085.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="320.0" y1="987.0" x2="320.0" y2="1085.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="983.0" y="381.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="983.0" y="788.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="940.0" y="788.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="940.0" y="1078.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="745.0" y="1078.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
 <text x="658.0" y="630.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Ved og koks bod</text>
 <text x="658.0" y="655.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">9,1 m² (U.03)</text>
 <text x="658.0" y="677.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(185 × 492 cm)</text>
@@ -199,5 +204,5 @@
 <text x="1527.0" y="943.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1527.0 943.0)">11,50 m ytre mål øst</text>
 <rect x="58" y="1878" width="1764" height="74" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
 <text x="90" y="1912" font-size="15.5" font-weight="700" fill="#1e293b">• 100 % eksakte oppmålte vegger (10e) + eksakt vinkeltrapp i vest-utstikk U.01 (7,1 m²) + pipe + begge sluk + alle eksisterende vinduer/dører</text>
-<text x="90" y="1940" font-size="15" font-weight="600" fill="#475569">• Stiplet vegg i NØ (gl. oljetankrom) og SØ (gl. blindrom) = gravd ut og åpnet mot resten av kjelleren i 2023 • Klar for nye endringer!</text>
+<text x="90" y="1940" font-size="15" font-weight="600" fill="#475569">• Stiplet vegg i NØ/SØ = åpnet 2023 • Røde firkanter = eksakte bærepunkter fra 1./2. etg (470,28 • 470,435 • 427,435 • 427,725 • 232,725)</text>
 </svg>

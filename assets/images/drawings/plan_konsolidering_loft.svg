@@ -111,6 +111,11 @@
 <line x1="883.0" y1="1426.0" x2="1043.0" y2="1426.0" stroke="#cbd5e1" stroke-width="1.5"/>
 <rect x="898.0" y="1570.0" width="130.0" height="48.0" fill="#ffffff" stroke="#64748b" stroke-width="1.5" rx="3"/>
 <text x="963.0" y="1598.0" font-size="8.6" font-weight="700" fill="#475569" text-anchor="middle">Skrivepult</text>
+<rect x="993.0" y="501.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="993.0" y="908.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="950.0" y="908.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="950.0" y="1198.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+<rect x="755.0" y="1198.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
 <text x="975.0" y="762.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Trappehall / Kontor</text>
 <text x="975.0" y="787.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~10 m² BRA</text>
 <text x="975.0" y="809.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(åpen ankomst • nordgavl + Velux Ø1)</text>

@@ -251,6 +251,10 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.room_label(238, 945, "U.08 Vask / Rom SV", "~13,1 m²", "(382 × 343 cm)")
     pb.room_label(640, 920, "U.06 Kjellerrom SØ", "~14,2 m²", "(359 × 395 cm)")
 
+    # Exact 5 red load-bearing reference points from 1. & 2. etg
+    for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:
+        pb.rect(rx_c - 7, ry_c - 7, 14, 14, fill="#dc2626", stroke="#7f1d1d", sw=1.4)
+
     # Exact A-10PS dimensions (minus 2,31 m south extension!)
     pb.dim_h(FX0, FX1, -300, "8,50 m hovedgrunnmur (A-10PS • 8,66 m 1.etg • 0 m syd-tilbygg)", bold=True)
     pb.dim_h(-223, FX0, -300, "2,31 m vest", color="#475569", bold=True)
@@ -417,6 +421,10 @@ def draw_konsolidering_loft(pb: PlanBuilder):
     pb.double_bed(353, 888, w=160, h=190, head="top")
     pb.rect(368, 1090, 130, 48, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
     pb.text(433, 1118, "Skrivepult", size=8.6, weight="700", fill="#475569")
+
+    # Exact 5 red load-bearing reference points from 1. & 2. etg (vertical structural alignment reference on Loft!)
+    for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:
+        pb.rect(rx_c - 7, ry_c - 7, 14, 14, fill="#dc2626", stroke="#7f1d1d", sw=1.4)
 
     # =========================================================================
     # 8. ROOM LABELS & DIMENSIONS

@@ -169,6 +169,12 @@ def draw_bestefar_kjeller(pb: PlanBuilder):
     pb.window_v(-205, 627, 725, 38)                            # U.01 vest
 
     # =========================================================================
+    # 5b. EXACT 5 RED LOAD-BEARING REFERENCE POINTS FROM 1. & 2. ETG!
+    # =========================================================================
+    for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:
+        pb.rect(rx_c - 7, ry_c - 7, 14, 14, fill="#dc2626", stroke="#7f1d1d", sw=1.4)
+
+    # =========================================================================
     # 6. ROOM LABELS & EXACT MEASURED DIMENSIONS (10e + BESTEFAR)
     # =========================================================================
     pb.room_label(138, 280, "Ved og koks bod", "9,1 m² (U.03)", "(185 × 492 cm)")
@@ -223,7 +229,7 @@ def main():
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 102}" width="{W - 116}" height="74" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     svg.append(f'<text x="90" y="{H - 68}" font-size="15.5" font-weight="700" fill="#1e293b">{esc("• 100 % eksakte oppmålte vegger (10e) + eksakt vinkeltrapp i vest-utstikk U.01 (7,1 m²) + pipe + begge sluk + alle eksisterende vinduer/dører")}</text>')
-    svg.append(f'<text x="90" y="{H - 40}" font-size="15" font-weight="600" fill="#475569">{esc("• Stiplet vegg i NØ (gl. oljetankrom) og SØ (gl. blindrom) = gravd ut og åpnet mot resten av kjelleren i 2023 • Klar for nye endringer!")}</text>')
+    svg.append(f'<text x="90" y="{H - 40}" font-size="15" font-weight="600" fill="#475569">{esc("• Stiplet vegg i NØ/SØ = åpnet 2023 • Røde firkanter = eksakte bærepunkter fra 1./2. etg (470,28 • 470,435 • 427,435 • 427,725 • 232,725)")}</text>')
     svg.append("</svg>")
 
     out_svg = os.path.join(OUT_DIR, "plan_kjeller_grunnlag_bestefar.svg")
