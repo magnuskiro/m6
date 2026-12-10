@@ -53,29 +53,29 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     IY0, IY1 = 47, 1119
 
     # =========================================================================
-    # 1. NORTH OVERBYGG FOOTPRINT + INNEBYGD KJELLERNEDGANG (Ø→V -> U.03!)
+    # 1. NORTH OVERBYGG FOOTPRINT + INNEBYGD KJELLERNEDGANG (Ø→V -> NEDRE REPOS -> M10 DØR INN I U.02!)
     # =========================================================================
     px1, px2, py1 = 271, 526, -210
     pb.rect(px1, py1, px2 - px1, -py1, fill="#f8fafc", stroke="#94a3b8", sw=1.5, dash="6,4", opacity=0.70)
-    pb.text((px1 + px2) / 2, py1 / 2 + 4, "Portal over (1.etg)", size=9.2, weight="700", fill="#64748b")
-    pb.text((px1 + px2) / 2, py1 / 2 + 18, "(markisolert såle)", size=8.2, weight="600", fill="#94a3b8")
+    pb.text((px1 + px2) / 2, py1 / 2 - 22, "Portal over (1.etg)", size=9.0, weight="700", fill="#64748b")
+    pb.text((px1 + px2) / 2, py1 / 2 - 10, "(nedre repos under såle)", size=7.6, weight="600", fill="#94a3b8")
 
-    # 3,40 × 2,10 m Kjellernedgang (X=526..866) -> nedre repos foran ny M10 dør inn i U.03 (X=492..582)!
+    # 3,40 × 2,10 m Kjellernedgang (X=526..866) + nedre repos/gang under portal (X=326..560) rett til M10 dør i U.02 (X=338..428)!
     ann_t = 24
-    pb.rect(476, -110, 866 - 476, 118, fill="#334155", stroke="#0f172a", sw=2.4)
-    pb.rect(500, -96, 866 - 500 - ann_t, 104, fill="#f1f5f9", stroke="#334155", sw=1.5)
+    pb.rect(318, -110, 866 - 318, 118, fill="#334155", stroke="#0f172a", sw=2.4)
+    pb.rect(334, -96, 866 - 334 - ann_t, 104, fill="#f1f5f9", stroke="#334155", sw=1.5)
     pb.rect(px2, py1, 866 - px2, 100, fill="#fefce8", stroke="#94a3b8", sw=1.4, dash="6,4", opacity=0.65)
     pb.text(696, -162, "Utebod over (1.etg • ~3,0 m²)", size=9.0, weight="700", fill="#854d0e")
-    pb.basement_stairs_h(572, -94, 198, 90)
-    pb.text(536, -56, "Nedre", size=8.0, weight="700", fill="#475569")
-    pb.text(536, -44, "repos", size=8.0, weight="700", fill="#475569")
+    pb.basement_stairs_h(564, -94, 206, 90)
+    pb.text(448, -56, "Nedre repos", size=8.0, weight="700", fill="#475569")
+    pb.text(448, -44, "(inn til U.02)", size=7.2, weight="700", fill="#047857")
     pb.text(808, -50, "Øvre", size=8.0, weight="700", fill="#475569")
-    pb.text(672, -16, "8 trinn ned (Ø→V)", size=8.2, weight="800", fill="#047857")
+    pb.text(668, -16, "8 trinn ned (Ø→V)", size=8.2, weight="800", fill="#047857")
     pb.rect(866, -170, 130, 130, fill="#cbd5e1", stroke="#475569", sw=1.4, dash="5,4", opacity=0.78)
     pb.rect(866, -245, 130, 75, fill="#f1f5f9", stroke="#64748b", sw=1.3, dash="5,4", opacity=0.75)
     pb.text(931, -108, "Repos -0,54 m", size=7.6, weight="700", fill="#334155")
     pb.text(931, -93, "3 trinn NED + sluk", size=7.2, weight="600", fill="#0369a1")
-    pb.text(696, py1 - 14, "Innebygd kjellernedgang (3,40 m) → 110/210 østdør", size=9.6, weight="800", fill="#ea580c")
+    pb.text(696, py1 - 14, "Innebygd kjellernedgang (Ø→V) → M10 dør inn i U.02 Gang", size=9.6, weight="800", fill="#ea580c")
 
     # =========================================================================
     # 2. NEW +77 cm WEST RING BEAM & REMOVED SOUTH EXTENSION NOTE
@@ -103,15 +103,15 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.rect(47, 47, 250, 373, fill="#eff6ff", opacity=0.92)
     # U.02 Gang / Knutepunkt (141 × 373 cm = 5,2 m²: X=307..448, Y=47..420)
     pb.rect(307, 47, 141, 373, fill="#fffbeb", opacity=0.92)
-    # U.03 Kjellerentré NØ (198 × 251 cm = 5,0 m²: X=460..658, Y=47..298 — receives NE basement entry!)
-    pb.rect(460, 47, 198, 251, fill="#ecfdf5", opacity=0.92)
+    # U.03 Soverom / Kontor NØ (198 × 251 cm = 5,0 m²: X=460..658, Y=47..298 — skjermet, eget rom!)
+    pb.rect(460, 47, 198, 251, fill="#f0fdf4", opacity=0.92)
     # U.04 Bod NØ (121 × 251 cm = 3,0 m²: X=698..819, Y=47..298 — excavated per A-10PS!)
     pb.rect(698, 47, 121, 251, fill="#f1f5f9", opacity=0.95)
-    # U.05 Teknisk / Kjellerrom Øst (L-shape: X=460..819, Y=451..693 + north alcove X=460..658, Y=308..451 + X=698..819, Y=308..451 -> ~12,0 m²)
-    pb.poly([(460, 308), (658, 308), (658, 451), (819, 451), (819, 693), (460, 693)], fill="#e0f2fe", stroke="none", opacity=0.78)
-    pb.rect(698, 308, 121, 143, fill="#e0f2fe", opacity=0.78)
-    # U.11 Mellomrom / Gang Midt (X=47..429, Y=451..745 -> ~7,5 m², connects U.02, U.10, U.05, U.08)
-    pb.rect(47, 451, 382, 294, fill="#fefce8", opacity=0.88)
+    # U.05 Kjøkken (L-shape: X=460..819, Y=451..693 + north alcove X=460..658, Y=308..451 + X=698..819, Y=308..451 -> ~13,0 m²!)
+    pb.poly([(460, 308), (658, 308), (658, 451), (819, 451), (819, 693), (460, 693)], fill="#fefce8", stroke="none", opacity=0.90)
+    pb.rect(698, 308, 121, 143, fill="#fefce8", opacity=0.90)
+    # U.11 Teknisk rom (X=47..429, Y=451..745 -> ~7,5 m², rett ved rørsjakt & pipe!)
+    pb.rect(47, 451, 382, 294, fill="#e0f2fe", opacity=0.82)
     # U.10 Kjellerrom Vest (192 × 437 cm = 8,4 m² + passasje ~10,5 m²: X=-184..47, Y=384..783)
     pb.rect(-184, wy1 + 39, 231, (wy2 - wy1) - 78, fill="#f1f5f9", opacity=0.95)
     # U.08 Kjellerrom / Vaskerom SV (382 × 343 cm = ~13,1 m²: X=47..429, Y=776..1119 — A-10PS minus 2,31 m south!)
@@ -155,28 +155,28 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.text(184, 704, "Orig. 2-løps pipe + feieluke", size=8.0, weight="800", fill="#9a3412")
 
     # =========================================================================
-    # 5. DOORS & WINDOWS (A-10PS + NY M10 KJELLERDØR INN I U.03!)
+    # 5. DOORS & WINDOWS (A-10PS + NY M10 KJELLERDØR RETT INN I U.02 GANG!)
     # =========================================================================
-    # NY M10 kjellerdør (X=492..582) — rett inn i U.03 fra innebygd kjellernedgang NØ!
-    pb.door(492, 27, 90, "h_right_down", wall_t=40)
-    pb.text(552, 132, "NY kjellerdør M10", size=8.0, weight="800", fill="#047857")
-    pb.text(552, 144, "(fra nedtrappet NØ-nedgang)", size=6.8, weight="600", fill="#059669")
+    # NY M10 kjellerdør (X=338..428) — RETT inn i U.02 Gang fra nedre repos (null inngrep i bærevegger eller U.03)!
+    pb.door(338, 27, 90, "h_right_down", wall_t=40)
+    pb.text(377, 134, "M10 dør", size=8.0, weight="800", fill="#047857")
+    pb.text(377, 146, "(utv. inngang)", size=6.8, weight="600", fill="#059669")
 
     # Innvendige kjellerdører (iht. A-10PS + åpen forbindelse fra ny trapp U.12 til U.02!):
     pb.rect(295, 56, 14, 96, fill="#eff6ff", stroke="none")    # Åpen 96 cm utstigning fra U.12 trapp rett inn i U.02!
-    pb.door(454, 150, 86, "v_down_left", wall_t=14)            # U.03 -> U.02
+    pb.door(454, 150, 86, "v_down_right", wall_t=14)           # U.02 -> U.03 Soverom / Kontor
     pb.door(706, 303, 86, "h_right_up", wall_t=12)             # U.05 -> U.04
-    pb.door(454, 325, 86, "v_down_right", wall_t=14)           # U.02 -> U.05
-    pb.door(325, 435, 88, "h_right_down", wall_t=33)           # U.02 -> U.11
-    pb.door(445, 560, 88, "v_down_right", wall_t=33)           # U.11 -> U.05
+    pb.door(454, 325, 86, "v_down_right", wall_t=14)           # U.02 -> U.05 Kjøkken
+    pb.door(325, 435, 88, "h_right_down", wall_t=33)           # U.02 -> U.11 Teknisk rom
+    pb.door(445, 560, 88, "v_down_right", wall_t=33)           # U.11 -> U.05 Kjøkken
     pb.door(275, 760, 88, "h_right_down", wall_t=33)           # U.11 -> U.08
     pb.door(445, 820, 88, "v_down_right", wall_t=33)           # U.08 -> U.06
 
     # Kjellervinduer (beholdte 1946/A-10PS vinduer — 0 sørvinduer):
     pb.window_h(95, 195, 27, 39)                               # U.12 nord (trapperom)
-    pb.window_h(330, 425, 27, 39)                              # U.02 nord
+    pb.window_h(505, 605, 27, 39)                              # U.03 nord (Soverom / Kontor — dagslys!)
     pb.window_v(838, 130, 225, 39)                             # U.04 øst
-    pb.window_v(838, 530, 625, 39)                             # U.05 øst
+    pb.window_v(838, 530, 625, 39)                             # U.05 øst (Kjøkken)
     pb.window_v(838, 890, 985, 39)                             # U.06 øst
     pb.window_v(-203, 540, 638, 39)                            # U.10 vest
 
@@ -202,21 +202,33 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.text(144, 281, "(lander i NØ rett mot U.02!)", size=7.2, weight="700", fill="#0284c7")
     pb.text(172, 384, "Fri bodplass under trapp (~4,0 m²)", size=7.6, weight="700", fill="#475569")
 
-    # Vertical plumbing shaft from 1F + 2F at (427, 456) -> right along U.05 NW bearing wall!
-    pb.rect(434, 456, 18, 22, fill="#0284c7", stroke="#ffffff", sw=1.4, rx=2)
-    pb.text(464, 471, "← Rørsjakt 1F+2F", size=7.8, weight="800", fill="#0369a1", anchor="start")
+    # Vertical plumbing shaft from 1F + 2F at (427, 456) -> right inside U.11 Teknisk rom!
+    pb.rect(410, 456, 18, 22, fill="#0284c7", stroke="#ffffff", sw=1.4, rx=2)
+    pb.text(404, 471, "Rørsjakt 1F+2F →", size=7.4, weight="800", fill="#0369a1", anchor="end")
 
-    # Teknisk utstyr samlet i U.05 (rett ved rørsjakt!)
-    pb.rect(724, 462, 86, 66, fill="#ffffff", stroke="#0284c7", sw=1.5, rx=4)
-    pb.text(767, 492, "Varmepumpe", size=7.5, weight="800", fill="#0369a1")
-    pb.text(767, 505, "+ 300 L VVB", size=7.3, weight="700", fill="#0369a1")
-    pb.rect(622, 462, 94, 54, fill="#ffffff", stroke="#334155", sw=1.4, rx=4)
-    pb.text(669, 487, "Ventilasjon", size=7.6, weight="800", fill="#334155")
-    pb.text(669, 500, "(balansert)", size=7.0, weight="600", fill="#64748b")
-    pb.rect(474, 636, 120, 42, fill="#ffffff", stroke="#334155", sw=1.4, rx=3)
-    pb.text(534, 661, "El-skap + Fordeler", size=7.5, weight="700", fill="#334155")
-    draw_circle(pb, 632, 657, 15, fill="#fef3c7", stroke="#d97706", sw=1.5, dash=None)
-    pb.text(632, 660, "Radon", size=7.0, weight="800", fill="#b45309")
+    # Teknisk utstyr samlet i U.11 Teknisk rom (rett ved rørsjakt og pipe!)
+    pb.rect(58, 464, 92, 66, fill="#ffffff", stroke="#0284c7", sw=1.5, rx=4)
+    pb.text(104, 494, "Varmepumpe", size=7.4, weight="800", fill="#0369a1")
+    pb.text(104, 507, "+ 300 L VVB", size=7.2, weight="700", fill="#0369a1")
+    pb.rect(158, 464, 96, 54, fill="#ffffff", stroke="#334155", sw=1.4, rx=4)
+    pb.text(206, 489, "Ventilasjon", size=7.6, weight="800", fill="#334155")
+    pb.text(206, 502, "(balansert)", size=7.0, weight="600", fill="#64748b")
+    pb.rect(58, 632, 118, 42, fill="#ffffff", stroke="#334155", sw=1.4, rx=3)
+    pb.text(117, 657, "El-skap + Fordeler", size=7.4, weight="700", fill="#334155")
+    draw_circle(pb, 198, 653, 15, fill="#fef3c7", stroke="#d97706", sw=1.5, dash=None)
+    pb.text(198, 656, "Radon", size=7.0, weight="800", fill="#b45309")
+
+    # Kjøkkeninnredning (L-benk øst + sør) i U.05 Kjøkken (~13,0 m²)!
+    pb.rect(756, 456, 60, 232, fill="#ffffff", stroke="#475569", sw=1.4)
+    pb.rect(556, 630, 200, 60, fill="#ffffff", stroke="#475569", sw=1.4)
+    pb.rect(764, 548, 44, 58, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=2)
+    pb.text(786, 581, "Vask", size=7.0, weight="700", fill="#0369a1")
+    pb.rect(624, 638, 62, 44, fill="#f1f5f9", stroke="#334155", sw=1.2, rx=2)
+    pb.text(655, 664, "Komfyr", size=7.0, weight="700", fill="#334155")
+
+    # Skrivepult / Seng i U.03 Soverom / Kontor (198 × 251 cm)
+    pb.rect(544, 66, 106, 52, fill="#ffffff", stroke="#475569", sw=1.3, rx=2)
+    pb.text(597, 96, "Pult / Seng", size=7.0, weight="700", fill="#475569")
 
     # Eksist. sluk & dobbel vaskekum i U.08 SV
     draw_circle(pb, 195, 845, 16, fill="#ffffff", stroke="#0284c7", sw=1.5, dash=None)
@@ -230,11 +242,11 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # 7. A-10PS ROOM LABELS (MINUS 2,31 m SYD-TILBYGG!) & EXACT DIMENSIONS
     # =========================================================================
     pb.room_label(172, 316, "U.12 Trapperom", "9,3 m²", "(250 × 373 cm)")
-    pb.room_label(377, 238, "U.02 Gang", "5,2 m²", "(knutepunkt)")
-    pb.room_label(559, 206, "U.03 Entré NØ", "5,0 m²", "(198 × 251 cm)")
+    pb.room_label(377, 265, "U.02 Gang", "5,2 m²", "(innv. + utv. inngang)")
+    pb.room_label(559, 196, "U.03 Sov / Kontor", "5,0 m²", "(198 × 251 cm)")
     pb.room_label(758, 175, "U.04 Bod", "3,0 m²", "(utgravd NØ)")
-    pb.room_label(638, 565, "U.05 Teknisk / Rom", "~12,0 m²", "(VVB • Vent • El)")
-    pb.room_label(245, 588, "U.11 Mellomrom", "7,5 m²", "(282 × 294 cm)")
+    pb.room_label(618, 540, "U.05 Kjøkken", "~13,0 m²", "(L-kjøkken + spiseplass)")
+    pb.room_label(280, 588, "U.11 Teknisk rom", "7,5 m²", "(VVB • Vent • El • Radon)")
     pb.room_label(-88, 585, "U.10 Kjeller Vest", "~10,5 m²", "(192 × 437 cm)")
     pb.room_label(238, 945, "U.08 Vask / Rom SV", "~13,1 m²", "(382 × 343 cm)")
     pb.room_label(640, 920, "U.06 Kjellerrom SØ", "~14,2 m²", "(359 × 395 cm)")
@@ -443,17 +455,17 @@ def write_kjeller_only():
         f'<rect x="0" y="0" width="{W}" height="140" fill="#0f172a"/>',
         f'<rect x="0" y="134" width="{W}" height="6" fill="#059669"/>',
         f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING: KJELLER (U. ETG)")}</text>',
-        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("A-10PS grunnlag (uten 2,31 m syd-tilbygg) • Oppdatert trapperom U.12 fra 1. etg → U.02 • Nedtrappet NØ-nedgang → U.03 • Teknisk i U.05")}</text>',
+        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("A-10PS grunnlag (uten 2,31 m syd-tilbygg) • Utv. dør rett inn i U.02 • U.03 Sov/Kontor • U.05 Kjøkken • U.11 Teknisk • U.12 1.etg trapp")}</text>',
         f'<g transform="translate({W - 115}, 70)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
         '<text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="{W / 2}" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — A-10PS grunnlag (minus syd-tilbygg) + eksakt 1. etg U-trapp i U.12</text>',
+        f'<text x="{W / 2}" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — A-10PS grunnlag (minus syd-tilbygg) • Inngang rett i U.02</text>',
     ]
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 110}" width="{W - 116}" height="82" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="90" y="{H - 76}" font-size="15.5" font-weight="700" fill="#1e293b">{esc("• Trapperom U.12: Eksakt 1. etg U-trapp (Kjeller M9 sør → vest-repos → lander i NØ rett inn i U.02 Gang) + ~4,0 m² fri bodplass under trapp")}</text>')
-    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="600" fill="#475569">{esc("• Utvendig nedgang NØ: 3 trinn NED → Repos -0,54 m (m/ sluk) → 8 trinn ned (Ø→V) → M10 dør inn i U.03 • Teknisk samlet i U.05 ved rørsjakt")}</text>')
+    svg.append(f'<text x="90" y="{H - 76}" font-size="15.5" font-weight="700" fill="#1e293b">{esc("• Begge innganger rett i U.02 Gang: Innvendig 1. etg U-trapp (U.12) fra vest + utvendig nedgang (Ø→V → nedre repos) fra nord — 0 inngrep i bærevegger")}</text>')
+    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="600" fill="#475569">{esc("• Romfordeling: U.03 Soverom / Kontor (nordvindu) • U.05 Kjøkken (~13 m²) • U.11 Teknisk rom (VVB/Vent/El/Radon ved rørsjakt) • U.08 Vask SV • U.06 SØ")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_konsolidering_kjeller.svg")
