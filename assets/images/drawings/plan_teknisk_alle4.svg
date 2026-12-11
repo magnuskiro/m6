@@ -1463,7 +1463,7 @@
 <rect x="906.0" y="3013.0" width="48.0" height="26.0" fill="#0284c7" stroke="#ffffff" stroke-width="1.6" rx="4"/>
 <text x="930.0" y="3029.0" font-size="8.0" font-weight="900" fill="#ffffff" text-anchor="middle">S2</text>
 <text x="930.0" y="3050.0" font-size="6.6" font-weight="800" fill="#0284c7" text-anchor="middle">Våt/Soil GJENNOM</text>
-<text x="2760" y="2145" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">LOFT — S1 El+Vent i kneveggskott + S2 110 mm lufting &amp; klargjort vann/avløp</text>
+<text x="2760" y="2145" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">LOFT — S1 El+Vent vestre skott • S2 lufting &amp; vann ut i østre knevegg (fritt gulv!)</text>
 <polygon points="2300.0,2500.0 3286.0,2500.0 3286.0,3786.0 2300.0,3786.0 2300.0,3442.0 2000.0,3442.0 2000.0,2845.0 2300.0,2845.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="miter" stroke-dasharray="12,6"/>
 <line x1="2000.0" y1="3143.5" x2="2598.5" y2="3143.5" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="10,5" opacity="0.75"/>
 <line x1="2300.0" y1="2845.0" x2="2598.5" y2="3143.5" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="8,5" opacity="0.75"/>
@@ -1615,12 +1615,13 @@
 <line x1="3376.0" y1="2560.0" x2="3404.0" y2="2560.0" stroke="#334155" stroke-width="2"/>
 <line x1="3376.0" y1="3726.0" x2="3404.0" y2="3726.0" stroke="#334155" stroke-width="2"/>
 <text x="3414.0" y="3143.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 3414.0 3143.0)">11,66 m (0 m påbygg på loft • 7 Velux + 2 gavl-vinduer)</text>
-<path d="M 2770.0 3026.0 L 2848.0 3056.0" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="6,3"/>
-<path d="M 2770.0 3026.0 L 2848.0 3074.0" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="6,3"/>
-<circle cx="2848.0" cy="3056.0" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="2848.0" cy="3074.0" r="5.5" fill="#92400e" stroke="#ffffff" stroke-width="1.5"/>
-<text x="2860.0" y="3059.0" font-size="6.8" font-weight="800" fill="#0284c7" text-anchor="start">Klargjort KV/VV (loft)</text>
-<text x="2860.0" y="3077.0" font-size="6.6" font-weight="800" fill="#92400e" text-anchor="start">75 mm avløp + 110 lufting ↑</text>
+<circle cx="2770.0" cy="3026.0" r="5.5" fill="#ffffff" stroke="#92400e" stroke-width="2.0"/>
+<path d="M 2770.0 3026.0 L 3055.0 3026.0 L 3055.0 2990.0" fill="none" stroke="#92400e" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="8,4"/>
+<path d="M 2770.0 3035.0 L 3006.0 3035.0" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="6,3"/>
+<circle cx="3006.0" cy="3035.0" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="3006.0" cy="3026.0" r="5.0" fill="#92400e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="2912.0" y="3048.0" font-size="6.5" font-weight="800" fill="#92400e" text-anchor="middle">S2 i bjelkelag over Bad 2F →</text>
+<text x="2912.0" y="3060.0" font-size="6.5" font-weight="800" fill="#0284c7" text-anchor="middle">Klargjort KV/VV + 75 mm (varm knevegg)</text>
 <path d="M 2441.0 2832.0 L 2510.0 2832.0 L 2510.0 3520.0 L 2710.0 3520.0" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
 <path d="M 2510.0 2832.0 L 2695.0 2832.0" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
 <path d="M 2510.0 3120.0 L 2710.0 3120.0" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
@@ -1649,9 +1650,9 @@
 <rect x="2417.0" y="2819.0" width="48.0" height="26.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6" rx="4"/>
 <text x="2441.0" y="2835.0" font-size="8.0" font-weight="900" fill="#ffffff" text-anchor="middle">S1</text>
 <text x="2441.0" y="2856.0" font-size="6.6" font-weight="800" fill="#7c3aed" text-anchor="middle">El+Vent TOPP</text>
-<rect x="2746.0" y="3013.0" width="48.0" height="26.0" fill="#0284c7" stroke="#ffffff" stroke-width="1.6" rx="4"/>
-<text x="2770.0" y="3029.0" font-size="8.0" font-weight="900" fill="#ffffff" text-anchor="middle">S2</text>
-<text x="2770.0" y="3050.0" font-size="6.6" font-weight="800" fill="#0284c7" text-anchor="middle">Soil + KV/VV</text>
+<rect x="3031.0" y="2959.0" width="48.0" height="26.0" fill="#92400e" stroke="#ffffff" stroke-width="1.6" rx="4"/>
+<text x="3055.0" y="2975.0" font-size="8.0" font-weight="900" fill="#ffffff" text-anchor="middle">S2</text>
+<text x="3055.0" y="2996.0" font-size="6.6" font-weight="800" fill="#92400e" text-anchor="middle">110 lufting TAK</text>
 <rect x="58" y="4004" width="3564" height="104" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
 <line x1="88" y1="4029" x2="124" y2="4029" stroke="#92400e" stroke-width="4.5" stroke-linecap="round"/>
 <text x="134" y="4034" font-size="14.5" font-weight="700" fill="#1e293b">Avløp / Soil (110/75 mm + lufting tak)</text>
