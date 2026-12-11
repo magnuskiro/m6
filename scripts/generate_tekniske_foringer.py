@@ -235,14 +235,22 @@ def draw_tech_1etg(pb: PlanBuilder):
 def draw_tech_2etg(pb: PlanBuilder):
     gk.draw_konsolidering_floor2(pb)
 
-    # --- A. AVLØP / SOIL (Bad 2.etg rett i S2 + Bod/Vask 2.etg rett ned til S2!) ---
+    # --- A. AVLØP / SOIL (Bad 2.etg rett i S2 + Bod/Vask 2.etg + klargjort 75 mm kjøkken-avløp/sluk mot Sov 2!) ---
     add_poly_line(pb, [(680, 440), (410, 466)], C_SOIL, sw=3.4)                       # Bad 2.etg WC/servant -> S2
     add_poly_line(pb, [(750, 520), (410, 466)], C_SOIL, sw=3.0)                       # Bad 2.etg dusj -> S2
     add_poly_line(pb, [(120, 340), (410, 340), (410, 466)], C_SOIL, sw=2.8)           # Bod/Vask 2.etg -> S2
+    # Klargjort 75 mm avløp/sluk gjennom bad-vegg til Sov 2 (Alternativt kjøkken, blindet i vegg/gulv)
+    add_poly_line(pb, [(410, 466), (620, 582), (620, 602)], C_SOIL, sw=2.8, dash="6,3")
+    add_node(pb, 620, 602, 5.5, C_SOIL)
 
-    # --- B. TAPPEVANN (KV/VV) fra S2 til Bad 2.etg og Bod/Vask 2.etg ---
+    # --- B. TAPPEVANN (KV/VV) fra S2 til Bad 2.etg, Bod/Vask 2.etg + klargjort kjøkken-stikk mot Sov 2! ---
     add_poly_line(pb, [(410, 466), (720, 470)], C_WATER, sw=2.6)
     add_poly_line(pb, [(410, 466), (120, 466), (120, 340)], C_WATER, sw=2.4)
+    # Klargjort KV/VV rør-i-rør (blindet i veggboks mot Sov 2 / Alternativt kjøkken)
+    add_poly_line(pb, [(642, 468), (642, 602)], C_WATER, sw=2.4, dash="6,3")
+    add_node(pb, 642, 602, 5.5, C_WATER)
+    pb.text(518, 611, "Klargjort kjøkken:", size=6.8, weight="800", fill=C_SOIL)
+    pb.text(518, 623, "KV/VV + 75 mm sluk", size=6.6, weight="800", fill=C_WATER)
 
     # --- C. VANNBÅREN VARME (VBV-fordeler i Bod/Vask 2.etg ved S1, matet fra S2!) ---
     add_poly_line(pb, [(410, 466), (165, 466), (165, 320)], C_VBV, sw=3.0)
