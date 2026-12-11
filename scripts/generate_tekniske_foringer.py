@@ -291,8 +291,13 @@ def draw_tech_2etg(pb: PlanBuilder):
 def draw_tech_loft(pb: PlanBuilder):
     gkl.draw_konsolidering_loft(pb)
 
-    # --- A. 110 mm KLOAKKLUFTING RETT OPP OVER TAK FRA S2! ---
-    add_node(pb, 410, 466, 13, C_SOIL, stroke="#ffffff", sw=2.0, label="110 mm lufting → TAK", lcol=C_SOIL, dx=92, dy=-4, size=7.8)
+    # --- A. S2: 110 mm KLOAKKLUFTING OVER TAK + KLARGJORT VANN (KV/VV) & 75 mm AVLØP PÅ LOFT! ---
+    add_poly_line(pb, [(410, 466), (488, 496)], C_WATER, sw=2.6, dash="6,3")
+    add_poly_line(pb, [(410, 466), (488, 514)], C_SOIL, sw=2.6, dash="6,3")
+    add_node(pb, 488, 496, 5.5, C_WATER)
+    add_node(pb, 488, 514, 5.5, C_SOIL)
+    pb.text(500, 499, "Klargjort KV/VV (loft)", size=6.8, weight="800", fill=C_WATER, anchor="start")
+    pb.text(500, 517, "75 mm avløp + 110 lufting ↑", size=6.6, weight="800", fill=C_SOIL, anchor="start")
 
     # --- B. BALANSERT VENTILASJON (fra S1 -> føringer skjult i vestre kneveggskott til Trappehall, Loftsstue & Loftsrom Sør!) ---
     add_poly_line(pb, [(81, 272), (150, 272), (150, 960), (350, 960)], C_SUPPLY, sw=2.6)
@@ -315,7 +320,7 @@ def draw_tech_loft(pb: PlanBuilder):
 
     # --- VERTICAL RISER BADGES ---
     add_shaft_badge(pb, 81, 272, "S1", "El+Vent TOPP", C_EXH)
-    add_shaft_badge(pb, 410, 466, "S2", "Soil-lufting TAK", C_SOIL)
+    add_shaft_badge(pb, 410, 466, "S2", "Soil + KV/VV", C_WATER)
 
 
 # =============================================================================
@@ -385,7 +390,7 @@ def write_all4():
         ("KJELLER (U. ETG) — Våt-teknisk U.11 + Tørr-teknisk U.12 + Hovedstammer", draw_tech_kjeller, 520, 620),
         ("1. ETASJE — S1 Kott, S2 Mønevegg, S3 Bad/WC, S4 Kjøkken, S5 H2O Peis",  draw_tech_1etg,    2360, 560),
         ("2. ETASJE — S1 Bod/Vask (VBV-ford.), S2 Bad 2.etg, Vent. alle soverom", draw_tech_2etg,    520, 2560),
-        ("LOFT — S1 El+Vent i kneveggskott + S2 110 mm kloakklufting over tak",   draw_tech_loft,    2360, 2560),
+        ("LOFT — S1 El+Vent i kneveggskott + S2 110 mm lufting & klargjort vann/avløp", draw_tech_loft, 2360, 2560),
     ]
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -420,7 +425,7 @@ def main():
                  "S1 i Bod/Vask (VBV-ford. 2F) • S2 Bad 2.etg (WC/dusj/servant) • Balansert ventilasjon (tilluft alle soverom, avtrekk bad/vask)",
                  draw_tech_2etg, ox=520, oy=520)
     write_single("plan_teknisk_loft", "M6 (#50) — TEKNISK FØRINGSPLAN: LOFT",
-                 "S1 El+Vent skjult i vestre kneveggskott • S2 110 mm kloakklufting rett opp over tak • UniFi AP (Loft)",
+                 "S1 El+Vent skjult i vestre kneveggskott • S2 110 mm lufting + klargjort vann (KV/VV) & 75 mm avløp • UniFi AP (Loft)",
                  draw_tech_loft, ox=530, oy=480)
     write_all4()
 
