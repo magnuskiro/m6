@@ -26,6 +26,21 @@ import generate_kjeller_og_loft as gkl
 
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
+
+class TechPlanBuilder(PlanBuilder):
+    """PlanBuilder for tekniske tegninger: skjuler løs møblering, beholder vegger, våtrom, kjøkken og teknikk."""
+    tech_mode = True
+
+    def double_bed(self, *a, **kw): pass
+    def single_bed(self, *a, **kw): pass
+    def desk(self, *a, **kw): pass
+    def wardrobe(self, *a, **kw): pass
+    def sofa_l(self, *a, **kw): pass
+    def coffee_table(self, *a, **kw): pass
+    def tv_bench(self, *a, **kw): pass
+    def armchair(self, *a, **kw): pass
+    def dining_table(self, *a, **kw): pass
+
 # Standard engineering color palette (high contrast, clean architectural readability)
 C_SOIL   = "#92400e"   # Avløp / Soil (110 / 75 / 50 mm) — mørk brun
 C_WATER  = "#0284c7"   # Tappevann (KV/VV rør-i-rør) — blå
@@ -363,7 +378,7 @@ def export_svg_png(svg_lines, name, png_w=1800):
 
 
 def write_single(name, title, subtitle, draw_fn, ox=520, oy=520, W=1920, H=2180):
-    pb = PlanBuilder(ox=ox, oy=oy)
+    pb = TechPlanBuilder(ox=ox, oy=oy)
     draw_fn(pb)
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -409,7 +424,7 @@ def write_all4():
     headers = [(920, 205), (2760, 205), (920, 2145), (2760, 2145)]
     for (title, fn, ox, oy), (hx, hy) in zip(panels, headers):
         svg.append(f'<text x="{hx}" y="{hy}" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">{esc(title)}</text>')
-        pb = PlanBuilder(ox=ox, oy=oy)
+        pb = TechPlanBuilder(ox=ox, oy=oy)
         fn(pb)
         svg.extend(pb.els)
     svg.extend(legend_footer(W, H))

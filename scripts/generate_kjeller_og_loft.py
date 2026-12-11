@@ -246,8 +246,9 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.line(254, 195, XN_C2 - 4, 195, stroke="#047857", sw=1.5, dash="4,3")
     pb.text((254 + XN_C2) / 2, 188, "190 cm (~145 m/ skap)", size=7.6, weight="800", fill="#047857")
     # Garderobe/sko-nisje langs bærevegg øst (45 cm dyp -> eksakt 145 cm fri gangbredde!)
-    pb.rect(XN_C2 - 45, 165, 43, 155, fill="#ffffff", stroke="#64748b", sw=1.2, rx=2)
-    pb.text(XN_C2 - 23, 242, "Skap/Sko 45", size=7.0, weight="700", fill="#475569", rotate=-90)
+    if not getattr(pb, "tech_mode", False):
+        pb.rect(XN_C2 - 45, 165, 43, 155, fill="#ffffff", stroke="#64748b", sw=1.2, rx=2)
+        pb.text(XN_C2 - 23, 242, "Skap/Sko 45", size=7.0, weight="700", fill="#475569", rotate=-90)
 
     # Original 95 × 55 cm 2-flue chimney
     PX1, PX2, PY1, PY2 = 135.0, 230.0, 702.0, 757.0
@@ -275,44 +276,45 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.text(650, 198, "Vask", size=6.8, weight="700", fill="#0369a1")
     pb.text(650, 272, "Oppv.", size=6.6, weight="600", fill="#64748b")
     # Lite spisebord (105 × 65 cm) m/ 3 stoler langs vestveggen i U.03 Kjøkken!
-    pb.rect(468, 185, 68, 110, fill="#ffffff", stroke="#b45309", sw=1.4, rx=4)
-    pb.text(502, 240, "Spisebord", size=7.0, weight="700", fill="#92400e", rotate=-90)
-    for chy in [202, 254]:
-        pb.rect(538, chy, 16, 28, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
+    if not getattr(pb, "tech_mode", False):
+        pb.rect(468, 185, 68, 110, fill="#ffffff", stroke="#b45309", sw=1.4, rx=4)
+        pb.text(502, 240, "Spisebord", size=7.0, weight="700", fill="#92400e", rotate=-90)
+        for chy in [202, 254]:
+            pb.rect(538, chy, 16, 28, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
 
-    # U.05 STUE (~9,0 m² — åpen fra U.03 Kjøkken -> ~18 m² samlet Stue/Kjøkken med østvindu!)
-    # TV-benk (145 × 38 cm) på nord-øst veggstubbe YE1_S
-    pb.rect(665, YE1_S + 8, 146, 38, fill="#ffffff", stroke="#334155", sw=1.3, rx=2)
-    pb.text(738, YE1_S + 30, "TV-benk 145×38", size=7.0, weight="700", fill="#334155")
-    # 3-seter sofa (205 × 84 cm) langs sørveggen YE2_N vendt mot TV + stuebord (100 × 52 cm)
-    pb.rect(598, YE2_N - 92, 206, 84, fill="#ffffff", stroke="#475569", sw=1.5, rx=6)
-    pb.rect(606, YE2_N - 26, 190, 16, fill="#e2e8f0", stroke="#64748b", sw=1.0, rx=3)
-    pb.text(701, YE2_N - 50, "3-seter Sofa (205×84)", size=7.4, weight="700", fill="#334155")
-    pb.rect(646, YE1_S + 78, 102, 50, fill="#ffffff", stroke="#b45309", sw=1.3, rx=4)
-    pb.text(697, YE1_S + 106, "Stuebord", size=7.0, weight="700", fill="#92400e")
+        # U.05 STUE (~9,0 m² — åpen fra U.03 Kjøkken -> ~18 m² samlet Stue/Kjøkken med østvindu!)
+        # TV-benk (145 × 38 cm) på nord-øst veggstubbe YE1_S
+        pb.rect(665, YE1_S + 8, 146, 38, fill="#ffffff", stroke="#334155", sw=1.3, rx=2)
+        pb.text(738, YE1_S + 30, "TV-benk 145×38", size=7.0, weight="700", fill="#334155")
+        # 3-seter sofa (205 × 84 cm) langs sørveggen YE2_N vendt mot TV + stuebord (100 × 52 cm)
+        pb.rect(598, YE2_N - 92, 206, 84, fill="#ffffff", stroke="#475569", sw=1.5, rx=6)
+        pb.rect(606, YE2_N - 26, 190, 16, fill="#e2e8f0", stroke="#64748b", sw=1.0, rx=3)
+        pb.text(701, YE2_N - 50, "3-seter Sofa (205×84)", size=7.4, weight="700", fill="#334155")
+        pb.rect(646, YE1_S + 78, 102, 50, fill="#ffffff", stroke="#b45309", sw=1.3, rx=4)
+        pb.text(697, YE1_S + 106, "Stuebord", size=7.0, weight="700", fill="#92400e")
 
-    # U.06/U.07 SOVEROM / KONTOR (~13,8 m²: 3,87 × 3,57 m) — dobbeltseng 160×200, skrivepult ved rømningsvindu øst & 2,0 m garderobe!
-    # Dobbeltseng 160 × 200 cm langs sørveggen (hodegavl sør) + 2 nattbord
-    pb.rect(565, IY1 - 208, 160, 196, fill="#ffffff", stroke="#059669", sw=1.5, rx=5)
-    pb.rect(575, IY1 - 52, 66, 36, fill="#ecfdf5", stroke="#64748b", sw=1.0, rx=3)
-    pb.rect(649, IY1 - 52, 66, 36, fill="#ecfdf5", stroke="#64748b", sw=1.0, rx=3)
-    pb.text(645, IY1 - 115, "Dobbeltseng 160×200", size=7.6, weight="700", fill="#047857")
-    pb.rect(520, IY1 - 48, 38, 36, fill="#f8fafc", stroke="#64748b", sw=1.0, rx=2)
-    pb.rect(732, IY1 - 48, 38, 36, fill="#f8fafc", stroke="#64748b", sw=1.0, rx=2)
-    # Skrivepult / hjemmekontor (135 × 60 cm) i NØ ved godkjent rømningsvindu øst!
-    pb.rect(670, YE2_S + 10, 136, 58, fill="#ffffff", stroke="#475569", sw=1.3, rx=2)
-    pb.text(738, YE2_S + 42, "Skrivepult / Kontor", size=7.2, weight="700", fill="#334155")
-    draw_circle(pb, 738, YE2_S + 84, 14, fill="#f1f5f9", stroke="#64748b", sw=1.1)
+        # U.06/U.07 SOVEROM / KONTOR (~13,8 m²: 3,87 × 3,57 m) — dobbeltseng 160×200, skrivepult ved rømningsvindu øst & 2,0 m garderobe!
+        # Dobbeltseng 160 × 200 cm langs sørveggen (hodegavl sør) + 2 nattbord
+        pb.rect(565, IY1 - 208, 160, 196, fill="#ffffff", stroke="#059669", sw=1.5, rx=5)
+        pb.rect(575, IY1 - 52, 66, 36, fill="#ecfdf5", stroke="#64748b", sw=1.0, rx=3)
+        pb.rect(649, IY1 - 52, 66, 36, fill="#ecfdf5", stroke="#64748b", sw=1.0, rx=3)
+        pb.text(645, IY1 - 115, "Dobbeltseng 160×200", size=7.6, weight="700", fill="#047857")
+        pb.rect(520, IY1 - 48, 38, 36, fill="#f8fafc", stroke="#64748b", sw=1.0, rx=2)
+        pb.rect(732, IY1 - 48, 38, 36, fill="#f8fafc", stroke="#64748b", sw=1.0, rx=2)
+        # Skrivepult / hjemmekontor (135 × 60 cm) i NØ ved godkjent rømningsvindu øst!
+        pb.rect(670, YE2_S + 10, 136, 58, fill="#ffffff", stroke="#475569", sw=1.3, rx=2)
+        pb.text(738, YE2_S + 42, "Skrivepult / Kontor", size=7.2, weight="700", fill="#334155")
+        draw_circle(pb, 738, YE2_S + 84, 14, fill="#f1f5f9", stroke="#64748b", sw=1.1)
+        # 2,0 m garderobeskap (58 × 200 cm) langs vestveggen XS_F1 (hel vegg mot U.08 Verksted!)
+        pb.rect(XS_F1 + 6, 895, 56, 200, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
+        pb.text(XS_F1 + 34, 995, "Garderobe 200×58", size=7.0, weight="700", fill="#047857", rotate=-90)
+
+        # U.10 NY MATBOD (eksist. uendrede betongvegger + skrå NØ-dør! 2,3 m hyller nord + 2,9 m sør!)
+        pb.rect(WX0 + 42, WY1_EX + 42, 232, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
+        pb.rect(WX0 + 42, WY2_EX - 80, 294, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
+        pb.text(WX0 + 158, WY1_EX + 64, "Matbod-hyller 40 (2,3 m)", size=6.8, weight="700", fill="#047857")
+        pb.text(-35, WY2_EX - 57, "Hyller / Fryser / Vin (2,9 m)", size=6.8, weight="700", fill="#047857")
     pb.text(808, 938, "Rømningsvindu", size=6.6, weight="800", fill="#047857", rotate=-90)
-    # 2,0 m garderobeskap (58 × 200 cm) langs vestveggen XS_F1 (hel vegg mot U.08 Verksted!)
-    pb.rect(XS_F1 + 6, 895, 56, 200, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
-    pb.text(XS_F1 + 34, 995, "Garderobe 200×58", size=7.0, weight="700", fill="#047857", rotate=-90)
-
-    # U.10 NY MATBOD (eksist. uendrede betongvegger + skrå NØ-dør! 2,3 m hyller nord + 2,9 m sør!)
-    pb.rect(WX0 + 42, WY1_EX + 42, 232, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
-    pb.rect(WX0 + 42, WY2_EX - 80, 294, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
-    pb.text(WX0 + 158, WY1_EX + 64, "Matbod-hyller 40 (2,3 m)", size=6.8, weight="700", fill="#047857")
-    pb.text(-35, WY2_EX - 57, "Hyller / Fryser / Vin (2,9 m)", size=6.8, weight="700", fill="#047857")
 
     # U.11 VÅT-TEKNISK ROM (EXACT laser D=2,754 × 5=2,935 m = 8,1 m²):
     # Varmepumpe + VVB 300 L + Akkumulatortank + Fordelingsskap Vann & Vannbåren varme (VBV) + Rørsjakt 1F+2F + SLUK + Radon!
@@ -354,8 +356,9 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
         pb.rect(rx_c - 7, ry_c - 7, 14, 14, fill="#dc2626", stroke="#7f1d1d", sw=1.4)
 
     # U.08 Verksted arbeidsbenk langs sørvegg (klar av SLUK!)
-    pb.rect(IX0 + 18, IY1 - 68, 280, 58, fill="#ffffff", stroke="#475569", sw=1.4, rx=2)
-    pb.text(IX0 + 158, IY1 - 35, "Arbeidsbenk / Verktøy", size=7.6, weight="700", fill="#334155")
+    if not getattr(pb, "tech_mode", False):
+        pb.rect(IX0 + 18, IY1 - 68, 280, 58, fill="#ffffff", stroke="#475569", sw=1.4, rx=2)
+        pb.text(IX0 + 158, IY1 - 35, "Arbeidsbenk / Verktøy", size=7.6, weight="700", fill="#334155")
 
     # =========================================================================
     # 7. ARCHITECT'S ROOM NUMBERING (U.01–U.12) & LASER DIMENSIONS
@@ -515,24 +518,25 @@ def draw_konsolidering_loft(pb: PlanBuilder):
     # =========================================================================
     # 7. SAMPLE LOFT FURNITURE (SHOWING PRACTICAL USABILITY UNDER 32,7° ROOF!)
     # =========================================================================
-    # Nordre arbeids-/kontorkrok ved nordgavl-vindu + lesekrok/sovesofa under Velux Ø1
-    pb.rect(368, 34, 130, 52, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
-    pb.text(433, 64, "Hjemmekontor", size=8.4, weight="700", fill="#475569")
-    pb.rect(552, 134, 82, 155, fill="#ffffff", stroke="#475569", sw=1.6, rx=5)
-    pb.text(593, 212, "Sovesofa", size=8.4, weight="700", fill="#475569", rotate=-90)
+    if not getattr(pb, "tech_mode", False):
+        # Nordre arbeids-/kontorkrok ved nordgavl-vindu + lesekrok/sovesofa under Velux Ø1
+        pb.rect(368, 34, 130, 52, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
+        pb.text(433, 64, "Hjemmekontor", size=8.4, weight="700", fill="#475569")
+        pb.rect(552, 134, 82, 155, fill="#ffffff", stroke="#475569", sw=1.6, rx=5)
+        pb.text(593, 212, "Sovesofa", size=8.4, weight="700", fill="#475569", rotate=-90)
 
-    # Åpen Loftsstue / Gaming / Bibliotek (Y=380..790): Sofa langs vestre knevegg + TV/gaming langs østre knevegg
-    pb.rect(236, 470, 82, 200, fill="#ffffff", stroke="#475569", sw=1.8, rx=6)
-    pb.rect(236, 470, 20, 200, fill="#e2e8f0", stroke="#64748b", sw=1.3, rx=3)
-    pb.text(286, 570, "Sofa", size=9.2, weight="700", fill="#475569", rotate=-90)
-    pb.coffee_table(356, 530, 62, 100)
-    pb.rect(584, 505, 48, 150, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
-    pb.text(608, 580, "TV / Gaming", size=8.2, weight="700", fill="#475569", rotate=-90)
+        # Åpen Loftsstue / Gaming / Bibliotek (Y=380..790): Sofa langs vestre knevegg + TV/gaming langs østre knevegg
+        pb.rect(236, 470, 82, 200, fill="#ffffff", stroke="#475569", sw=1.8, rx=6)
+        pb.rect(236, 470, 20, 200, fill="#e2e8f0", stroke="#64748b", sw=1.3, rx=3)
+        pb.text(286, 570, "Sofa", size=9.2, weight="700", fill="#475569", rotate=-90)
+        pb.coffee_table(356, 530, 62, 100)
+        pb.rect(584, 505, 48, 150, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
+        pb.text(608, 580, "TV / Gaming", size=8.2, weight="700", fill="#475569", rotate=-90)
 
-    # Privat Loftsrom Sør (Ungdomsrom / Gjesterom, Y=790..1145): 160×190 seng under mønet + pult ved sørgavl-vindu
-    pb.double_bed(353, 888, w=160, h=190, head="top")
-    pb.rect(368, 1090, 130, 48, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
-    pb.text(433, 1118, "Skrivepult", size=8.6, weight="700", fill="#475569")
+        # Privat Loftsrom Sør (Ungdomsrom / Gjesterom, Y=790..1145): 160×190 seng under mønet + pult ved sørgavl-vindu
+        pb.double_bed(353, 888, w=160, h=190, head="top")
+        pb.rect(368, 1090, 130, 48, fill="#ffffff", stroke="#64748b", sw=1.5, rx=3)
+        pb.text(433, 1118, "Skrivepult", size=8.6, weight="700", fill="#475569")
 
     # Exact 5 red load-bearing reference points from 1. & 2. etg + vertical technical shaft (El+Vent) at stair south wall!
     for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:
