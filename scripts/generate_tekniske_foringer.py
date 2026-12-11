@@ -143,12 +143,16 @@ def draw_tech_kjeller(pb: PlanBuilder):
     add_vent_valve(pb, 580, 145, "exhaust", "Avtrekk Kjøk.")
     add_vent_valve(pb, 320, 515, "exhaust", "Avtrekk Tekn.")
 
-    # --- E. STRØM 400V (inntak nord 2018 -> El-tavle U.12 -> S1 opp + elbillader-trekkerør nord) + UNIFI AP ---
+    # --- E. STRØM 400V (inntak nord 2018 -> El-tavle U.12 -> S1 opp + elbillader-trekkerør nord) + UNIFI STACK (2 AP-er i kjeller pga. betongvegg!) ---
     add_poly_line(pb, [(161, -240), (161, 47), (161, 266)], C_EL, sw=3.2, dash="10,4")
     pb.text(161, -252, "400V inntak (2018) + Elbillader ↑", size=7.4, weight="800", fill=C_EL)
     add_poly_line(pb, [(161, 285), (81, 272)], C_EL, sw=2.6)
-    add_poly_line(pb, [(161, 330), (81, 272)], C_NET, sw=2.2)
-    add_ap(pb, 480, 620, "UniFi AP (Kjeller)")
+    add_poly_line(pb, [(161, 330), (81, 272)], C_NET, sw=2.4)
+    # Cat6A PoE+ til 2 kjeller-AP-er (på hver sin side av 26,5 cm betongvegg: øst U.05 + vest U.08!)
+    add_poly_line(pb, [(161, 330), (480, 410), (575, 620)], C_NET, sw=2.0, dash="5,3")
+    add_poly_line(pb, [(161, 330), (230, 440), (230, 820)], C_NET, sw=2.0, dash="5,3")
+    add_ap(pb, 575, 620, "AP-K1 (Øst)")
+    add_ap(pb, 230, 820, "AP-K2 (Vest)")
 
     # --- VERTICAL RISER BADGES (100 % IDENTICAL COORDS ON ALL 4 FLOORS!) ---
     add_shaft_badge(pb, 81, 272, "S1", "El+Vent OPP", C_EXH)
@@ -207,9 +211,15 @@ def draw_tech_1etg(pb: PlanBuilder):
     add_poly_line(pb, [(605, 760), (866, 760)], "#4c1d95", sw=3.0, dash="6,3")
     pb.text(876, 764, "Ø160 Kjøkkenhette ut →", size=7.2, weight="800", fill="#4c1d95", anchor="start")
 
-    # --- E. EL + UNIFI AP (1. ETG) ---
-    add_poly_line(pb, [(81, 272), (340, 440)], C_NET, sw=2.0, dash="5,3")
-    add_ap(pb, 340, 440, "UniFi AP (1. etg)")
+    # --- E. UNIFI WI-FI 7 (FORSKUTT SØR + VEST INNE + 2 UTE-AP: NORD-PORTAL & SYD-VERANDA!) ---
+    add_poly_line(pb, [(81, 272), (390, 272), (390, -195)], C_NET, sw=2.0, dash="5,3")      # AP-UTE-N (Gårdsplass/garasje)
+    add_poly_line(pb, [(81, 272), (-60, 580)], C_NET, sw=2.0, dash="5,3")                   # AP-1V (Veststue + NV/SV skifer)
+    add_poly_line(pb, [(81, 272), (390, 272), (390, 920), (450, 920)], C_NET, sw=2.0, dash="5,3")  # AP-1S (Sør inne)
+    add_poly_line(pb, [(450, 920), (433, 1175)], C_NET, sw=2.0, dash="5,3")                 # AP-UTE-S (Sørterrasse/hage)
+    add_ap(pb, 390, -195, "AP-UTE-N (U7 Outdoor)")
+    add_ap(pb, -60, 580, "AP-1V (Vest)")
+    add_ap(pb, 450, 920, "AP-1S (Sør)")
+    add_ap(pb, 433, 1175, "AP-UTE-S (U7 Outdoor)")
 
     # --- VERTICAL RISER BADGES ---
     add_shaft_badge(pb, 81, 272, "S1", "El+Vent GJENNOM", C_EXH)
@@ -256,9 +266,11 @@ def draw_tech_2etg(pb: PlanBuilder):
     add_vent_valve(pb, 160, 370, "exhaust", "Avtr. Vask")
     add_vent_valve(pb, 660, 490, "exhaust", "Avtrekk Bad 2F")
 
-    # --- E. EL + UNIFI AP (2. ETG) ---
-    add_poly_line(pb, [(81, 272), (340, 520)], C_NET, sw=2.0, dash="5,3")
-    add_ap(pb, 340, 520, "UniFi AP (2. etg)")
+    # --- E. UNIFI WI-FI 7 (FORSKUTT NORD I 2. ETG — OVERLAPPER MOT 1. ETG SØR!) ---
+    add_poly_line(pb, [(81, 272), (410, 220)], C_NET, sw=2.0, dash="5,3")                   # AP-2N (Nord — Hall/Hovedsov)
+    add_poly_line(pb, [(81, 272), (360, 760)], C_NET, sw=1.8, dash="4,4", opacity=0.75)     # Opsjon trekkerør AP-2S (Sør)
+    add_ap(pb, 410, 220, "AP-2N (Nord)")
+    add_ap(pb, 360, 760, "AP-2S (opsjon)")
 
     # --- VERTICAL RISER BADGES ---
     add_shaft_badge(pb, 81, 272, "S1", "El+Vent GJENNOM", C_EXH)
@@ -290,8 +302,8 @@ def draw_tech_loft(pb: PlanBuilder):
     add_poly_line(pb, [(81, 272), (180, 272), (180, 920)], C_EL, sw=2.2, dash="8,4")
     add_poly_line(pb, [(81, 272), (240, 120)], C_EL, sw=2.6, dash="6,3")
     pb.text(240, 108, "50 mm Solskifer-rør (#106) → S1", size=7.2, weight="800", fill=C_EL)
-    add_poly_line(pb, [(81, 272), (433, 520)], C_NET, sw=2.0, dash="5,3")
-    add_ap(pb, 433, 520, "UniFi AP (Loft)")
+    add_poly_line(pb, [(81, 272), (433, 560)], C_NET, sw=2.0, dash="5,3")
+    add_ap(pb, 433, 560, "AP-L1 (Loft)")
 
     # --- VERTICAL RISER BADGES ---
     add_shaft_badge(pb, 81, 272, "S1", "El+Vent TOPP", C_EXH)

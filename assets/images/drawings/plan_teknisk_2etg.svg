@@ -426,10 +426,14 @@
 <line x1="1175.5" y1="1005.5" x2="1184.5" y2="1014.5" stroke="#7c3aed" stroke-width="1.8"/>
 <line x1="1175.5" y1="1014.5" x2="1184.5" y2="1005.5" stroke="#7c3aed" stroke-width="1.8"/>
 <text x="1180.0" y="997.0" font-size="6.6" font-weight="800" fill="#7c3aed" text-anchor="middle">Avtrekk Bad 2F</text>
-<path d="M 601.0 792.0 L 860.0 1040.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
-<circle cx="860.0" cy="1040.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
-<circle cx="860.0" cy="1040.0" r="4.5" fill="#0891b2"/>
-<text x="860.0" y="1060.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">UniFi AP (2. etg)</text>
+<path d="M 601.0 792.0 L 930.0 740.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
+<path d="M 601.0 792.0 L 880.0 1280.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" stroke-dasharray="4,4"/>
+<circle cx="930.0" cy="740.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
+<circle cx="930.0" cy="740.0" r="4.5" fill="#0891b2"/>
+<text x="930.0" y="760.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">AP-2N (Nord)</text>
+<circle cx="880.0" cy="1280.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
+<circle cx="880.0" cy="1280.0" r="4.5" fill="#0891b2"/>
+<text x="880.0" y="1300.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">AP-2S (opsjon)</text>
 <rect x="577.0" y="779.0" width="48.0" height="26.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6" rx="4"/>
 <text x="601.0" y="795.0" font-size="8.0" font-weight="900" fill="#ffffff" text-anchor="middle">S1</text>
 <text x="601.0" y="816.0" font-size="6.6" font-weight="800" fill="#7c3aed" text-anchor="middle">El+Vent GJENNOM</text>

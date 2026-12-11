@@ -630,10 +630,22 @@
 <text x="1200.0" y="1327.0" font-size="6.6" font-weight="800" fill="#7c3aed" text-anchor="middle">Avtrekk Kjøk.</text>
 <path d="M 1125.0 1280.0 L 1386.0 1280.0" fill="none" stroke="#4c1d95" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="6,3"/>
 <text x="1396.0" y="1284.0" font-size="7.2" font-weight="800" fill="#4c1d95" text-anchor="start">Ø160 Kjøkkenhette ut →</text>
-<path d="M 601.0 792.0 L 860.0 960.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
-<circle cx="860.0" cy="960.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
-<circle cx="860.0" cy="960.0" r="4.5" fill="#0891b2"/>
-<text x="860.0" y="980.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">UniFi AP (1. etg)</text>
+<path d="M 601.0 792.0 L 910.0 792.0 L 910.0 325.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
+<path d="M 601.0 792.0 L 460.0 1100.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
+<path d="M 601.0 792.0 L 910.0 792.0 L 910.0 1440.0 L 970.0 1440.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
+<path d="M 970.0 1440.0 L 953.0 1695.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
+<circle cx="910.0" cy="325.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
+<circle cx="910.0" cy="325.0" r="4.5" fill="#0891b2"/>
+<text x="910.0" y="345.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">AP-UTE-N (U7 Outdoor)</text>
+<circle cx="460.0" cy="1100.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
+<circle cx="460.0" cy="1100.0" r="4.5" fill="#0891b2"/>
+<text x="460.0" y="1120.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">AP-1V (Vest)</text>
+<circle cx="970.0" cy="1440.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
+<circle cx="970.0" cy="1440.0" r="4.5" fill="#0891b2"/>
+<text x="970.0" y="1460.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">AP-1S (Sør)</text>
+<circle cx="953.0" cy="1695.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
+<circle cx="953.0" cy="1695.0" r="4.5" fill="#0891b2"/>
+<text x="953.0" y="1715.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">AP-UTE-S (U7 Outdoor)</text>
 <rect x="577.0" y="779.0" width="48.0" height="26.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6" rx="4"/>
 <text x="601.0" y="795.0" font-size="8.0" font-weight="900" fill="#ffffff" text-anchor="middle">S1</text>
 <text x="601.0" y="816.0" font-size="6.6" font-weight="800" fill="#7c3aed" text-anchor="middle">El+Vent GJENNOM</text>

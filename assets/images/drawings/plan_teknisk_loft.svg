@@ -181,10 +181,10 @@
 <path d="M 611.0 752.0 L 710.0 752.0 L 710.0 1400.0" fill="none" stroke="#ca8a04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="8,4"/>
 <path d="M 611.0 752.0 L 770.0 600.0" fill="none" stroke="#ca8a04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="6,3"/>
 <text x="770.0" y="588.0" font-size="7.2" font-weight="800" fill="#ca8a04" text-anchor="middle">50 mm Solskifer-rør (#106) → S1</text>
-<path d="M 611.0 752.0 L 963.0 1000.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
-<circle cx="963.0" cy="1000.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
-<circle cx="963.0" cy="1000.0" r="4.5" fill="#0891b2"/>
-<text x="963.0" y="1020.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">UniFi AP (Loft)</text>
+<path d="M 611.0 752.0 L 963.0 1040.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
+<circle cx="963.0" cy="1040.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
+<circle cx="963.0" cy="1040.0" r="4.5" fill="#0891b2"/>
+<text x="963.0" y="1060.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">AP-L1 (Loft)</text>
 <rect x="587.0" y="739.0" width="48.0" height="26.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6" rx="4"/>
 <text x="611.0" y="755.0" font-size="8.0" font-weight="900" fill="#ffffff" text-anchor="middle">S1</text>
 <text x="611.0" y="776.0" font-size="6.6" font-weight="800" fill="#7c3aed" text-anchor="middle">El+Vent TOPP</text>
