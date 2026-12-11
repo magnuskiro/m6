@@ -293,16 +293,22 @@
 <line x1="1616.0" y1="627.2" x2="1644.0" y2="627.2" stroke="#334155" stroke-width="2"/>
 <line x1="1616.0" y1="1698.8" x2="1644.0" y2="1698.8" stroke="#334155" stroke-width="2"/>
 <text x="1654.0" y="1163.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1654.0 1163.0)">8: 10,716 m innvendig + 2,10 m nord-kjeller</text>
-<path d="M 845.0 1475.0 L 845.0 1120.0 L 930.0 1046.0 L 1005.0 1046.0 L 1210.0 840.0 L 1210.0 636.0 L 1378.0 636.0 L 1480.0 636.0" fill="none" stroke="#92400e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
-<path d="M 1325.0 1540.0 L 1325.0 1060.0 L 1210.0 1060.0 L 1210.0 840.0" fill="none" stroke="#92400e" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="10,4"/>
-<path d="M 1170.0 778.0 L 1210.0 778.0" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
-<path d="M 1278.0 675.0 L 1210.0 636.0" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
-<path d="M 1252.0 780.0 L 1210.0 780.0" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
-<path d="M 1252.0 866.0 L 1210.0 866.0" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
-<text x="1445.0" y="622.0" font-size="7.6" font-weight="800" fill="#92400e" text-anchor="middle">110 mm kloakk (2014) →</text>
+<path d="M 965.0 830.0 L 1170.0 775.0 L 1210.0 765.0 L 1378.0 725.0 L 1480.0 700.0" fill="none" stroke="#92400e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<text x="1445.0" y="688.0" font-size="7.4" font-weight="800" fill="#92400e" text-anchor="middle">110 mm ut østvegg (2014) →</text>
+<text x="1075.0" y="790.0" font-size="6.6" font-weight="800" fill="#92400e" text-anchor="middle" transform="rotate(-15 1075.0 790.0)">Eksist. 4&quot; soilrør</text>
+<path d="M 845.0 1475.0 L 1025.0 1120.0 L 1060.0 1046.0 L 1170.0 775.0" fill="none" stroke="#92400e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<text x="988.0" y="1285.0" font-size="6.6" font-weight="800" fill="#92400e" text-anchor="middle" transform="rotate(-63 988.0 1285.0)">Eksist. 4&quot; sementrør</text>
+<path d="M 846.0 1120.0 L 1025.0 1120.0" fill="none" stroke="#92400e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<path d="M 930.0 1046.0 L 1060.0 1046.0" fill="none" stroke="#92400e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<path d="M 1210.0 636.0 L 1210.0 765.0" fill="none" stroke="#92400e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<path d="M 1170.0 778.0 L 1170.0 775.0" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<path d="M 1278.0 675.0 L 1210.0 725.0" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<path d="M 1252.0 780.0 L 1210.0 765.0" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<path d="M 1252.0 866.0 L 1210.0 866.0 L 1210.0 765.0" fill="none" stroke="#92400e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<path d="M 1325.0 1540.0 L 1325.0 742.0 L 1305.0 742.0" fill="none" stroke="#92400e" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="10,4"/>
 <path d="M 1451.0 487.0 L 1530.0 487.0 L 1530.0 370.0" fill="none" stroke="#0369a1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="6,4"/>
 <text x="1530.0" y="360.0" font-size="7.0" font-weight="800" fill="#0369a1" text-anchor="middle">Overvann (2014) ↑</text>
-<text x="1300.0" y="1280.0" font-size="6.6" font-weight="800" fill="#92400e" text-anchor="middle" transform="rotate(-90 1300.0 1280.0)">75 mm fra 1F kjøkken (S4)</text>
+<text x="1306.0" y="1280.0" font-size="6.6" font-weight="800" fill="#92400e" text-anchor="middle" transform="rotate(-90 1306.0 1280.0)">75 mm fra 1F kjøkken (S4)</text>
 <path d="M 200.0 1460.0 L 566.0 1460.0 L 680.0 1460.0 L 680.0 1320.0 L 915.0 1118.0" fill="none" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
 <text x="260.0" y="1448.0" font-size="7.4" font-weight="800" fill="#0284c7" text-anchor="middle">1&quot; vanninntak vest →</text>
 <path d="M 915.0 1118.0 L 930.0 1046.0" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>

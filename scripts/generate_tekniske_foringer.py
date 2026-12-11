@@ -90,21 +90,29 @@ def add_manifold(pb: PlanBuilder, x, y, label="VBV-fordeler"):
 def draw_tech_kjeller(pb: PlanBuilder):
     gkl.draw_konsolidering_kjeller(pb)
 
-    # --- A. AVLØP / SOIL (110 mm hovedstamme under såle -> ut ved NØ til kommunal kloakk 2014!) ---
-    # Hovedstamme under gulv: U.08 sluk -> U.11 sluk/S2 -> U.03/U.04 våtvegg (S3 ved 690,56) -> ut NØ (2014 separert kloakk)
-    add_poly_line(pb, [(325, 895), (325, 540), (410, 466), (485, 466), (690, 260), (690, 56), (858, 56), (960, 56)], C_SOIL, sw=4.2)
-    # S4 kjøkkenavløp fra 1F (805, 960) i himling/vegg nordover til S3!
-    add_poly_line(pb, [(805, 960), (805, 480), (690, 480), (690, 260)], C_SOIL, sw=3.0, dash="10,4")
-    # Grener til U.03 Kjøkken vask/oppvask & U.04 Bad (dusj, WC, servant)
-    add_poly_line(pb, [(650, 198), (690, 198)], C_SOIL, sw=2.6)
-    add_poly_line(pb, [(758, 95), (690, 56)], C_SOIL, sw=2.6)
-    add_poly_line(pb, [(732, 200), (690, 200)], C_SOIL, sw=2.6)
-    add_poly_line(pb, [(732, 286), (690, 286)], C_SOIL, sw=2.6)
-    pb.text(925, 42, "110 mm kloakk (2014) →", size=7.6, weight="800", fill=C_SOIL)
+    # --- A. AVLØP / SOIL — TILPASSET 100 % TIL EKSISTERENDE RØR FRA BESTEFARS TEGNING (side_08.jpg)! ---
+    # 1) Eksisterende 4" SOILRØR (hovedstamme): fra gl. nedløp bad (445, 250) rett ØNØ gjennom U.03 & U.04 og UT GJENNOM ØSTVEGGEN (858, 145) -> 2014 kloakk!
+    add_poly_line(pb, [(445, 250), (650, 195), (690, 185), (858, 145), (960, 120)], C_SOIL, sw=4.4)
+    pb.text(925, 108, "110 mm ut østvegg (2014) →", size=7.4, weight="800", fill=C_SOIL)
+    pb.text(555, 210, "Eksist. 4\" soilrør", size=6.6, weight="800", fill=C_SOIL, rotate=-15)
+    # 2) Eksisterende 4" SEMENTRØR samlestamme under gulv: U.08 SLUK (325, 895) -> diagonalt NNØ gjennom U.05/U.03 -> møter 4" soilrør ved (650, 195)!
+    add_poly_line(pb, [(325, 895), (505, 540), (540, 466), (650, 195)], C_SOIL, sw=3.6)
+    pb.text(468, 705, "Eksist. 4\" sementrør", size=6.6, weight="800", fill=C_SOIL, rotate=-63)
+    # 3) Eksisterende grenrør fra U.11 SLUK (326, 540) rett østover til samlestammen (505, 540) + S2 (410, 466) rett inn ved gl. kjøkkennedløp (540, 466)!
+    add_poly_line(pb, [(326, 540), (505, 540)], C_SOIL, sw=2.8)
+    add_poly_line(pb, [(410, 466), (540, 466)], C_SOIL, sw=3.2)
+    # 4) Nye tilkoblinger i U.03/U.04 våtvegg (#96) + S3 (690, 56 fra 1F Bad/WC) rett ned på hoved-soilrøret ved (690, 185)!
+    add_poly_line(pb, [(690, 56), (690, 185)], C_SOIL, sw=3.4)
+    add_poly_line(pb, [(650, 198), (650, 195)], C_SOIL, sw=2.6)                       # U.03 Kjøkken vask/oppvask rett på krysset!
+    add_poly_line(pb, [(758, 95), (690, 145)], C_SOIL, sw=2.6)                        # U.04 Bad dusj -> S3
+    add_poly_line(pb, [(732, 200), (690, 185)], C_SOIL, sw=2.6)                       # U.04 Bad WC -> hovedstamme
+    add_poly_line(pb, [(732, 286), (690, 286), (690, 185)], C_SOIL, sw=2.6)           # U.04 Bad servant -> hovedstamme
+    # 5) S4 kjøkkenavløp fra 1F (805, 960) i himling langs østveggen nordover -> kobles på hoved-soilrøret i U.04 ved (785, 162)!
+    add_poly_line(pb, [(805, 960), (805, 162), (785, 162)], C_SOIL, sw=3.0, dash="10,4")
     # Separat overvann (2014) fra nedtrappet repos-sluk (-0,54 m) nordøstover!
     add_poly_line(pb, [(931, -93), (1010, -93), (1010, -210)], "#0369a1", sw=2.4, dash="6,4")
     pb.text(1010, -220, "Overvann (2014) ↑", size=7.0, weight="800", fill="#0369a1")
-    pb.text(780, 700, "75 mm fra 1F kjøkken (S4)", size=6.6, weight="800", fill=C_SOIL, rotate=-90)
+    pb.text(786, 700, "75 mm fra 1F kjøkken (S4)", size=6.6, weight="800", fill=C_SOIL, rotate=-90)
 
     # --- B. TAPPEVANN (KV/VV) fra 1" inntak vest -> U.11 Ford. Vann -> S2, S3 (Bad/Kjøkken), S4 & utekran ---
     add_poly_line(pb, [(-320, 880), (46, 880), (160, 880), (160, 740), (395, 538)], C_WATER, sw=3.2)
