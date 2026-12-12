@@ -315,7 +315,8 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
         pb.rect(WX0 + 42, WY2_EX - 80, 294, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
         pb.text(WX0 + 158, WY1_EX + 64, "Matbod-hyller 40 (2,3 m)", size=6.8, weight="700", fill="#047857")
         pb.text(-35, WY2_EX - 57, "Hyller / Fryser / Vin (2,9 m)", size=6.8, weight="700", fill="#047857")
-    pb.text(808, 938, "Rømningsvindu", size=6.6, weight="800", fill="#047857", rotate=-90)
+    pb.text(808, 966, "Rømningsvindu 120×80", size=6.4, weight="800", fill="#047857", rotate=-90)
+    pb.text(808, 605, "Rømningsvindu 120×80", size=6.4, weight="800", fill="#047857", rotate=-90)
 
     # U.11 VÅT-TEKNISK ROM (EXACT laser D=2,754 × 5=2,935 m = 8,1 m²):
     # Varmepumpe + VVB 300 L + Akkumulatortank + Fordelingsskap Vann & Vannbåren varme (VBV) + Rørsjakt 1F+2F + SLUK + Radon!
@@ -346,11 +347,11 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     draw_circle(pb, 325, 895, 16, fill="#ffffff", stroke="#0284c7", sw=1.5)
     pb.text(325, 924, "SLUK", size=7.6, weight="800", fill="#0369a1")
 
-    # Windows (3 stk 100×60 cm TEK17 rømningsvinduer mot øst — 100 % linjert med 3D-modell & 1F/2F vindusaksene!)
+    # Windows (2 stk 120×80 cm TEK17 rømningsvinduer i U.05/U.06 + 100×60 cm luftevindu i U.04 Bad — 100 % linjert med 3D!)
     pb.window_v(WX0 + 19, 560, 658, 38)
-    pb.window_v(FX1 - 19, 150, 250, 38)    # U.04 Bad nord (Y_3d=916..1016 — 1,50 m klar av nord-tilbygget!)
-    pb.window_v(FX1 - 19, 555, 655, 38)    # U.05 Stue midt (Y_3d=511..611 — midt under vindusparet!)
-    pb.window_v(FX1 - 19, 916, 1016, 38)   # U.06/U.07 Soverom sør (Y_3d=150..250 — rett under østvindu #4!)
+    pb.window_v(FX1 - 19, 150, 250, 38)    # U.04 Bad nord: 100×60 luftevindu (Y_3d=916..1016 — 1,50 m klar av nord-tilbygget!)
+    pb.window_v(FX1 - 19, 545, 665, 38)    # U.05 Stue midt: 120×80 cm TEK17 rømningsvindu (Y_3d=501..621, fri åpn. >=90×60!)
+    pb.window_v(FX1 - 19, 906, 1026, 38)   # U.06/U.07 Soverom sør: 120×80 cm TEK17 rømningsvindu (Y_3d=140..260, rett under østvindu #4!)
 
     # Exact 5 red load-bearing reference points from 1. & 2. etg
     for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:

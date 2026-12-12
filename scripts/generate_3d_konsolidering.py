@@ -326,12 +326,12 @@ def add_main_house_shell(sc: Scene3D, view: str):
                 add_kors_east(sc, W_MAIN, 596.0, 656.0, 410, 550, single=True, layer=3)
             else:
                 add_kors_east(sc, W_MAIN, y1, y2, 410, 550, layer=3)
-        # 3 stk TEK17 rømningsvinduer i kjelleren på ØSTVEGGEN (100×60 cm m/ lysgrav: U.06/U.07 Sov sør, U.05 Stue midt, U.04 Bad nord!)
-        for ky1, ky2 in [(150.0, 250.0), (511.0, 611.0), (916.0, 1016.0)]:
-            # Lysgrav (betongkant på bakkenivå X=866..920, dyp mørk åpning)
-            sc.add_poly([(W_MAIN, ky1 - 10, 2), (W_MAIN + 54, ky1 - 10, 2), (W_MAIN + 54, ky2 + 10, 2), (W_MAIN, ky2 + 10, 2)],
+        # Kjellervinduer på ØSTVEGGEN: 2 stk 120×80 cm TEK17 rømningsvinduer (U.06/U.07 Sov sør + U.05 Stue midt, 75 cm lysgrav) + 100×60 cm i U.04 Bad nord!
+        for ky1, ky2, l_d in [(140.0, 260.0, 74.0), (501.0, 621.0, 74.0), (916.0, 1016.0, 54.0)]:
+            # Lysgrav (betongkant på bakkenivå X=866..866+l_d, dyp mørk åpning)
+            sc.add_poly([(W_MAIN, ky1 - 10, 2), (W_MAIN + l_d, ky1 - 10, 2), (W_MAIN + l_d, ky2 + 10, 2), (W_MAIN, ky2 + 10, 2)],
                         "#94a3b8", stroke="#334155", sw=1.1, layer=1, auto_shade=False)
-            sc.add_poly([(W_MAIN + 6, ky1 - 2, 2.8), (W_MAIN + 46, ky1 - 2, 2.8), (W_MAIN + 46, ky2 + 2, 2.8), (W_MAIN + 6, ky2 + 2, 2.8)],
+            sc.add_poly([(W_MAIN + 6, ky1 - 2, 2.8), (W_MAIN + l_d - 8, ky1 - 2, 2.8), (W_MAIN + l_d - 8, ky2 + 2, 2.8), (W_MAIN + 6, ky2 + 2, 2.8)],
                         "#1e293b", stroke="#334155", sw=0.9, layer=1, auto_shade=False)
             # Rømningsvindu i grunnmur (hvit karm + glass synlig i grunnmur + ned i lysgrav)
             sc.add_poly([(W_MAIN + 1.0, ky1 - 4, 2), (W_MAIN + 1.0, ky2 + 4, 2), (W_MAIN + 1.0, ky2 + 4, 36), (W_MAIN + 1.0, ky1 - 4, 36)],
