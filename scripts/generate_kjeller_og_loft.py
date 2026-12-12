@@ -69,9 +69,9 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     XN_C2 = IX0 + 396.5            # 442.55 (west face of north center bearing wall)
     XN_B1 = XN_C2 + 17.9           # 460.45 (east face -> west inner face of U.03 Kontor!)
 
-    # NEW 15 cm Leca/concrete wall between U.03 Kontor (~2,23 m) & U.04 Bad (~1,21 m) per Issue #96!
-    XN_BAD_E = IX1 - 121.4         # 698.55 (west face of U.04 Bad = 1,214 m wide!)
-    XN_BAD_W = XN_BAD_E - 15.0     # 683.55 (15 cm Leca/concrete wall -> U.03 Kontor = 223,1 cm wide!)
+    # FAKTISK MURET 15 cm Leca/våtvegg mellom U.03 Kjøkken (205 cm) & U.04 Bad (138 cm) — vegger rettes parallelle (#96)!
+    XN_BAD_E = IX1 - 138.0         # 681.95 (west face of U.04 Bad = 1,38 m wide!)
+    XN_BAD_W = XN_BAD_E - 15.0     # 666.95 (15 cm Leca wall -> U.03 Kjøkken = ~2,05 m innv. bredde m/ puss!)
     # U.03 Kontor / Sov = ~6,5 m² mot nord (2,23 × 2,91 m -> Y = 47..338); sør for Y=348 blir åpen gang inn i U.05 Kjøkken!
     YU3_S = IY0 + 291.0            # 338.2 (south inner face of U.03 Kontor -> 2,23 × 2,91 = 6,5 m²!)
 
@@ -257,30 +257,31 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.rect(PX1 + 54, PY1 + 14, 26, 27, fill="#fef3c7", stroke="#78350f", sw=1.5)
     pb.text((PX1 + PX2) / 2, PY1 - 9, "PIPE 95×55", size=8.0, weight="800", fill="#9a3412")
 
-    # U.04 Bad fixtures (1,21 × 4,11 m = 5,0 m²: dusj nord, WC + servant langs ny 15 cm vegg!)
-    pb.rect(XN_BAD_E + 6, IY0 + 6, 110, 95, fill="#bae6fd", stroke="#0284c7", sw=1.3, rx=3)
-    pb.text(XN_BAD_E + 61, IY0 + 56, "Dusj 90×110", size=7.2, weight="700", fill="#0369a1")
-    pb.rect(XN_BAD_E + 8, 178, 52, 36, fill="#ffffff", stroke="#475569", sw=1.2, rx=4)
-    pb.text(XN_BAD_E + 34, 200, "WC", size=7.0, weight="700", fill="#334155")
+    # U.04 Bad fixtures (1,38 × 4,11 m = 5,7 m²: romslig 90×138 dusj nord, WC m/ 68 cm benplass + servant langs 15 cm våtvegg!)
+    pb.rect(XN_BAD_E + 6, IY0 + 6, 126, 95, fill="#bae6fd", stroke="#0284c7", sw=1.3, rx=3)
+    pb.text(XN_BAD_E + 69, IY0 + 56, "Dusj 90×138", size=7.2, weight="700", fill="#0369a1")
+    pb.rect(XN_BAD_E + 8, 178, 56, 38, fill="#ffffff", stroke="#475569", sw=1.2, rx=4)
+    pb.text(XN_BAD_E + 36, 201, "WC", size=7.0, weight="700", fill="#334155")
     pb.rect(XN_BAD_E + 8, 240, 48, 86, fill="#ffffff", stroke="#475569", sw=1.2, rx=3)
     pb.text(XN_BAD_E + 32, 286, "Servant", size=6.8, weight="700", fill="#334155", rotate=-90)
 
-    # U.03 KJØKKEN (~6,5 m² + gangovergang = ~9,1 m²) — L-kjøkken langs nordvegg + ny 15 cm Leca-våtvegg (vegg-i-vegg m/ U.04 Bad!)
-    pb.rect(464, 52, 60, 60, fill="#f1f5f9", stroke="#334155", sw=1.3, rx=2)
-    pb.text(494, 86, "Kjøl", size=6.8, weight="700", fill="#334155")
-    pb.rect(526, 52, 154, 58, fill="#ffffff", stroke="#475569", sw=1.3)
-    pb.rect(544, 58, 60, 44, fill="#f1f5f9", stroke="#334155", sw=1.2, rx=2)
-    pb.text(574, 84, "Komfyr", size=6.8, weight="700", fill="#334155")
-    pb.rect(622, 110, 58, 224, fill="#ffffff", stroke="#475569", sw=1.3)
-    pb.rect(628, 165, 44, 60, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=2)
-    pb.text(650, 198, "Vask", size=6.8, weight="700", fill="#0369a1")
-    pb.text(650, 272, "Oppv.", size=6.6, weight="600", fill="#64748b")
-    # Lite spisebord (105 × 65 cm) m/ 3 stoler langs vestveggen i U.03 Kjøkken!
+    # U.03 KJØKKEN (~8,4 m², 2,05 m bred — L-kjøkken langs nordvegg + ny 15 cm Leca-våtvegg, 145 cm fri gulvplass foran benk!)
+    pb.rect(464, 52, 58, 58, fill="#f1f5f9", stroke="#334155", sw=1.3, rx=2)
+    pb.text(493, 85, "Kjøl", size=6.8, weight="700", fill="#334155")
+    pb.rect(524, 52, 139, 58, fill="#ffffff", stroke="#475569", sw=1.3)
+    pb.rect(536, 58, 58, 44, fill="#f1f5f9", stroke="#334155", sw=1.2, rx=2)
+    pb.text(565, 84, "Komfyr", size=6.8, weight="700", fill="#334155")
+    pb.rect(605, 110, 58, 205, fill="#ffffff", stroke="#475569", sw=1.3)
+    pb.rect(611, 162, 44, 58, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=2)
+    pb.text(633, 194, "Vask", size=6.8, weight="700", fill="#0369a1")
+    pb.text(633, 266, "Oppv.", size=6.6, weight="600", fill="#64748b")
+    # Lite spisebord (105 × 65 cm) m/ stoler i overgangen U.03 / U.05 (klar av kjøkkenbenken!)
     if not getattr(pb, "tech_mode", False):
-        pb.rect(468, 185, 68, 110, fill="#ffffff", stroke="#b45309", sw=1.4, rx=4)
-        pb.text(502, 240, "Spisebord", size=7.0, weight="700", fill="#92400e", rotate=-90)
-        for chy in [202, 254]:
-            pb.rect(538, chy, 16, 28, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
+        pb.rect(468, 316, 108, 66, fill="#ffffff", stroke="#b45309", sw=1.4, rx=4)
+        pb.text(522, 353, "Spisebord", size=7.0, weight="700", fill="#92400e")
+        for chx in [484, 534]:
+            pb.rect(chx, 298, 26, 15, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
+            pb.rect(chx, 385, 26, 15, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
 
         # U.05 STUE (~9,0 m² — åpen fra U.03 Kjøkken -> ~18 m² samlet Stue/Kjøkken med østvindu!)
         # TV-benk (145 × 38 cm) på nord-øst veggstubbe YE1_S
@@ -364,8 +365,8 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # 7. ARCHITECT'S ROOM NUMBERING (U.01–U.12) & LASER DIMENSIONS
     # =========================================================================
     pb.room_label(345, 378, "U.02 / U.12 Gang & Trapp", "~14,4 m²", "(tørr-teknisk El/Vent under trapp!)")
-    pb.room_label(572, 348, "U.03 Kjøkken", "~9,1 m²", "(åpent til U.05 • våtvegg m/ Bad)")
-    pb.room_label(759, 360, "U.04 Bad", "~5,0 m²", "(1,21 × 4,11 m)")
+    pb.room_label(550, 245, "U.03 Kjøkken", "~8,4 m²", "(2,05 m bred • 145 cm foran benk)")
+    pb.room_label(751, 360, "U.04 Bad", "~5,7 m²", "(1,38 × 4,11 m • 68 cm WC)")
     pb.room_label(282, 608, "U.11 Våt-teknisk", "~8,1 m²", "(VP • VVB • Akk • Vann • VBV)")
     pb.room_label(620, 555, "U.05 Stue", "~9,0 m²", "(~18 m² m/ U.03 • østvindu)")
     pb.room_label(-40, 625, "U.10 Matbod", "~9,5 m²", "(helt åpent • skrå NØ-dør)")

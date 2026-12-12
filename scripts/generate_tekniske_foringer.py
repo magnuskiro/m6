@@ -107,7 +107,7 @@ def draw_tech_kjeller(pb: PlanBuilder):
 
     # --- A. AVLØP / SOIL — TILPASSET 100 % TIL EKSISTERENDE RØR FRA BESTEFARS TEGNING (side_08.jpg)! ---
     # 1) Eksisterende 4" SOILRØR (hovedstamme): fra gl. nedløp bad (445, 250) rett ØNØ gjennom U.03 & U.04 og UT GJENNOM ØSTVEGGEN (858, 145) -> 2014 kloakk!
-    add_poly_line(pb, [(445, 250), (650, 195), (690, 185), (858, 145), (960, 120)], C_SOIL, sw=4.4)
+    add_poly_line(pb, [(445, 250), (650, 195), (674, 189), (858, 145), (960, 120)], C_SOIL, sw=4.4)
     pb.text(925, 108, "110 mm ut østvegg (2014) →", size=7.4, weight="800", fill=C_SOIL)
     pb.text(555, 210, "Eksist. 4\" soilrør", size=6.6, weight="800", fill=C_SOIL, rotate=-15)
     # 2) Eksisterende 4" SEMENTRØR samlestamme under gulv: U.08 SLUK (325, 895) -> diagonalt NNØ gjennom U.05/U.03 -> møter 4" soilrør ved (650, 195)!
@@ -116,12 +116,12 @@ def draw_tech_kjeller(pb: PlanBuilder):
     # 3) Eksisterende grenrør fra U.11 SLUK (326, 540) rett østover til samlestammen (505, 540) + S2 (410, 466) rett inn ved gl. kjøkkennedløp (540, 466)!
     add_poly_line(pb, [(326, 540), (505, 540)], C_SOIL, sw=2.8)
     add_poly_line(pb, [(410, 466), (540, 466)], C_SOIL, sw=3.2)
-    # 4) Nye tilkoblinger i U.03/U.04 våtvegg (#96) + S3 (690, 56 fra 1F Bad/WC) rett ned på hoved-soilrøret ved (690, 185)!
-    add_poly_line(pb, [(690, 56), (690, 185)], C_SOIL, sw=3.4)
-    add_poly_line(pb, [(650, 198), (650, 195)], C_SOIL, sw=2.6)                       # U.03 Kjøkken vask/oppvask rett på krysset!
-    add_poly_line(pb, [(758, 95), (690, 145)], C_SOIL, sw=2.6)                        # U.04 Bad dusj -> S3
-    add_poly_line(pb, [(732, 200), (690, 185)], C_SOIL, sw=2.6)                       # U.04 Bad WC -> hovedstamme
-    add_poly_line(pb, [(732, 286), (690, 286), (690, 185)], C_SOIL, sw=2.6)           # U.04 Bad servant -> hovedstamme
+    # 4) Nye tilkoblinger i U.03/U.04 våtvegg (X=667..682, #96) + S3 (674, 56 fra 1F Bad/WC) rett ned på hoved-soilrøret ved (674, 189)!
+    add_poly_line(pb, [(674, 56), (674, 189)], C_SOIL, sw=3.4)
+    add_poly_line(pb, [(633, 194), (650, 195)], C_SOIL, sw=2.6)                       # U.03 Kjøkken vask/oppvask rett på krysset!
+    add_poly_line(pb, [(751, 95), (674, 145)], C_SOIL, sw=2.6)                        # U.04 Bad dusj -> S3
+    add_poly_line(pb, [(718, 200), (674, 189)], C_SOIL, sw=2.6)                       # U.04 Bad WC -> hovedstamme
+    add_poly_line(pb, [(714, 286), (674, 286), (674, 189)], C_SOIL, sw=2.6)           # U.04 Bad servant -> hovedstamme
     # 5) S4 kjøkkenavløp fra 1F (805, 960) i himling langs østveggen nordover -> kobles på hoved-soilrøret i U.04 ved (785, 162)!
     add_poly_line(pb, [(805, 960), (805, 162), (785, 162)], C_SOIL, sw=3.0, dash="10,4")
     # Separat overvann (2014) fra nedtrappet repos-sluk (-0,54 m) nordøstover!
@@ -133,7 +133,7 @@ def draw_tech_kjeller(pb: PlanBuilder):
     add_poly_line(pb, [(-320, 880), (46, 880), (160, 880), (160, 740), (395, 538)], C_WATER, sw=3.2)
     pb.text(-260, 868, "1\" vanninntak vest →", size=7.4, weight="800", fill=C_WATER)
     add_poly_line(pb, [(395, 538), (410, 466)], C_WATER, sw=2.8)
-    add_poly_line(pb, [(395, 538), (460, 415), (690, 415), (690, 56)], C_WATER, sw=2.6)
+    add_poly_line(pb, [(395, 538), (460, 415), (674, 415), (674, 56)], C_WATER, sw=2.6)
     add_poly_line(pb, [(395, 538), (460, 480), (805, 480), (805, 960)], C_WATER, sw=2.2, dash="7,4")
 
     # --- C. VANNBÅREN VARME (VBV) + H2O PEIS (S5) ---
@@ -172,7 +172,7 @@ def draw_tech_kjeller(pb: PlanBuilder):
     # --- VERTICAL RISER BADGES (100 % IDENTICAL COORDS ON ALL 4 FLOORS!) ---
     add_shaft_badge(pb, 81, 272, "S1", "El+Vent OPP", C_EXH)
     add_shaft_badge(pb, 410, 466, "S2", "Våt/Soil OPP", C_WATER)
-    add_shaft_badge(pb, 690, 56, "S3", "NØ Våt OPP", C_SOIL)
+    add_shaft_badge(pb, 674, 56, "S3", "NØ Våt OPP", C_SOIL)
     add_shaft_badge(pb, 805, 960, "S4", "Kjøk. 1F NED", C_SOIL)
     add_shaft_badge(pb, 182, 730, "S5", "H2O Peis NED", C_VBV)
 
@@ -183,21 +183,21 @@ def draw_tech_kjeller(pb: PlanBuilder):
 def draw_tech_1etg(pb: PlanBuilder):
     gk.draw_konsolidering_floor1(pb)
 
-    # --- A. AVLØP / SOIL (110 mm ned i S3 ved nordvegg bak Vask/Tørk + 75 mm ned i S4 ved Belfast-vask) ---
-    # S3 (690, 56) sitter 100 % skjult bak Vask/Tørk mot nordvegg — rett ned i 15 cm Leca våtvegg i kjeller!
-    add_poly_line(pb, [(540, 80), (690, 56)], C_SOIL, sw=3.4)                         # WC sluse -> S3
-    add_poly_line(pb, [(540, 195), (690, 195), (690, 56)], C_SOIL, sw=3.0)            # Dusj NV -> S3
-    add_poly_line(pb, [(745, 56), (690, 56)], C_SOIL, sw=3.0)                         # Vask/Tørk -> S3
-    add_poly_line(pb, [(810, 220), (810, 56), (690, 56)], C_SOIL, sw=3.0)             # Badekar -> S3
-    add_poly_line(pb, [(740, 340), (690, 340), (690, 56)], C_SOIL, sw=2.8)            # Servant -> S3
+    # --- A. AVLØP / SOIL (110 mm ned i S3 ved nordvegg bak WC/Vask-Tørk + 75 mm ned i S4 ved Belfast-vask) ---
+    # S3 (674, 56) sitter 100 % skjult bak WC/Vask-Tørk mot nordvegg — rett ned i ny 15 cm Leca våtvegg (X=667..682) i kjeller!
+    add_poly_line(pb, [(540, 80), (674, 56)], C_SOIL, sw=3.4)                         # WC sluse -> S3
+    add_poly_line(pb, [(540, 195), (674, 195), (674, 56)], C_SOIL, sw=3.0)            # Dusj NV -> S3
+    add_poly_line(pb, [(745, 56), (674, 56)], C_SOIL, sw=3.0)                         # Vask/Tørk -> S3
+    add_poly_line(pb, [(810, 220), (810, 56), (674, 56)], C_SOIL, sw=3.0)             # Badekar -> S3
+    add_poly_line(pb, [(740, 340), (674, 340), (674, 56)], C_SOIL, sw=2.8)            # Servant -> S3
     # Kjøkken 1.etg Belfast-vask + oppvask -> rett ned i S4 (805, 960)!
     add_poly_line(pb, [(805, 1040), (805, 960)], C_SOIL, sw=3.2)
 
     # --- B. TAPPEVANN (KV/VV) fra S3 til Bad/WC + frostfri utekran nord, og fra S4 til Kjøkken 1.etg ---
-    add_poly_line(pb, [(690, 56), (690, 35), (520, 35), (520, -184)], C_WATER, sw=2.4, dash="6,3")
+    add_poly_line(pb, [(674, 56), (674, 35), (520, 35), (520, -184)], C_WATER, sw=2.4, dash="6,3")
     pb.text(460, -184, "Frostfri utekran", size=7.0, weight="800", fill=C_WATER, anchor="end")
-    add_poly_line(pb, [(690, 56), (540, 195)], C_WATER, sw=2.2)
-    add_poly_line(pb, [(690, 56), (800, 180)], C_WATER, sw=2.2)
+    add_poly_line(pb, [(674, 56), (540, 195)], C_WATER, sw=2.2)
+    add_poly_line(pb, [(674, 56), (800, 180)], C_WATER, sw=2.2)
     add_poly_line(pb, [(805, 960), (805, 1020)], C_WATER, sw=2.4)
 
     # --- C. VANNBÅREN VARME (VBV-fordeler i Kott under trapp / ved S2 + H2O Peis S5 rett ned til Akkumulator!) ---
@@ -239,7 +239,7 @@ def draw_tech_1etg(pb: PlanBuilder):
     # --- VERTICAL RISER BADGES ---
     add_shaft_badge(pb, 81, 272, "S1", "El+Vent GJENNOM", C_EXH)
     add_shaft_badge(pb, 410, 466, "S2", "Våt/Soil GJENNOM", C_WATER)
-    add_shaft_badge(pb, 690, 56, "S3", "NØ Våt (stopper 1F)", C_SOIL)
+    add_shaft_badge(pb, 674, 56, "S3", "NØ Våt (stopper 1F)", C_SOIL)
     add_shaft_badge(pb, 805, 960, "S4", "Kjøk. 1F NED", C_SOIL)
     add_shaft_badge(pb, 182, 730, "S5", "H2O Peis NED", C_VBV)
 
@@ -360,7 +360,7 @@ def legend_footer(W, H):
         out.append(f'<line x1="{x}" y1="{y - 5}" x2="{x + 36}" y2="{y - 5}" stroke="{col}" stroke-width="4.5" stroke-linecap="round"/>')
         out.append(f'<text x="{x + 46}" y="{y}" font-size="14.5" font-weight="700" fill="#1e293b">{esc(txt)}</text>')
     out.append(f'<line x1="82" y1="{y3 - 17}" x2="{W - 82}" y2="{y3 - 17}" stroke="#e2e8f0" stroke-width="1.2"/>')
-    out.append(f'<text x="88" y="{y3}" font-size="13.5" font-weight="800" fill="#475569">{esc("Vertikale sjakter (100 % linjert Kjeller–Loft): S1=(81,272) El+Vent • S2=(410,466) Våt/Soil • S3=(690,56) NØ Våt • S4=(805,960) Kjøk. 1F • S5=(182,730) H2O Peis")}</text>')
+    out.append(f'<text x="88" y="{y3}" font-size="13.5" font-weight="800" fill="#475569">{esc("Vertikale sjakter (100 % linjert Kjeller–Loft): S1=(81,272) El+Vent • S2=(410,466) Våt/Soil • S3=(674,56) NØ Våt • S4=(805,960) Kjøk. 1F • S5=(182,730) H2O Peis")}</text>')
     return out
 
 
