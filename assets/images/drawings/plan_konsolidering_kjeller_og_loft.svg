@@ -211,9 +211,9 @@
 <rect x="256.0" y="1140.0" width="38.0" height="98.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="270.0" y1="1140.0" x2="270.0" y2="1238.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="280.0" y1="1140.0" x2="280.0" y2="1238.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="1300.0" y="730.0" width="38.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="1314.0" y1="730.0" x2="1314.0" y2="830.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="1324.0" y1="730.0" x2="1324.0" y2="830.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1300.0" y="720.0" width="38.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1314.0" y1="720.0" x2="1314.0" y2="840.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1324.0" y1="720.0" x2="1324.0" y2="840.0" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="1300.0" y="1125.0" width="38.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="1314.0" y1="1125.0" x2="1314.0" y2="1245.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="1324.0" y1="1125.0" x2="1324.0" y2="1245.0" stroke="#0284c7" stroke-width="3.5"/>

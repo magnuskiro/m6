@@ -326,8 +326,8 @@ def add_main_house_shell(sc: Scene3D, view: str):
                 add_kors_east(sc, W_MAIN, 596.0, 656.0, 410, 550, single=True, layer=3)
             else:
                 add_kors_east(sc, W_MAIN, y1, y2, 410, 550, layer=3)
-        # Kjellervinduer på ØSTVEGGEN: 2 stk 120×80 cm TEK17 rømningsvinduer (U.06/U.07 Sov sør + U.05 Stue midt, 75 cm lysgrav) + 100×60 cm i U.04 Bad nord!
-        for ky1, ky2, l_d in [(140.0, 260.0, 74.0), (501.0, 621.0, 74.0), (916.0, 1016.0, 54.0)]:
+        # 3 HELT LIKE kjellervinduer på ØSTVEGGEN (3 × 120×80 cm TEK17 rømningsvinduer + 75 cm lysgrav: U.06/U.07 Sov, U.05 Stue, U.04 Bad!)
+        for ky1, ky2, l_d in [(140.0, 260.0, 75.0), (501.0, 621.0, 75.0), (906.0, 1026.0, 75.0)]:
             # Lysgrav (betongkant på bakkenivå X=866..866+l_d, dyp mørk åpning)
             sc.add_poly([(W_MAIN, ky1 - 10, 2), (W_MAIN + l_d, ky1 - 10, 2), (W_MAIN + l_d, ky2 + 10, 2), (W_MAIN, ky2 + 10, 2)],
                         "#94a3b8", stroke="#334155", sw=1.1, layer=1, auto_shade=False)

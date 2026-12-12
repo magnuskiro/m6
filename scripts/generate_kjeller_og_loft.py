@@ -347,9 +347,9 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     draw_circle(pb, 325, 895, 16, fill="#ffffff", stroke="#0284c7", sw=1.5)
     pb.text(325, 924, "SLUK", size=7.6, weight="800", fill="#0369a1")
 
-    # Windows (2 stk 120×80 cm TEK17 rømningsvinduer i U.05/U.06 + 100×60 cm luftevindu i U.04 Bad — 100 % linjert med 3D!)
+    # Windows (3 HELT LIKE 120×80 cm TEK17 rømningsvinduer + 75 cm lysgrav på østveggen — 100 % linjert med 3D & 1F/2F!)
     pb.window_v(WX0 + 19, 560, 658, 38)
-    pb.window_v(FX1 - 19, 150, 250, 38)    # U.04 Bad nord: 100×60 luftevindu (Y_3d=916..1016 — 1,50 m klar av nord-tilbygget!)
+    pb.window_v(FX1 - 19, 140, 260, 38)    # U.04 Bad nord: 120×80 cm (Y_3d=906..1026 — rett under østvindu #1, 1,40 m klar av tilbygget!)
     pb.window_v(FX1 - 19, 545, 665, 38)    # U.05 Stue midt: 120×80 cm TEK17 rømningsvindu (Y_3d=501..621, fri åpn. >=90×60!)
     pb.window_v(FX1 - 19, 906, 1026, 38)   # U.06/U.07 Soverom sør: 120×80 cm TEK17 rømningsvindu (Y_3d=140..260, rett under østvindu #4!)
 
