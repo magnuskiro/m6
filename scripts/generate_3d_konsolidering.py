@@ -79,7 +79,6 @@ def add_east_door(sc: Scene3D, x_wall, y1, y2, z1, z2, layer=5):
                 "#64748b", stroke="#1e293b", sw=1.0, layer=layer, depth_bias=-5.0)
     ym = (gy1 + gy2) / 2.0
     sc.add_line((xo + 1.2, ym, gz1), (xo + 1.2, ym, gz2), stroke="#ffffff", sw=1.7, layer=layer, depth_bias=-6.0)
-    sc.add_line((xo + 1.2, gy1, gz1 + (gz2 - gz1) * 0.34), (xo + 1.2, gy2, gz1 + (gz2 - gz1) * 0.34), stroke="#ffffff", sw=1.5, layer=layer, depth_bias=-6.0)
     sc.add_line((xo + 1.2, gy1, gz1 + (gz2 - gz1) * 0.67), (xo + 1.2, gy2, gz1 + (gz2 - gz1) * 0.67), stroke="#ffffff", sw=1.5, layer=layer, depth_bias=-6.0)
     # Handle
     sc.add_line((xo + 1.4, y2 - 10, z1 + 98), (xo + 1.4, y2 - 10, z1 + 110), stroke="#334155", sw=2.0, layer=layer, depth_bias=-7.0)
@@ -471,26 +470,29 @@ def add_main_house_shell(sc: Scene3D, view: str):
         sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)], "#f8fafc", stroke="#1e293b", sw=1.4, layer=1.0)
         for sz in range(68, int(NZ_EAVES) - 6, 28):
             sc.add_line((W_MAIN + 0.4, L_MAIN, sz), (W_MAIN + 0.4, PY_N, sz), stroke="#cbd5e1", sw=0.6, layer=1.0, depth_bias=-2.0, opacity=0.65)
-        add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 42.0, 248.0, layer=1.2)
-        # Exterior landing (1,30 × 1,30 m) + 3 steps going north
+        # NEDTRAPPET KJELLERNEDGANG ØST (identisk med NØ: senket 110/210 dør + 3 trinn NED + støttemur/rekkverk KUN på nord-tilbygget!)
+        add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 4.0, 210.0, layer=1.2)
         x_r1, x_r2 = W_MAIN, W_MAIN + 130.0
-        y_r1, y_r2 = L_MAIN + 40.0, L_MAIN + 170.0
-        sc.add_poly([(x_r1, y_r1, 36), (x_r2, y_r1, 36), (x_r2, y_r2, 36), (x_r1, y_r2, 36)], "#cbd5e1", stroke="#475569", sw=1.0, layer=1.4)
-        sc.add_poly([(x_r1, y_r1, 0), (x_r2, y_r1, 0), (x_r2, y_r1, 36), (x_r1, y_r1, 36)], "#94a3b8", stroke="#475569", sw=1.0, layer=1.4)
-        sc.add_poly([(x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r2, y_r2, 36), (x_r2, y_r1, 36)], "#94a3b8", stroke="#475569", sw=1.0, layer=1.4)
-        for idx_s, z_top in enumerate([27.0, 18.0, 9.0]):
-            ya_s = y_r2 + idx_s * 25.0
-            yb_s = ya_s + 25.0
-            sc.add_poly([(x_r1, ya_s, z_top), (x_r2, ya_s, z_top), (x_r2, yb_s, z_top), (x_r1, yb_s, z_top)], "#cbd5e1", stroke="#475569", sw=0.9, layer=1.4)
-            sc.add_poly([(x_r2, ya_s, 0), (x_r2, yb_s, 0), (x_r2, yb_s, z_top), (x_r2, ya_s, z_top)], "#94a3b8", stroke="#475569", sw=0.9, layer=1.4)
-        # Matching slim handrail on south & east edges
-        xr_h, yr_s, yr_m, yr_n = x_r2 - 4.0, y_r1 + 4.0, y_r2 - 4.0, y_r2 + 71.0
-        for px_h, py_h, zb_h in [(W_MAIN + 6, yr_s, 36), (xr_h, yr_s, 36), (xr_h, yr_m, 36), (xr_h, yr_n, 9)]:
-            sc.add_line((px_h, py_h, zb_h), (px_h, py_h, zb_h + 84), stroke="#334155", sw=1.8, layer=1.6, depth_bias=-4.0)
-        for dz_h, sw_h in [(84.0, 2.0), (44.0, 1.2)]:
-            sc.add_line((W_MAIN + 6, yr_s, 36 + dz_h), (xr_h, yr_s, 36 + dz_h), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
-            sc.add_line((xr_h, yr_s, 36 + dz_h), (xr_h, yr_m, 36 + dz_h), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
-            sc.add_line((xr_h, yr_m, 36 + dz_h), (xr_h, yr_n, 9 + dz_h), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
+        y_r1, y_r2 = L_MAIN + 40.0, L_MAIN + 225.0
+        sc.add_poly([(x_r1, y_r1, 0), (x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r1, y_r2, 0)],
+                    "#64748b", stroke="#334155", sw=1.0, layer=1.3)
+        sc.add_poly([(x_r2 - 12, y_r1, 16), (x_r2, y_r1, 16), (x_r2, y_r2, 16), (x_r2 - 12, y_r2, 16)],
+                    "#cbd5e1", stroke="#475569", sw=1.0, layer=1.4)
+        sc.add_poly([(x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r2, y_r2, 16), (x_r2, y_r1, 16)],
+                    "#94a3b8", stroke="#475569", sw=1.0, layer=1.4)
+        sc.add_poly([(x_r1, y_r1, 16), (x_r2, y_r1, 16), (x_r2, y_r1 + 12, 16), (x_r1, y_r1 + 12, 16)],
+                    "#cbd5e1", stroke="#475569", sw=1.0, layer=1.4)
+        sc.add_poly([(x_r1, y_r1, 0), (x_r2, y_r1, 0), (x_r2, y_r1, 16), (x_r1, y_r1, 16)],
+                    "#94a3b8", stroke="#475569", sw=1.0, layer=1.4)
+        for idx_s in range(3):
+            ys = y_r2 - idx_s * 26.0
+            sc.add_line((x_r1 + 4, ys, 2), (x_r2 - 12, ys, 2), stroke="#334155", sw=1.2, layer=1.5)
+        xr_h, yr_s, yr_n = x_r2 - 6.0, y_r1 + 6.0, y_r2 - 6.0
+        for px_h, py_h in [(W_MAIN + 6, yr_s), (xr_h, yr_s), (xr_h, (yr_s + yr_n) / 2.0), (xr_h, yr_n)]:
+            sc.add_line((px_h, py_h, 16), (px_h, py_h, 102), stroke="#334155", sw=1.8, layer=1.6, depth_bias=-4.0)
+        for zh, sw_h in [(102.0, 2.0), (60.0, 1.2)]:
+            sc.add_line((W_MAIN + 6, yr_s, zh), (xr_h, yr_s, zh), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
+            sc.add_line((xr_h, yr_s, zh), (xr_h, yr_n, zh), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
         # East roof slope of north annex
         sc.add_poly([(NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), (W_MAIN + N_OV_S, PY_N + N_OV, NZ_OV), (W_MAIN + N_OV_S, L_MAIN, NZ_OV)],
                     "#1e293b", stroke="#0f172a", sw=1.5, layer=1.8)

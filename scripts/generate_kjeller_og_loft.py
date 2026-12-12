@@ -346,11 +346,11 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     draw_circle(pb, 325, 895, 16, fill="#ffffff", stroke="#0284c7", sw=1.5)
     pb.text(325, 924, "SLUK", size=7.6, weight="800", fill="#0369a1")
 
-    # Windows (existing west window in U.10 Matbod + east windows)
+    # Windows (3 stk 100×60 cm TEK17 rømningsvinduer mot øst — 100 % linjert med 3D-modell & 1F/2F vindusaksene!)
     pb.window_v(WX0 + 19, 560, 658, 38)
-    pb.window_v(FX1 - 19, 180, 275, 38)
-    pb.window_v(FX1 - 19, 560, 655, 38)
-    pb.window_v(FX1 - 19, 890, 985, 38)
+    pb.window_v(FX1 - 19, 150, 250, 38)    # U.04 Bad nord (Y_3d=916..1016 — 1,50 m klar av nord-tilbygget!)
+    pb.window_v(FX1 - 19, 555, 655, 38)    # U.05 Stue midt (Y_3d=511..611 — midt under vindusparet!)
+    pb.window_v(FX1 - 19, 916, 1016, 38)   # U.06/U.07 Soverom sør (Y_3d=150..250 — rett under østvindu #4!)
 
     # Exact 5 red load-bearing reference points from 1. & 2. etg
     for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:

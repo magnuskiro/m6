@@ -177,15 +177,15 @@
 <rect x="296.0" y="1180.0" width="38.0" height="98.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="310.0" y1="1180.0" x2="310.0" y2="1278.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="320.0" y1="1180.0" x2="320.0" y2="1278.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="1340.0" y="800.0" width="38.0" height="95.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="1354.0" y1="800.0" x2="1354.0" y2="895.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="1364.0" y1="800.0" x2="1364.0" y2="895.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="1340.0" y="1180.0" width="38.0" height="95.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="1354.0" y1="1180.0" x2="1354.0" y2="1275.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="1364.0" y1="1180.0" x2="1364.0" y2="1275.0" stroke="#0284c7" stroke-width="3.5"/>
-<rect x="1340.0" y="1510.0" width="38.0" height="95.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="1354.0" y1="1510.0" x2="1354.0" y2="1605.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="1364.0" y1="1510.0" x2="1364.0" y2="1605.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1340.0" y="770.0" width="38.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1354.0" y1="770.0" x2="1354.0" y2="870.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1364.0" y1="770.0" x2="1364.0" y2="870.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1340.0" y="1175.0" width="38.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1354.0" y1="1175.0" x2="1354.0" y2="1275.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1364.0" y1="1175.0" x2="1364.0" y2="1275.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1340.0" y="1536.0" width="38.0" height="100.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1354.0" y1="1536.0" x2="1354.0" y2="1636.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1364.0" y1="1536.0" x2="1364.0" y2="1636.0" stroke="#0284c7" stroke-width="3.5"/>
 <rect x="983.0" y="641.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
 <rect x="983.0" y="1048.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
 <rect x="940.0" y="1048.0" width="14.0" height="14.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
