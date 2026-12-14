@@ -416,7 +416,7 @@
         </div>
         <div class="strategy-box s-cyan">
           <span class="s-head">🎯 Slik treffer vi under 5,0 mill. netto</span>
-          Kjerne DP00–DP06 (<strong>5,63 mill.</strong>) − egeninnsats (<strong>-420 k</strong>) − direkte innkjøp (<strong>-140 k</strong>) = <strong>5,07 mill. brutto</strong>. Med <strong>22 % vedlikeholdsfradrag (~-474 k)</strong> havner effektiv nettokostnad på <strong>~4,60 mill. kr</strong>!
+          Kjerne DP00–DP06 (<strong>5,58 mill.</strong>) − egeninnsats (<strong>-420 k</strong>) − direkte innkjøp (<strong>-140 k</strong>) = <strong>5,02 mill. brutto</strong>. Med <strong>22 % vedlikeholdsfradrag (~-470 k)</strong> havner effektiv nettokostnad på <strong>~4,55 mill. kr</strong>!
         </div>
       </div>
 
@@ -643,32 +643,30 @@
     const PACKAGES = [
       {
         code: "DP00",
-        maint: 35000,
-        taxNote: "Faktura A (Vedlikehold): Miljøprøver 1946-hus + puss/oppretting kjellervegg. Faktura B (Påkostning): Påvisning/prøvegraving for nytt nord-tilbygg.",
-        title: "Søknadsfri Oppstart, Prøvegraving, Påvisning & Murer-retting",
+        maint: 15000,
+        taxNote: "Faktura A (Vedlikehold): Puss/oppretting kjellervegg NØ. Enkel kabelpåvisning & fotodokumentasjon av 1946-tilstand før riving dokumenterer vedlikeholdsbehov.",
+        title: "Søknadsfri Oppstart: Murer-retting NØ, Fotodokumentasjon & Enkel Påvisning",
         group: "tenant_ok",
         isCore: true,
         noPermit: true,
         tenantBadge: { cls: "b-tenant-ok", text: "✅ Med leieboere" },
         permitBadge: { cls: "b-permit-no", text: "❌ Søknadsfritt NÅ" },
-        price: 75000,
-        range: "55 000 – 100 000 kr",
-        duration: "2–3 uker (kan startes i morgen!)",
-        gantt: { start: 0, span: 0.9, cls: "bar-tenant", text: "NÅ" },
-        deps: "Ingen avhengigheter — gir presis fjelldybde & åpent bilde før anbudsrunde på DP02/DP03",
-        disciplines: ["GRV (prøvegraving)", "BET/MUR (Leca-retting)", "Miljøkartlegging"],
-        matrix: { grv:"H", bet:"H", el:"●" },
+        price: 20000,
+        range: "5 000 – 25 000 kr",
+        duration: "1 uke (kan startes i morgen!)",
+        gantt: { start: 0, span: 0.7, cls: "bar-tenant", text: "NÅ" },
+        deps: "Fjell (NV/senter), garasjekabel, 2014-kummer og bjelkelag (åpent på loft/kjeller) er allerede kjent — ingen prøvegraving eller asbestprøver nødvendig!",
+        disciplines: ["BET/MUR (Leca-retting)", "Byggherre (foto/Geomatikk)"],
+        matrix: { bet:"H" },
         breakdown: [
-          ["Kabel-/ledningspåvisning (400V, gl. strøm, 1\" vann, 2014 kloakk/overvann)", "12 000 kr"],
-          ["Prøvegraving nord & vest for eksakt fjelldybde (fjerner fjell-påslag i DP02!)", "28 000 kr"],
-          ["Miljøkartlegging (asbest/PCB-prøver) + inspeksjonshull bjelkelag for RIB", "20 000 kr"],
-          ["Murer retter/pusser murt 15 cm Leca-vegg NØ parallell (evt. reklamasjon 0 kr)", "15 000 kr"]
+          ["Murer retter/pusser skjev 15 cm Leca-vegg NØ parallell (evt. reklamasjon 0 kr)", "15 000 kr"],
+          ["Standard Geomatikk-påvisning (400V/vann) + fotodokumentasjon 1946-tilstand for skatt/advokat", "5 000 kr"]
         ],
         specs: [
-          "Utvendig påvisning og avmerking av 400V hovedkabel (2018), gammel trefase-/garasjekabel, 1\" vannledning vest og separat kloakk/overvann (2014).",
-          "Prøvegraving med minigraver ved nordvegg (nord-kjeller 5,95×2,10 m) og vestvegg (+76 cm ringmur) for å dokumentere fjelldybde før fastpris på DP02.",
-          "Miljøprøver (asbest/PCB i gamle belegg/lim/rørisolasjon) + små inspeksjonshull i bjelkelag for å bekrefte dimensjoner til RIB.",
-          "Murer retter opp/pusser den eksisterende murte 15 cm Leca-veggen mellom U.03 Kjøkken (205 cm) og U.04 Bad (138 cm) 100 % parallell og i lodd."
+          "Murer retter opp/pusser den eksisterende murte 15 cm Leca-veggen mellom U.03 Kjøkken (205 cm) og U.04 Bad (138 cm) 100 % parallell og i lodd (avklares som mulig reklamasjon).",
+          "Standard gratis/enkel kabelpåvisning via Geomatikk/Ledningsportalen for 400V hovedkabel (2018) og 1\" vannledning før graving (garasjekabel og 2014 kloakk-/overvannskummer er allerede kjent).",
+          "Komplett fotodokumentasjon av eksisterende 1946-tilstand (tak, kledning, vinduer, rør, el, bad/kjøkken) før riving — viktig dokumentasjonsgrunnlag for 22 % vedlikeholdsfradrag (gjennomgås med advokat).",
+          "AVKLART / IKKE BEHOV FOR: Prøvegraving (fjell er kjent rett under NV-hjørnet og i kjeller senter/teknisk), asbest-/PCB-prøver (gamle belegg er fjernet/overlagt, ellers trematerialer) og hulltaking bjelkelag (synlig/åpent både på loft og i kjeller)."
         ],
         drawings: [
           { label: "Kjellerplan", src: "assets/images/drawings/plan_konsolidering_kjeller.png" },
@@ -732,8 +730,9 @@
         ],
         specs: [
           "Gjennomføres utvendig mens leieboerne fortsatt bor i 1.+2. etg (midlertidig sikker adkomst til eksisterende inngang opprettholdes).",
+          "KJENTE GRUNNFORHOLD & DRENERINGSKUM: Fjell ligger kjent rett under eksisterende grunnmur i NV-hjørnet (og i kjeller senter/teknisk) — pris må inkludere kontrollert fjellpigging/sprekking (trollkraft/kile) langs nord-kjeller mot NV og ved +76 cm ringmur vest. Det skal IKKE graves ned til hovedkum for kloakk/overvann utenfor, men eksisterende dreneringskum for overvann langs nordveggen MÅ senkes med 15 cm for å komme trygt under nytt kjellergulvnivå. Garasjekabelens trasé er kjent.",
           "Full kjeller under nord-tilbygg (5,95 × 2,10 m, ~9,5 m² netto): 200 mm EPS, radonmembran, armert gulvstøp, 30 cm isolerte kjellervegger og M10 døråpning inn i U.02 Gang.",
-          "Nedtrappet utvendig kjelleradkomst øst: 3 utetrinn NED fra gårdsplass til senket repos (1,30 × 1,30 m, Z=-0,54 m) m/ frostsikkert sluk koblet til 2014-overvann, lav betongstøttemur og L-formet svart rekkverk (avgrenset 100 % til nord-tilbygget).",
+          "Nedtrappet utvendig kjelleradkomst øst: 3 utetrinn NED fra gårdsplass til senket repos (1,30 × 1,30 m, Z=-0,54 m) m/ frostsikkert sluk koblet til senket overvannsdreneringskum, lav betongstøttemur og L-formet svart rekkverk (avgrenset 100 % til nord-tilbygget).",
           "Frostsikker såle/ringmur vest (+76 cm vest for eksist. U.10) under ny 4,77 × 3,00 m vestfløy.",
           "Betongsaging i eksist. østgrunnmur og montering av 3 HELT LIKE 75 cm dype drenerte betong-lysgraver for 120 × 80 cm TEK17 rømningsvinduer (U.04 Bad, U.05 Stue, U.06/U.07 Sov — 1,80 m klar av kjellertrappen).",
           "Grovplanering, pukk-pute, drensrør og trekkerør for 4,0 m sørterrasse, trinnfri sti vest og grusinnkjørsel nord tas samtidig mens gravemaskinen er på tomta."
