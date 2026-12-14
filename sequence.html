@@ -427,8 +427,8 @@
           Alle leverandører bes splitte faktura i <strong>A: Vedlikehold / tenkt vedlikehold 1946-bolig</strong> (drenering gammel mur, tak, pipe, kledning, erstatningsvinduer, gammelt rør/el, overflater) og <strong>B: Tilbygg & påkostning</strong>. Alt vedlikehold ferdigstilles før offisiell innflytting (kvalitetssikres av advokat).
         </div>
         <div class="strategy-box s-cyan">
-          <span class="s-head">🎯 Slik treffer vi under 5,0 mill. netto</span>
-          Kjerne DP00–DP06 (<strong>5,58 mill.</strong>) − egeninnsats (<strong>-420 k</strong>) − direkte innkjøp (<strong>-140 k</strong>) = <strong>5,02 mill. brutto</strong>. Med <strong>22 % vedlikeholdsfradrag (~-470 k)</strong> havner effektiv nettokostnad på <strong>~4,55 mill. kr</strong>!
+          <span class="s-head">🎯 Slik treffer vi godt under 5,0 mill. netto</span>
+          Kjerne DP00–DP06 (<strong>5,58 mill.</strong>) − egeninnsats (<strong>-420 k</strong>) − direkte innkjøp (<strong>-140 k</strong>) = <strong>5,02 mill. brutto</strong>. Med <strong>22 % vedlikeholdsfradrag (~-428 k)</strong> og <strong>Enova-støtte (-100 k, søkes FØR bestilling!)</strong> havner netto på <strong>~4,49 mill. kr</strong>!
         </div>
       </div>
 
@@ -497,7 +497,14 @@
             <input type="checkbox" checked onchange="recalcScope()" id="chk-skatt">
             <span>
               <span class="scope-toggle-title">🧾 22 % Vedlikeholdsfradrag (utleid fra 01.10.22)</span>
-              <span class="scope-toggle-meta" id="meta-skatt" style="color:var(--p-emerald); font-weight:700;">-474 000 kr (advokat-sjekkes)</span>
+              <span class="scope-toggle-meta" id="meta-skatt" style="color:var(--p-emerald); font-weight:700;">-428 000 kr (advokat-sjekkes)</span>
+            </span>
+          </label>
+          <label class="scope-toggle saving checked" id="lbl-enova">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-enova" data-cost="-100000">
+            <span>
+              <span class="scope-toggle-title">🌱 Enova-støtte (1946-bolig, maks tak)</span>
+              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-100 000 kr (OBS: søkes FØR bestilling!)</span>
             </span>
           </label>
           <label class="scope-toggle" id="lbl-buf">
@@ -895,8 +902,8 @@
       },
       {
         code: "DP04-EL",
-        maint: 240000,
-        taxNote: "Faktura A (Tenkt vedlikehold): Utskifting av gammelt sikringsskap og utslitt 1946 el-anlegg til dagens NEK 400-norm. Faktura B (Påkostning): UniFi Wi-Fi 7, Solskifer-rør, elbil & el i tilbygg.",
+        maint: 50000,
+        taxNote: "Faktura A (Vedlikehold): Kun nødvendig el-følgearbeid (demontering/re-installasjon i vegger, bad og kjøkken for å utføre øvrig vedlikehold — eksist. el er allerede mye oppgradert). Faktura B (Påkostning): Nytt 400V hovedskap/kurser, UniFi Wi-Fi 7, Solskifer-rør, elbil & el i tilbygg.",
         title: "Samlet Elektro- & UniFi-entreprise (Én elektriker — Hele huset m/ opsjoner)",
         group: "tech",
         isCore: true,
@@ -1183,7 +1190,7 @@
         }
       });
 
-      ["egen", "innkjop", "skatt", "dp07", "dp08", "dp09", "dp10", "buf"].forEach(id => {
+      ["egen", "innkjop", "skatt", "enova", "dp07", "dp08", "dp09", "dp10", "buf"].forEach(id => {
         const el = document.getElementById("chk-" + id);
         if (el) document.getElementById("lbl-" + id).classList.toggle("checked", el.checked);
       });
@@ -1202,7 +1209,9 @@
 
       const taxCredit = Math.round(maintBase * 0.22);
       const skattOn = document.getElementById("chk-skatt").checked;
-      const total = skattOn ? (brutto - taxCredit) : brutto;
+      const enovaOn = document.getElementById("chk-enova").checked;
+      const enovaGrant = enovaOn ? 100000 : 0;
+      const total = brutto - (skattOn ? taxCredit : 0) - enovaGrant;
       const delta = total - TARGET_BUDGET;
       const pct = Math.round((total / TARGET_BUDGET) * 100);
 
@@ -1212,9 +1221,12 @@
       }
 
       document.getElementById("kpiTotal").textContent = fmtKr(total);
-      document.getElementById("kpiTotalSub").textContent = skattOn
-        ? `Netto etter 22 % skatt (Brutto: ${fmtKr(brutto)}${bufOn ? " inkl. 10 % buf" : ""})`
-        : (bufOn ? `Brutto inkl. 10 % buffer (${Math.round(buffer/1000)} k) • Mål: 5,0 mill.` : "Brutto før skatt • Mål: 5,0 mill. kr");
+      const extras = [];
+      if (skattOn) extras.push("22 % skatt");
+      if (enovaOn) extras.push("Enova 100 k");
+      document.getElementById("kpiTotalSub").textContent = extras.length
+        ? `Netto etter ${extras.join(" + ")} (Brutto: ${fmtKr(brutto)}${bufOn ? " inkl. 10 % buf" : ""})`
+        : (bufOn ? `Brutto inkl. 10 % buffer (${Math.round(buffer/1000)} k) • Mål: 5,0 mill.` : "Brutto før skatt/Enova • Mål: 5,0 mill. kr");
 
       const deltaEl = document.getElementById("kpiDelta");
       deltaEl.textContent = (delta > 0 ? "+" : "") + fmtKr(delta);
