@@ -273,6 +273,36 @@
     }
     .quote-input:focus { outline: 2px solid var(--p-cyan); border-color: transparent; }
 
+    /* Tax / maintenance optimization box */
+    .tax-box {
+      margin-top: 0.75rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--p-text);
+    }
+    .tax-box.tax-none {
+      background: var(--p-surface);
+      border-color: var(--p-border);
+      color: var(--p-muted);
+    }
+    .tax-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-weight: 800;
+      color: var(--p-emerald);
+      margin-bottom: 0.25rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tax-box.tax-none .tax-head { color: var(--p-muted); }
+
     .dp-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-top: 1.2rem; padding-top: 0.95rem; border-top: 1px solid var(--p-border); }
     .drawing-links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
     .drawing-chip {
@@ -377,16 +407,16 @@
       <!-- 3 Core Strategy Pillars -->
       <div class="strategy-strip">
         <div class="strategy-box s-green">
-          <span class="s-head">✅ Fase A: Med leieboere i 1.+2. etg</span>
-          Start <strong>DP00 søknadsfritt nå</strong> (påvisning, prøvegraving, miljøprøver, Leca-retting) + <strong>Del 1 Rør/El</strong> (400V hovedskap + vann/VVB i kjeller) + <strong>DP01 søknad</strong> + <strong>DP02 grunn/nord-kjeller/3 lysgraver</strong>. Da er kjelleren klar som teknisk base før riving!
+          <span class="s-head">✅ Fase A: Med leieboere (utleid siden 01.10.2022)</span>
+          Start <strong>DP00 søknadsfritt nå</strong> + <strong>Del 1 Rør/El</strong> (400V + vann/VVB i kjeller) + <strong>DP01 søknad</strong> + <strong>DP02 grunn/nord-kjeller</strong> + evt. <strong>tett nord-tilbygg uten gjennombrudd</strong>. Dekkes av egenkapital (~0,9–1,0 mill.) før byggelån!
         </div>
         <div class="strategy-box s-amber">
-          <span class="s-head">🚧 Fase B: Leieboere ute → Full ribbing</span>
-          1.+2. etg kobles fra (strøm & vann lever videre i kjelleren!). Full ribbing, <strong>DP03A/B/C Tett bygg</strong> (direkte vinduspakke + blikk/tak), <strong>samme Rørlegger & Elektriker</strong> hele veien, og innflyttingsklar 1.+2. etg (~<strong>7–8 mnd</strong> byggetid).
+          <span class="s-head">🧾 Vedlikeholdsstrategi (22 % fradrag før tilbakeflytting)</span>
+          Alle leverandører bes splitte faktura i <strong>A: Vedlikehold / tenkt vedlikehold 1946-bolig</strong> (drenering gammel mur, tak, pipe, kledning, erstatningsvinduer, gammelt rør/el, overflater) og <strong>B: Tilbygg & påkostning</strong>. Alt vedlikehold ferdigstilles før offisiell innflytting (kvalitetssikres av advokat).
         </div>
         <div class="strategy-box s-cyan">
-          <span class="s-head">🎯 Slik treffer vi ~5,0 mill. til innflytting</span>
-          Kjerne DP00–DP06 (<strong>5,63 mill.</strong>) minus egeninnsats riving/maling/parkett/IKEA (<strong>-420 k</strong>) og direkte innkjøp vinduer/pipe (<strong>-140 k</strong>) = <strong>~5,07 mill. kr</strong> (eller <strong>~4,95 mill.</strong> ved skarp anbudsrunde). DP07–DP10 tas etterpå!
+          <span class="s-head">🎯 Slik treffer vi under 5,0 mill. netto</span>
+          Kjerne DP00–DP06 (<strong>5,63 mill.</strong>) − egeninnsats (<strong>-420 k</strong>) − direkte innkjøp (<strong>-140 k</strong>) = <strong>5,07 mill. brutto</strong>. Med <strong>22 % vedlikeholdsfradrag (~-474 k)</strong> havner effektiv nettokostnad på <strong>~4,60 mill. kr</strong>!
         </div>
       </div>
 
@@ -449,6 +479,13 @@
             <span>
               <span class="scope-toggle-title">📦 Direkte innkjøp (Vinduer, IKEA, gjenbruk pipe)</span>
               <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-140 000 kr (unngår påslag)</span>
+            </span>
+          </label>
+          <label class="scope-toggle saving checked" id="lbl-skatt">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-skatt">
+            <span>
+              <span class="scope-toggle-title">🧾 22 % Vedlikeholdsfradrag (utleid fra 01.10.22)</span>
+              <span class="scope-toggle-meta" id="meta-skatt" style="color:var(--p-emerald); font-weight:700;">-474 000 kr (advokat-sjekkes)</span>
             </span>
           </label>
           <label class="scope-toggle" id="lbl-buf">
@@ -606,6 +643,8 @@
     const PACKAGES = [
       {
         code: "DP00",
+        maint: 35000,
+        taxNote: "Faktura A (Vedlikehold): Miljøprøver 1946-hus + puss/oppretting kjellervegg. Faktura B (Påkostning): Påvisning/prøvegraving for nytt nord-tilbygg.",
         title: "Søknadsfri Oppstart, Prøvegraving, Påvisning & Murer-retting",
         group: "tenant_ok",
         isCore: true,
@@ -638,6 +677,8 @@
       },
       {
         code: "DP01",
+        maint: 30000,
+        taxNote: "Faktura A (Vedlikehold): Prosjektering/uavhengig kontroll knyttet til eksist. våtrom/klimaskall. Faktura B (Påkostning): Byggesøknad tilbygg, balkong & bruksendring.",
         title: "Prosjektering, Byggesøknad (ARK/SØK), RIB & Uavhengig Kontroll",
         group: "tenant_ok",
         isCore: true,
@@ -669,6 +710,8 @@
       },
       {
         code: "DP02",
+        maint: 130000,
+        taxNote: "Faktura A (Vedlikehold): Drenering, fuktsikring og terrengfall langs eksist. 1946-grunnmur. Faktura B (Påkostning): Ny nord-kjeller, ringmur vest, 3 nye lysgraver & utomhus.",
         title: "Grunnarbeid, Nord-kjeller, Ringmur Vest, 3 Lysgraver & Grovplanering Utomhus",
         group: "tenant_ok",
         isCore: true,
@@ -703,6 +746,8 @@
       },
       {
         code: "DP03A",
+        maint: 450000,
+        taxNote: "Faktura A (Tenkt vedlikehold): Stillas, riving råtten 1946-kledning/gammelt tak, ny kledning og vindusmontering på eksist. hus. Faktura B (Påkostning): Vestfløy, nord-overbygg, NV-balkong, syd-veranda & ekstra etterisolering.",
         title: "Tømrer: Ribbing, Råbygg, Takkonstruksjon, NV-balkong, Kledning & Montering",
         group: "shell",
         isCore: true,
@@ -735,6 +780,8 @@
       },
       {
         code: "DP03B",
+        maint: 210000,
+        taxNote: "Faktura A (Tenkt vedlikehold): Erstatning av utslitte 1946-vinduer og ytterdør til normal 3-lags standard. Faktura B (Påkostning): Nye åpninger, 3 nye kjellervinduer, doble verandadører & 7 Velux.",
         title: "Vindus-, Dør- & 7× Velux-leveranse (ALT B — Direkte prising)",
         group: "shell",
         isCore: true,
@@ -767,6 +814,8 @@
       },
       {
         code: "DP03C",
+        maint: 230000,
+        taxNote: "Faktura A (Vedlikehold): Komplett takomlegging av gammelt 1946-hovedtak (vanlig takstein, renner, nedløp) + vedlikehold/beslag av eksist. 2-løps pipe. Faktura B (Påkostning): Tak på tilbygg & Velux-inndekning.",
         title: "Taktekking (32,7°), Blikkenslager & Svart 2-løps Pipebeslag",
         group: "shell",
         isCore: true,
@@ -797,6 +846,8 @@
       },
       {
         code: "DP04-RØR",
+        maint: 320000,
+        taxNote: "Faktura A (Tenkt vedlikehold): Utskifting av utslitte 1946 vann-/avløpsrør, gammel VVB og eksist. sanitærutstyr. Faktura B (Påkostning): Varmepumpe/VBV-anlegg, H2O-peis, nye sjakter/fremtidsstikk & tilbygg.",
         title: "Samlet Rørlegger-entreprise (Én rørlegger — Hele huset m/ etappe-opsjoner)",
         group: "tech",
         isCore: true,
@@ -833,6 +884,8 @@
       },
       {
         code: "DP04-EL",
+        maint: 240000,
+        taxNote: "Faktura A (Tenkt vedlikehold): Utskifting av gammelt sikringsskap og utslitt 1946 el-anlegg til dagens NEK 400-norm. Faktura B (Påkostning): UniFi Wi-Fi 7, Solskifer-rør, elbil & el i tilbygg.",
         title: "Samlet Elektro- & UniFi-entreprise (Én elektriker — Hele huset m/ opsjoner)",
         group: "tech",
         isCore: true,
@@ -866,6 +919,8 @@
       },
       {
         code: "DP04-VENT",
+        maint: 0,
+        taxNote: "100 % Påkostning (nytt balansert ventilasjonsanlegg der det ikke var det tidligere).",
         title: "Balansert Ventilasjon (Alle 4 etasjer — Bjelkelags-optimalisert)",
         group: "tech",
         isCore: true,
@@ -897,6 +952,8 @@
       },
       {
         code: "DP05",
+        maint: 520000,
+        taxNote: "Faktura A (Tenkt vedlikehold): Oppussing av utslitte overflater, gulv, maling, 1F bad og 1F kjøkken til god normal standard. Faktura B (Påkostning): Standardheving, H2O-peis, bæreveggendring & nord-tilbygg.",
         title: "1. Etasje Innvendig (Tømrer, Bad/WC Flis, Kjøkken, H2O Peis & Maler)",
         group: "interior",
         isCore: true,
@@ -930,6 +987,8 @@
       },
       {
         code: "DP06",
+        maint: 320000,
+        taxNote: "Faktura A (Tenkt vedlikehold): Oppussing av eksist. 2F rom, gulv, mal, eksist. bad og utskifting av slitt hovedtrapp. Faktura B (Påkostning): Ny vestfløy & ny Loftstrapp A.",
         title: "2. Etasje Innvendig (Tømrer, Bad/Vask Flis, Maler & Trapper inkl. Loftstrapp A)",
         group: "interior",
         isCore: true,
@@ -961,6 +1020,8 @@
       },
       {
         code: "DP07",
+        maint: 120000,
+        taxNote: "Faktura A (Vedlikehold): Puss/utbedring av eksist. kjellervegger og gulv (utføres før innflytting hvis fradrag skal kreves). Faktura B (Påkostning): Bruksendring boder til nytt bad/kjøkken/stue.",
         title: "Kjeller Innredning (U.03 Kjøkken 205 cm, U.04 Bad 138 cm, U.05–U.10)",
         group: "modular",
         isCore: false,
@@ -993,6 +1054,8 @@
       },
       {
         code: "DP08",
+        maint: 0,
+        taxNote: "100 % Påkostning (ny innredning av tidligere kaldt råloft).",
         title: "Loft Innredning (~37,5 m² BRA / ~48 m² gulv)",
         group: "modular",
         isCore: false,
@@ -1023,6 +1086,8 @@
       },
       {
         code: "DP09",
+        maint: 0,
+        taxNote: "100 % Påkostning (merkostnad for integrert solcelletak/inverter utover vanlig takstein).",
         title: "Solskifer / Integrert Solcelletak (#106) — Opsjon i DP03C",
         group: "modular",
         isCore: false,
@@ -1052,6 +1117,8 @@
       },
       {
         code: "DP10",
+        maint: 40000,
+        taxNote: "Faktura A (Vedlikehold): Oppretting/grusing av eksist. innkjørsel. Faktura B (Påkostning): Ny 85 m² skiferterrasse, trinnfri sti & utebelysning/elbil.",
         title: "Utomhus Topplag (4,0 m Skiferterrasse, Grusinnkjørsel & Trinnfri Sti)",
         group: "modular",
         isCore: false,
@@ -1089,6 +1156,7 @@
     function recalcScope() {
       const quotes = loadQuotes();
       let sum = 0;
+      let maintBase = 0;
       let quotedCount = 0;
       let quotedSum = 0;
 
@@ -1096,27 +1164,46 @@
         const included = dp.isCore || (dp.optId && document.getElementById("chk-" + dp.optId).checked);
         const val = quotes[dp.code] ? quotes[dp.code] : dp.price;
         if (quotes[dp.code]) { quotedCount++; quotedSum += quotes[dp.code]; }
-        if (included) sum += val;
+        if (included) {
+          sum += val;
+          // Skaler vedlikeholdsgrunnlaget proporsjonalt hvis faktisk tilbud er lagt inn
+          const ratio = dp.price > 0 ? (val / dp.price) : 1;
+          maintBase += Math.round((dp.maint || 0) * ratio);
+        }
       });
 
-      ["egen", "innkjop", "dp07", "dp08", "dp09", "dp10", "buf"].forEach(id => {
+      ["egen", "innkjop", "skatt", "dp07", "dp08", "dp09", "dp10", "buf"].forEach(id => {
         const el = document.getElementById("chk-" + id);
-        document.getElementById("lbl-" + id).classList.toggle("checked", el.checked);
+        if (el) document.getElementById("lbl-" + id).classList.toggle("checked", el.checked);
       });
 
-      if (document.getElementById("chk-egen").checked) sum -= 420000;
+      const egenOn = document.getElementById("chk-egen").checked;
+      if (egenOn) {
+        sum -= 420000;
+        // Unngå dobbelttelling: egeninnsats riving/mal/parkett trekkes ut av fakturert vedlikeholdsgrunnlag
+        maintBase = Math.max(0, maintBase - 330000);
+      }
       if (document.getElementById("chk-innkjop").checked) sum -= 140000;
 
       const bufOn = document.getElementById("chk-buf").checked;
       const buffer = bufOn ? Math.round(sum * 0.10) : 0;
-      const total = sum + buffer;
+      const brutto = sum + buffer;
+
+      const taxCredit = Math.round(maintBase * 0.22);
+      const skattOn = document.getElementById("chk-skatt").checked;
+      const total = skattOn ? (brutto - taxCredit) : brutto;
       const delta = total - TARGET_BUDGET;
       const pct = Math.round((total / TARGET_BUDGET) * 100);
 
+      const metaSkatt = document.getElementById("meta-skatt");
+      if (metaSkatt) {
+        metaSkatt.textContent = `-${fmtKr(taxCredit)} (22 % av ${fmtKr(maintBase)} • advokat-sjekkes)`;
+      }
+
       document.getElementById("kpiTotal").textContent = fmtKr(total);
-      document.getElementById("kpiTotalSub").textContent = bufOn
-        ? `Inkl. 10 % buffer (${Math.round(buffer/1000)} k) • Mål: 5,0 mill.`
-        : "Ekskl. 10 % buffer • Mål: 5,0 mill. kr";
+      document.getElementById("kpiTotalSub").textContent = skattOn
+        ? `Netto etter 22 % skatt (Brutto: ${fmtKr(brutto)}${bufOn ? " inkl. 10 % buf" : ""})`
+        : (bufOn ? `Brutto inkl. 10 % buffer (${Math.round(buffer/1000)} k) • Mål: 5,0 mill.` : "Brutto før skatt • Mål: 5,0 mill. kr");
 
       const deltaEl = document.getElementById("kpiDelta");
       deltaEl.textContent = (delta > 0 ? "+" : "") + fmtKr(delta);
@@ -1236,6 +1323,13 @@
                          oninput="saveQuote('${dp.code}', this.value)">
                 </div>
               </div>
+              <div class="tax-box ${dp.maint > 0 ? "" : "tax-none"}">
+                <div class="tax-head">
+                  <span>${dp.maint > 0 ? "🧾 Vedlikehold (22 % fradrag)" : "🧾 Skatteklassifisering"}</span>
+                  <span>${dp.maint > 0 ? "~" + fmtKr(Math.round(dp.maint * 0.22)) + " spart" : "0 kr fradrag"}</span>
+                </div>
+                <div>${dp.maint > 0 ? "<strong>Grunnlag: ca. " + fmtKr(dp.maint) + "</strong> — " : ""}${dp.taxNote}</div>
+              </div>
             </div>
           </div>
 
@@ -1279,6 +1373,10 @@
         `TEGNINGSGRUNNLAG (høyoppløselige tegninger på myrteveien.no):`,
         ...dp.drawings.map(d => `- ${d.label}: ${BASE_URL}${d.src}`),
         `- Komplett prosjektplan: ${BASE_URL}sequence.html#${dp.code.toLowerCase()}`,
+        ``,
+        `KRAV OM SPLITTET PRISING / FAKTURERING (utleiebolig — skattemessig dokumentasjon):`,
+        `- ${dp.taxNote}`,
+        `- Vennligst spesifiser delsum for «A: Vedlikehold / istandsetting eksisterende 1946-bolig» og «B: Tilbygg / ombygging / påkostning» i både tilbud og faktura.`,
         ``,
         `Vennligst oppgi oppdatert fastpris (ev. enhetspriser og prisede opsjoner per etappe) inkl. mva, mulig oppstart, gjennomføringstid og eventuelle forbehold.`
       ].join("\n");
