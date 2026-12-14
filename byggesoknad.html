@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Byggesøknad & Saksbehandling — Myrteveien 6 (Gnr 140 / Bnr 371)</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* High-contrast dedicated theme tokens (immune to styles.css .card overrides) */
+    :root,
+    html[data-theme="dark"] {
+      --p-card: #111827;
+      --p-surface: #1e293b;
+      --p-surface-2: #0f172a;
+      --p-text: #f8fafc;
+      --p-muted: #cbd5e1;
+      --p-dim: #94a3b8;
+      --p-border: rgba(148, 163, 184, 0.22);
+      --p-emerald: #34d399;
+      --p-cyan: #38bdf8;
+      --p-amber: #fbbf24;
+      --p-rose: #fb7185;
+    }
+    html[data-theme="light"] {
+      --p-card: #ffffff;
+      --p-surface: #f1f5f9;
+      --p-surface-2: #f8fafc;
+      --p-text: #0f172a;
+      --p-muted: #475569;
+      --p-dim: #64748b;
+      --p-border: rgba(15, 23, 42, 0.14);
+      --p-emerald: #059669;
+      --p-cyan: #0284c7;
+      --p-amber: #b45309;
+      --p-rose: #e11d48;
+    }
+
+    .plan-card {
+      background: var(--p-card);
+      color: var(--p-text);
+      border: 1px solid var(--p-border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+    html body .container h1,
+    html body .container h2,
+    html body .container h3,
+    html body .container h4,
+    html body .container strong {
+      color: var(--p-text) !important;
+    }
+    html body .container p,
+    html body .container li {
+      color: var(--p-text) !important;
+    }
+    html body .container .plan-muted,
+    html body .container p.plan-muted {
+      color: var(--p-muted) !important;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .kpi-card {
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--p-dim); font-weight: 800; }
+    .kpi-value { font-size: 1.5rem; font-weight: 800; color: var(--p-text); line-height: 1.15; }
+    .kpi-value.emerald { color: var(--p-emerald); }
+    .kpi-value.amber { color: var(--p-amber); }
+    .kpi-value.rose { color: var(--p-rose); }
+    .kpi-value.cyan { color: var(--p-cyan); }
+    .kpi-sub { font-size: 0.78rem; color: var(--p-muted); }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.62rem 1.15rem; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff !important;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-emerald {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.62rem 1.15rem; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #059669, #10b981); color: #ffffff !important;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.58rem 1rem; border-radius: 999px;
+      border: 1px solid var(--p-border); background: var(--p-surface);
+      color: var(--p-text); font-size: 0.83rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--p-cyan); color: var(--p-cyan); }
+
+    /* Key figures table */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .facts-box {
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      border-radius: 12px;
+      padding: 1.05rem 1.15rem;
+      font-size: 0.86rem;
+    }
+    .facts-row {
+      display: flex; justify-content: space-between; gap: 0.75rem;
+      padding: 0.42rem 0; border-bottom: 1px dashed var(--p-border);
+    }
+    .facts-row:last-child { border-bottom: none; }
+
+    /* Drawing gallery */
+    .draw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+    }
+    .draw-card {
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .draw-card.missing-card {
+      border-style: dashed;
+      border-color: rgba(251, 113, 133, 0.55);
+      background: rgba(244, 63, 94, 0.06);
+    }
+    .draw-thumb {
+      width: 100%; height: 195px; object-fit: cover;
+      background: #ffffff; cursor: pointer;
+      border-bottom: 1px solid var(--p-border);
+    }
+    .draw-body { padding: 0.95rem 1.05rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    .draw-code { font-size: 0.72rem; font-weight: 800; color: var(--p-cyan); text-transform: uppercase; letter-spacing: 0.06em; }
+    .draw-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.4rem; }
+
+    /* Review checklist */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; align-items: center; }
+    .filter-btn {
+      padding: 0.45rem 0.9rem; border-radius: 999px;
+      border: 1px solid var(--p-border); background: var(--p-surface);
+      color: var(--p-text); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .filter-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff !important; border-color: transparent; }
+
+    .check-group-title {
+      font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--p-cyan); margin: 1.5rem 0 0.7rem 0; padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--p-border);
+    }
+    .check-item {
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      border-left: 4px solid var(--p-dim);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .check-item.st-ok { border-left-color: #10b981; }
+    .check-item.st-issue { border-left-color: #f43f5e; background: rgba(244, 63, 94, 0.06); }
+    .check-item.st-wip { border-left-color: #f59e0b; }
+
+    .check-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;
+    }
+    .check-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 800; padding: 0.16rem 0.5rem;
+      border-radius: 6px; background: var(--p-surface-2); color: var(--p-cyan);
+      border: 1px solid var(--p-border); margin-right: 0.4rem;
+    }
+    .status-btns { display: flex; gap: 0.35rem; flex-shrink: 0; }
+    .st-btn {
+      padding: 0.35rem 0.72rem; border-radius: 8px;
+      border: 1px solid var(--p-border); background: var(--p-surface-2);
+      color: var(--p-muted); font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+    .st-btn.active-ok { background: rgba(16, 185, 129, 0.22); color: var(--p-emerald); border-color: rgba(16, 185, 129, 0.55); }
+    .st-btn.active-issue { background: rgba(244, 63, 94, 0.22); color: var(--p-rose); border-color: rgba(244, 63, 94, 0.6); }
+    .st-btn.active-wip { background: rgba(245, 158, 11, 0.22); color: var(--p-amber); border-color: rgba(245, 158, 11, 0.55); }
+
+    .comment-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--p-border);
+      background: var(--p-card);
+      color: var(--p-text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      resize: vertical;
+      min-height: 40px;
+    }
+    .comment-input:focus { outline: 2px solid var(--p-cyan); border-color: transparent; }
+
+    .draft-area {
+      width: 100%; min-height: 270px; padding: 1rem; border-radius: 10px;
+      border: 1px solid var(--p-border); background: var(--p-surface-2);
+      color: var(--p-text); font-family: inherit; font-size: 0.88rem; line-height: 1.6;
+      resize: vertical;
+    }
+
+    /* Lightbox */
+    .lightbox-modal {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(2, 6, 23, 0.92); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; flex-direction: column; padding: 2rem;
+    }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-img { max-width: 94vw; max-height: 84vh; border-radius: 10px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    .lightbox-caption { color: #f8fafc; margin-top: 0.85rem; font-size: 0.95rem; font-weight: 600; text-align: center; }
+    .lightbox-close {
+      position: fixed; top: 1.2rem; right: 1.5rem;
+      background: rgba(255,255,255,0.16); color: #fff; border: none;
+      width: 42px; height: 42px; border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+    }
+
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } .plan-card { padding: 1.25rem; } }
+    @media print {
+      header, .action-row, .filter-bar, .status-btns { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .plan-card, .check-item, .facts-box { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand">
+        <i data-lucide="home"></i> M6 FORNYELSE
+      </a>
+      <nav>
+        <a href="index.html#drawings" class="nav-link">Tegninger</a>
+        <a href="sequence.html" class="nav-link subpage-link">
+          <i data-lucide="layers" style="width:14px; vertical-align:-1px;"></i> Plan
+        </a>
+        <a href="byggesoknad.html" class="nav-link subpage-link active" style="color:var(--accent-cyan);">
+          <i data-lucide="file-check-2" style="width:14px; vertical-align:-1px;"></i> Byggesøknad
+        </a>
+        <a href="disciplines.html" class="nav-link subpage-link">
+          <i data-lucide="wrench" style="width:14px; vertical-align:-1px;"></i> Teknisk Spesifikasjon
+        </a>
+        <a href="financing.html" class="nav-link subpage-link">
+          <i data-lucide="wallet" style="width:14px; vertical-align:-1px;"></i> Økonomi
+        </a>
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()"></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+
+    <!-- Hero & Live Review Dashboard -->
+    <section class="plan-card">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--p-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+        BYGGESØKNAD & SAKSBEHANDLER-KONTROLL • GNR 140 / BNR 371 • TØNSBERG KOMMUNE
+      </span>
+      <h1 style="font-size:2rem; margin:0.4rem 0 0.7rem 0; line-height:1.15;">
+        Arbeidsbenk for Byggesøknad (Frist: Påske 2027)
+      </h1>
+      <p class="plan-muted" style="font-size:0.95rem; line-height:1.6; max-width:920px;">
+        Her ligger hele søknadsgrunnlaget samlet på ett sted for <strong>intern saksbehandling og kvalitetssikring</strong> før ansvarlig søker (SØK) signerer og sender inn til Tønsberg kommune.
+        Marker hvert kontrollpunkt som <strong>OK</strong>, <strong>Feil/Mangel</strong> eller <strong>Pågår</strong>, skriv konkrete merknader rett i feltene, og klikk <strong>«Kopier mangelbrev»</strong> eller <strong>«Kopier delbar lenke»</strong> for å sende tilbakemelding tilbake!
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Kontrollpunkter OK</span>
+          <span class="kpi-value emerald" id="kpiOk">0 / 16</span>
+          <span class="kpi-sub">SAK10 / PBL / TEK17</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Flaggede feil / mangler</span>
+          <span class="kpi-value rose" id="kpiIssue">0</span>
+          <span class="kpi-sub">Må rettes før innsending</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Innsendingsfrist</span>
+          <span class="kpi-value cyan">Påske 2027</span>
+          <span class="kpi-sub">5 mnd til sep-graving • 8–9 mnd til Fase B</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SØK / RIB Budsjett (DP01)</span>
+          <span class="kpi-value">160 000 kr</span>
+          <span class="kpi-sub">Egen utforming (-80 k spart!)</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" onclick="copyReport(this)">
+          <i data-lucide="clipboard-check" style="width:16px;"></i> Kopier mangelbrev / tilbakemelding
+        </button>
+        <button class="btn-emerald" onclick="copyShareLink(this)">
+          <i data-lucide="share-2" style="width:16px;"></i> Kopier delbar lenke (med dine kommentarer)
+        </button>
+        <button class="btn-secondary" onclick="window.print()">
+          <i data-lucide="printer" style="width:15px;"></i> Skriv ut / PDF
+        </button>
+        <button class="btn-secondary" onclick="resetReview()">
+          <i data-lucide="rotate-ccw" style="width:15px;"></i> Nullstill status
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 1: Nøkkeltall for saksbehandling -->
+    <section class="plan-card">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--p-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+        SAKSDATA & NØKKELTALL
+      </span>
+      <h2 style="font-size:1.5rem; margin:0.3rem 0 1rem 0;">Eiendom, Tiltakets art, Høyder & Hjemler</h2>
+      <div class="facts-grid">
+        <div class="facts-box">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--p-cyan); text-transform:uppercase; margin-bottom:0.5rem;">Eiendom & Søknadstype</div>
+          <div class="facts-row"><span class="plan-muted">Adresse</span><strong>Myrteveien 6, 3152 Tolvsrød</strong></div>
+          <div class="facts-row"><span class="plan-muted">Gnr / Bnr</span><strong>140 / 371 (Tønsberg kommune)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Byggeår eksist. bolig</span><strong>1946 (før 1. juli 2011)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Søknadsform</span><strong>Ett-trinn / Ramme m/ ansvarsrett (PBL § 20-3)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Før-situasjon</span><strong>Kopi av godkjente arkivtegninger vedlegges</strong></div>
+        </div>
+        <div class="facts-box">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--p-emerald); text-transform:uppercase; margin-bottom:0.5rem;">Høyder & Volum (rel. gj.sn. terreng)</div>
+          <div class="facts-row"><span class="plan-muted">Hovedkropp eksist.</span><strong>11,66 × 8,66 m (0 m syd-tilbygg)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Gesimshøyde / Hovedmøne</span><strong>+6,10 m / +8,88 m (32,7°)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Vestfløy 2-etg (ALT B)</span><strong>4,77 × 3,00 m • Møne +7,63 m</strong></div>
+          <div class="facts-row"><span class="plan-muted">Nord-overbygg m/ kjeller</span><strong>5,95 × 2,10 m • Møne +5,11 m (32,7°)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Utkraget NV glassbalkong</span><strong>3,00 × 1,59 m (0 søyler)</strong></div>
+        </div>
+        <div class="facts-box">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--p-amber); text-transform:uppercase; margin-bottom:0.5rem;">Bruksendring & TEK17-krav</div>
+          <div class="facts-row"><span class="plan-muted">Bruksendring kjeller øst</span><strong>Tilleggsdel → Hoveddel (U.03–U.07)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Fri romhøyde kjeller</span><strong>2,23 m (TEK17 § 1-2 (8): ≥ 2,00 m OK!)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Rømningsvinduer kjeller</span><strong>3× 120×80 cm (fri ≥ 90×60) i 75 cm lysgrav</strong></div>
+          <div class="facts-row"><span class="plan-muted">Syd-veranda</span><strong>3,90 × 2,30 m (9,0 m², 2 søyler)</strong></div>
+          <div class="facts-row"><span class="plan-muted">NN2000-koter & %BYA</span><strong style="color:var(--p-rose);">Påføres fra ferskt 1:500 situasjonskart</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Tegningspakke (1:100) -->
+    <section class="plan-card" id="tegninger">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--p-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+        TEGNINGSGRUNNLAG FOR INNSENDING (M = 1:100 / 1:500)
+      </span>
+      <h2 style="font-size:1.5rem; margin:0.3rem 0 0.4rem 0;">Komplett tegningspakke — klikk for fullskjerm eller PDF</h2>
+      <p class="plan-muted" style="font-size:0.88rem; margin-bottom:1.25rem;">
+        Inspiser hver tegning i fullskjerm for å fange opp feil i målsetting, koter, terrenglinjer, romnavn, rømningsveier eller fasadeuttrykk.
+      </p>
+
+      <div class="draw-grid">
+        <div class="draw-card">
+          <img class="draw-thumb" src="assets/images/drawings/fasader_konsolidering_alle4.png" alt="A-201 Fasader Nytt"
+               onclick="openLightbox('assets/images/drawings/fasader_konsolidering_alle4.png', 'A-201: Alle 4 fasader — Nytt tiltak (1:100)')">
+          <div class="draw-body">
+            <span class="draw-code">A-201 • NYTT TILTAK • 1:100</span>
+            <strong style="font-size:0.96rem;">4 Fasader (Vest, Øst, Sør, Nord)</strong>
+            <span class="plan-muted" style="font-size:0.8rem;">Oppdatert med ALT B vestfløy, NV glassbalkong, 3× 120×80 kjellervinduer, 1,5-dør, terrenglinjer, koter & tittelfelt.</span>
+            <div class="draw-actions">
+              <button class="btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" onclick="openLightbox('assets/images/drawings/fasader_konsolidering_alle4.png', 'A-201: Alle 4 fasader — Nytt tiltak (1:100)')">Forstørr</button>
+              <a class="btn-emerald" style="padding:0.35rem 0.75rem; font-size:0.76rem;" href="assets/images/drawings/byggesak_fasader_1_100.pdf" target="_blank">Last ned PDF</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="draw-card">
+          <img class="draw-thumb" src="assets/images/drawings/snitt_konsolidering_ab.png" alt="A-301 Snitt A-A & B-B"
+               onclick="openLightbox('assets/images/drawings/snitt_konsolidering_ab.png', 'A-301: Snitt A–A (Vest–Øst) & Snitt B–B (Nord–Sør) — Nytt tiltak (1:100)')">
+          <div class="draw-body">
+            <span class="draw-code">A-301 • NYTT TILTAK • 1:100</span>
+            <strong style="font-size:0.96rem;">Snitt A–A & Snitt B–B</strong>
+            <span class="plan-muted" style="font-size:0.8rem;">Dokumenterer kjellerhøyde 2,23 m (TEK17 § 1-2 (8)), 75 cm øst lysgrav, 1F 2,45 m, 2F 2,40 m, Loft 2,38 m & 32,7° tak.</span>
+            <div class="draw-actions">
+              <button class="btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" onclick="openLightbox('assets/images/drawings/snitt_konsolidering_ab.png', 'A-301: Snitt A–A & Snitt B–B — Nytt tiltak (1:100)')">Forstørr</button>
+              <a class="btn-emerald" style="padding:0.35rem 0.75rem; font-size:0.76rem;" href="assets/images/drawings/byggesak_snitt_1_100.pdf" target="_blank">Last ned PDF</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="draw-card">
+          <img class="draw-thumb" src="assets/images/drawings/plan_konsolidering_kjeller.png" alt="A-101 Plan Kjeller"
+               onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller.png', 'A-101: Plan Kjeller — Nytt tiltak (Bruksendring øst + nord-kjeller)')">
+          <div class="draw-body">
+            <span class="draw-code">A-101 • PLAN KJELLER</span>
+            <strong style="font-size:0.96rem;">Kjeller (Bruksendring + Nord-kjeller)</strong>
+            <span class="plan-muted" style="font-size:0.8rem;">Laser-oppmålte murer, faktisk Leca NØ (U.03 205 cm / U.04 138 cm), 3× 120×80 rømningsvinduer og ny nord-kjeller.</span>
+            <div class="draw-actions">
+              <button class="btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller.png', 'A-101: Plan Kjeller — Nytt tiltak')">Forstørr</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="draw-card">
+          <img class="draw-thumb" src="assets/images/drawings/plan_konsolidering_1etg.png" alt="A-102 Plan 1. etg"
+               onclick="openLightbox('assets/images/drawings/plan_konsolidering_1etg.png', 'A-102: Plan 1. etasje — Nytt tiltak')">
+          <div class="draw-body">
+            <span class="draw-code">A-102 • PLAN 1. ETASJE</span>
+            <strong style="font-size:0.96rem;">1. Etasje (Hovedplan)</strong>
+            <span class="plan-muted" style="font-size:0.8rem;">5,95×2,10 m nord-portal/kjellertrapp, 4,77×3,00 m vestfløy, 0 m syd-tilbygg, skjermvegg +15 cm & universelt bad 1F.</span>
+            <div class="draw-actions">
+              <button class="btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" onclick="openLightbox('assets/images/drawings/plan_konsolidering_1etg.png', 'A-102: Plan 1. etasje — Nytt tiltak')">Forstørr</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="draw-card">
+          <img class="draw-thumb" src="assets/images/drawings/plan_konsolidering_2etg.png" alt="A-103 Plan 2. etg"
+               onclick="openLightbox('assets/images/drawings/plan_konsolidering_2etg.png', 'A-103: Plan 2. etasje — Nytt tiltak')">
+          <div class="draw-body">
+            <span class="draw-code">A-103 • PLAN 2. ETASJE</span>
+            <strong style="font-size:0.96rem;">2. Etasje (ALT B + NV balkong)</strong>
+            <span class="plan-muted" style="font-size:0.8rem;">Hagestue i 2-etg vestfløy, utkraget NV glassbalkong (0 søyler), 3 soverom + Bad 2F + Bod/Vask + Loftstrapp A.</span>
+            <div class="draw-actions">
+              <button class="btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" onclick="openLightbox('assets/images/drawings/plan_konsolidering_2etg.png', 'A-103: Plan 2. etasje — Nytt tiltak')">Forstørr</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="draw-card">
+          <img class="draw-thumb" src="assets/images/drawings/plan_konsolidering_loft.png" alt="A-104 Plan Loft"
+               onclick="openLightbox('assets/images/drawings/plan_konsolidering_loft.png', 'A-104: Plan Loft — Nytt tiltak (BRA ~37,5 m²)')">
+          <div class="draw-body">
+            <span class="draw-code">A-104 • PLAN LOFT</span>
+            <strong style="font-size:0.96rem;">Loft (~37,5 m² BRA / 7 Velux)</strong>
+            <span class="plan-muted" style="font-size:0.8rem;">Loftstrapp A opp i dobbelt Velux vest, 2,38 m hanebjelke, kneveggskott øst/vest (100 % fritt gulvareal).</span>
+            <div class="draw-actions">
+              <button class="btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" onclick="openLightbox('assets/images/drawings/plan_konsolidering_loft.png', 'A-104: Plan Loft — Nytt tiltak')">Forstørr</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="draw-card missing-card">
+          <div class="draw-body" style="justify-content:center; padding:1.4rem;">
+            <span class="draw-code" style="color:var(--p-rose);">⚠️ A-001 • MANGLER FØR INNSENDING</span>
+            <strong style="font-size:1.02rem;">Situasjonsplan (M = 1:500)</strong>
+            <span class="plan-muted" style="font-size:0.83rem; line-height:1.5;">
+              Må bestilles ferskt fra <strong>Tønsberg kommune</strong> (maks 1 år gammelt). Påføres nytt fotavtrykk (nord-tilbygg, vestfløy, syd-veranda), eksakte avstander til nabogrense (<strong>≥ 4,0 m</strong>), 2 p-plasser + snumulighet, VA-traseer og <strong>%BYA-tabell</strong> + <strong>NN2000-koter</strong>.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Reviewer Checklist -->
+    <section class="plan-card" id="kontrolliste">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--p-amber); text-transform:uppercase; letter-spacing:0.1em;">
+        INTERAKTIV SAKSBEHANDLING (SAK10 / PBL / TEK17 / KPA TØNSBERG)
+      </span>
+      <h2 style="font-size:1.5rem; margin:0.3rem 0 0.4rem 0;">Kontrolliste — finn feil & legg inn merknader</h2>
+      <p class="plan-muted" style="font-size:0.88rem; margin-bottom:1.1rem;">
+        Alle endringer og kommentarer lagres automatisk i nettleseren. Bruk <strong>«Kopier mangelbrev»</strong> eller <strong>«Kopier delbar lenke»</strong> øverst når du er ferdig med en runde!
+      </p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Alle punkter (16)</button>
+        <button class="filter-btn" onclick="setFilter('issue', this)">⚠️ Kun feil / mangler</button>
+        <button class="filter-btn" onclick="setFilter('wip', this)">⏳ Pågår / Uavklart</button>
+        <button class="filter-btn" onclick="setFilter('ok', this)">✅ Godkjent</button>
+      </div>
+
+      <div id="checklistRoot"></div>
+    </section>
+
+    <!-- Section 4: Editable Cover Letter / Redegjørelse -->
+    <section class="plan-card" id="redegjorelse">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.75rem;">
+        <div>
+          <span style="font-size:0.78rem; font-weight:800; color:var(--p-emerald); text-transform:uppercase; letter-spacing:0.1em;">
+            UTKAST TIL SØKNADSTEKST
+          </span>
+          <h2 style="font-size:1.45rem; margin:0.25rem 0 0 0;">Følgebrev & Redegjørelse (redigerbar)</h2>
+        </div>
+        <button class="btn-primary" onclick="copyDraft(this)">
+          <i data-lucide="copy" style="width:15px;"></i> Kopier søknadstekst
+        </button>
+      </div>
+      <p class="plan-muted" style="font-size:0.85rem; margin-bottom:0.85rem;">
+        Rediger teksten direkte her — endringene lagres lokalt og kan kopieres rett inn i eByggesøk / ByggSøk.
+      </p>
+      <textarea id="draftText" class="draft-area" oninput="saveDraft()"></textarea>
+    </section>
+
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Lukk">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const STORE_KEY = "m6_byggesoknad_v1";
+
+    const DEFAULT_ITEMS = [
+      // Gruppe 1: Plankrav & Utnytting
+      {
+        id: "K01", group: "1. Plankrav, Utnytting & Avstand (PBL / KPA Tønsberg)",
+        law: "KPA Tønsberg / %BYA", title: "Grad av utnytting (%BYA) & parkeringsnorm (2 p-plasser + snuplass)",
+        desc: "Kontroller samlet BYA (eksisterende hovedhus + nord-tilbygg 5,95×2,10 m + vestfløy 4,77×3,00 m + syd-veranda 3,90×2,30 m + garasje + 2 biloppstillingsplasser à 18 m²) mot maks tillatt %BYA i gjeldende plan.",
+        defaultStatus: "issue", defaultNote: "Mangler endelig arealregnskap på ferskt 1:500 situasjonskart fra Tønsberg kommune."
+      },
+      {
+        id: "K02", group: "1. Plankrav, Utnytting & Avstand (PBL / KPA Tønsberg)",
+        law: "PBL § 29-4", title: "Avstand til nabogrense (≥ 4,0 m) & vegmidte",
+        desc: "Verifiser at nord-tilbygg, senket kjellertrapp øst, vestfløy (+76 cm vest) og syd-veranda alle holder ≥ 4,0 m til nabogrense — eller avklar om nabosamtykke/dispensasjon er nødvendig.",
+        defaultStatus: "wip", defaultNote: "Målsettes nøyaktig på ferskt situasjonskart (grenser verifisert ved oppdeling 2007)."
+      },
+      {
+        id: "K03", group: "1. Plankrav, Utnytting & Avstand (PBL / KPA Tønsberg)",
+        law: "PBL § 29-4 / KPA", title: "Gesimshøyde (+6,10 m) & mønehøyde (+8,88 m)",
+        desc: "Kontroller at gesims- og mønehøyder over gjennomsnittlig planert terreng ligger innenfor tillatte høydegrenser i KPA Tønsberg (hovedmøne uendret fra 1946).",
+        defaultStatus: "ok", defaultNote: ""
+      },
+      {
+        id: "K04", group: "1. Plankrav, Utnytting & Avstand (PBL / KPA Tønsberg)",
+        law: "PBL § 19-2", title: "Behov for dispensasjon?",
+        desc: "Avklar endelig om tiltaket utløser noen dispensasjon (f.eks. avstand til vei/grense, byggegrense eller %BYA) — hvis ja, må begrunnet dispensasjonssøknad skrives og nabovarsles særskilt!",
+        defaultStatus: "wip", defaultNote: "Sjekkes av saksbehandler mot gjeldende reguleringsplan/KPA før nabovarsel."
+      },
+
+      // Gruppe 2: Tegninger & Dokumentasjon
+      {
+        id: "T01", group: "2. Tegningsgrunnlag (SAK10 § 5-4)",
+        law: "SAK10 § 5-4", title: "Situasjonsplan i 1:500 på ferskt kommunalt kart",
+        desc: "Bestilles fra Tønsberg kommune (maks 1 år gammelt). Tegn inn nytt fotavtrykk, grenseavstander, p-plasser/snumulighet, overvann/VA-tilknytning og nordpil.",
+        defaultStatus: "issue", defaultNote: "Må bestilles fra Tønsberg kommune før Påske 2027."
+      },
+      {
+        id: "T02", group: "2. Tegningsgrunnlag (SAK10 § 5-4)",
+        law: "SAK10 § 5-4", title: "4 Fasader (A-201) — terrenglinjer, NN2000-koter & målestokk 1:100",
+        desc: "Oppdaterte fasader (ALT B vestfløy, NV glassbalkong, 3× 120×80 kjellervinduer øst, 1,5-ytterdør, svart 2-løps pipe) med stiplet eksisterende vs. heltrukket nytt terreng. NN2000-koter må påføres fra situasjonskart.",
+        defaultStatus: "wip", defaultNote: "Tegning A-201 er ferdig, gjenstår kun innføring av eksakte NN2000-koter fra situasjonskart."
+      },
+      {
+        id: "T03", group: "2. Tegningsgrunnlag (SAK10 § 5-4)",
+        law: "SAK10 § 5-4", title: "Snitt A–A & B–B (A-301) — romhøyder, takvinkel & kjeller 2,23 m",
+        desc: "Nye snitt i 1:100 dokumenterer kjellerhøyde 2,23 m, 75 cm lysgrav øst, 1F 2,45 m, 2F 2,40 m, Loft 2,38 m hanebjelke og 32,7° takvinkel.",
+        defaultStatus: "ok", defaultNote: ""
+      },
+      {
+        id: "T04", group: "2. Tegningsgrunnlag (SAK10 § 5-4)",
+        law: "SAK10 § 5-4", title: "Planer Kjeller, 1. etg, 2. etg & Loft (A-101 – A-104) i 1:100 PDF",
+        desc: "Kontroller romnavn, BRA, dørslagretning, rømningsveier og målestokklinjal. Eksporteres til rene A3 1:100 PDF-er med tittelfelt før innsending.",
+        defaultStatus: "wip", defaultNote: "Plantegninger er oppdatert i PNG/SVG — eksporteres til rene 1:100 A3-PDF-er etter saksbehandlers sjekk."
+      },
+      {
+        id: "T05", group: "2. Tegningsgrunnlag (SAK10 § 5-4)",
+        law: "SAK10 § 5-4", title: "Eksisterende tegninger (Før-situasjon)",
+        desc: "Legg ved kopi av opprinnelige godkjente tegninger fra kommunens arkiv med kommentar i følgebrevet om at disse utgjør gjeldende før-situasjon.",
+        defaultStatus: "ok", defaultNote: "Originale tegninger finnes og legges ved søknaden."
+      },
+
+      // Gruppe 3: TEK17, Estetikk & Bruksendring
+      {
+        id: "B01", group: "3. TEK17, Estetikk & Bruksendring",
+        law: "TEK17 § 1-2 (8)", title: "Bruksendring kjeller øst (U.03–U.07) — romhøyde 2,23 m",
+        desc: "For eksisterende bolig oppført før 1. juli 2011 godtas fri romhøyde ≥ 2,00 m ved bruksendring fra tilleggsdel til hoveddel innenfor egen bruksenhet. M6 har 2,23 m støpt dekke.",
+        defaultStatus: "ok", defaultNote: ""
+      },
+      {
+        id: "B02", group: "3. TEK17, Estetikk & Bruksendring",
+        law: "TEK17 § 11-13 / § 13-7", title: "Rømning & dagslys kjeller øst (3× 120×80 i 75 cm lysgraver)",
+        desc: "Alle 3 kjellervinduer øst er oppgradert til 120×80 cm innadslående sidehengslet/dreie-vipp (fri lysåpning ≥ 90×60 cm → B+H ≥ 150 cm, H ≥ 60 cm, B ≥ 50 cm). Sjekk dagslysfaktor / ≥ 10 % glassareal for U.05/U.06.",
+        defaultStatus: "ok", defaultNote: ""
+      },
+      {
+        id: "B03", group: "3. TEK17, Estetikk & Bruksendring",
+        law: "PBL § 29-2", title: "Visuelle kvaliteter & estetisk redegjørelse",
+        desc: "Helhetlig 1946-arkitektur: 32,7° parallelle saltak på hovedhus, vestfløy og nord-overbygg, symmetriske vindusakser, gjennomført 4-ruts '+' korspost og bevart svart 2-løps pipe.",
+        defaultStatus: "ok", defaultNote: ""
+      },
+      {
+        id: "B04", group: "3. TEK17, Estetikk & Bruksendring",
+        law: "TEK17 § 12-15 / § 13-5", title: "Rekkverkshøyde (NV glassbalkong ≥ 1,0 m) & radonmembran",
+        desc: "Rammeløst laminert sikkerhetsglass på NV-balkong (≥ 1,00 m høyde, RIB-dimensjonert innfesting) og radonmembran + radonsug under nytt kjellergulv nord/eksist.",
+        defaultStatus: "ok", defaultNote: ""
+      },
+
+      // Gruppe 4: Nabovarsel, Ansvarsrett & Fremdrift
+      {
+        id: "N01", group: "4. Nabovarsel, Ansvarsretter & Enova",
+        law: "PBL § 21-3", title: "Nabovarsel (14 dagers frist) & gjenpart",
+        desc: "Sendes digitalt via eByggesøk/Altinn til alle berørte naboer senest medio mars 2027 slik at 14-dagersfristen er utløpt før innsending til Påske 2027.",
+        defaultStatus: "issue", defaultNote: "Sendes ut ca. 2–3 uker før Påske 2027."
+      },
+      {
+        id: "N02", group: "4. Nabovarsel, Ansvarsretter & Enova",
+        law: "SAK10 kap. 12", title: "Erklæringer om ansvarsrett & Gjennomføringsplan",
+        desc: "Innhent signert ansvarsrett for SØK (ansvarlig søker), PRO/ARK (kvalitetssikring tegninger), PRO/RIB (bæring/NV-balkong), og avklar uavhengig kontroll (våtrom/lufttetthet).",
+        defaultStatus: "wip", defaultNote: "Tilbudsrunde på SØK + RIB kjøres i januar/februar 2027."
+      },
+      {
+        id: "N03", group: "4. Nabovarsel, Ansvarsretter & Enova",
+        law: "Enova / Skatt", title: "Enova-forhåndsgodkjenning & Advokat-sjekk (Faktura A/B)",
+        desc: "HUSK: Enova-søknad (etterisolering, H2O-peis, balansert ventilasjon = ~77 k) MÅ godkjennes FØR bestilling/kontrakt! Advokat sjekker vedlikeholdsfradrag før første kontrakt.",
+        defaultStatus: "wip", defaultNote: "Gjennomføres parallelt med DP01 våren 2027."
+      }
+    ];
+
+    const DEFAULT_DRAFT = `FØLGEBREV OG REDEGJØRELSE — BYGGESØKNAD
+Eiendom: Myrteveien 6, 3152 Tolvsrød (Gnr 140 / Bnr 371, Tønsberg kommune)
+Tiltak: Ombygging, tilbygg nord m/ kjeller, 2-etg vestfløy, utkraget balkong NV, syd-veranda, fasadeendring og bruksendring kjeller øst til hoveddel.
+
+1. BESKRIVELSE AV TILTAKET
+Eksisterende enebolig fra 1946 (11,66 × 8,66 m) oppgraderes og tilpasses moderne familiebruk innenfor en stram og harmonisk arkitektonisk ramme:
+- Nord-overbygg m/ full kjeller (5,95 × 2,10 m) med 32,7° parallelt saltak (møne +5,11 m), 1,5-fløyet inngangsdør (M14×23) og senket utvendig kjelleradkomst øst (avgrenset til nord-tilbygget).
+- 2-etasjes vestfløy (4,77 × 3,00 m) med 32,7° tverrgavl (møne +7,63 m) og fritthengende, søylefri NV glassbalkong (3,00 × 1,59 m) i 2. etasje.
+- Sentrert overbygd syd-veranda (3,90 × 2,30 m, 2 søyler) — ingen oppvarmet utvidelse mot sør (0 m syd-tilbygg).
+- Bruksendring av østre del av kjeller (U.03–U.07) fra tilleggsdel til hoveddel innenfor eksisterende bruksenhet, inkl. 3 like 120 × 80 cm TEK17 rømningsvinduer i 75 cm drenerte lysgraver øst.
+- 7 stk Velux takvinduer og innredning av loft (~37,5 m² BRA, 2,38 m fri høyde under hanebjelke).
+
+2. EKSISTERENDE TEGNINGER (FØR-SITUASJON)
+Kopi av opprinnelige, godkjente tegninger fra Tønsberg kommunes byggesaksarkiv vedlegges som gjeldende før-situasjon.
+
+3. VISUELLE KVALITETER (PBL § 29-2)
+Tiltaket viderefører boligens klassiske 1946-uttrykk med hvit liggende trekledning, mørkt tak i lik 32,7° takvinkel på hovedkropp, vestfløy og nord-overbygg, konsekvente 4-ruts '+' korspost-vinduer og bevart svart 2-løps skorstein.
+
+4. BRUKSENDRING KJELLER (TEK17 § 1-2 (8) & § 11-13)
+Boligen er oppført i 1946 (før 1. juli 2011). Eksisterende fri romhøyde i kjeller er 2,23 m, som overstiger minstekravet på 2,00 m i TEK17 § 1-2 (8). Samtlige oppholdsrom mot øst får nye 120 × 80 cm innadslående rømningsvinduer (fri lysåpning ≥ 90 × 60 cm) i drenerte lysgraver, balansert ventilasjon og radonsikring.
+
+5. UTNYTTING (%BYA), HØYDER OG AVSTANDER
+[Fylles inn fra ferskt 1:500 situasjonskart: %BYA = __ %, minste avstand til nabogrense = __ m, 2 p-plasser + snumulighet vist på situasjonsplan.]`;
+
+    let state = { items: {}, draft: DEFAULT_DRAFT };
+    let currentFilter = "all";
+
+    function loadState() {
+      // Check URL hash first (shared review link!)
+      if (location.hash && location.hash.startsWith("#r=")) {
+        try {
+          const b64 = location.hash.slice(3);
+          const json = decodeURIComponent(escape(atob(b64)));
+          const parsed = JSON.parse(json);
+          if (parsed && parsed.items) {
+            state = parsed;
+            localStorage.setItem(STORE_KEY, JSON.stringify(state));
+            return;
+          }
+        } catch (e) { console.warn("Could not parse shared hash", e); }
+      }
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) state = JSON.parse(raw);
+      } catch {}
+      DEFAULT_ITEMS.forEach(it => {
+        if (!state.items[it.id]) {
+          state.items[it.id] = { status: it.defaultStatus, note: it.defaultNote };
+        }
+      });
+      if (!state.draft) state.draft = DEFAULT_DRAFT;
+    }
+
+    function persist() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      updateKPIs();
+    }
+
+    function setStatus(id, st) {
+      state.items[id].status = st;
+      persist();
+      renderChecklist();
+    }
+
+    function setNote(id, val) {
+      state.items[id].note = val;
+      persist();
+    }
+
+    function saveDraft() {
+      state.draft = document.getElementById("draftText").value;
+      persist();
+    }
+
+    function updateKPIs() {
+      let ok = 0, issue = 0;
+      DEFAULT_ITEMS.forEach(it => {
+        const st = (state.items[it.id] || {}).status;
+        if (st === "ok") ok++;
+        if (st === "issue") issue++;
+      });
+      document.getElementById("kpiOk").textContent = `${ok} / ${DEFAULT_ITEMS.length}`;
+      document.getElementById("kpiIssue").textContent = String(issue);
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll(".filter-bar .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const root = document.getElementById("checklistRoot");
+      const groups = [...new Set(DEFAULT_ITEMS.map(i => i.group))];
+      let html = "";
+
+      groups.forEach(g => {
+        const items = DEFAULT_ITEMS.filter(it => {
+          if (it.group !== g) return false;
+          const st = (state.items[it.id] || {}).status;
+          if (currentFilter === "all") return true;
+          return st === currentFilter;
+        });
+        if (!items.length) return;
+        html += `<div class="check-group-title">${g}</div>`;
+        items.forEach(it => {
+          const cur = state.items[it.id] || { status: it.defaultStatus, note: it.defaultNote };
+          const safeNote = (cur.note || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+          html += `
+            <div class="check-item st-${cur.status}" id="item-${it.id}">
+              <div class="check-top">
+                <div style="flex:1; min-width:240px;">
+                  <span class="check-tag">${it.id}</span>
+                  <span class="check-tag" style="color:var(--p-amber);">${it.law}</span>
+                  <strong style="font-size:0.95rem;">${it.title}</strong>
+                  <p class="plan-muted" style="font-size:0.83rem; margin:0.35rem 0 0 0; line-height:1.45;">${it.desc}</p>
+                </div>
+                <div class="status-btns">
+                  <button class="st-btn ${cur.status === 'ok' ? 'active-ok' : ''}" onclick="setStatus('${it.id}','ok')">✅ OK</button>
+                  <button class="st-btn ${cur.status === 'issue' ? 'active-issue' : ''}" onclick="setStatus('${it.id}','issue')">⚠️ Feil / Mangel</button>
+                  <button class="st-btn ${cur.status === 'wip' ? 'active-wip' : ''}" onclick="setStatus('${it.id}','wip')">⏳ Pågår</button>
+                </div>
+              </div>
+              <textarea class="comment-input" rows="2"
+                placeholder="Skriv konkret tilbakemelding / mangel som må rettes..."
+                oninput="setNote('${it.id}', this.value)">${safeNote}</textarea>
+            </div>`;
+        });
+      });
+
+      root.innerHTML = html || `<p class="plan-muted">Ingen kontrollpunkter i dette filteret.</p>`;
+    }
+
+    function copyReport(btn) {
+      const issues = [];
+      const wips = [];
+      const oks = [];
+      DEFAULT_ITEMS.forEach(it => {
+        const cur = state.items[it.id] || {};
+        const note = (cur.note || "").trim();
+        const line = `- [${it.id} | ${it.law}] ${it.title}${note ? `\n  → Merknad: ${note}` : ""}`;
+        if (cur.status === "issue") issues.push(line);
+        else if (cur.status === "wip") wips.push(line);
+        else oks.push(line);
+      });
+      const text = [
+        `SAKSBEHANDLING / MANGELLISTE — MYRTEVEIEN 6 (Gnr 140 / Bnr 371)`,
+        `Status: ${oks.length} OK | ${issues.length} Feil/Mangler | ${wips.length} Pågår`,
+        ``,
+        `⚠️ FEIL / MANGLER SOM MÅ RETTES (${issues.length}):`,
+        ...(issues.length ? issues : ["(Ingen flaggede feil)"]),
+        ``,
+        `⏳ PÅGÅR / MÅ AVKLARES (${wips.length}):`,
+        ...(wips.length ? wips : ["(Ingen)"]),
+        ``,
+        `✅ GODKJENT (${oks.length}):`,
+        ...oks
+      ].join("\n");
+      navigator.clipboard.writeText(text).then(() => flashBtn(btn, "Mangelbrev kopiert!"));
+    }
+
+    function copyShareLink(btn) {
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const url = `${location.origin}${location.pathname}#r=${b64}`;
+      navigator.clipboard.writeText(url).then(() => flashBtn(btn, "Delbar lenke kopiert!"));
+    }
+
+    function copyDraft(btn) {
+      navigator.clipboard.writeText(document.getElementById("draftText").value)
+        .then(() => flashBtn(btn, "Søknadstekst kopiert!"));
+    }
+
+    function flashBtn(btn, msg) {
+      const orig = btn.innerHTML;
+      btn.innerHTML = `<i data-lucide="check" style="width:15px;"></i> ${msg}`;
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { btn.innerHTML = orig; if (window.lucide) lucide.createIcons(); }, 2200);
+    }
+
+    function resetReview() {
+      if (!confirm("Nullstille alle avkrysninger og kommentarer til standard?")) return;
+      localStorage.removeItem(STORE_KEY);
+      if (location.hash) history.replaceState(null, "", location.pathname);
+      state = { items: {}, draft: DEFAULT_DRAFT };
+      loadState();
+      document.getElementById("draftText").value = state.draft;
+      renderChecklist();
+      updateKPIs();
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption || "";
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+    function closeLightbox(e) {
+      if (e.target.id === "lightboxModal" || e.target.classList.contains("lightbox-close")) {
+        document.getElementById("lightboxModal").classList.remove("open");
+      }
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") document.getElementById("lightboxModal").classList.remove("open");
+    });
+
+    loadState();
+    document.getElementById("draftText").value = state.draft;
+    renderChecklist();
+    updateKPIs();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
