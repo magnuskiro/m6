@@ -46,10 +46,22 @@
       margin-bottom: 2rem;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
     }
-    .plan-card h1, .plan-card h2, .plan-card h3, .plan-card strong {
-      color: var(--p-text);
+    html body .container h1,
+    html body .container h2,
+    html body .container h3,
+    html body .container h4,
+    html body .container .dp-title,
+    html body .container strong {
+      color: var(--p-text) !important;
     }
-    .plan-muted { color: var(--p-muted); }
+    html body .container p,
+    html body .container li {
+      color: var(--p-text) !important;
+    }
+    html body .container .plan-muted,
+    html body .container p.plan-muted {
+      color: var(--p-muted) !important;
+    }
 
     .plan-hero {
       display: grid;
