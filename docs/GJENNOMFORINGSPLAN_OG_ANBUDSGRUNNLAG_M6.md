@@ -153,7 +153,7 @@ Hvert delprosjekt under er utformet slik at det kan **sendes direkte til aktuell
   - `Herskapelig Kjøkken (16,8 m²)` (IKEA/leverandør: `4,02 m` nordvegg m/ 90 cm komfyr + gruvehette `Ø160` ut, steinbenk øst m/ Belfast-vask, `1,60 × 1,08 m` kjøkkenøy, hvitevarer): `~290 000 kr`
   - `H2O Vannkappe-peis` montert mot orig. `95×55` pipe inkl. brannplate/tilkobling til `S5`: `~95 000 kr`
   - Sparkel, maling og sluttkobling El/VVS: `~115 000 kr`
-- **Vedlegg:** `plan_konsolidering_1etg.png`, `plan_moblering_1etg.png`, `plan_teknisk_1etg.png`
+- **Vedlegg:** `plan_konsolidering_1etg.png`, `plan_moblering_bokhyller_1etg.png`, `plan_teknisk_1etg.png`
 
 ---
 
@@ -165,7 +165,7 @@ Hvert delprosjekt under er utformet slik at det kan **sendes direkte til aktuell
   - Innervegger (beholder eksist. bærevegg `X = 4,70` & L-hjørne), gips, gulv, innerdører, listverk, maling: `~290 000 kr`
   - `Bad 2.etg (7,6 m²)` + `Bod/Vask (4,3 m²)` (membran, flis, dusj, dobbel servant, vegghengt WC, opplegg vask/tørk + VBV-fordeler 2F): `~260 000 kr`
   - Ny hovedtrapp 1F→2F + forlenget **Loftstrapp Løsning A** (til `X = 3,05 m` under dobbelt Velux, inkl. rekkverk): `~140 000 kr`
-- **Vedlegg:** `plan_konsolidering_2etg.png`, `plan_moblering_2etg.png`, `plan_teknisk_2etg.png`, `sammenligning_loftstrapp.png`
+- **Vedlegg:** `plan_konsolidering_2etg.png`, `plan_moblering_bokhyller_2etg.png`, `plan_teknisk_2etg.png`, `sammenligning_loftstrapp.png`
 
 ---
 
