@@ -684,16 +684,18 @@
       </span>
       <h2 style="font-size:1.6rem; margin:0.3rem 0 0.45rem 0;">Visuell Gantt-plan (Kalendermåneder 2027 – 2028)</h2>
       <p class="plan-muted" style="font-size:0.9rem; margin-bottom:1.2rem;">
-        🔴 <strong>1. des 2027</strong> = Utflytting leieboere & start hovedbygging (etter passert 5 år utleid 01.10.2027!). &nbsp;
-        🟢 <strong>Juli 2028</strong> = <strong>Ideelt innflyttingsmål</strong> (klar til skolestart aug 2028 i riktig skolekrets!). &nbsp;
-        🎄 <strong>Des 2028</strong> = <strong>Seneste frist (Jul 2028)</strong> — gir hele 5 mnd sikkerhetsbuffer hvis oppstart skyves til tidlig vår 2028!
+        🌿 <strong>Vår–Sommer 2027</strong> = Tomterydding (buskas/trær) + søknad/Enova (IG klar før sep!). &nbsp;
+        🚜 <strong>Sep 2027 (Leieboer-ferie!)</strong> = Alt utearbeid (graving, fjellpigging, drenering, nord-kjeller, muring & 3 lysgraver). &nbsp;
+        🔴 <strong>1. des 2027</strong> = Utflytting leieboere & start hovedbygging. &nbsp;
+        🟢 <strong>Juli 2028</strong> = <strong>Ideell innflytting</strong> (før skolestart aug 28). &nbsp;
+        🎄 <strong>Des 2028</strong> = <strong>Seneste frist (Jul 2028)</strong>.
       </p>
       <div class="gantt-wrap">
         <table class="gantt-table" style="min-width:960px;">
           <thead>
             <tr>
               <th>Leverandørpakke / Delprosjekt</th>
-              <th>Jul 27</th><th>Aug 27</th><th>Sep 27</th><th>Okt 27</th><th>Nov 27</th>
+              <th>Jul 27</th><th>Aug 27</th><th style="color:var(--p-cyan);">Sep 27*</th><th>Okt 27</th><th>Nov 27</th>
               <th style="color:var(--p-rose);">Des 27</th>
               <th>Jan 28</th><th>Feb 28</th><th>Mar 28</th><th>Apr 28</th><th>Mai 28</th><th>Jun 28</th>
               <th style="color:var(--p-emerald);">Jul 28</th>
@@ -803,7 +805,7 @@
         code: "DP00",
         maint: 15000,
         taxNote: "Faktura A (Vedlikehold): Puss/oppretting kjellervegg NØ. Enkel kabelpåvisning & fotodokumentasjon av 1946-tilstand før riving dokumenterer vedlikeholdsbehov.",
-        title: "Søknadsfri Oppstart: Murer-retting NØ, Fotodokumentasjon & Enkel Påvisning",
+        title: "Søknadsfri Oppstart (Vår–Sommer 2027): Tomterydding, Murer-retting & Fotodok.",
         group: "tenant_ok",
         isCore: true,
         noPermit: true,
@@ -811,16 +813,18 @@
         permitBadge: { cls: "b-permit-no", text: "❌ Søknadsfritt NÅ" },
         price: 20000,
         range: "5 000 – 25 000 kr",
-        duration: "1 uke (kan startes i morgen!)",
-        gantt: { start: 0.0, span: 0.9, cls: "bar-tenant", text: "Jul 27" },
-        deps: "Fjell (NV/senter), garasjekabel, 2014-kummer og bjelkelag (åpent på loft/kjeller) er allerede kjent — ingen prøvegraving eller asbestprøver nødvendig!",
-        disciplines: ["BET/MUR (Leca-retting)", "Byggherre (foto/Geomatikk)"],
+        duration: "Vår–Sommer 2027 (klargjøring før sep-graving!)",
+        gantt: { start: 0.0, span: 1.2, cls: "bar-tenant", text: "Vår–Jul 27: Tomt" },
+        deps: "Klargjør riggplass/adkomst før gravemaskin kommer i Sep 2027 (leieboer-ferie) • Fjell, garasjekabel & bjelkelag er allerede kjent!",
+        disciplines: ["Byggherre (tomt/foto/Geomatikk)", "BET/MUR (Leca-retting)"],
         matrix: { bet:"H" },
         breakdown: [
+          ["Fjerning av buskas, kratt og trær (egeninnsats/flishugger) for full maskintilkomst rundt huset", "0 kr (egen)"],
           ["Murer retter/pusser skjev 15 cm Leca-vegg NØ parallell (evt. reklamasjon 0 kr)", "15 000 kr"],
           ["Standard Geomatikk-påvisning (400V/vann) + fotodokumentasjon 1946-tilstand for skatt/advokat", "5 000 kr"]
         ],
         specs: [
+          "Tilrettelegging av tomt frem til sommeren 2027: Fjerning av buskas, kratt og utvalgte trær langs nord-, vest- og østside slik at gravemaskin, stillas og materialleveranser får god arbeidsplass fra dag 1 i september 2027 (bevarer verdifull furu/svaberg i sørvest).",
           "Murer retter opp/pusser den eksisterende murte 15 cm Leca-veggen mellom U.03 Kjøkken (205 cm) og U.04 Bad (138 cm) 100 % parallell og i lodd (avklares som mulig reklamasjon).",
           "Standard gratis/enkel kabelpåvisning via Geomatikk/Ledningsportalen for 400V hovedkabel (2018) og 1\" vannledning før graving (garasjekabel og 2014 kloakk-/overvannskummer er allerede kjent).",
           "Komplett fotodokumentasjon av eksisterende 1946-tilstand (tak, kledning, vinduer, rør, el, bad/kjøkken) før riving — viktig dokumentasjonsgrunnlag for 22 % vedlikeholdsfradrag (gjennomgås med advokat).",
@@ -843,8 +847,8 @@
         permitBadge: { cls: "b-permit-yes", text: "📄 Byggesøknad" },
         price: 240000,
         range: "190 000 – 300 000 kr",
-        duration: "8–12 uker (kontor/kommune)",
-        gantt: { start: 0.2, span: 2.8, cls: "bar-tenant", text: "Jul–Sep 27: Søknad/RIB/Enova" },
+        duration: "8–12 uker (ferdig IG FØR 1. sep 2027!)",
+        gantt: { start: 0.0, span: 2.0, cls: "bar-tenant", text: "Vår–Aug 27: IG + Enova" },
         deps: "Forutsetter: Låst skisseprosjekt (ferdig) • Låser opp: IG for DP02 og DP03",
         disciplines: ["ARK/SØK (Hoved)", "RIB", "Uavhengig kontroll"],
         matrix: { ark:"H", rib:"●" },
@@ -876,8 +880,8 @@
         permitBadge: { cls: "b-permit-yes", text: "✅ Krever IG" },
         price: 640000,
         range: "540 000 – 770 000 kr",
-        duration: "4–5 uker på tomt",
-        gantt: { start: 3.0, span: 1.8, cls: "bar-tenant", text: "Okt–Nov 27: Grunn/Nord-kjeller" },
+        duration: "4 uker i SEP 2027 (mens 1F-leieboere er på ferie!)",
+        gantt: { start: 2.0, span: 1.2, cls: "bar-tenant", text: "Sep 27 (Ferie!): Grunn/Muring" },
         deps: "Forutsetter: IG fra DP01 + påvisning DP00 • Sparer 40–60 k ved å grovplanere utomhus nå!",
         disciplines: ["GRV (Hoved)", "BET/MUR (Hoved)", "RØR (overvann/sluk)"],
         matrix: { grv:"H", bet:"H", ror:"●" },
