@@ -3,231 +3,515 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prosjektplan & Delprosjekter | M6 Fornyelse</title>
+  <title>Gjennomføringsplan, Kostnader & Anbudsgrunnlag | M6 Fornyelse</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Strukturert fasematrise, 6 byggefaser og 10 delprosjekter med fasebeskrivelse og framdriftsstatus for Myrteveien 6.">
+  <meta name="description" content="Komplett byggeplan, 10 delprosjekter, teknisk disiplinmatrise, Gantt-fremdriftsplan, kostnadsestimater (inkl. mva) og anbudsgrunnlag per leverandør for Myrteveien 6.">
   <link rel="stylesheet" href="styles.css">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    /* Plan Top Menu & Navigation Bar */
-    .plan-nav-container {
-      position: sticky;
-      top: 72px;
-      z-index: 90;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 2rem;
-      padding: 0.8rem 0;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    }
-    .plan-nav-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-    .plan-mode-tabs {
-      display: flex;
-      gap: 0.6rem;
-      overflow-x: auto;
-      padding-bottom: 0.2rem;
-    }
-    .plan-tab-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
-      padding: 0.55rem 1.1rem;
-      border-radius: 20px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: var(--transition);
-      display: inline-flex;
+    /* Executive Build Plan & Tender Hub Styles */
+    .plan-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
       align-items: center;
-      gap: 0.4rem;
+      margin-bottom: 2.2rem;
     }
-    .plan-tab-btn:hover {
-      background: rgba(56, 189, 248, 0.12);
-      color: #ffffff;
+    .plan-hero-img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      display: block;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      transition: var(--transition);
+    }
+    .plan-hero-img:hover {
       border-color: var(--border-glow);
+      transform: translateY(-2px);
     }
-    .plan-tab-btn.active {
-      background: var(--accent-cyan);
-      color: #0f172a;
-      border-color: var(--accent-cyan);
-      font-weight: 700;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 2.2rem;
     }
-
-    /* Subproject Selector Pills */
-    .subproject-pills-bar {
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
       display: flex;
-      gap: 0.4rem;
-      overflow-x: auto;
-      padding: 0.2rem 0;
+      flex-direction: column;
+      gap: 0.3rem;
     }
-    .subproject-pill {
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
-      padding: 0.4rem 0.85rem;
-      border-radius: 14px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
     }
-    .subproject-pill:hover {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
     }
-    .subproject-pill.active {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      font-weight: 700;
+    .kpi-value.accent { color: var(--accent-cyan); }
+    .kpi-value.emerald { color: var(--accent-emerald, #34d399); }
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
-    /* Progress Indicator Bar */
-    .subproject-progress-wrap {
+    /* Interactive Scope Calculator */
+    .scope-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      margin-bottom: 2.2rem;
+    }
+    .scope-toggles {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .scope-toggle {
       display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .progress-bar-bg {
-      flex: 1;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      border-radius: 10px;
-      transition: width 0.6s ease;
-    }
-
-    /* Sequential List Layout for Subprojects */
-    .subproject-sequence-flow {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      margin-top: 1.5rem;
-      position: relative;
-      padding-left: 2.2rem;
-    }
-    .subproject-sequence-flow::before {
-      content: '';
-      position: absolute;
-      left: 0.85rem;
-      top: 1rem;
-      bottom: 1rem;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-emerald), var(--accent-amber));
-      border-radius: 2px;
-      opacity: 0.6;
-    }
-    .subproject-seq-item {
-      position: relative;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.85rem 0.95rem;
       border-radius: 12px;
-      padding: 1.4rem 1.6rem;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
       transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
+      user-select: none;
     }
-    .subproject-seq-item::before {
-      content: attr(data-step);
+    .scope-toggle:hover { border-color: var(--border-glow); }
+    .scope-toggle.checked {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .scope-toggle input {
+      margin-top: 0.2rem;
+      accent-color: #38bdf8;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .scope-toggle-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+    .scope-toggle-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    /* Gantt Chart */
+    .gantt-wrap {
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    .gantt-table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+    }
+    .gantt-table th {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+    }
+    .gantt-table th:first-child { text-align: left; width: 280px; padding-left: 0.6rem; }
+    .gantt-table td {
+      padding: 0.5rem 0.3rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      vertical-align: middle;
+    }
+    .gantt-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      padding-left: 0.6rem !important;
+      white-space: nowrap;
+    }
+    .gantt-track {
+      position: relative;
+      height: 26px;
+      background: rgba(148, 163, 184, 0.08);
+      border-radius: 6px;
+    }
+    .gantt-bar {
       position: absolute;
-      left: -2.2rem;
-      top: 1.4rem;
-      transform: translateX(-50%);
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #0f172a;
-      border: 2px solid var(--accent-cyan);
+      top: 3px;
+      height: 20px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--accent-cyan);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
-      z-index: 2;
+      padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
-    .subproject-seq-item:hover {
-      border-color: var(--border-glow);
-      background: rgba(28, 37, 56, 0.85);
-      transform: translateX(4px);
-    }
-    .subproject-seq-header {
+    .bar-core { background: linear-gradient(90deg, #dc2626, #ea580c); }
+    .bar-interior { background: linear-gradient(90deg, #0284c7, #2563eb); }
+    .bar-modular { background: linear-gradient(90deg, #059669, #10b981); }
+    .bar-option { background: linear-gradient(90deg, #7c3aed, #a855f7); }
+    .gantt-legend {
       display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .gantt-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Discipline Matrix */
+    .matrix-wrap { overflow-x: auto; }
+    .matrix-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .matrix-table th, .matrix-table td {
+      padding: 0.6rem 0.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      text-align: center;
+    }
+    .matrix-table th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .matrix-table td:first-child, .matrix-table th:first-child {
+      text-align: left;
+      font-weight: 700;
+      padding-left: 0.6rem;
+    }
+    .m-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .m-lead { background: rgba(56, 189, 248, 0.22); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .m-sub { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    /* Filter Bar & Subproject Tender Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.6rem;
       align-items: center;
       justify-content: space-between;
+    }
+    .filter-pills {
+      display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-    .subproject-seq-tag {
-      font-size: 0.75rem;
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.5rem 1.05rem;
+      border-radius: 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gradient-brand);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .dp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+    .dp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.7rem;
+      transition: var(--transition);
+    }
+    .dp-card:hover { border-color: var(--border-glow); }
+    .dp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      margin-bottom: 1.1rem;
+    }
+    .dp-code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.35rem;
+    }
+    .dp-code {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent-cyan);
+      letter-spacing: 0.06em;
+    }
+    .badge-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .cat-core { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .cat-interior { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .cat-modular { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .cat-option { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.38); }
+    .dp-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0;
+    }
+    .dp-cost-box {
+      text-align: right;
+      min-width: 190px;
+    }
+    .dp-price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-emerald, #34d399);
+    }
+    .dp-range {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .dp-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--accent-cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
     }
-    .subproject-seq-num {
-      font-size: 0.8rem;
+    .dp-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+      align-items: center;
+    }
+    .disc-chip {
+      font-size: 0.74rem;
       font-weight: 700;
-      color: var(--text-muted);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .dp-body {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.5rem;
+    }
+    .spec-list {
+      margin: 0.5rem 0 0 1.1rem;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.48;
+    }
+    .cost-breakdown {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 0.84rem;
+    }
+    [data-theme="light"] .cost-breakdown {
+      background: rgba(15, 23, 42, 0.04);
+    }
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+    }
+    .cost-row:last-child { border-bottom: none; }
+    .dp-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .drawing-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .drawing-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .drawing-chip:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+    .btn-copy-tender {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1.05rem;
+      border-radius: 8px;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-copy-tender:hover {
+      background: #10b981;
+      color: #0f172a;
+    }
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
       background: rgba(255, 255, 255, 0.05);
-      padding: 0.2rem 0.6rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .subproject-seq-title {
-      font-size: 1.2rem;
-      color: #ffffff;
-      font-weight: 700;
+    .btn-print:hover { border-color: var(--border-glow); }
+
+    /* Lightbox */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 8, 16, 0.94);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.5rem;
     }
-    .subproject-seq-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.6;
+    .lightbox-modal.open { display: flex; }
+    .lightbox-modal img {
+      max-width: 94vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-caption {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 0.8rem;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
     }
 
-    /* Subproject Detailed Phase Explorer Grid */
-    .subproject-phase-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.2rem;
-      margin-top: 1.5rem;
+    @media (max-width: 960px) {
+      .plan-hero, .dp-body { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scope-toggles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dp-cost-box { text-align: left; }
     }
-    @media (max-width: 768px) {
-      .subproject-phase-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 600px) {
+      .kpi-grid, .scope-toggles { grid-template-columns: 1fr; }
+      .dp-card { padding: 1.2rem; }
     }
-    .phase-detail-card {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 1.4rem;
-    }
-    .phase-detail-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    @media print {
+      header, .filter-bar, .btn-copy-tender, .btn-print, .scope-toggles { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .dp-card, .card, .kpi-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #0f172a !important; }
     }
   </style>
 </head>
@@ -241,7 +525,7 @@
       </a>
       <nav>
         <a href="index.html#drawings" class="nav-link">Tegninger</a>
-        <a href="sequence.html" class="nav-link active subpage-link">
+        <a href="sequence.html" class="nav-link subpage-link active" style="color:var(--accent-cyan);">
           <i data-lucide="layers" style="width:14px; vertical-align:-1px;"></i> Plan
         </a>
         <a href="disciplines.html" class="nav-link subpage-link">
@@ -255,819 +539,732 @@
     </div>
   </header>
 
-  <!-- Sub Page Hero Banner -->
-  <section class="subpage-hero">
-    <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(56,189,248,0.1); border:1px solid var(--border-glow); padding:0.3rem 0.8rem; border-radius:20px; font-size:0.85rem; color:var(--accent-cyan); margin-bottom:1rem;">
-      <i data-lucide="compass" style="width:14px;"></i> SINTEF Byggforsk, TEK17, SAK10 & Tønsberg Arbeidsflyt
-    </div>
-    <h1>Prosjektplan & Delprosjekter</h1>
-    <p>
-      En totalrehabilitering av Myrteveien 6 følger en strukturert prosess oppdelt i <strong>6 standard byggefaser</strong> fordelt på <strong>10 definerte delprosjekter</strong>. Velg visning under for å utforske framdrift eller se fasebeskrivelsen for hvert enkelt delprosjekt.
-    </p>
-  </section>
+  <div class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
 
-  <!-- Sticky Plan Navigation Menu & Subproject Picker Bar -->
-  <div class="plan-nav-container">
-    <div class="container plan-nav-inner">
-      <!-- Mode Tabs -->
-      <div class="plan-mode-tabs">
-        <button class="plan-tab-btn active" id="tabBtnFlow" onclick="setPlanView('flow')">
-          <i data-lucide="list-ordered" style="width:16px;"></i> 1. Sekvensielt Forløp & Status (Del 1–10)
-        </button>
-        <button class="plan-tab-btn" id="tabBtnDetails" onclick="setPlanView('details')">
-          <i data-lucide="search" style="width:16px;"></i> 2. Fasebeskrivelse per Delprosjekt
-        </button>
-        <button class="plan-tab-btn" id="tabBtnPhases" onclick="setPlanView('phases')">
-          <i data-lucide="layers" style="width:16px;"></i> 3. Totale Byggefaser (Fase 1–6)
-        </button>
-      </div>
-
-      <!-- Quick Subproject Selector Bar (Del A til J) -->
-      <div class="subproject-pills-bar" id="subprojectPillsBar">
-        <button class="subproject-pill active" onclick="selectSubproject('del-a')">Del A: Grunnarbeid</button>
-        <button class="subproject-pill" onclick="selectSubproject('del-b')">Del B: Kjeller Nord</button>
-        <button class="subproject-pill" onclick="selectSubproject('del-c')">Del C: El & Vent (Spesialrom)</button>
-        <button class="subproject-pill" onclick="selectSubproject('del-d')">Del D: Varmeteknisk/VVS</button>
-        <button class="subproject-pill" onclick="selectSubproject('del-e')">Del E: Tilbygg Syd</button>
-        <button class="subproject-pill" onclick="selectSubproject('del-f')">Del F: Hovedetasje</button>
-        <button class="subproject-pill" onclick="selectSubproject('del-g')">Del G: 2. etasje</button>
-        <button class="subproject-pill" onclick="selectSubproject('del-h')">Del H: Yttertak</button>
-        <button class="subproject-pill" onclick="selectSubproject('del-i')">Del I: Garasje</button>
-        <button class="subproject-pill" onclick="selectSubproject('del-j')">Del J: Utomhus</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="container">
-
-    <!-- M6 - Husbyggefaser Master Banner -->
-    <section class="card" style="margin-bottom: 2rem; padding: 1.75rem 2rem; background: linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(56,189,248,0.05) 100%); border: 1px solid rgba(16,185,129,0.25);">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+    <!-- Hero: Vision & Executive Summary -->
+    <section class="card" style="padding: 2rem; margin-bottom: 2rem;">
+      <div class="plan-hero">
         <div>
-          <span style="font-size:0.75rem; font-weight:800; color:var(--accent-emerald); text-transform:uppercase; letter-spacing:0.12em; display:inline-flex; align-items:center; gap:0.4rem;">
-            <i data-lucide="git-commit" style="width:14px;"></i> MASTER OVERSIKT
+          <span style="font-size:0.78rem; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+            GJENNOMFØRINGSPLAN & ANBUDSGRUNNLAG • MYRTEVEIEN 6 (#50)
           </span>
-          <h2 style="font-size:1.5rem; margin:0.25rem 0 0.2rem 0; font-family:'Outfit', sans-serif;">M6 - Husbyggefaser</h2>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
-            Overordnet faseforløp for totalrehabiliteringen av Myrteveien 6.
+          <h1 style="font-size:2.15rem; margin:0.4rem 0 0.8rem 0; line-height:1.15;">
+            Fra låst visjon til ferdig bygg — 10 prisbare delprosjekter
+          </h1>
+          <p style="color:var(--text-muted); font-size:0.98rem; line-height:1.6; margin-bottom:1.1rem;">
+            Prosjektet er strukturert slik at alt som <strong>må bygges sammen</strong> (grunn/kjeller-råbygg, tett bygg/klimaskall og teknisk ryggrad) tas i én stram og kostnadseffektiv kritisk linje, mens <strong>kjellerinnredning, loft, solskifer og utomhus</strong> er skilt ut som egne frittstående moduler. Hvert delprosjekt har egen teknisk spesifikasjon klar til å sendes direkte til entreprenør for prising.
           </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <a href="#delprosjekter" class="filter-btn active" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem;">
+              <i data-lucide="file-text" style="width:15px;"></i> Se alle 10 anbudspakker
+            </a>
+            <button class="btn-print" onclick="window.print()">
+              <i data-lucide="printer" style="width:15px;"></i> Skriv ut / Lagre PDF
+            </button>
+          </div>
         </div>
-        <span class="status-badge status-in-progress" style="font-size:0.85rem; padding:0.4rem 0.9rem;">
-          <i data-lucide="play-circle" style="width:14px; vertical-align:-2px;"></i> Fase 1: Sette i gang
-        </span>
-      </div>
-
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:0.75rem;">
-        <div style="background:var(--bg-secondary); border:1px solid var(--accent-emerald); border-radius:10px; padding:0.8rem; text-align:center;">
-          <div style="font-size:0.7rem; font-weight:700; color:var(--accent-emerald);">FASE 1</div>
-          <div style="font-weight:700; font-size:0.85rem; margin:0.2rem 0;">Site clearing / prep</div>
-          <div style="font-size:0.75rem; color:var(--accent-emerald); font-weight:600;">➔ Sette i gang</div>
-        </div>
-        <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; padding:0.8rem; text-align:center;">
-          <div style="font-size:0.7rem; font-weight:700; color:var(--text-dim);">FASE 2</div>
-          <div style="font-weight:600; font-size:0.85rem; margin:0.2rem 0;">Building/site prep</div>
-          <div style="font-size:0.75rem; color:var(--text-dim);">Rigging &amp; brakker</div>
-        </div>
-        <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; padding:0.8rem; text-align:center;">
-          <div style="font-size:0.7rem; font-weight:700; color:var(--accent-cyan);">FASE 3</div>
-          <div style="font-weight:600; font-size:0.85rem; margin:0.2rem 0;">Foundations</div>
-          <div style="font-size:0.75rem; color:var(--accent-cyan);">Kjeller &amp; såler</div>
-        </div>
-        <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; padding:0.8rem; text-align:center;">
-          <div style="font-size:0.7rem; font-weight:700; color:var(--text-dim);">FASE 4</div>
-          <div style="font-weight:600; font-size:0.85rem; margin:0.2rem 0;">Framing (struct.)</div>
-          <div style="font-size:0.75rem; color:var(--text-dim);">Stål &amp; bjelkelag</div>
-        </div>
-        <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; padding:0.8rem; text-align:center;">
-          <div style="font-size:0.7rem; font-weight:700; color:var(--text-dim);">FASE 5</div>
-          <div style="font-weight:600; font-size:0.85rem; margin:0.2rem 0;">Roofing</div>
-          <div style="font-size:0.75rem; color:var(--text-dim);">Undertak &amp; tekking</div>
-        </div>
-        <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; padding:0.8rem; text-align:center;">
-          <div style="font-size:0.7rem; font-weight:700; color:var(--text-dim);">FASE 6</div>
-          <div style="font-weight:600; font-size:0.85rem; margin:0.2rem 0;">Windows</div>
-          <div style="font-size:0.75rem; color:var(--text-dim);">3-lags lavenergi</div>
-        </div>
-        <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; padding:0.8rem; text-align:center;">
-          <div style="font-size:0.7rem; font-weight:700; color:var(--text-dim);">FASE 7</div>
-          <div style="font-weight:600; font-size:0.85rem; margin:0.2rem 0;">Technical</div>
-          <div style="font-size:0.75rem; color:var(--text-dim);">VVS, El &amp; NIBE</div>
-        </div>
-        <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; padding:0.8rem; text-align:center;">
-          <div style="font-size:0.7rem; font-weight:700; color:var(--text-dim);">FASE 8</div>
-          <div style="font-weight:600; font-size:0.85rem; margin:0.2rem 0;">Interior</div>
-          <div style="font-size:0.75rem; color:var(--text-dim);">Gips &amp; membran</div>
-        </div>
-        <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; padding:0.8rem; text-align:center;">
-          <div style="font-size:0.7rem; font-weight:700; color:var(--text-dim);">FASE 9</div>
-          <div style="font-weight:600; font-size:0.85rem; margin:0.2rem 0;">Furnishing / Finish</div>
-          <div style="font-size:0.75rem; color:var(--text-dim);">Parkett &amp; ferdig</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 1: Sekvensielt Forløp & Framdriftsstatus (Del 1 til 10) -->
-    <section class="card" id="viewSectionFlow" style="margin-bottom: 4rem; padding: 2.5rem;">
-      <div class="section-header" style="border:none; margin-bottom: 1rem;">
         <div>
-          <span style="font-size:0.8rem; font-weight:700; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em;">
-            PROSJEKTSTRUKTUR & FRAMDRIFT
-          </span>
-          <h2 class="section-title" style="font-size:2rem; margin-top:0.3rem;">10 Definerte Delprosjekter (Sekvensielt Forløp)</h2>
-          <p class="section-desc">Hvert delprosjekt gjennomføres systematisk. Klikk "Se fasebeskrivelse" for detaljert faseløp.</p>
+          <img src="assets/images/drawings/render_konsolidering_alle4.jpg"
+               alt="Låst hovedløsning Konsolidering — 4 hjørner"
+               class="plan-hero-img"
+               onclick="openLightbox('assets/images/drawings/render_konsolidering_alle4.jpg', 'Låst visjon: Myrteveien 6 — alle 4 hjørner (NV, NØ, SV, SØ)')">
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.5rem; text-align:center;">
+            Klikk på bildet for fullskjerm • Prisnivå Vestfold/Tønsberg 2026 inkl. 25 % mva
+          </div>
         </div>
       </div>
 
-      <div class="subproject-sequence-flow">
+      <!-- Live KPI Summary -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Kjerneprosjekt (DP01–DP06)</span>
+          <span class="kpi-value accent">5 630 000 kr</span>
+          <span class="kpi-sub">Spenn 4,78 – 6,65 mill. kr inkl. mva</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Valgte moduler + opsjoner</span>
+          <span class="kpi-value" id="kpiOptional">1 520 000 kr</span>
+          <span class="kpi-sub" id="kpiOptionalSub">DP07, DP08, DP09, DP10 valgt</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Totalt budsjett (valgt scope)</span>
+          <span class="kpi-value emerald" id="kpiTotal">7 865 000 kr</span>
+          <span class="kpi-sub" id="kpiTotalSub">Inkl. 10 % uforutsett buffer (715 k)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Effektiv byggetid på tomt</span>
+          <span class="kpi-value" id="kpiDuration">~10–12 mnd</span>
+          <span class="kpi-sub" id="kpiDurationSub">Ekskl. 8–12 uker søknad/prosjektering</span>
+        </div>
+      </div>
 
-        <!-- Delprosjekt A -->
-        <div class="subproject-seq-item" data-step="1">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag">DELPROSJEKT A</span>
-            <span class="status-badge status-completed">Fullført (100%)</span>
-          </div>
-          <div class="subproject-seq-title">1. Grunnarbeider Utvendig & Overvann (LOD)</div>
-          <div class="subproject-seq-desc">Utgraving rundt grunnmur, ny utvendig drenering, XPS-isolasjon, løsmasser og LOD 3-trinns infiltrering i stenkiste på egen tomt jf. § 27.</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:100%; background:var(--accent-emerald);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-emerald);">100%</span>
-            </div>
-            <button class="btn btn-secondary" onclick="openSubprojectDetail('del-a')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
+      <!-- Interactive Scope Selector -->
+      <div class="scope-panel" style="margin-bottom:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <h3 style="margin:0; font-size:1.05rem;">Interaktiv Scope-kalkulator — slå av/på frittstående moduler</h3>
+            <span style="font-size:0.82rem; color:var(--text-muted);">Kjernepakken (DP01–DP06) gir ferdig tett hus, komplett teknikk og innflyttingsklar 1. + 2. etasje. Velg hvilke ekstra moduler du vil ta med nå:</span>
           </div>
         </div>
-
-        <!-- Delprosjekt B -->
-        <div class="subproject-seq-item" data-step="2">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag">DELPROSJEKT B</span>
-            <span class="status-badge status-in-progress">Pågår (65%)</span>
-          </div>
-          <div class="subproject-seq-title">2. Kjeller Innvendig Nord</div>
-          <div class="subproject-seq-desc">Pigging, utgraving av kjellergulv, 200mm EPS understøp, RadoStop radonmembran, rør/elektro og romoppbygging nord.</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:65%; background:var(--accent-cyan);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-cyan);">65%</span>
-            </div>
-            <button class="btn btn-secondary" onclick="openSubprojectDetail('del-b')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
-          </div>
+        <div class="scope-toggles">
+          <label class="scope-toggle checked" id="lbl-dp07">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-dp07" data-cost="640000" data-weeks="6">
+            <span>
+              <span class="scope-toggle-title">DP07: Kjeller innredning</span>
+              <span class="scope-toggle-meta">+640 000 kr • 6–8 uker</span>
+            </span>
+          </label>
+          <label class="scope-toggle checked" id="lbl-dp08">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-dp08" data-cost="240000" data-weeks="3">
+            <span>
+              <span class="scope-toggle-title">DP08: Loft innredning</span>
+              <span class="scope-toggle-meta">+240 000 kr • 3–4 uker</span>
+            </span>
+          </label>
+          <label class="scope-toggle checked" id="lbl-dp09">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-dp09" data-cost="260000" data-weeks="1">
+            <span>
+              <span class="scope-toggle-title">DP09: Solskifer (#106)</span>
+              <span class="scope-toggle-meta">+260 000 kr netto • +1 uke</span>
+            </span>
+          </label>
+          <label class="scope-toggle checked" id="lbl-dp10">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-dp10" data-cost="380000" data-weeks="3">
+            <span>
+              <span class="scope-toggle-title">DP10: Utomhus & Skifer</span>
+              <span class="scope-toggle-meta">+380 000 kr • 3–4 uker</span>
+            </span>
+          </label>
+          <label class="scope-toggle checked" id="lbl-buf">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-buf">
+            <span>
+              <span class="scope-toggle-title">+10 % Uforutsett buffer</span>
+              <span class="scope-toggle-meta">Anbefalt for 1946-hus</span>
+            </span>
+          </label>
         </div>
-
-        <!-- Delprosjekt C -->
-        <div class="subproject-seq-item" data-step="3" style="border-color:var(--border-glow); background:rgba(56,189,248,0.06);">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag" style="color:var(--accent-emerald);">DELPROSJEKT C (SPESIALROM)</span>
-            <span class="status-badge status-in-progress">Pågår (50%)</span>
-          </div>
-          <div class="subproject-seq-title">3. Ventilasjon & El-rom (Under ny trapp i kjeller)</div>
-          <div class="subproject-seq-desc">Eget dedikert rom i kjeller under ny trapp: Flytting av 3-fase 63A hovedsikringsskap, installasjon av Systemair ventilasjonsaggregat og hovedkanaler.</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:50%; background:var(--accent-cyan);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-cyan);">50%</span>
-            </div>
-            <button class="btn btn-primary" onclick="openSubprojectDetail('del-c')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Delprosjekt D -->
-        <div class="subproject-seq-item" data-step="4">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag">DELPROSJEKT D</span>
-            <span class="status-badge status-planned">Planlagt (30%)</span>
-          </div>
-          <div class="subproject-seq-title">4. Varmeteknisk Rom & VVS (Kjeller)</div>
-          <div class="subproject-seq-desc">Tilkobling til eksisterende NIBE 2018 Luft-til-vann varmepumpe, Uponor gulvvarmsfordeler og PEX rør-i-rør sanitærsentral.</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:30%; background:var(--accent-amber);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-amber);">30%</span>
-            </div>
-            <button class="btn btn-secondary" onclick="openSubprojectDetail('del-d')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Delprosjekt E -->
-        <div class="subproject-seq-item" data-step="5">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag">DELPROSJEKT E</span>
-            <span class="status-badge status-planned">Planlagt (20%)</span>
-          </div>
-          <div class="subproject-seq-title">5. Tilbygg Kjeller Syd</div>
-          <div class="subproject-seq-desc">Nytt utgravd såle- og kjellerareal mot sør, støp av ringmur/såle, bæring og klimaskall for tilbygg.</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:20%; background:var(--accent-amber);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-amber);">20%</span>
-            </div>
-            <button class="btn btn-secondary" onclick="openSubprojectDetail('del-e')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Delprosjekt F -->
-        <div class="subproject-seq-item" data-step="6">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag">DELPROSJEKT F</span>
-            <span class="status-badge status-planned">Planlagt (15%)</span>
-          </div>
-          <div class="subproject-seq-title">6. Hovedetasje (1. etasje) & Åpent Allrom</div>
-          <div class="subproject-seq-desc">Bærende stålkonstruksjon for 65m² allrom, NorDan vinduer, liggende trekledning, Uponor gulvvarme og kjøkken/stue.</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:15%; background:var(--accent-amber);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-amber);">15%</span>
-            </div>
-            <button class="btn btn-secondary" onclick="openSubprojectDetail('del-f')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Delprosjekt G -->
-        <div class="subproject-seq-item" data-step="7">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag">DELPROSJEKT G</span>
-            <span class="status-badge status-planned">Planlagt (10%)</span>
-          </div>
-          <div class="subproject-seq-title">7. 2. etasje (Soverom & Bad)</div>
-          <div class="subproject-seq-desc">Rominndeling i 2. etasje, soverom, bad, flislegging, VVS og innvendig ferdigstilling.</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:10%; background:var(--accent-amber);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-amber);">10%</span>
-            </div>
-            <button class="btn btn-secondary" onclick="openSubprojectDetail('del-g')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Delprosjekt H -->
-        <div class="subproject-seq-item" data-step="8">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag">DELPROSJEKT H</span>
-            <span class="status-badge status-planned">Planlagt (10%)</span>
-          </div>
-          <div class="subproject-seq-title">8. Yttertak & Takhimling</div>
-          <div class="subproject-seq-desc">Betongtakstein (vurdere skifer), undertak, sløyfer/lekter og 350mm Rockwool isolasjon i takhimlingen.</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:10%; background:var(--accent-amber);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-amber);">10%</span>
-            </div>
-            <button class="btn btn-secondary" onclick="openSubprojectDetail('del-h')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Delprosjekt I -->
-        <div class="subproject-seq-item" data-step="9">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag">DELPROSJEKT I</span>
-            <span class="status-badge status-planned">Planlagt (0%)</span>
-          </div>
-          <div class="subproject-seq-title">9. Garasje & Uthus (§ 19)</div>
-          <div class="subproject-seq-desc">Ny garasje/uthus jf. § 19 (max 50 m² BYA, max 5,0m møne / 4,0m gesims).</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%; background:var(--text-muted);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">0%</span>
-            </div>
-            <button class="btn btn-secondary" onclick="openSubprojectDetail('del-i')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Delprosjekt J -->
-        <div class="subproject-seq-item" data-step="10">
-          <div class="subproject-seq-header">
-            <span class="subproject-seq-tag">DELPROSJEKT J</span>
-            <span class="status-badge status-planned">Planlagt (0%)</span>
-          </div>
-          <div class="subproject-seq-title">10. Utomhus & Terreng</div>
-          <div class="subproject-seq-desc">Grov- og finplanering av terreng, hage, markterrasse, innkjørsel og utelys.</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
-            <div class="subproject-progress-wrap" style="flex:1; min-width:200px;">
-              <span style="font-size:0.78rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%; background:var(--text-muted);"></div></div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">0%</span>
-            </div>
-            <button class="btn btn-secondary" onclick="openSubprojectDetail('del-j')" style="padding:0.35rem 0.85rem; font-size:0.8rem;">
-              Se fasebeskrivelse <i data-lucide="arrow-right" style="width:12px;"></i>
-            </button>
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- VIEW 2: Fasebeskrivelse Per Delprosjekt (Interactive Explorer) -->
-    <section class="card" id="viewSectionDetails" style="display:none; margin-bottom: 4rem; padding: 2.5rem;">
-      <div id="subprojectDetailContent">
-        <!-- Content populated dynamically by JS -->
-      </div>
-    </section>
-
-    <!-- VIEW 3: Totale Byggefaser (Fase 1 til 6 Master View) -->
-    <div id="viewSectionPhases" style="display:none;">
-      <div class="sequence-stepper">
-        <div class="step-pill active" onclick="scrollToStage(1)">
-          <span class="step-num">FASE 1</span>
-          <span class="step-name">Planlegging & Prosjektering</span>
-        </div>
-        <div class="step-pill" onclick="scrollToStage(2)">
-          <span class="step-num">FASE 2</span>
-          <span class="step-name">Riving & Klargjøring</span>
-        </div>
-        <div class="step-pill" onclick="scrollToStage(3)">
-          <span class="step-num">FASE 3</span>
-          <span class="step-name">Råbygg & Tett Bygg</span>
-        </div>
-        <div class="step-pill" onclick="scrollToStage(4)">
-          <span class="step-num">FASE 4</span>
-          <span class="step-name">Tekniske Installasjoner</span>
-        </div>
-        <div class="step-pill" onclick="scrollToStage(5)">
-          <span class="step-num">FASE 5</span>
-          <span class="step-name">Innvendig Finarbeid</span>
-        </div>
-        <div class="step-pill" onclick="scrollToStage(6)">
-          <span class="step-num">FASE 6</span>
-          <span class="step-name">Utomhus & Overtakelse</span>
-        </div>
-      </div>
-
-      <!-- 6 Detailed Master Phase Cards -->
-      <div class="sequence-list">
-
-        <!-- FASE 1 -->
-        <article class="sequence-card" id="stage-1">
-          <span class="sequence-card-number">01</span>
-          <div class="sequence-card-header">
-            <span class="stage-badge">Fase 1</span>
-            <h2 class="stage-title">Planlegging og Prosjektering (Før Bygging)</h2>
-            <span class="status-badge status-completed" style="margin-left:auto;">Fullført</span>
-          </div>
-          <p style="color:var(--text-muted); font-size:0.95rem;">
-            <strong>Formål:</strong> Avklare teknisk tilstand, utarbeide prosjekteringsgrunnlag, innhente kommunal tillatelse og sikre finansiering.
-          </p>
-
-          <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:1.2rem; margin-top:1rem;">
-            <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:1.2rem; border-radius:8px;">
-              <h4 style="color:var(--accent-cyan); margin:0 0 0.5rem 0; font-size:1.05rem;">1. Behovs- og Tilstandsanalyser</h4>
-              <ul class="subbox-list" style="margin:0; padding-left:1.2rem; color:var(--text-muted); font-size:0.9rem;">
-                <li>Kartlegging av eksisterende tilstand (bæring, fukt, elektrisk anlegg, rør, tak, drenering).</li>
-                <li>Utarbeidelse av romprogram og ønsker for ny løsning (Myrteveien 6).</li>
-              </ul>
-            </div>
-            <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:1.2rem; border-radius:8px;">
-              <h4 style="color:var(--accent-purple); margin:0 0 0.5rem 0; font-size:1.05rem;">2. Arkitekt- og Ingeniørarbeid</h4>
-              <ul class="subbox-list" style="margin:0; padding-left:1.2rem; color:var(--text-muted); font-size:0.9rem;">
-                <li>Tegning av nye planløsninger, snitt og fasader (Arkitekt A-901).</li>
-                <li>Beregning av bæring og energiløsninger (isolasjon, ventilasjon, oppvarming).</li>
-              </ul>
-            </div>
-            <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:1.2rem; border-radius:8px;">
-              <h4 style="color:var(--accent-emerald); margin:0 0 0.5rem 0; font-size:1.05rem;">3. Søknadsprosess (Byggesak Tønsberg)</h4>
-              <ul class="subbox-list" style="margin:0; padding-left:1.2rem; color:var(--text-muted); font-size:0.9rem;">
-                <li>Nabovarsling (DiBK 5154) til berørte naboer.</li>
-                <li>Innsending av byggesøknad jf. SAK10 § 5-4 for bruksendring, fasadeendring og endring i bæring.</li>
-              </ul>
-            </div>
-            <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:1.2rem; border-radius:8px;">
-              <h4 style="color:var(--accent-amber); margin:0 0 0.5rem 0; font-size:1.05rem;">4. Anbud og Finansiering</h4>
-              <ul class="subbox-list" style="margin:0; padding-left:1.2rem; color:var(--text-muted); font-size:0.9rem;">
-                <li>Inntegning av detaljerte kravspesifikasjoner og anbudsinnhenting (Byggblankett 3426 / Bustadoppføringslova).</li>
-                <li>Etablering av byggelån med banken (DNB) inkl. 10 % uforutsett-reserver.</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- FASE 2 -->
-        <article class="sequence-card" id="stage-2">
-          <span class="sequence-card-number">02</span>
-          <div class="sequence-card-header">
-            <span class="stage-badge">Fase 2</span>
-            <h2 class="stage-title">Riving og Klargjøring (Start på Byggeplass)</h2>
-            <span class="status-badge status-completed" style="margin-left:auto;">Fullført</span>
-          </div>
-          <p style="color:var(--text-muted); font-size:0.95rem;">
-            <strong>Formål:</strong> Sikring av byggeplass og renrydding ned til det rene råbygget.
-          </p>
-
-          <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:1.2rem; margin-top:1rem;">
-            <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:1.2rem; border-radius:8px;">
-              <h4 style="color:var(--accent-rose); margin:0 0 0.5rem 0; font-size:1.05rem;">1. Rigging og Sikring</h4>
-              <ul class="subbox-list" style="margin:0; padding-left:1.2rem; color:var(--text-muted); font-size:0.9rem;">
-                <li>Oppstilling av avfallscontainer, støy- og støvskjerming og temporary byggstrøm (32A).</li>
-              </ul>
-            </div>
-            <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:1.2rem; border-radius:8px;">
-              <h4 style="color:var(--accent-amber); margin:0 0 0.5rem 0; font-size:1.05rem;">2. Innvendig Sanering</h4>
-              <ul class="subbox-list" style="margin:0; padding-left:1.2rem; color:var(--text-muted); font-size:0.9rem;">
-                <li>Riving av gamle kledninger, stubbloftleire, morken isolasjon, gamle rør og elektro.</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- FASE 3 -->
-        <article class="sequence-card" id="stage-3">
-          <span class="sequence-card-number">03</span>
-          <div class="sequence-card-header">
-            <span class="stage-badge">Fase 3</span>
-            <h2 class="stage-title">Råbygg og Tett Bygg (Klimaskall & Konstruksjon)</h2>
-            <span class="status-badge status-in-progress" style="margin-left:auto;">Pågår</span>
-          </div>
-          <p style="color:var(--text-muted); font-size:0.95rem;">
-            <strong>Formål:</strong> Etablere bærekonstruksjon og gjøre huset fukt- og vindsett ("Tett Bygg").
-          </p>
-        </article>
-
-        <!-- FASE 4 -->
-        <article class="sequence-card" id="stage-4">
-          <span class="sequence-card-number">04</span>
-          <div class="sequence-card-header">
-            <span class="stage-badge">Fase 4</span>
-            <h2 class="stage-title">Tekniske Installasjoner (Elektro, VVS, Varmepumpe & Vent)</h2>
-            <span class="status-badge status-planned" style="margin-left:auto;">Planlagt</span>
-          </div>
-          <p style="color:var(--text-muted); font-size:0.95rem;">
-            <strong>Formål:</strong> Legge skjult anlegg før platelapping.
-          </p>
-        </article>
-
-        <!-- FASE 5 -->
-        <article class="sequence-card" id="stage-5">
-          <span class="sequence-card-number">05</span>
-          <div class="sequence-card-header">
-            <span class="stage-badge">Fase 5</span>
-            <h2 class="stage-title">Innvendig Finarbeid og Overflater</h2>
-            <span class="status-badge status-planned" style="margin-left:auto;">Planlagt</span>
-          </div>
-          <p style="color:var(--text-muted); font-size:0.95rem;">
-            <strong>Formål:</strong> Platelapping, flislegging, maling, gulv og montering av fast innredning.
-          </p>
-        </article>
-
-        <!-- FASE 6 -->
-        <article class="sequence-card" id="stage-6">
-          <span class="sequence-card-number">06</span>
-          <div class="sequence-card-header">
-            <span class="stage-badge">Fase 6</span>
-            <h2 class="stage-title">Utomhus og Ferdigstillelse (Avslutning)</h2>
-            <span class="status-badge status-planned" style="margin-left:auto;">Planlagt</span>
-          </div>
-          <p style="color:var(--text-muted); font-size:0.95rem;">
-            <strong>Formål:</strong> Terreng, overtakelsesforretning, FDV-dokumentasjon og ferdigattest.
-          </p>
-        </article>
-
-      </div>
-    </div>
-
-    <!-- Technical Warnings Section -->
-    <section class="card" style="margin-top:4rem; border:1px solid rgba(244,63,94,0.3); background:rgba(20,27,41,0.95);">
-      <h2 style="font-size:1.8rem; margin-bottom:1rem; color:var(--accent-rose);">
-        <i data-lucide="alert-triangle" style="vertical-align:-3px;"></i> Hvorfor Følge Faserekkefølgen?
-      </h2>
-      <p style="color:var(--text-muted); margin-bottom:1.5rem;">
-        Avvik fra faserekkefølgen kan føre til at fagene arbeider oppå hverandre og at det oppstår fukt- eller konstruksjonsskader.
+    <!-- Visual Gantt Schedule -->
+    <section class="card" style="padding: 2rem; margin-bottom: 2rem;">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+        FREMDRIFTSPLAN & AVHENGIGHETER
+      </span>
+      <h2 style="font-size:1.65rem; margin:0.3rem 0 0.5rem 0;">Visuell Gantt-plan (Måned 1 – 14)</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.3rem;">
+        Viser eksakt rekkefølge, kritisk linje (rød), naturlige overlapp mellom fagene, og hvor frittstående moduler (grønn/lilla) kan hektes på eller utsettes.
       </p>
-      <div class="warning-callout">
-        <i data-lucide="droplet" style="color:var(--accent-rose); width:28px; height:28px; flex-shrink:0;"></i>
+      <div class="gantt-wrap">
+        <table class="gantt-table">
+          <thead>
+            <tr>
+              <th>Delprosjekt</th>
+              <th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>M6</th>
+              <th>M7</th><th>M8</th><th>M9</th><th>M10</th><th>M11</th><th>M12</th><th>M13</th><th>M14</th>
+            </tr>
+          </thead>
+          <tbody id="ganttBody"></tbody>
+        </table>
+      </div>
+      <div class="gantt-legend">
+        <span><i class="legend-dot bar-core"></i> Kritisk linje — MÅ bygges sammenhengende (DP01–DP04)</span>
+        <span><i class="legend-dot bar-interior"></i> Innvendige hovedetasjer (DP05–DP06)</span>
+        <span><i class="legend-dot bar-modular"></i> Frittstående moduler — kan utsettes / tas som egeninnsats (DP07, DP08, DP10)</span>
+        <span><i class="legend-dot bar-option"></i> Opsjon som MÅ besluttes før taktekking i DP03 (DP09 Solskifer)</span>
+      </div>
+    </section>
+
+    <!-- Technical Discipline Matrix -->
+    <section class="card" style="padding: 2rem; margin-bottom: 2rem;">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+        FAGKOORDINERING
+      </span>
+      <h2 style="font-size:1.65rem; margin:0.3rem 0 0.5rem 0;">Teknisk Disiplinmatrise (Hvem gjør hva i hvert delprosjekt?)</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.2rem;">
+        <span class="m-dot m-lead" style="width:20px;height:20px;font-size:0.65rem;">H</span> = Hovedansvarlig / førende fag &nbsp;·&nbsp;
+        <span class="m-dot m-sub" style="width:20px;height:20px;font-size:0.65rem;">●</span> = Involvert sidefag / grensesnitt
+      </p>
+      <div class="matrix-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Delprosjekt</th>
+              <th>ARK/SØK</th>
+              <th>RIB</th>
+              <th>GRV</th>
+              <th>BET/MUR</th>
+              <th>TØM</th>
+              <th>BLI/TAK</th>
+              <th>RØR/VVS</th>
+              <th>EL</th>
+              <th>VENT</th>
+              <th>FLIS/MAL</th>
+              <th>ANL/STEIN</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10 Subprojects with Full Tender Specifications -->
+    <section id="delprosjekter" style="margin-bottom: 2rem;">
+      <div style="margin-bottom:1.2rem;">
+        <span style="font-size:0.78rem; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+          PRISBARE LEVERANDØRPAKKER
+        </span>
+        <h2 style="font-size:1.85rem; margin:0.3rem 0 0.4rem 0;">10 Delprosjekter — Spesifikasjon & Anbudsgrunnlag</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem;">
+          Bruk <strong>«Kopier tilbudsgrunnlag»</strong> på hvert delprosjekt for å lime inn en ferdig, presis anbudsforespørsel med direkte lenker til tegningene i e-post til lokale entreprenører.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button class="filter-btn active" onclick="filterDP('all', this)">Alle (10)</button>
+          <button class="filter-btn" onclick="filterDP('core', this)">Må bygges sammen (DP01–DP04)</button>
+          <button class="filter-btn" onclick="filterDP('interior', this)">Hovedetasjer (DP05–DP06)</button>
+          <button class="filter-btn" onclick="filterDP('modular', this)">Frittstående & Opsjoner (DP07–DP10)</button>
+        </div>
+      </div>
+
+      <div class="dp-grid" id="dpGrid"></div>
+    </section>
+
+    <!-- Procurement Strategy Note -->
+    <section class="card" style="padding: 1.8rem;">
+      <h3 style="margin-top:0; font-size:1.2rem; display:flex; align-items:center; gap:0.5rem;">
+        <i data-lucide="shield-check" style="color:#34d399;"></i> Anbefalt entreprise- & anbudsstrategi
+      </h3>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.2rem; margin-top:1rem; font-size:0.9rem; color:var(--text-muted); line-height:1.55;">
         <div>
-          <h4>Kritisk: Huset må være 100 % "Tett Bygg" (Fase 3) før innvendig isolering (Fase 4)</h4>
-          <p>Dersom man isolerer før tak og vinduer er fuktsikret, vil regn fukte opp isolasjonen og føre til råte i stenderverket.</p>
+          <strong style="color:var(--text-main); display:block; margin-bottom:0.3rem;">1. Samlet «Tett bygg»-entreprise (DP03)</strong>
+          La én tømrer-/byggmesterbedrift eie stillas, riving, tak, 7 Velux, pipebeslag, vinduer og kledning. Tydelig grensesnitt mot grunnentreprenør (DP02) gir én ansvarlig for fremdrift og fuktsikring.
+        </div>
+        <div>
+          <strong style="color:var(--text-main); display:block; margin-bottom:0.3rem;">2. Direkte sideentrepriser på teknikk (DP04)</strong>
+          Hent inn 3 tilbud hver fra lokal rørlegger, elektriker og ventilasjonsentreprenør basert på våre koordinat-synkroniserte tekniske planer (S1–S5). Sparer 10–15 % påslag.
+        </div>
+        <div>
+          <strong style="color:var(--text-main); display:block; margin-bottom:0.3rem;">3. Fleksible moduler & egeninnsats (DP07–DP10)</strong>
+          Råbygg, vinduer og tekniske stikk for kjeller og loft tas i DP02–DP04. Selve innredningen (DP07/DP08) og utomhus (DP10) kan prises separat, utsettes eller tas delvis som egeninnsats (potensial 450–850 k i besparelse).
         </div>
       </div>
     </section>
 
   </div>
 
-  <div class="toast" id="toastNotification">Varsel</div>
-
-  <footer>
-    <p>M6 Fornyelse – Prosjektplan & Delprosjekter Underside</p>
-  </footer>
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
 
   <script src="app.js"></script>
   <script>
-    // Subprojects Detailed 6-Phase Breakdown Database
-    const SUBPROJECT_DATABASE = {
-      'del-a': {
-        tag: 'DELPROSJEKT A',
-        title: '1. Grunnarbeider Utvendig & Overvann (LOD)',
-        status: 'Fullført',
-        statusClass: 'status-completed',
-        progress: 100,
-        contractor: 'Maskinentreprenør / Anlegg',
-        desc: 'Utgraving rundt grunnmur, ny utvendig drenering, XPS-isolasjon, løsmasser og LOD 3-trinns infiltrering i stenkiste på egen tomt jf. § 27.',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'Geoteknikk & LOD-Dimensjonering', desc: 'Geoteknisk rapport (NVE veileder), LOD 3-trinns infiltrering (stenkiste 15m³), tillatelse fra Tønsberg kommune § 27.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Utgraving & Rengjøring av Grunnmur', desc: 'Skogrydding rundt huset, utgraving av 2m dybde rundt opprinnelig grunnmur, høytrykksspyling av betongvegg.' },
-          { phase: 'Fase 3: Råbygg & Drenering', title: 'Drensrør, Platon & XPS Isolasjon', desc: 'Legging av 110mm drensrør m/geotektstilduk, montering av Platon knotteplast og 100mm XPS-isolasjon utvendig.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: 'LOD Stenkiste & Trekkrør', desc: 'Etablering av 3-trinns LOD stenkiste, montering av sandfangskum og trekkerør for utvendig vann/avfallsledninger.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: 'Tilbakefylling & Komprimering', desc: 'Tilbakefylling m/vasket pukk 16/32, komprimering i 30cm lag, toppduk og grov arrondering av terreng.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Sluttkontroll & As-Built Tegning', desc: 'As-built inntegning av dreneringsledninger i kart, sluttauditt og innlegging av FDV i Boligmappa.' }
+    const BASE_URL = "https://myrteveien.no/";
+
+    const SUBPROJECTS = [
+      {
+        code: "DP01",
+        title: "Prosjektering, Byggesøknad & Uavhengig Kontroll",
+        category: "core",
+        catLabel: "Kjerne • Før byggestart",
+        price: 240000,
+        range: "190 000 – 300 000 kr",
+        duration: "8–12 uker (kontor/kommune)",
+        gantt: { start: 0, span: 2.8, cls: "bar-core", text: "8–12 uker" },
+        deps: "Forutsetter: Låst skisseprosjekt (ferdig) • Låser opp: IG / byggestart DP02–DP03",
+        disciplines: ["ARK/SØK (Hoved)", "RIB", "Uavhengig kontroll"],
+        matrix: { ark:"H", rib:"●" },
+        breakdown: [
+          ["ARK / Ansvarlig søker (ramme/IG, nabovarsel, %BYA)", "115 000 kr"],
+          ["RIB (ståldragere, utkraget NV-balkong, takstoler)", "75 000 kr"],
+          ["Kommunale gebyrer + uavhengig kontroll (våtrom/tetthet)", "50 000 kr"]
+        ],
+        specs: [
+          "Komplett byggesøknad til Tønsberg kommune: bruksendring kjeller øst til hoveddel, nord-tilbygg m/ full kjeller (5,95 × 2,10 m), 2-etg vestfløy ALT B (4,77 × 3,00 m), fritthengende NV glassbalkong (3,00 × 1,59 m), syd-veranda (3,90 × 2,30 m) og fasade-/takendring (7 Velux).",
+          "RIB-dimensjonering av ståldrager/limtre i åpning U.03→U.05 og 1. etg stue/spisestue, utkraging av søylefri NV glassbalkong, 32,7° takkonstruksjon og utveksling for dobbel Velux over loftstrapp (Løsning A).",
+          "Uavhengig kontroll (tiltaksklasse 1) av våtrom (Bad 1F, Bad 2F, U.04 Bad) og lufttetthet (trykktesting)."
+        ],
+        drawings: [
+          { label: "Plan 1. etg", src: "assets/images/drawings/plan_konsolidering_1etg.png" },
+          { label: "Plan 2. etg", src: "assets/images/drawings/plan_konsolidering_2etg.png" },
+          { label: "4 Fasader", src: "assets/images/drawings/fasader_konsolidering_alle4.png" }
         ]
       },
-      'del-b': {
-        tag: 'DELPROSJEKT B',
-        title: '2. Kjeller Innvendig Nord',
-        status: 'Pågår',
-        statusClass: 'status-in-progress',
-        progress: 65,
-        contractor: 'Betongentreprenør / Murer / Tømrer',
-        desc: 'Pigging, utgraving av kjellergulv, 200mm EPS understøp, RadoStop radonmembran, rør/elektro og romoppbygging nord.',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'Understøpningsstatikk & Romhøyde', desc: 'Dimensjonering for understøping av bæremur, fri takhøyde 2,40m, planløsning for vaskerom & kjellerstue.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Pigging av Betonggulv & Masseutgraving', desc: 'Pigging av 8cm opprinnelig ubrennet kjellerdekke, utgraving av 40cm løsmasse, fjerning via transportbånd.' },
-          { phase: 'Fase 3: Råbygg & Støp', title: 'Pukk, EPS 80, Radonmembran & Støp', desc: '10cm avrettingspukk, 200mm EPS 80 isolasjon, RadoStop radonmembran klasse B, armeringsnett K131 & 10cm betongstøp.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: 'Gulvvarme, Sanitær & Trekkrør', desc: 'Legging av Uponor 16mm PEX gulvvarmerør, Bunnledninger for vaskerom og sluk, trekkerør for elektro og lys.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: 'Stenderverk, Gips & Flislegging', desc: 'Stål/tre-stenderverk utforet fra betongvegg m/luftespalte, gipsing, smøremembran og flislegging i vaskerom.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Elektro-samsvar & Sluttkontroll', desc: 'Montering av stikkontakter, innreguleringsrapport vaskerom, FDV for våtromsmembran og radonmåling.' }
+      {
+        code: "DP02",
+        title: "Grunnarbeid, Nord-kjeller, Ringmur Vest & 3 Lysgraver",
+        category: "core",
+        catLabel: "MÅ bygges sammen • Fase 1",
+        price: 620000,
+        range: "520 000 – 750 000 kr",
+        duration: "4–5 uker på tomt",
+        gantt: { start: 2.8, span: 1.3, cls: "bar-core", text: "4–5 u" },
+        deps: "Forutsetter: IG fra DP01 • Låser opp: Råbygg DP03",
+        disciplines: ["GRV (Hoved)", "BET/MUR (Hoved)", "RØR (utv. overvann)", "EL (påvisning)"],
+        matrix: { grv:"H", bet:"H", ror:"●", el:"●" },
+        breakdown: [
+          ["Graving, massetransport, pukk/isolering, ev. pigging", "240 000 kr"],
+          ["Full nord-kjeller (5,95×2,10 m), senket trapp/repos -0,54 m + ringmur vest (+76 cm)", "290 000 kr"],
+          ["Betongsaging + 3 like 120×80 lysgraver øst (75 cm dype) + retting Leca NØ", "90 000 kr"]
+        ],
+        specs: [
+          "Kabel- og ledningspåvisning før graving: 400V hovedkabel (2018), gammel trefase-/garasjekabel, 1\" vanninntak vest og separat kloakk/overvann (2014).",
+          "Full kjeller under nord-tilbygg (5,95 × 2,10 m, ~9,5 m² netto): 200 mm EPS, radonmembran, armert gulv, 30 cm isolerte kjellervegger og ny M10 døråpning gjennom eksisterende nordmur inn i U.02 Gang.",
+          "Nedtrappet utvendig kjelleradkomst øst: 3 utetrinn NED fra gårdsplass til senket repos (1,30 × 1,30 m, Z=-0,54 m) m/ frostsikkert sluk koblet til 2014-overvann, lav betongstøttemur og fundament for L-formet svart rekkverk (avgrenset 100 % til nord-tilbygget).",
+          "Frostsikker såle/ringmur vest (+76 cm vest for eksist. U.10) under ny 4,77 × 3,00 m vestfløy.",
+          "Betongsaging og montering av 3 helt like drenerte betong-lysgraver (75 cm dype) for 120 × 80 cm TEK17 rømningsvinduer i U.04 Bad, U.05 Stue og U.06/U.07 Soverom (tilkoblet 2023-drenering).",
+          "Murer retter opp/pusser eksisterende murt 15 cm Leca-vegg mellom U.03 Kjøkken (205 cm) og U.04 Bad (138 cm) 100 % parallell og i lodd."
+        ],
+        drawings: [
+          { label: "Kjellerplan", src: "assets/images/drawings/plan_konsolidering_kjeller.png" },
+          { label: "3D Nord-Øst", src: "assets/images/drawings/perspektiv_3d_konsolidering_no.png" },
+          { label: "3D Sør-Øst", src: "assets/images/drawings/perspektiv_3d_konsolidering_so.png" }
         ]
       },
-      'del-c': {
-        tag: 'DELPROSJEKT C (SPESIALROM)',
-        title: '3. Ventilasjon & El-rom (Under ny trapp i kjeller)',
-        status: 'Pågår',
-        statusClass: 'status-in-progress',
-        progress: 50,
-        contractor: 'Elektriker (EL-installatør) / Ventilasjonsmontør',
-        desc: 'Eget dedikert rom i kjeller under ny trapp: Flytting av 3-fase 63A hovedsikringsskap, installasjon av Systemair ventilasjonsaggregat og hovedkanaler.',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'EI 60 Branntegninger & Kanaltrasé', desc: 'Spesialprosjektering for brannskille EI 60 under trapp, plassering av 3-fase 63A tavle og Systemair VTR 500 aggregat.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Sanering av Gammel El-tavle & Romrydding', desc: 'Frakobling og sanering av eksisterende skrusikringsskap, rydde og klargjøre romvolum under trapperom.' },
-          { phase: 'Fase 3: Råbygg & Brannskille', title: 'EI 60 Stenderverk & Branndør', desc: 'Oppbygging av branncelle EI 60 m/2x15mm gips på stålprofiler, lydisolering, montering av B30/35dB branndør.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: 'Montering av Hovedtavle & Aggregat', desc: 'Flytting og montering av ny 3-fase 63A Eaton hovedtavle, montering av Systemair VTR 500 aggregat og lyddempere.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: 'Kanalisolering & Maling', desc: 'Termisk isolering av inntaks/avkastkanaler (Armaflex), maling av rom, merking av kursfortegnelse.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Innreguleringsprotokoll & El-samsvar', desc: 'Ventilasjonsinnregulering av luftmengder, termografering av sikringsskap, samsvarserklæring og FDV i Boligmappa.' }
+      {
+        code: "DP03",
+        title: "Råbygg, Nytt Tak, 7 Velux, Svart Pipe, Vinduer & Klimaskall",
+        category: "core",
+        catLabel: "MÅ bygges sammen • Fase 2 (Tett bygg)",
+        price: 1950000,
+        range: "1 700 000 – 2 250 000 kr",
+        duration: "10–12 uker (+ 6–8 u bestillingstid vinduer)",
+        gantt: { start: 4.1, span: 2.9, cls: "bar-core", text: "10–12 uker (Tett bygg)" },
+        deps: "Forutsetter: DP02 betong ferdig • Obs: DP09 Solskifer MÅ besluttes før taktekking!",
+        disciplines: ["TØM (Hoved)", "BLI/TAK", "MUR (pipe)", "STILLAS"],
+        matrix: { tom:"H", bli:"H", bet:"●" },
+        breakdown: [
+          ["Stillas, riving tak/kledning, ståldragere og bæring", "260 000 kr"],
+          ["Nytt 32,7° tak (~185 m², 350 mm isol., svart takstein, 7 Velux inkl. dobbel)", "520 000 kr"],
+          ["Svart 2-løps pipebeslag (stående fals + hevet pipehatt, gjenbruk/pulverlakk)", "45 000 kr"],
+          ["Råbygg vestfløy 2-etg ALT B, fritthengende NV glassbalkong, syd-veranda & nord-overbygg", "435 000 kr"],
+          ["Utv. etterisolering (200 mm, U≤0,15), vindsperre og hvit liggende kledning", "360 000 kr"],
+          ["Komplett vindus- & dørpakke (3-lags U≤0,80, låste 1:2 korspost-sprosser)", "330 000 kr"]
+        ],
+        specs: [
+          "Standardisert vindus- og dørpakke (3-lags U ≤ 0,80, hvit malt tre/alu, 230 cm overkant): 4 helt like doble verandadører 160×230 (ren 4-ruts '+' korspost, INGEN småruter i toppglass), 19 stk 120×140 (1:2 korspost; 2 stk trappevinduer vest i fastkarm m/ sikkerhetsglass), 3 stk 100×140 vestgavl 2F (4-ruts '+' korspost), 6 stk smale 60×140/80×140 (KUN 1:2 horisontal toppsprosse, 2 felt), 2 stk 120×110 loft, 3 stk 120×80 innadslående dreie-vipp rømningsvinduer kjeller øst, 1,5-ytterdør nord (M14×23), senket 110/210 kjellerdør øst og balkongdør NV.",
+          "7 stk Velux takvinduer (120 cm brede): 4 øst + 1 enkelt vest + 1 dobbelt stablet Velux kombi over loftstrapp vest (Løsning A).",
+          "Fritthengende NV glassbalkong (3,00 × 1,59 m, 0 stolper): utkraget stål/limtre, membran/sluk og rammeløst glassrekkverk linjert nøyaktig mot midtsprossen på 2F trappevindu.",
+          "Matt svart heldekkende pipebeslag (stående fals) + hevet svart pipehatt på 4 hjørnestøtter over eksisterende 95×55 cm 2-løps skorstein (vurdere pulverlakkering av eksist. sidebeslag + nytt fotbeslag).",
+          "Sømløs liggende hvit kledning mellom 2. etg og loft på både vest- og sørgavl (ingen vannbrett-skille)."
+        ],
+        drawings: [
+          { label: "4 Fasader", src: "assets/images/drawings/fasader_konsolidering_alle4.png" },
+          { label: "Fotorealistisk 4 hjørner", src: "assets/images/drawings/render_konsolidering_alle4.jpg" },
+          { label: "Adkomst Nord", src: "assets/images/drawings/render_konsolidering_nord_adkomst.jpg" }
         ]
       },
-      'del-d': {
-        tag: 'DELPROSJEKT D',
-        title: '4. Varmeteknisk Rom & VVS (Kjeller)',
-        status: 'Planlagt',
-        statusClass: 'status-planned',
-        progress: 30,
-        contractor: 'Rørlegger / VVS-installatør',
-        desc: 'Tilkobling til eksisterende NIBE 2018 Luft-til-vann varmepumpe, Uponor gulvvarmsfordeler og PEX rør-i-rør sanitærsentral.',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'Varmetapsberegning & Hydraulikk', desc: 'Dimensjonering av 12 gulvvarmekurser, Uponor Smatrix impulsstyring, NIBE VVM 320 innedel hydraulikkskjema.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Demontering av Gammel Olje/El-kjele', desc: 'Frakobling og fjerning av utdatert kjeleanlegg, kapping av berederrør, rengjøring av gulv.' },
-          { phase: 'Fase 3: Råbygg & Sluk', title: 'Støp av Sokkel & Våtromsmembran', desc: 'Oppstøping av fundament for akkumulatortank, montering av sluk og smøremembran på teknisk rom.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: 'Montering av NIBE Innedel & Rørfordeler', desc: 'Tilkobling av NIBE VVM 320, montering av Uponor 12-kurs rustfri manifoldsamleskinne & PEX sanitærfordeler.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: 'Trykktesting & Termostatinnstilling', desc: 'Prøvetrykk med vann (6 bar), fylling av glykol/korrosjonshemmer, montering av trådløse Uponor romtermostater.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Sluttkontroll VVS & Varmepumpe-protokoll', desc: 'Overlevering av hydraulisk innreguleringsrapport, NIBE garantibevis og VVS samsvarserklæring.' }
+      {
+        code: "DP04",
+        title: "Teknisk Ryggrad (VVS, VBV, Bal. Vent, 400V El & UniFi) — Råinstallasjon",
+        category: "core",
+        catLabel: "MÅ koordineres med DP03 • Fase 3",
+        price: 980000,
+        range: "840 000 – 1 150 000 kr",
+        duration: "5–6 uker (delvis parallelt m/ DP03)",
+        gantt: { start: 6.2, span: 1.6, cls: "bar-core", text: "5–6 uker" },
+        deps: "Forutsetter: Tett tak DP03 • Låser opp: Lukking av vegger i DP05, DP06, DP07, DP08",
+        disciplines: ["RØR/VVS (Hoved)", "EL (Hoved)", "VENT (Hoved)", "TØM (sjakter)"],
+        matrix: { ror:"H", el:"H", vent:"H", tom:"●" },
+        breakdown: [
+          ["VVS råbygg, 5 sjakter (S1–S5), soil/avløp, VBV-fordelere, VP + VVB 300 L + Akkumulatortank", "460 000 kr"],
+          ["Balansert ventilasjon (aggregat i U.12, spirorør i S1, kneveggskott vest & hall 1F)", "170 000 kr"],
+          ["400V El hovedtavle i U.12, føringsveier alle 4 etg, elbillader-rør, 50 mm Solskifer-rør", "290 000 kr"],
+          ["UniFi Wi-Fi 7 stack (UCG-Fiber/Pro Max 24 PoE + 6 inne-AP + 2 U7 Outdoor + Cat6A, #109)", "60 000 kr"]
+        ],
+        specs: [
+          "5 vertikale sjakter (100 % koordinat-linjert Kjeller–Loft): S1 (81,272) El+Vent+Cat6A+50 mm Solskifer • S2 (410,466) Våt/Soil+VBV • S3 (674,56) NØ Våt i 15 cm Leca-vegg rett på 4\" soil • S4 (805,960) Kjøkken 1F • S5 (182,730) 28 mm Cu H2O Peis → Akkumulator.",
+          "Bjelkelags-optimalisering (bæring Ø–V nord for pipa, S–N sør for pipa): 2F ventilasjon føres N–S i loftets vestre kneveggskott (0 nedforing i 2F!). 1F N–S samles i lavt nedforet himling i Privat Hall.",
+          "110 mm kloakklufting fra S2 føres i bjelkelag over Bad 2.etg ut i østre kneveggskott og isolert over tak (100 % fritt loftsgulv!).",
+          "Klargjorte blindede fremtids-stikk: KV/VV + 75 mm avløp gjennom bad-vegg til Sov 2 (Alternativt kjøkken), samt frostsikkert KV/VV + 75 mm avløp på varm side av østre knevegg på loftet.",
+          "Tekniske rom ryddig organisert: U.12 tørr-teknisk kompakt (68 cm under trapp) + U.11 våt-teknisk samlet mot vestvegg (VP, VVB 300 L, Akkumulator, Radon) og slanke 28 cm fordelerskap øst → 125 cm fri gjennomgang til Verksted."
+        ],
+        drawings: [
+          { label: "Teknisk Alle 4 etg", src: "assets/images/drawings/plan_teknisk_alle4.png" },
+          { label: "Teknisk 1. etg", src: "assets/images/drawings/plan_teknisk_1etg.png" },
+          { label: "Teknisk 2. etg", src: "assets/images/drawings/plan_teknisk_2etg.png" },
+          { label: "Teknisk Loft", src: "assets/images/drawings/plan_teknisk_loft.png" }
         ]
       },
-      'del-e': {
-        tag: 'DELPROSJEKT E',
-        title: '5. Tilbygg Kjeller Syd',
-        status: 'Planlagt',
-        statusClass: 'status-planned',
-        progress: 20,
-        contractor: 'Maskin & Betong / Tømrer',
-        desc: 'Nytt utgravd såle- og kjellerareal mot sør, støp av ringmur/såle, bæring og klimaskall for tilbygg.',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'Byggesøknad & Geoteknisk Prosjektering', desc: 'Prosjektering av nytt tilbygg mot sør (SAK10 rammetillatelse), beregning av bærekonstruksjon mot opprinnelig hus.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Utgraving av Sålegrunn Syd', desc: 'Fjerning av eksisterende markterrasse, utgraving av 2,5m dybde for såle tilbygg syd, bortkjøring av masse.' },
-          { phase: 'Fase 3: Råbygg & Fundamenter', title: 'Støp av Såle, Ringmur & Klimaskall', desc: 'L-elementer, 200mm EPS isolasjon, støp av 12cm armert betongsåle, oppføring av ISO-blokk kjellermur.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: 'Gjennomføringer for VVS & El', desc: 'Legging av gulvvarmerør i støpen, trekkerør for utvendige og innvendige lys/stikk, avløpsavgrening.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: 'Utvendig Kledning & Innvendig Gips', desc: 'Montering av liggende malmfuru kledning utvendig, innvendig stenderverk, 150mm isolasjon og gipsplater.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Tetting mot Eksisterende Fasade & Tilsyn', desc: 'Klimatetting i overgang eksisterende hus/tilbygg, ferdigbefaring for tilbyggsdel.' }
+      {
+        code: "DP05",
+        title: "1. Etasje Komplett (Bad, WC, Kjøkken, H2O Peis, Stue, Sov & Hall)",
+        category: "interior",
+        catLabel: "Hovedetasje • Fase 4",
+        price: 1150000,
+        range: "950 000 – 1 380 000 kr",
+        duration: "8–10 uker",
+        gantt: { start: 7.5, span: 2.4, cls: "bar-interior", text: "8–10 uker (1. etg)" },
+        deps: "Forutsetter: DP04 råinstallasjon ferdig • Kan overlappe med DP06 (2. etg)",
+        disciplines: ["TØM (Hoved)", "FLIS/MEM", "RØR", "EL", "MAL", "KJØK/PEIS"],
+        matrix: { tom:"H", flis:"H", ror:"●", el:"●", vent:"●" },
+        breakdown: [
+          ["Innervegger, gips, parkett, listverk, innerdører (inkl. utadslående M10 bad & skjermvegg)", "310 000 kr"],
+          ["Bad 1.etg (9,1 m²) + WC/Sluse (3,7 m²) — membran, flis, badekar, 90×120 dusj, 2× WC", "340 000 kr"],
+          ["Herskapelig Kjøkken (16,8 m²): 4,02 m nordvegg, 90 cm komfyr/gruve, Belfast-vask, 1,60×1,08 øy", "290 000 kr"],
+          ["H2O vannkappe-peis montert mot 95×55 pipe + tilkobling S5", "95 000 kr"],
+          ["Sparkel, maling og sluttkobling El/VVS/Vent", "115 000 kr"]
+        ],
+        specs: [
+          "Bad 1.etg (9,1 m²) iht. TEK17/BVN: smøremembran, slukfall, varmekabler/VBV, 168×74 badekar øst, vegghengt WC (40 cm fra vestvegg, 98 cm fri sideplass i alderdom), Vask/Tørk nord, 90×120 walk-in dusj m/ innfellbare glassdører, 1,0 m servant + speil sør, utadslående M10 dør.",
+          "Sluse/Flis (2,3 m²) + WC (1,4 m²) med flis og varme; klargjort åpning for fremtidig EI60-dør mot Privat Hall (åpen i enebolig), skjermvegg X=4,70 forlenget +15 cm nordover for å bryte siktlinje til Sov 1F.",
+          "Herskapelig kjøkken (16,8 m²): 4,02 m symmetrisk nordvegg med 90 cm range cooker + gruvehette (Ø160 avtrekk rett ut østvegg), steinbenk øst med dobbel Belfast-vask sentrert foran østvindu #4, og 1,60 × 1,08 m kjøkkenøy.",
+          "H2O vannkappe-peis ved orig. 95×55 pipe koblet til S5 (28 mm Cu tur/retur) mot Akkumulatortank i U.11."
+        ],
+        drawings: [
+          { label: "Plan 1. etg", src: "assets/images/drawings/plan_konsolidering_1etg.png" },
+          { label: "Møblering 1. etg", src: "assets/images/drawings/plan_moblering_1etg.png" },
+          { label: "Teknisk 1. etg", src: "assets/images/drawings/plan_teknisk_1etg.png" }
         ]
       },
-      'del-f': {
-        tag: 'DELPROSJEKT F',
-        title: '6. Hovedetasje (1. etasje) & Åpent Allrom',
-        status: 'Planlagt',
-        statusClass: 'status-planned',
-        progress: 15,
-        contractor: 'Stålentreprenør / Tømrer / Kjøkkenmontør',
-        desc: 'Bærende stålkonstruksjon for 65m² allrom, NorDan vinduer, liggende trekledning, Uponor gulvvarme og kjøkken/stue.',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'Statisk Stålberegning (HEB 220)', desc: 'Arkitekt & Ingeniør beregning for 65m² åpent allrom, dimensjonering av HEB 220 ståldrager og 100x100mm stålsøyler.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Midlertidig Stempling & Riving av Bærevegg', desc: 'Oppmontering av tunge stålprops, rivning av opprinnelig tegl/tre bærevegg mellom stue og kjøkken.' },
-          { phase: 'Fase 3: Råbygg & Stålmontasje', title: 'Innheising av HEB 220 & Nye Vinduer', desc: 'Innheising og kraning av HEB 220 ståldrager, sveis/fastbolting, innsetting av NorDan 3-lags lavenergivinduer.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: 'Gulvvarme, Kjøkken-VVS & El-anlegg', desc: 'Svalehaleplater m/20mm Uponor gulvvarme, 16mm PEX til kjøkkenøy, 30+ stikkontakter & DALI lysstyring.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: 'Parkettlegging, Kjøkkenmontasje & Maling', desc: 'Legging av 1-stavs eikeparkett, montering av kjøkken m/integrerte hvitevarer, sparkling og maling i valgfri farge.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Sluttbefaring Hovedetasje & Innflytting', desc: 'Sluttinspeksjon av bæring, garantikort for kjøkken/hvitevarer, overlevering av nøkler til ferdig allrom.' }
+      {
+        code: "DP06",
+        title: "2. Etasje Komplett (Bad 2F, Bod/Vask, 3 Sov, Hagestue & Loftstrapp)",
+        category: "interior",
+        catLabel: "Hovedetasje • Fase 5",
+        price: 690000,
+        range: "580 000 – 820 000 kr",
+        duration: "6–8 uker (overlapper DP05)",
+        gantt: { start: 8.6, span: 1.9, cls: "bar-interior", text: "6–8 uker (2. etg)" },
+        deps: "Forutsetter: DP04 råinstallasjon ferdig • Gir komplett innflyttingsklar hovedbolig!",
+        disciplines: ["TØM (Hoved)", "TRAPP", "FLIS/MEM", "RØR", "EL", "MAL"],
+        matrix: { tom:"H", flis:"H", ror:"●", el:"●", vent:"●" },
+        breakdown: [
+          ["Innervegger (beholder eksist. bærevegg X=4,70), gips, gulv, dører, listverk, maling", "290 000 kr"],
+          ["Bad 2.etg (7,6 m²) + Bod/Vask (4,3 m²) — membran, flis, dusj, dobbel servant, WC", "260 000 kr"],
+          ["Ny hovedtrapp 1F→2F + forlenget Loftstrapp Løsning A (til X=3,05) m/ rekkverk", "140 000 kr"]
+        ],
+        specs: [
+          "Beholder eksisterende bærevegg X=4,70 og L-hjørne (0 nye søyler i rom). Gir Hovedsoverom (13,0 m²), Bad 2.etg (7,6 m²), to like barnerom (Sov 2 og Soverom 3 à 9,8 m²), Bod/Vask (4,3 m²), Spisestue (~12,9 m²) og TV-stue/Hagestue (~18,4 m²).",
+          "Bad 2.etg (7,6 m²): membran, flis, 90×90 dusj, dobbel servant, vegghengt WC og varmekabler/VBV. Bod/Vask: VBV-fordeler 2F, opplegg vask/tørk og sluk.",
+          "Sov 2 nordvegg (mot Bad 2.etg) ferdigstilles med blindede bokser for fremtidig Alternativt kjøkken (KV/VV + 75 mm avløp lagt i DP04).",
+          "Ny hovedtrapp + forlenget U-sving Loftstrapp (Løsning A til X=3,05 m, 37 cm klar av 2F-dør) rett opp i dobbelt Velux takvindu med full ståhøyde."
+        ],
+        drawings: [
+          { label: "Plan 2. etg", src: "assets/images/drawings/plan_konsolidering_2etg.png" },
+          { label: "Møblering 2. etg", src: "assets/images/drawings/plan_moblering_2etg.png" },
+          { label: "Loftstrapp A", src: "assets/images/drawings/sammenligning_loftstrapp.png" }
         ]
       },
-      'del-g': {
-        tag: 'DELPROSJEKT G',
-        title: '7. 2. etasje (Soverom & Bad)',
-        status: 'Planlagt',
-        statusClass: 'status-planned',
-        progress: 10,
-        contractor: 'Tømrer / Rørlegger / Flislegger',
-        desc: 'Rominndeling i 2. etasje, soverom, bad, flislegging, VVS og innvendig ferdigstilling.',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'Tegning av Master-Bad & 3 Soverom', desc: 'Detaljprosjektering for master-bad 8m², tre soverom og walk-in garderobe jf. TEK17 tilgjengelighetskrav.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Riving av Gamle Kledninger & Bad', desc: 'Fjerning av opprinnelige lettvegger, sanering av gammelt 1970-talls bad, oppretting av skjeve bjelkelag.' },
-          { phase: 'Fase 3: Råbygg & Våtromsoppbygging', title: 'Stenderverk & Litex Våtromsplater', desc: 'Nytt stenderverk 48x98mm, Litex 20mm membranplater på bad, lyddempende trinnlydplater på gulv.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: 'Rør-i-Rør Sanitær & Balansert Ventilasjonsavtrekk', desc: 'Trekke PEX rør til dusj/servant/toalett, montering av innbyggingssisterne, installere ventilasjonsventiler.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: 'Flislegging, Sanitærmontasje & Parkett', desc: 'Legging av 60x60cm porcellanato fliser på bad, montering av dusjnisje, tregulv på soverom, skyvedørsgarderobe.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Våtromssertifikat & Sluttattest', desc: 'Våtromsnorm-sertifikat godkjent fra rørlegger, trykktest av sanitæranlegg, overlevering soverom.' }
+      {
+        code: "DP07",
+        title: "Kjeller Innredning (U.03 Kjøkken, U.04 Bad, U.05–U.10)",
+        category: "modular",
+        catLabel: "Frittstående modul • Kan tas for seg",
+        price: 640000,
+        range: "520 000 – 780 000 kr",
+        duration: "6–8 uker",
+        gantt: { start: 10.3, span: 1.8, cls: "bar-modular", text: "6–8 uker (Kjeller)" },
+        deps: "Forutsetter: DP02 (lysgraver/nord-kjeller) + DP04 (rør/el) • Kan utsettes eller gjøres delvis selv",
+        disciplines: ["TØM/MUR (Hoved)", "FLIS/MEM", "RØR", "EL", "MAL", "KJØK"],
+        matrix: { bet:"●", tom:"H", flis:"H", ror:"●", el:"●" },
+        breakdown: [
+          ["U.04 Bad (1,38 × 4,11 m = 5,7 m²): membran, flis, 90×138 dusj, WC (68 cm plass), servant", "230 000 kr"],
+          ["U.03 Kjøkken (2,05 × 4,11 m = 8,4 m²): IKEA L-kjøkken + hvitevarer mot felles våtvegg", "110 000 kr"],
+          ["Puss/utforing, avretting/gulv i U.02–U.07, dører (90 cm rett gang til Verksted), maling", "300 000 kr"]
+        ],
+        specs: [
+          "Bygger 100 % på eksisterende laser-oppmålte betongvegger (0 bærevegger flyttet) og faktisk murt 15 cm Leca-vegg NØ (U.03 = 205 cm bred, U.04 Bad = 138 cm bred).",
+          "U.04 Bad (5,7 m²): 90×138 dusj nord, vegghengt WC med 68 cm fri benplass, servant langs våtvegg og flis/membran iht. BVN.",
+          "U.03 Kjøkken (8,4 m²): L-kjøkken 60+60+60 nord + vask/oppvask på østvegg mot badet (145 cm fri gulvplass foran benk), åpent sørover mot U.05 Stue (~18 m² samlet) og 130 cm fri tverrgang ved NY dør fra U.02.",
+          "U.06/U.07 Soverom (13,8 m²) og U.05 Stue (9,0 m²) klargjort som godkjente rom for varig opphold (TEK17 § 1-2 (8): 2,23 m høyde under bjelkelag, 120×80 rømningsvinduer, radonmembran og balansert ventilasjon).",
+          "Ryddige bærepassasjer: 125 cm rett gjennomgang U.01→U.02→U.11→U.08 Verksted (M10 dører på linje) og 95 cm til U.10 Matbod."
+        ],
+        drawings: [
+          { label: "Kjellerplan", src: "assets/images/drawings/plan_konsolidering_kjeller.png" },
+          { label: "Teknisk Kjeller", src: "assets/images/drawings/plan_teknisk_kjeller.png" }
         ]
       },
-      'del-h': {
-        tag: 'DELPROSJEKT H',
-        title: '8. Yttertak & Takhimling',
-        status: 'Planlagt',
-        statusClass: 'status-planned',
-        progress: 10,
-        contractor: 'Taktetker / Tømrer',
-        desc: 'Betongtakstein (vurdere skifer), undertak, sløyfer/lekter og 350mm Rockwool isolasjon i takhimlingen.',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'Snølast- & Isolasjonsberegning', desc: 'Beregning av snølast (Tønsberg 3,5 kN/m²), 350mm isolasjonsklasse (U-verdi <= 0,11 W/m²K), taksteinsvalg.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Aftaking av Gammel Takstein & Sløyfer', desc: 'Fjerning og kasting av gammel takstein, morkne lekter og opprinnelig tjærepapp ned til gavl/sperrer.' },
-          { phase: 'Fase 3: Råbygg & Taktetting', title: 'Nytt Undertak, Sløyfer & Takstein', desc: 'Montering av Sutak undertaksplater, D-papp, 23x48mm sløyfer/lekter og legge ny Zanda betongtakstein.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: 'Takrenner, Beslag & Solcelle-forberedelse', desc: 'Sorte stål takrenner/nedløp, beslag rundt skorstein, uttak for solcellepanel føringsveier.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: '350mm Rockwool Isolasjon & Dampsperre', desc: 'Innvendig kryssisolering 250+100mm Rockwool, montering av 0,20mm PE-dampsperre m/klemt og teipet skjøt.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Feiergodkjenning & Takgaranti', desc: 'Inspeksjon av stige/snøfanger fra feiervesen, 30 års taksteinsgaranti innlagt i Boligmappa.' }
+      {
+        code: "DP08",
+        title: "Loft Innredning (~37,5 m² BRA / ~48 m² gulv)",
+        category: "modular",
+        catLabel: "Frittstående modul • Kan tas senere / egeninnsats",
+        price: 240000,
+        range: "190 000 – 300 000 kr",
+        duration: "3–4 uker",
+        gantt: { start: 11.2, span: 1.0, cls: "bar-modular", text: "3–4 u" },
+        deps: "Forutsetter: DP03 (Velux/tak), DP04 (vent/el/vann i skott) og DP06 (Loftstrapp A)",
+        disciplines: ["TØM (Hoved)", "EL", "MAL"],
+        matrix: { tom:"H", el:"●", flis:"●" },
+        breakdown: [
+          ["Knevegger (4,32 m mellom knevegger), 5 skottdører, delevegg Sør (M9), gips/panel", "135 000 kr"],
+          ["Gulv (parkett/laminat ~48 m²), listverk og maling", "65 000 kr"],
+          ["Sluttkobling El (spotter/stikk) + montering UniFi AP-L1", "40 000 kr"]
+        ],
+        specs: [
+          "Innredning av 3 soner under 32,7° saltak (2,38 m fri hanebjelkehøyde): Trappehall/Kontor (~10 m² BRA), Åpen Loftsstue/Hobby (~15 m² BRA) og Privat Loftsrom Sør (~12,5 m² BRA).",
+          "Isolerte knevegger med 5 stk 60 cm inspeksjons-/skottdører inn til vestre og østre kneveggskott (enkel tilkomst til ventilasjon/lydfeller i vest og 110 mm lufting/klargjort vann i øst).",
+          "100 % fritt loftsgulv (ingen vertikale sjakter i rommet — S2 er ført i bjelkelaget ut i østre knevegg)."
+        ],
+        drawings: [
+          { label: "Loftsplan", src: "assets/images/drawings/plan_konsolidering_loft.png" },
+          { label: "Teknisk Loft", src: "assets/images/drawings/plan_teknisk_loft.png" }
         ]
       },
-      'del-i': {
-        tag: 'DELPROSJEKT I',
-        title: '9. Garasje & Uthus (§ 19)',
-        status: 'Planlagt',
-        statusClass: 'status-planned',
-        progress: 0,
-        contractor: 'Tømrer / Portleverandør',
-        desc: 'Ny garasje/uthus jf. § 19 (max 50 m² BYA, max 5,0m møne / 4,0m gesims).',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'Situasjonsplan PBL § 19 & Nabovarsel', desc: 'Inntegning av garasje BYA 48m² jf. fritak fra søknadsplikt SAK10 § 4-1, avstand 1,0m fra nabogrense.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Planering av Garasjetomt', desc: 'Fjerning av eksisterende klessnor/utestue, utgraving og pukkforsterkning for garasjesåle.' },
-          { phase: 'Fase 3: Råbygg & Port', title: 'Støp av Ringmur & Bindingsverk', desc: 'Støpe isolert ringmur, oppføring av 48x148mm bindingsverk, takstoler, montering av Hörmann isolert leddport.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: '22kW Elbil-Lader & Utebelysning', desc: 'Trekke 3-fase 32A kabel fra hovedtavle (Del C), montering av Easee 22kW elbil-lader & fotocelle-utelys.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: 'Kledning Lik Hovedhus & Innredning', desc: 'Montering av stående malmfuru kledning lik hovedhus, innvendig OSB-plater på vegger for verktøy.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Ferdigmelding Garasje Tønsberg Kommune', desc: 'Innsending av melding om oppført bygning unntatt søknadsplikt til Tønsberg kommune m/kart.' }
+      {
+        code: "DP09",
+        title: "Solskifer / Integrert Solcelletak (#106) — Opsjon",
+        category: "option",
+        catLabel: "Opsjon • MÅ besluttes før taktekking i DP03",
+        price: 260000,
+        range: "220 000 – 310 000 kr (netto tillegg)",
+        duration: "+1 uke integrert i DP03",
+        gantt: { start: 5.5, span: 0.7, cls: "bar-option", text: "Sol" },
+        deps: "Integreres direkte i DP03 taktekking • 50 mm trekkerør i S1 legges uansett i DP04",
+        disciplines: ["BLI/TAK (Hoved)", "EL (inverter/Lede)"],
+        matrix: { bli:"H", el:"●" },
+        breakdown: [
+          ["Netto merkostnad integrert svart soltakstein/solskifer vs. vanlig takstein i DP03", "185 000 kr"],
+          ["Hybrid-inverter ved 400V tavle i U.12, DC-kabling via S1, samsvarserklæring & plusskunde", "75 000 kr"]
+        ],
+        specs: [
+          "Integrert matt svart soltakstein/solskifer med estetisk helhet tilpasset de 7 Velux-takvinduene og svart 2-løps pipe.",
+          "DC-kabling skjult gjennom 50 mm trekkerør i S1 rett ned til hybrid-inverter ved 400V hovedtavle i U.12 (klargjort for fremtidig batteri).",
+          "Komplett innmelding som plusskunde til Lede + dokumentasjon for Enova-støtte (ev. støtte reduserer nettokostnaden ytterligere)."
+        ],
+        drawings: [
+          { label: "Teknisk Loft (50 mm rør)", src: "assets/images/drawings/plan_teknisk_loft.png" },
+          { label: "4 Fasader", src: "assets/images/drawings/fasader_konsolidering_alle4.png" }
         ]
       },
-      'del-j': {
-        tag: 'DELPROSJEKT J',
-        title: '10. Utomhus & Terreng',
-        status: 'Planlagt',
-        statusClass: 'status-planned',
-        progress: 0,
-        contractor: 'Anleggsgartner / Elektriker utendørs',
-        desc: 'Grov- og finplanering av terreng, hage, markterrasse, innkjørsel og utelys.',
-        phases: [
-          { phase: 'Fase 1: Planlegging', title: 'Landskapsplan & Markterrasse', desc: 'Prosjektering av 45m² markterrasse m/skjult innfesting, mur mot veivei, plassering av pullert-belysning.' },
-          { phase: 'Fase 2: Riving & Klargjøring', title: 'Grovplanering & Matjordlag', desc: 'Grovplanering av heletomten, påkjøring av 20cm sortert matjord for plen og bed.' },
-          { phase: 'Fase 3: Råbygg & Fundamenter', title: 'Støp av Terrassesøyler & Støttemur', desc: 'Nedgraving av støpesøyler til frostfritt dyp, oppsetning av Asak Herregård støttemur.' },
-          { phase: 'Fase 4: Tekniske Installasjoner', title: 'Frostsikker Utekran & Hagebelysning', desc: 'Legging av 12V SG LED pullerter i hage, installasjon av FM Mattsson frostfri utekran.' },
-          { phase: 'Fase 5: Innvendig Finarbeid', title: 'Legging av Markterrasse & Ferdigplen', desc: 'Montering av MøreRoyal terrassebordsdekke, rulling av ferdigplen, asfaltering/grusing av innkjørsel.' },
-          { phase: 'Fase 6: Overtakelse & FDV', title: 'Sluttkontroll Utomhus & Skjøtselsanvisning', desc: 'Sluttbefaring utomhusarealer, overlevering av skjøtselsplan for plen/terrasse i Boligmappa.' }
+      {
+        code: "DP10",
+        title: "Utomhus, 4,0 m Skiferterrasse, Grusinnkjørsel & Trinnfri Sti",
+        category: "modular",
+        catLabel: "Frittstående modul • Tas helt til slutt",
+        price: 380000,
+        range: "290 000 – 480 000 kr",
+        duration: "3–4 uker",
+        gantt: { start: 12.1, span: 1.2, cls: "bar-modular", text: "3–4 u (Ute)" },
+        deps: "Forutsetter: Stillas og tunge maskiner fjernet • Kan tas etappevis",
+        disciplines: ["ANL/STEIN (Hoved)", "GRV", "EL (utebelysning/elbillader)"],
+        matrix: { anl:"H", grv:"●", el:"●" },
+        breakdown: [
+          ["~85 m² naturstein/skiferterrasse i plan m/ 1. etg (4,0 m sør + SV solkrok + vest/NV)", "235 000 kr"],
+          ["Belagt trinnfri adkomststi vestover + ny grusinnkjørsel nord + ferdigplen mot svaberg", "105 000 kr"],
+          ["Montering elbillader nord + utebelysning og rekkverk ved utetrinn", "40 000 kr"]
+        ],
+        specs: [
+          "~85 m² mørk grå naturstein/skiferterrasse i plan med 1. etg (HC-terskel ≤ 2,5 cm + drensrist) rundt hele SV-hjørnet (4,0 m dyp sør, 10,3 m² lun solkrok SV, 1,5 m vestplatting og 10,4 m² NV platting).",
+          "Belagt trinnfri sti vestover fra overbygd nord-portal langs innkjørselen mot Trollheggveien (følger naturlig terreng V→Ø).",
+          "Avretting og ny grus i gårdsplass nord, skånsom tilbakeføring mot eksisterende svaberg og furu, samt elbillader og fasadebelysning."
+        ],
+        drawings: [
+          { label: "Plan 1. etg (Terrasser)", src: "assets/images/drawings/plan_konsolidering_1etg.png" },
+          { label: "Fotorealistisk SV", src: "assets/images/drawings/render_konsolidering_sorvest.jpg" },
+          { label: "Adkomst Nord", src: "assets/images/drawings/render_konsolidering_nord_adkomst.jpg" }
         ]
       }
-    };
+    ];
 
-    // Mode Switching Logic
-    function setPlanView(mode) {
-      const flowSec = document.getElementById('viewSectionFlow');
-      const detailsSec = document.getElementById('viewSectionDetails');
-      const phasesSec = document.getElementById('viewSectionPhases');
-      const pillsBar = document.getElementById('subprojectPillsBar');
-
-      const btnFlow = document.getElementById('tabBtnFlow');
-      const btnDetails = document.getElementById('tabBtnDetails');
-      const btnPhases = document.getElementById('tabBtnPhases');
-
-      [btnFlow, btnDetails, btnPhases].forEach(b => b.classList.remove('active'));
-
-      if (mode === 'flow') {
-        flowSec.style.display = 'block';
-        detailsSec.style.display = 'none';
-        phasesSec.style.display = 'none';
-        pillsBar.style.display = 'flex';
-        btnFlow.classList.add('active');
-      } else if (mode === 'details') {
-        flowSec.style.display = 'none';
-        detailsSec.style.display = 'block';
-        phasesSec.style.display = 'none';
-        pillsBar.style.display = 'flex';
-        btnDetails.classList.add('active');
-        // Default to del-c if none selected
-        if (!window.activeSubprojectKey) selectSubproject('del-c');
-      } else if (mode === 'phases') {
-        flowSec.style.display = 'none';
-        detailsSec.style.display = 'none';
-        phasesSec.style.display = 'block';
-        pillsBar.style.display = 'none';
-        btnPhases.classList.add('active');
-      }
-      if (window.lucide) lucide.createIcons();
+    function fmtKr(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " kr";
     }
 
-    function selectSubproject(key) {
-      window.activeSubprojectKey = key;
-      // Update pills UI
-      const pills = document.querySelectorAll('.subproject-pill');
-      pills.forEach(p => {
-        if (p.getAttribute('onclick').includes(`'${key}'`)) p.classList.add('active');
-        else p.classList.remove('active');
+    function recalcScope() {
+      const core = 5630000;
+      let opt = 0;
+      let chosen = [];
+      let extraMonths = 0;
+      ["dp07", "dp08", "dp09", "dp10"].forEach(id => {
+        const el = document.getElementById("chk-" + id);
+        const lbl = document.getElementById("lbl-" + id);
+        if (el.checked) {
+          opt += Number(el.dataset.cost);
+          chosen.push(id.toUpperCase());
+          extraMonths += Number(el.dataset.weeks) / 4.3;
+          lbl.classList.add("checked");
+        } else {
+          lbl.classList.remove("checked");
+        }
       });
+      const bufEl = document.getElementById("chk-buf");
+      document.getElementById("lbl-buf").classList.toggle("checked", bufEl.checked);
+      const subtotal = core + opt;
+      const buffer = bufEl.checked ? Math.round(subtotal * 0.10) : 0;
+      const total = subtotal + buffer;
 
-      // Render details
-      renderSubprojectDetails(key);
+      document.getElementById("kpiOptional").textContent = fmtKr(opt);
+      document.getElementById("kpiOptionalSub").textContent = chosen.length ? chosen.join(", ") + " valgt" : "Kun kjerneprosjekt valgt";
+      document.getElementById("kpiTotal").textContent = fmtKr(total);
+      document.getElementById("kpiTotalSub").textContent = bufEl.checked
+        ? `Inkl. 10 % uforutsett buffer (${Math.round(buffer/1000)} k)`
+        : "Ekskl. uforutsett buffer";
 
-      // If in flow mode and user explicitly clicked a pill, switch to details view
-      const detailsSec = document.getElementById('viewSectionDetails');
-      if (detailsSec.style.display === 'none') {
-        setPlanView('details');
-      }
+      const mMin = Math.round(7.5 + extraMonths * 0.7);
+      const mMax = Math.round(9.5 + extraMonths * 0.85);
+      document.getElementById("kpiDuration").textContent = `~${mMin}–${mMax} mnd`;
     }
 
-    function openSubprojectDetail(key) {
-      selectSubproject(key);
-      setPlanView('details');
-      const target = document.getElementById('viewSectionDetails');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function renderSubprojectDetails(key) {
-      const data = SUBPROJECT_DATABASE[key];
-      const container = document.getElementById('subprojectDetailContent');
-      if (!data || !container) return;
-
-      let html = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:1.5rem; margin-bottom:2rem;">
-          <div>
-            <span style="font-size:0.8rem; font-weight:700; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em;">${data.tag}</span>
-            <h2 style="font-size:2rem; margin:0.3rem 0; color:#fff;">${data.title}</h2>
-            <p style="color:var(--text-muted); font-size:0.95rem; max-width:700px;">${data.desc}</p>
-            <div style="display:flex; gap:1.5rem; margin-top:0.8rem; font-size:0.85rem; color:var(--text-muted);">
-              <span><i data-lucide="user-check" style="width:14px; vertical-align:-2px; color:var(--accent-cyan);"></i> Ansvarlig: <strong style="color:#fff;">${data.contractor}</strong></span>
-            </div>
-          </div>
-          <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem;">
-            <span class="status-badge ${data.statusClass}" style="font-size:0.9rem; padding:0.4rem 0.9rem;">Status: ${data.status}</span>
-            <div style="display:flex; align-items:center; gap:0.6rem; margin-top:0.4rem;">
-              <span style="font-size:0.85rem; color:var(--text-muted);">Framdrift:</span>
-              <div class="progress-bar-bg" style="width:120px;"><div class="progress-bar-fill" style="width:${data.progress}%; background:var(--accent-cyan);"></div></div>
-              <span style="font-size:0.9rem; font-weight:800; color:var(--accent-cyan);">${data.progress}%</span>
-            </div>
-          </div>
-        </div>
-
-        <h3 style="font-size:1.4rem; color:var(--accent-cyan); margin-bottom:1.2rem; display:flex; align-items:center; gap:0.5rem;">
-          <i data-lucide="layers"></i> Fasebeskrivelse (Spesifikk for ${data.tag})
-        </h3>
-
-        <div class="subproject-phase-grid">
-      `;
-
-      data.phases.forEach((p, idx) => {
-        const colors = ['var(--accent-cyan)', 'var(--accent-amber)', 'var(--accent-emerald)', 'var(--accent-purple)', 'var(--accent-rose)', 'var(--accent-cyan)'];
-        const color = colors[idx % colors.length];
-        html += `
-          <div class="phase-detail-card" style="border-left:4px solid ${color};">
-            <div class="phase-detail-title" style="color:${color};">
-              <span style="font-size:0.75rem; background:rgba(255,255,255,0.06); padding:0.15rem 0.5rem; border-radius:10px; color:#fff;">${p.phase}</span>
-            </div>
-            <h4 style="font-size:1.1rem; color:#fff; margin:0.3rem 0 0.5rem 0;">${p.title}</h4>
-            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6; margin:0;">${p.desc}</p>
-          </div>
+    function renderGantt() {
+      const tbody = document.getElementById("ganttBody");
+      tbody.innerHTML = SUBPROJECTS.map(dp => {
+        const leftPct = (dp.gantt.start / 14) * 100;
+        const widthPct = (dp.gantt.span / 14) * 100;
+        return `
+          <tr>
+            <td class="gantt-label">${dp.code}: ${dp.title.split("(")[0].trim()}</td>
+            <td colspan="14">
+              <div class="gantt-track">
+                <div class="gantt-bar ${dp.gantt.cls}" style="left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%;" title="${dp.code} — ${dp.duration}">
+                  ${dp.gantt.text}
+                </div>
+              </div>
+            </td>
+          </tr>
         `;
-      });
+      }).join("");
+    }
 
-      html += `</div>`;
-      container.innerHTML = html;
+    function renderMatrix() {
+      const cols = ["ark","rib","grv","bet","tom","bli","ror","el","vent","flis","anl"];
+      const tbody = document.getElementById("matrixBody");
+      tbody.innerHTML = SUBPROJECTS.map(dp => {
+        const cells = cols.map(c => {
+          const v = dp.matrix[c];
+          if (v === "H") return `<td><span class="m-dot m-lead" title="Hovedfag">H</span></td>`;
+          if (v === "●") return `<td><span class="m-dot m-sub" title="Sidefag">●</span></td>`;
+          return `<td style="color:rgba(148,163,184,0.22);">–</td>`;
+        }).join("");
+        return `<tr><td>${dp.code} ${dp.title.split("(")[0].trim()}</td>${cells}</tr>`;
+      }).join("");
+    }
+
+    function renderCards(filter = "all") {
+      const grid = document.getElementById("dpGrid");
+      const list = SUBPROJECTS.filter(dp => {
+        if (filter === "all") return true;
+        if (filter === "modular") return dp.category === "modular" || dp.category === "option";
+        return dp.category === filter;
+      });
+      grid.innerHTML = list.map(dp => `
+        <article class="dp-card" id="${dp.code.toLowerCase()}">
+          <div class="dp-header">
+            <div>
+              <div class="dp-code-row">
+                <span class="dp-code">${dp.code}</span>
+                <span class="badge-cat cat-${dp.category}">${dp.catLabel}</span>
+              </div>
+              <h3 class="dp-title">${dp.title}</h3>
+              <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">${dp.deps}</div>
+            </div>
+            <div class="dp-cost-box">
+              <div class="dp-price">${fmtKr(dp.price)}</div>
+              <div class="dp-range">Spenn: ${dp.range} (inkl. mva)</div>
+              <div class="dp-time"><i data-lucide="clock" style="width:14px;"></i> ${dp.duration}</div>
+            </div>
+          </div>
+
+          <div class="dp-meta-row">
+            <span style="font-size:0.76rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-right:0.2rem;">Disipliner:</span>
+            ${dp.disciplines.map(d => `<span class="disc-chip">${d}</span>`).join("")}
+          </div>
+
+          <div class="dp-body">
+            <div>
+              <div style="font-size:0.78rem; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.06em;">
+                Anbudsgrunnlag / Leverandørspesifikasjon
+              </div>
+              <ol class="spec-list">
+                ${dp.specs.map(s => `<li>${s}</li>`).join("")}
+              </ol>
+            </div>
+            <div>
+              <div style="font-size:0.78rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.5rem;">
+                Kostnadsfordeling (estimat inkl. mva)
+              </div>
+              <div class="cost-breakdown">
+                ${dp.breakdown.map(([k, v]) => `
+                  <div class="cost-row">
+                    <span style="color:var(--text-muted);">${k}</span>
+                    <strong style="white-space:nowrap;">${v}</strong>
+                  </div>
+                `).join("")}
+                <div class="cost-row" style="padding-top:0.55rem; font-weight:800; color:var(--accent-emerald, #34d399);">
+                  <span>Sum ${dp.code} (forventet)</span>
+                  <span>${fmtKr(dp.price)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dp-footer">
+            <div class="drawing-links">
+              <span style="font-size:0.76rem; color:var(--text-muted); font-weight:700; margin-right:0.2rem;">Vedlegg:</span>
+              ${dp.drawings.map(dr => `
+                <button class="drawing-chip" onclick="openLightbox('${dr.src}', '${dp.code} — ${dr.label}')">
+                  <i data-lucide="image" style="width:13px;"></i> ${dr.label}
+                </button>
+              `).join("")}
+            </div>
+            <button class="btn-copy-tender" onclick="copyTender('${dp.code}', this)">
+              <i data-lucide="copy" style="width:14px;"></i> Kopier tilbudsgrunnlag
+            </button>
+          </div>
+        </article>
+      `).join("");
       if (window.lucide) lucide.createIcons();
     }
 
-    // Auto Init on Page Load
-    document.addEventListener('DOMContentLoaded', () => {
-      setPlanView('flow');
+    function filterDP(cat, btn) {
+      document.querySelectorAll(".filter-pills .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards(cat);
+    }
+
+    function copyTender(code, btn) {
+      const dp = SUBPROJECTS.find(x => x.code === code);
+      if (!dp) return;
+      const lines = [
+        `TILBUDSFORESPØRSEL — MYRTEVEIEN 6 (Gnr 140 / Bnr 371, 3152 Tolvsrød, Tønsberg)`,
+        `Delprosjekt: ${dp.code} — ${dp.title}`,
+        `Disipliner: ${dp.disciplines.join(", ")}`,
+        `Planlagt byggetid: ${dp.duration}`,
+        `Avhengigheter: ${dp.deps}`,
+        ``,
+        `SPESIFIKASJON / OMFANG FOR PRISING:`,
+        ...dp.specs.map((s, i) => `${i + 1}. ${s}`),
+        ``,
+        `TEGNINGSGRUNNLAG (høyoppløselige tegninger på myrteveien.no):`,
+        ...dp.drawings.map(d => `- ${d.label}: ${BASE_URL}${d.src}`),
+        `- Komplett prosjektoversikt: ${BASE_URL}sequence.html#${dp.code.toLowerCase()}`,
+        ``,
+        `Vennligst oppgi fastpris (ev. enhetspriser) inkl. mva, estimert oppstart/varighet og eventuelle forbehold.`
+      ].join("\n");
+
+      navigator.clipboard.writeText(lines).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<i data-lucide="check" style="width:14px;"></i> Kopiert til utklippstavle!`;
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => { btn.innerHTML = orig; if (window.lucide) lucide.createIcons(); }, 2200);
+      });
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption || "";
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+    function closeLightbox(e) {
+      if (e.target.id === "lightboxModal" || e.target.classList.contains("lightbox-close")) {
+        document.getElementById("lightboxModal").classList.remove("open");
+      }
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") document.getElementById("lightboxModal").classList.remove("open");
     });
+
+    renderGantt();
+    renderMatrix();
+    renderCards("all");
+    recalcScope();
+    if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>
