@@ -92,12 +92,12 @@
 <path d="M 936.1 1412.3 A 86 86 0 0 0 1022.1 1326.3" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
 <line x1="976.1" y1="1079.5" x2="976.1" y2="1301.3" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4"/>
 <text x="968.1" y="1190.0" font-size="7.4" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 968.1 1190.0)">1,0 m gang → U.06 Sov</text>
-<rect x="765.0" y="999.5" width="84.0" height="14.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="765.0" y1="1006.5" x2="765.0" y2="922.5" stroke="#334155" stroke-width="3.5"/>
-<path d="M 765.0 922.5 A 84 84 0 0 1 849.0 1006.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
-<rect x="745.0" y="1304.7" width="82.0" height="33.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="745.0" y1="1321.2" x2="745.0" y2="1403.2" stroke="#334155" stroke-width="3.5"/>
-<path d="M 745.0 1403.2 A 82 82 0 0 0 827.0 1321.2" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="752.0" y="999.5" width="90.0" height="14.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="752.0" y1="1006.5" x2="752.0" y2="916.5" stroke="#334155" stroke-width="3.5"/>
+<path d="M 752.0 916.5 A 90 90 0 0 1 842.0 1006.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="748.0" y="1304.7" width="88.0" height="33.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="748.0" y1="1321.2" x2="748.0" y2="1409.2" stroke="#334155" stroke-width="3.5"/>
+<path d="M 748.0 1409.2 A 88 88 0 0 0 836.0 1321.2" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
 <rect x="528.0" y="628.0" width="204.0" height="210.0" fill="#dbeafe" stroke="#1e40af" stroke-width="2.0"/>
 <line x1="606.0" y1="628.0" x2="606.0" y2="728.0" stroke="#475569" stroke-width="1.2"/>
 <line x1="606.0" y1="738.0" x2="606.0" y2="838.0" stroke="#475569" stroke-width="1.2"/>
@@ -122,22 +122,22 @@
 <line x1="580.0" y1="788.0" x2="724.0" y2="788.0" stroke="#1d4ed8" stroke-width="2.2"/>
 <polygon points="728.0,788.0 716.0,781.0 716.0,795.0" fill="#1d4ed8" stroke="none" stroke-width="2" stroke-linejoin="miter"/>
 <text x="630.0" y="826.0" font-size="7.6" font-weight="800" fill="#1d4ed8" text-anchor="middle">NY trapp OPP 1. etg (Kjeller M9)</text>
-<rect x="528.0" y="840.0" width="204.0" height="96.0" fill="#f1f5f9" stroke="#334155" stroke-width="1.5" rx="3"/>
+<rect x="528.0" y="838.0" width="204.0" height="68.0" fill="#f1f5f9" stroke="#334155" stroke-width="1.5" rx="3"/>
 <rect x="528.0" y="838.0" width="66.0" height="28.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4" rx="2"/>
 <text x="561.0" y="856.0" font-size="6.6" font-weight="800" fill="#ffffff" text-anchor="middle">Sjakt El+Vent</text>
-<rect x="532.0" y="870.0" width="74.0" height="60.0" fill="#ffffff" stroke="#334155" stroke-width="1.3" rx="3"/>
-<text x="569.0" y="897.0" font-size="6.8" font-weight="800" fill="#334155" text-anchor="middle">Balansert</text>
-<text x="569.0" y="909.0" font-size="6.8" font-weight="700" fill="#475569" text-anchor="middle">ventilasjon</text>
-<rect x="610.0" y="846.0" width="62.0" height="42.0" fill="#ffffff" stroke="#b45309" stroke-width="1.3" rx="2"/>
-<text x="641.0" y="865.0" font-size="6.8" font-weight="800" fill="#92400e" text-anchor="middle">El-tavle</text>
-<text x="641.0" y="877.0" font-size="6.4" font-weight="700" fill="#b45309" text-anchor="middle">400V</text>
-<rect x="610.0" y="892.0" width="62.0" height="38.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.2" rx="2"/>
-<text x="641.0" y="914.0" font-size="6.6" font-weight="700" fill="#0369a1" text-anchor="middle">Nettverk</text>
-<text x="702.0" y="888.0" font-size="6.8" font-weight="800" fill="#475569" text-anchor="middle" transform="rotate(-90 702.0 888.0)">Tørr-tekn.</text>
+<rect x="530.0" y="868.0" width="68.0" height="36.0" fill="#ffffff" stroke="#334155" stroke-width="1.2" rx="2"/>
+<text x="564.0" y="884.0" font-size="6.6" font-weight="800" fill="#334155" text-anchor="middle">Bal. vent.</text>
+<text x="564.0" y="896.0" font-size="6.2" font-weight="600" fill="#475569" text-anchor="middle">aggregat</text>
+<rect x="602.0" y="842.0" width="60.0" height="60.0" fill="#ffffff" stroke="#b45309" stroke-width="1.3" rx="2"/>
+<text x="632.0" y="869.0" font-size="6.8" font-weight="800" fill="#92400e" text-anchor="middle">El-tavle</text>
+<text x="632.0" y="882.0" font-size="6.4" font-weight="700" fill="#b45309" text-anchor="middle">400V</text>
+<rect x="666.0" y="842.0" width="62.0" height="60.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.2" rx="2"/>
+<text x="697.0" y="869.0" font-size="6.6" font-weight="800" fill="#0369a1" text-anchor="middle">UniFi /</text>
+<text x="697.0" y="882.0" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">Nettverk</text>
 <line x1="734.0" y1="775.0" x2="918.5" y2="775.0" stroke="#047857" stroke-width="1.5" stroke-dasharray="4,3"/>
 <text x="828.3" y="768.0" font-size="7.6" font-weight="800" fill="#047857" text-anchor="middle">190 cm (~145 m/ skap)</text>
-<rect x="877.5" y="745.0" width="43.0" height="155.0" fill="#ffffff" stroke="#64748b" stroke-width="1.2" rx="2"/>
-<text x="899.5" y="822.0" font-size="7.0" font-weight="700" fill="#475569" text-anchor="middle" transform="rotate(-90 899.5 822.0)">Skap/Sko 45</text>
+<rect x="877.5" y="740.0" width="43.0" height="150.0" fill="#ffffff" stroke="#64748b" stroke-width="1.2" rx="2"/>
+<text x="899.5" y="815.0" font-size="7.0" font-weight="700" fill="#475569" text-anchor="middle" transform="rotate(-90 899.5 815.0)">Skap/Sko 45</text>
 <rect x="615.0" y="1282.0" width="95.0" height="55.0" fill="#b45309" stroke="#78350f" stroke-width="2.2"/>
 <rect x="629.0" y="1296.0" width="26.0" height="27.0" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/>
 <rect x="669.0" y="1296.0" width="26.0" height="27.0" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/>
@@ -157,19 +157,17 @@
 <rect x="1091.0" y="742.0" width="44.0" height="58.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.1" rx="2"/>
 <text x="1113.0" y="774.0" font-size="6.8" font-weight="700" fill="#0369a1" text-anchor="middle">Vask</text>
 <text x="1113.0" y="846.0" font-size="6.6" font-weight="600" fill="#64748b" text-anchor="middle">Oppv.</text>
-<rect x="948.0" y="896.0" width="108.0" height="66.0" fill="#ffffff" stroke="#b45309" stroke-width="1.4" rx="4"/>
-<text x="1002.0" y="933.0" font-size="7.0" font-weight="700" fill="#92400e" text-anchor="middle">Spisebord</text>
-<rect x="964.0" y="878.0" width="26.0" height="15.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.0" rx="2"/>
-<rect x="964.0" y="965.0" width="26.0" height="15.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.0" rx="2"/>
-<rect x="1014.0" y="878.0" width="26.0" height="15.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.0" rx="2"/>
-<rect x="1014.0" y="965.0" width="26.0" height="15.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.0" rx="2"/>
+<rect x="946.0" y="728.0" width="56.0" height="108.0" fill="#ffffff" stroke="#b45309" stroke-width="1.4" rx="4"/>
+<text x="974.0" y="782.0" font-size="6.6" font-weight="700" fill="#92400e" text-anchor="middle" transform="rotate(-90 974.0 782.0)">Kjøkkenbord</text>
+<rect x="1004.0" y="744.0" width="15.0" height="26.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.0" rx="2"/>
+<rect x="1004.0" y="794.0" width="15.0" height="26.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.0" rx="2"/>
 <rect x="1145.0" y="1077.5" width="146.0" height="38.0" fill="#ffffff" stroke="#334155" stroke-width="1.3" rx="2"/>
 <text x="1218.0" y="1099.5" font-size="7.0" font-weight="700" fill="#334155" text-anchor="middle">TV-benk 145×38</text>
-<rect x="1078.0" y="1219.3" width="206.0" height="84.0" fill="#ffffff" stroke="#475569" stroke-width="1.5" rx="6"/>
-<rect x="1086.0" y="1285.3" width="190.0" height="16.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.0" rx="3"/>
-<text x="1181.0" y="1261.3" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">3-seter Sofa (205×84)</text>
-<rect x="1126.0" y="1147.5" width="102.0" height="50.0" fill="#ffffff" stroke="#b45309" stroke-width="1.3" rx="4"/>
-<text x="1177.0" y="1175.5" font-size="7.0" font-weight="700" fill="#92400e" text-anchor="middle">Stuebord</text>
+<rect x="1084.0" y="1219.3" width="204.0" height="84.0" fill="#ffffff" stroke="#475569" stroke-width="1.5" rx="6"/>
+<rect x="1092.0" y="1285.3" width="188.0" height="16.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.0" rx="3"/>
+<text x="1186.0" y="1261.3" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">3-seter Sofa (205×84)</text>
+<rect x="1134.0" y="1147.5" width="100.0" height="48.0" fill="#ffffff" stroke="#b45309" stroke-width="1.3" rx="4"/>
+<text x="1184.0" y="1174.5" font-size="7.0" font-weight="700" fill="#92400e" text-anchor="middle">Stuebord</text>
 <rect x="1045.0" y="1490.8" width="160.0" height="196.0" fill="#ffffff" stroke="#059669" stroke-width="1.5" rx="5"/>
 <rect x="1055.0" y="1646.8" width="66.0" height="36.0" fill="#ecfdf5" stroke="#64748b" stroke-width="1.0" rx="3"/>
 <rect x="1129.0" y="1646.8" width="66.0" height="36.0" fill="#ecfdf5" stroke="#64748b" stroke-width="1.0" rx="3"/>
@@ -181,33 +179,39 @@
 <circle cx="1218.0" cy="1426.2" r="14.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.1" stroke-dasharray="5,4"/>
 <rect x="919.5" y="1475.0" width="56.0" height="200.0" fill="#ffffff" stroke="#059669" stroke-width="1.3" rx="2"/>
 <text x="947.5" y="1575.0" font-size="7.0" font-weight="700" fill="#047857" text-anchor="middle" transform="rotate(-90 947.5 1575.0)">Garderobe 200×58</text>
-<rect x="298.0" y="1047.0" width="232.0" height="38.0" fill="#ffffff" stroke="#059669" stroke-width="1.3" rx="2"/>
+<rect x="298.0" y="1047.0" width="196.0" height="38.0" fill="#ffffff" stroke="#059669" stroke-width="1.3" rx="2"/>
 <rect x="298.0" y="1325.3" width="294.0" height="38.0" fill="#ffffff" stroke="#059669" stroke-width="1.3" rx="2"/>
-<text x="414.0" y="1069.0" font-size="6.8" font-weight="700" fill="#047857" text-anchor="middle">Matbod-hyller 40 (2,3 m)</text>
+<text x="396.0" y="1069.0" font-size="6.8" font-weight="700" fill="#047857" text-anchor="middle">Matbod-hyller 40 (1,95 m)</text>
 <text x="445.0" y="1348.3" font-size="6.8" font-weight="700" fill="#047857" text-anchor="middle">Hyller / Fryser / Vin (2,9 m)</text>
 <text x="1288.0" y="1546.0" font-size="6.4" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 1288.0 1546.0)">Rømningsvindu 120×80</text>
 <text x="1288.0" y="1185.0" font-size="6.4" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 1288.0 1185.0)">Rømningsvindu 120×80</text>
 <rect x="882.0" y="1036.0" width="16.0" height="22.0" fill="#0284c7" stroke="#ffffff" stroke-width="1.3" rx="2"/>
 <text x="878.0" y="1032.0" font-size="6.4" font-weight="800" fill="#0369a1" text-anchor="end">Rørsjakt 1F/2F</text>
-<rect x="632.0" y="1022.0" width="68.0" height="60.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.4" rx="4"/>
-<text x="666.0" y="1049.0" font-size="6.8" font-weight="800" fill="#0369a1" text-anchor="middle">Varme-</text>
-<text x="666.0" y="1061.0" font-size="6.8" font-weight="800" fill="#0369a1" text-anchor="middle">pumpe</text>
-<circle cx="736.0" cy="1052.0" r="29.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5,4"/>
-<text x="736.0" y="1050.0" font-size="7.0" font-weight="800" fill="#0369a1" text-anchor="middle">VVB</text>
-<text x="736.0" y="1061.0" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">300 L</text>
-<circle cx="664.0" cy="1230.0" r="31.0" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,4"/>
-<text x="664.0" y="1228.0" font-size="6.8" font-weight="800" fill="#c2410c" text-anchor="middle">Akkum.</text>
-<text x="664.0" y="1239.0" font-size="6.6" font-weight="700" fill="#c2410c" text-anchor="middle">tank</text>
-<rect x="864.0" y="1072.0" width="34.0" height="92.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.3" rx="2"/>
-<text x="881.0" y="1118.0" font-size="6.5" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 881.0 1118.0)">Ford. Vann</text>
-<rect x="864.0" y="1172.0" width="34.0" height="108.0" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3" rx="2"/>
-<text x="881.0" y="1226.0" font-size="6.5" font-weight="800" fill="#c2410c" text-anchor="middle" transform="rotate(-90 881.0 1226.0)">Ford. VBV</text>
-<circle cx="726.0" cy="1248.0" r="14.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5,4"/>
-<text x="726.0" y="1251.0" font-size="6.2" font-weight="800" fill="#b45309" text-anchor="middle">Radon</text>
+<rect x="630.0" y="1022.0" width="66.0" height="58.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.4" rx="4"/>
+<text x="663.0" y="1048.0" font-size="6.8" font-weight="800" fill="#0369a1" text-anchor="middle">Varme-</text>
+<text x="663.0" y="1060.0" font-size="6.8" font-weight="800" fill="#0369a1" text-anchor="middle">pumpe</text>
+<circle cx="662.0" cy="1122.0" r="28.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="662.0" y="1120.0" font-size="7.0" font-weight="800" fill="#0369a1" text-anchor="middle">VVB</text>
+<text x="662.0" y="1131.0" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">300 L</text>
+<circle cx="662.0" cy="1216.0" r="30.0" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="662.0" y="1214.0" font-size="6.8" font-weight="800" fill="#c2410c" text-anchor="middle">Akkum.</text>
+<text x="662.0" y="1225.0" font-size="6.6" font-weight="700" fill="#c2410c" text-anchor="middle">tank</text>
+<rect x="868.0" y="1072.0" width="28.0" height="92.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.3" rx="2"/>
+<text x="882.0" y="1118.0" font-size="6.3" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 882.0 1118.0)">Ford. Vann</text>
+<rect x="868.0" y="1172.0" width="28.0" height="108.0" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3" rx="2"/>
+<text x="882.0" y="1226.0" font-size="6.3" font-weight="800" fill="#c2410c" text-anchor="middle" transform="rotate(-90 882.0 1226.0)">Ford. VBV</text>
+<circle cx="722.0" cy="1248.0" r="13.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="722.0" y="1251.0" font-size="6.0" font-weight="800" fill="#b45309" text-anchor="middle">Radon</text>
 <circle cx="806.0" cy="1120.0" r="14.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4"/>
 <text x="806.0" y="1146.0" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SLUK</text>
 <circle cx="805.0" cy="1475.0" r="16.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4"/>
 <text x="805.0" y="1504.0" font-size="7.6" font-weight="800" fill="#0369a1" text-anchor="middle">SLUK</text>
+<line x1="796.0" y1="730.0" x2="796.0" y2="1380.0" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4" opacity="0.75"/>
+<text x="786.0" y="1202.0" font-size="6.8" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 786.0 1202.0)">125 cm fri gang → Verksted</text>
+<line x1="796.0" y1="962.0" x2="1140.0" y2="962.0" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4" opacity="0.75"/>
+<text x="1040.0" y="953.0" font-size="6.8" font-weight="800" fill="#047857" text-anchor="middle">130 cm fri hovedpassasje → Bad / Stue</text>
+<line x1="796.0" y1="962.0" x2="640.0" y2="962.0" stroke="#059669" stroke-width="1.6" stroke-dasharray="6,4" opacity="0.75"/>
+<line x1="640.0" y1="962.0" x2="565.0" y2="1090.0" stroke="#059669" stroke-width="1.6" stroke-dasharray="6,4" opacity="0.75"/>
 <rect x="256.0" y="1140.0" width="38.0" height="98.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="270.0" y1="1140.0" x2="270.0" y2="1238.0" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="280.0" y1="1140.0" x2="280.0" y2="1238.0" stroke="#0284c7" stroke-width="3.5"/>

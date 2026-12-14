@@ -203,9 +203,9 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.line(XM_E1 + 50, YE1_S + 10, XM_E1 + 50, YE2_N - 10, stroke="#059669", sw=1.8, dash="6,4")
     pb.text(XM_E1 + 42, 610, "1,0 m gang → U.06 Sov", size=7.4, weight="800", fill="#047857", rotate=-90)
 
-    # Øvrige dører:
-    pb.door(285, YW1_N + 6, 84, "h_right_up", wall_t=12)          # U.02 -> U.11 Teknisk rom & U.10 Matbod
-    pb.door(265, YW2_N + 15, 82, "h_right_down", wall_t=31)       # U.11 -> U.08 Verksted
+    # Øvrige dører (rett linjert M10 90 cm gjennomgang U.02 -> U.11 -> U.08 Verksted for enkel bæring!):
+    pb.door(272, YW1_N + 6, 90, "h_right_up", wall_t=12)          # U.02 -> U.11 Teknisk rom & U.10 Matbod (90 cm)
+    pb.door(268, YW2_N + 15, 88, "h_right_down", wall_t=31)       # U.11 -> U.08 Verksted (rett linjert under U.02-dør!)
     # (Dør mellom U.08 Verksted og U.06 Soverom LUKKET for støy/støv/privatliv! Østdør i U.11 LUKKET!)
 
     # =========================================================================
@@ -227,28 +227,28 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.poly([(248, 208), (236, 201), (236, 215)], fill="#1d4ed8", stroke="none")
     pb.text(150, 246, "NY trapp OPP 1. etg (Kjeller M9)", size=7.6, weight="800", fill="#1d4ed8")
 
-    # TØRR-TEKNISK NISJE UNDER / SØR FOR TRAPPA (U.12: X=48..252, Y=260..356 -> Balansert ventilasjon + El-tavle + Nettverk + Vertikal sjakt opp til loft!)
-    pb.rect(48, 260, 204, 96, fill="#f1f5f9", stroke="#334155", sw=1.5, rx=3)
+    # TØRR-TEKNISK NISJE KOMPAKT UNDER TRAPPA (U.12: X=48..252, Y=258..326 = 68 cm dyp -> gir hele 95 cm fri bredde sør for U.12!)
+    pb.rect(48, 258, 204, 68, fill="#f1f5f9", stroke="#334155", sw=1.5, rx=3)
     # Vertikal teknisk sjakt (El + Vent) langs trappens sørvegg (Y=258..286) — eksakt samme posisjon i Kjeller, 1.etg, 2.etg og Loft!
     pb.rect(48, 258, 66, 28, fill="#7c3aed", stroke="#ffffff", sw=1.4, rx=2)
     pb.text(81, 276, "Sjakt El+Vent", size=6.6, weight="800", fill="#ffffff")
-    pb.rect(52, 290, 74, 60, fill="#ffffff", stroke="#334155", sw=1.3, rx=3)
-    pb.text(89, 317, "Balansert", size=6.8, weight="800", fill="#334155")
-    pb.text(89, 329, "ventilasjon", size=6.8, weight="700", fill="#475569")
-    pb.rect(130, 266, 62, 42, fill="#ffffff", stroke="#b45309", sw=1.3, rx=2)
-    pb.text(161, 285, "El-tavle", size=6.8, weight="800", fill="#92400e")
-    pb.text(161, 297, "400V", size=6.4, weight="700", fill="#b45309")
-    pb.rect(130, 312, 62, 38, fill="#ffffff", stroke="#0284c7", sw=1.2, rx=2)
-    pb.text(161, 334, "Nettverk", size=6.6, weight="700", fill="#0369a1")
-    pb.text(222, 308, "Tørr-tekn.", size=6.8, weight="800", fill="#475569", rotate=-90)
+    pb.rect(50, 288, 68, 36, fill="#ffffff", stroke="#334155", sw=1.2, rx=2)
+    pb.text(84, 304, "Bal. vent.", size=6.6, weight="800", fill="#334155")
+    pb.text(84, 316, "aggregat", size=6.2, weight="600", fill="#475569")
+    pb.rect(122, 262, 60, 60, fill="#ffffff", stroke="#b45309", sw=1.3, rx=2)
+    pb.text(152, 289, "El-tavle", size=6.8, weight="800", fill="#92400e")
+    pb.text(152, 302, "400V", size=6.4, weight="700", fill="#b45309")
+    pb.rect(186, 262, 62, 60, fill="#ffffff", stroke="#0284c7", sw=1.2, rx=2)
+    pb.text(217, 289, "UniFi /", size=6.6, weight="800", fill="#0369a1")
+    pb.text(217, 302, "Nettverk", size=6.4, weight="700", fill="#0369a1")
 
     # Clear width dimension between stair and bearing wall (~145–190 cm!)
     pb.line(254, 195, XN_C2 - 4, 195, stroke="#047857", sw=1.5, dash="4,3")
     pb.text((254 + XN_C2) / 2, 188, "190 cm (~145 m/ skap)", size=7.6, weight="800", fill="#047857")
-    # Garderobe/sko-nisje langs bærevegg øst (45 cm dyp -> eksakt 145 cm fri gangbredde!)
+    # Garderobe/sko-nisje langs bærevegg øst (45 cm dyp, slutter ved Y=310 -> 100 % fri sving foran NY dør til U.03!)
     if not getattr(pb, "tech_mode", False):
-        pb.rect(XN_C2 - 45, 165, 43, 155, fill="#ffffff", stroke="#64748b", sw=1.2, rx=2)
-        pb.text(XN_C2 - 23, 242, "Skap/Sko 45", size=7.0, weight="700", fill="#475569", rotate=-90)
+        pb.rect(XN_C2 - 45, 160, 43, 150, fill="#ffffff", stroke="#64748b", sw=1.2, rx=2)
+        pb.text(XN_C2 - 23, 235, "Skap/Sko 45", size=7.0, weight="700", fill="#475569", rotate=-90)
 
     # Original 95 × 55 cm 2-flue chimney
     PX1, PX2, PY1, PY2 = 135.0, 230.0, 702.0, 757.0
@@ -275,24 +275,23 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.rect(611, 162, 44, 58, fill="#e0f2fe", stroke="#0284c7", sw=1.1, rx=2)
     pb.text(633, 194, "Vask", size=6.8, weight="700", fill="#0369a1")
     pb.text(633, 266, "Oppv.", size=6.6, weight="600", fill="#64748b")
-    # Lite spisebord (105 × 65 cm) m/ stoler i overgangen U.03 / U.05 (klar av kjøkkenbenken!)
+    # Spiseplass / kjøkkenbord (105 × 60 cm) ryddig langs vestveggen i U.03 — lar hele søndre passasje (Y=315..458 = 143 cm!) være 100 % FRI!
     if not getattr(pb, "tech_mode", False):
-        pb.rect(468, 316, 108, 66, fill="#ffffff", stroke="#b45309", sw=1.4, rx=4)
-        pb.text(522, 353, "Spisebord", size=7.0, weight="700", fill="#92400e")
-        for chx in [484, 534]:
-            pb.rect(chx, 298, 26, 15, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
-            pb.rect(chx, 385, 26, 15, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
+        pb.rect(466, 148, 56, 108, fill="#ffffff", stroke="#b45309", sw=1.4, rx=4)
+        pb.text(494, 202, "Kjøkkenbord", size=6.6, weight="700", fill="#92400e", rotate=-90)
+        for chy in [164, 214]:
+            pb.rect(524, chy, 15, 26, fill="#fef3c7", stroke="#b45309", sw=1.0, rx=2)
 
         # U.05 STUE (~9,0 m² — åpen fra U.03 Kjøkken -> ~18 m² samlet Stue/Kjøkken med østvindu!)
         # TV-benk (145 × 38 cm) på nord-øst veggstubbe YE1_S
         pb.rect(665, YE1_S + 8, 146, 38, fill="#ffffff", stroke="#334155", sw=1.3, rx=2)
         pb.text(738, YE1_S + 30, "TV-benk 145×38", size=7.0, weight="700", fill="#334155")
-        # 3-seter sofa (205 × 84 cm) langs sørveggen YE2_N vendt mot TV + stuebord (100 × 52 cm)
-        pb.rect(598, YE2_N - 92, 206, 84, fill="#ffffff", stroke="#475569", sw=1.5, rx=6)
-        pb.rect(606, YE2_N - 26, 190, 16, fill="#e2e8f0", stroke="#64748b", sw=1.0, rx=3)
-        pb.text(701, YE2_N - 50, "3-seter Sofa (205×84)", size=7.4, weight="700", fill="#334155")
-        pb.rect(646, YE1_S + 78, 102, 50, fill="#ffffff", stroke="#b45309", sw=1.3, rx=4)
-        pb.text(697, YE1_S + 106, "Stuebord", size=7.0, weight="700", fill="#92400e")
+        # 3-seter sofa (205 × 84 cm) langs sørveggen YE2_N trukket helt øst -> gir hele 115 cm fri gang til U.06!
+        pb.rect(604, YE2_N - 92, 204, 84, fill="#ffffff", stroke="#475569", sw=1.5, rx=6)
+        pb.rect(612, YE2_N - 26, 188, 16, fill="#e2e8f0", stroke="#64748b", sw=1.0, rx=3)
+        pb.text(706, YE2_N - 50, "3-seter Sofa (205×84)", size=7.4, weight="700", fill="#334155")
+        pb.rect(654, YE1_S + 78, 100, 48, fill="#ffffff", stroke="#b45309", sw=1.3, rx=4)
+        pb.text(704, YE1_S + 105, "Stuebord", size=7.0, weight="700", fill="#92400e")
 
         # U.06/U.07 SOVEROM / KONTOR (~13,8 m²: 3,87 × 3,57 m) — dobbeltseng 160×200, skrivepult ved rømningsvindu øst & 2,0 m garderobe!
         # Dobbeltseng 160 × 200 cm langs sørveggen (hodegavl sør) + 2 nattbord
@@ -310,42 +309,54 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
         pb.rect(XS_F1 + 6, 895, 56, 200, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
         pb.text(XS_F1 + 34, 995, "Garderobe 200×58", size=7.0, weight="700", fill="#047857", rotate=-90)
 
-        # U.10 NY MATBOD (eksist. uendrede betongvegger + skrå NØ-dør! 2,3 m hyller nord + 2,9 m sør!)
-        pb.rect(WX0 + 42, WY1_EX + 42, 232, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
+        # U.10 NY MATBOD (eksist. uendrede betongvegger + skrå NØ-dør! 1,95 m hyller nord -> 115 cm fri snusone innenfor døra! + 2,9 m sør!)
+        pb.rect(WX0 + 42, WY1_EX + 42, 196, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
         pb.rect(WX0 + 42, WY2_EX - 80, 294, 38, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
-        pb.text(WX0 + 158, WY1_EX + 64, "Matbod-hyller 40 (2,3 m)", size=6.8, weight="700", fill="#047857")
+        pb.text(WX0 + 140, WY1_EX + 64, "Matbod-hyller 40 (1,95 m)", size=6.8, weight="700", fill="#047857")
         pb.text(-35, WY2_EX - 57, "Hyller / Fryser / Vin (2,9 m)", size=6.8, weight="700", fill="#047857")
     pb.text(808, 966, "Rømningsvindu 120×80", size=6.4, weight="800", fill="#047857", rotate=-90)
     pb.text(808, 605, "Rømningsvindu 120×80", size=6.4, weight="800", fill="#047857", rotate=-90)
 
     # U.11 VÅT-TEKNISK ROM (EXACT laser D=2,754 × 5=2,935 m = 8,1 m²):
-    # Varmepumpe + VVB 300 L + Akkumulatortank + Fordelingsskap Vann & Vannbåren varme (VBV) + Rørsjakt 1F+2F + SLUK + Radon!
+    # RYDDIG VEST-SAMLING (VP + VVB + Akkumulator langs vestvegg, Ford. Vann/VBV langs østvegg) => RETT 125 cm FRI GJENNOMGANG TIL U.08 VERKSTED!
     pb.rect(402, 456, 16, 22, fill="#0284c7", stroke="#ffffff", sw=1.3, rx=2)
     pb.text(398, 452, "Rørsjakt 1F/2F", size=6.4, weight="800", fill="#0369a1", anchor="end")
-    # Varmepumpe (68 × 62 cm) nord-vest i U.11
-    pb.rect(152, 442, 68, 60, fill="#ffffff", stroke="#0284c7", sw=1.4, rx=4)
-    pb.text(186, 469, "Varme-", size=6.8, weight="800", fill="#0369a1")
-    pb.text(186, 481, "pumpe", size=6.8, weight="800", fill="#0369a1")
-    # VVB 300 L (Ø 60 cm)
-    draw_circle(pb, 256, 472, 29, fill="#ffffff", stroke="#0284c7", sw=1.4)
-    pb.text(256, 470, "VVB", size=7.0, weight="800", fill="#0369a1")
-    pb.text(256, 481, "300 L", size=6.4, weight="700", fill="#0369a1")
-    # Akkumulatortank (Ø 64 cm — rett ved varmepumpe, VVB & pipe/peis m/ vannkappe!)
-    draw_circle(pb, 184, 650, 31, fill="#fff7ed", stroke="#ea580c", sw=1.5)
-    pb.text(184, 648, "Akkum.", size=6.8, weight="800", fill="#c2410c")
-    pb.text(184, 659, "tank", size=6.6, weight="700", fill="#c2410c")
-    # Fordelingsskap Tappevann + Fordelingsskap Vannbåren varme (VBV) langs østveggen rett ved rørsjakten!
-    pb.rect(384, 492, 34, 92, fill="#ffffff", stroke="#0284c7", sw=1.3, rx=2)
-    pb.text(401, 538, "Ford. Vann", size=6.5, weight="800", fill="#0369a1", rotate=-90)
-    pb.rect(384, 592, 34, 108, fill="#fff7ed", stroke="#ea580c", sw=1.3, rx=2)
-    pb.text(401, 646, "Ford. VBV", size=6.5, weight="800", fill="#c2410c", rotate=-90)
+    # Varmepumpe (66 × 58 cm) nord-vest i U.11
+    pb.rect(150, 442, 66, 58, fill="#ffffff", stroke="#0284c7", sw=1.4, rx=4)
+    pb.text(183, 468, "Varme-", size=6.8, weight="800", fill="#0369a1")
+    pb.text(183, 480, "pumpe", size=6.8, weight="800", fill="#0369a1")
+    # VVB 300 L (Ø 58 cm) rett sør for varmepumpe langs vestveggen!
+    draw_circle(pb, 182, 542, 28, fill="#ffffff", stroke="#0284c7", sw=1.4)
+    pb.text(182, 540, "VVB", size=7.0, weight="800", fill="#0369a1")
+    pb.text(182, 551, "300 L", size=6.4, weight="700", fill="#0369a1")
+    # Akkumulatortank (Ø 62 cm — rett ved pipe/peis m/ vannkappe langs vestveggen!)
+    draw_circle(pb, 182, 636, 30, fill="#fff7ed", stroke="#ea580c", sw=1.5)
+    pb.text(182, 634, "Akkum.", size=6.8, weight="800", fill="#c2410c")
+    pb.text(182, 645, "tank", size=6.6, weight="700", fill="#c2410c")
+    # Fordelingsskap Tappevann + Fordelingsskap Vannbåren varme (VBV) slanke (28 cm) langs østveggen rett ved rørsjakten!
+    pb.rect(388, 492, 28, 92, fill="#ffffff", stroke="#0284c7", sw=1.3, rx=2)
+    pb.text(402, 538, "Ford. Vann", size=6.3, weight="800", fill="#0369a1", rotate=-90)
+    pb.rect(388, 592, 28, 108, fill="#fff7ed", stroke="#ea580c", sw=1.3, rx=2)
+    pb.text(402, 646, "Ford. VBV", size=6.3, weight="800", fill="#c2410c", rotate=-90)
     # Radonsug + eksisterende SLUK
-    draw_circle(pb, 246, 668, 14, fill="#fef3c7", stroke="#d97706", sw=1.3)
-    pb.text(246, 671, "Radon", size=6.2, weight="800", fill="#b45309")
+    draw_circle(pb, 242, 668, 13, fill="#fef3c7", stroke="#d97706", sw=1.3)
+    pb.text(242, 671, "Radon", size=6.0, weight="800", fill="#b45309")
     draw_circle(pb, 326, 540, 14, fill="#ffffff", stroke="#0284c7", sw=1.5)
     pb.text(326, 566, "SLUK", size=7.2, weight="800", fill="#0369a1")
     draw_circle(pb, 325, 895, 16, fill="#ffffff", stroke="#0284c7", sw=1.5)
     pb.text(325, 924, "SLUK", size=7.6, weight="800", fill="#0369a1")
+
+    # Ryddige grønne hovedganglinjer (viser 100 % frie bærepassasjer i hele kjelleren!)
+    if not getattr(pb, "tech_mode", False):
+        # 1) Rett gjennomgang U.01 -> U.02 -> U.11 -> U.08 Verksted (125 cm fri bredde!)
+        pb.line(316, 150, 316, 800, stroke="#059669", sw=1.8, dash="6,4", opacity=0.75)
+        pb.text(306, 622, "125 cm fri gang → Verksted", size=6.8, weight="800", fill="#047857", rotate=-90)
+        # 2) Rett ganglinje fra U.02 -> søndre U.03 -> U.04 Bad & U.05/U.06 (130+ cm fri passasje!)
+        pb.line(316, 382, 660, 382, stroke="#059669", sw=1.8, dash="6,4", opacity=0.75)
+        pb.text(560, 373, "130 cm fri hovedpassasje → Bad / Stue", size=6.8, weight="800", fill="#047857")
+        # 3) Fri passasje fra U.02 -> skrå dør inn i U.10 Matbod (95 cm)
+        pb.line(316, 382, 160, 382, stroke="#059669", sw=1.6, dash="6,4", opacity=0.75)
+        pb.line(160, 382, 85, 510, stroke="#059669", sw=1.6, dash="6,4", opacity=0.75)
 
     # Windows (3 HELT LIKE 120×80 cm TEK17 rømningsvinduer + 75 cm lysgrav på østveggen — 100 % linjert med 3D & 1F/2F!)
     pb.window_v(WX0 + 19, 560, 658, 38)
