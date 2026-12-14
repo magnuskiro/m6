@@ -840,34 +840,35 @@
       {
         code: "DP01",
         maint: 65000,
-        taxNote: "Faktura A (Fradragsberettiget rådgivning & vedlikehold): Teknisk/juridisk rådgivning for utleiebolig (bl.a. advokat/skatt), RIB-vurdering av eksist. 1946-konstruksjon og uavhengig kontroll eksist. våtrom/klimaskall. Faktura B (Påkostning): Byggesøknad tilbygg, balkong & bruksendring.",
-        title: "Prosjektering, Byggesøknad (ARK/SØK), RIB & Uavhengig Kontroll",
+        taxNote: "Faktura A (Fradragsberettiget rådgivning & vedlikehold): Teknisk/juridisk rådgivning for utleiebolig (bl.a. advokat/skatt), RIB-vurdering av eksist. 1946-konstruksjon og uavhengig kontroll eksist. våtrom/klimaskall. Faktura B (Påkostning): SØK-stempel/kvalitetssikring tilbygg, balkong & bruksendring.",
+        title: "Byggesøknad (Egen utforming + SØK-kvalitetssikring), RIB & Uavhengig Kontroll",
         group: "tenant_ok",
         isCore: true,
         noPermit: false,
         tenantBadge: { cls: "b-tenant-ok", text: "✅ Med leieboere" },
         permitBadge: { cls: "b-permit-yes", text: "📄 Frist: Påske 2027" },
-        price: 240000,
-        range: "190 000 – 300 000 kr",
+        price: 160000,
+        range: "140 000 – 190 000 kr",
         duration: "Sendes til Påske 2027 (mars) → IG før sep 2027!",
         gantt: { start: 0.0, span: 2.0, cls: "bar-tenant", text: "Påske–Aug 27: Søknad/IG + Enova" },
-        deps: "Forutsetter: Låst skisseprosjekt (ferdig) • Låser opp: IG for DP02 og DP03",
-        disciplines: ["ARK/SØK (Hoved)", "RIB", "Uavhengig kontroll"],
+        deps: "Byggherre utformer søknad, redegjørelse & nabovarsel selv (spart ~80 k!) • Eksisterende tegninger vedlegges fra kommunens arkiv",
+        disciplines: ["Byggherre (søknad/tegninger)", "ARK/SØK (kun stempel/kontroll)", "RIB", "Uavhengig kontroll"],
         matrix: { ark:"H", rib:"●" },
         breakdown: [
-          ["ARK / Ansvarlig søker (ramme/IG, nabovarsel, %BYA, situasjonskart)", "115 000 kr"],
+          ["Ansvarlig søker (SØK) + arkitekt kvalitetssikring/stempel på 1:100 tegninger (egen søknadstekst!)", "35 000 kr"],
           ["RIB (ståldragere, utkraget NV glassbalkong, takstoler, Velux-utveksling)", "75 000 kr"],
           ["Kommunale gebyrer + uavhengig kontroll (våtrom/lufttetthet)", "50 000 kr"]
         ],
         specs: [
-          "Komplett byggesøknad til Tønsberg kommune: bruksendring kjeller øst til hoveddel, nord-tilbygg m/ full kjeller (5,95 × 2,10 m), 2-etg vestfløy ALT B (4,77 × 3,00 m), fritthengende NV glassbalkong (3,00 × 1,59 m), syd-veranda (3,90 × 2,30 m), 3 nye 120×80 kjellervinduer øst og 7 Velux.",
+          "Komplett byggesøknad sendes Tønsberg kommune til Påske 2027 (byggherre utformer søknad, %BYA, redegjørelse og nabovarsel selv; ARK/SØK kvalitetssikrer 1:100 tegninger og står som ansvarlig søker). Eksisterende godkjente tegninger fra kommunens arkiv vedlegges som før-situasjon.",
           "RIB-dimensjonering av ståldrager/limtre ved åpning U.03→U.05 og 1F stue/spisestue, utkraging av søylefri NV glassbalkong, 32,7° takkonstruksjon og bjelkelagsutsparing for nye trapper.",
           "Uavhengig kontroll (tiltaksklasse 1) av våtrom (Bad 1F, Bad 2F, U.04 Bad) og lufttetthet."
         ],
         drawings: [
           { label: "Plan 1. etg", src: "assets/images/drawings/plan_konsolidering_1etg.png" },
           { label: "Plan 2. etg", src: "assets/images/drawings/plan_konsolidering_2etg.png" },
-          { label: "4 Fasader", src: "assets/images/drawings/fasader_konsolidering_alle4.png" }
+          { label: "4 Fasader (1:100)", src: "assets/images/drawings/fasader_konsolidering_alle4.png" },
+          { label: "Snitt A–A & B–B (1:100)", src: "assets/images/drawings/snitt_konsolidering_ab.png" }
         ]
       },
       {
