@@ -428,7 +428,7 @@
         </div>
         <div class="strategy-box s-cyan">
           <span class="s-head">🎯 Under 5,0 mill. med realistisk egeninnsats!</span>
-          Kjerne DP00–DP06 m/ gjenbruk bergvarme (<strong>5,48 mill.</strong>) − realistisk egeninnsats ~180 t (<strong>-190 k</strong>) − direkte innkjøp (<strong>-140 k</strong>) = <strong>5,15 mill. brutto</strong>. Med <strong>22 % vedlikeholdsfradrag (~-494 k)</strong> og <strong>Enova (-77 k)</strong> blir netto <strong>~4,57 mill. kr</strong> — uten å sprenge tidsplanen!
+          Kjerne DP00–DP06 m/ gjenbruk bergvarme (<strong>5,48 mill.</strong>) − realistisk egeninnsats inkl. UniFi & varmestyring (<strong>-245 k</strong>) − direkte innkjøp (<strong>-140 k</strong>) = <strong>5,09 mill. brutto</strong>. Med <strong>22 % vedlikeholdsfradrag (~-494 k)</strong> og <strong>Enova (-77 k)</strong> blir netto <strong>~4,52 mill. kr</strong> — uten å sprenge tidsplanen!
         </div>
       </div>
 
@@ -480,10 +480,10 @@
         </div>
         <div class="scope-toggles">
           <label class="scope-toggle saving checked" id="lbl-egen1">
-            <input type="checkbox" checked onchange="recalcScope()" id="chk-egen1" data-cost="-190000">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-egen1" data-cost="-245000">
             <span>
-              <span class="scope-toggle-title">💪 Egeninnsats Nivå 1: Realistisk (~180 t)</span>
-              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-190 000 kr (0 uker forsinkelse • Anbefalt)</span>
+              <span class="scope-toggle-title">💪 Egeninnsats Nivå 1: Realistisk + IT/UniFi/Varme</span>
+              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-245 000 kr (~205 t • 0 u forsinkelse • Anbefalt)</span>
             </span>
           </label>
           <label class="scope-toggle" id="lbl-egen2">
@@ -567,10 +567,10 @@
         <!-- Table 1: Nivå 1 Realistisk -->
         <div class="cost-breakdown" style="padding:1.15rem; border-color:rgba(16,185,129,0.45);">
           <div style="font-size:0.82rem; font-weight:800; color:var(--p-emerald); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.35rem;">
-            💪 Nivå 1: Realistisk (~180 t) — ANBEFALT
+            💪 Nivå 1: Realistisk (~205 t) — ANBEFALT
           </div>
           <div class="plan-muted" style="font-size:0.77rem; margin-bottom:0.7rem;">
-            1 ferieuke + ~6–7 t/uke i sluttfasen • <strong>0 uker forsinkelse</strong> på kritisk linje
+            1 ferieuke + IT/kveldsjobb • <strong>0 uker forsinkelse</strong> på kritisk linje
           </div>
           <div class="cost-row">
             <span><strong>Grovriving + container-rydding</strong> <span class="plan-muted">(uke 1 før tømrer • ~55 t)</span></span>
@@ -584,9 +584,13 @@
             <span><strong>Klikkparkett soverom & nye rom</strong> <span class="plan-muted">(tømrer tar listverk • ~60 t)</span></span>
             <strong style="white-space:nowrap; color:var(--p-emerald);">-65 000 kr</strong>
           </div>
+          <div class="cost-row">
+            <span><strong>UniFi Wi-Fi 7 (rack, AP, oppsett) & smart varmestyring</strong> <span class="plan-muted">(IT-egeninnsats • ~25 t • 100 % påkostning)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-emerald);">-55 000 kr</strong>
+          </div>
           <div class="cost-row" style="padding-top:0.55rem; font-weight:800; color:var(--p-emerald);">
-            <span>Sum Nivå 1 (~180 t • 0 u forsinkelse)</span>
-            <span>-190 000 kr</span>
+            <span>Sum Nivå 1 (~205 t • 0 u forsinkelse)</span>
+            <span>-245 000 kr</span>
           </div>
         </div>
 
@@ -1053,7 +1057,7 @@
         specs: [
           "DEL 1 (UTFØRES SØKNADSFRITT NÅ MENS LEIEBOERE BOR DER): Nytt 400V hovedskap (koblet til 2018-inntakskabel) + byggestrøm-uttak + UniFi nettverksrack kompakt i U.12 (68 cm under trapp). Klargjøres slik at 1F+2F trygt kan kobles helt fra ved riving mens kjelleren har full strøm og nett.",
           "DEL 2 (KJERNE 1F+2F): Komplett el-anlegg i 1. og 2. etasje + U.11/U.12 via tørr-sjakt S1 (81,272), varmekabler i Bad 1F, WC/sluse, Bad 2F og Bod/Vask, 90 cm komfyrkurs, elbillader-trekkerør nord og 50 mm Solskifer-trekkerør i S1 helt opp til loftet (#106).",
-          "Overlappende UniFi Wi-Fi 7 kabling (Cat6A PoE+ fra U.12): AP-K1 (U.05), AP-K2 (U.08), AP-1S (1F sør), AP-1V (1F vest), AP-UTE-N (U7 Outdoor under nord-portal), AP-UTE-S (U7 Outdoor under syd-veranda), AP-2N (2F forskutt nord via loftets kneveggskott + trekkerør AP-2S) og AP-L1 (Loft).",
+          "Overlappende UniFi Wi-Fi 7 kabling (Cat6A PoE+ fra U.12): Elektriker legger kun trekkerør/Cat6A til punktene (AP-K1, AP-K2, AP-1S, AP-1V, AP-UTE-N, AP-UTE-S, AP-2N + trekkerør AP-2S, AP-L1) og strøm til VBV-fordelerskap — byggherre (IT-konsulent) står selv for all UniFi-montering/konfig og all smart varmestyring (24V/trådløs sonestyring)!",
           "PRISES SOM SEPARATE OPSJONER: Opsjon A (Kjeller øst DP07) • Opsjon B (Loft DP08) • Opsjon C (Solskifer inverter/Lede DP09) • Opsjon D (Utebelysning & montering elbillader DP10)."
         ],
         drawings: [
@@ -1325,7 +1329,7 @@
       const egen1On = document.getElementById("chk-egen1").checked;
       const egen2On = document.getElementById("chk-egen2").checked;
       if (egen1On) {
-        sum -= 190000;
+        sum -= 245000;
         maintBase = Math.max(0, maintBase - 30000);
       }
       if (egen2On) {
