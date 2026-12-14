@@ -427,8 +427,8 @@
           Alle leverandører bes splitte faktura i <strong>A: Vedlikehold / tenkt vedlikehold 1946-bolig</strong> (drenering gammel mur, tak, pipe, kledning, erstatningsvinduer, gammelt rør/el, overflater) og <strong>B: Tilbygg & påkostning</strong>. Alt vedlikehold ferdigstilles før offisiell innflytting (kvalitetssikres av advokat).
         </div>
         <div class="strategy-box s-cyan">
-          <span class="s-head">🎯 Under 5,0 mill. allerede BRUTTO!</span>
-          Kjerne DP00–DP06 m/ gjenbruk bergvarme (<strong>5,48 mill.</strong>) − egeninnsats på påkostninger (<strong>-420 k</strong>) − direkte innkjøp (<strong>-140 k</strong>) = <strong>4,92 mill. brutto</strong>! Med <strong>22 % vedlikeholdsfradrag (~-487 k)</strong> og <strong>Enova (-77 k)</strong> blir netto <strong>~4,35 mill. kr</strong>!
+          <span class="s-head">🎯 Under 5,0 mill. med realistisk egeninnsats!</span>
+          Kjerne DP00–DP06 m/ gjenbruk bergvarme (<strong>5,48 mill.</strong>) − realistisk egeninnsats ~180 t (<strong>-190 k</strong>) − direkte innkjøp (<strong>-140 k</strong>) = <strong>5,15 mill. brutto</strong>. Med <strong>22 % vedlikeholdsfradrag (~-494 k)</strong> og <strong>Enova (-77 k)</strong> blir netto <strong>~4,57 mill. kr</strong> — uten å sprenge tidsplanen!
         </div>
       </div>
 
@@ -451,8 +451,8 @@
         </div>
         <div class="kpi-card">
           <span class="kpi-label">Byggetid uten leieboere</span>
-          <span class="kpi-value">~7–8 mnd</span>
-          <span class="kpi-sub">Fase B (1.+2. etg) • Salg juni → Inn 1. sep/okt</span>
+          <span class="kpi-value" id="kpiTime">~6–7 mnd</span>
+          <span class="kpi-sub" id="kpiTimeSub">Realistisk DIY (~180 t) • 0 u forsinkelse</span>
         </div>
       </div>
 
@@ -479,11 +479,18 @@
           </button>
         </div>
         <div class="scope-toggles">
-          <label class="scope-toggle saving checked" id="lbl-egen">
-            <input type="checkbox" checked onchange="recalcScope()" id="chk-egen" data-cost="-420000">
+          <label class="scope-toggle saving checked" id="lbl-egen1">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-egen1" data-cost="-190000">
             <span>
-              <span class="scope-toggle-title">💪 Egeninnsats (Riving, Mal, Parkett, IKEA)</span>
-              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-420 000 kr (spart i DP03A/05/06)</span>
+              <span class="scope-toggle-title">💪 Egeninnsats Nivå 1: Realistisk (~180 t)</span>
+              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-190 000 kr (0 uker forsinkelse • Anbefalt)</span>
+            </span>
+          </label>
+          <label class="scope-toggle" id="lbl-egen2">
+            <input type="checkbox" onchange="recalcScope()" id="chk-egen2" data-cost="-230000">
+            <span>
+              <span class="scope-toggle-title">🔥 Egeninnsats Nivå 2: Maksimal (+250 t ekstra)</span>
+              <span class="scope-toggle-meta" style="color:var(--p-amber); font-weight:700;">-230 000 kr ekstra (OBS: +6–12 u forsinkelse!)</span>
             </span>
           </label>
           <label class="scope-toggle saving checked" id="lbl-innkjop">
@@ -556,61 +563,89 @@
         <strong>Gullregel for egeninnsats:</strong> En håndverkerregning på <em>vedlikehold</em> gir 22 % skattefradrag (koster deg 78 kr per 100 kr), mens en <em>påkostning</em> gir 0 % fradrag (koster deg 100 kr). Derfor er din egen tid verdt <strong>28 % mer per time</strong> når du legger egeninnsatsen på <strong>påkostningene</strong> (nytt tilbygg, nytt kjøkken, gulv/maling i nye rom, riving til ny planløsning) — og lar håndverkeren fakturere vedlikeholdet på Faktura A!
       </p>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem;">
-        <!-- Table 1: Egeninnsats -->
-        <div class="cost-breakdown" style="padding:1.15rem;">
-          <div style="font-size:0.84rem; font-weight:800; color:var(--p-emerald); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.65rem;">
-            💪 Egeninnsats (fokusert på PÅKOSTNINGER) — 420 000 kr
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(295px, 1fr)); gap:1.15rem;">
+        <!-- Table 1: Nivå 1 Realistisk -->
+        <div class="cost-breakdown" style="padding:1.15rem; border-color:rgba(16,185,129,0.45);">
+          <div style="font-size:0.82rem; font-weight:800; color:var(--p-emerald); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.35rem;">
+            💪 Nivå 1: Realistisk (~180 t) — ANBEFALT
+          </div>
+          <div class="plan-muted" style="font-size:0.77rem; margin-bottom:0.7rem;">
+            1 ferieuke + ~6–7 t/uke i sluttfasen • <strong>0 uker forsinkelse</strong> på kritisk linje
           </div>
           <div class="cost-row">
-            <span><strong>Riving ny planløsning & bortkjøring</strong> <span class="plan-muted">(DP03A • ~90 t • Påkostning/ombygging)</span></span>
-            <strong style="white-space:nowrap; color:var(--p-emerald);">-90 000 kr</strong>
+            <span><strong>Grovriving + container-rydding</strong> <span class="plan-muted">(uke 1 før tømrer • ~55 t)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-emerald);">-55 000 kr</strong>
           </div>
           <div class="cost-row">
-            <span><strong>Isolering/dampsperre nye skillevegger & tilbygg</strong> <span class="plan-muted">(DP03A • ~70 t • Påkostning)</span></span>
-            <strong style="white-space:nowrap; color:var(--p-emerald);">-60 000 kr</strong>
+            <span><strong>Montering IKEA-kjøkken, øy & garderober</strong> <span class="plan-muted">(sluttfase • ~65 t)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-emerald);">-70 000 kr</strong>
           </div>
           <div class="cost-row">
-            <span><strong>Montering nytt IKEA-kjøkken, øy & garderober</strong> <span class="plan-muted">(DP05/06 • ~85 t • Påkostning)</span></span>
-            <strong style="white-space:nowrap; color:var(--p-emerald);">-95 000 kr</strong>
-          </div>
-          <div class="cost-row">
-            <span><strong>Parkett/gulv & listverk i nye rom/soner</strong> <span class="plan-muted">(DP05/06 • ~95 t • Påkostning)</span></span>
-            <strong style="white-space:nowrap; color:var(--p-emerald);">-95 000 kr</strong>
-          </div>
-          <div class="cost-row">
-            <span><strong>Sparkel/maling i nye tilbygg, vestfløy & teknisk</strong> <span class="plan-muted">(DP05/06 • ~90 t • Påkostning)</span></span>
-            <strong style="white-space:nowrap; color:var(--p-emerald);">-80 000 kr</strong>
+            <span><strong>Klikkparkett soverom & nye rom</strong> <span class="plan-muted">(tømrer tar listverk • ~60 t)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-emerald);">-65 000 kr</strong>
           </div>
           <div class="cost-row" style="padding-top:0.55rem; font-weight:800; color:var(--p-emerald);">
-            <span>Sum egeninnsats (~430 t / ~15 t/uke)</span>
-            <span>-420 000 kr</span>
+            <span>Sum Nivå 1 (~180 t • 0 u forsinkelse)</span>
+            <span>-190 000 kr</span>
           </div>
         </div>
 
-        <!-- Table 2: Eget innkjøp -->
-        <div class="cost-breakdown" style="padding:1.15rem;">
-          <div style="font-size:0.84rem; font-weight:800; color:var(--p-cyan); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.65rem;">
-            📦 Eget / Direkte innkjøp (unngår 15–25 % påslag) — 140 000 kr
+        <!-- Table 2: Nivå 2 Maksimal (tillegg) -->
+        <div class="cost-breakdown" style="padding:1.15rem; border-color:rgba(245,158,11,0.45);">
+          <div style="font-size:0.82rem; font-weight:800; color:var(--p-amber); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.35rem;">
+            🔥 Nivå 2: Maksimal (+250 t ekstra) — RISIKO
+          </div>
+          <div class="plan-muted" style="font-size:0.77rem; margin-bottom:0.7rem;">
+            Totalt ~430 t (~15–18 t/u over 6 mnd) • <strong>+6–12 uker forsinkelse</strong> ved full jobb
           </div>
           <div class="cost-row">
-            <span><strong>Vinduer, dører & 7× Velux direkte</strong> <span class="plan-muted">(DP03B • ~420 k ordre, tømrer kun mont.)</span></span>
+            <span><strong>Ekstra riving/bortkjøring underveis</strong> <span class="plan-muted">(DP03A • +35 t)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-amber);">-35 000 kr</strong>
+          </div>
+          <div class="cost-row">
+            <span><strong>Isolering/dampsperre skillevegger & tilbygg</strong> <span class="plan-muted">(flaskehals! • +70 t)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-amber);">-60 000 kr</strong>
+          </div>
+          <div class="cost-row">
+            <span><strong>Resterende parkett + alt listverk</strong> <span class="plan-muted">(tidkrevende • +55 t)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-amber);">-55 000 kr</strong>
+          </div>
+          <div class="cost-row">
+            <span><strong>Sparkel & maling i tilbygg, vestfløy & teknisk</strong> <span class="plan-muted">(+90 t)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-amber);">-80 000 kr</strong>
+          </div>
+          <div class="cost-row" style="padding-top:0.55rem; font-weight:800; color:var(--p-amber);">
+            <span>Tillegg Nivå 2 (Totalt -420 k / 430 t)</span>
+            <span>-230 000 kr</span>
+          </div>
+        </div>
+
+        <!-- Table 3: Eget innkjøp -->
+        <div class="cost-breakdown" style="padding:1.15rem; border-color:rgba(56,189,248,0.4);">
+          <div style="font-size:0.82rem; font-weight:800; color:var(--p-cyan); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.35rem;">
+            📦 Eget / Direkte innkjøp — 0 EKSTRA TID!
+          </div>
+          <div class="plan-muted" style="font-size:0.77rem; margin-bottom:0.7rem;">
+            Unngår 15–25 % håndverkerpåslag • <strong>Null forsinkelse</strong> (kun god bestilling)
+          </div>
+          <div class="cost-row">
+            <span><strong>Vinduer, dører & 7× Velux direkte</strong> <span class="plan-muted">(DP03B • tømrer kun mont.)</span></span>
             <strong style="white-space:nowrap; color:var(--p-cyan);">-70 000 kr</strong>
           </div>
           <div class="cost-row">
-            <span><strong>IKEA-kjøkken & hvitevarer på kampanje</strong> <span class="plan-muted">(DP05 • direkte innkjøp)</span></span>
+            <span><strong>IKEA-kjøkken & hvitevarer på kampanje</strong> <span class="plan-muted">(DP05)</span></span>
             <strong style="white-space:nowrap; color:var(--p-cyan);">-30 000 kr</strong>
           </div>
           <div class="cost-row">
-            <span><strong>Gjenbruk/pulverlakk pipebeslag + H2O-peis/bademøbler</strong> <span class="plan-muted">(DP03C/DP05)</span></span>
+            <span><strong>Pulverlakk pipebeslag + H2O-peis/bademøbler</strong> <span class="plan-muted">(DP03C/05)</span></span>
             <strong style="white-space:nowrap; color:var(--p-cyan);">-25 000 kr</strong>
           </div>
           <div class="cost-row">
-            <span><strong>UniFi Wi-Fi 7 utstyr direkte</strong> <span class="plan-muted">(DP04-EL • elektriker trekker kun Cat6A)</span></span>
+            <span><strong>UniFi Wi-Fi 7 utstyr direkte</strong> <span class="plan-muted">(DP04-EL • el trekker Cat6A)</span></span>
             <strong style="white-space:nowrap; color:var(--p-cyan);">-15 000 kr</strong>
           </div>
           <div class="cost-row">
-            <span><strong>Bonus (allerede i DP04-RØR):</strong> <span class="plan-muted">Gjenbruk eksist. bergvarme & akkumulatortank</span></span>
+            <span><strong>Bonus (i DP04-RØR):</strong> <span class="plan-muted">Gjenbruk bergvarme & akkumulatortank</span></span>
             <strong style="white-space:nowrap; color:var(--p-muted);">(-100 000 kr)</strong>
           </div>
           <div class="cost-row" style="padding-top:0.55rem; font-weight:800; color:var(--p-cyan);">
@@ -1282,18 +1317,40 @@
         }
       });
 
-      ["egen", "innkjop", "skatt", "enova", "dp07", "dp08", "dp09", "dp10", "buf"].forEach(id => {
+      ["egen1", "egen2", "innkjop", "skatt", "enova", "dp07", "dp08", "dp09", "dp10", "buf"].forEach(id => {
         const el = document.getElementById("chk-" + id);
         if (el) document.getElementById("lbl-" + id).classList.toggle("checked", el.checked);
       });
 
-      const egenOn = document.getElementById("chk-egen").checked;
-      if (egenOn) {
-        sum -= 420000;
-        // Egeninnsats fokuseres på PÅKOSTNINGER (kun ~60 k overlapp m/ vedlikeholdsriving)
-        maintBase = Math.max(0, maintBase - 60000);
+      const egen1On = document.getElementById("chk-egen1").checked;
+      const egen2On = document.getElementById("chk-egen2").checked;
+      if (egen1On) {
+        sum -= 190000;
+        maintBase = Math.max(0, maintBase - 30000);
+      }
+      if (egen2On) {
+        sum -= 230000;
+        maintBase = Math.max(0, maintBase - 30000);
       }
       if (document.getElementById("chk-innkjop").checked) sum -= 140000;
+
+      const timeEl = document.getElementById("kpiTime");
+      const timeSub = document.getElementById("kpiTimeSub");
+      if (timeEl && timeSub) {
+        if (egen2On) {
+          timeEl.textContent = "~8–10 mnd";
+          timeEl.className = "kpi-value amber";
+          timeSub.textContent = "OBS: Nivå 2 (~430 t) gir +6–12 u forsinkelse!";
+        } else if (egen1On) {
+          timeEl.textContent = "~6–7 mnd";
+          timeEl.className = "kpi-value";
+          timeSub.textContent = "Nivå 1 (~180 t) • 0 u forsinkelse → Inn 1. sep/okt";
+        } else {
+          timeEl.textContent = "~6–7 mnd";
+          timeEl.className = "kpi-value";
+          timeSub.textContent = "Nøkkelferdig (0 t DIY) • Inn 1. sep/okt";
+        }
+      }
 
       const bufOn = document.getElementById("chk-buf").checked;
       const buffer = bufOn ? Math.round(sum * 0.10) : 0;
