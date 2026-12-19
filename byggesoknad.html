@@ -289,7 +289,7 @@
       <div class="kpi-grid">
         <div class="kpi-card">
           <span class="kpi-label">Kontrollpunkter OK</span>
-          <span class="kpi-value emerald" id="kpiOk">0 / 16</span>
+          <span class="kpi-value emerald" id="kpiOk">0 / 17</span>
           <span class="kpi-sub">SAK10 / PBL / TEK17</span>
         </div>
         <div class="kpi-card">
@@ -477,7 +477,7 @@
       </p>
 
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="setFilter('all', this)">Alle punkter (16)</button>
+        <button class="filter-btn active" onclick="setFilter('all', this)">Alle punkter (17)</button>
         <button class="filter-btn" onclick="setFilter('issue', this)">⚠️ Kun feil / mangler</button>
         <button class="filter-btn" onclick="setFilter('wip', this)">⏳ Pågår / Uavklart</button>
         <button class="filter-btn" onclick="setFilter('ok', this)">✅ Godkjent</button>
@@ -603,24 +603,30 @@
         defaultStatus: "ok", defaultNote: ""
       },
 
-      // Gruppe 4: Nabovarsel, Ansvarsrett & Fremdrift
+      // Gruppe 4: Nabovarsel, Ansvarsrett, Enova & Skatt
       {
-        id: "N01", group: "4. Nabovarsel, Ansvarsretter & Enova",
+        id: "N01", group: "4. Nabovarsel, Ansvarsretter, Enova & Skatt",
         law: "PBL § 21-3", title: "Nabovarsel (14 dagers frist) & gjenpart",
         desc: "Sendes digitalt via eByggesøk/Altinn til alle berørte naboer senest medio mars 2027 slik at 14-dagersfristen er utløpt før innsending til Påske 2027.",
         defaultStatus: "issue", defaultNote: "Sendes ut ca. 2–3 uker før Påske 2027."
       },
       {
-        id: "N02", group: "4. Nabovarsel, Ansvarsretter & Enova",
+        id: "N02", group: "4. Nabovarsel, Ansvarsretter, Enova & Skatt",
         law: "SAK10 kap. 12", title: "Erklæringer om ansvarsrett & Gjennomføringsplan",
         desc: "Innhent signert ansvarsrett for SØK (ansvarlig søker), PRO/ARK (kvalitetssikring tegninger), PRO/RIB (bæring/NV-balkong), og avklar uavhengig kontroll (våtrom/lufttetthet).",
         defaultStatus: "wip", defaultNote: "Tilbudsrunde på SØK + RIB kjøres i januar/februar 2027."
       },
       {
-        id: "N03", group: "4. Nabovarsel, Ansvarsretter & Enova",
-        law: "Enova / Skatt", title: "Enova-forhåndsgodkjenning & Advokat-sjekk (Faktura A/B)",
-        desc: "HUSK: Enova-søknad (etterisolering, H2O-peis, balansert ventilasjon = ~77 k) MÅ godkjennes FØR bestilling/kontrakt! Advokat sjekker vedlikeholdsfradrag før første kontrakt.",
-        defaultStatus: "wip", defaultNote: "Gjennomføres parallelt med DP01 våren 2027."
+        id: "N03", group: "4. Nabovarsel, Ansvarsretter, Enova & Skatt",
+        law: "Enova", title: "Enova-forhåndsgodkjenning (MÅ godkjennes FØR bestilling/kontrakt!)",
+        desc: "Send inn Enova-søknad for påkostningstiltakene på 1946-bolig (etterisolering yttervegg ~21 k, tak ~21 k, H2O vannkappe-peis 20 k, balansert ventilasjon 15 k = ~77 k skattefritt) FØR du bestiller utstyr eller signerer kontrakt.",
+        defaultStatus: "wip", defaultNote: "Søkes våren 2027 før bestilling av materialer og håndverkere."
+      },
+      {
+        id: "N04", group: "4. Nabovarsel, Ansvarsretter, Enova & Skatt",
+        law: "Skatt / Advokat", title: "Advokat-sjekk av vedlikeholdsfradrag & Faktura A/B-splitt",
+        desc: "Kvalitetssikre 22 % vedlikeholdsfradrag og «tenkt vedlikehold» (utleid siden 01.10.2022, 5-årsgrensen 01.10.2027, skjæringsdato før offisiell tilbakeflytting, fotodokumentasjon og krav til splittet Faktura A/B) før første kontrakt signeres.",
+        defaultStatus: "wip", defaultNote: "Gjennomgås med advokat i januar/februar 2027 før anbud/kontrakter låses."
       }
     ];
 
