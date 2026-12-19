@@ -349,12 +349,12 @@
           <div class="facts-row"><span class="plan-muted">Utkraget NV glassbalkong</span><strong>3,00 × 1,59 m (0 søyler)</strong></div>
         </div>
         <div class="facts-box">
-          <div style="font-size:0.78rem; font-weight:800; color:var(--p-amber); text-transform:uppercase; margin-bottom:0.5rem;">Bruksendring & TEK17-krav</div>
+          <div style="font-size:0.78rem; font-weight:800; color:var(--p-amber); text-transform:uppercase; margin-bottom:0.5rem;">Utnytting, Avstand & TEK17</div>
           <div class="facts-row"><span class="plan-muted">Tomteareal (140/371)</span><strong>3 752 m² (grenser verifisert 2007)</strong></div>
           <div class="facts-row"><span class="plan-muted">Prosjektert %BYA</span><strong style="color:var(--p-emerald);">~213 m² = 5,7 % BYA (maks 25 % = 938 m²)</strong></div>
-          <div class="facts-row"><span class="plan-muted">Minste grenseavstand</span><strong style="color:var(--p-emerald);">~12,6 m vest • 24,8 m øst • 25,7 m nord • 34 m sør</strong></div>
-          <div class="facts-row"><span class="plan-muted">Bruksendring kjeller øst</span><strong>2,23 m høyde (TEK17 § 1-2 (8)) + 3× 120×80</strong></div>
-          <div class="facts-row"><span class="plan-muted">NN2000-koter (A-001)</span><strong style="color:var(--p-amber);">Hentes fra 1:500 Vestfoldkart PDF (uten skravur)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Minste grenseavstand</span><strong style="color:var(--p-emerald);">~12,6 m vest • 24,1 m øst • 25,3 m nord • 34,9 m sør</strong></div>
+          <div class="facts-row"><span class="plan-muted">Kjeller (eksist. + nord)</span><strong>Tilleggsdel / teknisk / boder (3× 120×80 lysvinduer øst)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Hovedombygging?</span><strong style="color:var(--p-emerald);">NEI — 1946-hovedkropp, murer, bæring & pipe beholdes</strong></div>
         </div>
       </div>
     </section>
@@ -400,11 +400,11 @@
 
         <div class="draw-card">
           <img class="draw-thumb" src="assets/images/drawings/plan_konsolidering_kjeller.png" alt="A-101 Plan Kjeller"
-               onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller.png', 'A-101: Plan Kjeller — Nytt tiltak (Bruksendring øst + nord-kjeller)')">
+               onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller.png', 'A-101: Plan Kjeller — Nytt nord-tilbygg kjeller & 3 nye 120×80 kjellervinduer øst')">
           <div class="draw-body">
             <span class="draw-code">A-101 • PLAN KJELLER</span>
-            <strong style="font-size:0.96rem;">Kjeller (Bruksendring + Nord-kjeller)</strong>
-            <span class="plan-muted" style="font-size:0.8rem;">Laser-oppmålte murer, faktisk Leca NØ (U.03 205 cm / U.04 138 cm), 3× 120×80 rømningsvinduer og ny nord-kjeller.</span>
+            <strong style="font-size:0.96rem;">Kjeller (Nord-kjeller + 3 lysvinduer øst)</strong>
+            <span class="plan-muted" style="font-size:0.8rem;">Laser-oppmålte 1946-murer (tilleggsdel/teknisk/boder), nytt nord-tilbygg kjeller og 3× 120×80 kjellervinduer øst.</span>
             <div class="draw-actions">
               <button class="btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller.png', 'A-101: Plan Kjeller — Nytt tiltak')">Forstørr</button>
             </div>
@@ -540,9 +540,9 @@
       },
       {
         id: "K04", group: "1. Plankrav, Utnytting & Avstand (PBL / KPA Tønsberg)",
-        law: "PBL § 19-2 / § 31-2 / § 31-4", title: "Dispensasjon høyder, Hovedombygging-grense & evt. PBL § 31-4 unntak",
-        desc: "Tre nøkkelavklaringer: (1) Høyder: Evt. disp. (PBL § 19-2) kun hvis KPA/terrengsnitt utløser krav. (2) Hovedombygging (PBL § 31-2): Søknaden utformes som tilbygg + fasadeendring + bruksendring (beholder 1946 hovedkropp, grunnmur, hovedbærevegger, bjelkelag og pipe) for å UNNGÅ hovedombygging! Hvis kommunen likevel klassifiserer som hovedombygging → søk teknisk unntak etter PBL § 31-4 (for 2,23 m kjellerhøyde m.m. pga. fjell under grunnmur). (3) Kjeller: Vurder om bruksendring kjeller øst (3× 120×80 lysgraver) tas med nå eller evt. utgår hvis dagslys/hovedombygging skaper friksjon.",
-        defaultStatus: "wip", defaultNote: "Saksbehandler avklarer: (1) høydegrense i plan, (2) at tiltaket IKKE utløser hovedombygging, og (3) ev. behov for PBL § 31-4 unntak på kjeller/dagslys."
+        law: "PBL § 19-2 / § 31-2 / § 31-4", title: "Dispensasjon høyder & avgrensning mot hovedombygging",
+        desc: "To nøkkelavklaringer: (1) Høyder: Evt. disp. (PBL § 19-2) kun hvis KPA/terrengsnitt utløser krav. (2) Ikke hovedombygging (PBL § 31-2): Søknaden gjelder avgrenset tilbygg (nord/vest), veranda/balkong og fasadeendring der eksisterende 1946-hovedkropp, grunnmur, kjellervegger, hovedbærevegger, bjelkelag og pipe beholdes — og kjeller forblir tilleggsdel/teknisk/boder. Ved behov for eventuelle tekniske tilpasninger i 1946-konstruksjonen brukes PBL § 31-4.",
+        defaultStatus: "wip", defaultNote: "Saksbehandler avklarer: (1) høydegrense i plan og (2) at tiltaket tydelig holdes under grensen for hovedombygging."
       },
 
       // Gruppe 2: Tegninger & Dokumentasjon
@@ -577,29 +577,29 @@
         defaultStatus: "ok", defaultNote: "Originale tegninger finnes og legges ved søknaden."
       },
 
-      // Gruppe 3: TEK17, Estetikk & Bruksendring
+      // Gruppe 3: TEK17, Estetikk & Fasadeendring
       {
-        id: "B01", group: "3. TEK17, Estetikk & Bruksendring",
-        law: "TEK17 § 1-2 (8)", title: "Bruksendring kjeller øst (U.03–U.07) — romhøyde 2,23 m",
-        desc: "For eksisterende bolig oppført før 1. juli 2011 godtas fri romhøyde ≥ 2,00 m ved bruksendring fra tilleggsdel til hoveddel innenfor egen bruksenhet. M6 har 2,23 m støpt dekke.",
+        id: "B01", group: "3. TEK17, Estetikk & Fasadeendring",
+        law: "TEK17 § 12-7", title: "Romhøyder 1. etg (2,45 m), 2. etg (2,40 m) & Loft (2,38 m hanebjelke)",
+        desc: "Dokumenterte romhøyder i Snitt A–A & B–B (A-301): 1F 2,45 m, 2F 2,40 m og Loft 2,38 m under hanebjelke (med Loftstrapp A og 7 Velux). Eksisterende kjeller forblir tilleggsdel/teknisk/boder.",
         defaultStatus: "ok", defaultNote: ""
       },
       {
-        id: "B02", group: "3. TEK17, Estetikk & Bruksendring",
-        law: "TEK17 § 11-13 / § 13-7", title: "Rømning & dagslys kjeller øst (3× 120×80 i 75 cm lysgraver)",
-        desc: "Alle 3 kjellervinduer øst er oppgradert til 120×80 cm innadslående sidehengslet/dreie-vipp (fri lysåpning ≥ 90×60 cm → B+H ≥ 150 cm, H ≥ 60 cm, B ≥ 50 cm). Sjekk dagslysfaktor / ≥ 10 % glassareal for U.05/U.06.",
+        id: "B02", group: "3. TEK17, Estetikk & Fasadeendring",
+        law: "PBL § 20-1 / TEK17", title: "Fasadeendring øst: 3 nye 120×80 kjellervinduer i 75 cm lysgraver",
+        desc: "3 like 120×80 cm vinduer i drenerte 75 cm betong-lysgraver langs eksisterende østgrunnmur for bedre dagslys, lufting og sikkerhet i kjeller/boder (1,80 m klart adskilt fra senket kjellernedgang i nord-tilbygget).",
         defaultStatus: "ok", defaultNote: ""
       },
       {
-        id: "B03", group: "3. TEK17, Estetikk & Bruksendring",
+        id: "B03", group: "3. TEK17, Estetikk & Fasadeendring",
         law: "PBL § 29-2", title: "Visuelle kvaliteter & estetisk redegjørelse",
         desc: "Helhetlig 1946-arkitektur: 32,7° parallelle saltak på hovedhus, vestfløy og nord-overbygg, symmetriske vindusakser, gjennomført 4-ruts '+' korspost og bevart svart 2-løps pipe.",
         defaultStatus: "ok", defaultNote: ""
       },
       {
-        id: "B04", group: "3. TEK17, Estetikk & Bruksendring",
+        id: "B04", group: "3. TEK17, Estetikk & Fasadeendring",
         law: "TEK17 § 12-15 / § 13-5", title: "Rekkverkshøyde (NV glassbalkong ≥ 1,0 m) & radonmembran",
-        desc: "Rammeløst laminert sikkerhetsglass på NV-balkong (≥ 1,00 m høyde, RIB-dimensjonert innfesting) og radonmembran + radonsug under nytt kjellergulv nord/eksist.",
+        desc: "Rammeløst laminert sikkerhetsglass på NV-balkong (≥ 1,0 m høyde, RIB-dimensjonert innfesting) og radonmembran + radonsug under nytt kjellergulv nord.",
         defaultStatus: "ok", defaultNote: ""
       },
 
@@ -632,15 +632,15 @@
 
     const DEFAULT_DRAFT = `FØLGEBREV OG REDEGJØRELSE — BYGGESØKNAD
 Eiendom: Myrteveien 6, 3152 Tolvsrød (Gnr 140 / Bnr 371, Tønsberg kommune)
-Tiltak: Tilbygg nord m/ kjeller, 2-etg vestfløy, utkraget balkong NV, syd-veranda, fasadeendring og bruksendring kjeller øst til hoveddel (IKKE hovedombygging — eksisterende 1946-hovedkonstruksjon beholdes).
+Tiltak: Tilbygg nord m/ kjellerboder, 2-etg vestfløy, utkraget balkong NV, syd-veranda og fasadeendring (IKKE hovedombygging — eksisterende 1946-hovedkonstruksjon beholdes).
 
 1. BESKRIVELSE AV TILTAKET
 Eksisterende enebolig fra 1946 (11,66 × 8,66 m) oppgraderes og tilpasses moderne familiebruk innenfor en stram og harmonisk arkitektonisk ramme:
-- Nord-overbygg m/ full kjeller (5,95 × 2,10 m) med 32,7° parallelt saltak (møne +5,11 m), 1,5-fløyet inngangsdør (M14×23) og senket utvendig kjelleradkomst øst (avgrenset til nord-tilbygget).
+- Nord-overbygg m/ kjellerboder (5,95 × 2,10 m) med 32,7° parallelt saltak (møne +5,11 m), 1,5-fløyet inngangsdør (M14×23) og senket utvendig kjelleradkomst øst (avgrenset til nord-tilbygget).
 - 2-etasjes vestfløy (4,77 × 3,00 m) med 32,7° tverrgavl (møne +7,63 m) og fritthengende, søylefri NV glassbalkong (3,00 × 1,59 m) i 2. etasje.
 - Sentrert overbygd syd-veranda (3,90 × 2,30 m, 2 søyler) — ingen oppvarmet utvidelse mot sør (0 m syd-tilbygg).
-- Bruksendring av østre del av kjeller (U.03–U.07) fra tilleggsdel til hoveddel innenfor eksisterende bruksenhet, inkl. 3 like 120 × 80 cm TEK17 rømningsvinduer i 75 cm drenerte lysgraver øst.
-- 7 stk Velux takvinduer og innredning av loft (~37,5 m² BRA, 2,38 m fri høyde under hanebjelke).
+- Fasadeendring øst med 3 nye like 120 × 80 cm kjellervinduer i 75 cm drenerte lysgraver (forbedret lys, lufting og sikkerhet i eksisterende kjeller/boder/teknisk).
+- 7 stk Velux takvinduer og oppgradering av loft (~37,5 m² BRA, 2,38 m fri høyde under hanebjelke).
 
 2. EKSISTERENDE TEGNINGER (FØR-SITUASJON)
 Kopi av opprinnelige, godkjente tegninger fra Tønsberg kommunes byggesaksarkiv vedlegges som gjeldende før-situasjon.
@@ -648,8 +648,8 @@ Kopi av opprinnelige, godkjente tegninger fra Tønsberg kommunes byggesaksarkiv 
 3. VISUELLE KVALITETER (PBL § 29-2)
 Tiltaket viderefører boligens klassiske 1946-uttrykk med hvit liggende trekledning, mørkt tak i lik 32,7° takvinkel på hovedkropp, vestfløy og nord-overbygg, konsekvente 4-ruts '+' korspost-vinduer og bevart svart 2-løps skorstein.
 
-4. BRUKSENDRING KJELLER & IKKE HOVEDOMBYGGING (PBL § 31-2 / TEK17 § 1-2 (8) & § 11-13)
-Eksisterende hovedkropp fra 1946 (grunnmur, kjellervegger, hovedbærevegger, bjelkelag, skorstein og takform) beholdes — tiltaket er avgrenset til tilbygg, fasadeendring og bruksendring, og utgjør derfor ikke en hovedombygging etter PBL § 31-2. Boligen er oppført før 1. juli 2011; eksisterende fri romhøyde i kjeller er 2,23 m, som oppfyller kravet på ≥ 2,00 m i TEK17 § 1-2 (8). Samtlige oppholdsrom mot øst får nye 120 × 80 cm innadslående rømningsvinduer (fri lysåpning ≥ 90 × 60 cm) i 75 cm drenerte lysgraver, balansert ventilasjon og radonsikring. (Subsidiært søkes unntak etter PBL § 31-4 for eksisterende kjellerhøyde 2,23 m da grunnmuren står direkte på fjell.)
+4. AVGRENSNING MOT HOVEDOMBYGGING (PBL § 31-2)
+Eksisterende hovedkropp fra 1946 (grunnmur, kjellervegger, hovedbærevegger, bjelkelag, skorstein og takform) beholdes. Tiltaket er avgrenset til moderate tilbygg (nord-overbygg og vestfløy), veranda/balkong og fasadeendring — eksisterende kjeller beholdes som tilleggsdel/teknisk/boder — og utgjør derfor ikke en hovedombygging etter PBL § 31-2. Eventuelle tekniske tilpasninger i ny del oppfyller TEK17 fullt ut.
 
 5. UTNYTTING (%BYA), HØYDER OG AVSTANDER
 Eiendommen (Gnr 140 / Bnr 371) har et samlet tomteareal på 3 752 m². Prosjektert bebygd areal utgjør 141,6 m² for bolig (hovedhus 101,0 m² + nord-overbygg 12,5 m² + vestfløy 14,3 m² + NV balkong 4,8 m² + syd-veranda 9,0 m²) + eksisterende garasje (~35 m²) + 2 biloppstillingsplasser på terreng (36 m²) = ca. 213 m², tilsvarende 5,7 % BYA (langt under 25 % BYA). Minste avstand til nabogrense/vei er ca. 12,6 m vest mot Trollheggveien, 24,8 m øst, 25,7 m nord mot Myrteveien og 34,0 m sør. 2 p-plasser og snumulighet på egen grunn er vist på situasjonsplan (1:500).`;
