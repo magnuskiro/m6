@@ -450,13 +450,17 @@
           </div>
         </div>
 
-        <div class="draw-card missing-card">
-          <div class="draw-body" style="justify-content:center; padding:1.4rem;">
-            <span class="draw-code" style="color:var(--p-rose);">⚠️ A-001 • MANGLER FØR INNSENDING</span>
-            <strong style="font-size:1.02rem;">Situasjonsplan (M = 1:500)</strong>
-            <span class="plan-muted" style="font-size:0.83rem; line-height:1.5;">
-              Må bestilles ferskt fra <strong>Tønsberg kommune</strong> (maks 1 år gammelt). Påføres nytt fotavtrykk (nord-tilbygg, vestfløy, syd-veranda), eksakte avstander til nabogrense (<strong>≥ 4,0 m</strong>), 2 p-plasser + snumulighet, VA-traseer og <strong>%BYA-tabell</strong> + <strong>NN2000-koter</strong>.
-            </span>
+        <div class="draw-card">
+          <img class="draw-thumb" src="assets/images/drawings/situasjonsplan_konsolidering_1_500.png" alt="A-001 Situasjonsplan 1:500"
+               onclick="openLightbox('assets/images/drawings/situasjonsplan_konsolidering_1_500.png', 'A-001: Situasjonsplan 1:500 — Vestfoldkart 19/12-2026 (5,7 % BYA • avstander 12,6–34,9 m)')">
+          <div class="draw-body">
+            <span class="draw-code">A-001 • SITUASJONSPLAN • 1:500</span>
+            <strong style="font-size:0.96rem;">Situasjonsplan (Vestfoldkart 19/12-2026)</strong>
+            <span class="plan-muted" style="font-size:0.8rem;">Nytt fotavtrykk tegnet rett på kommunalt kart: 5,7 % BYA, 2 p-plasser + snuplass, grensemål 12,6–34,9 m.</span>
+            <div class="draw-actions">
+              <button class="btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" onclick="openLightbox('assets/images/drawings/situasjonsplan_konsolidering_1_500.png', 'A-001: Situasjonsplan 1:500 — Nytt tiltak')">Forstørr</button>
+              <a class="btn-emerald" style="padding:0.35rem 0.75rem; font-size:0.76rem;" href="assets/images/drawings/byggesak_situasjonsplan_1_500.pdf" target="_blank">Last ned PDF</a>
+            </div>
           </div>
         </div>
       </div>
@@ -544,9 +548,9 @@
       // Gruppe 2: Tegninger & Dokumentasjon
       {
         id: "T01", group: "2. Tegningsgrunnlag (SAK10 § 5-4)",
-        law: "SAK10 § 5-4", title: "Situasjonsplan i 1:500 (Vestfoldkart «Forenklet sitkart 1:500» uten gul skravur)",
-        desc: "Gratis utskrift fra Tønsberg/Vestfoldkart (Verktøykasse → Utskrift kart → A4 Forenklet sitkart 1:500, slå AV gul plan-skravur!). Påføres nytt fotavtrykk, grenseavstander (12,6–34 m), 2 p-plasser/snumulighet og 5,7 % BYA.",
-        defaultStatus: "issue", defaultNote: "1:1000-utsnitt er hentet; eksporter nå ren 1:500 PDF uten gul skravering så tegner vi inn tiltaket."
+        law: "SAK10 § 5-4", title: "Situasjonsplan A-001 i 1:500 (Vestfoldkart 19/12-2026)",
+        desc: "Ferdig A-001 Situasjonsplan (1:500 PDF) over offisielt Vestfoldkart 19/12-2026 med nytt fotavtrykk, grenseavstander (12,6–34,9 m), 2 p-plasser + snuplass og komplett %BYA-tabell (5,7 % BYA).",
+        defaultStatus: "ok", defaultNote: "Ferdig generert i 1:500 (PDF + PNG) over ferskt Vestfoldkart 19/12-2026."
       },
       {
         id: "T02", group: "2. Tegningsgrunnlag (SAK10 § 5-4)",
