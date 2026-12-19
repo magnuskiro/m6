@@ -246,10 +246,12 @@ def draw_west_konsolidering(d: ElevDraw):
     # Slate terrace
     d.rect(0, -22, TOTAL_L + 230, 22, fill="#64748b", opacity=0.78, stroke="#334155", sw=1.4)
 
-    # Elevation markers (koter)
-    draw_kote(d, -190, Z_RIDGE_MAIN, "Møne +8,88", align_right=False)
-    draw_kote(d, -190, Z_EAVES, "Gesims +6,10", align_right=False)
-    draw_kote(d, -190, Z_FLOOR1, "1F ±0,00 (+0,40)", align_right=False)
+    # Elevation markers (exact NN2000 koter from survey, planert terreng = C+26,4!)
+    draw_kote(d, -195, Z_RIDGE_MAIN, "Møne C+35,3 (+8,9)", align_right=False)
+    draw_kote(d, -195, Z_EAVES, "Gesims C+32,5 (+6,1)", align_right=False)
+    draw_kote(d, -195, Z_FLOOR2, "2F C+29,6 (+3,2)", align_right=False)
+    draw_kote(d, -195, Z_FLOOR1, "1F C+26,8 (+0,4)", align_right=False)
+    draw_kote(d, -195, 0.0, "Planert C+26,4", align_right=False)
 
     d.dim_h(-NORTH_D, 0, 75, "2,10 m", color="#ea580c", bold=True)
     d.dim_h(0, BALC_N, 75, "1,86", color="#475569")
@@ -578,7 +580,7 @@ def main():
     # Formal SAK10 title block at bottom
     svg.append(f'<rect x="58" y="{H - 108}" width="{W - 116}" height="82" fill="#ffffff" stroke="#0f172a" stroke-width="2" rx="6"/>')
     svg.append(f'<text x="82" y="{H - 74}" font-size="16" font-weight="800" fill="#0f172a">{esc("TITTELFELT (SAK10 § 5-4): Myrteveien 6 • Gnr 140 / Bnr 371 • Tønsberg kommune • Tegningsnr: A-201 Fasader Nytt")}</text>')
-    svg.append(f'<text x="82" y="{H - 44}" font-size="14" font-weight="600" fill="#334155">{esc("Høyder rel. gj.sn. terreng (NN2000 påføres fra situasjonskart): 1F gulv +0,40 • Gesims +6,10 • Møne vestfløy +7,63 • Hovedmøne +8,88 (32,7°) • Møne nord +5,11 • 3× 120×80 kjellervinduer øst")}</text>')
+    svg.append(f'<text x="82" y="{H - 44}" font-size="14" font-weight="600" fill="#334155">{esc("NN2000-koter (Planert terreng C+26,4 m/ oppfylling rundt lysgraver): 1F C+26,8 • 2F C+29,6 • Gesims C+32,5 (6,1 m ≤ 8,0) • Vestfløy C+34,0 (7,6 m) • Hovedmøne C+35,3 (8,9 m ≤ 9,0) • Nord C+31,5")}</text>')
     svg.extend(scale_bar)
     svg.append("</svg>")
 

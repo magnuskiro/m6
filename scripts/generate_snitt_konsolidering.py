@@ -142,13 +142,15 @@ def draw_section_aa(d: ElevDraw):
     d.rect(135, -905, 95, 160, fill="#1e293b", stroke="#0f172a", sw=2.0)
     d.rect(126, -932, 113, 6, fill="#0f172a", stroke="#334155", sw=1.3)
 
-    # Elevation markers (koter)
-    draw_kote(d, -420, Z_RIDGE_MAIN, "Møne +8,88", right=False)
-    draw_kote(d, -420, Z_LOFT_CEIL, "Loft 2,38 m", right=False)
-    draw_kote(d, -420, Z_EAVES, "Gesims +6,10", right=False)
-    draw_kote(d, -420, Z_F2_FLOOR, "OK 2F +3,20", right=False)
-    draw_kote(d, -420, Z_F1_FLOOR, "OK 1F ±0,00 (+0,40)", right=False)
-    draw_kote(d, -420, Z_BSMT_FLOOR, "OK Kjeller -2,50", right=False)
+    # Exact NN2000 elevation markers (Planert terreng = C+26,4!)
+    draw_kote(d, -425, Z_RIDGE_MAIN, "Møne C+35,3 (8,9 m)", right=False)
+    draw_kote(d, -425, Z_LOFT_CEIL, "Hanebjelke C+34,7", right=False)
+    draw_kote(d, -425, Z_EAVES, "Gesims C+32,5 (6,1 m)", right=False)
+    draw_kote(d, -425, Z_LOFT_FLOOR, "Loft C+32,3", right=False)
+    draw_kote(d, -425, Z_F2_FLOOR, "2F C+29,6", right=False)
+    draw_kote(d, -425, Z_F1_FLOOR, "1F C+26,8", right=False)
+    draw_kote(d, -425, 0.0, "Planert C+26,4", right=False)
+    draw_kote(d, -425, Z_BSMT_FLOOR, "Kjeller C+24,4", right=False)
 
     d.dim_h(-300, 0, 270, "3,00 m vestfløy", color="#059669", bold=True)
     d.dim_h(0, 866, 270, "8,66 m hovedkropp (32,7° saltak)", color="#0f172a", bold=True)
@@ -266,7 +268,7 @@ def main():
 
     svg.append(f'<rect x="58" y="{H - 108}" width="{W - 116}" height="82" fill="#ffffff" stroke="#0f172a" stroke-width="2" rx="6"/>')
     svg.append(f'<text x="82" y="{H - 74}" font-size="16" font-weight="800" fill="#0f172a">{esc("TITTELFELT (SAK10 § 5-4): Myrteveien 6 • Gnr 140 / Bnr 371 • Tønsberg kommune • Tegningsnr: A-301 Snitt A-A & B-B Nytt")}</text>')
-    svg.append(f'<text x="82" y="{H - 44}" font-size="14" font-weight="600" fill="#334155">{esc("Romhøyder: 1. etg 2,45 m • 2. etg 2,40 m • Loft 2,38 m (hanebjelke) • Kjeller tilleggsdel 2,23 m • Eksisterende tegninger vedlegges fra kommunens arkiv")}</text>')
+    svg.append(f'<text x="82" y="{H - 44}" font-size="14" font-weight="600" fill="#334155">{esc("NN2000 (Planert C+26,4): Kjeller C+24,4 (2,23 m, tilleggsdel) • 1F C+26,8 (2,45 m) • 2F C+29,6 (2,40 m) • Loft C+32,3 (2,38 m) • Gesims C+32,5 (6,1 m ≤ 8,0) • Møne C+35,3 (8,9 m ≤ 9,0)")}</text>')
     svg.extend(scale_bar)
     svg.append("</svg>")
 
