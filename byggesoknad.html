@@ -558,6 +558,35 @@
             </button>
           </div>
         </div>
+      <div style="margin-top:1.35rem; padding-top:1.25rem; border-top:1px solid var(--p-border);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.75rem;">
+          <div>
+            <span style="font-size:0.76rem; font-weight:800; color:var(--p-emerald); text-transform:uppercase; letter-spacing:0.08em;">
+              GJENNOMFØRINGSPLAN & ANSVARSRETT-TRACKER (DIBK 5185 / 5181 • TILTAKSKLASSE 1)
+            </span>
+            <h3 style="margin:0.2rem 0 0 0; font-size:1.15rem;">Forberedelse av ansvarserklæringer (klar for Altinn-signering)</h3>
+          </div>
+          <button class="btn-secondary" onclick="copyAnsvar(this)" style="font-size:0.78rem; padding:0.42rem 0.85rem;">
+            <i data-lucide="copy" style="width:14px;"></i> Kopier ansvarsmatrise til SØK
+          </button>
+        </div>
+        <p class="plan-muted" style="font-size:0.82rem; margin-bottom:0.85rem;">
+          Selve erklæringen signeres med BankID i Altinn av hvert foretak, men fyll inn <strong>Foretak + Org.nr. + Altinn-epost</strong> her etter hvert som tilbudene velges i feb/mars 2027 — da sender byggmester ut alle Altinn-forespørslene på 10 minutter! <em>(NB: Elektriker trenger ikke ansvarsrett etter PBL — går under DSB/NEK 400.)</em>
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.82rem; min-width:720px;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--p-border); text-align:left; color:var(--p-dim); font-size:0.72rem; text-transform:uppercase;">
+                <th style="padding:0.5rem;">Funksjon</th>
+                <th style="padding:0.5rem;">Ansvarsområde (Tkl. 1)</th>
+                <th style="padding:0.5rem;">Valgt foretak & Org.nr.</th>
+                <th style="padding:0.5rem;">Altinn-kontakt / SG</th>
+                <th style="padding:0.5rem; text-align:center;">Signert?</th>
+              </tr>
+            </thead>
+            <tbody id="ansvarBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -716,7 +745,18 @@ Kopi av opprinnelige, godkjente tegninger fra kommunens arkiv vedlegges som gjel
 - VA & byggegrunn (PBL § 28-1): Tilknyttes eksisterende separert vann-/avløpsanlegg (2014); overvann håndteres lokalt på egen tomt. Eiendommen ligger høyt og sikkert (C+26,4), utenfor flom- og skredfare, delvis direkte på fjell.
 - Nabovarsling & ansvarsretter: Digitalt nabovarsel sendt berørte naboer med 14 dagers frist [ingen merknader mottatt / merknader kommentert]. Gjennomføringsplan, erklæringer om ansvarsrett og tegningspakke (A-001 til A-301 + arkivtegninger) vedlegges.`;
 
-    let state = { items: {}, draft: DEFAULT_DRAFT };
+    const ANSVAR_ROWS = [
+      { id: "A1", fn: "SØK", area: "Ansvarlig søker (ett-trinnssøknad, gjennomføringsplan)" },
+      { id: "A2", fn: "PRO", area: "Arkitektur, bygningsfysikk, klimaskall & våtrom (1:100)" },
+      { id: "A3", fn: "PRO", area: "Konstruksjonssikkerhet (RIB: ståldragere, NV-balkong, 32,7° tak)" },
+      { id: "A4", fn: "PRO + UTF", area: "Grunnarbeid, drenering, radonsikring & betong (DP02: nord-kjeller, vest, 3 lysgraver)" },
+      { id: "A5", fn: "UTF", area: "Tømrerarbeid, råbygg, tak, fasader & våtrom (DP03A, DP05–06)" },
+      { id: "A6", fn: "PRO + UTF", area: "Sanitær- og varmeinstallasjoner (DP04-RØR)" },
+      { id: "A7", fn: "PRO + UTF", area: "Balansert ventilasjon (DP04-VENT)" },
+      { id: "A8", fn: "KONTROLL", area: "Uavhengig kontroll våtrom & lufttetthet (SAK10 § 14-2 — separat foretak!)" }
+    ];
+
+    let state = { items: {}, ansvar: {}, draft: DEFAULT_DRAFT };
     let currentFilter = "all";
 
     function loadState() {
@@ -742,7 +782,51 @@ Kopi av opprinnelige, godkjente tegninger fra kommunens arkiv vedlegges som gjel
           state.items[it.id] = { status: it.defaultStatus, note: it.defaultNote };
         }
       });
+      if (!state.ansvar) state.ansvar = {};
+      ANSVAR_ROWS.forEach(r => {
+        if (!state.ansvar[r.id]) state.ansvar[r.id] = { firm: "", contact: "", signed: false };
+      });
       if (!state.draft) state.draft = DEFAULT_DRAFT;
+    }
+
+    function setAnsvar(id, field, val) {
+      if (!state.ansvar[id]) state.ansvar[id] = { firm: "", contact: "", signed: false };
+      state.ansvar[id][field] = val;
+      persist();
+    }
+
+    function renderAnsvar() {
+      const tb = document.getElementById("ansvarBody");
+      if (!tb) return;
+      tb.innerHTML = ANSVAR_ROWS.map(r => {
+        const cur = state.ansvar[r.id] || { firm: "", contact: "", signed: false };
+        const escAttr = s => (s || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+        return `
+          <tr style="border-bottom:1px dashed var(--p-border);">
+            <td style="padding:0.48rem; white-space:nowrap;"><span class="check-tag">${r.fn}</span></td>
+            <td style="padding:0.48rem; color:var(--p-text);">${r.area}</td>
+            <td style="padding:0.42rem;">
+              <input class="comment-input" style="min-height:32px; padding:0.32rem 0.55rem;" placeholder="Foretak + Org.nr."
+                     value="${escAttr(cur.firm)}" oninput="setAnsvar('${r.id}','firm',this.value)">
+            </td>
+            <td style="padding:0.42rem;">
+              <input class="comment-input" style="min-height:32px; padding:0.32rem 0.55rem;" placeholder="E-post / SG (Ja/Nei)"
+                     value="${escAttr(cur.contact)}" oninput="setAnsvar('${r.id}','contact',this.value)">
+            </td>
+            <td style="padding:0.48rem; text-align:center;">
+              <input type="checkbox" ${cur.signed ? "checked" : ""} onchange="setAnsvar('${r.id}','signed',this.checked)" style="width:17px; height:17px; accent-color:#10b981; cursor:pointer;">
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function copyAnsvar(btn) {
+      const lines = ANSVAR_ROWS.map(r => {
+        const c = state.ansvar[r.id] || {};
+        return `- [${r.fn} | Tkl. 1] ${r.area}\n  Foretak/Org.nr: ${c.firm || "(ikke valgt)"} | Altinn/SG: ${c.contact || "-"} | Signert: ${c.signed ? "JA" : "Nei"}`;
+      });
+      const text = `GJENNOMFØRINGSPLAN & ANSVARSRETTER — MYRTEVEIEN 6 (GNR 140 / BNR 371)\n\n${lines.join("\n")}`;
+      navigator.clipboard.writeText(text).then(() => flashBtn(btn, "Ansvarsmatrise kopiert!"));
     }
 
     function persist() {
@@ -955,10 +1039,11 @@ Dokumentasjon som må tas vare på for utbetaling:
       if (!confirm("Nullstille alle avkrysninger og kommentarer til standard?")) return;
       localStorage.removeItem(STORE_KEY);
       if (location.hash) history.replaceState(null, "", location.pathname);
-      state = { items: {}, draft: DEFAULT_DRAFT };
+      state = { items: {}, ansvar: {}, draft: DEFAULT_DRAFT };
       loadState();
       document.getElementById("draftText").value = state.draft;
       renderChecklist();
+      renderAnsvar();
       updateKPIs();
     }
 
@@ -979,6 +1064,7 @@ Dokumentasjon som må tas vare på for utbetaling:
     loadState();
     document.getElementById("draftText").value = state.draft;
     renderChecklist();
+    renderAnsvar();
     updateKPIs();
     if (window.lucide) lucide.createIcons();
   </script>
