@@ -152,7 +152,7 @@ def main():
         ("Ny 2-etg vestfløy ALT B (4,77×3,00 m):", "+14,3 m²"),
         ("Ny utkraget NV glassbalkong (3,00×1,59):", "+4,8 m²"),
         ("Ny overbygd syd-veranda (3,90×2,30 m):", "+9,0 m²"),
-        ("Eksisterende tre-garasje NV:", "~35,0 m²"),
+        ("Eksisterende tre-garasje NV (uendret):", "~28,0 m²"),
         ("2 biloppstillingsplasser på terreng:", "36,0 m²"),
     ]
     yy = by + 68
@@ -162,7 +162,7 @@ def main():
         yy += 29
     els.append(f'<line x1="{bx+20}" y1="{yy-10}" x2="{bx+bw-20}" y2="{yy-10}" stroke="#0f172a" stroke-width="1.8"/>')
     els.append(f'<text x="{bx+20}" y="{yy+18}" font-size="18" font-weight="800" fill="#059669">SUM BEBYGD AREAL (BYA):</text>')
-    els.append(f'<text x="{bx+bw-20}" y="{yy+18}" text-anchor="end" font-size="18" font-weight="800" fill="#059669">~213 m² = 5,7 % BYA</text>')
+    els.append(f'<text x="{bx+bw-20}" y="{yy+18}" text-anchor="end" font-size="18" font-weight="800" fill="#059669">~206 m² = 5,5 % BYA</text>')
     els.append(f'<text x="{bx+20}" y="{yy+44}" font-size="14" font-weight="700" fill="#475569">Tillatt i KPA (25 % BYA = 938 m²) → over 700 m² margin!</text>')
     # Legend swatches
     ly = yy + 66
@@ -205,7 +205,7 @@ def main():
     svg.append(f'<rect x="55" y="{H - 255}" width="{W - 110}" height="215" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" rx="6"/>')
     svg.append(f'<text x="82" y="{H - 210}" font-size="22" font-weight="800" fill="#0f172a">{esc("TITTELFELT (SAK10 § 5-4): A-001 SITUASJONSPLAN (NYTT TILTAK)")}</text>')
     svg.append(f'<text x="82" y="{H - 172}" font-size="17" font-weight="700" fill="#1e293b">{esc("Eiendom: Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • Tomteareal: 3 752 m²")}</text>')
-    svg.append(f'<text x="82" y="{H - 138}" font-size="16" font-weight="600" fill="#334155">{esc("Utnytting: ~213 m² = 5,7 % BYA (tillatt 25 % BYA = 938 m²) • 2 p-plasser + snumulighet på egen grunn")}</text>')
+    svg.append(f'<text x="82" y="{H - 138}" font-size="16" font-weight="600" fill="#334155">{esc("Utnytting: ~206 m² = 5,5 % BYA (tillatt 25 % BYA = 938 m²) • 2 p-plasser + snumulighet på egen grunn")}</text>')
     svg.append(f'<text x="82" y="{H - 106}" font-size="16" font-weight="600" fill="#334155">{esc("Minste avstander: 12,6 m vest (Trollheggveien) • 24,1 m øst • 25,3 m nord (Myrteveien) • 34,9 m sør")}</text>')
     svg.append(f'<text x="82" y="{H - 72}" font-size="15" font-weight="600" fill="#64748b">{esc("Dato kartgrunnlag: 19/12-2026 (Tønsberg kommune / Vestfoldkart) • Målestokk: 1:500 • Grenser verifisert 2007")}</text>')
     svg.extend(scale_bar)

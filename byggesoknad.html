@@ -337,7 +337,7 @@
           <div class="facts-row"><span class="plan-muted">Adresse</span><strong>Myrteveien 6, 3152 Tolvsrød</strong></div>
           <div class="facts-row"><span class="plan-muted">Gnr / Bnr</span><strong>140 / 371 (Tønsberg kommune)</strong></div>
           <div class="facts-row"><span class="plan-muted">Byggeår eksist. bolig</span><strong>1946 (før 1. juli 2011)</strong></div>
-          <div class="facts-row"><span class="plan-muted">Søknadsform</span><strong>Ett-trinn / Ramme m/ ansvarsrett (PBL § 20-3)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Søknadsform</span><strong>Ett-trinnssøknad m/ ansvarsrett (PBL § 20-3)</strong></div>
           <div class="facts-row"><span class="plan-muted">Før-situasjon</span><strong>Kopi av godkjente arkivtegninger vedlegges</strong></div>
         </div>
         <div class="facts-box">
@@ -351,7 +351,7 @@
         <div class="facts-box">
           <div style="font-size:0.78rem; font-weight:800; color:var(--p-amber); text-transform:uppercase; margin-bottom:0.5rem;">Utnytting, Avstand & TEK17</div>
           <div class="facts-row"><span class="plan-muted">Tomteareal (140/371)</span><strong>3 752 m² (grenser verifisert 2007)</strong></div>
-          <div class="facts-row"><span class="plan-muted">Prosjektert %BYA</span><strong style="color:var(--p-emerald);">~213 m² = 5,7 % BYA (maks 25 % = 938 m²)</strong></div>
+          <div class="facts-row"><span class="plan-muted">Prosjektert %BYA</span><strong style="color:var(--p-emerald);">~206 m² = 5,5 % BYA (maks 25 % = 938 m²)</strong></div>
           <div class="facts-row"><span class="plan-muted">Minste grenseavstand</span><strong style="color:var(--p-emerald);">~12,6 m vest • 24,1 m øst • 25,3 m nord • 34,9 m sør</strong></div>
           <div class="facts-row"><span class="plan-muted">Kjeller (eksist. + nord)</span><strong>Tilleggsdel / teknisk / boder (3× 120×80 lysvinduer øst)</strong></div>
           <div class="facts-row"><span class="plan-muted">Hovedombygging?</span><strong style="color:var(--p-emerald);">NEI — 1946-hovedkropp, murer, bæring & pipe beholdes</strong></div>
@@ -460,7 +460,7 @@
           <div class="draw-body">
             <span class="draw-code">A-001 • SITUASJONSPLAN • 1:500</span>
             <strong style="font-size:0.96rem;">Situasjonsplan (Vestfoldkart 19/12-2026)</strong>
-            <span class="plan-muted" style="font-size:0.8rem;">Nytt fotavtrykk tegnet rett på kommunalt kart: 5,7 % BYA, 2 p-plasser + snuplass, grensemål 12,6–34,9 m.</span>
+            <span class="plan-muted" style="font-size:0.8rem;">Nytt fotavtrykk tegnet rett på kommunalt kart: 5,5 % BYA, 2 p-plasser + snuplass, grensemål 12,6–34,9 m.</span>
             <div class="draw-actions">
               <button class="btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" onclick="openLightbox('assets/images/drawings/situasjonsplan_konsolidering_1_500.png', 'A-001: Situasjonsplan 1:500 — Nytt tiltak')">Forstørr</button>
               <a class="btn-emerald" style="padding:0.35rem 0.75rem; font-size:0.76rem;" href="assets/images/drawings/byggesak_situasjonsplan_1_500.pdf" target="_blank">Last ned PDF</a>
@@ -527,8 +527,8 @@
       {
         id: "K01", group: "1. Plankrav, Utnytting & Avstand (PBL / KPA Tønsberg)",
         law: "KPA Tønsberg / %BYA", title: "Grad av utnytting (%BYA) & parkeringsnorm (2 p-plasser + snuplass)",
-        desc: "Tomt 3 752 m² (maks 25 % BYA = 938 m²). Prosjektert BYA: Hovedhus 101,0 + nord 12,5 + vestfløy 14,3 + NV balkong 4,8 + syd-veranda 9,0 = 141,6 m² bolig + eksist. garasje ~35 m² + 2 p-plasser 36 m² = ~213 m² (5,7 % BYA!).",
-        defaultStatus: "ok", defaultNote: "100 % dekket med over 700 m² margin (5,7 % BYA mot 25 % grense)."
+        desc: "Tomt 3 752 m² (maks 25 % BYA = 938 m²). Prosjektert BYA: Hovedhus 101,0 + nord 12,5 + vestfløy 14,3 + NV balkong 4,8 + syd-veranda 9,0 = 141,6 m² bolig + uendret eksist. garasje ~28 m² + 2 p-plasser 36 m² = ~206 m² (5,5 % BYA!).",
+        defaultStatus: "ok", defaultNote: "100 % dekket med over 730 m² margin (5,5 % BYA mot 25 % grense)."
       },
       {
         id: "K02", group: "1. Plankrav, Utnytting & Avstand (PBL / KPA Tønsberg)",
@@ -634,29 +634,35 @@
       }
     ];
 
-    const DEFAULT_DRAFT = `FØLGEBREV OG REDEGJØRELSE — BYGGESØKNAD
-Eiendom: Myrteveien 6, 3152 Tolvsrød (Gnr 140 / Bnr 371, Tønsberg kommune)
-Tiltak: Tilbygg nord m/ kjellerboder, 2-etg vestfløy, utkraget balkong NV, syd-veranda og fasadeendring (IKKE hovedombygging — eksisterende 1946-hovedkonstruksjon beholdes).
+    const DEFAULT_DRAFT = `FØLGEBREV OG REDEGJØRELSE — ETT-TRINNSSØKNAD (PBL § 20-3)
+Til: Tønsberg kommune, Byggesak
+Eiendom: Myrteveien 6, 3152 Tolvsrød — Gnr. 140 / Bnr. 371 (3 752 m²)
+Planstatus: Uregulert boligområde — Nåværende boligbebyggelse (KPA 2023–2035, PlanID 3803 99010)
+Dispensasjoner: Ingen
 
-1. BESKRIVELSE AV TILTAKET
-Eksisterende enebolig fra 1946 (11,66 × 8,66 m) oppgraderes og tilpasses moderne familiebruk innenfor en stram og harmonisk arkitektonisk ramme:
-- Nord-overbygg m/ kjellerboder (5,95 × 2,10 m) med 32,7° parallelt saltak (møne +5,11 m), 1,5-fløyet inngangsdør (M14×23) og senket utvendig kjelleradkomst øst (avgrenset til nord-tilbygget).
-- 2-etasjes vestfløy (4,77 × 3,00 m) med 32,7° tverrgavl (møne +7,63 m) og fritthengende, søylefri NV glassbalkong (3,00 × 1,59 m) i 2. etasje.
-- Sentrert overbygd syd-veranda (3,90 × 2,30 m, 2 søyler) — ingen oppvarmet utvidelse mot sør (0 m syd-tilbygg).
-- Fasadeendring øst med 3 nye like 120 × 80 cm kjellervinduer i 75 cm drenerte lysgraver (forbedret lys, lufting og sikkerhet i eksisterende kjeller/boder/teknisk).
-- 7 stk Velux takvinduer og oppgradering av loft (~37,5 m² BRA, 2,38 m fri høyde under hanebjelke).
+1. OMSØKTE TILTAK
+Søknaden gjelder tilbygg, takendring og fasadeendring på eksisterende bolig fra 1946:
+- Tilbygg nord m/ kjellerboder (5,95 × 2,10 m, 12,5 m² BYA): 1-etasjes inngangsparti/bod med 32,7° saltak (møne C+31,5), kjellerboder under og senket utvendig kjelleradkomst mot øst.
+- Tilbygg vest (4,77 × 3,00 m, 14,3 m² BYA): 2-etasjes vestfløy på ny ringmur (+0,76 m vest for eksisterende utstikk) med 32,7° tverrgavl (møne C+34,0).
+- Balkong NV (3,00 × 1,59 m, 4,8 m² BYA): Søylefri utkraget balkong i 2. etasje med sikkerhetsglass (h ≥ 1,0 m).
+- Veranda sør (3,90 × 2,30 m, 9,0 m² BYA): Overbygd veranda på 2 søyler (ingen oppvarmet utvidelse mot sør).
+- Takendring & fasader: Ny takkonstruksjon i 32,7° saltak som øker innvendig takhøyde på loftet (2,38 m under hanebjelke), 7 takvinduer, samt 3 nye 120 × 80 cm kjellervinduer i 75 cm drenerte lysgraver langs østvegg.
 
-2. EKSISTERENDE TEGNINGER (FØR-SITUASJON)
-Kopi av opprinnelige, godkjente tegninger fra Tønsberg kommunes byggesaksarkiv vedlegges som gjeldende før-situasjon.
+2. EKSISTERENDE SITUASJON & AVGRENSNING MOT HOVEDOMBYGGING (PBL § 31-2)
+Kopi av opprinnelige, godkjente tegninger fra kommunens arkiv vedlegges som gjeldende før-situasjon. Eksisterende hovedkropp (11,66 × 8,66 m), betonggrunnmur, innvendige bærevegger, etasjeskillere og eksisterende skorstein beholdes, og kjelleren forblir tilleggsdel (teknisk/boder). Samlet tilbygg utgjør kun 40,6 m² BYA — tiltaket utgjør derfor ikke en hovedombygging. Nye bygningsdeler oppfyller TEK17.
 
-3. VISUELLE KVALITETER (PBL § 29-2)
-Tiltaket viderefører boligens klassiske 1946-uttrykk med hvit liggende trekledning, mørkt tak i lik 32,7° takvinkel på hovedkropp, vestfløy og nord-overbygg, konsekvente 4-ruts '+' korspost-vinduer og bevart svart 2-løps skorstein.
+3. UTNYTTING (%BYA), PARKERING OG UTEAREAL
+- Samlet BYA: Eksisterende hovedkropp (101,0 m²) + nye tilbygg/veranda/balkong (40,6 m²) + uendret eksisterende garasje (~28 m²) + 2 biloppstillingsplasser (36,0 m²) = ~206 m² = 5,5 % BYA (av 3 752 m² tomt — langt under 25 % BYA).
+- Atkomst & uteareal: Eksisterende avkjørsel mot Myrteveien beholdes uendret; 2 p-plasser og snumulighet på egen grunn er vist på A-001. Rikelig solrikt uteoppholdsareal (> 2 500 m²).
 
-4. AVGRENSNING MOT HOVEDOMBYGGING (PBL § 31-2)
-Eksisterende hovedkropp fra 1946 (grunnmur, kjellervegger, hovedbærevegger, bjelkelag, skorstein og takform) beholdes. Tiltaket er avgrenset til moderate tilbygg (nord-overbygg og vestfløy), veranda/balkong og fasadeendring — eksisterende kjeller beholdes som tilleggsdel/teknisk/boder — og utgjør derfor ikke en hovedombygging etter PBL § 31-2. Eventuelle tekniske tilpasninger i ny del oppfyller TEK17 fullt ut.
+4. HØYDER, TERRENGPLANERING OG AVSTANDER (PBL § 29-4 & TEK17 § 6-2)
+- Høyder (NN2000, vist på A-201 og A-301): Endret takvinkel (32,7°) motvirkes ved skånsom terrengplanering rundt huset og lysgravene til gjennomsnittlig planert terreng C+26,4. Dette gir gesimshøyde 6,1 m (C+32,5 ≤ 8,0 m) og mønehøyde 8,9 m (C+35,3 ≤ 9,0 m) — innenfor lovens krav uten dispensasjon.
+- Grenseavstander (vist på A-001): 12,6 m vest, 24,1 m øst, 25,3 m nord og 34,9 m sør (grenser verifisert 2007 — langt over minstekravet på 4,0 m).
 
-5. UTNYTTING (%BYA), HØYDER, TERRENGPLANERING OG AVSTANDER
-Eiendommen (Gnr 140 / Bnr 371) har et samlet tomteareal på 3 752 m². Prosjektert bebygd areal utgjør 141,6 m² for bolig (hovedhus 101,0 m² + nord-overbygg 12,5 m² + vestfløy 14,3 m² + NV balkong 4,8 m² + syd-veranda 9,0 m²) + eksisterende garasje (~35 m²) + 2 biloppstillingsplasser på terreng (36 m²) = ca. 213 m², tilsvarende 5,7 % BYA (langt under 25 % BYA). Terrenget planeres med positivt fall rundt lysgravene (TEK17 § 6-2) slik at beregnet gesims- og mønehøyde over gjennomsnittlig planert terreng holder seg innenfor gjeldende høydegrenser og utnytter loftspotensialet fullt ut. Minste avstand til nabogrense/vei er ca. 12,6 m vest mot Trollheggveien, 24,1 m øst, 25,3 m nord mot Myrteveien og 34,9 m sør. 2 p-plasser og snumulighet på egen grunn er vist på situasjonsplan (1:500).`;
+5. ESTETIKK, VA, GRUNNFORHOLD & NABOVARSEL
+- Estetikk (PBL § 29-2): Hvit liggende kledning, matt svart taktekking, ensartet 32,7° takvinkel på alle volumer, symmetriske sprossevinduer og bevart svart skorstein viderefører husets klassiske uttrykk.
+- VA & byggegrunn (PBL § 28-1): Tilknyttes eksisterende separert vann-/avløpsanlegg (2014); overvann håndteres lokalt på egen tomt. Eiendommen ligger høyt og sikkert (C+26,4), utenfor flom- og skredfare, delvis direkte på fjell.
+- Nabovarsling & ansvarsretter: Digitalt nabovarsel sendt berørte naboer med 14 dagers frist [ingen merknader mottatt / merknader kommentert]. Gjennomføringsplan, erklæringer om ansvarsrett og tegningspakke (A-001 til A-301 + arkivtegninger) vedlegges.`;
 
     let state = { items: {}, draft: DEFAULT_DRAFT };
     let currentFilter = "all";
