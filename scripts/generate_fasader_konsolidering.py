@@ -59,11 +59,11 @@ EAST_WINS = [
     (906, 1026, "Kjøkken", "Soverom 3"),
 ]
 
-# 3 identical 120×80 TEK17 basement escape windows on East facade (y_plan)
+# 3 identical 120×80 basement windows in drained lightwells on East facade (y_plan)
 EAST_BSMT_WINS = [
-    (140, 260, "U.04 Bad 120×80"),
-    (450, 570, "U.05 Stue 120×80"),
-    (906, 1026, "U.06/07 Sov 120×80"),
+    (140, 260, "U.04 Bod 120×80"),
+    (450, 570, "U.05 Bod 120×80"),
+    (906, 1026, "U.06/07 Bod 120×80"),
 ]
 
 
@@ -351,10 +351,10 @@ def draw_east_konsolidering(d: ElevDraw):
 
     d.rect(-250, -22, 250, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
     d.dim_h(-230, 0, 142, "2,30 m", color="#059669", bold=True)
-    d.dim_h(0, TOTAL_L, 142, "11,66 m (4 vindusakser + 3 like 120×80 TEK17 rømningsvinduer i 75 cm lysgraver)", bold=True)
+    d.dim_h(0, TOTAL_L, 142, "11,66 m (4 vindusakser + 3 like 120×80 kjellervinduer i 75 cm lysgraver)", bold=True)
     d.dim_h(TOTAL_L, TOTAL_L + NORTH_D, 142, "2,10 m nord", color="#ea580c", bold=True)
     d.text(583, -1055, "FASADE ØST — NYTT TILTAK (3× 120×80 KJELLERVINDUER + ADSKILT TRAPP • 1:100)", size=20.5, weight="800", fill="#0f172a")
-    d.text(583, -1024, "3 helt like 120×80 rømningsvinduer i drenerte lysgraver (1,80 m klar av kjellertrapp i nord-overbygg!)", size=11.5, weight="600", fill="#059669")
+    d.text(583, -1024, "3 helt like 120×80 kjellervinduer i drenerte lysgraver (1,80 m klar av kjellertrapp i nord-overbygg!)", size=11.5, weight="600", fill="#059669")
 
 
 def draw_south_konsolidering(d: ElevDraw):

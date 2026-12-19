@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2240" width="2000" height="2240" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+<rect width="2000" height="2240" fill="#faf9f6"/>
+<rect x="0" y="0" width="2000" height="132" fill="#0f172a"/>
+<rect x="0" y="126" width="2000" height="6" fill="#059669"/>
+<text x="58" y="56" font-size="34" font-weight="800" fill="#ffffff">BYGGESAKSTEGNING: PLAN KJELLER (A-101) — NYTT TILTAK</text>
+<text x="58" y="98" font-size="18.5" font-weight="500" fill="#cbd5e1">Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • M = 1:100 (A3) • Kjeller forblir tilleggsdel / teknisk / boder</text>
+<g transform="translate(1895, 66)"><circle cx="0" cy="0" r="34" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><polygon points="0,-20 9,12 0,5 -9,12" fill="#ffffff"/><text x="0" y="25" font-size="12" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>
+<text x="1000.0" y="182" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">PLAN KJELLER (U. ETG) — Nytt nord-tilbygg kjeller (5,95×2,10 m), ringmur vest (+76 cm) &amp; 3 nye 120×80 lysvinduer øst</text>
+<rect x="791.0" y="350.0" width="595.0" height="218.0" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.6"/>
+<rect x="821.0" y="380.0" width="535.0" height="188.0" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<line x1="1080.0" y1="464.0" x2="1356.0" y2="464.0" stroke="#475569" stroke-width="2.0"/>
+<text x="1218.0" y="418.0" font-size="8.0" font-weight="700" fill="#334155" text-anchor="middle">Ny kjellerbod nord (~2,3 m²)</text>
+<rect x="1084.0" y="466.0" width="206.0" height="90.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+<line x1="1104.6" y1="466.0" x2="1104.6" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1125.2" y1="466.0" x2="1125.2" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1145.8" y1="466.0" x2="1145.8" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1166.4" y1="466.0" x2="1166.4" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1187.0" y1="466.0" x2="1187.0" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1207.6" y1="466.0" x2="1207.6" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1228.2" y1="466.0" x2="1228.2" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1248.8" y1="466.0" x2="1248.8" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1269.4" y1="466.0" x2="1269.4" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 1272.0 511.0 L 1106.0 511.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
+<path d="M 1118.0 501.0 L 1106.0 511.0 L 1118.0 521.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="1323.0" y="510.0" font-size="7.8" font-weight="700" fill="#475569" text-anchor="middle">Øvre</text>
+<text x="1188.0" y="544.0" font-size="8.0" font-weight="800" fill="#0f172a" text-anchor="middle">8 trinn ned (Ø→V)</text>
+<text x="950.0" y="455.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.01 Kjellernedgang</text>
+<text x="950.0" y="480.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~4,9 m²</text>
+<text x="950.0" y="502.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(nytt nord-tilbygg • tilleggsdel)</text>
+<rect x="1386.0" y="390.0" width="130.0" height="130.0" fill="#cbd5e1" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="6,4" opacity="0.82"/>
+<rect x="1386.0" y="315.0" width="130.0" height="75.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,4" opacity="0.8"/>
+<text x="1451.0" y="452.0" font-size="7.6" font-weight="700" fill="#0f172a" text-anchor="middle">Repos -0,54 m</text>
+<text x="1451.0" y="467.0" font-size="7.2" font-weight="700" fill="#0369a1" text-anchor="middle">3 trinn NED + sluk</text>
+<line x1="791.0" y1="308.0" x2="1386.0" y2="308.0" stroke="#b91c1c" stroke-width="2"/>
+<line x1="791.0" y1="294.0" x2="791.0" y2="322.0" stroke="#b91c1c" stroke-width="2"/>
+<line x1="1386.0" y1="294.0" x2="1386.0" y2="322.0" stroke="#b91c1c" stroke-width="2"/>
+<text x="1088.5" y="296.0" font-size="20" font-weight="700" fill="#b91c1c" text-anchor="middle">5,95 m nytt nord-tilbygg kjeller (tilleggsdel / bod)</text>
+<rect x="220.0" y="905.0" width="76.0" height="477.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="8,4"/>
+<text x="258.0" y="1143.5" font-size="7.8" font-weight="800" fill="#b91c1c" text-anchor="middle" transform="rotate(-90 258.0 1143.5)">Ny ringmur vest (+76 cm)</text>
+<rect x="520.0" y="560.0" width="866.0" height="1166.0" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6,4"/>
+<rect x="528.0" y="568.0" width="850.0" height="1150.0" fill="#475569" stroke="#0f172a" stroke-width="2.6"/>
+<rect x="296.0" y="985.0" width="270.0" height="400.3" fill="#475569" stroke="#0f172a" stroke-width="2.6"/>
+<rect x="566.0" y="607.2" width="773.9" height="1071.6" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<rect x="334.0" y="1023.0" width="304.2" height="324.3" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<rect x="664.2" y="992.7" width="275.4" height="293.5" fill="#f1f5f9" stroke="none" stroke-width="1"/>
+<rect x="962.5" y="607.2" width="17.9" height="411.4" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="1187.0" y="607.2" width="15.0" height="411.4" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="1194.5" y="785.0" font-size="6.6" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1194.5 785.0)">15 cm Leca-skillevegg</text>
+<rect x="939.6" y="980.5" width="26.5" height="305.7" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="638.2" y="1105.8" width="26.0" height="279.5" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="566.0" y="1347.3" width="98.1" height="38.0" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="526.0" y="1023.0" width="42.0" height="324.3" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<rect x="940.4" y="1317.1" width="13.1" height="361.7" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
+<rect x="566.0" y="980.5" width="396.5" height="12.2" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
+<rect x="1180.0" y="1018.6" width="160.0" height="30.9" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="980.5" y1="1033.6" x2="1180.0" y2="1033.6" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="8,5"/>
+<text x="1080.0" y="1037.6" font-size="7.2" font-weight="700" fill="#0369a1" text-anchor="middle">Ståldrager (RIB)</text>
+<rect x="664.2" y="1286.2" width="301.9" height="30.9" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="966.1" y="1291.3" width="373.9" height="30.9" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="584.0,993.0 664.2,993.0 664.2,1105.8 638.2,1105.8 584.0,1023.0" fill="#f1f5f9" stroke="none" stroke-width="2" stroke-linejoin="miter"/>
+<line x1="584.0" y1="1023.0" x2="638.2" y2="1105.8" stroke="#334155" stroke-width="2.4"/>
+<rect x="875.0" y="567.0" width="96.0" height="42.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="875.0" y1="588.0" x2="875.0" y2="684.0" stroke="#334155" stroke-width="3.5"/>
+<path d="M 875.0 684.0 A 96 96 0 0 0 971.0 588.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="961.5" y="905.0" width="20.0" height="86.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="971.5" y1="905.0" x2="1057.5" y2="905.0" stroke="#334155" stroke-width="3.5"/>
+<path d="M 1057.5 905.0 A 86 86 0 0 1 971.5 991.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="1185.5" y="905.0" width="17.0" height="82.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="1194.0" y1="905.0" x2="1276.0" y2="905.0" stroke="#334155" stroke-width="3.5"/>
+<path d="M 1276.0 905.0 A 82 82 0 0 1 1194.0 987.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="976.1" y="1289.8" width="86.0" height="33.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="976.1" y1="1306.3" x2="976.1" y2="1392.3" stroke="#334155" stroke-width="3.5"/>
+<path d="M 976.1 1392.3 A 86 86 0 0 0 1062.1 1306.3" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="792.0" y="979.5" width="90.0" height="14.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="792.0" y1="986.5" x2="792.0" y2="896.5" stroke="#334155" stroke-width="3.5"/>
+<path d="M 792.0 896.5 A 90 90 0 0 1 882.0 986.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="788.0" y="1284.7" width="88.0" height="33.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="788.0" y1="1301.2" x2="788.0" y2="1389.2" stroke="#334155" stroke-width="3.5"/>
+<path d="M 788.0 1389.2 A 88 88 0 0 0 876.0 1301.2" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="568.0" y="608.0" width="204.0" height="210.0" fill="#dbeafe" stroke="#1e40af" stroke-width="2.0"/>
+<line x1="646.0" y1="608.0" x2="646.0" y2="708.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="646.0" y1="718.0" x2="646.0" y2="818.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="669.0" y1="608.0" x2="669.0" y2="708.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="669.0" y1="718.0" x2="669.0" y2="818.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="692.0" y1="608.0" x2="692.0" y2="708.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="692.0" y1="718.0" x2="692.0" y2="818.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="715.0" y1="608.0" x2="715.0" y2="708.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="715.0" y1="718.0" x2="715.0" y2="818.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="738.0" y1="608.0" x2="738.0" y2="708.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="738.0" y1="718.0" x2="738.0" y2="818.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="761.0" y1="608.0" x2="761.0" y2="708.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="761.0" y1="718.0" x2="761.0" y2="818.0" stroke="#475569" stroke-width="1.2"/>
+<rect x="646.0" y="708.0" width="126.0" height="10.0" fill="#475569" stroke="none" stroke-width="1"/>
+<line x1="646.0" y1="713.0" x2="606.0" y2="608.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="646.0" y1="713.0" x2="568.0" y2="648.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="646.0" y1="713.0" x2="568.0" y2="713.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="646.0" y1="713.0" x2="568.0" y2="778.0" stroke="#475569" stroke-width="1.2"/>
+<line x1="646.0" y1="713.0" x2="606.0" y2="818.0" stroke="#475569" stroke-width="1.2"/>
+<text x="670.0" y="806.0" font-size="7.4" font-weight="800" fill="#1d4ed8" text-anchor="middle">Ny kjellertrapp (OPP 1F)</text>
+<rect x="568.0" y="818.0" width="204.0" height="68.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.4" rx="2"/>
+<text x="670.0" y="856.0" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">U.12 Tørr-teknisk (El/Vent)</text>
+<rect x="655.0" y="1262.0" width="95.0" height="55.0" fill="#b45309" stroke="#78350f" stroke-width="2.2"/>
+<rect x="669.0" y="1276.0" width="26.0" height="27.0" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/>
+<rect x="709.0" y="1276.0" width="26.0" height="27.0" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/>
+<text x="702.5" y="1253.0" font-size="7.6" font-weight="800" fill="#9a3412" text-anchor="middle">Eksist. pipe 95×55</text>
+<circle cx="846.0" cy="1100.0" r="14.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="846.0" y="1126.0" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SLUK</text>
+<circle cx="845.0" cy="1455.0" r="16.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="845.0" y="1484.0" font-size="7.4" font-weight="800" fill="#0369a1" text-anchor="middle">SLUK</text>
+<rect x="296.0" y="1120.0" width="38.0" height="98.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="310.0" y1="1120.0" x2="310.0" y2="1218.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="320.0" y1="1120.0" x2="320.0" y2="1218.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1340.0" y="700.0" width="38.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1354.0" y1="700.0" x2="1354.0" y2="820.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1364.0" y1="700.0" x2="1364.0" y2="820.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1378.0" y="690.0" width="75.0" height="140.0" fill="#dbeafe" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="5,3" opacity="0.72"/>
+<text x="1416.0" y="763.0" font-size="6.8" font-weight="800" fill="#b91c1c" text-anchor="middle" transform="rotate(-90 1416.0 763.0)">Lysgrav</text>
+<text x="1332.0" y="763.0" font-size="6.6" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 1332.0 763.0)">Nytt 120×80</text>
+<rect x="1340.0" y="1105.0" width="38.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1354.0" y1="1105.0" x2="1354.0" y2="1225.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1364.0" y1="1105.0" x2="1364.0" y2="1225.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1378.0" y="1095.0" width="75.0" height="140.0" fill="#dbeafe" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="5,3" opacity="0.72"/>
+<text x="1416.0" y="1168.0" font-size="6.8" font-weight="800" fill="#b91c1c" text-anchor="middle" transform="rotate(-90 1416.0 1168.0)">Lysgrav</text>
+<text x="1332.0" y="1168.0" font-size="6.6" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 1332.0 1168.0)">Nytt 120×80</text>
+<rect x="1340.0" y="1466.0" width="38.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="1354.0" y1="1466.0" x2="1354.0" y2="1586.0" stroke="#0284c7" stroke-width="3.5"/>
+<line x1="1364.0" y1="1466.0" x2="1364.0" y2="1586.0" stroke="#0284c7" stroke-width="3.5"/>
+<rect x="1378.0" y="1456.0" width="75.0" height="140.0" fill="#dbeafe" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="5,3" opacity="0.72"/>
+<text x="1416.0" y="1529.0" font-size="6.8" font-weight="800" fill="#b91c1c" text-anchor="middle" transform="rotate(-90 1416.0 1529.0)">Lysgrav</text>
+<text x="1332.0" y="1529.0" font-size="6.6" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 1332.0 1529.0)">Nytt 120×80</text>
+<text x="870.0" y="780.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.02 Gang / Trapp</text>
+<text x="870.0" y="805.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~14,4 m²</text>
+<text x="870.0" y="827.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(Tilleggsdel)</text>
+<text x="1075.0" y="775.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.03 Bod NØ</text>
+<text x="1075.0" y="800.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~8,4 m²</text>
+<text x="1075.0" y="822.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(Tilleggsdel)</text>
+<text x="1271.0" y="855.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.04 Bod</text>
+<text x="1271.0" y="880.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~5,7 m²</text>
+<text x="1271.0" y="902.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(Tilleggsdel)</text>
+<text x="802.0" y="1158.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.11 Teknisk rom</text>
+<text x="802.0" y="1183.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~8,1 m²</text>
+<text x="802.0" y="1205.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(Bergvarme • VVB • Akk.)</text>
+<text x="1140.0" y="1155.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.05 Bod Øst-Midt</text>
+<text x="1140.0" y="1180.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~9,0 m²</text>
+<text x="1140.0" y="1202.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(Tilleggsdel)</text>
+<text x="480.0" y="1175.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.10 Matbod</text>
+<text x="480.0" y="1200.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~9,5 m²</text>
+<text x="480.0" y="1222.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(Tilleggsdel)</text>
+<text x="750.0" y="1515.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.08 Verksted / Bod</text>
+<text x="750.0" y="1540.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~12,8 m²</text>
+<text x="750.0" y="1562.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(Tilleggsdel)</text>
+<text x="1115.0" y="1485.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.06/U.07 Bod SØ</text>
+<text x="1115.0" y="1510.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~13,8 m²</text>
+<text x="1115.0" y="1532.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(Tilleggsdel)</text>
+<line x1="528.0" y1="262.0" x2="1378.0" y2="262.0" stroke="#334155" stroke-width="2"/>
+<line x1="528.0" y1="248.0" x2="528.0" y2="276.0" stroke="#334155" stroke-width="2"/>
+<line x1="1378.0" y1="248.0" x2="1378.0" y2="276.0" stroke="#334155" stroke-width="2"/>
+<text x="953.0" y="250.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">8,50 m eksist. hovedgrunnmur (innv. 7,739 m • 0 m syd-tilbygg)</text>
+<line x1="296.0" y1="262.0" x2="528.0" y2="262.0" stroke="#475569" stroke-width="2"/>
+<line x1="296.0" y1="248.0" x2="296.0" y2="276.0" stroke="#475569" stroke-width="2"/>
+<line x1="528.0" y1="248.0" x2="528.0" y2="276.0" stroke="#475569" stroke-width="2"/>
+<text x="412.0" y="250.0" font-size="20" font-weight="700" fill="#475569" text-anchor="middle">2,32 m vest</text>
+<line x1="220.0" y1="296.0" x2="296.0" y2="296.0" stroke="#b91c1c" stroke-width="2"/>
+<line x1="220.0" y1="282.0" x2="220.0" y2="310.0" stroke="#b91c1c" stroke-width="2"/>
+<line x1="296.0" y1="282.0" x2="296.0" y2="310.0" stroke="#b91c1c" stroke-width="2"/>
+<text x="258.0" y="284.0" font-size="20" font-weight="700" fill="#b91c1c" text-anchor="middle">+0,76</text>
+<line x1="185.0" y1="607.2" x2="185.0" y2="980.5" stroke="#475569" stroke-width="2"/>
+<line x1="171.0" y1="607.2" x2="199.0" y2="607.2" stroke="#475569" stroke-width="2"/>
+<line x1="171.0" y1="980.5" x2="199.0" y2="980.5" stroke="#475569" stroke-width="2"/>
+<text x="161.0" y="793.9" font-size="20" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 161.0 793.9)">3,733 m</text>
+<line x1="185.0" y1="992.7" x2="185.0" y2="1286.2" stroke="#475569" stroke-width="2"/>
+<line x1="171.0" y1="992.7" x2="199.0" y2="992.7" stroke="#475569" stroke-width="2"/>
+<line x1="171.0" y1="1286.2" x2="199.0" y2="1286.2" stroke="#475569" stroke-width="2"/>
+<text x="161.0" y="1139.5" font-size="20" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 161.0 1139.5)">2,935 m</text>
+<line x1="185.0" y1="1317.1" x2="185.0" y2="1678.8" stroke="#475569" stroke-width="2"/>
+<line x1="171.0" y1="1317.1" x2="199.0" y2="1317.1" stroke="#475569" stroke-width="2"/>
+<line x1="171.0" y1="1678.8" x2="199.0" y2="1678.8" stroke="#475569" stroke-width="2"/>
+<text x="161.0" y="1498.0" font-size="20" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 161.0 1498.0)">3,617 m</text>
+<line x1="125.0" y1="607.2" x2="125.0" y2="1678.8" stroke="#334155" stroke-width="2"/>
+<line x1="111.0" y1="607.2" x2="139.0" y2="607.2" stroke="#334155" stroke-width="2"/>
+<line x1="111.0" y1="1678.8" x2="139.0" y2="1678.8" stroke="#334155" stroke-width="2"/>
+<text x="101.0" y="1143.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 101.0 1143.0)">10,716 m innvendig (11,50 m eksist. grunnmur)</text>
+<line x1="1562.0" y1="350.0" x2="1562.0" y2="560.0" stroke="#b91c1c" stroke-width="2"/>
+<line x1="1548.0" y1="350.0" x2="1576.0" y2="350.0" stroke="#b91c1c" stroke-width="2"/>
+<line x1="1548.0" y1="560.0" x2="1576.0" y2="560.0" stroke="#b91c1c" stroke-width="2"/>
+<text x="1586.0" y="455.0" font-size="20" font-weight="700" fill="#b91c1c" text-anchor="middle" transform="rotate(-90 1586.0 455.0)">2,10 m nord</text>
+<line x1="1562.0" y1="607.2" x2="1562.0" y2="1018.6" stroke="#475569" stroke-width="2"/>
+<line x1="1548.0" y1="607.2" x2="1576.0" y2="607.2" stroke="#475569" stroke-width="2"/>
+<line x1="1548.0" y1="1018.6" x2="1576.0" y2="1018.6" stroke="#475569" stroke-width="2"/>
+<text x="1586.0" y="812.9" font-size="20" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 1586.0 812.9)">4,114 m</text>
+<line x1="1562.0" y1="1049.5" x2="1562.0" y2="1291.3" stroke="#475569" stroke-width="2"/>
+<line x1="1548.0" y1="1049.5" x2="1576.0" y2="1049.5" stroke="#475569" stroke-width="2"/>
+<line x1="1548.0" y1="1291.3" x2="1576.0" y2="1291.3" stroke="#475569" stroke-width="2"/>
+<text x="1586.0" y="1170.4" font-size="20" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 1586.0 1170.4)">2,418 m</text>
+<line x1="1562.0" y1="1322.2" x2="1562.0" y2="1678.8" stroke="#475569" stroke-width="2"/>
+<line x1="1548.0" y1="1322.2" x2="1576.0" y2="1322.2" stroke="#475569" stroke-width="2"/>
+<line x1="1548.0" y1="1678.8" x2="1576.0" y2="1678.8" stroke="#475569" stroke-width="2"/>
+<text x="1586.0" y="1500.5" font-size="20" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 1586.0 1500.5)">3,566 m</text>
+<line x1="1630.0" y1="607.2" x2="1630.0" y2="1678.8" stroke="#334155" stroke-width="2"/>
+<line x1="1616.0" y1="607.2" x2="1644.0" y2="607.2" stroke="#334155" stroke-width="2"/>
+<line x1="1616.0" y1="1678.8" x2="1644.0" y2="1678.8" stroke="#334155" stroke-width="2"/>
+<text x="1654.0" y="1143.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1654.0 1143.0)">11,50 m hovedgrunnmur + 2,10 m nord-kjeller</text>
+<rect x="58" y="2100" width="1884" height="110" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" rx="6"/>
+<text x="84" y="2138" font-size="18" font-weight="800" fill="#0f172a">TITTELFELT (SAK10 § 5-4): A-101 PLAN KJELLER (NYTT TILTAK — TILLEGGSDEL)</text>
+<text x="84" y="2168" font-size="15" font-weight="600" fill="#334155">Eiendom: Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • Rød markering = nytt tiltak (nord-kjeller, ringmur vest, 3 lysgraver)</text>
+<text x="84" y="2196" font-size="14.5" font-weight="600" fill="#475569">Eksisterende 1946 hovedgrunnmur og innvendige bærevegger beholdes (fri høyde 2,23 m). Samtlige kjellerrom er tilleggsdel / teknisk / boder.</text>
+<text x="1380" y="2138" font-size="15" font-weight="800" fill="#0f172a">MÅLESTOKK 1:100 (A3)</text>
+<rect x="1380" y="2150" width="100" height="12" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1380" y="2178" font-size="13" font-weight="700" fill="#334155">0 m</text>
+<rect x="1480" y="2150" width="100" height="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1480" y="2178" font-size="13" font-weight="700" fill="#334155">1 m</text>
+<rect x="1580" y="2150" width="100" height="12" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1580" y="2178" font-size="13" font-weight="700" fill="#334155">2 m</text>
+<rect x="1680" y="2150" width="100" height="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1680" y="2178" font-size="13" font-weight="700" fill="#334155">3 m</text>
+<rect x="1780" y="2150" width="100" height="12" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1780" y="2178" font-size="13" font-weight="700" fill="#334155">4 m</text>
+<text x="1880" y="2178" font-size="13" font-weight="700" fill="#334155">5 m</text>
+</svg>

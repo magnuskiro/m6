@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="3160" height="118" fill="#0f172a"/>
 <rect x="0" y="112" width="3160" height="6" fill="#059669"/>
 <text x="58" y="52" font-size="34" font-weight="800" fill="#ffffff">BYGGESAKSTEGNING: SNITT A–A &amp; SNITT B–B — NYTT TILTAK</text>
-<text x="58" y="92" font-size="18.5" font-weight="500" fill="#cbd5e1">Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • M = 1:100 (A3) • Dokumenterer kjellerhøyde 2,23 m (TEK17 § 1-2 (8)) &amp; takvinkel 32,7°</text>
+<text x="58" y="92" font-size="18.5" font-weight="500" fill="#cbd5e1">Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • M = 1:100 (A3) • Romhøyder 1F/2F/Loft, takvinkel 32,7° &amp; kjeller tilleggsdel</text>
 <line x1="1460" y1="140" x2="1460" y2="1305" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>
 <rect x="78.8" y="214.4" width="1152.0" height="705.6" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.35"/>
 <rect x="78.8" y="920.0" width="1152.0" height="208.8" fill="#e7e5e4" stroke="none" stroke-width="1.5" opacity="0.55"/>
@@ -26,15 +26,15 @@
 <rect x="679.3" y="910.6" width="11.5" height="160.6" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
 <rect x="773.6" y="910.6" width="11.5" height="160.6" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
 <text x="554.0" y="997.8" font-size="9.2" font-weight="800" fill="#0f172a" text-anchor="middle">U.11 Teknisk / U.08</text>
-<text x="896.0" y="986.2" font-size="9.6" font-weight="800" fill="#0369a1" text-anchor="middle">Kjeller Øst (U.05/U.06)</text>
-<text x="896.0" y="1005.0" font-size="9.2" font-weight="800" fill="#059669" text-anchor="middle">Fri romhøyde 2,23 m</text>
-<text x="896.0" y="1020.8" font-size="8.0" font-weight="700" fill="#047857" text-anchor="middle">(TEK17 § 1-2 (8): ≥ 2,00 m OK!)</text>
+<text x="896.0" y="986.2" font-size="9.4" font-weight="800" fill="#0369a1" text-anchor="middle">Kjeller Øst (Boder / Tilleggsdel)</text>
+<text x="896.0" y="1005.0" font-size="9.0" font-weight="700" fill="#475569" text-anchor="middle">Eksist. fri høyde 2,23 m</text>
+<text x="896.0" y="1020.8" font-size="8.0" font-weight="700" fill="#64748b" text-anchor="middle">(Forblir tilleggsdel / boder)</text>
 <rect x="1033.5" y="920.0" width="54.0" height="56.2" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
 <rect x="1033.5" y="976.2" width="54.0" height="10.1" fill="#64748b" stroke="#0f172a" stroke-width="1.4"/>
 <rect x="1087.5" y="912.8" width="10.1" height="73.4" fill="#64748b" stroke="#0f172a" stroke-width="1.4"/>
 <rect x="1011.9" y="909.2" width="21.6" height="57.6" fill="#bae6fd" stroke="#0284c7" stroke-width="2.0"/>
 <text x="1061.6" y="902.7" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">Lysgrav 75 cm</text>
-<text x="1097.6" y="950.2" font-size="7.8" font-weight="700" fill="#0284c7" text-anchor="middle">120×80 rømn.</text>
+<text x="1097.6" y="950.2" font-size="7.8" font-weight="700" fill="#0284c7" text-anchor="middle">120×80 vindu</text>
 <rect x="428.0" y="714.8" width="587.5" height="176.4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
 <rect x="741.2" y="714.8" width="10.1" height="176.4" fill="#94a3b8" stroke="#334155" stroke-width="1.2"/>
 <text x="586.4" y="801.2" font-size="10.0" font-weight="800" fill="#0f172a" text-anchor="middle">1F Stue / Spisestue</text>
@@ -112,9 +112,9 @@
 <rect x="1841.6" y="910.6" width="796.3" height="160.6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
 <rect x="2115.9" y="910.6" width="18.0" height="160.6" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
 <rect x="2312.5" y="910.6" width="18.0" height="160.6" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
-<text x="1978.4" y="997.8" font-size="9.2" font-weight="800" fill="#0f172a" text-anchor="middle">U.03 Kjøkken / U.04 Bad</text>
-<text x="2219.6" y="997.8" font-size="9.2" font-weight="800" fill="#0f172a" text-anchor="middle">U.05 Stue / U.11</text>
-<text x="2482.4" y="997.8" font-size="9.2" font-weight="800" fill="#059669" text-anchor="middle">U.06/07 Sov (2,23 m)</text>
+<text x="1978.4" y="997.8" font-size="9.2" font-weight="800" fill="#0f172a" text-anchor="middle">U.03 / U.04 Boder</text>
+<text x="2219.6" y="997.8" font-size="9.2" font-weight="800" fill="#0f172a" text-anchor="middle">U.05 Bod / U.11 Tekn.</text>
+<text x="2482.4" y="997.8" font-size="9.2" font-weight="800" fill="#475569" text-anchor="middle">U.06/07 Bod SØ (2,23 m)</text>
 <rect x="1838.0" y="714.8" width="803.5" height="176.4" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
 <text x="1978.4" y="801.2" font-size="9.6" font-weight="800" fill="#0f172a" text-anchor="middle">1F Gang / Bad</text>
 <text x="2237.6" y="801.2" font-size="9.6" font-weight="800" fill="#0f172a" text-anchor="middle">1F Kjøkken / Hall (2,45 m)</text>
@@ -155,7 +155,7 @@
 <text x="2237.6" y="210.8" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">Full nord-kjeller + 32,7° nord-overbygg (+5,11) • Eksist. 11,66 m kropp • Loftstrapp A • 2,30 m syd-veranda</text>
 <rect x="58" y="1322" width="3044" height="82" fill="#ffffff" stroke="#0f172a" stroke-width="2" rx="6"/>
 <text x="82" y="1356" font-size="16" font-weight="800" fill="#0f172a">TITTELFELT (SAK10 § 5-4): Myrteveien 6 • Gnr 140 / Bnr 371 • Tønsberg kommune • Tegningsnr: A-301 Snitt A-A &amp; B-B Nytt</text>
-<text x="82" y="1386" font-size="14" font-weight="600" fill="#334155">Romhøyder: Kjeller 2,23 m (≥ 2,00 m krav eksist. bolig før 2011) • 1. etg 2,45 m • 2. etg 2,40 m • Loft 2,38 m (hanebjelke) • Eksisterende tegninger vedlegges fra kommunens arkiv</text>
+<text x="82" y="1386" font-size="14" font-weight="600" fill="#334155">Romhøyder: 1. etg 2,45 m • 2. etg 2,40 m • Loft 2,38 m (hanebjelke) • Kjeller tilleggsdel 2,23 m • Eksisterende tegninger vedlegges fra kommunens arkiv</text>
 <text x="2580" y="1348" font-size="13" font-weight="800" fill="#0f172a">MÅLESTOKK 1:100 (A3)</text>
 <rect x="2580" y="1358" width="72" height="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"/>
 <text x="2580" y="1382" font-size="11" font-weight="700" fill="#334155">0 m</text>

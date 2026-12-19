@@ -86,18 +86,18 @@ def draw_section_aa(d: ElevDraw):
     d.rect(374, -Z_BSMT_CEIL, 16, Z_BSMT_CEIL - Z_BSMT_FLOOR, fill="#475569", stroke="#0f172a", sw=1.4)
     d.rect(505, -Z_BSMT_CEIL, 16, Z_BSMT_CEIL - Z_BSMT_FLOOR, fill="#475569", stroke="#0f172a", sw=1.4)
     d.text(200, 108, "U.11 Teknisk / U.08", size=9.2, weight="800", fill="#0f172a")
-    d.text(675, 92, "Kjeller Øst (U.05/U.06)", size=9.6, weight="800", fill="#0369a1")
-    d.text(675, 118, "Fri romhøyde 2,23 m", size=9.2, weight="800", fill="#059669")
-    d.text(675, 140, "(TEK17 § 1-2 (8): ≥ 2,00 m OK!)", size=8.0, weight="700", fill="#047857")
+    d.text(675, 92, "Kjeller Øst (Boder / Tilleggsdel)", size=9.4, weight="800", fill="#0369a1")
+    d.text(675, 118, "Eksist. fri høyde 2,23 m", size=9.0, weight="700", fill="#475569")
+    d.text(675, 140, "(Forblir tilleggsdel / boder)", size=8.0, weight="700", fill="#64748b")
 
-    # EAST 75 cm CONCRETE LIGHTWELL + 120×80 TEK17 ESCAPE WINDOW (x = 866..941, Z = 0..-75)
+    # EAST 75 cm CONCRETE LIGHTWELL + 120×80 BASEMENT WINDOW (x = 866..941, Z = 0..-75)
     d.rect(866, 0, 75, 78, fill="#f8fafc", stroke="#0f172a", sw=2.0)
     d.rect(866, 78, 75, 14, fill="#64748b", stroke="#0f172a", sw=1.4)  # drained bottom
     d.rect(941, -10, 14, 102, fill="#64748b", stroke="#0f172a", sw=1.4)  # outer concrete curb
-    # 120×80 escape window cut through east foundation wall (Z = +15..-65)
+    # 120×80 basement window cut through east foundation wall (Z = +15..-65)
     d.rect(836, -15, 30, 80, fill="#bae6fd", stroke="#0284c7", sw=2.0)
     d.text(905, -24, "Lysgrav 75 cm", size=8.0, weight="800", fill="#0369a1")
-    d.text(955, 42, "120×80 rømn.", size=7.8, weight="700", fill="#0284c7")
+    d.text(955, 42, "120×80 vindu", size=7.8, weight="700", fill="#0284c7")
 
     # 1st Floor interior (x = 25..841, Z = 40..285 = 245 cm)
     d.rect(25, -Z_F1_CEIL, 816, Z_F1_CEIL - Z_F1_FLOOR, fill="#ffffff", stroke="#1e293b", sw=1.4)
@@ -185,9 +185,9 @@ def draw_section_bb(d: ElevDraw):
     # Existing laser-measured concrete cross-walls (Y = 411, 684)
     d.rect(411, -Z_BSMT_CEIL, 25, Z_BSMT_CEIL - Z_BSMT_FLOOR, fill="#475569", stroke="#0f172a", sw=1.4)
     d.rect(684, -Z_BSMT_CEIL, 25, Z_BSMT_CEIL - Z_BSMT_FLOOR, fill="#475569", stroke="#0f172a", sw=1.4)
-    d.text(220, 108, "U.03 Kjøkken / U.04 Bad", size=9.2, weight="800", fill="#0f172a")
-    d.text(555, 108, "U.05 Stue / U.11", size=9.2, weight="800", fill="#0f172a")
-    d.text(920, 108, "U.06/07 Sov (2,23 m)", size=9.2, weight="800", fill="#059669")
+    d.text(220, 108, "U.03 / U.04 Boder", size=9.2, weight="800", fill="#0f172a")
+    d.text(555, 108, "U.05 Bod / U.11 Tekn.", size=9.2, weight="800", fill="#0f172a")
+    d.text(920, 108, "U.06/07 Bod SØ (2,23 m)", size=9.2, weight="800", fill="#475569")
 
     # 1st Floor (x = 25..1141)
     d.rect(25, -Z_F1_CEIL, 1116, Z_F1_CEIL - Z_F1_FLOOR, fill="#ffffff", stroke="#1e293b", sw=1.4)
@@ -258,7 +258,7 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="118" fill="#0f172a"/>',
         f'<rect x="0" y="112" width="{W}" height="6" fill="#059669"/>',
         f'<text x="58" y="52" font-size="34" font-weight="800" fill="#ffffff">{esc("BYGGESAKSTEGNING: SNITT A–A & SNITT B–B — NYTT TILTAK")}</text>',
-        f'<text x="58" y="92" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • M = 1:100 (A3) • Dokumenterer kjellerhøyde 2,23 m (TEK17 § 1-2 (8)) & takvinkel 32,7°")}</text>',
+        f'<text x="58" y="92" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • M = 1:100 (A3) • Romhøyder 1F/2F/Loft, takvinkel 32,7° & kjeller tilleggsdel")}</text>',
         f'<line x1="1460" y1="140" x2="1460" y2="{H - 125}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10,8"/>',
     ]
     svg.extend(d_aa.els)
@@ -266,7 +266,7 @@ def main():
 
     svg.append(f'<rect x="58" y="{H - 108}" width="{W - 116}" height="82" fill="#ffffff" stroke="#0f172a" stroke-width="2" rx="6"/>')
     svg.append(f'<text x="82" y="{H - 74}" font-size="16" font-weight="800" fill="#0f172a">{esc("TITTELFELT (SAK10 § 5-4): Myrteveien 6 • Gnr 140 / Bnr 371 • Tønsberg kommune • Tegningsnr: A-301 Snitt A-A & B-B Nytt")}</text>')
-    svg.append(f'<text x="82" y="{H - 44}" font-size="14" font-weight="600" fill="#334155">{esc("Romhøyder: Kjeller 2,23 m (≥ 2,00 m krav eksist. bolig før 2011) • 1. etg 2,45 m • 2. etg 2,40 m • Loft 2,38 m (hanebjelke) • Eksisterende tegninger vedlegges fra kommunens arkiv")}</text>')
+    svg.append(f'<text x="82" y="{H - 44}" font-size="14" font-weight="600" fill="#334155">{esc("Romhøyder: 1. etg 2,45 m • 2. etg 2,40 m • Loft 2,38 m (hanebjelke) • Kjeller tilleggsdel 2,23 m • Eksisterende tegninger vedlegges fra kommunens arkiv")}</text>')
     svg.extend(scale_bar)
     svg.append("</svg>")
 

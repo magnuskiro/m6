@@ -428,17 +428,17 @@
 <rect x="2482.3" y="934.2" width="86.4" height="57.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
 <rect x="2486.6" y="938.5" width="77.8" height="49.0" fill="#bae6fd" stroke="#334155" stroke-width="1.0"/>
 <line x1="2525.5" y1="938.5" x2="2525.5" y2="987.5" stroke="#ffffff" stroke-width="2.4"/>
-<text x="2525.5" y="1011.2" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">U.04 Bad 120×80</text>
+<text x="2525.5" y="1011.2" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">U.04 Bod 120×80</text>
 <rect x="2250.5" y="945.0" width="103.7" height="54.0" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" opacity="0.65"/>
 <rect x="2259.1" y="934.2" width="86.4" height="57.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
 <rect x="2263.4" y="938.5" width="77.8" height="49.0" fill="#bae6fd" stroke="#334155" stroke-width="1.0"/>
 <line x1="2302.3" y1="938.5" x2="2302.3" y2="987.5" stroke="#ffffff" stroke-width="2.4"/>
-<text x="2302.3" y="1011.2" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">U.05 Stue 120×80</text>
+<text x="2302.3" y="1011.2" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">U.05 Bod 120×80</text>
 <rect x="1922.2" y="945.0" width="103.7" height="54.0" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" opacity="0.65"/>
 <rect x="1930.8" y="934.2" width="86.4" height="57.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
 <rect x="1935.1" y="938.5" width="77.8" height="49.0" fill="#bae6fd" stroke="#334155" stroke-width="1.0"/>
 <line x1="1974.0" y1="938.5" x2="1974.0" y2="987.5" stroke="#ffffff" stroke-width="2.4"/>
-<text x="1974.0" y="1011.2" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">U.06/07 Sov 120×80</text>
+<text x="1974.0" y="1011.2" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">U.06/07 Bod 120×80</text>
 <rect x="1650.0" y="929.2" width="180.0" height="15.8" fill="#64748b" stroke="#334155" stroke-width="1.5" opacity="0.72"/>
 <line x1="1664.4" y1="1047.2" x2="1830.0" y2="1047.2" stroke="#059669" stroke-width="1.8"/>
 <line x1="1664.4" y1="1040.0" x2="1664.4" y2="1054.4" stroke="#059669" stroke-width="1.8"/>
@@ -447,13 +447,13 @@
 <line x1="1830.0" y1="1047.2" x2="2669.5" y2="1047.2" stroke="#334155" stroke-width="1.8"/>
 <line x1="1830.0" y1="1040.0" x2="1830.0" y2="1054.4" stroke="#334155" stroke-width="1.8"/>
 <line x1="2669.5" y1="1040.0" x2="2669.5" y2="1054.4" stroke="#334155" stroke-width="1.8"/>
-<text x="2249.8" y="1040.0" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">11,66 m (4 vindusakser + 3 like 120×80 TEK17 rømningsvinduer i 75 cm lysgraver)</text>
+<text x="2249.8" y="1040.0" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">11,66 m (4 vindusakser + 3 like 120×80 kjellervinduer i 75 cm lysgraver)</text>
 <line x1="2669.5" y1="1047.2" x2="2820.7" y2="1047.2" stroke="#ea580c" stroke-width="1.8"/>
 <line x1="2669.5" y1="1040.0" x2="2669.5" y2="1054.4" stroke="#ea580c" stroke-width="1.8"/>
 <line x1="2820.7" y1="1040.0" x2="2820.7" y2="1054.4" stroke="#ea580c" stroke-width="1.8"/>
 <text x="2745.1" y="1040.0" font-size="14" font-weight="700" fill="#ea580c" text-anchor="middle">2,10 m nord</text>
 <text x="2249.8" y="185.4" font-size="20.5" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE ØST — NYTT TILTAK (3× 120×80 KJELLERVINDUER + ADSKILT TRAPP • 1:100)</text>
-<text x="2249.8" y="207.7" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">3 helt like 120×80 rømningsvinduer i drenerte lysgraver (1,80 m klar av kjellertrapp i nord-overbygg!)</text>
+<text x="2249.8" y="207.7" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">3 helt like 120×80 kjellervinduer i drenerte lysgraver (1,80 m klar av kjellertrapp i nord-overbygg!)</text>
 <rect x="107.6" y="1160.6" width="1051.2" height="734.4" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.4"/>
 <rect x="107.6" y="1895.0" width="1051.2" height="33.1" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
 <line x1="107.6" y1="1897.9" x2="1158.8" y2="1897.9" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>
