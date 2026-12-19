@@ -844,28 +844,28 @@
         code: "DP01",
         maint: 65000,
         taxNote: "Faktura A (Fradragsberettiget rådgivning & vedlikehold): Teknisk/juridisk rådgivning for utleiebolig (bl.a. advokat/skatt), RIB-vurdering av eksist. 1946-konstruksjon og uavhengig kontroll eksist. våtrom/klimaskall. Faktura B (Påkostning): SØK-stempel/kvalitetssikring tilbygg, balkong & bruksendring.",
-        title: "Byggesøknad (Egen utforming + SØK-kvalitetssikring), RIB & Uavhengig Kontroll",
+        title: "Byggesøknad (Egen utforming + Byggmester SØK/PRO), RIB & Uavhengig Kontroll",
         group: "tenant_ok",
         isCore: true,
         noPermit: false,
         tenantBadge: { cls: "b-tenant-ok", text: "✅ Med leieboere" },
         permitBadge: { cls: "b-permit-yes", text: "📄 Frist: Påske 2027" },
-        price: 160000,
-        range: "140 000 – 190 000 kr",
+        price: 135000,
+        range: "110 000 – 165 000 kr",
         duration: "Sendes til Påske 2027 (mars) → IG før sep 2027!",
         gantt: { start: 0.0, span: 2.0, cls: "bar-tenant", text: "Påske–Aug 27: Søknad/IG + Enova" },
-        deps: "Byggherre utformer søknad, redegjørelse & nabovarsel selv (spart ~80 k!) • Eksisterende tegninger vedlegges fra kommunens arkiv",
-        disciplines: ["Byggherre (søknad/tegninger)", "ARK/SØK (kun stempel/kontroll)", "RIB", "Uavhengig kontroll"],
+        deps: "Byggherre utformer søknad, redegjørelse & nabovarsel selv • Lokalt byggmester-/snekkerfirma tar SØK + PRO (tkl. 1)!",
+        disciplines: ["Byggherre (søknad/tegninger)", "Byggmester (SØK + PRO tkl. 1)", "RIB (via byggmester)", "Uavhengig kontroll"],
         matrix: { ark:"H", rib:"●" },
         breakdown: [
-          ["Ansvarlig søker (SØK) + arkitekt kvalitetssikring/stempel på 1:100 tegninger (egen søknadstekst!)", "35 000 kr"],
-          ["RIB (ståldragere, utkraget NV glassbalkong, takstoler, Velux-utveksling)", "75 000 kr"],
-          ["Kommunale gebyrer + uavhengig kontroll (våtrom/lufttetthet)", "50 000 kr"]
+          ["Byggmester / snekkerfirma: SØK + PRO (tkl. 1) kvalitetssikring/stempel på 1:100 tegninger", "30 000 kr"],
+          ["RIB via byggmesters ingeniør (ståldragere, utkraget NV glassbalkong, takstoler)", "55 000 kr"],
+          ["Kommunale gebyrer + separat uavhengig kontroll våtrom/lufttetthet (SAK10 § 14-2)", "50 000 kr"]
         ],
         specs: [
-          "Komplett byggesøknad sendes Tønsberg kommune til Påske 2027 (byggherre utformer søknad, %BYA, redegjørelse og nabovarsel selv; ARK/SØK kvalitetssikrer 1:100 tegninger og står som ansvarlig søker). Eksisterende godkjente tegninger fra kommunens arkiv vedlegges som før-situasjon.",
-          "RIB-dimensjonering av ståldrager/limtre ved åpning U.03→U.05 og 1F stue/spisestue, utkraging av søylefri NV glassbalkong, 32,7° takkonstruksjon og bjelkelagsutsparing for nye trapper.",
-          "Uavhengig kontroll (tiltaksklasse 1) av våtrom (Bad 1F, Bad 2F, U.04 Bad) og lufttetthet."
+          "Komplett byggesøknad sendes Tønsberg kommune til Påske 2027 (byggherre utformer søknad, %BYA, redegjørelse og nabovarsel selv; lokalt byggmester-/snekkerfirma tar SØK + PRO i tiltaksklasse 1 og kvalitetssikrer 1:100 tegninger). Eksisterende godkjente tegninger fra kommunens arkiv vedlegges som før-situasjon.",
+          "RIB-dimensjonering (via byggmesters faste ingeniør) av ståldrager/limtre ved åpning U.03→U.05 og 1F stue/spisestue, utkraging av søylefri NV glassbalkong, 32,7° takkonstruksjon og bjelkelagsutsparing for nye trapper.",
+          "Uavhengig kontroll (tiltaksklasse 1, SAK10 § 14-2) av våtrom (Bad 1F, Bad 2F, U.04 Bad) og lufttetthet utføres av separat, uavhengig foretak uten binding til utførende."
         ],
         drawings: [
           { label: "Situasjonsplan (1:500)", src: "assets/images/drawings/situasjonsplan_konsolidering_1_500.png" },
