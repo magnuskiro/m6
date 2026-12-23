@@ -486,6 +486,25 @@ def main():
     els.append(f'<text x="{st_k[0]+113:.1f}" y="{st_k[1]-2:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#155e75">2) Egen OV-steinkiste (LOD)</text>')
     els.append(f'<text x="{st_k[0]+113:.1f}" y="{st_k[1]+13:.1f}" text-anchor="middle" font-size="10.0" font-weight="700" fill="#0e7490">Tett Ø110: sluk, tak &amp; portrenne</text>')
 
+    # 10b) APPROXIMATE GEOTHERMAL BOREHOLES (2018 — FROM MEMORY! MUST BE VERIFIED VIA 2018 EMAIL / NGU GRANADA!)
+    #      BH1: ~2-3 m N of north wall (y≈-8.33), ~3-3.5 m E of west wall line (x≈-1.08) -> RIGHT AT NW CORNER OF NORTH EXT!
+    #      BH2: ~15 m NE of BH1, due E of existing garage SE corner (y≈-18.04) -> x≈+10.35 -> INSIDE FUTURE 7x10 GARAGE!
+    bh1 = hpt(-1.08, -8.33)
+    bh2 = hpt(10.35, -18.04)
+    # Approximate collector trench line between BH2 -> BH1 -> into basement
+    coll_pts = [(10.35, -18.04), (-1.08, -8.33), (-1.08, -5.83)]
+    els.append(f'<path d="{path_pts(coll_pts)}" fill="none" stroke="#be123c" stroke-width="2.6" stroke-dasharray="3,5"/>')
+    for pt, tag in [(bh1, "BH1?"), (bh2, "BH2?")]:
+        els.append(f'<circle cx="{pt[0]:.1f}" cy="{pt[1]:.1f}" r="{1.5 * PPM:.1f}" fill="#ffe4e6" fill-opacity="0.38" stroke="#be123c" stroke-width="2.0" stroke-dasharray="5,4"/>')
+        els.append(f'<circle cx="{pt[0]:.1f}" cy="{pt[1]:.1f}" r="8.5" fill="#be123c" stroke="#ffffff" stroke-width="2.0"/>')
+        els.append(f'<text x="{pt[0]:.1f}" y="{pt[1]+3.5:.1f}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">{tag}</text>')
+    # Callout pill for BH2 (cleanly in empty east lawn east of +24,4 and B!)
+    bh2_lbl = hpt(19.6, -15.6)
+    els.append(f'<line x1="{bh2_lbl[0]-82:.1f}" y1="{bh2_lbl[1]-4:.1f}" x2="{bh2[0]+10:.1f}" y2="{bh2[1]:.1f}" stroke="#be123c" stroke-width="1.6"/>')
+    els.append(f'<rect x="{bh2_lbl[0]-86:.1f}" y="{bh2_lbl[1]-18:.1f}" width="172" height="36" rx="5" fill="#fff1f2" fill-opacity="0.97" stroke="#be123c" stroke-width="1.6"/>')
+    els.append(f'<text x="{bh2_lbl[0]:.1f}" y="{bh2_lbl[1]-2:.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#9f1239">BH2? Bergvarme (ca. pos.)</text>')
+    els.append(f'<text x="{bh2_lbl[0]:.1f}" y="{bh2_lbl[1]+12:.1f}" text-anchor="middle" font-size="9.8" font-weight="700" fill="#be123c">OBS: Sjekk mot fremt. garasje!</text>')
+
     # 11) EXACT MEASURED DIMENSIONS (MAXBO 7.5 m + R=6 m TRUMPET, 6.7 m PIAZZA, 4.1 m TRAILER GAP!)
     draw_dim(els, (-5.0, -34.8), (2.55, -34.8), "7,5 m grense (11 m trompet)", color="#dc2626", offset_px=(-14, -22))
     draw_dim(els, (-2.4, -16.2), (4.33, -16.2), "6,7 m portrom / piazza (no-dig)", color="#b45309", offset_px=(8, -22))
@@ -687,7 +706,7 @@ def main():
         ("2", "#0284c7", "Nord-øst fall (forbi ny garasje):", "Nord-tunet renner NØ ut på plen (+24,0) — alltid åpent!"),
         ("3", "#0891b2", "Separat overvann (TEK17 § 13-14):", "Trappesluk, tak & portrenne → tette Ø110 til egen steinkiste!"),
         ("4", "#1e3a8a", "Separat drenskum (-15 cm):", "Tar KUN rent grunnmursdren (null tilbakeslag fra tak/tun!)."),
-        ("⚡", "#dc2626", "Trekkerør i DP02 (viktig!):", "Legg Ø110 rør klar til fremt. garasje SV-hjørne nå!"),
+        ("⚡", "#be123c", "OBS 2× Bergvarme-borehull (2018):", "BH1? v/ nord-kjeller NV & BH2? v/ fremt. garasje — sjekk e-post!"),
         ("i", "#475569", "Kotesystem (referanse):", "Byggesak C-kote ≈ DTM1 (NN2000) + 0,70 m."),
     ]
     for i, (badge, col, k, v) in enumerate(items_r):

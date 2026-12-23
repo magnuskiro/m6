@@ -56,7 +56,7 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
 
 ### Kjente grunnforhold & kabler (verifisert før anbud)
 * **Fjell:** Kjente fjellforekomster rett under eksisterende grunnmur i **NV-hjørnet** (og i kjeller senter/teknisk). Pris må inkludere kontrollert fjellpigging / sprekking (trollkraft/kile) ved nord-kjeller mot NV og ved `+76 cm` ringmur vest.
-* **Kabler/rør:** Garasjekabelens trasé, hovedstrøm (`400V` 2018), fiber (Altibox/Telenor), 2 par energibrønnslanger og vannledning/stoppekran vest er kjent / påvises i `DP00`.
+* **Kabler/rør & KRITISK SJEKK AV 2× BERGVARME-BOREHULL (2018):** Garasjekabelens trasé, hovedstrøm (`400V` 2018), fiber (Altibox/Telenor) og vannledning/stoppekran vest er kjent / påvises i `DP00`. **VIKTIG før graving:** Det er to energibrønner fra 2018 på nordsiden — fra hukommelsen ca. `BH1` (`2–3 m` nord for nordveggen, `3–3,5 m` øst for vest-vegglinjen — **svært nær NV-hjørnet av ny nord-kjeller!**) og `BH2` (`ca. 15 m` NØ, rett øst for eksisterende garasjes SØ-hjørne — **i/ved fremtidig 7×10 garasje!**). Eksakte posisjoner (fra 2018-e-post / NGU GRANADA) og kollektorslanger **MÅ verifiseres/påvises på cm-nivå før gravemaskinen setter skuffa i bakken!**
 * **Trekkerør under såle / tun (legges før komprimering og støp):**
   - `Ø110 mm` trekkerør til garasje / fremtidig elbillader (`P1–P3` / `G1`)
   - `Ø50 mm` trekkerør for snøsmelting / utelys / styring
