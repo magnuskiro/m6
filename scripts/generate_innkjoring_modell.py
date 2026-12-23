@@ -334,21 +334,52 @@ def main():
     # Optional car parked in garage (dashed)
     draw_car(els, -8.5, -19.8, length=4.4, width=1.80, angle_deg=-8, fill="#7c2d12", stroke="#ffedd5", label="G1")
 
-    # 6b) FUTURE 7 x 10 m GARAGE OPTION (KB Arkitekter east-wall axis: x=+4.33..+11.33, y=-22.8..-12.8!)
-    #     West wall / double doors flush with house east wall (x=+4.33)!
-    els.append(f'<polygon points="{poly_pts(rect_m(4.33, -22.8, 11.33, -12.8))}" fill="#6366f1" fill-opacity="0.11" stroke="#4f46e5" stroke-width="3.0" stroke-dasharray="11,6"/>')
+    # 6b) FUTURE 7 x 10 m GARAGE OPTION WITH BASEMENT + NE PORT (KB east-wall axis: x=+4.33..+11.33, y=-22.8..-12.8!)
+    #     1. etg floor +25.80 (double ports WEST onto courtyard), Basement +23.25 (H=2.30-2.35 m, port NE!)
+    #     Lower-level NE approach / ramp (+23.25 -> east lawn +23.5 / lower Myrteveien +24.3, 6-7.5 % slope!)
+    ne_ramp_poly = [
+        (7.8, -22.8),    # North-gable NE port west edge
+        (11.33, -22.8),  # Garage NE corner
+        (11.33, -19.2),  # East-wall NE port south edge
+        (15.2, -19.8),   # Smooth curve onto lower east lawn (+23.3-+23.7)
+        (17.5, -24.5),   # Sloping gently NE toward lower Myrteveien (+24.0-+24.3)
+        (15.2, -31.8),   # Optional NE ramp mouth toward lower Myrteveien (+24.3, 6-7.5 %)
+        (11.2, -31.8),
+        (11.8, -26.2),
+        (7.8, -25.2),
+    ]
+    els.append(f'<polygon points="{poly_pts(ne_ramp_poly)}" fill="#fed7aa" fill-opacity="0.48" stroke="#ea580c" stroke-width="2.0" stroke-dasharray="8,5"/>')
+
+    els.append(f'<polygon points="{poly_pts(rect_m(4.33, -22.8, 11.33, -12.8))}" fill="#6366f1" fill-opacity="0.12" stroke="#4f46e5" stroke-width="3.0" stroke-dasharray="11,6"/>')
     # Dashed alignment line showing east wall of house aligned with west wall of future garage!
     ax1, ax2 = hpt(4.33, -23.6), hpt(4.33, -5.83)
     els.append(f'<line x1="{ax1[0]:.1f}" y1="{ax1[1]:.1f}" x2="{ax2[0]:.1f}" y2="{ax2[1]:.1f}" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="4,4" stroke-opacity="0.7"/>')
-    # Double garage door ticks on west wall (x=4.33)
+    # Double garage door ticks on west wall (1. etg, x=4.33)
     for dy1, dy2 in [(-21.3, -18.5), (-17.5, -14.7)]:
         p_d1, p_d2 = hpt(4.33, dy1), hpt(4.33, dy2)
         els.append(f'<line x1="{p_d1[0]:.1f}" y1="{p_d1[1]:.1f}" x2="{p_d2[0]:.1f}" y2="{p_d2[1]:.1f}" stroke="#4f46e5" stroke-width="5.2"/>')
-    # Label pill placed cleanly north of future garage (empty lawn!)
-    fg_lbl = hpt(8.6, -24.7)
-    els.append(f'<rect x="{fg_lbl[0]-104:.1f}" y="{fg_lbl[1]-20:.1f}" width="208" height="39" rx="6" fill="#eef2ff" fill-opacity="0.96" stroke="#4f46e5" stroke-width="1.8"/>')
-    els.append(f'<text x="{fg_lbl[0]:.1f}" y="{fg_lbl[1]-3:.1f}" text-anchor="middle" font-size="12.2" font-weight="800" fill="#312e81">FREMTIDIG GARASJE (7 × 10 m)</text>')
-    els.append(f'<text x="{fg_lbl[0]:.1f}" y="{fg_lbl[1]+12:.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4338ca">Akse østvegg • Porter V • +25,6</text>')
+    # Basement port markers in NE corner (Primary: north gable NE x=8.2..10.9; Alt: east wall NE y=-22.3..-19.6)
+    pn1, pn2 = hpt(8.2, -22.8), hpt(10.9, -22.8)
+    els.append(f'<line x1="{pn1[0]:.1f}" y1="{pn1[1]:.1f}" x2="{pn2[0]:.1f}" y2="{pn2[1]:.1f}" stroke="#ea580c" stroke-width="6.0"/>')
+    pe1, pe2 = hpt(11.33, -22.3), hpt(11.33, -19.6)
+    els.append(f'<line x1="{pe1[0]:.1f}" y1="{pe1[1]:.1f}" x2="{pe2[0]:.1f}" y2="{pe2[1]:.1f}" stroke="#ea580c" stroke-width="4.5" stroke-dasharray="5,3"/>')
+    # Curved flow arrows out of NE basement port (both NE toward lower Myrteveien AND east onto lawn!)
+    ne_flow_road = [(9.6, -22.6), (11.5, -25.2), (13.4, -29.8)]
+    els.append(f'<path d="{path_pts(ne_flow_road)}" fill="none" stroke="#ea580c" stroke-width="3.0" stroke-dasharray="6,4" marker-end="url(#arrowOrange)"/>')
+    ne_flow_lawn = [(11.5, -21.0), (14.8, -21.2)]
+    els.append(f'<path d="{path_pts(ne_flow_lawn)}" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arrowOrange)"/>')
+
+    # Label pill placed cleanly north of future garage (zero overlap with water arrow!)
+    fg_lbl = hpt(7.2, -24.5)
+    els.append(f'<rect x="{fg_lbl[0]-116:.1f}" y="{fg_lbl[1]-22:.1f}" width="232" height="42" rx="6" fill="#eef2ff" fill-opacity="0.96" stroke="#4f46e5" stroke-width="1.8"/>')
+    els.append(f'<text x="{fg_lbl[0]:.1f}" y="{fg_lbl[1]-4:.1f}" text-anchor="middle" font-size="11.8" font-weight="800" fill="#312e81">FREMTIDIG GARASJE (7 × 10 m)</text>')
+    els.append(f'<text x="{fg_lbl[0]:.1f}" y="{fg_lbl[1]+12:.1f}" text-anchor="middle" font-size="10.4" font-weight="700" fill="#4338ca">1. etg +25,8 (V) • Kjeller +23,25 (NØ, H=2,35 m)</text>')
+
+    # NE basement port callout pill (placed cleanly in NE open area)
+    ne_lbl = hpt(14.6, -27.2)
+    els.append(f'<rect x="{ne_lbl[0]-92:.1f}" y="{ne_lbl[1]-21:.1f}" width="184" height="40" rx="6" fill="#fff7ed" fill-opacity="0.96" stroke="#ea580c" stroke-width="1.7"/>')
+    els.append(f'<text x="{ne_lbl[0]:.1f}" y="{ne_lbl[1]-4:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">Kjellerport NØ (+23,25)</text>')
+    els.append(f'<text x="{ne_lbl[0]:.1f}" y="{ne_lbl[1]+12:.1f}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#c2410c">6–7,5 % rampe NØ / rett på plen</text>')
 
     # Ø110 conduit stub from house/north ext to SW corner of future garage (x=4.33, y=-12.8)
     conduit_pts = [(2.6, -7.93), (3.4, -10.8), (4.33, -12.8)]
@@ -411,7 +442,7 @@ def main():
     # Surface runoff arrows:
     #   - Northern driveway drains NE past north gable of future garage (unobstructed forever!)
     #   - Mid-courtyard drains east toward prepared port drain line (x=3.7) & east lawn LOD today!
-    draw_water_arrow(els, (-2.0, -28.2), (3.8, -26.8), "2,5 % fall NØ → plen", offset_px=(18, -14))
+    draw_water_arrow(els, (-2.0, -29.4), (3.8, -28.4), "2,5 % fall NØ → plen", offset_px=(6, -15))
     draw_water_arrow(els, (-1.8, -22.5), (3.2, -21.8), "2,5 % fall Ø", offset_px=(-6, -13))
     draw_water_arrow(els, (10.5, -18.8), (14.2, -18.4))
     draw_water_arrow(els, (-0.2, -8.5), (2.5, -10.5), "≥2 % vekk fra hus", offset_px=(-16, -15))
@@ -455,7 +486,7 @@ def main():
     draw_kote_pill(els, (-13.5, -24.5), "+26,2 (vest)", bg="#f1f5f9", stroke="#64748b")
     draw_kote_pill(els, (-0.5, -25.0), "+25,5 (tun)", bg="#ffffff", stroke="#0f172a")
     draw_kote_pill(els, (11.8, -16.0), "+24,4 (østvegg)", bg="#eef2ff", fg="#3730a3", stroke="#4f46e5", offset_px=(20, 0))
-    draw_kote_pill(els, (14.2, -20.5), "+24,0 (plen)", bg="#ccfbf1", fg="#0f766e", stroke="#0d9488")
+    draw_kote_pill(els, (15.5, -19.2), "+23,5 (plen Ø)", bg="#ccfbf1", fg="#0f766e", stroke="#0d9488")
     draw_kote_pill(els, (-0.3, -8.9), "+25,7 / C+26,4", bg="#fef3c7", fg="#92400e", stroke="#b45309", offset_px=(-42, -8))
     draw_kote_pill(els, (5.0, -5.0), "Repos +25,16", bg="#ffedd5", fg="#9a3412", stroke="#ea580c", offset_px=(34, 8))
 
@@ -464,10 +495,10 @@ def main():
     els.append(f'<rect x="{pl_lbl[0]-92:.1f}" y="{pl_lbl[1]-26:.1f}" width="184" height="23" rx="5" fill="#fef3c7" fill-opacity="0.96" stroke="#b45309" stroke-width="1.4"/>')
     els.append(f'<text x="{pl_lbl[0]:.1f}" y="{pl_lbl[1]-10:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">Trinnfri sti → Trollheggvn.</text>')
 
-    lod_lbl = hpt(13.8, -26.8)
-    els.append(f'<rect x="{lod_lbl[0]-78:.1f}" y="{lod_lbl[1]-14:.1f}" width="156" height="34" rx="5" fill="#ffffff" fill-opacity="0.94" stroke="#0d9488" stroke-width="1.5"/>')
-    els.append(f'<text x="{lod_lbl[0]:.1f}" y="{lod_lbl[1]+1:.1f}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">ØSTPLEN (LOD)</text>')
-    els.append(f'<text x="{lod_lbl[0]:.1f}" y="{lod_lbl[1]+15:.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0d9488">Fri avrenning NØ</text>')
+    lod_lbl = hpt(16.6, -22.8)
+    els.append(f'<rect x="{lod_lbl[0]-76:.1f}" y="{lod_lbl[1]-14:.1f}" width="152" height="34" rx="5" fill="#ffffff" fill-opacity="0.94" stroke="#0d9488" stroke-width="1.5"/>')
+    els.append(f'<text x="{lod_lbl[0]:.1f}" y="{lod_lbl[1]+1:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">ØSTPLEN (LOD)</text>')
+    els.append(f'<text x="{lod_lbl[0]:.1f}" y="{lod_lbl[1]+15:.1f}" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0d9488">Fall &lt;+23,0 (null pumpe)</text>')
 
     # North Arrow & Scale Bar inside bottom-left of map
     nx, ny = MAP_OX + 52, MAP_OY + 54
@@ -486,21 +517,22 @@ def main():
     els.append(f'<text x="{sbx + 15*PPM:.1f}" y="{sby+31}" font-size="12" font-weight="700" fill="#334155">15 m</text>')
 
     # Legend box bottom-right of map
-    lx, ly, lw, lh = MAP_OX + MAP_W - 432, MAP_OY + MAP_H - 188, 414, 170
+    lx, ly, lw, lh = MAP_OX + MAP_W - 446, MAP_OY + MAP_H - 208, 428, 190
     els.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="8" fill="#ffffff" fill-opacity="0.96" stroke="#0f172a" stroke-width="1.8"/>')
     els.append(f'<text x="{lx+14}" y="{ly+22}" font-size="13" font-weight="800" fill="#0f172a">TEGNFORKLARING (PLAN)</text>')
     leg_items = [
         ("#e2e8f0", "#475569", "Kjøretun / pukk / belegning (~235 m²)"),
-        ("#eef2ff", "#4f46e5", "Fremtidig garasje 7×10 m (opsjon, akse østvegg)"),
+        ("#eef2ff", "#4f46e5", "Fremtidig garasje 7×10 m (1. etg +25,8 / kjeller +23,25)"),
+        ("#fed7aa", "#ea580c", "Kjellerport NØ + slak adkomst (6–7,5 % NØ / østplen)"),
         ("#fef3c7", "#b45309", "Skjermet gangplass & trinnfri sti vest"),
         ("#059669", "#059669", "Personbil flyt & Ø 10 m snusone (ut forlengs)"),
         ("#d97706", "#d97706", "Varebil (6,5 m) / Betongbil (10 m) ankomst"),
         ("#0284c7", "#0284c7", "Overvann: NØ → LOD + port-drensrenne → OV-kum"),
     ]
     for idx, (fcol, scol, txt) in enumerate(leg_items):
-        yy = ly + 35 + idx * 21.5
+        yy = ly + 34 + idx * 21.2
         els.append(f'<rect x="{lx+14}" y="{yy}" width="18" height="12" rx="2" fill="{fcol}" stroke="{scol}" stroke-width="1.5"/>')
-        els.append(f'<text x="{lx+40}" y="{yy+10.5}" font-size="11.5" font-weight="700" fill="#1e293b">{esc(txt)}</text>')
+        els.append(f'<text x="{lx+40}" y="{yy+10.5}" font-size="11.3" font-weight="700" fill="#1e293b">{esc(txt)}</text>')
 
     els.append('</g>')
     els.append(f'<rect x="{MAP_OX}" y="{MAP_OY}" width="{MAP_W}" height="{MAP_H}" fill="none" stroke="#0f172a" stroke-width="2.6" rx="8"/>')
@@ -547,41 +579,50 @@ def main():
     )
 
     # =========================================================================
-    # PANEL 3 (MIDDLE-RIGHT): TVERRSNITT B-B (VEST -> ØST, INKL. FREMTIDIG GARASJE)
+    # PANEL 3 (MIDDLE-RIGHT): TVERRSNITT B-B (VEST -> ØST, INKL. 2-ETG GARASJE M/ KJELLER)
     # =========================================================================
     draw_profile_panel(
         els, RX, 572, RW, 428,
-        title="SNITT B–B: TVERRPROFIL (GARASJE → TRE → TUN → P1–P3 / FREMTIDIG 7×10 GARASJE)",
-        subtitle="Tunet (+25,5) treffer gulvnivå på fremtidig 7×10 m garasje (+25,6) i plan — drensrenne ved x=+3,7 sikrer tørre porter!",
-        x_range=(-16, 16), y_range=(23.2, 27.2),
+        title="SNITT B–B: TVERRPROFIL (GARASJE → TRE → TUN → 7×10 GARASJE M/ KJELLER NØ)",
+        subtitle="1. etg garasje (+25,8) i plan med tunet • Kjeller (+23,25, fri høyde 2,35 m) med NØ-port ut mot lavere østplen — null pumpekum!",
+        x_range=(-16, 16), y_range=(22.4, 27.2),
         zones=[
             (-16.0, -5.2, "#ffedd5", "Eksist. garasje", "#9a3412"),
             (-5.2, -2.7, "#dcfce7", "Tre + Rot", "#15803d"),
             (-2.7, 4.3, "#e2e8f0", "Kjøre-/Portrom (7,0 m)", "#334155"),
-            (4.3, 11.3, "#e0e7ff", "P1–P3 / Fremt. garasje 7 m", "#3730a3"),
-            (11.3, 16.0, "#ccfbf1", "Østplen LOD", "#0f766e"),
+            (4.3, 11.3, "#e0e7ff", "Fremt. 7×10 garasje m/ kjeller", "#3730a3"),
+            (11.3, 16.0, "#ffedd5", "NØ-adkomst / Østplen", "#c2410c"),
         ],
         curves=[
             # Existing terrain sloping W -> E
-            {"pts": [(-16, 26.4), (-12.5, 26.1), (-5.2, 25.8), (-2.7, 25.55), (2.0, 25.35), (8.0, 24.95), (12.0, 24.4), (16.0, 23.7)],
+            {"pts": [(-16, 26.4), (-12.5, 26.1), (-5.2, 25.8), (-2.7, 25.55), (2.0, 25.35), (8.0, 24.95), (12.0, 24.4), (16.0, 23.6)],
              "stroke": "#64748b", "width": 2.0, "dash": "6,4"},
             # Planned finished cross-section today (continuous gentle slope W -> E!)
-            {"pts": [(-16, 26.4), (-12.5, 26.05), (-5.2, 25.80), (-2.7, 25.60), (3.7, 25.42), (9.0, 25.25), (11.5, 24.75), (16.0, 23.75)],
+            {"pts": [(-16, 26.4), (-12.5, 26.05), (-5.2, 25.80), (-2.7, 25.60), (3.7, 25.48), (4.3, 25.80)],
              "stroke": "#0f172a", "width": 3.4, "fill": "#cbd5e1", "fill_opacity": 0.25},
-            # Future 7x10 m garage floor slab (+25.60) + east foundation wall down to +24.3!
-            {"pts": [(4.3, 25.44), (4.3, 25.60), (11.3, 25.60), (11.3, 24.45)],
-             "stroke": "#4f46e5", "width": 3.0, "dash": "8,4", "fill": "#6366f1", "fill_opacity": 0.12},
+            # Future 7x10 m garage 1. etg deck (+25.80, 25 cm thick) + basement walls down to +23.25!
+            {"pts": [(4.3, 25.80), (11.3, 25.80), (11.3, 25.55), (4.3, 25.55), (4.3, 25.80)],
+             "stroke": "#4f46e5", "width": 2.4, "fill": "#6366f1", "fill_opacity": 0.35},
+            {"pts": [(4.3, 25.55), (4.3, 23.25), (11.3, 23.25), (11.3, 25.55)],
+             "stroke": "#4f46e5", "width": 2.6, "dash": "7,4", "fill": "#6366f1", "fill_opacity": 0.10},
+            # Lower NE port apron & gravity drainage out to east lawn (<+23.0!)
+            {"pts": [(11.3, 23.25), (13.8, 23.15), (16.0, 23.00)],
+             "stroke": "#ea580c", "width": 3.0},
+            {"pts": [(11.3, 23.00), (16.0, 22.75)],
+             "stroke": "#0284c7", "width": 2.4, "dash": "4,3"},
         ],
         markers=[
             {"x": -10.5, "z": 25.98, "color": "#9a3412", "label": "Garasjegulv ~+25,9", "dy": -16},
             {"x": -5.2, "z": 25.80, "color": "#15803d", "label": "Trestamme (urørt rot)", "dx": -6, "dy": 22},
-            {"x": 0.6, "z": 25.52, "color": "#0f172a", "label": "Tun +25,5 (2,5 % →)", "dy": -16},
-            {"x": 3.7, "z": 25.42, "color": "#0284c7", "label": "Port-drensrenne (→ OV-kum)", "dx": -22, "dy": 30},
-            {"x": 7.8, "z": 25.60, "color": "#4f46e5", "label": "Fremt. garasjegulv +25,6", "dy": -14},
-            {"x": 11.3, "z": 24.60, "color": "#4f46e5", "label": "Ringmur Ø (~1,1 m)", "dx": 8, "dy": -10, "anchor": "start"},
-            {"x": 14.0, "z": 24.15, "color": "#0f766e", "label": "LOD-plen", "dx": -8, "dy": 22, "anchor": "end"},
+            {"x": 0.4, "z": 25.54, "color": "#0f172a", "label": "Tun +25,5", "dy": -15},
+            {"x": 3.7, "z": 25.48, "color": "#0284c7", "label": "Port-drensrenne", "dx": -40, "dy": 20},
+            {"x": 7.8, "z": 25.80, "color": "#4f46e5", "label": "1. etg garasje +25,8 (dekke 25 cm)", "dy": -14},
+            {"x": 7.8, "z": 24.45, "color": "#312e81", "label": "Fri takhøyde 2,30–2,35 m", "dy": 16},
+            {"x": 7.8, "z": 23.25, "color": "#4f46e5", "label": "Kjellergulv +23,25", "dy": 16},
+            {"x": 11.3, "z": 24.30, "color": "#ea580c", "label": "Port NØ (H=2,1 m)", "dx": 8, "dy": -12, "anchor": "start"},
+            {"x": 14.5, "z": 22.82, "color": "#0284c7", "label": "Gravitasjonsdren (<+23,0)", "dx": 4, "dy": 14, "anchor": "end"},
         ],
-        notes="KONKLUSJON B–B: 7,0 m manøvrering foran fremtidige porter (9,5 m til trestamme). Port-drensrenne + NØ-fall sikrer tørr garasje senere!"
+        notes="KONKLUSJON B–B: 1. etg (+25,8) i plan m/ tun + kjeller (+23,25, 2,35 m fri høyde) m/ port NØ ut til lavere østplen/Myrteveien. 0 pumpekum!"
     )
 
     # =========================================================================
@@ -591,18 +632,18 @@ def main():
     els.append(f'<rect x="{RX}" y="{py4}" width="{RW}" height="{ph4}" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>')
     els.append(f'<rect x="{RX}" y="{py4}" width="{RW}" height="46" rx="10" fill="#0f172a"/>')
     els.append(f'<rect x="{RX}" y="{py4+36}" width="{RW}" height="10" fill="#0f172a"/>')
-    els.append(f'<text x="{RX+18}" y="{py4+29}" font-size="16" font-weight="800" fill="#ffffff">INGENIØRVURDERING: PLASS, FREMTIDIG 7×10 GARASJE &amp; VANNSIKRING</text>')
+    els.append(f'<text x="{RX+18}" y="{py4+29}" font-size="16" font-weight="800" fill="#ffffff">INGENIØRVURDERING: PLASS, 7×10 GARASJE M/ KJELLER NØ &amp; VANNSIKRING</text>')
 
     # Left sub-column: Vehicle & Space scorecard
     c1x, c2x = RX + 18, RX + 482
-    els.append(f'<text x="{c1x}" y="{py4+72}" font-size="13.5" font-weight="800" fill="#0f172a">1. BILFLYT, TREET &amp; FREMTIDIG GARASJE</text>')
+    els.append(f'<text x="{c1x}" y="{py4+72}" font-size="13.5" font-weight="800" fill="#0f172a">1. BILFLYT, TREET &amp; GARASJE M/ KJELLER</text>')
     items_l = [
         ("OK", "#059669", "Innkjøring Myrteveien:", "5,4 m bred, 2,3 m vest for lyktestolpe"),
         ("OK", "#059669", "I dag (uten ny garasje):", "11,2 m bredde forbi tre, 3 p-plasser + Ø 10 m snu"),
         ("OK", "#4f46e5", "Med fremtidig 7×10 garasje:", "7,0 m til treets rotsone (9,5 m til stamme/G1)!"),
         ("OK", "#4f46e5", "Klaring garasje → hus:", "4,9 m rett gap til nord-overbygg (7,7 m diag.)"),
+        ("OK", "#ea580c", "Garasjekjeller + port NØ:", "1. etg +25,8 / kjeller +23,25 (H=2,35 m) • 6–7,5 % NØ"),
         ("OK", "#059669", "Varebil (6,5 m) & betongbil:", "Rett korridor fram til 3 m fra dør (stam tre 3,5 m)"),
-        ("OBS", "#d97706", "Østvegg 7×10 garasje:", "1,1 m fall under østvegg + 2,4 m til stort øst-tre"),
     ]
     for i, (badge, col, k, v) in enumerate(items_l):
         yy = py4 + 92 + i * 54
