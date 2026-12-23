@@ -260,21 +260,22 @@ def main():
 
     # 2) PLANNED COURTYARD / DRIVEWAY GRAVEL & PAVED DRIVING SURFACE (~235 m²)
     #    - Enters cleanly at Myrteveien x=-4.6..+0.8 (5.4 m wide, west of lamppost at x=+3.06!)
-    #    - Widens smoothly EASTWARD past existing garage (x=-5.0) & TREE root-zone (x=-2.7) out to x=+9.2!
-    #    - Stops cleanly at y=-10.2 (leaving 2.25 m dedicated pedestrian zone in front of north portal!)
+    #    - Curves smoothly EAST after y=-27 to stay 100 % OUTSIDE the BØK R=6.0 m root zone (east edge x=+0.78)!
+    #    - Widens out to x=+10.2 (9.4 m clear width EAST of the beech root zone during build & daily parking!)
     driveway_poly = [
         (-5.2, -34.2),   # Myrteveien west flare
         (1.6, -34.2),    # Myrteveien east flare (still 1.5 m clear west of lamppost!)
-        (1.2, -30.5),
-        (2.8, -26.0),
-        (9.2, -21.5),    # Widens smoothly eastward for 3 parking bays P1-P3!
-        (9.2, -12.2),    # East curb of parking bays
+        (1.4, -29.5),
+        (4.5, -24.5),    # Smooth NE sweep completely outside R=6.0 m beech root zone!
+        (10.0, -21.5),   # Widens smoothly eastward for 3 parking bays P1-P3!
+        (10.0, -12.2),   # East curb of parking bays
         (7.2, -10.2),    # Taper neatly past sunken east stairwell!
-        (-2.3, -10.2),   # South edge of car zone (north of pedestrian welcome strip!)
-        (-2.7, -13.5),   # Curves cleanly OUTSIDE the tree's 2.5 m root protection zone!
-        (-2.7, -17.8),
-        (-5.0, -18.2),   # Apron flush to existing garage east door!
-        (-5.5, -22.5),
+        (-1.2, -10.2),   # South edge of car zone (north of pedestrian welcome strip, clear of beech roots!)
+        (0.5, -12.6),    # Follows cleanly OUTSIDE the R=6.0 m beech root circle!
+        (0.95, -16.0),   # East tangent of R=6.0 m root zone (x = -5.22 + 6.0 = +0.78!)
+        (0.1, -19.8),
+        (-2.0, -22.8),   # Curves north outside R=6.0 m root zone!
+        (-4.6, -27.5),
         (-4.6, -30.5),
     ]
     els.append(f'<polygon points="{poly_pts(driveway_poly)}" fill="#e2e8f0" fill-opacity="0.72" stroke="#475569" stroke-width="2.4"/>')
@@ -387,41 +388,38 @@ def main():
     c_end = hpt(4.33, -12.8)
     els.append(f'<circle cx="{c_end[0]:.1f}" cy="{c_end[1]:.1f}" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.6"/>')
 
-    # 7) TURNING CIRCLE / 3-POINT TURN ZONE (Ø 10.0 m centered at x=+0.8, y=-15.5)
-    tc = hpt(0.8, -15.3)
-    els.append(f'<circle cx="{tc[0]:.1f}" cy="{tc[1]:.1f}" r="{4.8 * PPM:.1f}" fill="#10b981" fill-opacity="0.09" stroke="#059669" stroke-width="2.4" stroke-dasharray="10,6"/>')
+    # 7) TURNING CIRCLE / 3-POINT TURN ZONE (Ø 9.4 m shifted EAST of R=6.0 m beech root zone!)
+    tc = hpt(4.8, -16.0)
+    els.append(f'<circle cx="{tc[0]:.1f}" cy="{tc[1]:.1f}" r="{4.3 * PPM:.1f}" fill="#10b981" fill-opacity="0.09" stroke="#059669" stroke-width="2.2" stroke-dasharray="10,6"/>')
 
-    # 8) VEHICLE FLOW ARROWS
-    #    (a) Passenger car: Drive in from Myrteveien, turn/park or 3-point turn and drive OUT forward!
-    car_in = [(-2.4, -35.8), (-2.1, -29.0), (-0.5, -21.5), (1.0, -16.5), (1.8, -13.0)]
+    # 8) VEHICLE FLOW ARROWS (ROUTED 100 % OUTSIDE BØK R=6.0 m ROOT ZONE!)
+    #    (a) Passenger car: Drive in from Myrteveien, curve EAST past R=6.0 m root zone, park or turn!
+    car_in = [(-2.4, -35.8), (-2.0, -29.0), (0.8, -23.5), (2.4, -18.5), (2.8, -13.5)]
     els.append(f'<path d="{path_pts(car_in)}" fill="none" stroke="#059669" stroke-width="3.6" marker-end="url(#arrowGreen)"/>')
-    # Reverse arc into P2/P3 / 3-point turn loop
-    turn_arc = [(1.8, -13.0), (0.3, -11.5), (-1.4, -13.2), (-0.8, -18.5), (-1.2, -27.5), (-1.5, -35.5)]
-    els.append(f'<path d="{path_pts(turn_arc)}" fill="none" stroke="#059669" stroke-width="2.8" stroke-dasharray="7,5" marker-end="url(#arrowGreen)"/>')
-    # Garage straight-in / reverse-out arrow
-    gar_flow = [(-4.8, -20.1), (-0.5, -20.6), (2.2, -20.2)]
-    els.append(f'<path d="{path_pts(gar_flow)}" fill="none" stroke="#9a3412" stroke-width="2.6" stroke-dasharray="5,4"/>')
+    # Reverse arc / 3-point turn loop cleanly east of x=+0.8!
+    turn_arc = [(2.8, -13.5), (1.8, -11.5), (1.2, -14.8), (1.8, -21.0), (-0.8, -27.5), (-1.4, -35.5)]
+    els.append(f'<path d="{path_pts(turn_arc)}" fill="none" stroke="#059669" stroke-width="2.6" stroke-dasharray="7,5" marker-end="url(#arrowGreen)"/>')
 
-    #    (b) Delivery van (6.5 m) / Construction truck (10 m) approach corridor & drop-off zone!
-    truck_path = [(-2.0, -35.8), (-1.6, -26.0), (0.5, -18.5), (1.5, -12.0)]
+    #    (b) Delivery van (6.5 m) / Construction truck (10 m) corridor routed EAST of R=6.0 m root zone!
+    truck_path = [(-1.8, -35.8), (-1.2, -28.0), (1.8, -21.5), (2.4, -15.5), (1.8, -11.8)]
     els.append(f'<path d="{path_pts(truck_path)}" fill="none" stroke="#d97706" stroke-width="4.2" stroke-opacity="0.72" stroke-dasharray="14,7" marker-end="url(#arrowOrange)"/>')
-    # Ghost delivery van silhouette at unloading spot north of entrance
-    draw_car(els, 0.8, -12.0, length=5.8, width=2.05, angle_deg=90, fill="#b45309", stroke="#fef3c7", label="VAREBIL")
+    # Ghost delivery van silhouette at unloading spot north of entrance (outside R=6.0 m!)
+    draw_car(els, 2.2, -11.6, length=5.6, width=2.05, angle_deg=90, fill="#b45309", stroke="#fef3c7", label="VAREBIL")
 
-    # 9) THE TREE (exact KB A-001 position: x=-5.22, y=-16.03) + ROOT ZONE + OTHER TREES!
+    # 9) THE BEECH TREE (BØK — exact KB A-001 position: x=-5.22, y=-16.03) + REAL R=6.0 m ROOT ZONE!
     tx, ty = hpt(-5.22, -16.03)
-    # 2.5 m root protection zone (amber dashed ring)
-    els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{2.5 * PPM:.1f}" fill="#fef3c7" fill-opacity="0.40" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7,4"/>')
-    # Crown (Ø 5.6 m translucent green)
-    els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{2.8 * PPM:.1f}" fill="#16a34a" fill-opacity="0.38" stroke="#15803d" stroke-width="2.6"/>')
+    # 6.0 m REALISTIC BØK root protection zone (red-amber dashed protective fence — NO DIG / NO HEAVY TRUCKS!)
+    els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{6.0 * PPM:.1f}" fill="#fef3c7" fill-opacity="0.34" stroke="#dc2626" stroke-width="3.0" stroke-dasharray="9,5"/>')
+    # Crown (Ø 8.0 m translucent green for mature tall beech tree!)
+    els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{4.0 * PPM:.1f}" fill="#16a34a" fill-opacity="0.36" stroke="#15803d" stroke-width="2.4"/>')
     # Trunk center
-    els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="6.5" fill="#78350f" stroke="#ffffff" stroke-width="2"/>')
-    # Tree label pill (placed cleanly west of tree over empty lawn south of garage, clear of red dim pill!)
-    tl = hpt(-11.2, -14.2)
-    els.append(f'<line x1="{tl[0]+55:.1f}" y1="{tl[1]-4:.1f}" x2="{tx-10:.1f}" y2="{ty:.1f}" stroke="#15803d" stroke-width="1.8"/>')
-    els.append(f'<rect x="{tl[0]-86:.1f}" y="{tl[1]-22:.1f}" width="172" height="42" rx="6" fill="#ffffff" fill-opacity="0.96" stroke="#15803d" stroke-width="2"/>')
-    els.append(f'<text x="{tl[0]:.1f}" y="{tl[1]-4:.1f}" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">TREET (beholdes)</text>')
-    els.append(f'<text x="{tl[0]:.1f}" y="{tl[1]+13:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Rotsone R=2,5 m • Stames 3,5 m</text>')
+    els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="7.5" fill="#78350f" stroke="#ffffff" stroke-width="2.2"/>')
+    # Tree label pill (placed cleanly west over open lawn south of garage, clear of dim pill!)
+    tl = hpt(-13.6, -15.2)
+    els.append(f'<line x1="{tl[0]+78:.1f}" y1="{tl[1]-2:.1f}" x2="{tx-12:.1f}" y2="{ty:.1f}" stroke="#b91c1c" stroke-width="1.8"/>')
+    els.append(f'<rect x="{tl[0]-98:.1f}" y="{tl[1]-24:.1f}" width="196" height="46" rx="6" fill="#ffffff" fill-opacity="0.97" stroke="#dc2626" stroke-width="2.0"/>')
+    els.append(f'<text x="{tl[0]:.1f}" y="{tl[1]-5:.1f}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">GAMMEL BØK (R=6,0 m rot!)</text>')
+    els.append(f'<text x="{tl[0]:.1f}" y="{tl[1]+13:.1f}" text-anchor="middle" font-size="10.6" font-weight="700" fill="#b45309">Grunne røtter • Gjerdes inn (no-dig)</text>')
 
     # Big east tree (x=+13.66, y=-11.56)
     etx, ety = hpt(13.66, -11.56)
@@ -459,11 +457,11 @@ def main():
     els.append(f'<text x="{sk[0]+110:.1f}" y="{sk[1]-2:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">Overvannskum (-15 cm)</text>')
     els.append(f'<text x="{sk[0]+110:.1f}" y="{sk[1]+13:.1f}" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0369a1">Trappesluk + portrenne → LOD</text>')
 
-    # 11) EXACT MEASURED DIMENSIONS (RED / INDIGO CALLOUTS)
+    # 11) EXACT MEASURED DIMENSIONS (RED / INDIGO CALLOUTS — UPDATED FOR R=6.0 m BØK ROOT ZONE!)
     draw_dim(els, (-4.6, -34.6), (0.8, -34.6), "5,4 m innkjøring", color="#dc2626", offset_px=(-22, -20))
-    draw_dim(els, (-2.7, -16.0), (4.33, -16.0), "7,0 m rot → port", color="#4f46e5", offset_px=(0, -18))
-    draw_dim(els, (-5.2, -16.0), (-1.62, -7.93), "8,9 m tre → tilbygg", color="#b91c1c", offset_px=(-32, 22))
-    draw_dim(els, (-5.1, -19.8), (4.33, -19.8), "9,5 m mellom garasjer", color="#9a3412", offset_px=(-4, -18))
+    draw_dim(els, (0.78, -16.0), (4.33, -16.0), "3,55 m rot → vestport (OBS!)", color="#dc2626", offset_px=(8, -22))
+    draw_dim(els, (0.78, -18.5), (10.0, -18.5), "9,2 m fri bredde øst for rot", color="#059669", offset_px=(24, -18))
+    draw_dim(els, (-5.2, -16.0), (-1.62, -7.93), "8,9 m (2,9 m klar av rot)", color="#b91c1c", offset_px=(-12, 26))
     draw_dim(els, (5.5, -12.8), (5.5, -7.93), "4,9 m gap", color="#4f46e5", offset_px=(48, 0))
 
     # 12) SECTION CUT LINES A-A (N-S) & B-B (V-Ø)
@@ -579,26 +577,26 @@ def main():
     )
 
     # =========================================================================
-    # PANEL 3 (MIDDLE-RIGHT): TVERRSNITT B-B (VEST -> ØST, INKL. 2-ETG GARASJE M/ KJELLER)
+    # PANEL 3 (MIDDLE-RIGHT): TVERRSNITT B-B (VEST -> ØST, MED EKTE R=6,0 m BØK-ROTSONE!)
     # =========================================================================
     draw_profile_panel(
         els, RX, 572, RW, 428,
-        title="SNITT B–B: TVERRPROFIL (GARASJE → TRE → TUN → 7×10 GARASJE M/ KJELLER NØ)",
-        subtitle="1. etg garasje (+25,8) i plan med tunet • Kjeller (+23,25, fri høyde 2,35 m) med NØ-port ut mot lavere østplen — null pumpekum!",
+        title="SNITT B–B: TVERRPROFIL (GAMMEL BØK R=6,0 m → TUN → 7×10 GARASJE M/ KJELLER NØ)",
+        subtitle="Bøk har grunne, svært sårbare røtter (R=6 m → x=+0,8): Kjøring legges ØST for rotsone! Vestport på x=+4,3 gir kun 3,55 m klaring.",
         x_range=(-16, 16), y_range=(22.4, 27.2),
         zones=[
-            (-16.0, -5.2, "#ffedd5", "Eksist. garasje", "#9a3412"),
-            (-5.2, -2.7, "#dcfce7", "Tre + Rot", "#15803d"),
-            (-2.7, 4.3, "#e2e8f0", "Kjøre-/Portrom (7,0 m)", "#334155"),
+            (-16.0, -11.2, "#ffedd5", "Garasje", "#9a3412"),
+            (-11.2, 0.8, "#fef3c7", "BØK ROTSONE R=6,0 m (NO-DIG!)", "#b91c1c"),
+            (0.8, 4.3, "#e2e8f0", "3,55 m!", "#dc2626"),
             (4.3, 11.3, "#e0e7ff", "Fremt. 7×10 garasje m/ kjeller", "#3730a3"),
-            (11.3, 16.0, "#ffedd5", "NØ-adkomst / Østplen", "#c2410c"),
+            (11.3, 16.0, "#ffedd5", "NØ-port / Plen", "#c2410c"),
         ],
         curves=[
             # Existing terrain sloping W -> E
-            {"pts": [(-16, 26.4), (-12.5, 26.1), (-5.2, 25.8), (-2.7, 25.55), (2.0, 25.35), (8.0, 24.95), (12.0, 24.4), (16.0, 23.6)],
+            {"pts": [(-16, 26.4), (-12.5, 26.1), (-5.2, 25.8), (0.8, 25.45), (4.3, 25.30), (8.0, 24.95), (12.0, 24.4), (16.0, 23.6)],
              "stroke": "#64748b", "width": 2.0, "dash": "6,4"},
-            # Planned finished cross-section today (continuous gentle slope W -> E!)
-            {"pts": [(-16, 26.4), (-12.5, 26.05), (-5.2, 25.80), (-2.7, 25.60), (3.7, 25.48), (4.3, 25.80)],
+            # Planned finished cross-section: UNTOUCHED inside R=6.0 m beech root zone (-11.2..+0.8), engineered east of +0.8!
+            {"pts": [(0.8, 25.48), (3.7, 25.42), (4.3, 25.80)],
              "stroke": "#0f172a", "width": 3.4, "fill": "#cbd5e1", "fill_opacity": 0.25},
             # Future 7x10 m garage 1. etg deck (+25.80, 25 cm thick) + basement walls down to +23.25!
             {"pts": [(4.3, 25.80), (11.3, 25.80), (11.3, 25.55), (4.3, 25.55), (4.3, 25.80)],
@@ -612,17 +610,16 @@ def main():
              "stroke": "#0284c7", "width": 2.4, "dash": "4,3"},
         ],
         markers=[
-            {"x": -10.5, "z": 25.98, "color": "#9a3412", "label": "Garasjegulv ~+25,9", "dy": -16},
-            {"x": -5.2, "z": 25.80, "color": "#15803d", "label": "Trestamme (urørt rot)", "dx": -6, "dy": 22},
-            {"x": 0.4, "z": 25.54, "color": "#0f172a", "label": "Tun +25,5", "dy": -15},
-            {"x": 3.7, "z": 25.48, "color": "#0284c7", "label": "Port-drensrenne", "dx": -40, "dy": 20},
+            {"x": -5.2, "z": 25.80, "color": "#b91c1c", "label": "Bøk-stamme (urørt R=6 m!)", "dx": 0, "dy": -16},
+            {"x": -5.2, "z": 25.35, "color": "#b45309", "label": "Grunne finrøtter 15–40 cm", "dx": 0, "dy": 16},
+            {"x": 2.5, "z": 25.44, "color": "#dc2626", "label": "Kun 3,55 m til vestport", "dx": -26, "dy": 22},
             {"x": 7.8, "z": 25.80, "color": "#4f46e5", "label": "1. etg garasje +25,8 (dekke 25 cm)", "dy": -14},
             {"x": 7.8, "z": 24.45, "color": "#312e81", "label": "Fri takhøyde 2,30–2,35 m", "dy": 16},
             {"x": 7.8, "z": 23.25, "color": "#4f46e5", "label": "Kjellergulv +23,25", "dy": 16},
             {"x": 11.3, "z": 24.30, "color": "#ea580c", "label": "Port NØ (H=2,1 m)", "dx": 8, "dy": -12, "anchor": "start"},
             {"x": 14.5, "z": 22.82, "color": "#0284c7", "label": "Gravitasjonsdren (<+23,0)", "dx": 4, "dy": 14, "anchor": "end"},
         ],
-        notes="KONKLUSJON B–B: 1. etg (+25,8) i plan m/ tun + kjeller (+23,25, 2,35 m fri høyde) m/ port NØ ut til lavere østplen/Myrteveien. 0 pumpekum!"
+        notes="KONKLUSJON B–B: Med R=6,0 m bøk-rotsone bør fremt. garasje ha PORTER I NORDGAVLEN (0 konflikt med bøk) eller flyttes 2,5 m øst!"
     )
 
     # =========================================================================
@@ -632,18 +629,18 @@ def main():
     els.append(f'<rect x="{RX}" y="{py4}" width="{RW}" height="{ph4}" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>')
     els.append(f'<rect x="{RX}" y="{py4}" width="{RW}" height="46" rx="10" fill="#0f172a"/>')
     els.append(f'<rect x="{RX}" y="{py4+36}" width="{RW}" height="10" fill="#0f172a"/>')
-    els.append(f'<text x="{RX+18}" y="{py4+29}" font-size="16" font-weight="800" fill="#ffffff">INGENIØRVURDERING: PLASS, 7×10 GARASJE M/ KJELLER NØ &amp; VANNSIKRING</text>')
+    els.append(f'<text x="{RX+18}" y="{py4+29}" font-size="16" font-weight="800" fill="#ffffff">INGENIØRVURDERING: GAMMEL BØK (R=6 m), BILFLYT &amp; FREMTIDIG GARASJE</text>')
 
-    # Left sub-column: Vehicle & Space scorecard
+    # Left sub-column: Vehicle, Beech & Future Garage scorecard
     c1x, c2x = RX + 18, RX + 482
-    els.append(f'<text x="{c1x}" y="{py4+72}" font-size="13.5" font-weight="800" fill="#0f172a">1. BILFLYT, TREET &amp; GARASJE M/ KJELLER</text>')
+    els.append(f'<text x="{c1x}" y="{py4+72}" font-size="13.5" font-weight="800" fill="#0f172a">1. BØK (R=6,0 m), BILFLYT &amp; 7×10 GARASJE</text>')
     items_l = [
-        ("OK", "#059669", "Innkjøring Myrteveien:", "5,4 m bred, 2,3 m vest for lyktestolpe"),
-        ("OK", "#059669", "I dag (uten ny garasje):", "11,2 m bredde forbi tre, 3 p-plasser + Ø 10 m snu"),
-        ("OK", "#4f46e5", "Med fremtidig 7×10 garasje:", "7,0 m til treets rotsone (9,5 m til stamme/G1)!"),
-        ("OK", "#4f46e5", "Klaring garasje → hus:", "4,9 m rett gap til nord-overbygg (7,7 m diag.)"),
+        ("OBS", "#dc2626", "Gammel bøk (R=6,0 m rot):", "Svært sårbar — null graving/pukk/32t innenfor 6 m!"),
+        ("OK", "#059669", "I dag + byggefasen (DP02–06):", "Innkjøring svinger Ø forbi rot → 9,2 m fri bredde!"),
+        ("OBS", "#d97706", "Vestporter 7×10 garasje:", "Kun 3,55 m til rot! Velg NORD-PORTER eller flytt Ø."),
+        ("OK", "#4f46e5", "Klaring til hus & nord-kjeller:", "2,9 m klar av bøk-rot (bratt grøft NV) • 4,9 m gap."),
         ("OK", "#ea580c", "Garasjekjeller + port NØ:", "1. etg +25,8 / kjeller +23,25 (H=2,35 m) • 6–7,5 % NØ"),
-        ("OK", "#059669", "Varebil (6,5 m) & betongbil:", "Rett korridor fram til 3 m fra dør (stam tre 3,5 m)"),
+        ("OK", "#059669", "Varebil (6,5 m) & betongbil:", "Kjører helt øst for bøkerøttene fram til hoveddør!"),
     ]
     for i, (badge, col, k, v) in enumerate(items_l):
         yy = py4 + 92 + i * 54

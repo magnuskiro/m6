@@ -22,7 +22,7 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
    - **Vei-avskjæring ved Myrteveien:** Da Myrteveien ved innkjøringen (`+25,65`) ligger *høyere* enn midten av tunet (`+25,45`), etableres en diskret **`+7 cm` avskjæringsrygg** (eller slukrenne) rett innenfor avkjørselen slik at veivann ikke renner inn på tunet.
    - **Kontinuerlig `2,5–3 %` fall mot nord-øst & forberedt port-drensrenne (fremtidssikret for `7 × 10 m` garasje på østvegg-aksen!):** Nordre del av tunet faller **nord-østover** ut på østplenen (`+24,0` LOD — helt åpent selv om fremtidig `7 × 10 m` garasje bygges på `P1–P3`-feltet!). Langs fremtidig portlinje (`x ≈ +3,7`) forberedes drensrenne/sandfang koblet til senket overvannskum (`-15 cm`) slik at vann aldri renner inn i fremtidige garasjeporter.
    - **Trekkerør til fremtidig `7 × 10 m` garasje:** `Ø110 mm` strøm-/elbilrør legges klart fra nord-overbygg til **SV-hjørnet av fremtidig garasje (`4,9 m` nord for nord-tilbygget, fluktende med husets østvegg)** så tunet ikke må graves opp igjen senere.
-   - **Bevaring av eksisterende tre (`R = 2,5 m` rotsone):** Treet ved SØ-hjørnet av eksisterende garasje beholdes. **Ingen dyp graving eller tung komprimering nærmere enn `2,5 m` fra stammen.** Tunet utvides i stedet østover til **`11,2 m` fri bredde** forbi rotsonen (gir `3` p-plasser + `Ø 10 m` snusone + `9,0 m` rett ryggesone foran eksisterende garasje).
+   - **Bevaring av gammel bøk (`R = 6,0 m` rotsone — KRITISK!):** Det store bøketreet ved SØ-hjørnet av eksisterende garasje er eldre enn garasjen og har svært grunne, sårbare finrøtter (`15–40 cm` dybde). **Fysisk byggegjerde settes opp langs hele `R = 6,0 m`-sirkelen før gravemaskin starter — NULL graving, NULL masseoppfylling og NULL tung kjøring/komprimering innenfor `6,0 m` fra stammen!** Innkjøringen svinges i stedet mykt østover rett etter avkjørselen slik at hele kjøre- og anleggskorridoren (`9,2 m` fri bredde) går helt utenfor bøk-rotsonen. Nord-kjellerens NV-grøft (`2,9 m` klar av rotsonen) graves bratt/kontrollert.
    - **Forsterket bærelag (Trinn 1 anleggsvei):** Fiberduk klasse N3 + `30–40 cm` `0–63 mm` pukk dimensjonert for 32-tonns betong-/kranbiler (topplag grus/skifer tas i `DP10` etter råbygg).
 7. **Grovplanering & pukk-pute for sørterrasse (`4,0 m` dyp) & trinnfri gangsti vest (`~25 lm`):** Tas samtidig mens gravemaskinen er på tomta (sparer ny rigg/etablering i `DP10`).
 
@@ -61,8 +61,8 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
 
 ## 3. Arbeidsbeskrivelse per post
 
-### Post 1: Rigg, Drift, Kabelsikring & Tre-vern
-* Etablering av 8–15 tonns beltegraver (tiltrotator), sikker midlertidig gangadkomst for leieboere, og fysisk **avmerking/gjerding av `R = 2,5 m` rotsone** rundt treet ved garasjens SØ-hjørne.
+### Post 1: Rigg, Drift, Kabelsikring & Bøk-vern (`R = 6,0 m`)
+* Etablering av 8–15 tonns beltegraver (tiltrotator), sikker midlertidig gangadkomst for leieboere, og fysisk **inngjerding av `R = 6,0 m` rotsone** rundt gammel bøk ved garasjens SØ-hjørne (streng *no-dig / no-traffic*-sone).
 * Kontroll mot påviste kabler/rør (`400V`, garasjekabel, fiber, energibrønner, vann).
 * Laste, transportere og deponere overskuddsmasser (leire/torv); egnede steinmasser gjenbrukes.
 
@@ -97,7 +97,7 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
 
 | Post | Beskrivelse | Enhet | Mengde | Enh.pris (NOK) | Sum (NOK) |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **1.0** | Rigg, drift, kabelsikring & fysisk avmerking av treets `R=2,5 m` rotsone | RS | 1 | | |
+| **1.0** | Rigg, drift, kabelsikring & fysisk inngjerding av gammel bøk (`R=6,0 m` no-dig rotsone) | RS | 1 | | |
 | **2.1** | Utgraving nord-kjeller, øst-trapp, ringmur vest + kontrollert fjelluttak NV | RS / m³ | Anslått | | |
 | **2.2** | Senking av eksist. overvannskum nord (`-15 cm`) + drenering/XPS på gammel mur *(Faktura A)* | RS | 1 | | |
 | **2.3** | Massetransport & deponi av uegnede leire-/overskuddsmasser | m³ / tonn | Anslått | | |
