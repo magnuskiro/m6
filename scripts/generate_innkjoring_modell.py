@@ -466,17 +466,25 @@ def main():
     draw_water_arrow(els, (10.5, -19.2), (14.2, -18.8))
     draw_water_arrow(els, (-0.2, -8.5), (2.5, -10.4), "≥2 % vekk fra hus", offset_px=(-16, -15))
 
-    # Prepared drain line (drensrenne / sandfang) along x=+3.7 in front of future garage doors -> piped to lowered OV-kum!
-    port_drain = [(3.7, -21.2), (3.7, -12.2), (5.0, -9.8), (8.2, -6.8)]
-    els.append(f'<path d="{path_pts(port_drain)}" fill="none" stroke="#0284c7" stroke-width="3.4" stroke-dasharray="7,4"/>')
-    # Underground drainage pipe from sunken east stairwell (x=5.0, y=-6.8) -> lowered Overvannskum (x=8.2, y=-6.8) -> east steinkiste!
-    pipe_pts = [(5.0, -6.8), (8.2, -6.8), (12.8, -6.5)]
-    els.append(f'<path d="{path_pts(pipe_pts)}" fill="none" stroke="#0369a1" stroke-width="3.2" stroke-dasharray="4,4"/>')
-    sk = hpt(8.2, -6.8)
-    els.append(f'<circle cx="{sk[0]:.1f}" cy="{sk[1]:.1f}" r="9" fill="#0284c7" stroke="#ffffff" stroke-width="2.2"/>')
-    els.append(f'<rect x="{sk[0]+12:.1f}" y="{sk[1]-17:.1f}" width="196" height="36" rx="5" fill="#e0f2fe" fill-opacity="0.96" stroke="#0369a1" stroke-width="1.6"/>')
-    els.append(f'<text x="{sk[0]+110:.1f}" y="{sk[1]-2:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">Overvannskum (-15 cm)</text>')
-    els.append(f'<text x="{sk[0]+110:.1f}" y="{sk[1]+13:.1f}" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0369a1">Trappesluk + portrenne → LOD</text>')
+    # SEPARATE SYSTEM 1 (DRENS — DARK NAVY): Foundation drain -> lowered Drenskum (-15 cm, KUN rent drensvann!) -> gravity outlet east!
+    drens_pts = [(4.33, -7.2), (8.2, -6.2), (12.6, -5.8)]
+    els.append(f'<path d="{path_pts(drens_pts)}" fill="none" stroke="#1e3a8a" stroke-width="3.2" stroke-dasharray="3,4"/>')
+    dk = hpt(8.2, -6.2)
+    els.append(f'<circle cx="{dk[0]:.1f}" cy="{dk[1]:.1f}" r="8.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.0"/>')
+    els.append(f'<rect x="{dk[0]+14:.1f}" y="{dk[1]-17:.1f}" width="212" height="36" rx="5" fill="#eff6ff" fill-opacity="0.96" stroke="#1e3a8a" stroke-width="1.6"/>')
+    els.append(f'<text x="{dk[0]+120:.1f}" y="{dk[1]-2:.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e3a8a">1) Senket drenskum (-15 cm)</text>')
+    els.append(f'<text x="{dk[0]+120:.1f}" y="{dk[1]+13:.1f}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1d4ed8">KUN grunnmursdren (TEK17 § 13-14)</text>')
+
+    # SEPARATE SYSTEM 2 (OVERVANN — CYAN): Tight Ø110 pipe from port-drensrenne + trappesluk + roof downspouts -> OWN steinkiste/LOD east!
+    ov_port = [(3.7, -21.2), (3.7, -12.2), (5.0, -9.2), (12.8, -8.5)]
+    els.append(f'<path d="{path_pts(ov_port)}" fill="none" stroke="#0891b2" stroke-width="3.4" stroke-dasharray="8,4"/>')
+    ov_stair = [(5.0, -7.2), (5.8, -8.8), (12.8, -8.5)]
+    els.append(f'<path d="{path_pts(ov_stair)}" fill="none" stroke="#0891b2" stroke-width="3.0" stroke-dasharray="8,4"/>')
+    st_k = hpt(12.8, -8.5)
+    els.append(f'<rect x="{st_k[0]-9:.1f}" y="{st_k[1]-9:.1f}" width="18" height="18" rx="3" fill="#06b6d4" stroke="#ffffff" stroke-width="2.0"/>')
+    els.append(f'<rect x="{st_k[0]+14:.1f}" y="{st_k[1]-17:.1f}" width="198" height="36" rx="5" fill="#ecfeff" fill-opacity="0.96" stroke="#0891b2" stroke-width="1.6"/>')
+    els.append(f'<text x="{st_k[0]+113:.1f}" y="{st_k[1]-2:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#155e75">2) Egen OV-steinkiste (LOD)</text>')
+    els.append(f'<text x="{st_k[0]+113:.1f}" y="{st_k[1]+13:.1f}" text-anchor="middle" font-size="10.0" font-weight="700" fill="#0e7490">Tett Ø110: sluk, tak &amp; portrenne</text>')
 
     # 11) EXACT MEASURED DIMENSIONS (MAXBO 7.5 m + R=6 m TRUMPET, 6.7 m PIAZZA, 4.1 m TRAILER GAP!)
     draw_dim(els, (-5.0, -34.8), (2.55, -34.8), "7,5 m grense (11 m trompet)", color="#dc2626", offset_px=(-14, -22))
@@ -545,7 +553,7 @@ def main():
         ("#fef3c7", "#b45309", "Skjermet gangplass & trinnfri sti vest"),
         ("#059669", "#059669", "Personbil flyt & Ø 10 m snusone (ut forlengs)"),
         ("#d97706", "#d97706", "Varebil (6,5 m) / Betongbil (10 m) ankomst"),
-        ("#0284c7", "#0284c7", "Overvann: NØ → LOD + port-drensrenne → OV-kum"),
+        ("#0891b2", "#0891b2", "2 separate vannløp: Drenskum (dren) vs. tett OV → steinkiste"),
     ]
     for idx, (fcol, scol, txt) in enumerate(leg_items):
         yy = ly + 34 + idx * 21.2
@@ -579,9 +587,10 @@ def main():
             # House 1F floor & basement floor (red)
             {"pts": [(26.2, 26.10), (32.0, 26.10)], "stroke": "#dc2626", "width": 3.4},
             {"pts": [(26.2, 23.70), (32.0, 23.70)], "stroke": "#991b1b", "width": 2.6, "dash": "5,3"},
-            # Sunken basement stairwell & drainage pipe to lowered sump (blue)
+            # Separate foundation drain (dark blue) to lowered Drenskum + separate tight OV pipe (cyan) from trappesluk to own steinkiste!
             {"pts": [(26.2, 25.70), (27.4, 25.16), (29.2, 25.16)], "stroke": "#ea580c", "width": 2.8},
-            {"pts": [(27.8, 24.85), (24.5, 23.35)], "stroke": "#0284c7", "width": 2.8, "dash": "4,3"},
+            {"pts": [(27.8, 24.85), (23.2, 24.15)], "stroke": "#0891b2", "width": 2.6, "dash": "7,4"},
+            {"pts": [(26.4, 23.55), (24.5, 23.35)], "stroke": "#1e3a8a", "width": 2.6, "dash": "3,3"},
         ],
         markers=[
             {"x": 1.2, "z": 25.65, "color": "#334155", "label": "Vei +25,65", "dx": -2, "dy": 19, "anchor": "start"},
@@ -591,7 +600,8 @@ def main():
             {"x": 29.0, "z": 26.10, "color": "#dc2626", "label": "1. etg +26,1 (C+26,8)", "dy": -10},
             {"x": 28.4, "z": 25.16, "color": "#ea580c", "label": "Repos +25,16", "dx": 6, "dy": -10},
             {"x": 29.0, "z": 23.70, "color": "#991b1b", "label": "Kjeller +23,7 (C+24,4)", "dy": 16},
-            {"x": 24.5, "z": 23.35, "color": "#0284c7", "label": "Senket OV-kum +23,3 (-15 cm)", "dx": -24, "dy": 16},
+            {"x": 23.2, "z": 24.15, "color": "#0891b2", "label": "Tett OV-rør → egen steinkiste", "dx": -56, "dy": -10},
+            {"x": 24.5, "z": 23.35, "color": "#1e3a8a", "label": "Senket drenskum +23,3 (KUN dren!)", "dx": -36, "dy": 16},
         ],
         notes="KONKLUSJON A–A: Svak helling (~1,5–2 %) gir trinnfri adkomst og null bratte knekker. Vann ledes IKKE mot Myrteveien — det ledes østover (se B–B)!"
     )
@@ -675,8 +685,8 @@ def main():
     items_r = [
         ("1", "#0284c7", "Vei-avskjæring (Myrteveien):", "Vei (+25,65) > tun (+25,45) → lag +7 cm rygg/renne!"),
         ("2", "#0284c7", "Nord-øst fall (forbi ny garasje):", "Nord-tunet renner NØ ut på plen (+24,0) — alltid åpent!"),
-        ("3", "#0284c7", "Port-drensrenne (x=+3,7):", "Fanger tunvann foran fremt. porter → senket OV-kum."),
-        ("4", "#0284c7", "Kjellertrapp + taknedløp:", "+6 cm oppkant + trappesluk → senket OV-kum (-15 cm)."),
+        ("3", "#0891b2", "Separat overvann (TEK17 § 13-14):", "Trappesluk, tak & portrenne → tette Ø110 til egen steinkiste!"),
+        ("4", "#1e3a8a", "Separat drenskum (-15 cm):", "Tar KUN rent grunnmursdren (null tilbakeslag fra tak/tun!)."),
         ("⚡", "#dc2626", "Trekkerør i DP02 (viktig!):", "Legg Ø110 rør klar til fremt. garasje SV-hjørne nå!"),
         ("i", "#475569", "Kotesystem (referanse):", "Byggesak C-kote ≈ DTM1 (NN2000) + 0,70 m."),
     ]
