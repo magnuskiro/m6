@@ -1,0 +1,631 @@
+#!/usr/bin/env python3
+"""
+Genererer skalert ingeniørmodell for Innkjøring, Tun, Bilflyt, Koter & Vannhåndtering
+på nordsiden av Myrteveien 6 (Gnr 140 / Bnr 371, 3152 Tolvsrød, Tønsberg kommune).
+
+Bygger direkte på kalibrert Vestfoldkart 1:500 (19/12-2026), KB Arkitekter A-001 tre-posisjoner,
+Kartverket DTM1 (NN2000) og godkjent Konsolidering-geometri (A-001/A-201/A-301):
+  - Panel 1 (Venstre): Skalert plan (~1:200) med eksisterende garasje, treet (rotsone R=2,5 m),
+    lyktestolpe, nytt nord-overbygg (5,95×2,10 m), senket øst-kjellertrapp (-0,54 m),
+    3 p-plasser + garasjeplass, snusone (Ø 10 m), vare-/betongbil-trasé og overvannspiler.
+  - Panel 2 (Øverst høyre): Lengdesnitt A-A (Nord -> Sør: Myrteveien -> Tun -> Nord-portal -> Kjeller).
+  - Panel 3 (Midt høyre): Tverrsnitt B-B (Vest -> Øst: Trollheggveien -> Garasje -> Treet -> Tun -> Østplen LOD).
+  - Panel 4 (Nederst høyre): Nøkkeltall, kapasitetssjekk og 4-punkts vannsikring.
+
+Utdata:
+  - assets/images/drawings/modell_innkjoring_nord.svg
+  - assets/images/drawings/modell_innkjoring_nord.png
+  - assets/images/drawings/modell_innkjoring_nord.pdf
+"""
+
+import base64
+import io
+import math
+import os
+import subprocess
+from PIL import Image
+
+OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
+BASE_PNG = os.path.join(OUT_DIR, "vestfoldkart_base_1_500.png")
+
+# Exact calibration on vestfoldkart_base_1_500.png (1900 x 2300 px)
+BASE_PPM = 23.62205  # px/m at 1:500
+ANG = 17.9           # deg
+RAD = math.radians(ANG)
+C, S = math.cos(RAD), math.sin(RAD)
+HCX, HCY = 883.39, 976.00
+RCX = HCX * C - HCY * S
+RCY = HCX * S + HCY * C
+
+# Tight crop around Myrteveien + Garage + Tree + Courtyard + North half of house + East lawn
+CROP_X0, CROP_Y0 = 140, 55
+CROP_X1, CROP_Y1 = 1360, 1275  # 1220 x 1220 px (~51.6 m x 51.6 m)
+CROP_W = CROP_X1 - CROP_X0
+CROP_H = CROP_Y1 - CROP_Y0
+
+# Final SVG canvas (widescreen 2400 x 1540)
+W, H = 2400, 1540
+MAP_OX, MAP_OY = 36, 118
+MAP_W, MAP_H = 1360, 1360  # scale factor = 1360 / 1220 = 1.11475 -> 26.333 px/m!
+SCALE = MAP_W / float(CROP_W)
+PPM = BASE_PPM * SCALE
+
+# Right column panels
+RX = 1424
+RW = 940
+
+
+def esc(t):
+    return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def house_to_base_px(xm, ym):
+    rx = RCX + xm * BASE_PPM
+    ry = RCY + ym * BASE_PPM
+    return (rx * C + ry * S, -rx * S + ry * C)
+
+
+def hpt(xm, ym):
+    """Convert local house coords in meters -> SVG coords inside left map panel."""
+    bx, by = house_to_base_px(xm, ym)
+    return (MAP_OX + (bx - CROP_X0) * SCALE, MAP_OY + (by - CROP_Y0) * SCALE)
+
+
+def poly_pts(corners_m):
+    return " ".join(f"{hpt(x, y)[0]:.1f},{hpt(x, y)[1]:.1f}" for x, y in corners_m)
+
+
+def path_pts(pts_m, closed=False):
+    parts = [f"M {hpt(pts_m[0][0], pts_m[0][1])[0]:.1f} {hpt(pts_m[0][0], pts_m[0][1])[1]:.1f}"]
+    for x, y in pts_m[1:]:
+        px, py = hpt(x, y)
+        parts.append(f"L {px:.1f} {py:.1f}")
+    if closed:
+        parts.append("Z")
+    return " ".join(parts)
+
+
+def rect_m(x1, y1, x2, y2):
+    return [(x1, y1), (x2, y1), (x2, y2), (x1, y2)]
+
+
+def draw_car(els, cx, cy, length=4.7, width=1.85, angle_deg=0.0, fill="#1e293b", stroke="#ffffff", label=None):
+    """Draw a sleek top-down car silhouette in local house meter coords (angle_deg: 0 = facing +x east, 90 = facing +y south)."""
+    a = math.radians(angle_deg)
+    ca, sa = math.cos(a), math.sin(a)
+
+    def loc(u, v):
+        return hpt(cx + u * ca - v * sa, cy + u * sa + v * ca)
+
+    hl, hw = length / 2.0, width / 2.0
+    body = [loc(-hl, -hw), loc(hl, -hw), loc(hl, hw), loc(-hl, hw)]
+    pts_str = " ".join(f"{p[0]:.1f},{p[1]:.1f}" for p in body)
+    els.append(f'<polygon points="{pts_str}" fill="{fill}" fill-opacity="0.82" stroke="{stroke}" stroke-width="1.8" stroke-linejoin="round"/>')
+    # Windshield & rear glass
+    ws = [loc(hl * 0.18, -hw * 0.78), loc(hl * 0.56, -hw * 0.72), loc(hl * 0.56, hw * 0.72), loc(hl * 0.18, hw * 0.78)]
+    els.append(f'<polygon points="{" ".join(f"{p[0]:.1f},{p[1]:.1f}" for p in ws)}" fill="#bae6fd" fill-opacity="0.85"/>')
+    rw = [loc(-hl * 0.65, -hw * 0.72), loc(-hl * 0.35, -hw * 0.76), loc(-hl * 0.35, hw * 0.76), loc(-hl * 0.65, hw * 0.72)]
+    els.append(f'<polygon points="{" ".join(f"{p[0]:.1f},{p[1]:.1f}" for p in rw)}" fill="#bae6fd" fill-opacity="0.65"/>')
+    if label:
+        pc = hpt(cx, cy)
+        els.append(f'<text x="{pc[0]:.1f}" y="{pc[1]+4:.1f}" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">{esc(label)}</text>')
+
+
+def draw_dim(els, p1_m, p2_m, label, color="#dc2626", offset_px=(0, -14)):
+    x1, y1 = hpt(*p1_m)
+    x2, y2 = hpt(*p2_m)
+    mx, my = (x1 + x2) / 2.0 + offset_px[0], (y1 + y2) / 2.0 + offset_px[1]
+    els.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="2.4" stroke-dasharray="7,4"/>')
+    els.append(f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="4.2" fill="{color}"/>')
+    els.append(f'<circle cx="{x2:.1f}" cy="{y2:.1f}" r="4.2" fill="{color}"/>')
+    bw = max(64, len(label) * 8.2 + 16)
+    els.append(f'<rect x="{mx - bw/2:.1f}" y="{my - 13:.1f}" width="{bw:.1f}" height="23" rx="5" fill="#ffffff" fill-opacity="0.95" stroke="{color}" stroke-width="1.6"/>')
+    els.append(f'<text x="{mx:.1f}" y="{my + 3.5:.1f}" text-anchor="middle" font-size="13.5" font-weight="800" fill="{color}">{esc(label)}</text>')
+
+
+def draw_kote_pill(els, pos_m, text, bg="#ffffff", fg="#0f172a", stroke="#334155", offset_px=(0, 0)):
+    px, py = hpt(*pos_m)
+    px += offset_px[0]
+    py += offset_px[1]
+    bw = max(56, len(text) * 7.5 + 14)
+    els.append(f'<rect x="{px - bw/2:.1f}" y="{py - 11:.1f}" width="{bw:.1f}" height="21" rx="4" fill="{bg}" fill-opacity="0.96" stroke="{stroke}" stroke-width="1.4"/>')
+    els.append(f'<text x="{px:.1f}" y="{py + 3.5:.1f}" text-anchor="middle" font-size="12.2" font-weight="800" fill="{fg}">{esc(text)}</text>')
+
+
+def draw_water_arrow(els, p1_m, p2_m, label=None, offset_px=(0, -8)):
+    x1, y1 = hpt(*p1_m)
+    x2, y2 = hpt(*p2_m)
+    els.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#0284c7" stroke-width="3.2" marker-end="url(#arrowBlue)"/>')
+    if label:
+        mx, my = (x1 + x2) / 2.0 + offset_px[0], (y1 + y2) / 2.0 + offset_px[1]
+        bw = len(label) * 7.2 + 12
+        els.append(f'<rect x="{mx - bw/2:.1f}" y="{my - 10:.1f}" width="{bw:.1f}" height="19" rx="4" fill="#e0f2fe" fill-opacity="0.95" stroke="#0284c7" stroke-width="1.1"/>')
+        els.append(f'<text x="{mx:.1f}" y="{my + 3.5:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">{esc(label)}</text>')
+
+
+def draw_profile_panel(els, ox, oy, pw, ph, title, subtitle, x_range, y_range, curves, markers, zones, notes):
+    """Draw a clean engineering elevation profile with dual NN2000 (left) and KB C-kote (right) axes."""
+    els.append(f'<rect x="{ox}" y="{oy}" width="{pw}" height="{ph}" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>')
+    els.append(f'<rect x="{ox}" y="{oy}" width="{pw}" height="52" rx="10" fill="#0f172a"/>')
+    els.append(f'<rect x="{ox}" y="{oy+42}" width="{pw}" height="10" fill="#0f172a"/>')
+    els.append(f'<text x="{ox+18}" y="{oy+24}" font-size="16" font-weight="800" fill="#ffffff">{esc(title)}</text>')
+    els.append(f'<text x="{ox+18}" y="{oy+43}" font-size="12" font-weight="500" fill="#94a3b8">{esc(subtitle)}</text>')
+
+    gx0, gy0 = ox + 66, oy + 72
+    gx1, gy1 = ox + pw - 74, oy + ph - 58
+    gw, gh = gx1 - gx0, gy1 - gy0
+    xmin, xmax = x_range
+    ymin, ymax = y_range
+
+    def px(xm):
+        return gx0 + (xm - xmin) / (xmax - xmin) * gw
+
+    def py(zm):
+        return gy1 - (zm - ymin) / (ymax - ymin) * gh
+
+    # Background plot area
+    els.append(f'<rect x="{gx0}" y="{gy0}" width="{gw}" height="{gh}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>')
+
+    # Highlighted vertical zones (e.g., Garage, Tree Root Zone, Courtyard, East Lawn LOD)
+    for zx1, zx2, zfill, zlbl, zcol in zones:
+        x_a, x_b = px(zx1), px(zx2)
+        els.append(f'<rect x="{x_a:.1f}" y="{gy0}" width="{x_b - x_a:.1f}" height="{gh}" fill="{zfill}" fill-opacity="0.32"/>')
+        els.append(f'<text x="{(x_a+x_b)/2:.1f}" y="{gy0+15}" text-anchor="middle" font-size="11" font-weight="800" fill="{zcol}">{esc(zlbl)}</text>')
+
+    # Horizontal gridlines (every 0.5 m)
+    z = math.ceil(ymin * 2) / 2.0
+    while z <= ymax + 1e-6:
+        y = py(z)
+        major = abs(z - round(z)) < 1e-6
+        els.append(f'<line x1="{gx0}" y1="{y:.1f}" x2="{gx1}" y2="{y:.1f}" stroke="{"#cbd5e1" if major else "#e2e8f0"}" stroke-width="{"1.2" if major else "0.8"}" stroke-dasharray="{"" if major else "3,3"}"/>')
+        if major:
+            els.append(f'<text x="{gx0-8}" y="{y+4:.1f}" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">+{z:.0f},0</text>')
+            els.append(f'<text x="{gx1+8}" y="{y+4:.1f}" text-anchor="start" font-size="11.2" font-weight="700" fill="#0369a1">C+{z+0.7:.1f}</text>')
+        z += 0.5
+
+    # Axis titles
+    els.append(f'<text x="{gx0-46}" y="{(gy0+gy1)/2:.1f}" text-anchor="middle" font-size="11" font-weight="800" fill="#334155" transform="rotate(-90 {gx0-46} {(gy0+gy1)/2:.1f})">DTM1 (NN2000)</text>')
+    els.append(f'<text x="{gx1+58}" y="{(gy0+gy1)/2:.1f}" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1" transform="rotate(90 {gx1+58} {(gy0+gy1)/2:.1f})">Byggesak C-kote</text>')
+
+    # Vertical gridlines (every 5 m)
+    step = 5
+    xv = math.ceil(xmin / step) * step
+    while xv <= xmax + 1e-6:
+        x = px(xv)
+        els.append(f'<line x1="{x:.1f}" y1="{gy0}" x2="{x:.1f}" y2="{gy1}" stroke="#e2e8f0" stroke-width="0.9"/>')
+        els.append(f'<text x="{x:.1f}" y="{gy1+16}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">{xv:.0f} m</text>')
+        xv += step
+
+    # Curves (filled ground or line)
+    for curve in curves:
+        pts = [(px(x), py(z)) for x, z in curve["pts"]]
+        d = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+        if curve.get("fill"):
+            dfill = d + f" L {pts[-1][0]:.1f} {gy1:.1f} L {pts[0][0]:.1f} {gy1:.1f} Z"
+            els.append(f'<path d="{dfill}" fill="{curve["fill"]}" fill-opacity="{curve.get("fill_opacity", 0.2)}"/>')
+        dash = f' stroke-dasharray="{curve["dash"]}"' if curve.get("dash") else ""
+        els.append(f'<path d="{d}" fill="none" stroke="{curve["stroke"]}" stroke-width="{curve.get("width", 2.8)}"{dash} stroke-linejoin="round"/>')
+
+    # Markers & callouts
+    for m in markers:
+        mx, my = px(m["x"]), py(m["z"])
+        els.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="4.5" fill="{m["color"]}" stroke="#ffffff" stroke-width="1.5"/>')
+        tx, ty = mx + m.get("dx", 0), my + m.get("dy", -12)
+        anchor = m.get("anchor", "middle")
+        els.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}" font-size="11.5" font-weight="800" fill="{m["color"]}">{esc(m["label"])}</text>')
+
+    # Footer note strip
+    els.append(f'<rect x="{ox+14}" y="{oy+ph-34}" width="{pw-28}" height="24" rx="5" fill="#f1f5f9"/>')
+    els.append(f'<text x="{ox+24}" y="{oy+ph-18}" font-size="11.8" font-weight="700" fill="#1e293b">{esc(notes)}</text>')
+
+
+def main():
+    # Prepare tightly cropped base map image as embedded PNG
+    im = Image.open(BASE_PNG).convert("RGB")
+    crop = im.crop((CROP_X0, CROP_Y0, CROP_X1, CROP_Y1))
+    buf = io.BytesIO()
+    crop.save(buf, format="PNG", optimize=True)
+    b64_map = base64.b64encode(buf.getvalue()).decode("ascii")
+
+    els = []
+
+    # --- DEFS ---
+    els.append(f'''<defs>
+      <clipPath id="mapClip"><rect x="{MAP_OX}" y="{MAP_OY}" width="{MAP_W}" height="{MAP_H}" rx="8"/></clipPath>
+      <pattern id="lodHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="12" stroke="#0d9488" stroke-width="2.2" stroke-opacity="0.35"/>
+      </pattern>
+      <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+      </marker>
+      <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+      <marker id="arrowOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+      </marker>
+    </defs>''')
+
+    # =========================================================================
+    # PANEL 1 (LEFT): SCALED PLAN (~1:200) ON VESTFOLDKART 19/12-2026
+    # =========================================================================
+    els.append(f'<g clip-path="url(#mapClip)">')
+    els.append(f'<image xlink:href="data:image/png;base64,{b64_map}" href="data:image/png;base64,{b64_map}" x="{MAP_OX}" y="{MAP_OY}" width="{MAP_W}" height="{MAP_H}" opacity="0.88"/>')
+
+    # 1) EAST LAWN LOD INFILTRATION ZONE (east of courtyard, sloping +25.0 -> +23.5!)
+    lod_poly = [
+        (9.2, -25.0), (15.5, -24.0), (16.5, -14.5), (12.5, -7.5), (7.5, -7.5), (9.2, -12.0)
+    ]
+    els.append(f'<polygon points="{poly_pts(lod_poly)}" fill="url(#lodHatch)" stroke="#0d9488" stroke-width="2.0" stroke-dasharray="8,5"/>')
+
+    # 2) PLANNED COURTYARD / DRIVEWAY GRAVEL & PAVED DRIVING SURFACE (~235 m²)
+    #    - Enters cleanly at Myrteveien x=-4.6..+0.8 (5.4 m wide, west of lamppost at x=+3.06!)
+    #    - Widens smoothly EASTWARD past existing garage (x=-5.0) & TREE root-zone (x=-2.7) out to x=+9.2!
+    #    - Stops cleanly at y=-10.2 (leaving 2.25 m dedicated pedestrian zone in front of north portal!)
+    driveway_poly = [
+        (-5.2, -34.2),   # Myrteveien west flare
+        (1.6, -34.2),    # Myrteveien east flare (still 1.5 m clear west of lamppost!)
+        (1.2, -30.5),
+        (2.8, -26.0),
+        (9.2, -21.5),    # Widens smoothly eastward for 3 parking bays P1-P3!
+        (9.2, -12.2),    # East curb of parking bays
+        (7.2, -10.2),    # Taper neatly past sunken east stairwell!
+        (-2.3, -10.2),   # South edge of car zone (north of pedestrian welcome strip!)
+        (-2.7, -13.5),   # Curves cleanly OUTSIDE the tree's 2.5 m root protection zone!
+        (-2.7, -17.8),
+        (-5.0, -18.2),   # Apron flush to existing garage east door!
+        (-5.5, -22.5),
+        (-4.6, -30.5),
+    ]
+    els.append(f'<polygon points="{poly_pts(driveway_poly)}" fill="#e2e8f0" fill-opacity="0.72" stroke="#475569" stroke-width="2.4"/>')
+
+    # 3) PEDESTRIAN WELCOME PLAZA & STEP-FREE PATH TO TROLLHEGGVEIEN (separated from cars!)
+    ped_plaza = [
+        (-4.8, -10.2), (4.5, -10.2), (4.5, -7.93), (-1.62, -7.93), (-1.62, -5.83), (-4.8, -5.83)
+    ]
+    els.append(f'<polygon points="{poly_pts(ped_plaza)}" fill="#fef3c7" fill-opacity="0.82" stroke="#b45309" stroke-width="2.0"/>')
+    # Step-free west garden path to Trollheggveien (bins/mailbox, C+26,4)
+    west_path = [(-4.8, -8.8), (-9.5, -8.5), (-14.5, -9.8), (-19.2, -11.0)]
+    els.append(f'<path d="{path_pts(west_path)}" fill="none" stroke="#d97706" stroke-width="{1.3 * PPM:.1f}" stroke-opacity="0.35" stroke-linecap="round"/>')
+    els.append(f'<path d="{path_pts(west_path)}" fill="none" stroke="#b45309" stroke-width="2.4" stroke-dasharray="8,5" stroke-linecap="round"/>')
+
+    # 4) EXISTING GARAGE (NV, 7.6 x 4.3 m, exact calibrated Vestfoldkart corners!)
+    gar_poly = [(-13.15, -21.31), (-5.60, -22.32), (-5.04, -18.04), (-12.59, -17.04)]
+    els.append(f'<polygon points="{poly_pts(gar_poly)}" fill="#fb923c" fill-opacity="0.78" stroke="#9a3412" stroke-width="2.8"/>')
+    # Garage east door highlight
+    els.append(f'<line x1="{hpt(-5.45, -21.2)[0]:.1f}" y1="{hpt(-5.45, -21.2)[1]:.1f}" x2="{hpt(-5.18, -19.1)[0]:.1f}" y2="{hpt(-5.18, -19.1)[1]:.1f}" stroke="#0f172a" stroke-width="5.5"/>')
+    # Garage label pill cleanly NORTH of garage (zero overlap with G1 car silhouette!)
+    gc = hpt(-9.6, -24.4)
+    els.append(f'<rect x="{gc[0]-92:.1f}" y="{gc[1]-21:.1f}" width="184" height="39" rx="6" fill="#fff7ed" fill-opacity="0.96" stroke="#9a3412" stroke-width="1.8"/>')
+    els.append(f'<text x="{gc[0]:.1f}" y="{gc[1]-4:.1f}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#431407">EKSIST. GARASJE (G1)</text>')
+    els.append(f'<text x="{gc[0]:.1f}" y="{gc[1]+12:.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#9a3412">7,6 × 4,3 m (~28 m²) • Port mot Ø</text>')
+
+    # 5) HOUSE + NEW NORTH EXTENSION + SUNKEN BASEMENT STAIRWELL + WEST WING + NV BALCONY
+    # Existing main house
+    els.append(f'<polygon points="{poly_pts(rect_m(-4.33, -5.83, 4.33, 5.83))}" fill="#fde68a" fill-opacity="0.65" stroke="#0f172a" stroke-width="3.0"/>')
+    # New North Extension (5.95 x 2.10 m) — split portal west (-1.62..+0.93) + bod east (+0.93..+4.33)
+    els.append(f'<polygon points="{poly_pts(rect_m(-1.62, -7.93, 4.33, -5.83))}" fill="#ef4444" fill-opacity="0.48" stroke="#b91c1c" stroke-width="3.0"/>')
+    els.append(f'<line x1="{hpt(0.93, -7.93)[0]:.1f}" y1="{hpt(0.93, -7.93)[1]:.1f}" x2="{hpt(0.93, -5.83)[0]:.1f}" y2="{hpt(0.93, -5.83)[1]:.1f}" stroke="#991b1b" stroke-width="2.0" stroke-dasharray="4,3"/>')
+    # Entrance door marker on north portal
+    els.append(f'<line x1="{hpt(-0.95, -7.93)[0]:.1f}" y1="{hpt(-0.95, -7.93)[1]:.1f}" x2="{hpt(0.35, -7.93)[0]:.1f}" y2="{hpt(0.35, -7.93)[1]:.1f}" stroke="#0f172a" stroke-width="5.5"/>')
+    # Sunken exterior basement stair east of north ext (1.30 x 2.10 m, repos -0.54 m)
+    els.append(f'<polygon points="{poly_pts(rect_m(4.33, -7.93, 5.63, -5.83))}" fill="#fb923c" fill-opacity="0.62" stroke="#c2410c" stroke-width="2.4"/>')
+    # 3 steps lines inside stairwell
+    for sy in [-7.55, -7.25, -6.95]:
+        p_a, p_b = hpt(4.42, sy), hpt(5.54, sy)
+        els.append(f'<line x1="{p_a[0]:.1f}" y1="{p_a[1]:.1f}" x2="{p_b[0]:.1f}" y2="{p_b[1]:.1f}" stroke="#7c2d12" stroke-width="1.4"/>')
+    # West wing 2-story + NV cantilevered glass balcony
+    els.append(f'<polygon points="{poly_pts(rect_m(-7.33, -2.38, -4.33, 2.39))}" fill="#ef4444" fill-opacity="0.42" stroke="#b91c1c" stroke-width="2.6"/>')
+    els.append(f'<polygon points="{poly_pts(rect_m(-7.33, -3.97, -4.33, -2.38))}" fill="#38bdf8" fill-opacity="0.42" stroke="#0369a1" stroke-width="2.2" stroke-dasharray="6,3"/>')
+    # 3 east basement lightwells
+    for y1_p, y2_p in [(1.40, 2.60), (4.50, 5.70)]:
+        els.append(f'<polygon points="{poly_pts(rect_m(4.33, -5.83 + y1_p, 5.08, -5.83 + y2_p))}" fill="#38bdf8" fill-opacity="0.55" stroke="#0369a1" stroke-width="1.8"/>')
+
+    hc = hpt(0.0, -1.2)
+    els.append(f'<text x="{hc[0]:.1f}" y="{hc[1]-10:.1f}" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">MYRTEVEIEN 6</text>')
+    els.append(f'<text x="{hc[0]:.1f}" y="{hc[1]+9:.1f}" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e293b">1. etg: +26,1 (C+26,8)</text>')
+    els.append(f'<text x="{hc[0]:.1f}" y="{hc[1]+26:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Planert: +25,7 (C+26,4)</text>')
+
+    # 6) 3 PARKING BAYS (P1, P2, P3 on EAST edge: x=+4.0..+9.0, y=-20.5..-12.55) + 1 GARAGE BAY (G1)
+    bay_ys = [(-20.5, -17.85, "P1"), (-17.85, -15.20, "P2"), (-15.20, -12.55, "P3")]
+    for y1, y2, plbl in bay_ys:
+        els.append(f'<polygon points="{poly_pts(rect_m(4.0, y1, 9.0, y2))}" fill="#10b981" fill-opacity="0.22" stroke="#047857" stroke-width="2.0" stroke-dasharray="5,3"/>')
+        draw_car(els, 6.55, (y1 + y2) / 2.0, length=4.5, width=1.82, angle_deg=180, fill="#0f766e", stroke="#ecfdf5", label=plbl)
+    # Optional car parked in garage (dashed)
+    draw_car(els, -8.5, -19.8, length=4.4, width=1.80, angle_deg=-8, fill="#7c2d12", stroke="#ffedd5", label="G1")
+
+    # 7) TURNING CIRCLE / 3-POINT TURN ZONE (Ø 10.0 m centered at x=+0.8, y=-15.5)
+    tc = hpt(0.8, -15.3)
+    els.append(f'<circle cx="{tc[0]:.1f}" cy="{tc[1]:.1f}" r="{4.8 * PPM:.1f}" fill="#10b981" fill-opacity="0.09" stroke="#059669" stroke-width="2.4" stroke-dasharray="10,6"/>')
+
+    # 8) VEHICLE FLOW ARROWS
+    #    (a) Passenger car: Drive in from Myrteveien, turn/park or 3-point turn and drive OUT forward!
+    car_in = [(-2.4, -35.8), (-2.1, -29.0), (-0.5, -21.5), (1.0, -16.5), (1.8, -13.0)]
+    els.append(f'<path d="{path_pts(car_in)}" fill="none" stroke="#059669" stroke-width="3.6" marker-end="url(#arrowGreen)"/>')
+    # Reverse arc into P2/P3 / 3-point turn loop
+    turn_arc = [(1.8, -13.0), (0.3, -11.5), (-1.4, -13.2), (-0.8, -18.5), (-1.2, -27.5), (-1.5, -35.5)]
+    els.append(f'<path d="{path_pts(turn_arc)}" fill="none" stroke="#059669" stroke-width="2.8" stroke-dasharray="7,5" marker-end="url(#arrowGreen)"/>')
+    # Garage straight-in / reverse-out arrow
+    gar_flow = [(-4.8, -20.1), (-0.5, -20.6), (2.2, -20.2)]
+    els.append(f'<path d="{path_pts(gar_flow)}" fill="none" stroke="#9a3412" stroke-width="2.6" stroke-dasharray="5,4"/>')
+
+    #    (b) Delivery van (6.5 m) / Construction truck (10 m) approach corridor & drop-off zone!
+    truck_path = [(-2.0, -35.8), (-1.6, -26.0), (0.5, -18.5), (1.5, -12.0)]
+    els.append(f'<path d="{path_pts(truck_path)}" fill="none" stroke="#d97706" stroke-width="4.2" stroke-opacity="0.72" stroke-dasharray="14,7" marker-end="url(#arrowOrange)"/>')
+    # Ghost delivery van silhouette at unloading spot north of entrance
+    draw_car(els, 0.8, -12.0, length=5.8, width=2.05, angle_deg=90, fill="#b45309", stroke="#fef3c7", label="VAREBIL")
+
+    # 9) THE TREE (exact KB A-001 position: x=-5.22, y=-16.03) + ROOT ZONE + OTHER TREES!
+    tx, ty = hpt(-5.22, -16.03)
+    # 2.5 m root protection zone (amber dashed ring)
+    els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{2.5 * PPM:.1f}" fill="#fef3c7" fill-opacity="0.40" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7,4"/>')
+    # Crown (Ø 5.6 m translucent green)
+    els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{2.8 * PPM:.1f}" fill="#16a34a" fill-opacity="0.38" stroke="#15803d" stroke-width="2.6"/>')
+    # Trunk center
+    els.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="6.5" fill="#78350f" stroke="#ffffff" stroke-width="2"/>')
+    # Tree label pill (placed cleanly west of tree over empty lawn south of garage, clear of red dim pill!)
+    tl = hpt(-11.2, -14.2)
+    els.append(f'<line x1="{tl[0]+55:.1f}" y1="{tl[1]-4:.1f}" x2="{tx-10:.1f}" y2="{ty:.1f}" stroke="#15803d" stroke-width="1.8"/>')
+    els.append(f'<rect x="{tl[0]-86:.1f}" y="{tl[1]-22:.1f}" width="172" height="42" rx="6" fill="#ffffff" fill-opacity="0.96" stroke="#15803d" stroke-width="2"/>')
+    els.append(f'<text x="{tl[0]:.1f}" y="{tl[1]-4:.1f}" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">TREET (beholdes)</text>')
+    els.append(f'<text x="{tl[0]:.1f}" y="{tl[1]+13:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Rotsone R=2,5 m • Stames 3,5 m</text>')
+
+    # Big east tree (x=+13.66, y=-11.56)
+    etx, ety = hpt(13.66, -11.56)
+    els.append(f'<circle cx="{etx:.1f}" cy="{ety:.1f}" r="{3.6 * PPM:.1f}" fill="#16a34a" fill-opacity="0.32" stroke="#15803d" stroke-width="2.0"/>')
+    els.append(f'<circle cx="{etx:.1f}" cy="{ety:.1f}" r="5.5" fill="#78350f" stroke="#ffffff" stroke-width="1.6"/>')
+    els.append(f'<text x="{etx:.1f}" y="{ety+4:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">Stort tre Ø</text>')
+
+    # Lamppost on Myrteveien (x=+3.06, y=-32.36)
+    lpx, lpy = hpt(3.06, -32.36)
+    els.append(f'<circle cx="{lpx:.1f}" cy="{lpy:.1f}" r="9" fill="#facc15" stroke="#0f172a" stroke-width="2.4"/>')
+    els.append(f'<rect x="{lpx+14:.1f}" y="{lpy-12:.1f}" width="128" height="24" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#0f172a" stroke-width="1.5"/>')
+    els.append(f'<text x="{lpx+78:.1f}" y="{lpy+4:.1f}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Lyktestolpe (beholdes)</text>')
+
+    # 10) STORMWATER & DRAINAGE OVERLAY (BLUE ARROWS + SUMP + CURB!)
+    # Cutoff crown/slot at Myrteveien entrance (prevents road water from entering!)
+    p_c1, p_c2 = hpt(-4.8, -33.3), hpt(1.2, -33.3)
+    els.append(f'<line x1="{p_c1[0]:.1f}" y1="{p_c1[1]:.1f}" x2="{p_c2[0]:.1f}" y2="{p_c2[1]:.1f}" stroke="#0284c7" stroke-width="4.5" stroke-dasharray="6,4"/>')
+    # Surface runoff arrows: 2.5-3 % eastward cross-slope -> east lawn LOD!
+    draw_water_arrow(els, (-2.0, -28.0), (2.2, -26.5), "2,5 % fall Ø", offset_px=(8, -12))
+    draw_water_arrow(els, (-1.8, -22.5), (3.8, -21.5), "2,5–3 % tverrfall Ø", offset_px=(0, -14))
+    draw_water_arrow(els, (8.6, -19.2), (12.8, -18.8), "LOD-avrenning", offset_px=(8, -14))
+    draw_water_arrow(els, (8.6, -13.5), (12.2, -13.2))
+    draw_water_arrow(els, (-0.2, -8.5), (2.8, -10.8), "≥2 % vekk fra hus", offset_px=(-12, -16))
+
+    # Underground drainage pipe from sunken east stairwell (x=5.0, y=-6.8) -> lowered Overvannskum (x=8.2, y=-6.8) -> east steinkiste!
+    pipe_pts = [(5.0, -6.8), (8.2, -6.8), (12.8, -6.5)]
+    els.append(f'<path d="{path_pts(pipe_pts)}" fill="none" stroke="#0369a1" stroke-width="3.2" stroke-dasharray="4,4"/>')
+    sk = hpt(8.2, -6.8)
+    els.append(f'<circle cx="{sk[0]:.1f}" cy="{sk[1]:.1f}" r="9" fill="#0284c7" stroke="#ffffff" stroke-width="2.2"/>')
+    els.append(f'<rect x="{sk[0]+12:.1f}" y="{sk[1]-17:.1f}" width="184" height="36" rx="5" fill="#e0f2fe" fill-opacity="0.96" stroke="#0369a1" stroke-width="1.6"/>')
+    els.append(f'<text x="{sk[0]+104:.1f}" y="{sk[1]-2:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">Overvannskum (-15 cm)</text>')
+    els.append(f'<text x="{sk[0]+104:.1f}" y="{sk[1]+13:.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0369a1">Trappesluk + taknedløp → LOD</text>')
+
+    # 11) EXACT MEASURED DIMENSIONS (RED CALLOUTS)
+    draw_dim(els, (-4.6, -34.6), (0.8, -34.6), "5,4 m innkjøring", color="#dc2626", offset_px=(-22, -20))
+    draw_dim(els, (-2.7, -16.0), (9.0, -16.0), "11,2 m fri bredde forbi tre", color="#dc2626", offset_px=(14, -22))
+    draw_dim(els, (-5.2, -16.0), (-1.62, -7.93), "8,9 m tre → tilbygg", color="#b91c1c", offset_px=(-32, 22))
+    draw_dim(els, (-5.1, -19.8), (4.0, -19.8), "9,0 m ryggesone garasje", color="#9a3412", offset_px=(0, -18))
+
+    # 12) SECTION CUT LINES A-A (N-S) & B-B (V-Ø)
+    a1, a2 = hpt(-0.8, -37.2), hpt(-0.8, -4.8)
+    els.append(f'<line x1="{a1[0]:.1f}" y1="{a1[1]:.1f}" x2="{a2[0]:.1f}" y2="{a2[1]:.1f}" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="14,6,3,6"/>')
+    for pt, tag in [(a1, "A"), (a2, "A")]:
+        els.append(f'<circle cx="{pt[0]:.1f}" cy="{pt[1]:.1f}" r="13" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>')
+        els.append(f'<text x="{pt[0]:.1f}" y="{pt[1]+5:.1f}" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">{tag}</text>')
+
+    b1, b2 = hpt(-15.5, -16.8), hpt(15.5, -16.8)
+    els.append(f'<line x1="{b1[0]:.1f}" y1="{b1[1]:.1f}" x2="{b2[0]:.1f}" y2="{b2[1]:.1f}" stroke="#db2777" stroke-width="2.2" stroke-dasharray="14,6,3,6"/>')
+    for pt, tag in [(b1, "B"), (b2, "B")]:
+        els.append(f'<circle cx="{pt[0]:.1f}" cy="{pt[1]:.1f}" r="13" fill="#db2777" stroke="#ffffff" stroke-width="2"/>')
+        els.append(f'<text x="{pt[0]:.1f}" y="{pt[1]+5:.1f}" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">{tag}</text>')
+
+    # 13) DTM1 (NN2000) SPOT ELEVATIONS ON PLAN
+    draw_kote_pill(els, (-4.5, -32.2), "+25,8 (vei V)", bg="#f1f5f9", stroke="#334155", offset_px=(-36, 0))
+    draw_kote_pill(els, (1.0, -32.0), "+25,5 (rygg)", bg="#e0f2fe", fg="#0369a1", stroke="#0284c7", offset_px=(0, 14))
+    draw_kote_pill(els, (10.5, -31.8), "+24,4 (vei Ø)", bg="#f1f5f9", stroke="#64748b")
+    draw_kote_pill(els, (-13.5, -24.5), "+26,2 (vest)", bg="#f1f5f9", stroke="#64748b")
+    draw_kote_pill(els, (-0.5, -25.0), "+25,5 (tun)", bg="#ffffff", stroke="#0f172a")
+    draw_kote_pill(els, (9.8, -16.0), "+25,0 (kant Ø)", bg="#ccfbf1", fg="#0f766e", stroke="#0d9488", offset_px=(24, 0))
+    draw_kote_pill(els, (14.2, -19.5), "+24,0 (plen)", bg="#ccfbf1", fg="#0f766e", stroke="#0d9488")
+    draw_kote_pill(els, (-0.3, -8.9), "+25,7 / C+26,4", bg="#fef3c7", fg="#92400e", stroke="#b45309", offset_px=(-42, -8))
+    draw_kote_pill(els, (5.0, -5.0), "Repos +25,16", bg="#ffedd5", fg="#9a3412", stroke="#ea580c", offset_px=(34, 8))
+
+    # Label for Trollheggveien path & LOD zone
+    pl_lbl = hpt(-12.5, -9.8)
+    els.append(f'<rect x="{pl_lbl[0]-92:.1f}" y="{pl_lbl[1]-26:.1f}" width="184" height="23" rx="5" fill="#fef3c7" fill-opacity="0.96" stroke="#b45309" stroke-width="1.4"/>')
+    els.append(f'<text x="{pl_lbl[0]:.1f}" y="{pl_lbl[1]-10:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">Trinnfri sti → Trollheggvn.</text>')
+
+    lod_lbl = hpt(13.2, -21.8)
+    els.append(f'<rect x="{lod_lbl[0]-78:.1f}" y="{lod_lbl[1]-14:.1f}" width="156" height="34" rx="5" fill="#ffffff" fill-opacity="0.94" stroke="#0d9488" stroke-width="1.5"/>')
+    els.append(f'<text x="{lod_lbl[0]:.1f}" y="{lod_lbl[1]+1:.1f}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">ØSTPLEN (LOD)</text>')
+    els.append(f'<text x="{lod_lbl[0]:.1f}" y="{lod_lbl[1]+15:.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0d9488">Naturlig infiltrasjon</text>')
+
+    # North Arrow & Scale Bar inside bottom-left of map
+    nx, ny = MAP_OX + 52, MAP_OY + 54
+    els.append(f'<circle cx="{nx}" cy="{ny}" r="30" fill="#ffffff" fill-opacity="0.94" stroke="#0f172a" stroke-width="2"/>')
+    els.append(f'<polygon points="{nx},{ny-22} {nx+10},{ny+10} {nx},{ny+3} {nx-10},{ny+10}" fill="#0f172a"/>')
+    els.append(f'<text x="{nx}" y="{ny+23}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">N</text>')
+
+    # Graphic scale bar (0 - 15 m) bottom-left of map
+    sbx, sby = MAP_OX + 22, MAP_OY + MAP_H - 58
+    els.append(f'<rect x="{sbx-10}" y="{sby-24}" width="{15*PPM+38:.1f}" height="68" rx="7" fill="#ffffff" fill-opacity="0.95" stroke="#0f172a" stroke-width="1.6"/>')
+    els.append(f'<text x="{sbx}" y="{sby-7}" font-size="12.5" font-weight="800" fill="#0f172a">MÅLESTOKK (PLAN ~1:200 PÅ VESTFOLDKART)</text>')
+    for i in range(3):
+        fill = "#0f172a" if i % 2 == 0 else "#ffffff"
+        els.append(f'<rect x="{sbx + i*5*PPM:.1f}" y="{sby+3}" width="{5*PPM:.1f}" height="11" fill="{fill}" stroke="#0f172a" stroke-width="1.4"/>')
+        els.append(f'<text x="{sbx + i*5*PPM:.1f}" y="{sby+31}" font-size="12" font-weight="700" fill="#334155">{i*5} m</text>')
+    els.append(f'<text x="{sbx + 15*PPM:.1f}" y="{sby+31}" font-size="12" font-weight="700" fill="#334155">15 m</text>')
+
+    # Legend box bottom-right of map
+    lx, ly, lw, lh = MAP_OX + MAP_W - 410, MAP_OY + MAP_H - 166, 392, 148
+    els.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="8" fill="#ffffff" fill-opacity="0.96" stroke="#0f172a" stroke-width="1.8"/>')
+    els.append(f'<text x="{lx+14}" y="{ly+22}" font-size="13" font-weight="800" fill="#0f172a">TEGNFORKLARING (PLAN)</text>')
+    leg_items = [
+        ("#e2e8f0", "#475569", "Kjøretun / grus / belegning (~235 m²)"),
+        ("#fef3c7", "#b45309", "Skjermet gangplass & trinnfri sti vest"),
+        ("#059669", "#059669", "Personbil flyt & Ø 10 m snusone (ut forlengs)"),
+        ("#d97706", "#d97706", "Varebil (6,5 m) / Betongbil (10 m) ankomst"),
+        ("#0284c7", "#0284c7", "Overvannsfall (2,5–3 % Ø → LOD + sluk)"),
+    ]
+    for idx, (fcol, scol, txt) in enumerate(leg_items):
+        yy = ly + 36 + idx * 21
+        els.append(f'<rect x="{lx+14}" y="{yy}" width="18" height="12" rx="2" fill="{fcol}" stroke="{scol}" stroke-width="1.5"/>')
+        els.append(f'<text x="{lx+40}" y="{yy+10.5}" font-size="11.8" font-weight="700" fill="#1e293b">{esc(txt)}</text>')
+
+    els.append('</g>')
+    els.append(f'<rect x="{MAP_OX}" y="{MAP_OY}" width="{MAP_W}" height="{MAP_H}" fill="none" stroke="#0f172a" stroke-width="2.6" rx="8"/>')
+
+    # =========================================================================
+    # PANEL 2 (TOP-RIGHT): LENGDESNITT A-A (NORD -> SØR)
+    # =========================================================================
+    draw_profile_panel(
+        els, RX, 118, RW, 428,
+        title="SNITT A–A: LENGDEPROFIL (MYRTEVEIEN → TUN → NORD-PORTAL → KJELLER)",
+        subtitle="Viser hvorfor tunet blir flatt og vintertrygt (1–3 %) — og hvorfor vann MÅ ledes sideveis østover, ikke ut i Myrteveien!",
+        x_range=(0, 32), y_range=(22.8, 27.0),
+        zones=[
+            (0, 3.0, "#cbd5e1", "Myrteveien", "#334155"),
+            (3.0, 23.8, "#e2e8f0", "Innkjøring & Snutun (21 m)", "#475569"),
+            (23.8, 26.2, "#fef3c7", "Gangplass", "#92400e"),
+            (26.2, 32.0, "#fee2e2", "Nord-overbygg / Hus", "#991b1b"),
+        ],
+        curves=[
+            # Existing terrain (dashed gray)
+            {"pts": [(0, 25.65), (2.5, 25.60), (8, 25.40), (15, 25.35), (21, 25.55), (26.2, 25.70), (32, 25.75)],
+             "stroke": "#64748b", "width": 2.0, "dash": "6,4"},
+            # Planned finished driveway & courtyard grade (solid slate/blue)
+            {"pts": [(0, 25.65), (2.2, 25.65), (3.5, 25.72), (10, 25.50), (17, 25.45), (23.8, 25.60), (26.2, 25.70)],
+             "stroke": "#0f172a", "width": 3.4, "fill": "#cbd5e1", "fill_opacity": 0.25},
+            # House 1F floor & basement floor (red)
+            {"pts": [(26.2, 26.10), (32.0, 26.10)], "stroke": "#dc2626", "width": 3.4},
+            {"pts": [(26.2, 23.70), (32.0, 23.70)], "stroke": "#991b1b", "width": 2.6, "dash": "5,3"},
+            # Sunken basement stairwell & drainage pipe to lowered sump (blue)
+            {"pts": [(26.2, 25.70), (27.4, 25.16), (29.2, 25.16)], "stroke": "#ea580c", "width": 2.8},
+            {"pts": [(27.8, 24.85), (24.5, 23.35)], "stroke": "#0284c7", "width": 2.8, "dash": "4,3"},
+        ],
+        markers=[
+            {"x": 1.2, "z": 25.65, "color": "#334155", "label": "Vei +25,65", "dx": -2, "dy": 19, "anchor": "start"},
+            {"x": 3.5, "z": 25.72, "color": "#0284c7", "label": "Avskjæringsrygg (+7 cm)", "dx": 42, "dy": -14},
+            {"x": 15.0, "z": 25.45, "color": "#0f172a", "label": "Tun +25,45 (tverrfall 2,5–3 % Ø →)", "dy": -16},
+            {"x": 26.2, "z": 25.70, "color": "#b45309", "label": "Planert +25,7 (C+26,4)", "dx": -34, "dy": -14},
+            {"x": 29.0, "z": 26.10, "color": "#dc2626", "label": "1. etg +26,1 (C+26,8)", "dy": -10},
+            {"x": 28.4, "z": 25.16, "color": "#ea580c", "label": "Repos +25,16", "dx": 6, "dy": -10},
+            {"x": 29.0, "z": 23.70, "color": "#991b1b", "label": "Kjeller +23,7 (C+24,4)", "dy": 16},
+            {"x": 24.5, "z": 23.35, "color": "#0284c7", "label": "Senket OV-kum +23,3 (-15 cm)", "dx": -24, "dy": 16},
+        ],
+        notes="KONKLUSJON A–A: Svak helling (~1,5–2 %) gir trinnfri adkomst og null bratte knekker. Vann ledes IKKE mot Myrteveien — det ledes østover (se B–B)!"
+    )
+
+    # =========================================================================
+    # PANEL 3 (MIDDLE-RIGHT): TVERRSNITT B-B (VEST -> ØST)
+    # =========================================================================
+    draw_profile_panel(
+        els, RX, 572, RW, 428,
+        title="SNITT B–B: TVERRPROFIL (VEST → GARASJE → TREET → TUN → ØSTPLEN LOD)",
+        subtitle="Utnytter det naturlige 2,5 m fallet mot østplen: Redder treet, sparer høye støttemurer og løser 100 % av overvannet!",
+        x_range=(-16, 16), y_range=(23.2, 27.2),
+        zones=[
+            (-16.0, -5.2, "#ffedd5", "Eksist. garasje (NV)", "#9a3412"),
+            (-5.2, -2.7, "#dcfce7", "Tre + Rotsone", "#15803d"),
+            (-2.7, 4.0, "#e2e8f0", "Kjøre- & Snusone (6,7 m)", "#334155"),
+            (4.0, 9.0, "#d1fae5", "P1–P3 (5,0 m)", "#047857"),
+            (9.0, 16.0, "#ccfbf1", "Østplen / LOD", "#0f766e"),
+        ],
+        curves=[
+            # Existing terrain sloping W -> E
+            {"pts": [(-16, 26.4), (-12.5, 26.1), (-5.2, 25.8), (-2.7, 25.55), (2.0, 25.35), (8.0, 24.95), (12.0, 24.4), (16.0, 23.7)],
+             "stroke": "#64748b", "width": 2.0, "dash": "6,4"},
+            # Planned finished cross-section (continuous 2.5-3.0 % eastward slope!)
+            {"pts": [(-16, 26.4), (-12.5, 26.05), (-5.2, 25.80), (-2.7, 25.60), (4.0, 25.40), (9.0, 25.25), (11.5, 24.75), (16.0, 23.75)],
+             "stroke": "#0f172a", "width": 3.4, "fill": "#cbd5e1", "fill_opacity": 0.25},
+            # Water flow arrows along top of planned grade
+            {"pts": [(-2.0, 25.72), (8.8, 25.40), (13.5, 24.45)],
+             "stroke": "#0284c7", "width": 3.0, "dash": "8,4"},
+        ],
+        markers=[
+            {"x": -10.5, "z": 25.98, "color": "#9a3412", "label": "Garasjegulv ~+25,9", "dy": -16},
+            {"x": -5.2, "z": 25.80, "color": "#15803d", "label": "Trestamme (urørt rot!)", "dx": -6, "dy": 22},
+            {"x": 0.8, "z": 25.50, "color": "#0f172a", "label": "Tun +25,5 (2,5–3 % fall → Ø)", "dy": -18},
+            {"x": 6.5, "z": 25.32, "color": "#047857", "label": "P-plasser +25,3", "dy": 20},
+            {"x": 9.0, "z": 25.25, "color": "#0284c7", "label": "Avrenning over plen-kant", "dx": 30, "dy": -18},
+            {"x": 13.5, "z": 24.30, "color": "#0f766e", "label": "LOD-infiltrasjon (+24,0)", "dx": -22, "dy": 24, "anchor": "end"},
+        ],
+        notes="KONKLUSJON B–B: 11,2 m fri bredde mellom treets rotsone og østkant. Minimal graving ved treet, ingen støttemur mot vest, 100 % gravitasjons-LOD!"
+    )
+
+    # =========================================================================
+    # PANEL 4 (BOTTOM-RIGHT): ENGINEERING SCORECARD & 4-POINT WATER CHECKLIST
+    # =========================================================================
+    py4, ph4 = 1026, 452
+    els.append(f'<rect x="{RX}" y="{py4}" width="{RW}" height="{ph4}" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>')
+    els.append(f'<rect x="{RX}" y="{py4}" width="{RW}" height="46" rx="10" fill="#0f172a"/>')
+    els.append(f'<rect x="{RX}" y="{py4+36}" width="{RW}" height="10" fill="#0f172a"/>')
+    els.append(f'<text x="{RX+18}" y="{py4+29}" font-size="16" font-weight="800" fill="#ffffff">INGENIØRVURDERING: PLASS, BILFLYT, TREET &amp; VANNHÅNDTERING</text>')
+
+    # Left sub-column: Vehicle & Space scorecard
+    c1x, c2x = RX + 18, RX + 482
+    els.append(f'<text x="{c1x}" y="{py4+72}" font-size="13.5" font-weight="800" fill="#0f172a">1. BILFLYT, PARKERING &amp; LEVERINGER</text>')
+    items_l = [
+        ("OK", "#059669", "Innkjøring Myrteveien:", "5,4 m bred, 2,3 m vest for lyktestolpe"),
+        ("OK", "#059669", "Forbi eksist. garasje:", "9,0 m rett ryggesone foran port (G1)"),
+        ("OK", "#059669", "Forbi treet (rotsone):", "11,2 m fri bredde (8,9 m tre → tilbygg)"),
+        ("OK", "#059669", "Parkering & snuing:", "3 p-plasser (P1–P3) + Ø 10 m snusone"),
+        ("OK", "#059669", "Varebil (6,5 m):", "Kjører helt fram til 3 m fra hoveddør"),
+        ("OBS", "#d97706", "Betong-/kranbil (10 m):", "Stam opp tre til 3,5 m + 0–63 pukk (DP02)"),
+    ]
+    for i, (badge, col, k, v) in enumerate(items_l):
+        yy = py4 + 92 + i * 54
+        els.append(f'<rect x="{c1x}" y="{yy}" width="444" height="46" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>')
+        els.append(f'<rect x="{c1x+8}" y="{yy+11}" width="38" height="22" rx="4" fill="{col}"/>')
+        els.append(f'<text x="{c1x+27}" y="{yy+26}" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">{badge}</text>')
+        els.append(f'<text x="{c1x+56}" y="{yy+19}" font-size="12.2" font-weight="800" fill="#0f172a">{esc(k)}</text>')
+        els.append(f'<text x="{c1x+56}" y="{yy+37}" font-size="11.5" font-weight="600" fill="#475569">{esc(v)}</text>')
+
+    # Right sub-column: Grades, Tree & 4-point Water defense
+    els.append(f'<text x="{c2x}" y="{py4+72}" font-size="13.5" font-weight="800" fill="#0369a1">2. KOTER &amp; 4-PUNKTS VANNSIKRING (LOD)</text>')
+    items_r = [
+        ("1", "#0284c7", "Vei-avskjæring (Myrteveien):", "Vei (+25,65) er høyere enn tun (+25,45) → lag +7 cm rygg/renne!"),
+        ("2", "#0284c7", "Tverrfall 2,5–3 % mot øst:", "All overflatevann renner østover ut på 3 752 m² plen (LOD)."),
+        ("3", "#0284c7", "Senket kjellertrapp (+25,16):", "+6 cm betongoppkant + trappesluk → senket OV-kum (-15 cm)."),
+        ("4", "#0284c7", "Taknedløp & drenering:", "Rør rett til senket OV-kum (+23,3) → steinkiste i østskråning."),
+        ("!", "#15803d", "Treet kan beholdes:", "Unngå dyp graving nærmere enn 2,5 m fra stammen!"),
+        ("i", "#475569", "Kotesystem (referanse):", "Byggesak C-kote ≈ DTM1 (NN2000) + 0,70 m (f.eks. C+26,4 ≈ +25,7)."),
+    ]
+    for i, (badge, col, k, v) in enumerate(items_r):
+        yy = py4 + 92 + i * 54
+        els.append(f'<rect x="{c2x}" y="{yy}" width="440" height="46" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>')
+        els.append(f'<circle cx="{c2x+22}" cy="{yy+23}" r="12" fill="{col}"/>')
+        els.append(f'<text x="{c2x+22}" y="{yy+27.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">{badge}</text>')
+        els.append(f'<text x="{c2x+42}" y="{yy+19}" font-size="12.0" font-weight="800" fill="#0f172a">{esc(k)}</text>')
+        els.append(f'<text x="{c2x+42}" y="{yy+37}" font-size="11.0" font-weight="600" fill="#334155">{esc(v)}</text>')
+
+    # Assemble full SVG
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        f'style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">',
+        f'<rect width="{W}" height="{H}" fill="#f1f5f9"/>',
+        f'<rect x="0" y="0" width="{W}" height="96" fill="#0f172a"/>',
+        f'<rect x="0" y="90" width="{W}" height="6" fill="#0284c7"/>',
+        f'<text x="36" y="44" font-size="30" font-weight="800" fill="#ffffff">{esc("INNKJØRING, TUN, BILFLYT, KOTER & VANNHÅNDTERING — MYRTEVEIEN 6 (NORD)")}</text>',
+        f'<text x="36" y="75" font-size="16.5" font-weight="500" fill="#cbd5e1">{esc("Kalibrert modell på Vestfoldkart (19/12-2026) + Kartverket DTM1 (NN2000) + KB Arkitekter A-001 • Eksist. garasje, treet, nytt nord-overbygg & LOD-overvann")}</text>',
+    ]
+    svg.extend(els)
+
+    # Bottom footer strip
+    svg.append(f'<text x="36" y="{H - 18}" font-size="13" font-weight="600" fill="#64748b">{esc("Myrteveien 6 (Gnr 140 / Bnr 371, Tønsberg) • Modellgrunnlag: Vestfoldkart 1:500 (19/12-2026), DTM1 NN2000, Konsolidering A-001/A-201/A-301 • Koordineres ved befaring DP02 (grunnarbeid)")}</text>')
+    svg.append("</svg>")
+
+    out_svg = os.path.join(OUT_DIR, "modell_innkjoring_nord.svg")
+    out_png = os.path.join(OUT_DIR, "modell_innkjoring_nord.png")
+    out_pdf = os.path.join(OUT_DIR, "modell_innkjoring_nord.pdf")
+    with open(out_svg, "w", encoding="utf-8") as f:
+        f.write("\n".join(svg))
+    subprocess.run(["inkscape", out_svg, "--export-type=png", f"--export-filename={out_png}", "--export-width=2400"], check=True)
+    subprocess.run(["inkscape", out_svg, "--export-type=pdf", f"--export-filename={out_pdf}"], check=True)
+    print(f"Generated:\n  {out_svg}\n  {out_png}\n  {out_pdf}")
+
+
+if __name__ == "__main__":
+    main()
