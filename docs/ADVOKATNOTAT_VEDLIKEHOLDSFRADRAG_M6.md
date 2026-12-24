@@ -22,11 +22,11 @@ Samtlige leverandører bes splitte både tilbud og faktura i:
 | Delprosjekt | Est. grunnlag Faktura A (Vedlikehold) | Eksempel på poster i Faktura A |
 |---|---:|---|
 | `DP00–DP01` Rådgivning & forarbeid | `80 000 kr` | Juridisk/teknisk rådgivning knyttet til utleieboligen, RIB på eksist. konstruksjon, Leca-puss |
-| `DP02` Drenering | `130 000 kr` | Drenering og fuktsikring langs eksisterende 1946-grunnmur |
+| `DP02` Drenering, overvann & sør-støttemur | `270 000 kr` | Drenering/fuktsikring eksist. 1946-grunnmur, senking eksist. drenskum + separat OV-opplegg/steinkiste for eksist. hus (TEK17 § 13-14, jf. 1989-skisse), **samt utskifting av gammel, utlutt U-støttemur sør (`4 × 8,66 m`, ~`16,7 lm`, 90° hjørner SV/SØ) + plant støpt betongdekke (`~35 m²`, uten skifer!)** |
 | `DP03A/B/C` Klimaskall & tak | `890 000 kr` | Stillas, riving råtten 1946-kledning/tak, ny kledning, vanlig takstein, pipebeslag, erstatning av utslitte 1946-vinduer/dører |
 | `DP04-RØR/EL` Rør & nødvendig el-følge | `370 000 kr` | Utskifting av gamle 1946 vann-/avløpsrør & VVB + nødvendig el-følgearbeid ved veggrehabilitering |
 | `DP05–DP06` Innvendige overflater/bad/kjøkken | `840 000 kr` | Tenkt vedlikehold av eksisterende gulv, vegger, maling, bad, kjøkken og slitt hovedtrapp til god normal standard |
-| **Sum (før egeninnsats-justering)** | **`~2 310 000 kr`** | **Estimert 22 % skattefradrag: `~494 000 kr`** |
+| **Sum (før egeninnsats-justering)** | **`~2 450 000 kr`** | **Estimert 22 % skattefradrag: `~525 000 kr`** |
 
 *(Egeninnsats på ~205 timer fokuseres bevisst på **påkostningene** — bl.a. riving til ny planløsning, nytt IKEA-kjøkken, klikkparkett i nye rom og UniFi/varmestyring — slik at fakturert vedlikeholdsgrunnlag i størst mulig grad bevares.)*
 
@@ -37,3 +37,6 @@ Samtlige leverandører bes splitte både tilbud og faktura i:
    - Spiller skjæringsdatoen **1. juli 2028** (halvårsregelen for regnskapsligning vs. fritaksligning i 2028!) en avgjørende rolle for fradragsretten i 2028? *(Dvs. bør innflytting registreres **etter 1. juli 2028** så boligen er regnskapslignet mer enn halvparten av 2028?)*
 3. **Dokumentasjonskrav for «tenkt vedlikehold» & `Faktura A/B`-splitt:** Er komplett før-fotodokumentasjon av dagens 1946-tilstand + tydelig splittede tilbud og fakturaer fra hver leverandør (`Faktura A: Vedlikehold` / `Faktura B: Påkostning`) tilstrekkelig dokumentasjon overfor Skatteetaten?
 4. **Samspill med Enova-støtte (`~77 000 kr`):** Bekreft at når Enova-støtten søkes utelukkende på **rene påkostninger** (utvendig etterisolering, H2O vannkappe-peis, balansert ventilasjon), reduserer ikke Enova-tilskuddet vedlikeholdsfradraget på Faktura A.
+5. **Overvannsanlegg (TEK17 § 13-14) & gammel sør-støttemur (direkte vedlikehold vs. tenkt vedlikehold):**
+   - **Separat overvann for eksisterende hus:** Kan utskifting/nytt separat `Ø110` overvannsrør + gjenåpning av 1989 steinsatt synkekum / ny steinkiste (for eksisterende 1946-taknedløp, påkrevd etter `TEK17 § 13-14`, dokumentert med bestefars 1989-skisse) føres som 100 % vedlikehold på Faktura A?
+   - **Utlutt U-støttemur sør (`4,0 × 8,66 m`, dokumentert med foto `exterior_before.jpg`):** Bekreft at riving og gjenoppbygging av tilsvarende U-støttemur + plant støpt betongdekke (uten skifer) er fradragsberettiget vedlikehold — og om kostnaden for å bygge opp tilsvarende støttemur/dekke (`~140 000 kr`) kan **motregnes som «tenkt vedlikehold»** dersom eier i stedet velger `OPSJON S` (underbygd betongkjeller/bod under samme `4 × 8,66 m` betongdekke, med merkostnaden på Faktura B)?

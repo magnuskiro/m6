@@ -29,7 +29,11 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
    - **Trekkerør til fremtidig `7 × 10 m` garasje:** `Ø110 mm` strøm-/elbilrør legges klart fra nord-overbygg til **SV-hjørnet av fremtidig garasje (`4,1 m` nord for nord-tilbygget, fluktende med husets østvegg)** så tunet ikke må graves opp igjen senere.
    - **Bevaring av gammel bøk (`R = 6,0 m` gravefri sone) & fremtidig steinlagt portrom/piazza:** Det gamle bøketreet ved SØ-hjørnet av eksisterende garasje skal bevares og danner vestveggen i det framtidige, lune portrommet (*piazza*) mellom treet, nord-portalen og fremtidige vestvendte garasjeporter. Østre del av rotsonen har vært kjørt over i mange år, så det viktigste er at **ALL dyp graving** (nord-kjeller, drensrør, trekkerør og port-drensrenne på `x ≈ +3,7`) holdes **100 % utenfor `R = 6,0 m`-sirkelen**! Ved senere steinlegging i østre del av rotsonen brukes **permeabel *no-dig* oppbygging** (åpen `4–16 mm` pukk uten finstoff + evt. geocelle + brostein/granitt med åpne, drenerende fuger — aldri tett asfalt eller dyp avgraving over røttene). Nord-kjellerens NV-grøft (`2,9 m` klar av rotsonen) graves bratt/kontrollert.
    - **Forsterket bærelag (Trinn 1 anleggsvei):** Fiberduk klasse N3 + `30–40 cm` `0–63 mm` pukk dimensjonert for 32-tonns betong-/kranbiler (topplag grus/skifer tas i `DP10` etter råbygg).
-7. **Grovplanering & pukk-pute for sørterrasse (`4,0 m` dyp) & trinnfri gangsti vest (`~25 lm`):** Tas samtidig mens gravemaskinen er på tomta (sparer ny rigg/etablering i `DP10`).
+7. **Utskifting av gammel, utlutt U-støttemur & plant betongdekke i sør (`4,0 × 8,66 m`, ~16,7 lm — Eget vedlikeholdspunkt / Faktura A!):**
+   - På sørsiden står det i dag gamle, frostsprengte betongstøttemurer som lener seg utover i en **U-/C-form med 90°-hjørner mot SV og SØ** (ca. `4,0 m` ut fra sørveggen i hele husets `8,66 m` bredde = ca. `16,7 lm` mur + `~35 m²` terrassebase, jf. `assets/images/exterior_before.jpg`).
+   - **Hovedutførelse (`Post 6.1` — Faktura A / Vedlikehold):** Riving og bortkjøring av utlutte støttemurer, ny frostsikker armert U-støttemur på samme fotavtrykk (`4,0 × 8,66 m`) og **plant, børstet/ferdig betongdekke (`~35 m²`)** klart til bruk — **skifer/flis droppes i denne runden!**
+   - **Separat priset opsjon (`OPSJON S` — for skattemessig motregning / tenkt vedlikehold):** Entreprenør bes oppgi tilleggspris for å grave ut og støpe **underbygd betongkjeller/bod under det samme `4,0 × 8,66 m` dekket** (vanntett bærende betongdekke oppå) slik at tiltakshaver kan vurdere merkostnaden opp mot rent vedlikehold.
+8. **Grovplanering & pukk-pute for vestplatting & trinnfri gangsti vest (`~25 lm`):** Tas samtidig mens gravemaskinen er på tomta (sparer ny rigg/etablering i `DP10`).
 
 ---
 
@@ -96,6 +100,12 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
   - Legg ned `Ø110 mm` og `Ø50 mm` trekkerør (bl.a. til fremtidig garasjes SV-hjørne) samt **separate, tette `Ø110 mm` overvannsrør** fra taknedløp og fremtidig port-drensrenne til egen steinkiste før komprimering.
 * **Grovplanering & pukk-pute for `DP10`:** Sørterrasse (`4,0 m` dyp, `~85 m²` inkl. SV/V/NV) og `~25 lm` trinnfri gangsti vestover til Trollheggveien (`C+26,4`).
 
+### Post 6: Sør-terrasse — Utskifting av Utlutt U-Støttemur & Plant Betongdekke *(Faktura A — Vedlikehold!)*
+* Riving, pigging og bortkjøring av eksisterende, utlutte betongstøttemurer rundt sørterrassen (U-/C-form ca. `4,0 m` ut × `8,66 m` husbredde = ca. `16,7 lm` mur m/ `90°` hjørner SV og SØ, samt gamle trinn).
+* Utgraving til frostfri dybde/pukkpute, drenering bak mur og støping av ny armert U-støttemur på eksisterende fotavtrykk (`4,0 × 8,66 m`) + nye utvendige trinn.
+* Støping av **plant, ferdig børstet betongdekke (`~35 m²`)** med svakt fall (`1:50`) vekk fra husets sørvegg — fullt brukbart som terrasse uten skifer/naturstein.
+* **Opsjon S (prises separat for vurdering/motregning):** Merkostnad for utgraving og støping av fullt underbygd, vanntett betongkjeller/hagebod under det samme `4,0 × 8,66 m` betongdekket (forutsetter godkjent byggesak før evt. bestilling).
+
 ---
 
 ## 4. Prisskjema / Tilbudssammendrag (Splittet Faktura A / B)
@@ -114,8 +124,10 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
 | **3.3** | Frostsikker såle/ringmur vest (`+76 cm` under 4,77 × 3,00 m vestfløy) | RS | 1 | | |
 | **4.1** | Betongsaging + 3 helt like `75 cm` drenerte betong-lysgraver øst (`120 × 80`) + planering `C+26,4` | stk | 3 | | |
 | **5.1** | Innkjøring & tun (`~235 m²`): N3-duk, `0–63` pukk, `+7 cm` vei-rygg, `2,5–3 %` østfall (LOD) & trekkerør | m² | ca. 235 | | |
-| **5.2** | Grovplanering & pukk-pute sørterrasse (`~85 m²`) + trinnfri sti vest til Trollheggveien (`~25 lm`) | RS | 1 | | |
+| **5.2** | Grovplanering & pukk-pute vest/SV-platting + trinnfri sti vest til Trollheggveien (`~25 lm`) | RS | 1 | | |
+| **6.1** | **Sør-støttemur & dekke *(Faktura A — Vedlikehold)*:** Riving utlutt U-støttemur (`4×8,66 m`, ~`16,7 lm`, 90° SV/SØ), ny armert U-mur + plant børstet betongdekke (`~35 m²`, uten skifer) | RS | 1 | | |
 | **SUM** | **TOTAL FASTPRIS HOVEDPAKKE EKSKL. MVA** *(+ 25 % mva. nederst)* | | | | **NOK ________** |
+| **OPSJON S** | **Underbygd kjeller/bod under sørterrasse (`4 × 8,66 m`, merkostnad utover Post 6.1 — Faktura B!):** Dypere utgraving, vanntette betongvegger og bærende betongdekke oppå *(for motregning tenkt vedlikehold — forutsetter IG!)* | RS | 1 | | **NOK ________** |
 | **OPSJON G** | **Garasjekjeller `7 × 10 m` (samkjørt i DP02 — Faktura B!):** Graving/fjelluttak NØ (`1,2–1,8 m`), gravitasjonsdren (`< +23,0`), NØ-rampe, armert betongkjeller (`+23,25`, `H = 2,35 m`, åpning `2,1 m` NØ-port), bærende `25 cm` hulldekke (`+25,8`) m/ midlertidig tetting & port-drensrenne *(forutsetter IG + BH2-avklaring!)* | RS | 1 | | **NOK ________** |
 
 ### Regulerbare enhetspriser ved eventuelle tillegg:
