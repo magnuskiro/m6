@@ -401,7 +401,7 @@
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
             <a href="#delprosjekter" class="filter-btn active" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem;">
-              <i data-lucide="file-text" style="width:15px;"></i> 15 leverandørpakker & tilbuds-tracker
+              <i data-lucide="file-text" style="width:15px;"></i> 16 leverandørpakker & tilbuds-tracker
             </a>
             <button class="btn-secondary" onclick="window.print()">
               <i data-lucide="printer" style="width:15px;"></i> Skriv ut / PDF
@@ -550,6 +550,13 @@
             <span>
               <span class="scope-toggle-title">🌿 DP10: Utomhus topplag skifer</span>
               <span class="scope-toggle-meta">+330 000 kr (pukk/dren tas i DP02)</span>
+            </span>
+          </label>
+          <label class="scope-toggle" id="lbl-dp11">
+            <input type="checkbox" onchange="recalcScope()" id="chk-dp11" data-cost="950000">
+            <span>
+              <span class="scope-toggle-title">🚗 DP11: Garasje 7×10 m m/ kjeller</span>
+              <span class="scope-toggle-meta">+950 000 kr (Etappe 2 • egen byggesak • 0 % vedl.)</span>
             </span>
           </label>
         </div>
@@ -750,7 +757,7 @@
         <span style="font-size:0.78rem; font-weight:800; color:var(--p-cyan); text-transform:uppercase; letter-spacing:0.1em;">
           PRISINNHENTING & LEVERANDØR-ANBUD
         </span>
-        <h2 style="font-size:1.8rem; margin:0.3rem 0 0.35rem 0; color:var(--text-heading);">15 Prisbare Pakker (DP00–DP10) — med Tilbuds-tracker</h2>
+        <h2 style="font-size:1.8rem; margin:0.3rem 0 0.35rem 0; color:var(--text-heading);">16 Prisbare Pakker (DP00–DP11) — med Tilbuds-tracker</h2>
         <p style="color:var(--text-muted); font-size:0.92rem;">
           Klikk <strong>«Kopier tilbudsgrunnlag»</strong> for å sende oppdatert forespørsel på e-post til hver leverandør. Når du får svar, tast inn <strong>faktisk tilbudspris</strong> i feltet på kortet — da oppdateres 5,0 mill.-budsjettet øverst automatisk og lagres i nettleseren din!
         </p>
@@ -758,7 +765,7 @@
 
       <div class="filter-bar">
         <div class="filter-pills">
-          <button class="filter-btn active" onclick="filterDP('all', this)">Alle (15)</button>
+          <button class="filter-btn active" onclick="filterDP('all', this)">Alle (16)</button>
           <button class="filter-btn" onclick="filterDP('tenant_ok', this)">✅ Med leieboere</button>
           <button class="filter-btn" onclick="filterDP('no_permit', this)">❌ Søknadsfritt NÅ</button>
           <button class="filter-btn" onclick="filterDP('shell', this)">🚧 Tett bygg (DP03A–C)</button>
@@ -1319,6 +1326,42 @@
           { label: "Fotorealistisk SV", src: "assets/images/drawings/render_konsolidering_sorvest.jpg" },
           { label: "Adkomst Nord", src: "assets/images/drawings/render_konsolidering_nord_adkomst.jpg" }
         ]
+      },
+      {
+        code: "DP11",
+        maint: 0,
+        taxNote: "Faktura B (100 % påkostning/nybygg — 0 kr fradrag): Ny frittstående dobbelgarasje 7 × 10 m m/ kjeller. Tas i Etappe 2 som egen, separat byggesak (PBL § 20-3) etter at hovedhuset er ferdig!",
+        title: "Dobbelgarasje (7 × 10 m) med Kjeller & NØ-port (Etappe 2 / Valg)",
+        group: "modular",
+        isCore: false,
+        optId: "dp11",
+        noPermit: false,
+        tenantBadge: { cls: "b-tenant-ok", text: "🚗 Etappe 2 / Senere" },
+        permitBadge: { cls: "b-permit-yes", text: "✅ Egen byggesak (>50 m²)" },
+        price: 950000,
+        range: "800 000 – 1 150 000 kr",
+        duration: "6–8 uker (Etter hovedhus)",
+        gantt: { start: 15.5, span: 1.8, cls: "bar-modular", text: "Vår 29+: Garasje m/ kjeller" },
+        deps: "Separat byggesak (PBL § 20-3) • Ø110 strømrør og port-drensrenne er allerede forberedt i DP02! Sjekk eksakt posisjon av bergvarme-borehull BH2 før graving!",
+        disciplines: ["GRV (fjell/rampe)", "BET (kjeller/hulldekke)", "TØM (overbygg)", "EL (forberedt Ø110)"],
+        matrix: { grv:"H", bet:"H", tom:"H", el:"●" },
+        breakdown: [
+          ["Graving, fjelluttak NØ (~1,2–1,8 m), gravitasjonsdren (<+23,0) & slak NØ-rampe (6–7,5 %)", "240 000 kr"],
+          ["Betongkjeller 7×10 m (gulv +23,25, H=2,35 m), 25 cm bærende hulldekke (+25,8) & port-drensrenne", "340 000 kr"],
+          ["Tre-overbygg 7×10 m (kledning/takstein m/ hovedhus), 2 vestporter + NØ-kjellerport (2,1 m), sidedør sør & el/lader", "370 000 kr"]
+        ],
+        specs: [
+          "Plassering på østvegg-aksen (x=+4,33..+11,33, y=-22,0..-12,0): 4,1 m gap fra ny øst-kjellertrapp (passer 5+5 m bil+henger-ryggelomme!), 11,5 m fra Myrteveien og 6,7–9,5 m lunt piazza-portrom mot gammel bøk.",
+          "KRITISK FØR GRAVING: Verifiser eksakt plassering av 2018 bergvarme-borehull BH2 (på østkant av grusveien — ved behov forskyves garasjen 1 m østover eller legges kjøresterkt lokk i piazzaen) og 1989 tørrkum/kloakk.",
+          "2-nivå løsning tilpasset østfallet: 1. etg gulv på +25,8 NN2000 (25 cm hulldekke, i plan med piazzaen) med 2 vestvendte garasjeporter + sidedør i sørgavl; full betongkjeller på +23,25 (fri takhøyde 2,30–2,35 m) med egen 2,1 m port i NØ-hjørnet (nordgavl eller østvegg) ut mot østplenen / slak 6–7,5 % rampe mot lavere Myrteveien.",
+          "100 % gravitasjonsdrenering (ingen pumpekum!): Både grunnmursdren og NØ-portsluk leder naturlig ut i østskråningen under +23,0. Taknedløp + vest port-drensrenne kobles på separat tett Ø110 overvannsrør til egen steinkiste (TEK17 § 13-14).",
+          "Bøk-vennlig utførelse: ALL graving holdes 100 % utenfor gammel bøks R=6,0 m rotsone. Når gammel NV-garasje (G1) senere rives, fjernes overbygg og mur kun ned til terrengnivå uten dyp graving mot bøkerøttene."
+        ],
+        drawings: [
+          { label: "Modell Innkjøring, Piazza & Garasje", src: "assets/images/drawings/modell_innkjoring_nord.png" },
+          { label: "Sporing 1:100 (Varetransport/Vei)", src: "assets/images/drawings/skisse_avkjorsel_varetransport_1_100.png" },
+          { label: "Koteskisse Kjellerport NØ", src: "assets/images/skisse_felles_utkjoring_m6.png" }
+        ]
       }
     ];
 
@@ -1344,7 +1387,7 @@
         }
       });
 
-      ["egen1", "egen2", "innkjop", "skatt", "enova", "dp07", "dp08", "dp09", "dp10", "buf"].forEach(id => {
+      ["egen1", "egen2", "innkjop", "skatt", "enova", "dp07", "dp08", "dp09", "dp10", "dp11", "buf"].forEach(id => {
         const el = document.getElementById("chk-" + id);
         if (el) document.getElementById("lbl-" + id).classList.toggle("checked", el.checked);
       });
