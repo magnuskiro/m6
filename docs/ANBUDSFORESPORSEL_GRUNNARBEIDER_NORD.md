@@ -33,7 +33,10 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
    - På sørsiden står det i dag gamle, frostsprengte betongstøttemurer som lener seg utover i en **U-/C-form med 90°-hjørner mot SV og SØ** (ca. `4,0 m` ut fra sørveggen i hele husets `8,66 m` bredde = ca. `16,7 lm` mur + `~35 m²` terrassebase, jf. `assets/images/exterior_before.jpg`).
    - **Hovedutførelse (`Post 6.1` — Faktura A / Vedlikehold):** Riving og bortkjøring av utlutte støttemurer, ny frostsikker armert U-støttemur på samme fotavtrykk (`4,0 × 8,66 m`) og **plant, børstet/ferdig betongdekke (`~35 m²`)** klart til bruk — **skifer/flis droppes i denne runden!**
    - **Separat priset opsjon (`OPSJON S` — for skattemessig motregning / tenkt vedlikehold):** Entreprenør bes oppgi tilleggspris for å grave ut og støpe **underbygd betongkjeller/bod under det samme `4,0 × 8,66 m` dekket** (vanntett bærende betongdekke oppå) slik at tiltakshaver kan vurdere merkostnaden opp mot rent vedlikehold.
-8. **Grovplanering & pukk-pute for vestplatting & trinnfri gangsti vest (`~25 lm`):** Tas samtidig mens gravemaskinen er på tomta (sparer ny rigg/etablering i `DP10`).
+8. **Riving av sprukket støttemur vest, stillas-planering & istandsetting av eksisterende grusinnkjøring *(Faktura A — Vedlikehold!)*:**
+   - **Sprukket støttemur vest:** Eksisterende, sprukket støttemur vest for huset rives/fjernes for å gi tilkomst til drenering av vestveggen og jevn terrengplanering rundt vestfasaden.
+   - **Stillas-planering rundt hele 1946-huset:** Nødvendig rydding av vegetasjon og enkel avretting/planering av fast underlag rundt eksisterende fasader slik at tømrer får satt opp godkjent fasadestillas for klednings- og takbytte (nødvendig følgearbeid til vedlikehold!).
+   - **Vedlikehold av eksisterende innkjøring & tun:** Oppretting av vannavrenning og nytt bærelag/singel på eksisterende innkjøring og p-plass spesifiseres på **Faktura A**, mens utvidelse til nytt areal (øst-trompet, henger-lomme) og grovplanering for fremtidig skifer/sti spesifiseres på **Faktura B**.
 
 ---
 
@@ -123,8 +126,8 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
 | **3.2** | Senket øst-kjellertrapp (`-0,54 m`), `+6 cm` oppkant, trappesluk (separat OV-rør) & PEX snøsmelting | RS | 1 | | |
 | **3.3** | Frostsikker såle/ringmur vest (`+76 cm` under 4,77 × 3,00 m vestfløy) | RS | 1 | | |
 | **4.1** | Betongsaging + 3 helt like `75 cm` drenerte betong-lysgraver øst (`120 × 80`) + planering `C+26,4` | stk | 3 | | |
-| **5.1** | Innkjøring & tun (`~235 m²`): N3-duk, `0–63` pukk, `+7 cm` vei-rygg, `2,5–3 %` østfall (LOD) & trekkerør | m² | ca. 235 | | |
-| **5.2** | Grovplanering & pukk-pute vest/SV-platting + trinnfri sti vest til Trollheggveien (`~25 lm`) | RS | 1 | | |
+| **5.1** | Innkjøring & tun (`~235 m²`): Vedlikehold/avretting/vannfall eksist. grusvei *(Faktura A)* + utvidelse Ø-trompet/hengerlomme *(Faktura B)*, N3-duk, `0–63` pukk & trekkerør | m² | ca. 235 | | |
+| **5.2** | Riving sprukket støttemur vest + planering vestfasade & stillasunderlag rundt eksist. hus *(Faktura A)* + grus/sti vest (`~25 lm`, *Faktura B*) | RS | 1 | | |
 | **6.1** | **Sør-støttemur & dekke *(Faktura A — Vedlikehold)*:** Riving utlutt U-støttemur (`4×8,66 m`, ~`16,7 lm`, 90° SV/SØ), ny armert U-mur + plant børstet betongdekke (`~35 m²`, uten skifer) | RS | 1 | | |
 | **SUM** | **TOTAL FASTPRIS HOVEDPAKKE EKSKL. MVA** *(+ 25 % mva. nederst)* | | | | **NOK ________** |
 | **OPSJON S** | **Underbygd kjeller/bod under sørterrasse (`4 × 8,66 m`, merkostnad utover Post 6.1 — Faktura B!):** Dypere utgraving, vanntette betongvegger og bærende betongdekke oppå *(for motregning tenkt vedlikehold — forutsetter IG!)* | RS | 1 | | **NOK ________** |
