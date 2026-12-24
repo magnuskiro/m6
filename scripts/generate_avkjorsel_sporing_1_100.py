@@ -246,7 +246,7 @@ def main():
     east_trumpet = [(1.6, -31.5), (2.4, -33.2), (4.2, -34.2), (6.8, -34.9), (1.4, -35.3)]
     els.append(f'<polygon points="{poly_pts(east_trumpet)}" fill="#fed7aa" fill-opacity="0.55" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7,4"/>')
 
-    # 3) EXACT ACKERMANN SWEPT-PATH ENVELOPES (10,0 x 2,55 m MAXBO KRANBIL!)
+    # 3) EXACT ACKERMANN SWEPT-PATH ENVELOPES (10,0 x 2,55 m VARELEVERING / KRANBIL!)
     #    (b) Secondary west turn (blue dashed)
     els.append(f'<polygon points="{poly_pts(swept_west)}" fill="#38bdf8" fill-opacity="0.16" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="8,5"/>')
     #    (a) PRIMARY EAST TURN DOWN THE SLOPE (orange solid/translucent!)
