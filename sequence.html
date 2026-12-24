@@ -401,7 +401,7 @@
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
             <a href="#delprosjekter" class="filter-btn active" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem;">
-              <i data-lucide="file-text" style="width:15px;"></i> 16 leverandørpakker & tilbuds-tracker
+              <i data-lucide="file-text" style="width:15px;"></i> 17 leverandørpakker & tilbuds-tracker
             </a>
             <button class="btn-secondary" onclick="window.print()">
               <i data-lucide="printer" style="width:15px;"></i> Skriv ut / PDF
@@ -552,11 +552,18 @@
               <span class="scope-toggle-meta">+330 000 kr (pukk/dren tas i DP02)</span>
             </span>
           </label>
-          <label class="scope-toggle" id="lbl-dp11">
-            <input type="checkbox" onchange="recalcScope()" id="chk-dp11" data-cost="950000">
+          <label class="scope-toggle" id="lbl-dp11a">
+            <input type="checkbox" onchange="recalcScope()" id="chk-dp11a" data-cost="490000">
             <span>
-              <span class="scope-toggle-title">🚗 DP11: Garasje 7×10 m m/ kjeller</span>
-              <span class="scope-toggle-meta">+950 000 kr (Etappe 2 • egen byggesak • 0 % vedl.)</span>
+              <span class="scope-toggle-title">🏗️ DP11A: Garasjekjeller i DP02</span>
+              <span class="scope-toggle-meta">+490 000 kr (samkjørt Sep 27 • sparer ~90 k rigg!)</span>
+            </span>
+          </label>
+          <label class="scope-toggle" id="lbl-dp11b">
+            <input type="checkbox" onchange="recalcScope()" id="chk-dp11b" data-cost="220000">
+            <span>
+              <span class="scope-toggle-title">🔨 DP11B: Garasje treverk (selv)</span>
+              <span class="scope-toggle-meta">+220 000 kr (materialer + 3 porter + el • sparer ~150 k!)</span>
             </span>
           </label>
         </div>
@@ -757,7 +764,7 @@
         <span style="font-size:0.78rem; font-weight:800; color:var(--p-cyan); text-transform:uppercase; letter-spacing:0.1em;">
           PRISINNHENTING & LEVERANDØR-ANBUD
         </span>
-        <h2 style="font-size:1.8rem; margin:0.3rem 0 0.35rem 0; color:var(--text-heading);">16 Prisbare Pakker (DP00–DP11) — med Tilbuds-tracker</h2>
+        <h2 style="font-size:1.8rem; margin:0.3rem 0 0.35rem 0; color:var(--text-heading);">17 Prisbare Pakker (DP00–DP11B) — med Tilbuds-tracker</h2>
         <p style="color:var(--text-muted); font-size:0.92rem;">
           Klikk <strong>«Kopier tilbudsgrunnlag»</strong> for å sende oppdatert forespørsel på e-post til hver leverandør. Når du får svar, tast inn <strong>faktisk tilbudspris</strong> i feltet på kortet — da oppdateres 5,0 mill.-budsjettet øverst automatisk og lagres i nettleseren din!
         </p>
@@ -765,7 +772,7 @@
 
       <div class="filter-bar">
         <div class="filter-pills">
-          <button class="filter-btn active" onclick="filterDP('all', this)">Alle (16)</button>
+          <button class="filter-btn active" onclick="filterDP('all', this)">Alle (17)</button>
           <button class="filter-btn" onclick="filterDP('tenant_ok', this)">✅ Med leieboere</button>
           <button class="filter-btn" onclick="filterDP('no_permit', this)">❌ Søknadsfritt NÅ</button>
           <button class="filter-btn" onclick="filterDP('shell', this)">🚧 Tett bygg (DP03A–C)</button>
@@ -1328,39 +1335,74 @@
         ]
       },
       {
-        code: "DP11",
+        code: "DP11A",
         maint: 0,
-        taxNote: "Faktura B (100 % påkostning/nybygg — 0 kr fradrag): Ny frittstående dobbelgarasje 7 × 10 m m/ kjeller. Tas i Etappe 2 som egen, separat byggesak (PBL § 20-3) etter at hovedhuset er ferdig!",
-        title: "Dobbelgarasje (7 × 10 m) med Kjeller & NØ-port (Etappe 2 / Valg)",
+        taxNote: "Faktura B (100 % nybygg/påkostning — 0 kr fradrag): Prises som egen opsjon i DP02-anbudet så den ikke blandes med Faktura A (vedlikehold 1946-grunnmur). Samkjøring i Sep 2027 sparer ~90 000 kr i dobbel rigg/sprengning/betongbil!",
+        title: "Garasjekjeller (7 × 10 m) — Grunn, Fjell, Betong & Hulldekke (Samkjørt i DP02)",
         group: "modular",
         isCore: false,
-        optId: "dp11",
+        optId: "dp11a",
         noPermit: false,
-        tenantBadge: { cls: "b-tenant-ok", text: "🚗 Etappe 2 / Senere" },
-        permitBadge: { cls: "b-permit-yes", text: "✅ Egen byggesak (>50 m²)" },
-        price: 950000,
-        range: "800 000 – 1 150 000 kr",
-        duration: "6–8 uker (Etter hovedhus)",
-        gantt: { start: 15.5, span: 1.8, cls: "bar-modular", text: "Vår 29+: Garasje m/ kjeller" },
-        deps: "Separat byggesak (PBL § 20-3) • Ø110 strømrør og port-drensrenne er allerede forberedt i DP02! Sjekk eksakt posisjon av bergvarme-borehull BH2 før graving!",
-        disciplines: ["GRV (fjell/rampe)", "BET (kjeller/hulldekke)", "TØM (overbygg)", "EL (forberedt Ø110)"],
-        matrix: { grv:"H", bet:"H", tom:"H", el:"●" },
+        tenantBadge: { cls: "b-tenant-ok", text: "✅ Samkjørt i DP02 (Sep 27)" },
+        permitBadge: { cls: "b-permit-yes", text: "✅ Krever IG før Sep 27" },
+        price: 490000,
+        range: "420 000 – 580 000 kr",
+        duration: "+1–2 uker i DP02 (Sep 2027)",
+        gantt: { start: 2.6, span: 1.0, cls: "bar-modular", text: "Sep 27: Opsjon Garasjekjeller" },
+        deps: "KREVER: (1) Parallell/egen byggesøknad m/ IG før Sep 2027 (70 m² > 50 m², 5,6 % BYA → 0 disp!) og (2) verifisert posisjon av bergvarme-borehull BH2 i DP00! Gir 70 m² tørt kjellerlager + flatt betongplatå under hele husbyggingen!",
+        disciplines: ["GRV (felles m/ DP02)", "BET/MUR (felles m/ DP02)", "RIB (hulldekke)"],
+        matrix: { grv:"H", bet:"H", ark:"●" },
         breakdown: [
-          ["Graving, fjelluttak NØ (~1,2–1,8 m), gravitasjonsdren (<+23,0) & slak NØ-rampe (6–7,5 %)", "240 000 kr"],
-          ["Betongkjeller 7×10 m (gulv +23,25, H=2,35 m), 25 cm bærende hulldekke (+25,8) & port-drensrenne", "340 000 kr"],
-          ["Tre-overbygg 7×10 m (kledning/takstein m/ hovedhus), 2 vestporter + NØ-kjellerport (2,1 m), sidedør sør & el/lader", "370 000 kr"]
+          ["Graving, fjelluttak NØ (~1,2–1,8 m), gravitasjonsdren (<+23,0) & slak NØ-rampe (felles rigg m/ DP02!)", "195 000 kr"],
+          ["Armert betongkjeller 7×10 m (gulv +23,25, H=2,35 m, isolerte vegger, åpning for 2,1 m NØ-port)", "185 000 kr"],
+          ["Bærende 25 cm hulldekke (+25,8, dimensjonert for biler/lager), midlertidig tetting/rekkverk & port-drensrenne", "110 000 kr"]
         ],
         specs: [
-          "Plassering på østvegg-aksen (x=+4,33..+11,33, y=-22,0..-12,0): 4,1 m gap fra ny øst-kjellertrapp (passer 5+5 m bil+henger-ryggelomme!), 11,5 m fra Myrteveien og 6,7–9,5 m lunt piazza-portrom mot gammel bøk.",
-          "KRITISK FØR GRAVING: Verifiser eksakt plassering av 2018 bergvarme-borehull BH2 (på østkant av grusveien — ved behov forskyves garasjen 1 m østover eller legges kjøresterkt lokk i piazzaen) og 1989 tørrkum/kloakk.",
-          "2-nivå løsning tilpasset østfallet: 1. etg gulv på +25,8 NN2000 (25 cm hulldekke, i plan med piazzaen) med 2 vestvendte garasjeporter + sidedør i sørgavl; full betongkjeller på +23,25 (fri takhøyde 2,30–2,35 m) med egen 2,1 m port i NØ-hjørnet (nordgavl eller østvegg) ut mot østplenen / slak 6–7,5 % rampe mot lavere Myrteveien.",
-          "100 % gravitasjonsdrenering (ingen pumpekum!): Både grunnmursdren og NØ-portsluk leder naturlig ut i østskråningen under +23,0. Taknedløp + vest port-drensrenne kobles på separat tett Ø110 overvannsrør til egen steinkiste (TEK17 § 13-14).",
-          "Bøk-vennlig utførelse: ALL graving holdes 100 % utenfor gammel bøks R=6,0 m rotsone. Når gammel NV-garasje (G1) senere rives, fjernes overbygg og mur kun ned til terrengnivå uten dyp graving mot bøkerøttene."
+          "PRISES SOM EGEN OPSJON (OPSJON G) I DP02-ANBUDET: Samkjøres med nord-kjeller og innkjøring i september 2027 mens gravemaskin, fjellpigger og betongpumpe allerede er på tomta (sparer ~60–110 k i dobbel etablering!).",
+          "KRITISK FØR SØKNAD & GRAVING: (1) Eksakt posisjon av 2018 bergvarme-borehull BH2 (v/ stein øst for grusvei) må avklares i DP00 (evt. forskyv garasje 1 m øst eller legg kjøresterkt lokk i piazzaen); (2) Garasje 7×10 m m/ kjeller må ha egen/parallell IG før graving (søkes vår 2027 — totalt kun 5,6 % BYA, 0 dispensasjoner!).",
+          "Plassering på østvegg-aksen (x=+4,33..+11,33, y=-22,0..-12,0): 4,1 m gap fra ny øst-kjellertrapp (passer 5+5 m bil+henger-ryggelomme!), 11,5 m til Myrteveien og 6,7–9,5 m lunt piazza-portrom mot gammel bøk (ALL graving holdes 100 % utenfor bøkens R=6,0 m rotsone!).",
+          "Betongkjeller på +23,25 NN2000 (fri takhøyde 2,30–2,35 m) med 2,1 m portåpning i NØ-hjørnet, 100 % gravitasjonsdrenering ut i østskråningen under +23,0 (ingen pumpekum!) og separat tett Ø110 overvannsrør fra port-drensrenne (x=+3,7) til egen steinkiste (TEK17 § 13-14).",
+          "Bærende 25 cm hulldekke på +25,8 (RIB-dimensjonert for personbiler/varebil og midlertidig rigg/materialer under hovedprosjektet) med midlertidig vanntett membran/topp og enkelt sikkerhetsrekkverk langs østkant frem til du reiser tre-overbygget i DP11B!"
         ],
         drawings: [
           { label: "Modell Innkjøring, Piazza & Garasje", src: "assets/images/drawings/modell_innkjoring_nord.png" },
           { label: "Sporing 1:100 (Varetransport/Vei)", src: "assets/images/drawings/skisse_avkjorsel_varetransport_1_100.png" },
           { label: "Koteskisse Kjellerport NØ", src: "assets/images/skisse_felles_utkjoring_m6.png" }
+        ]
+      },
+      {
+        code: "DP11B",
+        maint: 0,
+        taxNote: "Faktura B (100 % nybygg/egeninnsats — 0 kr fradrag): Kun materialer, porter og elektriker på forberedt Ø110-rør! Du bygger tre-overbygget selv oppå ferdig betongdekke fra DP11A (sparer ~150 000 kr i tømrerarbeid!).",
+        title: "Garasje Tre-overbygg (7 × 10 m) — Egeninnsats oppå ferdig kjellerdekke",
+        group: "modular",
+        isCore: false,
+        optId: "dp11b",
+        noPermit: false,
+        tenantBadge: { cls: "b-tenant-ok", text: "🔨 Egeninnsats (Etter innflytting)" },
+        permitBadge: { cls: "b-permit-yes", text: "✅ Inngår i garasje-IG" },
+        price: 220000,
+        range: "185 000 – 260 000 kr",
+        duration: "Kvelder/helger 2028–2029 (etter innflytting)",
+        gantt: { start: 15.2, span: 2.2, cls: "bar-modular", text: "Høst 28–Vår 29: Egeninnsats tre-garasje" },
+        deps: "Forutsetter ferdig garasjekjeller/dekke fra DP11A (som fungerer som 70 m² parkering + tørt lager i mellomtiden!) • Husk 3-årsfristen på IG for ferdigattest garasje!",
+        disciplines: ["EGENINNSATS (Tømrer)", "EL (tilkobling Ø110/lader)", "PORT-LEVERANDØR"],
+        matrix: { tom:"●", el:"●" },
+        breakdown: [
+          ["Materialpakke / precut 7×10 m: reisverk, takstoler, vindsperre, hvit liggende kledning & beslag", "105 000 kr"],
+          ["Sort dobbeltkrummet takstein (matcher hovedhus), takrenner, nedløp til separat OV-rør & vinduer/sidedør sør", "45 000 kr"],
+          ["2× vestvendte leddporter m/ motor + 1× NØ-kjellerport (H=2,1 m) + el-underfordeling/elbillader på Ø110-rør", "70 000 kr"]
+        ],
+        specs: [
+          "Bygges som ren egeninnsats (tømrerarbeid) i ro og mak etter innflytting oppå det ferdig vatrede 7 × 10 m betongdekket fra DP11A — sparer ca. 150 000 kr vs. nøkkelferdig tømrer!",
+          "Arkitektur tilpasset hovedhuset: Liggende hvit trekledning, sort dobbeltkrummet takstein, 2 vestvendte garasjeporter som rammer inn piazza-portrommet, og 1 praktisk sidedør i sørgavlen (4,1 m rett bort til nord-portalen).",
+          "1× leddport (H=2,1 m) monteres i ferdig støpt NØ-portåpning nede i garasjekjelleren.",
+          "Elektriker trekker ferdig 400V-tilførsel i det forberedte Ø110-røret fra DP02 til enkel garasje-underfordeling, LED-lys i begge plan og 22 kW elbillader.",
+          "Skånsom fjerning av gammel NV-garasje (G1) når ny garasje står klar: Riv treverk og fjern mur/plate kun ned til terrengnivå uten dyp graving mot bøkerøttene!"
+        ],
+        drawings: [
+          { label: "Modell Innkjøring, Piazza & Garasje", src: "assets/images/drawings/modell_innkjoring_nord.png" },
+          { label: "Adkomst Nord (stilreferanse)", src: "assets/images/drawings/render_konsolidering_nord_adkomst.jpg" }
         ]
       }
     ];
@@ -1387,7 +1429,7 @@
         }
       });
 
-      ["egen1", "egen2", "innkjop", "skatt", "enova", "dp07", "dp08", "dp09", "dp10", "dp11", "buf"].forEach(id => {
+      ["egen1", "egen2", "innkjop", "skatt", "enova", "dp07", "dp08", "dp09", "dp10", "dp11a", "dp11b", "buf"].forEach(id => {
         const el = document.getElementById("chk-" + id);
         if (el) document.getElementById("lbl-" + id).classList.toggle("checked", el.checked);
       });

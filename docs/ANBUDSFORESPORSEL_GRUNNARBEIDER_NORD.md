@@ -115,7 +115,8 @@ På nord-, øst- og vestsiden av Myrteveien 6 skal det gjennomføres en samlet g
 | **4.1** | Betongsaging + 3 helt like `75 cm` drenerte betong-lysgraver øst (`120 × 80`) + planering `C+26,4` | stk | 3 | | |
 | **5.1** | Innkjøring & tun (`~235 m²`): N3-duk, `0–63` pukk, `+7 cm` vei-rygg, `2,5–3 %` østfall (LOD) & trekkerør | m² | ca. 235 | | |
 | **5.2** | Grovplanering & pukk-pute sørterrasse (`~85 m²`) + trinnfri sti vest til Trollheggveien (`~25 lm`) | RS | 1 | | |
-| **SUM** | **TOTAL FASTPRIS EKSKL. MVA** *(+ 25 % mva. nederst)* | | | | **NOK ________** |
+| **SUM** | **TOTAL FASTPRIS HOVEDPAKKE EKSKL. MVA** *(+ 25 % mva. nederst)* | | | | **NOK ________** |
+| **OPSJON G** | **Garasjekjeller `7 × 10 m` (samkjørt i DP02 — Faktura B!):** Graving/fjelluttak NØ (`1,2–1,8 m`), gravitasjonsdren (`< +23,0`), NØ-rampe, armert betongkjeller (`+23,25`, `H = 2,35 m`, åpning `2,1 m` NØ-port), bærende `25 cm` hulldekke (`+25,8`) m/ midlertidig tetting & port-drensrenne *(forutsetter IG + BH2-avklaring!)* | RS | 1 | | **NOK ________** |
 
 ### Regulerbare enhetspriser ved eventuelle tillegg:
 * Gravemaskin (8–15 tonn) inkl. fører: **______ NOK/time**
