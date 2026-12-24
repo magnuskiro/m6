@@ -5,7 +5,7 @@
 ---
 
 ## 1. Faktum og tidslinje
-- **Byggeår & opprinnelig standard:** **1946/1947** (opprinnelig oppført som tomannsbolig med **høy datidens standard**: vannbåren sentralvarme med radiatorer, `15 cm` stubbeloftsleire i alle etasjeskiller, ytre vinduer med indre varevinduer, og kaldloft). Huset har en svært sunn, rett konstruksjon (innvendig bærevegg målt til kun `2 cm` ute av vater på midten), og **eksisterende 80 år gammel kledning har ikke råte i dag**. Yttervegger og tak er uisolerte.
+- **Byggeår & opprinnelig standard:** **1946/1947** (opprinnelig oppført som tomannsbolig med **høy datidens standard**: vannbåren sentralvarme med radiatorer, `15 cm` stubbeloftsleire i alle etasjeskiller, ytre vinduer med indre varevinduer, og kaldloft). Huset har en svært sunn, rett konstruksjon (innvendig bærevegg målt til kun `2 cm` ute av vater på midten), og **eksisterende 80 år gammel kledning har ikke råte i dag**. Yttervegger og tak er uisolerte. **Eksisterende vindus- og dørbestand (1947):** **23 vinduer** (1 loft, **7 i kjeller**, 2 store stuevinduer i 1. og 2. etg, 8 vanlige vinduer i 1./2. etg, 3 mindre vest 2. etg, 2 smale avlange i inngangsparti vest) + **4 ytter-/balkongdører** (hovedytterdør, kjellerdør, terrassedør 1. etg sør, balkongdør 2. etg sør).
 - **Utleiehistorikk:** Helt utleid (regnskapslignet) sammenhengende siden **1. oktober 2022**.
 - **5-årsdato for sammenhengende regnskapsligning:** **1. oktober 2027**.
 - **Planlagt gjennomføring:**
@@ -23,10 +23,10 @@ Samtlige leverandører bes splitte både tilbud og faktura i:
 |---|---:|---|
 | `DP00–DP01` Rådgivning & forarbeid | `80 000 kr` | Juridisk/teknisk rådgivning knyttet til utleieboligen, RIB på eksist. konstruksjon, Leca-puss |
 | `DP02` Drenering, overvann, støttemurer & stillas-planering | `350 000 kr` | Drenering/fuktsikring eksist. 1946-grunnmur, senking eksist. drenskum + separat OV-opplegg/steinkiste (TEK17 § 13-14, jf. 1989-skisse), riving av sprukket støttemur vest (i veien for drenering), planering/rydding for fasadestillas, vedlikehold/grusing & vannavrenning av eksist. innkjøring, **samt utskifting av gammel, utlutt U-støttemur sør (`4 × 8,66 m`) + plant betongdekke (`~35 m²`, uten skifer!)** |
-| `DP03A/B/C` Klimaskall & tak | `990 000 kr` | Stillas, «ett tak for ett tak» (tenkt vedlikehold for komplett takbytte i god 2026-standard — merkostnad nye takstoler = Faktura B!), takstein, pipebeslag, erstatning av utslitte doble 1947-vinduer/dører til god 2026-standard (3-lags i eksist. åpninger), samt **avklaring mot advokat på 80 år gammel kledning uten råte** (utskifting pga. endt levetid / tenkt vedlikehold maling & bordbytte vs. påkostning pga. etterisolering) |
+| `DP03A/B/C` Klimaskall & tak | `1 050 000 kr` | Stillas, «ett tak for ett tak» (tenkt vedlikehold for komplett takbytte i god 2026-standard — merkostnad nye takstoler = Faktura B!), takstein, pipebeslag, erstatning av **23 eksist. 1947-vinduer (inkl. 7 gamle kjellervinduer!) og 4 eksist. dører** til god 2026-standard (`~270 k` i `DP03B` + montering i `DP03A`), samt **avklaring mot advokat på 80 år gammel kledning uten råte** (utskifting pga. endt levetid / kontroll av bindingsverk/brannstopp / tenkt vedlikehold vs. påkostning) |
 | `DP04-RØR/EL` Rør, sentralvarme & el-følge | `370 000 kr` | Utskifting av gamle 1947 vann-/avløpsrør, VVB **og fornyelse av opprinnelig vannbåren sentralvarme (radiatorer fra 1947 → nytt vannbåret anlegg i eksist. rom!)** + nødvendig el-følgearbeid |
 | `DP05–DP06` Innvendige overflater/bad/kjøkken | `840 000 kr` | Tenkt vedlikehold av eksisterende gulv, vegger, maling, bad, kjøkken og slitt hovedtrapp til god normal standard |
-| **Sum (før egeninnsats-justering)** | **`~2 630 000 kr`** | **Estimert 22 % skattefradrag (etter egeninnsats-justering): `~572 000 kr`** |
+| **Sum (før egeninnsats-justering)** | **`~2 690 000 kr`** | **Estimert 22 % skattefradrag (etter egeninnsats-justering): `~585 200 kr`** |
 
 *(Egeninnsats på ~205 timer fokuseres bevisst på **påkostningene** — bl.a. riving til ny planløsning, nytt IKEA-kjøkken, klikkparkett i nye rom og UniFi/varmestyring — slik at fakturert vedlikeholdsgrunnlag i størst mulig grad bevares.)*
 
