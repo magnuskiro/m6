@@ -430,8 +430,8 @@
           Alle leverandører bes splitte faktura i <strong>A: Vedlikehold / tenkt vedlikehold 1946-bolig</strong> (drenering gammel mur, tak, pipe, kledning, erstatningsvinduer, gammelt rør/el, overflater) og <strong>B: Tilbygg & påkostning</strong>. Alt vedlikehold ferdigstilles før offisiell innflytting (kvalitetssikres av advokat).
         </div>
         <div class="strategy-box s-cyan">
-          <span class="s-head">🎯 Realistisk 2027/28-budsjett (~5,13 mill. netto • gjenbruk 2022-kjøkken &amp; 2 Velux)</span>
-          Realistisk kjerne DP00–DP06 inkl. 100+70+70 mm trefiber, sør-støttemur/betongdekke, gjenbruk av 2022-kjøkken &amp; kun 2 Velux i trapp (<strong>6,12 mill.</strong>) − realistisk egeninnsats (<strong>-230 k</strong>) − direkte innkjøp uten dobbeltregning (<strong>-75 k</strong>) = <strong>5,81 mill. kontant</strong>. Med <strong>22 % vedlikeholdsfradrag (~-604 k)</strong> og <strong>Enova (-77 k)</strong> blir netto <strong>~5,13 mill. kr</strong> (eller <strong>~5,71 mill.</strong> inkl. 10 % buffer).
+          <span class="s-head">🎯 Realistisk 2027/28-budsjett (~5,01 mill. netto • gjenbruk 2022-kjøkken &amp; 2 Velux)</span>
+          Realistisk kjerne DP00–DP06 uten dobbeltregning rør/bad, inkl. 100+70+70 mm trefiber, sør-støttemur/dekke, gjenbruk av 2022-kjøkken &amp; 2 Velux i trapp (<strong>5,99 mill.</strong>) − realistisk egeninnsats (<strong>-230 k</strong>) − direkte innkjøp (<strong>-75 k</strong>) = <strong>5,68 mill. kontant</strong>. Med <strong>22 % vedlikeholdsfradrag (~-589 k)</strong> og <strong>Enova (-77 k)</strong> blir netto <strong>~5,01 mill. kr</strong> (eller <strong>~5,58 mill.</strong> inkl. 10 % buffer).
         </div>
       </div>
 
@@ -439,12 +439,12 @@
       <div class="kpi-grid">
         <div class="kpi-card">
           <span class="kpi-label">Valgt budsjett (estimat / tilbud)</span>
-          <span class="kpi-value emerald" id="kpiTotal">5 129 100 kr</span>
+          <span class="kpi-value emerald" id="kpiTotal">5 014 500 kr</span>
           <span class="kpi-sub" id="kpiTotalSub">Målbudsjett: 5 000 000 kr inkl. mva</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-label">Avvik mot 5,0 mill.-taket</span>
-          <span class="kpi-value amber" id="kpiDelta">+129 100 kr</span>
+          <span class="kpi-value emerald" id="kpiDelta">+14 500 kr</span>
           <span class="kpi-sub" id="kpiDeltaSub">Tett på 5,0 mill.-målet!</span>
         </div>
         <div class="kpi-card">
@@ -1029,25 +1029,25 @@
       },
       {
         code: "DP04-RØR",
-        maint: 340000,
-        taxNote: "Faktura A (Vedlikehold ~340 k): Utskifting av gamle 1947 vann-/avløpsrør, gammel VVB, fornyelse av opprinnelig 1947 vannbåren sentralvarme (radiatorer → nytt vannbåret anlegg i eksist. rom) og eksist. sanitærutstyr. Faktura B (Påkostning): Omkobling bergvarme/akkumulator, H2O-peis, nye sjakter/fremtidsstikk & tilbygg.",
+        maint: 330000,
+        taxNote: "Faktura A (Vedlikehold ~330 k): Utskifting av gamle 1947 vann-/avløpsrør, gammel VVB, fornyelse av opprinnelig 1947 vannbåren sentralvarme (radiatorer → nytt vannbåret anlegg i eksist. rom) og eksist. sanitærutstyr. Faktura B (Påkostning): Omkobling bergvarme/akkumulator, H2O-peis, nye sjakter/fremtidsstikk & tilbygg.",
         title: "Samlet Rørlegger-entreprise (Én rørlegger — Gjenbruk bergvarme & akkumulator)",
         group: "tech",
         isCore: true,
         noPermit: false,
         tenantBadge: { cls: "b-tenant-split", text: "✅ Del 1 m/ leieboer • 🚧 Del 2 ute" },
         permitBadge: { cls: "b-permit-no", text: "Samlet garanti/BVN" },
-        price: 600000,
-        range: "520 000 – 690 000 kr (kjerne)",
+        price: 580000,
+        range: "500 000 – 670 000 kr (kjerne)",
         duration: "Del 1: 1–2 u (kjeller) • Del 2: løpende DP03–DP06",
         gantt: { start: 2.4, span: 9.4, cls: "bar-tech", text: "Sep 27 Del 1 kjeller → Jun 28 Del 2 ferdig" },
-        deps: "Eksisterende bergvarme og akkumulatortank gjenbrukes (-100 k spart!) • Be om priset splitt: Del 1, Del 2 og Opsjon A (DP07)",
+        deps: "Eksisterende bergvarme og akkumulatortank gjenbrukes (-100 k spart!) • Tar ALT rør/VBV/WC/armaturer (bademøbler/kar/flis i DP05/06)",
         disciplines: ["RØR/VVS (Hoved — samlet kontrakt)"],
         matrix: { ror:"H", tom:"●" },
         breakdown: [
           ["Del 1 (Med leieboere): Omkobling eksist. bergvarme & akkumulator langs vestvegg U.11 + fordelere", "120 000 kr"],
           ["Del 2 (Kjerne 1F+2F): Sjakter S2–S5, bjelkelagsføring, VBV 1F+2F, klargjort Sov 2 & loft", "290 000 kr"],
-          ["Del 2 Sluttmontering: Bad 1F, WC, Kjøkken 1F, H2O Peis (S5), Bad 2F, Bod/Vask & utekran", "190 000 kr"],
+          ["Del 2 Sluttmontering (kun rør/sisterner/WC/armaturer/sluk/H2O-peis S5 — møbler/kar i DP05/06)", "170 000 kr"],
           ["[Opsjon A — i DP07] Sluttmontering U.04 Bad & U.03 Kjøkken kjeller", "(se DP07)"]
         ],
         specs: [
@@ -1135,24 +1135,24 @@
       },
       {
         code: "DP05",
-        maint: 420000,
-        taxNote: "Faktura A (Tenkt vedlikehold ~420 k): Oppussing av utslitte overflater, gulv, maling og 1F bad til god normal standard (kjøkken fra 2022 gjenbrukes — ikke regnet inn som nytt vedlikehold!). Faktura B (Påkostning): Komplettering 2022-kjøkken/øy, H2O-peis, bæreveggendring & nord-tilbygg.",
+        maint: 385000,
+        taxNote: "Faktura A (Tenkt vedlikehold ~385 k): Oppussing av utslitte overflater, gulv, maling og 1F bad bygg/flis til god normal standard (rør/WC/armaturer ligger i DP04-RØR; 2022-kjøkkenet gjenbrukes!). Faktura B (Påkostning): Komplettering 2022-kjøkken/øy, H2O-peis, bæreveggendring & nord-tilbygg.",
         title: "1. Etasje Innvendig (Tømrer, Bad/WC Flis, Gjenbruk 2022-kjøkken, H2O Peis & Maler)",
         group: "interior",
         isCore: true,
         noPermit: false,
         tenantBadge: { cls: "b-tenant-out", text: "🚧 Leieboere ute" },
         permitBadge: { cls: "b-permit-yes", text: "✅ Kjerne" },
-        price: 880000,
-        range: "760 000 – 1 020 000 kr",
+        price: 815000,
+        range: "700 000 – 950 000 kr",
         duration: "7–9 uker",
         gantt: { start: 8.3, span: 2.5, cls: "bar-interior", text: "Mar–Mai 28: 1. etg innvendig" },
-        deps: "Rør/El sluttmontering er i DP04-RØR/EL • Gjenbruk av 2022-kjøkken sparer ~140 k brutto (+ egen montering -55 k)!",
+        deps: "Rør/WC/armaturer er i DP04-RØR og elektro i DP04-EL (null dobbeltregning!) • Gjenbruk 2022-kjøkken sparer ~140 k!",
         disciplines: ["TØM (Hoved)", "FLIS/MEM", "MAL", "KJØK", "PEIS"],
         matrix: { tom:"H", flis:"H", ror:"●", el:"●" },
         breakdown: [
           ["Innervegger, gips, parkett, listverk, innerdører (utadslående M10 bad, skjermvegg +15 cm)", "310 000 kr"],
-          ["Bad 1.etg (9,1 m²) + WC/Sluse (3,7 m²): membran, støp, flis, badekar, 90×120 fold-dusj & innredning", "295 000 kr"],
+          ["Bad 1F (9,1 m²) + WC/Sluse (3,7 m²) [kun bygg/flis/møbel — eks. rør/el]: membran, støp, flis, bademøbel, badekar & glassvegg", "230 000 kr"],
           ["GJENBRUK 2022-KJØKKEN (16,8 m²): Demontering/gjenmontering, ny benkeplate, kompletteringsskap & øy", "120 000 kr"],
           ["H2O vannkappe-peis ved orig. 95×55 pipe (tilkobling i DP04-RØR)", "80 000 kr"],
           ["Sparkel og maling hele 1. etg (godt egnet for egeninnsats!)", "75 000 kr"]
@@ -1170,24 +1170,24 @@
       },
       {
         code: "DP06",
-        maint: 330000,
-        taxNote: "Faktura A (Tenkt vedlikehold): Oppussing av eksist. 2F rom, gulv, mal, eksist. bad og utskifting av slitt hovedtrapp. Faktura B (Påkostning): Ny vestfløy & ny Loftstrapp A.",
+        maint: 305000,
+        taxNote: "Faktura A (Tenkt vedlikehold ~305 k): Oppussing av eksist. 2F rom, gulv, mal, eksist. bad bygg/flis (rør/armaturer i DP04-RØR) og utskifting av slitt hovedtrapp. Faktura B (Påkostning): Ny vestfløy & ny Loftstrapp A.",
         title: "2. Etasje Innvendig (Tømrer, Bad/Vask Flis, Maler & Trapper inkl. Loftstrapp A)",
         group: "interior",
         isCore: true,
         noPermit: false,
         tenantBadge: { cls: "b-tenant-out", text: "🚧 Leieboere ute" },
         permitBadge: { cls: "b-permit-yes", text: "✅ Kjerne → Innflytting!" },
-        price: 670000,
-        range: "580 000 – 780 000 kr",
+        price: 625000,
+        range: "540 000 – 730 000 kr",
         duration: "5–7 uker (overlapper DP05 → ferdig M10!)",
         gantt: { start: 9.6, span: 2.3, cls: "bar-interior", text: "Apr–Jun 28: 2. etg + trapper → Inn Jul 28!" },
-        deps: "Trapper bestilles i DP03A (8–12 u lev.tid)! Realistisk 2027/28-pris på 3 trapper + 2 våtrom.",
+        deps: "Trapper bestilles i DP03A (8–12 u lev.tid)! Rør/WC/armaturer er i DP04-RØR (null dobbeltregning!).",
         disciplines: ["TØM (Hoved)", "TRAPP", "FLIS/MEM", "MAL"],
         matrix: { tom:"H", flis:"H", ror:"●", el:"●" },
         breakdown: [
           ["Innervegger (beholder eksist. bærevegg X=4,70), gips, gulv, dører, listverk, maling", "260 000 kr"],
-          ["Bad 2.etg (7,6 m²) + Bod/Vask (4,3 m²): membran, støp, flis, dusj, dobbel servant & innredning", "220 000 kr"],
+          ["Bad 2F (7,6 m²) + Bod/Vask (4,3 m²) [kun bygg/flis/møbel — eks. rør/el]: membran, støp, flis, dobbelt møbel & dusjvegg", "175 000 kr"],
           ["Komplett trappepakke (3 trapper inkl. mont.): Kjellertrapp + Hovedtrapp 1F→2F + Loftstrapp A m/ rekkverk", "190 000 kr"]
         ],
         specs: [
