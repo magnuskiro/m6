@@ -430,8 +430,8 @@
           Alle leverandører bes splitte faktura i <strong>A: Vedlikehold / tenkt vedlikehold 1946-bolig</strong> (drenering gammel mur, tak, pipe, kledning, erstatningsvinduer, gammelt rør/el, overflater) og <strong>B: Tilbygg & påkostning</strong>. Alt vedlikehold ferdigstilles før offisiell innflytting (kvalitetssikres av advokat).
         </div>
         <div class="strategy-box s-cyan">
-          <span class="s-head">🎯 Realistisk 2027/28-budsjett (~5,01 mill. netto • gjenbruk 2022-kjøkken &amp; 2 Velux)</span>
-          Realistisk kjerne DP00–DP06 uten dobbeltregning rør/bad, inkl. 100+70+70 mm trefiber, sør-støttemur/dekke, gjenbruk av 2022-kjøkken &amp; 2 Velux i trapp (<strong>5,99 mill.</strong>) − realistisk egeninnsats (<strong>-230 k</strong>) − direkte innkjøp (<strong>-75 k</strong>) = <strong>5,68 mill. kontant</strong>. Med <strong>22 % vedlikeholdsfradrag (~-589 k)</strong> og <strong>Enova (-77 k)</strong> blir netto <strong>~5,01 mill. kr</strong> (eller <strong>~5,58 mill.</strong> inkl. 10 % buffer).
+          <span class="s-head">🎯 Pri 1 (Vedlikehold &amp; Innflytting) UNDER 5,0 mill. på realistiske 2027/28-priser!</span>
+          Realistisk kjerne DP00–DP06 (uten dobbeltregning rør/bad, gjenbruk 2022-kjøkken, 2 Velux i trapp, H2O-peis flyttet til Pri 2-opsjon DP12): <strong>5,89 mill.</strong> − egeninnsats (<strong>-230 k</strong>) − direkte innkjøp (<strong>-60 k</strong>) = <strong>5,60 mill. kontant</strong>. Med <strong>22 % vedlikeholdsfradrag (~-589 k)</strong> og <strong>Enova (-57 k)</strong> blir netto <strong>~4,95 mill. kr</strong> (eller <strong>~5,51 mill.</strong> inkl. 10 % buffer).
         </div>
       </div>
 
@@ -439,12 +439,12 @@
       <div class="kpi-grid">
         <div class="kpi-card">
           <span class="kpi-label">Valgt budsjett (estimat / tilbud)</span>
-          <span class="kpi-value emerald" id="kpiTotal">5 014 500 kr</span>
+          <span class="kpi-value emerald" id="kpiTotal">4 949 500 kr</span>
           <span class="kpi-sub" id="kpiTotalSub">Målbudsjett: 5 000 000 kr inkl. mva</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-label">Avvik mot 5,0 mill.-taket</span>
-          <span class="kpi-value emerald" id="kpiDelta">+14 500 kr</span>
+          <span class="kpi-value emerald" id="kpiDelta">-50 500 kr</span>
           <span class="kpi-sub" id="kpiDeltaSub">Tett på 5,0 mill.-målet!</span>
         </div>
         <div class="kpi-card">
@@ -497,24 +497,24 @@
             </span>
           </label>
           <label class="scope-toggle saving checked" id="lbl-innkjop">
-            <input type="checkbox" checked onchange="recalcScope()" id="chk-innkjop" data-cost="-75000">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-innkjop" data-cost="-60000">
             <span>
-              <span class="scope-toggle-title">📦 Direkte innkjøp (Flis/bad, H2O-peis, UniFi)</span>
-              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-75 000 kr (uten dobbeltregning av DP03B!)</span>
+              <span class="scope-toggle-title">📦 Direkte innkjøp (Flis/bad, pipebeslag, UniFi)</span>
+              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-60 000 kr (uten dobbeltregning av DP03B!)</span>
             </span>
           </label>
           <label class="scope-toggle saving checked" id="lbl-skatt">
             <input type="checkbox" checked onchange="recalcScope()" id="chk-skatt">
             <span>
               <span class="scope-toggle-title">🧾 22 % Vedlikeholdsfradrag (utleid fra 01.10.22)</span>
-              <span class="scope-toggle-meta" id="meta-skatt" style="color:var(--p-emerald); font-weight:700;">-428 000 kr (advokat-sjekkes)</span>
+              <span class="scope-toggle-meta" id="meta-skatt" style="color:var(--p-emerald); font-weight:700;">-588 500 kr (advokat-sjekkes)</span>
             </span>
           </label>
           <label class="scope-toggle saving checked" id="lbl-enova">
-            <input type="checkbox" checked onchange="recalcScope()" id="chk-enova" data-cost="-77000">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-enova" data-cost="-57000">
             <span>
               <span class="scope-toggle-title">🌱 Enova-støtte (påkostninger, har bergvarme)</span>
-              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-77 000 kr (OBS: søkes FØR bestilling!)</span>
+              <span class="scope-toggle-meta" id="meta-enova" style="color:var(--p-emerald); font-weight:700;">-57 000 kr (+20 k hvis DP12 Peis velges!)</span>
             </span>
           </label>
           <label class="scope-toggle" id="lbl-buf">
@@ -564,6 +564,13 @@
             <span>
               <span class="scope-toggle-title">🔨 DP11B: Garasje treverk (selv)</span>
               <span class="scope-toggle-meta">+220 000 kr (materialer + 3 porter + el • sparer ~150 k!)</span>
+            </span>
+          </label>
+          <label class="scope-toggle" id="lbl-dp12">
+            <input type="checkbox" onchange="recalcScope()" id="chk-dp12" data-cost="100000">
+            <span>
+              <span class="scope-toggle-title">🔥 DP12: H2O vannkappe-peis 1F (Pri 2)</span>
+              <span class="scope-toggle-meta">+100 000 kr brutto / +80 k netto (etter -20 k Enova! Sjakt S5 klargjøres uansett)</span>
             </span>
           </label>
         </div>
@@ -654,20 +661,20 @@
             <strong style="white-space:nowrap; color:var(--p-cyan);">-35 000 kr</strong>
           </div>
           <div class="cost-row">
-            <span><strong>H2O-peis & pulverlakk pipebeslag direkte</strong> <span class="plan-muted">(DP03C/DP05)</span></span>
-            <strong style="white-space:nowrap; color:var(--p-cyan);">-25 000 kr</strong>
+            <span><strong>Pulverlakk pipebeslag direkte</strong> <span class="plan-muted">(DP03C)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-cyan);">-10 000 kr</strong>
           </div>
           <div class="cost-row">
             <span><strong>UniFi Wi-Fi 7 utstyr direkte</strong> <span class="plan-muted">(DP04-EL • el trekker Cat6A)</span></span>
             <strong style="white-space:nowrap; color:var(--p-cyan);">-15 000 kr</strong>
           </div>
           <div class="cost-row">
-            <span><strong>Allerede bakt inn i pakkene:</strong> <span class="plan-muted">DP03B direkte (-70 k), gjenbruk 2022-kjøkken (-140 k), kun 2 Velux (-115 k), bergvarme (-100 k)</span></span>
+            <span><strong>Allerede bakt inn i pakkene:</strong> <span class="plan-muted">DP03B direkte (-70 k), gjenbruk 2022-kjøkken (-140 k), kun 2 Velux (-115 k), bergvarme (-100 k), peis i Pri 2</span></span>
             <strong style="white-space:nowrap; color:var(--p-muted);">(i sum)</strong>
           </div>
           <div class="cost-row" style="padding-top:0.55rem; font-weight:800; color:var(--p-cyan);">
             <span>Sum ekstra direkte innkjøpsbesparelse</span>
-            <span>-75 000 kr</span>
+            <span>-60 000 kr</span>
           </div>
         </div>
       </div>
@@ -676,16 +683,16 @@
       <div class="tax-box" style="margin-top:1.15rem; padding:0.95rem 1.15rem;">
         <div class="tax-head" style="margin-bottom:0.45rem;">
           <span>🌱 Enova-støtte for M6 (1946-bolig • Eksisterende bergvarme & akkumulatortank gjenbrukes)</span>
-          <span>~77 000 kr (inntil 100 000 kr m/ vindu/sol)</span>
+          <span>~57 000 kr Pri 1 (+20 k med DP12 Peis = ~77 000 kr)</span>
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.55rem; margin-bottom:0.55rem;">
           <div>• <strong>Etterisolering yttervegg</strong> (~145 m² × 150 kr): <strong>~21 000 kr</strong></div>
           <div>• <strong>Etterisolering tak/loft</strong> (~140 m² × 150 kr): <strong>~21 000 kr</strong></div>
-          <div>• <strong>Bio-ovn m/ vannkappe (H2O Peis)</strong>: <strong>20 000 kr</strong></div>
           <div>• <strong>Balansert ventilasjon (DP04-VENT)</strong>: <strong>15 000 kr</strong></div>
+          <div>• <strong>Opsjon DP12: Bio-ovn m/ vannkappe (H2O Peis)</strong>: <strong>+20 000 kr</strong></div>
         </div>
         <div class="plan-muted" style="font-size:0.79rem;">
-          <strong>Viktig:</strong> Alle 4 postene over (<strong>~77 000 kr</strong>) er rene <em>påkostninger</em> → null konflikt med 22 % vedlikeholdsfradrag! I tillegg kvalifiserer 3-lags vinduer (~15 k), smart VVB (4 k) og evt. Solskifer DP09 (20–25 k) opp til Enovas samlede 100 000 kr-tak. <strong>OBS: Må søkes og godkjennes FØR bestilling/oppstart!</strong>
+          <strong>Viktig:</strong> Alle postene over (<strong>~57 000 kr</strong> i Pri 1 / <strong>~77 000 kr</strong> med DP12 peis) er rene <em>påkostninger</em> → null konflikt med 22 % vedlikeholdsfradrag! I tillegg kvalifiserer nye Faktura B-vinduer (400 kr/m²), smart VVB (4 k) og evt. Solskifer DP09 (20–25 k) opp til Enovas samlede 100 000 kr-tak. <strong>OBS: Må søkes og godkjennes FØR bestilling/oppstart — utførende tømrer må stå i Mesterregisteret eller Sentral godkjenning (DiBK)!</strong>
         </div>
       </div>
     </section>
@@ -768,7 +775,7 @@
 
       <div class="filter-bar">
         <div class="filter-pills">
-          <button class="filter-btn active" onclick="filterDP('all', this)">Alle (17)</button>
+          <button class="filter-btn active" onclick="filterDP('all', this)">Alle (18)</button>
           <button class="filter-btn" onclick="filterDP('tenant_ok', this)">✅ Med leieboere</button>
           <button class="filter-btn" onclick="filterDP('no_permit', this)">❌ Søknadsfritt NÅ</button>
           <button class="filter-btn" onclick="filterDP('shell', this)">🚧 Tett bygg (DP03A–C)</button>
@@ -1037,18 +1044,18 @@
         noPermit: false,
         tenantBadge: { cls: "b-tenant-split", text: "✅ Del 1 m/ leieboer • 🚧 Del 2 ute" },
         permitBadge: { cls: "b-permit-no", text: "Samlet garanti/BVN" },
-        price: 580000,
-        range: "500 000 – 670 000 kr (kjerne)",
+        price: 560000,
+        range: "480 000 – 650 000 kr (kjerne)",
         duration: "Del 1: 1–2 u (kjeller) • Del 2: løpende DP03–DP06",
         gantt: { start: 2.4, span: 9.4, cls: "bar-tech", text: "Sep 27 Del 1 kjeller → Jun 28 Del 2 ferdig" },
-        deps: "Eksisterende bergvarme og akkumulatortank gjenbrukes (-100 k spart!) • Tar ALT rør/VBV/WC/armaturer (bademøbler/kar/flis i DP05/06)",
+        deps: "Gjenbruk bergvarme/akkumulator (-100 k) • Klargjør sjakt S5 for fremtidig peis (selve H2O-peis-tilkoblingen ligger i Pri 2-opsjon DP12!)",
         disciplines: ["RØR/VVS (Hoved — samlet kontrakt)"],
         matrix: { ror:"H", tom:"●" },
         breakdown: [
           ["Del 1 (Med leieboere): Omkobling eksist. bergvarme & akkumulator langs vestvegg U.11 + fordelere", "120 000 kr"],
-          ["Del 2 (Kjerne 1F+2F): Sjakter S2–S5, bjelkelagsføring, VBV 1F+2F, klargjort Sov 2 & loft", "290 000 kr"],
-          ["Del 2 Sluttmontering (kun rør/sisterner/WC/armaturer/sluk/H2O-peis S5 — møbler/kar i DP05/06)", "170 000 kr"],
-          ["[Opsjon A — i DP07] Sluttmontering U.04 Bad & U.03 Kjøkken kjeller", "(se DP07)"]
+          ["Del 2 (Kjerne 1F+2F): Sjakter S2–S5 (inkl. klargjort S5 til fremtidig peis), bjelkelag, VBV 1F+2F, klargjort Sov 2 & loft", "290 000 kr"],
+          ["Del 2 Sluttmontering (kun rør/sisterner/WC/armaturer/sluk — møbler/kar i DP05/06, H2O-peis i DP12)", "150 000 kr"],
+          ["[Opsjoner] U.04/U.03 kjeller (DP07) • Tilkobling H2O-peis (DP12)", "(se DP07 / DP12)"]
         ],
         specs: [
           "DEL 1 (UTFØRES MENS LEIEBOERE BOR I 1.+2. ETG): Klargjøre U.11 våt-teknisk samlet langs vestvegg (VP, VVB 300 L, Akkumulatortank) og slanke 28 cm fordelerskap Vann/VBV øst (bevarer 125 cm fri gang til U.08!). Klargjøre avstenging av 1F+2F slik at vann lever videre i kjelleren under riving.",
@@ -1136,32 +1143,31 @@
       {
         code: "DP05",
         maint: 385000,
-        taxNote: "Faktura A (Tenkt vedlikehold ~385 k): Oppussing av utslitte overflater, gulv, maling og 1F bad bygg/flis til god normal standard (rør/WC/armaturer ligger i DP04-RØR; 2022-kjøkkenet gjenbrukes!). Faktura B (Påkostning): Komplettering 2022-kjøkken/øy, H2O-peis, bæreveggendring & nord-tilbygg.",
-        title: "1. Etasje Innvendig (Tømrer, Bad/WC Flis, Gjenbruk 2022-kjøkken, H2O Peis & Maler)",
+        taxNote: "Faktura A (Tenkt vedlikehold ~385 k): Oppussing av utslitte overflater, gulv, maling og 1F bad bygg/flis til god normal standard (rør/WC/armaturer ligger i DP04-RØR; 2022-kjøkkenet gjenbrukes!). Faktura B (Påkostning): Komplettering 2022-kjøkken/øy, bæreveggendring & nord-tilbygg (H2O-peis er flyttet til valgfri Pri 2-opsjon DP12!).",
+        title: "1. Etasje Innvendig (Tømrer, Bad/WC Flis, Gjenbruk 2022-kjøkken & Maler)",
         group: "interior",
         isCore: true,
         noPermit: false,
         tenantBadge: { cls: "b-tenant-out", text: "🚧 Leieboere ute" },
         permitBadge: { cls: "b-permit-yes", text: "✅ Kjerne" },
-        price: 815000,
-        range: "700 000 – 950 000 kr",
+        price: 735000,
+        range: "630 000 – 860 000 kr",
         duration: "7–9 uker",
         gantt: { start: 8.3, span: 2.5, cls: "bar-interior", text: "Mar–Mai 28: 1. etg innvendig" },
-        deps: "Rør/WC/armaturer er i DP04-RØR og elektro i DP04-EL (null dobbeltregning!) • Gjenbruk 2022-kjøkken sparer ~140 k!",
-        disciplines: ["TØM (Hoved)", "FLIS/MEM", "MAL", "KJØK", "PEIS"],
+        deps: "Pri 1 fokus: Vedlikehold & innflytting! H2O-peis er flyttet til valgfri Pri 2-opsjon DP12 (sjakt S5 klargjøres i DP04-RØR).",
+        disciplines: ["TØM (Hoved)", "FLIS/MEM", "MAL", "KJØK"],
         matrix: { tom:"H", flis:"H", ror:"●", el:"●" },
         breakdown: [
           ["Innervegger, gips, parkett, listverk, innerdører (utadslående M10 bad, skjermvegg +15 cm)", "310 000 kr"],
           ["Bad 1F (9,1 m²) + WC/Sluse (3,7 m²) [kun bygg/flis/møbel — eks. rør/el]: membran, støp, flis, bademøbel, badekar & glassvegg", "230 000 kr"],
           ["GJENBRUK 2022-KJØKKEN (16,8 m²): Demontering/gjenmontering, ny benkeplate, kompletteringsskap & øy", "120 000 kr"],
-          ["H2O vannkappe-peis ved orig. 95×55 pipe (tilkobling i DP04-RØR)", "80 000 kr"],
           ["Sparkel og maling hele 1. etg (godt egnet for egeninnsats!)", "75 000 kr"]
         ],
         specs: [
           "Bad 1.etg (9,1 m²) iht. TEK17/BVN: smøremembran, slukfall, 168×74 badekar øst, 90×120 walk-in dusj m/ innfellbare glassdører, vegghengt WC (40 cm fra vestvegg, 98 cm fri sideplass i alderdom), 1,0 m servant + speil sør, utadslående M10 dør.",
           "Sluse/Flis (2,3 m²) + WC (1,4 m²) med flis, klargjort nisje for fremtidig EI60-dør, skjermvegg X=4,70 forlenget +15 cm nordover for å bryte siktlinje til Sov 1F.",
           "Kjøkken (16,8 m² — GJENBRUK FRA 2022): Skrog, fronter og hvitevarer fra 2022-kjøkkenet demonteres skånsomt og gjenbrukes i ny planløsning (4,02 m nordvegg + østbenk/øy), supplert med ny benkeplate og eventuelle kompletteringsskap (sparer ~140 000 kr vs. helt nytt kjøkken!).",
-          "H2O vannkappe-peis montert mot orig. 95×55 pipe m/ brannplate (kobles mot S5 av rørlegger i DP04-RØR)."
+          "Peis i 1. etg er flyttet til valgfri Pri 2-opsjon (DP12) — eksisterende 95×55 pipe pusses/gjøres klar og sjakt S5 legges klar i DP04-RØR slik at H2O-peis eller vanlig vedovn kan settes inn når som helst senere uten å rive vegger!"
         ],
         drawings: [
           { label: "Plan 1. etg", src: "assets/images/drawings/plan_konsolidering_1etg.png" },
@@ -1402,6 +1408,38 @@
           { label: "Modell Innkjøring, Piazza & Garasje", src: "assets/images/drawings/modell_innkjoring_nord.png" },
           { label: "Adkomst Nord (stilreferanse)", src: "assets/images/drawings/render_konsolidering_nord_adkomst.jpg" }
         ]
+      },
+      {
+        code: "DP12",
+        maint: 0,
+        taxNote: "100 % Påkostning (Pri 2 / Nice-to-have). Utløser +20 000 kr i skattefri Enova-støtte (bio-ovn m/ vannkappe — må søkes FØR bestilling!), slik at nettokostnaden blir ~80 000 kr.",
+        title: "H2O Vannkappe-peis i 1. Etasje (Valgfri Pri 2 — Sjakt S5 klargjort!)",
+        group: "modular",
+        isCore: false,
+        optId: "dp12",
+        noPermit: true,
+        tenantBadge: { cls: "b-tenant-ok", text: "🌿 Pri 2 / Kan utsettes!" },
+        permitBadge: { cls: "b-permit-no", text: "Meldes feier/kommune" },
+        price: 100000,
+        range: "85 000 – 120 000 kr",
+        duration: "2–3 dager (når som helst etter innflytting!)",
+        gantt: { start: 13.0, span: 0.8, cls: "bar-modular", text: "Valgfri: H2O Peis" },
+        deps: "Klargjort 28 mm Cu-rør i sjakt S5 (fra DP04-RØR) ligger klar bak veggen ved pipa — kan kobles på når som helst uten inngrep!",
+        disciplines: ["PEIS/MUR (Hoved)", "RØR (tilkobling S5)"],
+        matrix: { bet:"●", ror:"H" },
+        breakdown: [
+          ["H2O vannkappe-peis + brannplate/gulvplate + montering mot eksist. 95×55 pipe", "80 000 kr"],
+          ["Rørlegger: Ladomat, sikkerhetsventil & tilkobling til klargjort sjakt S5 → akkumulator", "20 000 kr"]
+        ],
+        specs: [
+          "Pri 2 / Nice-to-have: Utsettes enkelt dersom budsjettet må holdes stramt rundt 5,0 mill. på Pri 1 (vedlikehold & innflytting) — null innvirkning på 22 % vedlikeholdsfradrag!",
+          "Monteres mot original 95 × 55 cm 2-løps pipe og kobles rett på den ferdig klargjorte 28 mm Cu-sjakt S5 (182, 730) ned til eksisterende akkumulatortank i U.11.",
+          "Enova-bonus: Gir +20 000 kr skattefritt tilskudd (husk forhåndssøknad i Enova-portalen før bestilling!) — nettokostnad ~80 000 kr (eller enda lavere hvis dere heller velger vanlig vedovn senere)."
+        ],
+        drawings: [
+          { label: "Plan 1. etg", src: "assets/images/drawings/plan_konsolidering_1etg.png" },
+          { label: "Teknisk 1. etg (S5)", src: "assets/images/drawings/plan_teknisk_1etg.png" }
+        ]
       }
     ];
 
@@ -1427,7 +1465,7 @@
         }
       });
 
-      ["egen1", "egen2", "innkjop", "skatt", "enova", "dp07", "dp08", "dp09", "dp10", "dp11a", "dp11b", "buf"].forEach(id => {
+      ["egen1", "egen2", "innkjop", "skatt", "enova", "dp07", "dp08", "dp09", "dp10", "dp11a", "dp11b", "dp12", "buf"].forEach(id => {
         const el = document.getElementById("chk-" + id);
         if (el) document.getElementById("lbl-" + id).classList.toggle("checked", el.checked);
       });
@@ -1442,7 +1480,7 @@
         sum -= 230000;
         maintBase = Math.max(0, maintBase - 30000);
       }
-      if (document.getElementById("chk-innkjop").checked) sum -= 75000;
+      if (document.getElementById("chk-innkjop").checked) sum -= 60000;
 
       const timeEl = document.getElementById("kpiTime");
       const timeSub = document.getElementById("kpiTimeSub");
@@ -1469,7 +1507,9 @@
       const taxCredit = Math.round(maintBase * 0.22);
       const skattOn = document.getElementById("chk-skatt").checked;
       const enovaOn = document.getElementById("chk-enova").checked;
-      const enovaGrant = enovaOn ? 77000 : 0;
+      const peisOn = document.getElementById("chk-dp12") && document.getElementById("chk-dp12").checked;
+      const enovaBase = 57000 + (peisOn ? 20000 : 0);
+      const enovaGrant = enovaOn ? enovaBase : 0;
       const total = brutto - (skattOn ? taxCredit : 0) - enovaGrant;
       const delta = total - TARGET_BUDGET;
       const pct = Math.round((total / TARGET_BUDGET) * 100);
@@ -1478,11 +1518,17 @@
       if (metaSkatt) {
         metaSkatt.textContent = `-${fmtKr(taxCredit)} (22 % av ${fmtKr(maintBase)} • advokat-sjekkes)`;
       }
+      const metaEnova = document.getElementById("meta-enova");
+      if (metaEnova) {
+        metaEnova.textContent = peisOn
+          ? `-${fmtKr(enovaBase)} (inkl. +20 k for DP12 H2O-peis!)`
+          : `-${fmtKr(enovaBase)} (+20 k hvis DP12 Peis velges!)`;
+      }
 
       document.getElementById("kpiTotal").textContent = fmtKr(total);
       const extras = [];
       if (skattOn) extras.push("22 % skatt");
-      if (enovaOn) extras.push("Enova 77 k");
+      if (enovaOn) extras.push(`Enova ${Math.round(enovaBase/1000)} k`);
       document.getElementById("kpiTotalSub").textContent = extras.length
         ? `Netto etter ${extras.join(" + ")} (Brutto: ${fmtKr(brutto)}${bufOn ? " inkl. 10 % buf" : ""})`
         : (bufOn ? `Brutto inkl. 10 % buffer (${Math.round(buffer/1000)} k) • Mål: 5,0 mill.` : "Brutto før skatt/Enova • Mål: 5,0 mill. kr");
