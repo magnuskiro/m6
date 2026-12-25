@@ -1,0 +1,911 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3200 2180" width="3200" height="2180" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="3200" height="2180" fill="#faf9f6"/>
+<rect x="0" y="0" width="3200" height="110" fill="#0f172a"/>
+<rect x="0" y="104" width="3200" height="6" fill="#0284c7"/>
+<text x="48" y="48" font-size="33" font-weight="800" fill="#ffffff">M6 — SAMMENLIGNING NV-BALKONG (1:100 FASADER): GLASS VS. HVITT SPILEREKKVERK</text>
+<text x="48" y="85" font-size="18" font-weight="500" fill="#cbd5e1">Venstre kolonne: A) Rammeløst glassrekkverk • Høyre kolonne: B) Hvitt spilerekkverk (100 % lik Syd-veranda — se helheten på Fasade Vest!)</text>
+<line x1="1600" y1="125" x2="1600" y2="2155" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>
+<rect x="60" y="128" width="1480" height="44" rx="8" fill="#0284c7"/>
+<text x="800" y="157" text-anchor="middle" font-size="21" font-weight="800" fill="#ffffff">A) GLASSREKKVERK (rammeløst glass • mørk slank dekkekant)</text>
+<rect x="1660" y="128" width="1480" height="44" rx="8" fill="#059669"/>
+<text x="2400" y="157" text-anchor="middle" font-size="21" font-weight="800" fill="#ffffff">B) HVITT SPILEREKKVERK (klassiske trespiler • lik Syd-veranda)</text>
+<rect x="143.2" y="286.4" width="1128.8" height="693.6" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.4"/>
+<rect x="143.2" y="980.0" width="1128.8" height="31.3" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
+<line x1="143.2" y1="982.7" x2="1272.0" y2="982.7" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>
+<line x1="143.2" y1="980.0" x2="1272.0" y2="980.0" stroke="#15803d" stroke-width="2.8"/>
+<rect x="177.2" y="762.4" width="10.9" height="202.6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="177.2" y="965.0" width="142.8" height="15.0" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
+<polygon points="156.8,762.4 320.0,762.4 320.0,632.5 156.8,632.5" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
+<line x1="159.5" y1="648.2" x2="318.6" y2="648.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="159.5" y1="665.8" x2="318.6" y2="665.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="159.5" y1="683.5" x2="318.6" y2="683.5" stroke="#334155" stroke-width="0.9"/>
+<line x1="159.5" y1="701.2" x2="318.6" y2="701.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="159.5" y1="718.9" x2="318.6" y2="718.9" stroke="#334155" stroke-width="0.9"/>
+<line x1="159.5" y1="736.6" x2="318.6" y2="736.6" stroke="#334155" stroke-width="0.9"/>
+<line x1="159.5" y1="754.2" x2="318.6" y2="754.2" stroke="#334155" stroke-width="0.9"/>
+<text x="238.4" y="620.3" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Nord-overbygg (32,7°)</text>
+<rect x="320.0" y="565.2" width="792.9" height="414.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="320.0" y1="581.5" x2="1112.9" y2="581.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="597.8" x2="1112.9" y2="597.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="614.2" x2="1112.9" y2="614.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="630.5" x2="1112.9" y2="630.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="646.8" x2="1112.9" y2="646.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="663.1" x2="1112.9" y2="663.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="679.4" x2="1112.9" y2="679.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="695.8" x2="1112.9" y2="695.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="712.1" x2="1112.9" y2="712.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="728.4" x2="1112.9" y2="728.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="744.7" x2="1112.9" y2="744.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="761.0" x2="1112.9" y2="761.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="777.4" x2="1112.9" y2="777.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="793.7" x2="1112.9" y2="793.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="810.0" x2="1112.9" y2="810.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="826.3" x2="1112.9" y2="826.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="842.6" x2="1112.9" y2="842.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="859.0" x2="1112.9" y2="859.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="875.3" x2="1112.9" y2="875.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="891.6" x2="1112.9" y2="891.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="907.9" x2="1112.9" y2="907.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="924.2" x2="1112.9" y2="924.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.0" y1="940.6" x2="1112.9" y2="940.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="320.0" y="952.8" width="792.9" height="27.2" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+<polygon points="279.2,572.0 1153.7,572.0 1153.7,376.2 279.2,376.2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="miter"/>
+<line x1="281.9" y1="395.2" x2="1151.0" y2="395.2" stroke="#334155" stroke-width="1"/>
+<line x1="281.9" y1="418.3" x2="1151.0" y2="418.3" stroke="#334155" stroke-width="1"/>
+<line x1="281.9" y1="441.4" x2="1151.0" y2="441.4" stroke="#334155" stroke-width="1"/>
+<line x1="281.9" y1="464.6" x2="1151.0" y2="464.6" stroke="#334155" stroke-width="1"/>
+<line x1="281.9" y1="487.7" x2="1151.0" y2="487.7" stroke="#334155" stroke-width="1"/>
+<line x1="281.9" y1="510.8" x2="1151.0" y2="510.8" stroke="#334155" stroke-width="1"/>
+<line x1="281.9" y1="533.9" x2="1151.0" y2="533.9" stroke="#334155" stroke-width="1"/>
+<line x1="281.9" y1="557.0" x2="1151.0" y2="557.0" stroke="#334155" stroke-width="1"/>
+<rect x="403.0" y="416.3" width="87.0" height="125.8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<rect x="405.7" y="419.0" width="81.6" height="58.5" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="405.7" y="481.6" width="81.6" height="57.8" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="942.9" y="416.3" width="87.0" height="97.2" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
+<rect x="945.6" y="419.0" width="81.6" height="91.8" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="809.6" y="364.6" width="37.4" height="132.6" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="828.3" y1="364.6" x2="828.3" y2="497.2" stroke="#475569" stroke-width="1.0"/>
+<rect x="805.5" y="360.5" width="45.6" height="4.8" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+<rect x="819.1" y="351.7" width="18.4" height="8.8" fill="#334155" stroke="#020617" stroke-width="1.1"/>
+<line x1="810.3" y1="360.5" x2="810.3" y2="349.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="846.3" y1="360.5" x2="846.3" y2="349.0" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="803.5" y="345.6" width="49.6" height="4.1" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
+<text x="828.6" y="335.4" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">Svart 2-løps pipe m/ pipehatt</text>
+<rect x="401.6" y="792.3" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="405.7" y="796.4" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="411.1" y="801.8" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="413.2" y="803.9" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="411.1" y1="829.7" x2="481.8" y2="829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="411.1" y1="829.7" x2="481.8" y2="829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="446.5" y1="801.8" x2="446.5" y2="886.2" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="446.5" y1="801.8" x2="446.5" y2="886.2" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="401.6" y="601.9" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="405.7" y="606.0" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="411.1" y="611.4" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="413.2" y="613.5" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="411.1" y1="639.3" x2="481.8" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="411.1" y1="639.3" x2="481.8" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="446.5" y1="611.4" x2="446.5" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="446.5" y1="611.4" x2="446.5" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="446.5" y="915.4" font-size="9.4" font-weight="700" fill="#64748b" text-anchor="middle">Trapp (fastkarm)</text>
+<rect x="941.5" y="792.3" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="945.6" y="796.4" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="951.0" y="801.8" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="953.1" y="803.9" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="951.0" y1="829.7" x2="1021.8" y2="829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="951.0" y1="829.7" x2="1021.8" y2="829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="986.4" y1="801.8" x2="986.4" y2="886.2" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="986.4" y1="801.8" x2="986.4" y2="886.2" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="986.4" y="915.4" font-size="9.8" font-weight="700" fill="#64748b" text-anchor="middle">Spisestue</text>
+<rect x="941.5" y="601.9" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="945.6" y="606.0" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="951.0" y="611.4" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="953.1" y="613.5" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="951.0" y1="639.3" x2="1021.8" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="951.0" y1="639.3" x2="1021.8" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="986.4" y1="611.4" x2="986.4" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="986.4" y1="611.4" x2="986.4" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="986.4" y="724.3" font-size="9.8" font-weight="700" fill="#64748b" text-anchor="middle">Sofastue 2.etg</text>
+<rect x="446.5" y="762.4" width="108.1" height="13.6" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="446.5" y="691.7" width="108.1" height="70.7" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4" opacity="0.38"/>
+<line x1="446.5" y1="691.7" x2="554.6" y2="691.7" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="500.5" y1="691.7" x2="500.5" y2="762.4" stroke="#64748b" stroke-width="0.8"/>
+<text x="500.5" y="682.2" font-size="8.6" font-weight="800" fill="#0284c7" text-anchor="middle">NV glassbalkong (0 søyler)</text>
+<rect x="1112.9" y="762.4" width="156.4" height="13.6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<rect x="1255.7" y="776.0" width="9.5" height="189.0" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="1112.9" y="693.0" width="156.4" height="5.4" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<rect x="1112.9" y="754.2" width="156.4" height="4.8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="1119.0" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1129.2" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1139.4" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1149.6" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1159.8" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1170.0" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1180.2" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1190.4" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1200.6" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1210.8" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1221.0" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1231.2" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1241.4" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1251.6" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="1261.8" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<text x="1191.1" y="682.2" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">Syd-veranda 2,30 m</text>
+<rect x="879.0" y="568.6" width="12.2" height="411.4" fill="#94a3b8" stroke="none" stroke-width="1.5" opacity="0.3"/>
+<rect x="554.6" y="565.2" width="324.4" height="414.8" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
+<line x1="554.6" y1="581.5" x2="879.0" y2="581.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="597.8" x2="879.0" y2="597.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="614.2" x2="879.0" y2="614.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="630.5" x2="879.0" y2="630.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="646.8" x2="879.0" y2="646.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="663.1" x2="879.0" y2="663.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="679.4" x2="879.0" y2="679.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="695.8" x2="879.0" y2="695.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="712.1" x2="879.0" y2="712.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="728.4" x2="879.0" y2="728.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="744.7" x2="879.0" y2="744.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="761.0" x2="879.0" y2="761.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="777.4" x2="879.0" y2="777.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="793.7" x2="879.0" y2="793.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="810.0" x2="879.0" y2="810.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="826.3" x2="879.0" y2="826.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="842.6" x2="879.0" y2="842.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="859.0" x2="879.0" y2="859.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="875.3" x2="879.0" y2="875.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="891.6" x2="879.0" y2="891.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="907.9" x2="879.0" y2="907.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="924.2" x2="879.0" y2="924.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="554.6" y1="940.6" x2="879.0" y2="940.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="554.6" y="952.8" width="324.4" height="27.2" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="601.2" y="792.3" width="49.0" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="605.3" y="796.4" width="40.8" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="610.7" y="801.8" width="29.9" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="612.7" y="803.9" width="25.8" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="610.7" y1="829.7" x2="640.6" y2="829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="610.7" y1="829.7" x2="640.6" y2="829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="658.3" y="792.3" width="117.0" height="163.2" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="662.4" y="796.4" width="108.8" height="155.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="663.7" y="797.8" width="51.7" height="152.3" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+<rect x="668.5" y="803.2" width="42.2" height="100.8" fill="#dbeafe" stroke="#475569" stroke-width="0.9"/>
+<line x1="668.5" y1="836.5" x2="710.7" y2="836.5" stroke="#ffffff" stroke-width="3.0"/>
+<line x1="668.5" y1="836.5" x2="710.7" y2="836.5" stroke="#94a3b8" stroke-width="0.5"/>
+<rect x="668.5" y="910.8" width="42.2" height="33.9" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9"/>
+<rect x="718.1" y="797.8" width="51.7" height="152.3" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+<rect x="722.9" y="803.2" width="42.2" height="100.8" fill="#dbeafe" stroke="#475569" stroke-width="0.9"/>
+<line x1="722.9" y1="836.5" x2="765.1" y2="836.5" stroke="#ffffff" stroke-width="3.0"/>
+<line x1="722.9" y1="836.5" x2="765.1" y2="836.5" stroke="#94a3b8" stroke-width="0.5"/>
+<rect x="722.9" y="910.8" width="42.2" height="33.9" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9"/>
+<rect x="783.4" y="792.3" width="49.0" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="787.5" y="796.4" width="40.8" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="792.9" y="801.8" width="29.9" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="795.0" y="803.9" width="25.8" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="792.9" y1="829.7" x2="822.9" y2="829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="792.9" y1="829.7" x2="822.9" y2="829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="590.0" y="601.9" width="76.2" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="594.0" y="606.0" width="68.0" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="599.5" y="611.4" width="57.1" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="601.5" y="613.5" width="53.0" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="599.5" y1="639.3" x2="656.6" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="599.5" y1="639.3" x2="656.6" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="628.0" y1="611.4" x2="628.0" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="628.0" y1="611.4" x2="628.0" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="678.4" y="601.9" width="76.2" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="682.4" y="606.0" width="68.0" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="687.9" y="611.4" width="57.1" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="689.9" y="613.5" width="53.0" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="687.9" y1="639.3" x2="745.0" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="687.9" y1="639.3" x2="745.0" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="716.4" y1="611.4" x2="716.4" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="716.4" y1="611.4" x2="716.4" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="766.8" y="601.9" width="76.2" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="770.8" y="606.0" width="68.0" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="776.3" y="611.4" width="57.1" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="778.3" y="613.5" width="53.0" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="776.3" y1="639.3" x2="833.4" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="776.3" y1="639.3" x2="833.4" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="804.8" y1="611.4" x2="804.8" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="804.8" y1="611.4" x2="804.8" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="716.8" y="724.3" font-size="9.6" font-weight="800" fill="#047857" text-anchor="middle">Hagestue 2.etg (3× 100×140 '+')</text>
+<polygon points="513.8,591.4 716.8,461.1 919.8,591.4" fill="#ffffff" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="miter"/>
+<line x1="568.1" y1="561.8" x2="865.5" y2="561.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="591.4" y1="546.8" x2="842.2" y2="546.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="614.7" y1="531.9" x2="818.9" y2="531.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="638.0" y1="516.9" x2="795.6" y2="516.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="661.3" y1="502.0" x2="772.3" y2="502.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="684.6" y1="487.0" x2="749.0" y2="487.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<polygon points="511.1,592.8 716.8,450.9 922.5,592.8 914.3,599.6 716.8,463.8 519.2,599.6" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="320.0" y="965.0" width="949.3" height="15.0" fill="#64748b" stroke="#334155" stroke-width="1.4" opacity="0.78"/>
+<line x1="187.4" y1="376.2" x2="227.4" y2="376.2" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="187.4,376.2 183.3,371.4 179.2,376.2" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="230.2" y="372.8" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">Møne C+35,3 (+8,9)</text>
+<line x1="187.4" y1="565.2" x2="227.4" y2="565.2" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="187.4,565.2 183.3,560.4 179.2,565.2" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="230.2" y="561.8" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">Gesims C+32,5 (+6,1)</text>
+<line x1="187.4" y1="762.4" x2="227.4" y2="762.4" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="187.4,762.4 183.3,757.6 179.2,762.4" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="230.2" y="759.0" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">2F C+29,6 (+3,2)</text>
+<line x1="187.4" y1="952.8" x2="227.4" y2="952.8" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="187.4,952.8 183.3,948.0 179.2,952.8" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="230.2" y="949.4" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">1F C+26,8 (+0,4)</text>
+<line x1="187.4" y1="980.0" x2="227.4" y2="980.0" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="187.4,980.0 183.3,975.2 179.2,980.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="230.2" y="976.6" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">Planert C+26,4</text>
+<line x1="177.2" y1="1031.0" x2="320.0" y2="1031.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="177.2" y1="1024.2" x2="177.2" y2="1037.8" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="320.0" y1="1024.2" x2="320.0" y2="1037.8" stroke="#ea580c" stroke-width="1.8"/>
+<text x="248.6" y="1024.2" font-size="14" font-weight="700" fill="#ea580c" text-anchor="middle">2,10 m</text>
+<line x1="320.0" y1="1031.0" x2="446.5" y2="1031.0" stroke="#475569" stroke-width="1.8"/>
+<line x1="320.0" y1="1024.2" x2="320.0" y2="1037.8" stroke="#475569" stroke-width="1.8"/>
+<line x1="446.5" y1="1024.2" x2="446.5" y2="1037.8" stroke="#475569" stroke-width="1.8"/>
+<text x="383.2" y="1024.2" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">1,86</text>
+<line x1="446.5" y1="1031.0" x2="554.6" y2="1031.0" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="446.5" y1="1024.2" x2="446.5" y2="1037.8" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="554.6" y1="1024.2" x2="554.6" y2="1037.8" stroke="#0284c7" stroke-width="1.8"/>
+<text x="500.5" y="1024.2" font-size="14" font-weight="700" fill="#0284c7" text-anchor="middle">1,59 (Balk.)</text>
+<line x1="554.6" y1="1031.0" x2="879.0" y2="1031.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="554.6" y1="1024.2" x2="554.6" y2="1037.8" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="879.0" y1="1024.2" x2="879.0" y2="1037.8" stroke="#0f172a" stroke-width="1.8"/>
+<text x="716.8" y="1024.2" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">4,77 m (2-etg Vestfløy ALT B)</text>
+<line x1="879.0" y1="1031.0" x2="1112.9" y2="1031.0" stroke="#059669" stroke-width="1.8"/>
+<line x1="879.0" y1="1024.2" x2="879.0" y2="1037.8" stroke="#059669" stroke-width="1.8"/>
+<line x1="1112.9" y1="1024.2" x2="1112.9" y2="1037.8" stroke="#059669" stroke-width="1.8"/>
+<text x="995.9" y="1024.2" font-size="14" font-weight="700" fill="#059669" text-anchor="middle">3,44 m (SV)</text>
+<line x1="320.0" y1="1065.0" x2="1112.9" y2="1065.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="320.0" y1="1058.2" x2="320.0" y2="1071.8" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="1112.9" y1="1058.2" x2="1112.9" y2="1071.8" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="716.4" y="1058.2" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">11,66 m hovedkropp • Møne vestfløy 7,63 m • Hovedmøne 8,88 m (32,7°)</text>
+<text x="700.8" y="262.6" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE VEST — NYTT TILTAK (ALT B • 1:100)</text>
+<text x="700.8" y="283.7" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">2-etg tett vestfløy (3× 100×140 '+') • Fritthengende NV glassbalkong (1,59 m, 0 søyler) • Fastkarm trappevinduer</text>
+<rect x="1723.2" y="286.4" width="1128.8" height="693.6" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.4"/>
+<rect x="1723.2" y="980.0" width="1128.8" height="31.3" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
+<line x1="1723.2" y1="982.7" x2="2852.0" y2="982.7" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>
+<line x1="1723.2" y1="980.0" x2="2852.0" y2="980.0" stroke="#15803d" stroke-width="2.8"/>
+<rect x="1757.2" y="762.4" width="10.9" height="202.6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="1757.2" y="965.0" width="142.8" height="15.0" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
+<polygon points="1736.8,762.4 1900.0,762.4 1900.0,632.5 1736.8,632.5" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
+<line x1="1739.5" y1="648.2" x2="1898.6" y2="648.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="1739.5" y1="665.8" x2="1898.6" y2="665.8" stroke="#334155" stroke-width="0.9"/>
+<line x1="1739.5" y1="683.5" x2="1898.6" y2="683.5" stroke="#334155" stroke-width="0.9"/>
+<line x1="1739.5" y1="701.2" x2="1898.6" y2="701.2" stroke="#334155" stroke-width="0.9"/>
+<line x1="1739.5" y1="718.9" x2="1898.6" y2="718.9" stroke="#334155" stroke-width="0.9"/>
+<line x1="1739.5" y1="736.6" x2="1898.6" y2="736.6" stroke="#334155" stroke-width="0.9"/>
+<line x1="1739.5" y1="754.2" x2="1898.6" y2="754.2" stroke="#334155" stroke-width="0.9"/>
+<text x="1818.4" y="620.3" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Nord-overbygg (32,7°)</text>
+<rect x="1900.0" y="565.2" width="792.9" height="414.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="1900.0" y1="581.5" x2="2692.9" y2="581.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="597.8" x2="2692.9" y2="597.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="614.2" x2="2692.9" y2="614.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="630.5" x2="2692.9" y2="630.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="646.8" x2="2692.9" y2="646.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="663.1" x2="2692.9" y2="663.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="679.4" x2="2692.9" y2="679.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="695.8" x2="2692.9" y2="695.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="712.1" x2="2692.9" y2="712.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="728.4" x2="2692.9" y2="728.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="744.7" x2="2692.9" y2="744.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="761.0" x2="2692.9" y2="761.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="777.4" x2="2692.9" y2="777.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="793.7" x2="2692.9" y2="793.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="810.0" x2="2692.9" y2="810.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="826.3" x2="2692.9" y2="826.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="842.6" x2="2692.9" y2="842.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="859.0" x2="2692.9" y2="859.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="875.3" x2="2692.9" y2="875.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="891.6" x2="2692.9" y2="891.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="907.9" x2="2692.9" y2="907.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="924.2" x2="2692.9" y2="924.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1900.0" y1="940.6" x2="2692.9" y2="940.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="1900.0" y="952.8" width="792.9" height="27.2" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+<polygon points="1859.2,572.0 2733.7,572.0 2733.7,376.2 1859.2,376.2" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="miter"/>
+<line x1="1861.9" y1="395.2" x2="2731.0" y2="395.2" stroke="#334155" stroke-width="1"/>
+<line x1="1861.9" y1="418.3" x2="2731.0" y2="418.3" stroke="#334155" stroke-width="1"/>
+<line x1="1861.9" y1="441.4" x2="2731.0" y2="441.4" stroke="#334155" stroke-width="1"/>
+<line x1="1861.9" y1="464.6" x2="2731.0" y2="464.6" stroke="#334155" stroke-width="1"/>
+<line x1="1861.9" y1="487.7" x2="2731.0" y2="487.7" stroke="#334155" stroke-width="1"/>
+<line x1="1861.9" y1="510.8" x2="2731.0" y2="510.8" stroke="#334155" stroke-width="1"/>
+<line x1="1861.9" y1="533.9" x2="2731.0" y2="533.9" stroke="#334155" stroke-width="1"/>
+<line x1="1861.9" y1="557.0" x2="2731.0" y2="557.0" stroke="#334155" stroke-width="1"/>
+<rect x="1983.0" y="416.3" width="87.0" height="125.8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<rect x="1985.7" y="419.0" width="81.6" height="58.5" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="1985.7" y="481.6" width="81.6" height="57.8" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="2522.9" y="416.3" width="87.0" height="97.2" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
+<rect x="2525.6" y="419.0" width="81.6" height="91.8" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="2389.6" y="364.6" width="37.4" height="132.6" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="2408.3" y1="364.6" x2="2408.3" y2="497.2" stroke="#475569" stroke-width="1.0"/>
+<rect x="2385.5" y="360.5" width="45.6" height="4.8" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+<rect x="2399.1" y="351.7" width="18.4" height="8.8" fill="#334155" stroke="#020617" stroke-width="1.1"/>
+<line x1="2390.3" y1="360.5" x2="2390.3" y2="349.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="2426.3" y1="360.5" x2="2426.3" y2="349.0" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="2383.5" y="345.6" width="49.6" height="4.1" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
+<text x="2408.6" y="335.4" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">Svart 2-løps pipe m/ pipehatt</text>
+<rect x="1981.6" y="792.3" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="1985.7" y="796.4" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="1991.1" y="801.8" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="1993.2" y="803.9" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="1991.1" y1="829.7" x2="2061.8" y2="829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="1991.1" y1="829.7" x2="2061.8" y2="829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2026.5" y1="801.8" x2="2026.5" y2="886.2" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2026.5" y1="801.8" x2="2026.5" y2="886.2" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="1981.6" y="601.9" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="1985.7" y="606.0" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="1991.1" y="611.4" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="1993.2" y="613.5" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="1991.1" y1="639.3" x2="2061.8" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="1991.1" y1="639.3" x2="2061.8" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2026.5" y1="611.4" x2="2026.5" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2026.5" y1="611.4" x2="2026.5" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="2026.5" y="915.4" font-size="9.4" font-weight="700" fill="#64748b" text-anchor="middle">Trapp (fastkarm)</text>
+<rect x="2521.5" y="792.3" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2525.6" y="796.4" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2531.0" y="801.8" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2533.1" y="803.9" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2531.0" y1="829.7" x2="2601.8" y2="829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2531.0" y1="829.7" x2="2601.8" y2="829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2566.4" y1="801.8" x2="2566.4" y2="886.2" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2566.4" y1="801.8" x2="2566.4" y2="886.2" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="2566.4" y="915.4" font-size="9.8" font-weight="700" fill="#64748b" text-anchor="middle">Spisestue</text>
+<rect x="2521.5" y="601.9" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2525.6" y="606.0" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2531.0" y="611.4" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2533.1" y="613.5" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2531.0" y1="639.3" x2="2601.8" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2531.0" y1="639.3" x2="2601.8" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2566.4" y1="611.4" x2="2566.4" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2566.4" y1="611.4" x2="2566.4" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="2566.4" y="724.3" font-size="9.8" font-weight="700" fill="#64748b" text-anchor="middle">Sofastue 2.etg</text>
+<rect x="2026.5" y="762.4" width="108.1" height="13.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.7"/>
+<line x1="2027.8" y1="765.8" x2="2133.2" y2="765.8" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="2026.5" y="691.7" width="108.1" height="5.4" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<rect x="2026.5" y="754.2" width="108.1" height="4.8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="2032.6" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2042.8" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2053.0" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2063.2" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2073.4" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2083.6" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2093.8" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2104.0" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2114.2" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2124.4" y="697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2026.5" y="689.6" width="5.4" height="72.8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="2129.2" y="689.6" width="5.4" height="72.8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<text x="2080.5" y="682.2" font-size="8.6" font-weight="800" fill="#059669" text-anchor="middle">NV spilebalkong (0 søyler)</text>
+<rect x="2692.9" y="762.4" width="156.4" height="13.6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<rect x="2835.7" y="776.0" width="9.5" height="189.0" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="2692.9" y="693.0" width="156.4" height="5.4" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<rect x="2692.9" y="754.2" width="156.4" height="4.8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="2699.0" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2709.2" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2719.4" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2729.6" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2739.8" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2750.0" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2760.2" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2770.4" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2780.6" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2790.8" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2801.0" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2811.2" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2821.4" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2831.6" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2841.8" y="698.5" width="4.1" height="55.8" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<text x="2771.1" y="682.2" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">Syd-veranda 2,30 m</text>
+<rect x="2459.0" y="568.6" width="12.2" height="411.4" fill="#94a3b8" stroke="none" stroke-width="1.5" opacity="0.3"/>
+<rect x="2134.6" y="565.2" width="324.4" height="414.8" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
+<line x1="2134.6" y1="581.5" x2="2459.0" y2="581.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="597.8" x2="2459.0" y2="597.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="614.2" x2="2459.0" y2="614.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="630.5" x2="2459.0" y2="630.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="646.8" x2="2459.0" y2="646.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="663.1" x2="2459.0" y2="663.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="679.4" x2="2459.0" y2="679.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="695.8" x2="2459.0" y2="695.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="712.1" x2="2459.0" y2="712.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="728.4" x2="2459.0" y2="728.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="744.7" x2="2459.0" y2="744.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="761.0" x2="2459.0" y2="761.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="777.4" x2="2459.0" y2="777.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="793.7" x2="2459.0" y2="793.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="810.0" x2="2459.0" y2="810.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="826.3" x2="2459.0" y2="826.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="842.6" x2="2459.0" y2="842.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="859.0" x2="2459.0" y2="859.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="875.3" x2="2459.0" y2="875.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="891.6" x2="2459.0" y2="891.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="907.9" x2="2459.0" y2="907.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="924.2" x2="2459.0" y2="924.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2134.6" y1="940.6" x2="2459.0" y2="940.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="2134.6" y="952.8" width="324.4" height="27.2" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2181.2" y="792.3" width="49.0" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2185.3" y="796.4" width="40.8" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2190.7" y="801.8" width="29.9" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2192.7" y="803.9" width="25.8" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2190.7" y1="829.7" x2="2220.6" y2="829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2190.7" y1="829.7" x2="2220.6" y2="829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="2238.3" y="792.3" width="117.0" height="163.2" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2242.4" y="796.4" width="108.8" height="155.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="2243.7" y="797.8" width="51.7" height="152.3" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+<rect x="2248.5" y="803.2" width="42.2" height="100.8" fill="#dbeafe" stroke="#475569" stroke-width="0.9"/>
+<line x1="2248.5" y1="836.5" x2="2290.7" y2="836.5" stroke="#ffffff" stroke-width="3.0"/>
+<line x1="2248.5" y1="836.5" x2="2290.7" y2="836.5" stroke="#94a3b8" stroke-width="0.5"/>
+<rect x="2248.5" y="910.8" width="42.2" height="33.9" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9"/>
+<rect x="2298.1" y="797.8" width="51.7" height="152.3" fill="#f8fafc" stroke="#475569" stroke-width="0.9"/>
+<rect x="2302.9" y="803.2" width="42.2" height="100.8" fill="#dbeafe" stroke="#475569" stroke-width="0.9"/>
+<line x1="2302.9" y1="836.5" x2="2345.1" y2="836.5" stroke="#ffffff" stroke-width="3.0"/>
+<line x1="2302.9" y1="836.5" x2="2345.1" y2="836.5" stroke="#94a3b8" stroke-width="0.5"/>
+<rect x="2302.9" y="910.8" width="42.2" height="33.9" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9"/>
+<rect x="2363.4" y="792.3" width="49.0" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2367.5" y="796.4" width="40.8" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2372.9" y="801.8" width="29.9" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2375.0" y="803.9" width="25.8" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2372.9" y1="829.7" x2="2402.9" y2="829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2372.9" y1="829.7" x2="2402.9" y2="829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="2170.0" y="601.9" width="76.2" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2174.0" y="606.0" width="68.0" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2179.5" y="611.4" width="57.1" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2181.5" y="613.5" width="53.0" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2179.5" y1="639.3" x2="2236.6" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2179.5" y1="639.3" x2="2236.6" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2208.0" y1="611.4" x2="2208.0" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2208.0" y1="611.4" x2="2208.0" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="2258.4" y="601.9" width="76.2" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2262.4" y="606.0" width="68.0" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2267.9" y="611.4" width="57.1" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2269.9" y="613.5" width="53.0" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2267.9" y1="639.3" x2="2325.0" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2267.9" y1="639.3" x2="2325.0" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2296.4" y1="611.4" x2="2296.4" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2296.4" y1="611.4" x2="2296.4" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="2346.8" y="601.9" width="76.2" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2350.8" y="606.0" width="68.0" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2356.3" y="611.4" width="57.1" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2358.3" y="613.5" width="53.0" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2356.3" y1="639.3" x2="2413.4" y2="639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2356.3" y1="639.3" x2="2413.4" y2="639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2384.8" y1="611.4" x2="2384.8" y2="695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2384.8" y1="611.4" x2="2384.8" y2="695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="2296.8" y="724.3" font-size="9.6" font-weight="800" fill="#047857" text-anchor="middle">Hagestue 2.etg (3× 100×140 '+')</text>
+<polygon points="2093.8,591.4 2296.8,461.1 2499.8,591.4" fill="#ffffff" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="miter"/>
+<line x1="2148.1" y1="561.8" x2="2445.5" y2="561.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2171.4" y1="546.8" x2="2422.2" y2="546.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2194.7" y1="531.9" x2="2398.9" y2="531.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2218.0" y1="516.9" x2="2375.6" y2="516.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2241.3" y1="502.0" x2="2352.3" y2="502.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2264.6" y1="487.0" x2="2329.0" y2="487.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<polygon points="2091.1,592.8 2296.8,450.9 2502.5,592.8 2494.3,599.6 2296.8,463.8 2099.2,599.6" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="1900.0" y="965.0" width="949.3" height="15.0" fill="#64748b" stroke="#334155" stroke-width="1.4" opacity="0.78"/>
+<line x1="1767.4" y1="376.2" x2="1807.4" y2="376.2" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="1767.4,376.2 1763.3,371.4 1759.2,376.2" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="1810.2" y="372.8" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">Møne C+35,3 (+8,9)</text>
+<line x1="1767.4" y1="565.2" x2="1807.4" y2="565.2" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="1767.4,565.2 1763.3,560.4 1759.2,565.2" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="1810.2" y="561.8" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">Gesims C+32,5 (+6,1)</text>
+<line x1="1767.4" y1="762.4" x2="1807.4" y2="762.4" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="1767.4,762.4 1763.3,757.6 1759.2,762.4" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="1810.2" y="759.0" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">2F C+29,6 (+3,2)</text>
+<line x1="1767.4" y1="952.8" x2="1807.4" y2="952.8" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="1767.4,952.8 1763.3,948.0 1759.2,952.8" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="1810.2" y="949.4" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">1F C+26,8 (+0,4)</text>
+<line x1="1767.4" y1="980.0" x2="1807.4" y2="980.0" stroke="#0f172a" stroke-width="1.0"/>
+<polygon points="1767.4,980.0 1763.3,975.2 1759.2,980.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.8" stroke-linejoin="miter"/>
+<text x="1810.2" y="976.6" font-size="8.6" font-weight="700" fill="#0f172a" text-anchor="middle">Planert C+26,4</text>
+<line x1="1757.2" y1="1031.0" x2="1900.0" y2="1031.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1757.2" y1="1024.2" x2="1757.2" y2="1037.8" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1900.0" y1="1024.2" x2="1900.0" y2="1037.8" stroke="#ea580c" stroke-width="1.8"/>
+<text x="1828.6" y="1024.2" font-size="14" font-weight="700" fill="#ea580c" text-anchor="middle">2,10 m</text>
+<line x1="1900.0" y1="1031.0" x2="2026.5" y2="1031.0" stroke="#475569" stroke-width="1.8"/>
+<line x1="1900.0" y1="1024.2" x2="1900.0" y2="1037.8" stroke="#475569" stroke-width="1.8"/>
+<line x1="2026.5" y1="1024.2" x2="2026.5" y2="1037.8" stroke="#475569" stroke-width="1.8"/>
+<text x="1963.2" y="1024.2" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">1,86</text>
+<line x1="2026.5" y1="1031.0" x2="2134.6" y2="1031.0" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="2026.5" y1="1024.2" x2="2026.5" y2="1037.8" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="2134.6" y1="1024.2" x2="2134.6" y2="1037.8" stroke="#0284c7" stroke-width="1.8"/>
+<text x="2080.5" y="1024.2" font-size="14" font-weight="700" fill="#0284c7" text-anchor="middle">1,59 (Balk.)</text>
+<line x1="2134.6" y1="1031.0" x2="2459.0" y2="1031.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="2134.6" y1="1024.2" x2="2134.6" y2="1037.8" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="2459.0" y1="1024.2" x2="2459.0" y2="1037.8" stroke="#0f172a" stroke-width="1.8"/>
+<text x="2296.8" y="1024.2" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">4,77 m (2-etg Vestfløy ALT B)</text>
+<line x1="2459.0" y1="1031.0" x2="2692.9" y2="1031.0" stroke="#059669" stroke-width="1.8"/>
+<line x1="2459.0" y1="1024.2" x2="2459.0" y2="1037.8" stroke="#059669" stroke-width="1.8"/>
+<line x1="2692.9" y1="1024.2" x2="2692.9" y2="1037.8" stroke="#059669" stroke-width="1.8"/>
+<text x="2575.9" y="1024.2" font-size="14" font-weight="700" fill="#059669" text-anchor="middle">3,44 m (SV)</text>
+<line x1="1900.0" y1="1065.0" x2="2692.9" y2="1065.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="1900.0" y1="1058.2" x2="1900.0" y2="1071.8" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="2692.9" y1="1058.2" x2="2692.9" y2="1071.8" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="2296.4" y="1058.2" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">11,66 m hovedkropp • Møne vestfløy 7,63 m • Hovedmøne 8,88 m (32,7°)</text>
+<text x="2280.8" y="262.6" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE VEST — NYTT TILTAK (ALT B • 1:100)</text>
+<text x="2280.8" y="283.7" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">2-etg tett vestfløy (3× 100×140 '+') • Fritthengende NV spilebalkong (1,59 m, 0 søyler — lik Syd-veranda!)</text>
+<rect x="184.8" y="1286.4" width="1020.0" height="693.6" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.4"/>
+<rect x="184.8" y="1980.0" width="1020.0" height="31.3" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
+<line x1="184.8" y1="1982.7" x2="1204.8" y2="1982.7" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>
+<line x1="184.8" y1="1980.0" x2="1204.8" y2="1980.0" stroke="#15803d" stroke-width="2.8"/>
+<rect x="868.9" y="1565.2" width="204.0" height="414.8" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="868.9" y1="1581.5" x2="1072.9" y2="1581.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1597.8" x2="1072.9" y2="1597.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1614.2" x2="1072.9" y2="1614.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1630.5" x2="1072.9" y2="1630.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1646.8" x2="1072.9" y2="1646.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1663.1" x2="1072.9" y2="1663.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1679.4" x2="1072.9" y2="1679.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1695.8" x2="1072.9" y2="1695.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1712.1" x2="1072.9" y2="1712.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1728.4" x2="1072.9" y2="1728.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1744.7" x2="1072.9" y2="1744.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1761.0" x2="1072.9" y2="1761.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1777.4" x2="1072.9" y2="1777.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1793.7" x2="1072.9" y2="1793.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1810.0" x2="1072.9" y2="1810.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1826.3" x2="1072.9" y2="1826.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1842.6" x2="1072.9" y2="1842.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1859.0" x2="1072.9" y2="1859.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1875.3" x2="1072.9" y2="1875.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1891.6" x2="1072.9" y2="1891.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1907.9" x2="1072.9" y2="1907.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1924.2" x2="1072.9" y2="1924.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="868.9" y1="1940.6" x2="1072.9" y2="1940.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="868.9" y="1952.8" width="204.0" height="27.2" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+<rect x="926.0" y="1792.3" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="930.1" y="1796.4" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="935.5" y="1801.8" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="937.6" y="1803.9" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="935.5" y1="1829.7" x2="1006.2" y2="1829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="935.5" y1="1829.7" x2="1006.2" y2="1829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="970.9" y1="1801.8" x2="970.9" y2="1886.2" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="970.9" y1="1801.8" x2="970.9" y2="1886.2" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="970.9" y="1915.4" font-size="9.4" font-weight="700" fill="#047857" text-anchor="middle">Stue nord (120×140)</text>
+<rect x="938.2" y="1606.0" width="65.3" height="155.0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="945.0" y="1612.8" width="51.7" height="100.6" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<line x1="945.0" y1="1646.8" x2="996.7" y2="1646.8" stroke="#ffffff" stroke-width="2.8"/>
+<line x1="970.9" y1="1612.8" x2="970.9" y2="1713.4" stroke="#ffffff" stroke-width="2.8"/>
+<rect x="945.0" y="1720.2" width="51.7" height="34.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.0"/>
+<rect x="868.9" y="1762.4" width="204.0" height="13.6" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="868.9" y="1691.7" width="204.0" height="70.7" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4" opacity="0.38"/>
+<line x1="868.9" y1="1691.7" x2="1072.9" y2="1691.7" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="970.9" y1="1691.7" x2="970.9" y2="1762.4" stroke="#64748b" stroke-width="0.8"/>
+<text x="970.9" y="1682.2" font-size="8.6" font-weight="800" fill="#0284c7" text-anchor="middle">Fritthengende NV glassbalkong (3,00 m • 0 søyler)</text>
+<polygon points="706.7,1461.1 1113.7,1461.1 1113.7,1575.4 868.9,1575.4" fill="#1e293b" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="miter"/>
+<line x1="868.9" y1="1477.5" x2="1111.0" y2="1477.5" stroke="#334155" stroke-width="0.9"/>
+<line x1="868.9" y1="1496.5" x2="1111.0" y2="1496.5" stroke="#334155" stroke-width="0.9"/>
+<line x1="868.9" y1="1515.6" x2="1111.0" y2="1515.6" stroke="#334155" stroke-width="0.9"/>
+<line x1="868.9" y1="1534.6" x2="1111.0" y2="1534.6" stroke="#334155" stroke-width="0.9"/>
+<line x1="868.9" y1="1553.6" x2="1111.0" y2="1553.6" stroke="#334155" stroke-width="0.9"/>
+<line x1="868.9" y1="1572.7" x2="1111.0" y2="1572.7" stroke="#334155" stroke-width="0.9"/>
+<rect x="712.5" y="1364.6" width="64.6" height="132.6" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="744.8" y1="1364.6" x2="744.8" y2="1497.2" stroke="#475569" stroke-width="1.0"/>
+<rect x="708.4" y="1360.5" width="72.8" height="4.8" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+<rect x="721.3" y="1351.7" width="19.0" height="8.8" fill="#334155" stroke="#020617" stroke-width="1.1"/>
+<rect x="749.2" y="1351.7" width="19.0" height="8.8" fill="#334155" stroke="#020617" stroke-width="1.1"/>
+<line x1="713.2" y1="1360.5" x2="713.2" y2="1349.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="776.4" y1="1360.5" x2="776.4" y2="1349.0" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="706.4" y="1345.6" width="76.8" height="4.1" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
+<polygon points="280.0,1980.0 868.9,1980.0 868.9,1565.2 574.4,1376.2 280.0,1565.2" fill="#ffffff" stroke="#0f172a" stroke-width="3" stroke-linejoin="miter"/>
+<line x1="280.0" y1="1581.5" x2="868.9" y2="1581.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1597.8" x2="868.9" y2="1597.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1614.2" x2="868.9" y2="1614.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1630.5" x2="868.9" y2="1630.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1646.8" x2="868.9" y2="1646.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1663.1" x2="868.9" y2="1663.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1679.4" x2="868.9" y2="1679.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1695.8" x2="868.9" y2="1695.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1712.1" x2="868.9" y2="1712.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1728.4" x2="868.9" y2="1728.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1744.7" x2="868.9" y2="1744.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1761.0" x2="868.9" y2="1761.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1777.4" x2="868.9" y2="1777.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1793.7" x2="868.9" y2="1793.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1810.0" x2="868.9" y2="1810.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1826.3" x2="868.9" y2="1826.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1842.6" x2="868.9" y2="1842.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1859.0" x2="868.9" y2="1859.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1875.3" x2="868.9" y2="1875.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1891.6" x2="868.9" y2="1891.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1907.9" x2="868.9" y2="1907.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1924.2" x2="868.9" y2="1924.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1940.6" x2="868.9" y2="1940.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="280.0" y="1952.8" width="588.9" height="27.2" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+<polygon points="239.2,1591.4 574.4,1365.3 909.7,1591.4 900.2,1599.6 574.4,1380.3 248.7,1599.6" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="735.6" y="1792.3" width="49.0" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="739.7" y="1796.4" width="40.8" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="745.1" y="1801.8" width="29.9" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="747.2" y="1803.9" width="25.8" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="745.1" y1="1829.7" x2="775.0" y2="1829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="745.1" y1="1829.7" x2="775.0" y2="1829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="760.1" y="1915.4" font-size="9.4" font-weight="700" fill="#64748b" text-anchor="middle">Trapp</text>
+<rect x="694.8" y="1601.9" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="698.9" y="1606.0" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="704.3" y="1611.4" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="706.4" y="1613.5" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="704.3" y1="1639.3" x2="775.0" y2="1639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="704.3" y1="1639.3" x2="775.0" y2="1639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="739.7" y1="1611.4" x2="739.7" y2="1695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="739.7" y1="1611.4" x2="739.7" y2="1695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="739.7" y="1593.8" font-size="9.6" font-weight="700" fill="#64748b" text-anchor="middle">Hall / Trapp 2.etg</text>
+<rect x="529.6" y="1453.7" width="89.8" height="83.0" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="533.6" y="1457.8" width="81.6" height="74.8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="539.1" y="1463.2" width="70.7" height="63.9" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="541.1" y="1465.2" width="66.6" height="17.9" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="539.1" y1="1484.3" x2="609.8" y2="1484.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="539.1" y1="1484.3" x2="609.8" y2="1484.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="574.4" y1="1463.2" x2="574.4" y2="1527.1" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="574.4" y1="1463.2" x2="574.4" y2="1527.1" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="191.6" y="1980.0" width="88.4" height="36.7" fill="#94a3b8" stroke="#334155" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="191.6" y="1970.5" width="88.4" height="9.5" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="194.3" y1="1970.5" x2="194.3" y2="1909.3" stroke="#1e293b" stroke-width="2.2"/>
+<line x1="194.3" y1="1909.3" x2="278.6" y2="1909.3" stroke="#1e293b" stroke-width="2.0"/>
+<text x="235.8" y="1902.5" font-size="7.6" font-weight="800" fill="#047857" text-anchor="middle">3 trinn NED (-0,54)</text>
+<rect x="280.0" y="1762.4" width="231.2" height="217.6" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+<line x1="280.0" y1="1778.7" x2="511.2" y2="1778.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1795.0" x2="511.2" y2="1795.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1811.4" x2="511.2" y2="1811.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1827.7" x2="511.2" y2="1827.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1844.0" x2="511.2" y2="1844.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1860.3" x2="511.2" y2="1860.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1876.6" x2="511.2" y2="1876.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1893.0" x2="511.2" y2="1893.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1909.3" x2="511.2" y2="1909.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1925.6" x2="511.2" y2="1925.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="280.0" y1="1941.9" x2="511.2" y2="1941.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="280.0" y="1952.8" width="231.2" height="27.2" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="350.7" y="1793.7" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="354.8" y="1797.8" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="360.2" y="1803.2" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="362.3" y="1805.2" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="360.2" y1="1831.0" x2="431.0" y2="1831.0" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="360.2" y1="1831.0" x2="431.0" y2="1831.0" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="395.6" y1="1803.2" x2="395.6" y2="1887.5" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="395.6" y1="1803.2" x2="395.6" y2="1887.5" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="395.6" y="1931.0" font-size="9.4" font-weight="700" fill="#475569" text-anchor="middle">Kjeller + Bod (3,40 m)</text>
+<rect x="511.2" y="1762.4" width="173.4" height="202.6" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="0.3"/>
+<rect x="547.9" y="1793.7" width="102.0" height="159.1" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<rect x="552.0" y="1797.8" width="65.3" height="155.0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="617.3" y="1797.8" width="28.6" height="155.0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="561.5" y="1808.6" width="46.2" height="66.6" fill="#dbeafe" stroke="#475569" stroke-width="1.2"/>
+<line x1="561.5" y1="1831.8" x2="607.8" y2="1831.8" stroke="#ffffff" stroke-width="2.6"/>
+<line x1="584.6" y1="1808.6" x2="584.6" y2="1875.3" stroke="#ffffff" stroke-width="2.6"/>
+<rect x="623.4" y="1808.6" width="16.3" height="66.6" fill="#dbeafe" stroke="#475569" stroke-width="1.1"/>
+<line x1="623.4" y1="1831.8" x2="639.7" y2="1831.8" stroke="#ffffff" stroke-width="2.6"/>
+<rect x="561.5" y="1886.2" width="46.2" height="55.8" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="623.4" y="1886.2" width="16.3" height="55.8" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
+<rect x="511.2" y="1762.4" width="10.9" height="202.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="673.7" y="1762.4" width="10.9" height="202.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="511.2" y="1762.4" width="173.4" height="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="511.2" y="1965.0" width="173.4" height="15.0" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+<text x="597.9" y="1789.6" font-size="8.6" font-weight="800" fill="#0369a1" text-anchor="middle">1,5-ytterdør M14×23</text>
+<polygon points="280.0,1762.4 482.3,1632.5 684.6,1762.4" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="miter"/>
+<line x1="280.4" y1="1766.5" x2="684.2" y2="1766.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="305.9" y1="1750.2" x2="658.7" y2="1750.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="331.3" y1="1733.8" x2="633.3" y2="1733.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="356.7" y1="1717.5" x2="607.9" y2="1717.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="382.1" y1="1701.2" x2="582.5" y2="1701.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="407.5" y1="1684.9" x2="557.1" y2="1684.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="433.0" y1="1668.6" x2="531.6" y2="1668.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="458.4" y1="1652.2" x2="506.2" y2="1652.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<polygon points="266.4,1771.1 482.3,1623.7 698.2,1771.1 692.1,1777.3 482.3,1635.2 272.5,1777.3" fill="#1e293b" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="miter"/>
+<text x="482.3" y="1617.6" font-size="9.8" font-weight="700" fill="#ea580c" text-anchor="middle">32,7° parallelt saltak (møne +5,11)</text>
+<rect x="868.9" y="1965.0" width="204.0" height="15.0" fill="#64748b" stroke="#334155" stroke-width="1.4" opacity="0.72"/>
+<line x1="280.0" y1="2031.0" x2="511.2" y2="2031.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="280.0" y1="2024.2" x2="280.0" y2="2037.8" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="511.2" y1="2024.2" x2="511.2" y2="2037.8" stroke="#ea580c" stroke-width="1.8"/>
+<text x="395.6" y="2024.2" font-size="14" font-weight="700" fill="#ea580c" text-anchor="middle">3,40 m (Kjeller+bod)</text>
+<line x1="511.2" y1="2031.0" x2="684.6" y2="2031.0" stroke="#0369a1" stroke-width="1.8"/>
+<line x1="511.2" y1="2024.2" x2="511.2" y2="2037.8" stroke="#0369a1" stroke-width="1.8"/>
+<line x1="684.6" y1="2024.2" x2="684.6" y2="2037.8" stroke="#0369a1" stroke-width="1.8"/>
+<text x="597.9" y="2024.2" font-size="14" font-weight="700" fill="#0369a1" text-anchor="middle">2,55 m (Portal 1,5-dør)</text>
+<line x1="684.6" y1="2031.0" x2="868.9" y2="2031.0" stroke="#047857" stroke-width="1.8"/>
+<line x1="684.6" y1="2024.2" x2="684.6" y2="2037.8" stroke="#047857" stroke-width="1.8"/>
+<line x1="868.9" y1="2024.2" x2="868.9" y2="2037.8" stroke="#047857" stroke-width="1.8"/>
+<text x="776.7" y="2024.2" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">2,71 m fri</text>
+<line x1="868.9" y1="2031.0" x2="1072.9" y2="2031.0" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="868.9" y1="2024.2" x2="868.9" y2="2037.8" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1072.9" y1="2024.2" x2="1072.9" y2="2037.8" stroke="#0284c7" stroke-width="1.8"/>
+<text x="970.9" y="2024.2" font-size="14" font-weight="700" fill="#0284c7" text-anchor="middle">3,00 m vestfløy + NV balkong</text>
+<text x="676.4" y="1262.6" font-size="20.5" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE NORD — NYTT TILTAK (1,5-DØR + NV GLASSBALKONG • 1:100)</text>
+<text x="676.4" y="1283.7" font-size="11.5" font-weight="600" fill="#ea580c" text-anchor="middle">5,95×2,10 m nord-overbygg (møne 5,11 m) • 1,5-ytterdør M14×23 • Utkraget NV glassbalkong (0 søyler)</text>
+<rect x="1764.8" y="1286.4" width="1020.0" height="693.6" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.4"/>
+<rect x="1764.8" y="1980.0" width="1020.0" height="31.3" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
+<line x1="1764.8" y1="1982.7" x2="2784.8" y2="1982.7" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>
+<line x1="1764.8" y1="1980.0" x2="2784.8" y2="1980.0" stroke="#15803d" stroke-width="2.8"/>
+<rect x="2448.9" y="1565.2" width="204.0" height="414.8" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="2448.9" y1="1581.5" x2="2652.9" y2="1581.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1597.8" x2="2652.9" y2="1597.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1614.2" x2="2652.9" y2="1614.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1630.5" x2="2652.9" y2="1630.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1646.8" x2="2652.9" y2="1646.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1663.1" x2="2652.9" y2="1663.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1679.4" x2="2652.9" y2="1679.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1695.8" x2="2652.9" y2="1695.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1712.1" x2="2652.9" y2="1712.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1728.4" x2="2652.9" y2="1728.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1744.7" x2="2652.9" y2="1744.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1761.0" x2="2652.9" y2="1761.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1777.4" x2="2652.9" y2="1777.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1793.7" x2="2652.9" y2="1793.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1810.0" x2="2652.9" y2="1810.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1826.3" x2="2652.9" y2="1826.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1842.6" x2="2652.9" y2="1842.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1859.0" x2="2652.9" y2="1859.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1875.3" x2="2652.9" y2="1875.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1891.6" x2="2652.9" y2="1891.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1907.9" x2="2652.9" y2="1907.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1924.2" x2="2652.9" y2="1924.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2448.9" y1="1940.6" x2="2652.9" y2="1940.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="2448.9" y="1952.8" width="204.0" height="27.2" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+<rect x="2506.0" y="1792.3" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2510.1" y="1796.4" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2515.5" y="1801.8" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2517.6" y="1803.9" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2515.5" y1="1829.7" x2="2586.2" y2="1829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2515.5" y1="1829.7" x2="2586.2" y2="1829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2550.9" y1="1801.8" x2="2550.9" y2="1886.2" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2550.9" y1="1801.8" x2="2550.9" y2="1886.2" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="2550.9" y="1915.4" font-size="9.4" font-weight="700" fill="#047857" text-anchor="middle">Stue nord (120×140)</text>
+<rect x="2518.2" y="1606.0" width="65.3" height="155.0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="2525.0" y="1612.8" width="51.7" height="100.6" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<line x1="2525.0" y1="1646.8" x2="2576.7" y2="1646.8" stroke="#ffffff" stroke-width="2.8"/>
+<line x1="2550.9" y1="1612.8" x2="2550.9" y2="1713.4" stroke="#ffffff" stroke-width="2.8"/>
+<rect x="2525.0" y="1720.2" width="51.7" height="34.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.0"/>
+<rect x="2448.9" y="1762.4" width="204.0" height="13.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.7"/>
+<line x1="2450.2" y1="1765.8" x2="2651.5" y2="1765.8" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="2448.9" y="1691.7" width="204.0" height="5.4" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<rect x="2448.9" y="1754.2" width="204.0" height="4.8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="2455.0" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2465.2" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2475.4" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2485.6" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2495.8" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2506.0" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2516.2" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2526.4" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2536.6" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2546.8" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2557.0" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2567.2" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2577.4" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2587.6" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2597.8" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2608.0" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2618.2" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2628.4" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2638.6" y="1697.1" width="4.1" height="57.1" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2448.9" y="1689.6" width="5.4" height="72.8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="2647.4" y="1689.6" width="5.4" height="72.8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<text x="2550.9" y="1682.2" font-size="8.6" font-weight="800" fill="#059669" text-anchor="middle">Fritthengende NV spilebalkong (3,00 m • 0 søyler)</text>
+<polygon points="2286.7,1461.1 2693.7,1461.1 2693.7,1575.4 2448.9,1575.4" fill="#1e293b" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="miter"/>
+<line x1="2448.9" y1="1477.5" x2="2691.0" y2="1477.5" stroke="#334155" stroke-width="0.9"/>
+<line x1="2448.9" y1="1496.5" x2="2691.0" y2="1496.5" stroke="#334155" stroke-width="0.9"/>
+<line x1="2448.9" y1="1515.6" x2="2691.0" y2="1515.6" stroke="#334155" stroke-width="0.9"/>
+<line x1="2448.9" y1="1534.6" x2="2691.0" y2="1534.6" stroke="#334155" stroke-width="0.9"/>
+<line x1="2448.9" y1="1553.6" x2="2691.0" y2="1553.6" stroke="#334155" stroke-width="0.9"/>
+<line x1="2448.9" y1="1572.7" x2="2691.0" y2="1572.7" stroke="#334155" stroke-width="0.9"/>
+<rect x="2292.5" y="1364.6" width="64.6" height="132.6" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="2324.8" y1="1364.6" x2="2324.8" y2="1497.2" stroke="#475569" stroke-width="1.0"/>
+<rect x="2288.4" y="1360.5" width="72.8" height="4.8" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+<rect x="2301.3" y="1351.7" width="19.0" height="8.8" fill="#334155" stroke="#020617" stroke-width="1.1"/>
+<rect x="2329.2" y="1351.7" width="19.0" height="8.8" fill="#334155" stroke="#020617" stroke-width="1.1"/>
+<line x1="2293.2" y1="1360.5" x2="2293.2" y2="1349.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="2356.4" y1="1360.5" x2="2356.4" y2="1349.0" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="2286.4" y="1345.6" width="76.8" height="4.1" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
+<polygon points="1860.0,1980.0 2448.9,1980.0 2448.9,1565.2 2154.4,1376.2 1860.0,1565.2" fill="#ffffff" stroke="#0f172a" stroke-width="3" stroke-linejoin="miter"/>
+<line x1="1860.0" y1="1581.5" x2="2448.9" y2="1581.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1597.8" x2="2448.9" y2="1597.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1614.2" x2="2448.9" y2="1614.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1630.5" x2="2448.9" y2="1630.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1646.8" x2="2448.9" y2="1646.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1663.1" x2="2448.9" y2="1663.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1679.4" x2="2448.9" y2="1679.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1695.8" x2="2448.9" y2="1695.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1712.1" x2="2448.9" y2="1712.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1728.4" x2="2448.9" y2="1728.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1744.7" x2="2448.9" y2="1744.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1761.0" x2="2448.9" y2="1761.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1777.4" x2="2448.9" y2="1777.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1793.7" x2="2448.9" y2="1793.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1810.0" x2="2448.9" y2="1810.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1826.3" x2="2448.9" y2="1826.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1842.6" x2="2448.9" y2="1842.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1859.0" x2="2448.9" y2="1859.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1875.3" x2="2448.9" y2="1875.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1891.6" x2="2448.9" y2="1891.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1907.9" x2="2448.9" y2="1907.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1924.2" x2="2448.9" y2="1924.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1940.6" x2="2448.9" y2="1940.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="1860.0" y="1952.8" width="588.9" height="27.2" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+<polygon points="1819.2,1591.4 2154.4,1365.3 2489.7,1591.4 2480.2,1599.6 2154.4,1380.3 1828.7,1599.6" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="2315.6" y="1792.3" width="49.0" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2319.7" y="1796.4" width="40.8" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2325.1" y="1801.8" width="29.9" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2327.2" y="1803.9" width="25.8" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2325.1" y1="1829.7" x2="2355.0" y2="1829.7" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2325.1" y1="1829.7" x2="2355.0" y2="1829.7" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="2340.1" y="1915.4" font-size="9.4" font-weight="700" fill="#64748b" text-anchor="middle">Trapp</text>
+<rect x="2274.8" y="1601.9" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2278.9" y="1606.0" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2284.3" y="1611.4" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2286.4" y="1613.5" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2284.3" y1="1639.3" x2="2355.0" y2="1639.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2284.3" y1="1639.3" x2="2355.0" y2="1639.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2319.7" y1="1611.4" x2="2319.7" y2="1695.8" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2319.7" y1="1611.4" x2="2319.7" y2="1695.8" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="2319.7" y="1593.8" font-size="9.6" font-weight="700" fill="#64748b" text-anchor="middle">Hall / Trapp 2.etg</text>
+<rect x="2109.6" y="1453.7" width="89.8" height="83.0" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2113.6" y="1457.8" width="81.6" height="74.8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2119.1" y="1463.2" width="70.7" height="63.9" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2121.1" y="1465.2" width="66.6" height="17.9" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2119.1" y1="1484.3" x2="2189.8" y2="1484.3" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2119.1" y1="1484.3" x2="2189.8" y2="1484.3" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="2154.4" y1="1463.2" x2="2154.4" y2="1527.1" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="2154.4" y1="1463.2" x2="2154.4" y2="1527.1" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="1771.6" y="1980.0" width="88.4" height="36.7" fill="#94a3b8" stroke="#334155" stroke-width="1.4" stroke-dasharray="6,4"/>
+<rect x="1771.6" y="1970.5" width="88.4" height="9.5" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="1774.3" y1="1970.5" x2="1774.3" y2="1909.3" stroke="#1e293b" stroke-width="2.2"/>
+<line x1="1774.3" y1="1909.3" x2="1858.6" y2="1909.3" stroke="#1e293b" stroke-width="2.0"/>
+<text x="1815.8" y="1902.5" font-size="7.6" font-weight="800" fill="#047857" text-anchor="middle">3 trinn NED (-0,54)</text>
+<rect x="1860.0" y="1762.4" width="231.2" height="217.6" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+<line x1="1860.0" y1="1778.7" x2="2091.2" y2="1778.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1795.0" x2="2091.2" y2="1795.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1811.4" x2="2091.2" y2="1811.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1827.7" x2="2091.2" y2="1827.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1844.0" x2="2091.2" y2="1844.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1860.3" x2="2091.2" y2="1860.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1876.6" x2="2091.2" y2="1876.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1893.0" x2="2091.2" y2="1893.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1909.3" x2="2091.2" y2="1909.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1925.6" x2="2091.2" y2="1925.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1860.0" y1="1941.9" x2="2091.2" y2="1941.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="1860.0" y="1952.8" width="231.2" height="27.2" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="1930.7" y="1793.7" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="1934.8" y="1797.8" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="1940.2" y="1803.2" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="1942.3" y="1805.2" width="66.6" height="23.6" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="1940.2" y1="1831.0" x2="2011.0" y2="1831.0" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="1940.2" y1="1831.0" x2="2011.0" y2="1831.0" stroke="#94a3b8" stroke-width="0.6"/>
+<line x1="1975.6" y1="1803.2" x2="1975.6" y2="1887.5" stroke="#ffffff" stroke-width="3.4"/>
+<line x1="1975.6" y1="1803.2" x2="1975.6" y2="1887.5" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="1975.6" y="1931.0" font-size="9.4" font-weight="700" fill="#475569" text-anchor="middle">Kjeller + Bod (3,40 m)</text>
+<rect x="2091.2" y="1762.4" width="173.4" height="202.6" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="0.3"/>
+<rect x="2127.9" y="1793.7" width="102.0" height="159.1" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<rect x="2132.0" y="1797.8" width="65.3" height="155.0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="2197.3" y="1797.8" width="28.6" height="155.0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2141.5" y="1808.6" width="46.2" height="66.6" fill="#dbeafe" stroke="#475569" stroke-width="1.2"/>
+<line x1="2141.5" y1="1831.8" x2="2187.8" y2="1831.8" stroke="#ffffff" stroke-width="2.6"/>
+<line x1="2164.6" y1="1808.6" x2="2164.6" y2="1875.3" stroke="#ffffff" stroke-width="2.6"/>
+<rect x="2203.4" y="1808.6" width="16.3" height="66.6" fill="#dbeafe" stroke="#475569" stroke-width="1.1"/>
+<line x1="2203.4" y1="1831.8" x2="2219.7" y2="1831.8" stroke="#ffffff" stroke-width="2.6"/>
+<rect x="2141.5" y="1886.2" width="46.2" height="55.8" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="2203.4" y="1886.2" width="16.3" height="55.8" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
+<rect x="2091.2" y="1762.4" width="10.9" height="202.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="2253.7" y="1762.4" width="10.9" height="202.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="2091.2" y="1762.4" width="173.4" height="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="2091.2" y="1965.0" width="173.4" height="15.0" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+<text x="2177.9" y="1789.6" font-size="8.6" font-weight="800" fill="#0369a1" text-anchor="middle">1,5-ytterdør M14×23</text>
+<polygon points="1860.0,1762.4 2062.3,1632.5 2264.6,1762.4" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="miter"/>
+<line x1="1860.4" y1="1766.5" x2="2264.2" y2="1766.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1885.9" y1="1750.2" x2="2238.7" y2="1750.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1911.3" y1="1733.8" x2="2213.3" y2="1733.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1936.7" y1="1717.5" x2="2187.9" y2="1717.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1962.1" y1="1701.2" x2="2162.5" y2="1701.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="1987.5" y1="1684.9" x2="2137.1" y2="1684.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2013.0" y1="1668.6" x2="2111.6" y2="1668.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="2038.4" y1="1652.2" x2="2086.2" y2="1652.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<polygon points="1846.4,1771.1 2062.3,1623.7 2278.2,1771.1 2272.1,1777.3 2062.3,1635.2 1852.5,1777.3" fill="#1e293b" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="miter"/>
+<text x="2062.3" y="1617.6" font-size="9.8" font-weight="700" fill="#ea580c" text-anchor="middle">32,7° parallelt saltak (møne +5,11)</text>
+<rect x="2448.9" y="1965.0" width="204.0" height="15.0" fill="#64748b" stroke="#334155" stroke-width="1.4" opacity="0.72"/>
+<line x1="1860.0" y1="2031.0" x2="2091.2" y2="2031.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1860.0" y1="2024.2" x2="1860.0" y2="2037.8" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="2091.2" y1="2024.2" x2="2091.2" y2="2037.8" stroke="#ea580c" stroke-width="1.8"/>
+<text x="1975.6" y="2024.2" font-size="14" font-weight="700" fill="#ea580c" text-anchor="middle">3,40 m (Kjeller+bod)</text>
+<line x1="2091.2" y1="2031.0" x2="2264.6" y2="2031.0" stroke="#0369a1" stroke-width="1.8"/>
+<line x1="2091.2" y1="2024.2" x2="2091.2" y2="2037.8" stroke="#0369a1" stroke-width="1.8"/>
+<line x1="2264.6" y1="2024.2" x2="2264.6" y2="2037.8" stroke="#0369a1" stroke-width="1.8"/>
+<text x="2177.9" y="2024.2" font-size="14" font-weight="700" fill="#0369a1" text-anchor="middle">2,55 m (Portal 1,5-dør)</text>
+<line x1="2264.6" y1="2031.0" x2="2448.9" y2="2031.0" stroke="#047857" stroke-width="1.8"/>
+<line x1="2264.6" y1="2024.2" x2="2264.6" y2="2037.8" stroke="#047857" stroke-width="1.8"/>
+<line x1="2448.9" y1="2024.2" x2="2448.9" y2="2037.8" stroke="#047857" stroke-width="1.8"/>
+<text x="2356.7" y="2024.2" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">2,71 m fri</text>
+<line x1="2448.9" y1="2031.0" x2="2652.9" y2="2031.0" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="2448.9" y1="2024.2" x2="2448.9" y2="2037.8" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="2652.9" y1="2024.2" x2="2652.9" y2="2037.8" stroke="#0284c7" stroke-width="1.8"/>
+<text x="2550.9" y="2024.2" font-size="14" font-weight="700" fill="#0284c7" text-anchor="middle">3,00 m vestfløy + NV balkong</text>
+<text x="2256.4" y="1262.6" font-size="20.5" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE NORD — NYTT TILTAK (1,5-DØR + NV SPILEBALKONG • 1:100)</text>
+<text x="2256.4" y="1283.7" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">5,95×2,10 m nord-overbygg (møne 5,11 m) • 1,5-ytterdør M14×23 • Utkraget NV spilebalkong (lik Syd-veranda!)</text>
+</svg>
