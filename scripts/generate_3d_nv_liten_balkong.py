@@ -48,17 +48,12 @@ def add_discreet_nw_balcony(sc: Scene3D, view: str):
     sc.add_poly([(bx1, by2, zf - t_slab), (bx2, by2, zf - t_slab), (bx2, by2, zf), (bx1, by2, zf)],
                 "#ffffff", stroke="#1e293b", sw=1.3, layer=l_base + 0.2)
 
-    # 3) Floor-mounted frameless clear tempered glass railing (West 1,35 m + North 3,00 m)
-    zr = zf + rh
-    sc.add_poly([(bx1 + 2, by1 + 2, zf + 2), (bx1 + 2, by2 - 2, zf + 2), (bx1 + 2, by2 - 2, zr), (bx1 + 2, by1 + 2, zr)],
-                "#bae6fd", stroke="#38bdf8", sw=1.0, layer=l_rail, auto_shade=False, opacity=0.34)
-    sc.add_line((bx1 + 2, by1 + 2, zr), (bx1 + 2, by2 - 2, zr), stroke="#334155", sw=2.2, layer=l_rail + 0.05)
-
-    sc.add_poly([(bx1 + 2, by2 - 2, zf + 2), (bx2 - 3, by2 - 2, zf + 2), (bx2 - 3, by2 - 2, zr), (bx1 + 2, by2 - 2, zr)],
-                "#bae6fd", stroke="#38bdf8", sw=1.0, layer=l_rail + 0.02, auto_shade=False, opacity=0.34)
-    sc.add_line((bx1 + 2, by2 - 2, zr), (bx2 - 3, by2 - 2, zr), stroke="#334155", sw=2.2, layer=l_rail + 0.06)
-    for sx in (bx1 + 2, -150.0):
-        sc.add_line((sx, by2 - 2, zf + 2), (sx, by2 - 2, zr), stroke="#475569", sw=1.1, layer=l_rail + 0.06, opacity=0.7)
+    # 3) LOCKED: Traditional white wooden vertical picket railing (hvitt spilerekkverk — 100 % lik Syd-veranda!)
+    rh = 102.0
+    g3.add_picket_segment(sc, (bx1 + 4, by2 - 4), (bx2, by2 - 4), z_floor=zf, h=rh, step=16.0, layer=l_rail)
+    if view == "nv":
+        g3.add_picket_segment(sc, (bx1 + 4, by1), (bx1 + 4, by2 - 4), z_floor=zf, h=rh, step=16.0, layer=l_rail)
+    g3.add_column(sc, bx1 + 6, by2 - 6, zf, zf + rh + 4, w=10.0, layer=l_rail + 0.05)
 
 
 def build_view_with_nw_balcony(view: str, W=1400, H=900):
@@ -67,13 +62,13 @@ def build_view_with_nw_balcony(view: str, W=1400, H=900):
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — Fritthengende glassbalkong (3,00 × 1,59 m = 4,77 m²) i flukt med midtsprossen på trappevinduet!",
+            "title": "NORDVEST (NV) — Fritthengende spilebalkong (3,00 × 1,59 m = 4,77 m² • hvitt spilerekkverk lik syd-veranda!)",
         },
         "n": {
             "pos": (420.0, 4150.0, 200.0),
             "target": (370.0, 1166.0, 390.0),
             "sun": (-0.52, 0.65, 0.55),
-            "title": "ADKOMST NORD (N) — 3,00 × 1,59 m fritthengende glassbalkong (0 stolper • linjert med midtsprosse)",
+            "title": "ADKOMST NORD (N) — 3,00 × 1,59 m fritthengende spilebalkong (0 stolper • hvitt spilerekkverk)",
         },
     }
     cfg = configs[view]
@@ -125,9 +120,11 @@ def build_plan_2etg_with_nw_balcony():
     pb.rect(-wd, by_n, wd, bd, fill="#fef3c7", stroke="#334155", sw=2.2, opacity=0.88)
     for py_b in range(int(by_n) + 18, int(wy1), 18):
         pb.line(-wd + 3, py_b, -3, py_b, stroke="#d97706", sw=0.8, opacity=0.45)
-    # Floor-mounted frameless clear glass railing (West 1,59 m + North 3,00 m aligned on Y=186 center mullion!)
-    pb.line(-wd + 3, wy1, -wd + 3, by_n + 3, stroke="#0284c7", sw=3.6)
-    pb.line(-wd + 3, by_n + 3, -3, by_n + 3, stroke="#0284c7", sw=3.6)
+    # White wooden vertical picket railing (West 1,59 m + North 3,00 m aligned on Y=186 center mullion!)
+    pb.line(-wd + 3, wy1, -wd + 3, by_n + 3, stroke="#334155", sw=4.2)
+    pb.line(-wd + 3, by_n + 3, -3, by_n + 3, stroke="#334155", sw=4.2)
+    pb.line(-wd + 3, wy1, -wd + 3, by_n + 3, stroke="#ffffff", sw=2.0)
+    pb.line(-wd + 3, by_n + 3, -3, by_n + 3, stroke="#ffffff", sw=2.0)
 
     # 3) Double 120×228 outward-swinging balcony door (X = -210..-90, Y = 345)
     pb.double_terrace_door_h(-150, wy1 + wo / 2, 120, wall_t=wo, swing_down=False)
@@ -146,7 +143,7 @@ def build_plan_2etg_with_nw_balcony():
     # Exact dimensions & callouts on the balcony + Fastkarm note on Trapp west window!
     pb.dim_h(-wd, 0, by_n - 26, "3,00 m (flukter m/ midtsprosse!)", color="#0369a1", bold=True)
     pb.dim_v(-wd - 36, by_n, wy1, "1,59 m", color="#0369a1", bold=True)
-    pb.text(-150, by_n - 54, "FRITTHENGENDE GLASSBALKONG — 4,77 m² (3,00 × 1,59 m • 0 stolper!)", size=10.5, weight="800", fill="#0369a1")
+    pb.text(-150, by_n - 54, "FRITTHENGENDE SPILEBALKONG — 4,77 m² (3,00 × 1,59 m • 0 stolper • hvitt spilerekkverk!)", size=10.2, weight="800", fill="#059669")
     pb.text(-18, 152, "Fastkarm", size=7.8, weight="800", fill="#059669", rotate=-90)
     pb.text(-150, wy1 + 36, "Balkongdør 120×228", size=8.4, weight="800", fill="#0369a1")
 
@@ -166,8 +163,8 @@ def build_plan_2etg_with_nw_balcony():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="136" fill="#0f172a"/>',
         f'<rect x="0" y="130" width="{W}" height="6" fill="#0284c7"/>',
-        f'<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">{esc("2. ETASJE (ALT B) — FRITTHENGENDE GLASSBALKONG (4,77 m²) I FLUKT MED MIDTSPROSSE")}</text>',
-        f'<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">{esc("3,00 × 1,59 m utkraget balkong (0 stolper) • Rekkverk i eksakt linje med midtsprosse på trappevindu (Y=1,86) • Fastkarm sikkerhetsglass")}</text>',
+        f'<text x="58" y="58" font-size="34" font-weight="800" fill="#ffffff">{esc("2. ETASJE (ALT B) — FRITTHENGENDE SPILEBALKONG (4,77 m²) I FLUKT MED MIDTSPROSSE")}</text>',
+        f'<text x="58" y="99" font-size="19" font-weight="500" fill="#bae6fd">{esc("3,00 × 1,59 m utkraget balkong (0 stolper • hvitt spilerekkverk lik syd-veranda) • Flukter med midtsprosse på trappevindu (Y=1,86)")}</text>',
         f'<g transform="translate({W - 115}, 68)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
@@ -175,7 +172,7 @@ def build_plan_2etg_with_nw_balcony():
     ]
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 108}" width="{W - 116}" height="78" fill="#ffffff" stroke="#bae6fd" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="90" y="{H - 74}" font-size="15.5" font-weight="800" fill="#0369a1">{esc("• 3,00 × 1,59 m (4,77 m²) fritthengende glassbalkong (0 stolper): rekkverket flukter 100 % med midtsprossen på 120×140 trappevinduet (Y=1,86 m)!")}</text>')
+    svg.append(f'<text x="90" y="{H - 74}" font-size="15.5" font-weight="800" fill="#059669">{esc("• 3,00 × 1,59 m (4,77 m²) fritthengende spilebalkong (0 stolper • hvitt tre-spilerekkverk lik syd-veranda): flukter 100 % med midtsprossen på 2F trappevindu!")}</text>')
     svg.append(f'<text x="90" y="{H - 44}" font-size="15" font-weight="600" fill="#1e293b">{esc("• Begge trappevinduer mot vest (1. + 2. etg) utføres som fastkarm m/ sikkerhetsglass • Utkraging 1,59 m utføres med forsterket stål/limtre-bjelkelag!")}</text>')
     svg.append("</svg>")
 
@@ -204,8 +201,8 @@ def main():
         f'<rect width="{CW}" height="{CH}" fill="#faf9f6"/>',
         f'<rect x="0" y="0" width="{CW}" height="106" fill="#0f172a"/>',
         f'<rect x="0" y="100" width="{CW}" height="6" fill="#0284c7"/>',
-        f'<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">{esc("ALTERNATIV — FRITTHENGENDE GLASSBALKONG (3,00 × 1,59 m = 4,77 m²) • LINJERT MED MIDTSPROSSE")}</text>',
-        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("Rekkverket går nøyaktig ut til midtsprossen på trappevinduet (Y=1,86 m) • 0 stolper • Fastkarm sikkerhetsglass på begge trappevinduer vest!")}</text>',
+        f'<text x="48" y="46" font-size="33" font-weight="800" fill="#ffffff">{esc("LÅST LØSNING — FRITTHENGENDE NV SPILEBALKONG (3,00 × 1,59 m = 4,77 m²) • HVITT SPILEREKKVERK")}</text>',
+        f'<text x="48" y="83" font-size="18" font-weight="500" fill="#bae6fd">{esc("Klassisk hvitt spilerekkverk (100 % lik syd-veranda) • 0 stolper under • Rekkverket flukter med midtsprossen på 2F trappevindu (Y=1,86 m)")}</text>',
     ]
     for idx, (els, title, tx) in enumerate([(els_nv, title_nv, 28), (els_n, title_n, 1452)]):
         cid = f"clip_nwb_{idx}"

@@ -109,15 +109,17 @@ def build_a103_floor2():
 
     by_n = 186.0  # Aligned with center mullion of 2F stair window (126..246)
     bd = wy1 - by_n
-    pb.rect(-wd, by_n, wd, bd, fill="#e0f2fe", stroke="#0284c7", sw=2.4, opacity=0.85)
-    pb.line(-wd + 3, wy1, -wd + 3, by_n + 3, stroke="#0284c7", sw=3.6)
-    pb.line(-wd + 3, by_n + 3, -3, by_n + 3, stroke="#0284c7", sw=3.6)
+    pb.rect(-wd, by_n, wd, bd, fill="#fef3c7", stroke="#334155", sw=2.4, opacity=0.85)
+    pb.line(-wd + 3, wy1, -wd + 3, by_n + 3, stroke="#334155", sw=4.0)
+    pb.line(-wd + 3, by_n + 3, -3, by_n + 3, stroke="#334155", sw=4.0)
+    pb.line(-wd + 3, wy1, -wd + 3, by_n + 3, stroke="#ffffff", sw=1.8)
+    pb.line(-wd + 3, by_n + 3, -3, by_n + 3, stroke="#ffffff", sw=1.8)
     pb.double_terrace_door_h(-150, wy1 + wo / 2, 120, wall_t=wo, swing_down=False)
 
-    pb.dim_h(-wd, 0, by_n - 26, "3,00 m (NV glassbalkong, 0 søyler)", color="#0369a1", bold=True)
-    pb.dim_v(-wd - 36, by_n, wy1, "1,59 m", color="#0369a1", bold=True)
-    pb.text(-150, by_n + 86, "Utkraget NV glassbalkong", size=9.2, weight="800", fill="#0369a1")
-    pb.text(-150, by_n + 104, "4,77 m² (rekkverk ≥ 1,0 m)", size=8.0, weight="700", fill="#0284c7")
+    pb.dim_h(-wd, 0, by_n - 26, "3,00 m (NV spilebalkong, 0 søyler)", color="#059669", bold=True)
+    pb.dim_v(-wd - 36, by_n, wy1, "1,59 m", color="#059669", bold=True)
+    pb.text(-150, by_n + 86, "Utkraget NV spilebalkong", size=9.2, weight="800", fill="#059669")
+    pb.text(-150, by_n + 104, "4,77 m² (hvitt spilerekkverk ≥ 1,0 m)", size=8.0, weight="700", fill="#047857")
     pb.text(-18, 152, "Fastkarm", size=7.8, weight="800", fill="#059669", rotate=-90)
     pb.room_label(-wd / 2, wmid, "Hagestue 2. etg", "~12,1 m²", "(ALT B: 3×100 vest • 1×120 sør)")
 
@@ -126,8 +128,8 @@ def build_a103_floor2():
         code="A-103 PLAN 2. ETASJE (NYTT TILTAK — ALT B)",
         title_top="BYGGESAKSTEGNING: PLAN 2. ETASJE (A-103) — NYTT TILTAK",
         subtitle_top="Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • M = 1:100 (A3) • OK gulv 2. etg = C+29,6 (NN2000)",
-        floor_heading="PLAN 2. ETASJE (OK gulv C+29,6 • fri høyde 2,40 m) — 2-etg Vestfløy ALT B + Fritthengende NV glassbalkong + Syd-veranda",
-        footer_l1="OK gulv 2. etg: C+29,6 • Fri romhøyde: 2,40 m • Utkraget NV glassbalkong (3,00 × 1,59 m, 0 søyler, rekkverk ≥ 1,0 m sikkerhetsglass)",
+        floor_heading="PLAN 2. ETASJE (OK gulv C+29,6 • fri høyde 2,40 m) — 2-etg Vestfløy ALT B + Fritthengende NV spilebalkong + Syd-veranda",
+        footer_l1="OK gulv 2. etg: C+29,6 • Fri romhøyde: 2,40 m • Utkraget NV spilebalkong (3,00 × 1,59 m, 0 søyler, hvitt spilerekkverk ≥ 1,0 m lik syd-veranda)",
         footer_l2="Eksisterende bærevegg X=4,70 beholdes • Overbygd syd-veranda (3,90 × 2,30 m, 2 søyler) • Loftstrapp Løsning A • 4 sentrerte østvinduer",
         out_stem="byggesak_plan_2etg_1_100",
     )

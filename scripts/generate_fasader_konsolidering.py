@@ -134,6 +134,18 @@ def draw_glass_balcony_front(d: ElevDraw, x1, x2, z_floor=320.0, h=104.0):
     d.line(mid, -(z_floor + h), mid, -z_floor, stroke="#64748b", sw=0.8)
 
 
+def draw_spile_balcony_front(d: ElevDraw, x1, x2, z_floor=320.0, h=102.0):
+    """LOCKED: Cantilevered 20 cm white balcony slab (0 posts!) + traditional white wooden picket railing (lik Syd-veranda!)."""
+    # Cantilevered slim white fascia slab (Z = 300..320, 0 posts underneath!)
+    d.rect(x1, -z_floor, x2 - x1, 20, fill="#ffffff", stroke="#1e293b", sw=1.7)
+    d.line(x1 + 2, -(z_floor - 5), x2 - 2, -(z_floor - 5), stroke="#cbd5e1", sw=1.0)
+    # Traditional white wooden vertical picket railing matching South Veranda 100 %
+    draw_picket_railing(d, x1, x2, z_floor=z_floor, h=h)
+    # Slim white railing corner posts (only up to railing height — 0 posts below slab!)
+    d.rect(x1, -(z_floor + h + 3), 8, h + 3, fill="#ffffff", stroke="#334155", sw=1.2)
+    d.rect(x2 - 8, -(z_floor + h + 3), 8, h + 3, fill="#ffffff", stroke="#334155", sw=1.2)
+
+
 def draw_kote(d: ElevDraw, x, z_cm, label, align_right=False):
     """Standard Norwegian architectural elevation marker (kote-pil)."""
     y = -z_cm
@@ -204,9 +216,9 @@ def draw_west_konsolidering(d: ElevDraw):
     draw_kors_win_12(d, 920, -550, 120, 140, single=False)
     d.text(980, -376, "Sofastue 2.etg", size=9.8, weight="700", fill="#64748b")
 
-    # CANTILEVERED NV GLASS BALCONY (y = 186..345 = 1,59 m, 0 posts! Aligns with center mullion of 2F stair window!)
-    draw_glass_balcony_front(d, BALC_N, WY1, 320, 104)
-    d.text((BALC_N + WY1) / 2.0, -438, "NV glassbalkong (0 søyler)", size=8.6, weight="800", fill="#0284c7")
+    # CANTILEVERED NV SPILEBALKONG (y = 186..345 = 1,59 m, 0 posts! White picket railing matching South Veranda!)
+    draw_spile_balcony_front(d, BALC_N, WY1, 320, 102)
+    d.text((BALC_N + WY1) / 2.0, -438, "NV spilebalkong (0 søyler)", size=8.6, weight="800", fill="#059669")
 
     # South Veranda peeking on RIGHT
     d.rect(TOTAL_L, -320, 230, 20, fill="#ffffff", stroke="#334155", sw=1.6)
@@ -260,7 +272,7 @@ def draw_west_konsolidering(d: ElevDraw):
     d.dim_h(WY2, TOTAL_L, 75, "3,44 m (SV)", color="#059669", bold=True)
     d.dim_h(0, TOTAL_L, 125, "11,66 m hovedkropp • Møne vestfløy 7,63 m • Hovedmøne 8,88 m (32,7°)", color="#1d4ed8", bold=True)
     d.text(560, -1055, "FASADE VEST — NYTT TILTAK (ALT B • 1:100)", size=22, weight="800", fill="#0f172a")
-    d.text(560, -1024, "2-etg tett vestfløy (3× 100×140 '+') • Fritthengende NV glassbalkong (1,59 m, 0 søyler) • Fastkarm trappevinduer", size=11.5, weight="600", fill="#059669")
+    d.text(560, -1024, "2-etg tett vestfløy (3× 100×140 '+') • Fritthengende NV spilebalkong (1,59 m, 0 søyler) • Fastkarm trappevinduer", size=11.5, weight="600", fill="#059669")
 
 
 def draw_east_konsolidering(d: ElevDraw):
@@ -441,9 +453,9 @@ def draw_north_konsolidering(d: ElevDraw):
     d.line(978, -490, 1054, -490, stroke="#ffffff", sw=2.8)
     d.line(1016, -540, 1016, -392, stroke="#ffffff", sw=2.8)
     d.rect(978, -382, 76, 50, fill="#ffffff", stroke="#94a3b8", sw=1.0)
-    # CANTILEVERED NV GLASS BALCONY (full 3,00 m width of west wing, 0 posts!)
-    draw_glass_balcony_front(d, W_MAIN, W_MAIN + WEST_D, 320, 104)
-    d.text(W_MAIN + WEST_D / 2.0, -438, "Fritthengende NV glassbalkong (3,00 m • 0 søyler)", size=8.6, weight="800", fill="#0284c7")
+    # CANTILEVERED NV SPILEBALKONG (full 3,00 m width of west wing, 0 posts! White picket railing matching South Veranda!)
+    draw_spile_balcony_front(d, W_MAIN, W_MAIN + WEST_D, 320, 102)
+    d.text(W_MAIN + WEST_D / 2.0, -438, "Fritthengende NV spilebalkong (3,00 m • 0 søyler)", size=8.6, weight="800", fill="#059669")
     # 32,7° cross-gable roof north slope
     d.poly([(W_MAIN - X_STOP, -Z_RIDGE_WING), (W_MAIN + WEST_D + 60, -Z_RIDGE_WING),
             (W_MAIN + WEST_D + 60, -595), (W_MAIN, -595)], fill="#1e293b", stroke="#0f172a", sw=2.2)
@@ -533,8 +545,8 @@ def draw_north_konsolidering(d: ElevDraw):
     d.dim_h(px_l, px_r, 75, "2,55 m (Portal 1,5-dør)", color="#0369a1", bold=True)
     d.dim_h(px_r, W_MAIN, 75, "2,71 m fri", color="#047857", bold=True)
     d.dim_h(W_MAIN, W_MAIN + WEST_D, 75, "3,00 m vestfløy + NV balkong", color="#0284c7", bold=True)
-    d.text(583, -1055, "FASADE NORD — NYTT TILTAK (1,5-DØR + NV GLASSBALKONG • 1:100)", size=20.5, weight="800", fill="#0f172a")
-    d.text(583, -1024, "5,95×2,10 m nord-overbygg (møne 5,11 m) • 1,5-ytterdør M14×23 • Utkraget NV glassbalkong (0 søyler)", size=11.5, weight="600", fill="#ea580c")
+    d.text(583, -1055, "FASADE NORD — NYTT TILTAK (1,5-DØR + NV SPILEBALKONG • 1:100)", size=20.5, weight="800", fill="#0f172a")
+    d.text(583, -1024, "5,95×2,10 m nord-overbygg (møne 5,11 m) • 1,5-ytterdør M14×23 • Utkraget NV spilebalkong (0 søyler • lik syd-veranda)", size=11.5, weight="600", fill="#ea580c")
 
 
 def main():

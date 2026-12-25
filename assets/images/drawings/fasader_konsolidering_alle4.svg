@@ -103,11 +103,23 @@
 <line x1="985.6" y1="554.8" x2="985.6" y2="644.0" stroke="#ffffff" stroke-width="3.4"/>
 <line x1="985.6" y1="554.8" x2="985.6" y2="644.0" stroke="#94a3b8" stroke-width="0.6"/>
 <text x="985.6" y="674.3" font-size="9.8" font-weight="700" fill="#64748b" text-anchor="middle">Sofastue 2.etg</text>
-<rect x="413.9" y="714.6" width="114.5" height="14.4" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
-<rect x="413.9" y="639.7" width="114.5" height="74.9" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4" opacity="0.38"/>
-<line x1="413.9" y1="639.7" x2="528.4" y2="639.7" stroke="#0f172a" stroke-width="2.2"/>
-<line x1="471.2" y1="639.7" x2="471.2" y2="714.6" stroke="#64748b" stroke-width="0.8"/>
-<text x="471.2" y="629.6" font-size="8.6" font-weight="800" fill="#0284c7" text-anchor="middle">NV glassbalkong (0 søyler)</text>
+<rect x="413.9" y="714.6" width="114.5" height="14.4" fill="#ffffff" stroke="#1e293b" stroke-width="1.7"/>
+<line x1="415.4" y1="718.2" x2="527.0" y2="718.2" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="413.9" y="641.2" width="114.5" height="5.8" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<rect x="413.9" y="706.0" width="114.5" height="5.0" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="420.4" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="431.2" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="442.0" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="452.8" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="463.6" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="474.4" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="485.2" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="496.0" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="506.8" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="517.6" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="413.9" y="639.0" width="5.8" height="75.6" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="522.6" y="639.0" width="5.8" height="75.6" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<text x="471.2" y="629.6" font-size="8.6" font-weight="800" fill="#059669" text-anchor="middle">NV spilebalkong (0 søyler)</text>
 <rect x="1119.5" y="714.6" width="165.6" height="14.4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
 <rect x="1270.7" y="729.0" width="10.1" height="200.2" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
 <rect x="1119.5" y="641.2" width="165.6" height="5.8" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
@@ -252,7 +264,7 @@
 <line x1="1119.5" y1="1027.8" x2="1119.5" y2="1042.2" stroke="#1d4ed8" stroke-width="1.8"/>
 <text x="699.8" y="1027.8" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">11,66 m hovedkropp • Møne vestfløy 7,63 m • Hovedmøne 8,88 m (32,7°)</text>
 <text x="683.2" y="185.4" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE VEST — NYTT TILTAK (ALT B • 1:100)</text>
-<text x="683.2" y="207.7" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">2-etg tett vestfløy (3× 100×140 '+') • Fritthengende NV glassbalkong (1,59 m, 0 søyler) • Fastkarm trappevinduer</text>
+<text x="683.2" y="207.7" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">2-etg tett vestfløy (3× 100×140 '+') • Fritthengende NV spilebalkong (1,59 m, 0 søyler) • Fastkarm trappevinduer</text>
 <rect x="1642.8" y="210.6" width="1224.0" height="734.4" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.4"/>
 <rect x="1642.8" y="945.0" width="1224.0" height="33.1" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
 <line x1="1642.8" y1="947.9" x2="2866.8" y2="947.9" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>
@@ -698,11 +710,32 @@
 <line x1="2534.2" y1="1542.2" x2="2588.9" y2="1542.2" stroke="#ffffff" stroke-width="2.8"/>
 <line x1="2561.5" y1="1506.2" x2="2561.5" y2="1612.8" stroke="#ffffff" stroke-width="2.8"/>
 <rect x="2534.2" y="1620.0" width="54.7" height="36.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.0"/>
-<rect x="2453.5" y="1664.6" width="216.0" height="14.4" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
-<rect x="2453.5" y="1589.7" width="216.0" height="74.9" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4" opacity="0.38"/>
-<line x1="2453.5" y1="1589.7" x2="2669.5" y2="1589.7" stroke="#0f172a" stroke-width="2.2"/>
-<line x1="2561.5" y1="1589.7" x2="2561.5" y2="1664.6" stroke="#64748b" stroke-width="0.8"/>
-<text x="2561.5" y="1579.6" font-size="8.6" font-weight="800" fill="#0284c7" text-anchor="middle">Fritthengende NV glassbalkong (3,00 m • 0 søyler)</text>
+<rect x="2453.5" y="1664.6" width="216.0" height="14.4" fill="#ffffff" stroke="#1e293b" stroke-width="1.7"/>
+<line x1="2455.0" y1="1668.2" x2="2668.1" y2="1668.2" stroke="#cbd5e1" stroke-width="1.0"/>
+<rect x="2453.5" y="1591.2" width="216.0" height="5.8" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<rect x="2453.5" y="1656.0" width="216.0" height="5.0" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="2460.0" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2470.8" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2481.6" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2492.4" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2503.2" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2514.0" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2524.8" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2535.6" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2546.4" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2557.2" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2568.0" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2578.8" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2589.6" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2600.4" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2611.2" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2622.0" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2632.8" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2643.6" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2654.4" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
+<rect x="2453.5" y="1589.0" width="5.8" height="75.6" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="2663.8" y="1589.0" width="5.8" height="75.6" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<text x="2561.5" y="1579.6" font-size="8.6" font-weight="800" fill="#059669" text-anchor="middle">Fritthengende NV spilebalkong (3,00 m • 0 søyler)</text>
 <polygon points="2281.8,1345.6 2712.7,1345.6 2712.7,1466.6 2453.5,1466.6" fill="#1e293b" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="miter"/>
 <line x1="2453.5" y1="1362.9" x2="2709.8" y2="1362.9" stroke="#334155" stroke-width="0.9"/>
 <line x1="2453.5" y1="1383.1" x2="2709.8" y2="1383.1" stroke="#334155" stroke-width="0.9"/>
@@ -839,8 +872,8 @@
 <line x1="2453.5" y1="1941.8" x2="2453.5" y2="1956.2" stroke="#0284c7" stroke-width="1.8"/>
 <line x1="2669.5" y1="1941.8" x2="2669.5" y2="1956.2" stroke="#0284c7" stroke-width="1.8"/>
 <text x="2561.5" y="1941.8" font-size="14" font-weight="700" fill="#0284c7" text-anchor="middle">3,00 m vestfløy + NV balkong</text>
-<text x="2249.8" y="1135.4" font-size="20.5" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE NORD — NYTT TILTAK (1,5-DØR + NV GLASSBALKONG • 1:100)</text>
-<text x="2249.8" y="1157.7" font-size="11.5" font-weight="600" fill="#ea580c" text-anchor="middle">5,95×2,10 m nord-overbygg (møne 5,11 m) • 1,5-ytterdør M14×23 • Utkraget NV glassbalkong (0 søyler)</text>
+<text x="2249.8" y="1135.4" font-size="20.5" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE NORD — NYTT TILTAK (1,5-DØR + NV SPILEBALKONG • 1:100)</text>
+<text x="2249.8" y="1157.7" font-size="11.5" font-weight="600" fill="#ea580c" text-anchor="middle">5,95×2,10 m nord-overbygg (møne 5,11 m) • 1,5-ytterdør M14×23 • Utkraget NV spilebalkong (0 søyler • lik syd-veranda)</text>
 <rect x="58" y="2072" width="3044" height="82" fill="#ffffff" stroke="#0f172a" stroke-width="2" rx="6"/>
 <text x="82" y="2106" font-size="16" font-weight="800" fill="#0f172a">TITTELFELT (SAK10 § 5-4): Myrteveien 6 • Gnr 140 / Bnr 371 • Tønsberg kommune • Tegningsnr: A-201 Fasader Nytt</text>
 <text x="82" y="2136" font-size="14" font-weight="600" fill="#334155">NN2000-koter (Planert terreng C+26,4 m/ oppfylling rundt lysgraver): 1F C+26,8 • 2F C+29,6 • Gesims C+32,5 (6,1 m ≤ 8,0) • Vestfløy C+34,0 (7,6 m) • Hovedmøne C+35,3 (8,9 m ≤ 9,0) • Nord C+31,5</text>

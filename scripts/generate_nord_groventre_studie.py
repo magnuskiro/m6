@@ -40,23 +40,35 @@ def render_png(svg_path, png_path, width):
 # =============================================================================
 # TEGNING 1: SKALERT PLANTEGNING — 1. ETASJE NORD & KJELLER NORD (5,95 x 3,10 m)
 # =============================================================================
-def build_plan_studie():
+def build_plan_studie(alt4=False):
     W, H = 2400, 1400
     els = []
 
     els.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#f8fafc"/>')
     els.append(f'<rect x="0" y="0" width="{W}" height="96" fill="#0f172a"/>')
-    els.append(
-        '<text x="42" y="42" font-size="26.5" font-weight="800" fill="#ffffff">'
-        'M6 — REV 3: FLATT BIINNGANG ØST (Z=0,00 • 0 UTETRINN • KUN 2 TRINN OPP TIL GROVENTRÉ!)</text>'
-    )
-    els.append(
-        '<text x="42" y="74" font-size="15.5" font-weight="500" fill="#94a3b8">'
-        '5,95 × 3,10 m nord-tilbygg • Ren hovedportal vest m/ 110×60 gjesteskap • Flatt bi-repos øst (sparer betonggrop &amp; snøsmelting!) • Låsbar 1F/kjeller • Full kjeller m/ BH1?-kum</text>'
-    )
+    if alt4:
+        els.append(
+            '<text x="42" y="42" font-size="26.5" font-weight="800" fill="#ffffff">'
+            'M6 — PLANLØSNING ALT 4: GLASS-BISLAG (M6×14 VESTVINDU + BENK/SKOHYLLE) • 5,95 × 3,10 m</text>'
+        )
+        els.append(
+            '<text x="42" y="74" font-size="15.5" font-weight="500" fill="#94a3b8">'
+            '1,30 m lyst vindfang m/ M6×14 (60×140) vestvindu &amp; 110×42 sittebenk • 1,80 m ren portal • Flatt biinngang øst (Z=0,00) → ~5,6 m² Groventré • Full kjeller</text>'
+        )
+        p1_title = "1. ETASJE NORD (ALT 4) — Glass-bislag m/ M6×14 vestvindu + 1,80 m portal + Flatt Biinngang Øst → Groventré (~5,6 m²)"
+    else:
+        els.append(
+            '<text x="42" y="42" font-size="26.5" font-weight="800" fill="#ffffff">'
+            'M6 — REV 3: FLATT BIINNGANG ØST (Z=0,00 • 0 UTETRINN • KUN 2 TRINN OPP TIL GROVENTRÉ!)</text>'
+        )
+        els.append(
+            '<text x="42" y="74" font-size="15.5" font-weight="500" fill="#94a3b8">'
+            '5,95 × 3,10 m nord-tilbygg • Ren hovedportal vest m/ 110×60 gjesteskap • Flatt bi-repos øst (sparer betonggrop &amp; snøsmelting!) • Låsbar 1F/kjeller • Full kjeller m/ BH1?-kum</text>'
+        )
+        p1_title = "1. ETASJE NORD — Ren Hovedportal + Flatt Biinngang Øst (Z=0,00) → 2 trinn opp til Groventré (~5,6 m²)"
 
     panels = [
-        ("1. ETASJE NORD — Ren Hovedportal + Flatt Biinngang Øst (Z=0,00) → 2 trinn opp til Groventré (~5,6 m²)", 36, 120, 1146, 1130),
+        (p1_title, 36, 120, 1146, 1130),
         ("KJELLER NORD (U. ETG) — Full 5,95 × 3,10 m kjeller: 10 trinn ned (20/24 cm) → U.01 (~7,5 m²) + Sykkelbod", 1218, 120, 1146, 1130),
     ]
     for title, x, y, w, h in panels:
@@ -200,14 +212,26 @@ def build_plan_studie():
     # 1,5-ytterdør M14x23 at Y=-130, X=362..500 (12 cm clear of 60 cm deep guest closet on west wall!)
     door_h(498, -121, 96, "up_left", wall_t=20)
     rect(362, -130, 40, 18, fill="#e0f2fe", stroke="#0284c7", sw=1.6)
-    # FULL-DEPTH 60 cm x 110 cm BUILT-IN GUEST WARDROBE on west wall (X=289..349, Y=-112..-2 -> 158 cm free width!)
-    rect(291, -110, 58, 108, fill="#ffffff", stroke="#c2410c", sw=1.8, rx=3)
-    line(349, -110, 349, -2, stroke="#c2410c", sw=2.2)
-    text(320, -56, "Gjesteskap", size=9.2, weight="900", fill="#9a3412", rotate=-90)
-    text(333, -56, "110×60 cm", size=8.4, weight="700", fill="#c2410c", rotate=-90)
-    text(432, -62, "VINDFANG / SLUSE", size=10.8, weight="800", fill="#c2410c")
-    text(432, -46, "158 cm fri bredde!", size=9.5, weight="700", fill="#9a3412")
-    text(432, -32, "(~5,0 m² samlet)", size=9.2, weight="700", fill="#9a3412")
+    if alt4:
+        # ALT 4: Standard M6×14 (60×140) vestvindu sentrert i 1,30 m bislag-vegg (Y=-95..-35) + 110×42 cm lav sittebenk/skohylle under!
+        win_v(280, -95, -35, wall_t=18)
+        text(224, -68, "M6×14", size=8.4, weight="900", fill="#0369a1", anchor="end")
+        text(224, -56, "(60×140)", size=7.6, weight="700", fill="#475569", anchor="end")
+        rect(291, -110, 42, 108, fill="#ffffff", stroke="#d97706", sw=1.8, rx=3)
+        text(312, -56, "Benk + sko", size=8.4, weight="900", fill="#92400e", rotate=-90)
+        text(324, -56, "110×42 cm", size=7.6, weight="700", fill="#b45309", rotate=-90)
+        text(426, -62, "LYST VINDFANG", size=10.8, weight="800", fill="#c2410c")
+        text(426, -46, "176 cm fri bredde!", size=9.5, weight="700", fill="#9a3412")
+        text(426, -32, "(~5,0 m² • dagslys vest)", size=8.8, weight="700", fill="#9a3412")
+    else:
+        # FULL-DEPTH 60 cm x 110 cm BUILT-IN GUEST WARDROBE on west wall (X=289..349, Y=-112..-2 -> 158 cm free width!)
+        rect(291, -110, 58, 108, fill="#ffffff", stroke="#c2410c", sw=1.8, rx=3)
+        line(349, -110, 349, -2, stroke="#c2410c", sw=2.2)
+        text(320, -56, "Gjesteskap", size=9.2, weight="900", fill="#9a3412", rotate=-90)
+        text(333, -56, "110×60 cm", size=8.4, weight="700", fill="#c2410c", rotate=-90)
+        text(432, -62, "VINDFANG / SLUSE", size=10.8, weight="800", fill="#c2410c")
+        text(432, -46, "158 cm fri bredde!", size=9.5, weight="700", fill="#9a3412")
+        text(432, -32, "(~5,0 m² samlet)", size=9.2, weight="700", fill="#9a3412")
 
     # 2c) East: 3,40 x 3,10 m (X=526..866, Y=-310..0) — FLATT BIINNGANG ØST (Z=0,00 m! 0 utetrinn ned!)
     rect(526, -310, 340, 310, fill="#334155", stroke="#0f172a", sw=2.6)
@@ -433,8 +457,13 @@ def build_plan_studie():
 
     # Bottom summary cards
     els.append(f'<rect x="36" y="1264" width="{W-72}" height="114" rx="10" fill="#0f172a"/>')
+    card1 = (
+        ("1. GLASS-BISLAG (M6×14 VESTVINDU)", "Standard M6×14 (60×140) i vestvegg + 110×42 cm sittebenk/skohylle under", "176 cm fri bredde i lyst vindfang + 14,6 m ubrutt siktlinje → Sør!", "#f59e0b", 56)
+        if alt4 else
+        ("1. REN HOVEDPORTAL + GJESTESKAP", "KUN 1,5-hoveddør ute • 110×60 cm gjesteskap mot vest i vindfang", "158 cm fri bredde i vindfang + 14,6 m ubrutt siktlinje → Sør!", "#38bdf8", 56)
+    )
     cards = [
-        ("1. REN HOVEDPORTAL + GJESTESKAP", "KUN 1,5-hoveddør ute • 110×60 cm gjesteskap mot vest i vindfang", "158 cm fri bredde i vindfang + 14,6 m ubrutt siktlinje → Sør!", "#38bdf8", 56),
+        card1,
         ("2. FLATT BIINNGANG ØST (Z=0,00!)", "0 utetrinn ned • sparer ~35–50 k på betonggrop, sluk & snøsmelting!", "KUN 2 trinn OPP bak låsbar M9 → ~5,6 m² varm Barne-Groventré!", "#10b981", 636),
         ("3. FULL KJELLER + INNV. BH1?-KUM", "10 trinn NED (20/24 cm = 64 cm formel) → full 2,15 m frihøyde i U.01!", "~7,5 m² U.01 m/ Ø700 radon-/gasstett BH1?-kum + ~5,5 m² sykkelbod", "#f59e0b", 1216),
         ("4. BØK, TAK, %BYA & NETTO PRIS", "Full 3,10 m kjeller NV er 7,96 m fra bøk (1,96 m klar R=6 m!)", "Uendret 5,11 m møne • +5,95 m² BYA (5,7 %) • netto ca. +95–135 k*", "#c084fc", 1796),
@@ -445,8 +474,9 @@ def build_plan_studie():
         els.append(f'<text x="{cx+14}" y="1325" font-size="12" font-weight="600" fill="#e2e8f0">{esc(sub1)}</text>')
         els.append(f'<text x="{cx+14}" y="1346" font-size="12" font-weight="600" fill="#cbd5e1">{esc(sub2)}</text>')
 
-    svg_path = os.path.join(OUT_DIR, "studie_nord_groventre_1etg_kjeller.svg")
-    png_path = os.path.join(OUT_DIR, "studie_nord_groventre_1etg_kjeller.png")
+    stem = "studie_nord_alt4_plan" if alt4 else "studie_nord_groventre_1etg_kjeller"
+    svg_path = os.path.join(OUT_DIR, f"{stem}.svg")
+    png_path = os.path.join(OUT_DIR, f"{stem}.png")
     svg = (
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
@@ -795,5 +825,6 @@ def build_uteplass_studie():
 
 
 if __name__ == "__main__":
-    build_plan_studie()
+    build_plan_studie(alt4=False)
+    build_plan_studie(alt4=True)
     build_uteplass_studie()

@@ -13,7 +13,7 @@
 
 ### FASE A — Mens leieboerne fortsatt bor i 1.+2. etg (Oppstart NÅ!)
 - **DP00 — Søknadsfri oppstart & klargjøring i kjeller** *(Starter NÅ — 0 søknad!)*: Kabelpåvisning, prøvegraving (fjelldybde), miljøkartlegging (asbest/PCB), murer retter `15 cm` Leca-vegg NØ, og **nytt `400V` hovedskap/byggestrøm + vann/VVB i kjelleren (`U.11`/`U.12`)** (Del 1 av Rør/El-kontraktene).
-- **DP01 — Prosjektering, Byggesøknad & RIB**: Ramme/IG til Tønsberg kommune, RIB-beregninger (ståldragere, utkraget NV glassbalkong, takstoler, Velux-utveksling).
+- **DP01 — Prosjektering, Byggesøknad & RIB**: Ramme/IG til Tønsberg kommune, RIB-beregninger (ståldragere, utkraget NV spilebalkong, takstoler, Velux-utveksling).
 - **DP02 — Grunnarbeid, Nord-kjeller, Ringmur Vest, 3 Lysgraver & Grovplanering Utomhus** *(Etter IG — mens leieboere fortsatt bor der!)*: Full nord-kjeller (`5,95 × 2,10 m`), senket kjellertrapp øst, `+76 cm` ringmur vest, 3 like `120 × 80` lysgraver øst og **grovplanering/pukk/drensrør for utomhus** (sparer `40–60 k` i ny maskinrigg!).
 
 ### FASE B — Leieboere ute: Full ribbing, Tett bygg & Komplett 1.+2. etg (Kritisk linje!)
