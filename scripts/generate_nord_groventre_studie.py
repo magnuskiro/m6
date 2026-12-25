@@ -47,17 +47,17 @@ def build_plan_studie():
     els.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#f8fafc"/>')
     els.append(f'<rect x="0" y="0" width="{W}" height="96" fill="#0f172a"/>')
     els.append(
-        '<text x="42" y="42" font-size="27" font-weight="800" fill="#ffffff">'
-        'M6 — REV 2: REN HOVEDPORTAL + KOMBINERT BIINNGANG ØST (GROVENTRÉ 1. ETG &amp; KJELLER U.01)</text>'
+        '<text x="42" y="42" font-size="26.5" font-weight="800" fill="#ffffff">'
+        'M6 — REV 3: FLATT BIINNGANG ØST (Z=0,00 • 0 UTETRINN • KUN 2 TRINN OPP TIL GROVENTRÉ!)</text>'
     )
     els.append(
         '<text x="42" y="74" font-size="15.5" font-weight="500" fill="#94a3b8">'
-        '5,95 × 3,10 m nord-tilbygg • Ren hovedportal vest • Kombinert biinngang øst (-0,36 m, låsbar 1F/kjeller) • Full kjeller m/ radon- &amp; gasstett innvendig brønnkum for BH1?!</text>'
+        '5,95 × 3,10 m nord-tilbygg • Ren hovedportal vest m/ 110×60 gjesteskap • Flatt bi-repos øst (sparer betonggrop &amp; snøsmelting!) • Låsbar 1F/kjeller • Full kjeller m/ BH1?-kum</text>'
     )
 
     panels = [
-        ("1. ETASJE NORD — Ren Hovedportal + Kombinert Biinngang Øst → Varm Barne-Groventré (~5,1 m²)", 36, 120, 1146, 1130),
-        ("KJELLER NORD (U. ETG) — Full 5,95 × 3,10 m kjeller: U.01 (~7,5 m²) m/ innv. BH1?-kum + Sykkelbod (~5,5 m²)", 1218, 120, 1146, 1130),
+        ("1. ETASJE NORD — Ren Hovedportal + Flatt Biinngang Øst (Z=0,00) → 2 trinn opp til Groventré (~5,6 m²)", 36, 120, 1146, 1130),
+        ("KJELLER NORD (U. ETG) — Full 5,95 × 3,10 m kjeller: 10 trinn ned (20/24 cm) → U.01 (~7,5 m²) + Sykkelbod", 1218, 120, 1146, 1130),
     ]
     for title, x, y, w, h in panels:
         els.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>')
@@ -209,81 +209,75 @@ def build_plan_studie():
     text(432, -46, "158 cm fri bredde!", size=9.5, weight="700", fill="#9a3412")
     text(432, -32, "(~5,0 m² samlet)", size=9.2, weight="700", fill="#9a3412")
 
-    # 2c) East: 3,40 x 3,10 m (X=526..866, Y=-310..0) — KOMBINERT BIINNGANG ØST!
+    # 2c) East: 3,40 x 3,10 m (X=526..866, Y=-310..0) — FLATT BIINNGANG ØST (Z=0,00 m! 0 utetrinn ned!)
     rect(526, -310, 340, 310, fill="#334155", stroke="#0f172a", sw=2.6)
-    # North strip: Kjellertrapp Ø->V + felles innv. bi-repos (-0,36 m) i NØ (X=752..848, Y=-292..-198)
+    # North strip: Kjellertrapp Ø->V (10 opptrinn x 20 cm, 9 inntrinn x 24 cm = 216 cm: X=758 -> 542!) + flatt bi-repos (X=758..848, Z=0,00!)
     rect(544, -292, 304, 94, fill="#e2e8f0", stroke="none")
-    rect(752, -292, 96, 94, fill="#dbeafe", stroke="none")  # Felles fordelingsrepos (-0,36 m)
-    # 4 steps UP south from felles repos (X=754..848, Y=-198..-98) to 1F (+0,40 m)!
-    rect(754, -198, 94, 100, fill="#e0f2fe", stroke="none")
-    # VARM BARNE-GROVENTRE (1. etg-nivå +0,40 m): L-formet rundt 4-trinnstrappen (~5,1 m2 flatt gulv!)
-    rect(544, -192, 204, 192, fill="#dcfce7", stroke="none")
-    rect(748, -98, 100, 98, fill="#dcfce7", stroke="none")
+    rect(758, -292, 90, 94, fill="#dbeafe", stroke="none")   # Flatt bi-repos (Z=0,00 m — 0 utetrinn!)
+    # ONLY 2 STEPS UP south from flatt repos (X=758..848, Y=-198..-148 = 50 cm!) to 1F (+0,40 m)!
+    rect(758, -198, 90, 50, fill="#e0f2fe", stroke="none")
+    # VARM BARNE-GROVENTRE (~5,6 m2 flatt varmt gulv på 1. etg-nivå +0,40 m!)
+    rect(544, -192, 206, 192, fill="#dcfce7", stroke="none")
+    rect(750, -148, 98, 148, fill="#dcfce7", stroke="none")
     # Insulated walls separating stair zones from warm Barne-Groventre!
-    rect(526, -200, 228, 12, fill="#334155", stroke="#0f172a", sw=1.6)  # North wall of Barne-Groventre
-    rect(744, -200, 12, 104, fill="#334155", stroke="#0f172a", sw=1.6)  # West wall of 4-step stair up
-    rect(744, -102, 104, 12, fill="#334155", stroke="#0f172a", sw=1.6)  # Lockable door wall at TOP of 4 steps!
+    rect(526, -200, 232, 12, fill="#334155", stroke="#0f172a", sw=1.6)
+    rect(748, -200, 10, 54, fill="#334155", stroke="#0f172a", sw=1.6)
+    rect(748, -152, 100, 12, fill="#334155", stroke="#0f172a", sw=1.6)  # Lockable M9 door wall at TOP of ONLY 2 steps!
 
-    # 9 steps DOWN to kjeller (Ø->V: X=748 -> 544, 9 x 22,5 cm -> -1,64 m => -2,00 m!)
+    # 10 risers DOWN to kjeller (9 treads x 24 cm = 216 cm: X=758 -> 542, Z=0,00 -> -2,00 m!)
     for i in range(10):
-        sx = 548 + i * 22.2
+        sx = 544 + i * 23.8
         line(sx, -292, sx, -200, stroke="#475569", sw=1.3)
-    line(744, -246, 560, -246, stroke="#0f172a", sw=2.0)
-    p_tip = p(553, -246)
+    line(754, -246, 558, -246, stroke="#0f172a", sw=2.0)
+    p_tip = p(551, -246)
     els.append(f'<polygon points="{p_tip[0]:.1f},{p_tip[1]:.1f} {p_tip[0]+10:.1f},{p_tip[1]-5:.1f} {p_tip[0]+10:.1f},{p_tip[1]+5:.1f}" fill="#0f172a"/>')
-    text(648, -260, "9 trinn NED (→ Kjeller)", size=9.8, weight="800", fill="#1e293b")
+    text(650, -260, "10 trinn NED (20/24 cm)", size=9.6, weight="800", fill="#1e293b")
 
-    # 4 steps UP south from felles repos (-0,36 m -> +0,40 m, Y=-198 -> -102)
-    for sy_u in [-176, -152, -128]:
-        line(756, sy_u, 848, sy_u, stroke="#0369a1", sw=1.4)
-    line(802, -194, 802, -110, stroke="#059669", sw=2.0)
-    p_up = p(802, -104)
-    els.append(f'<polygon points="{p_up[0]:.1f},{p_up[1]:.1f} {p_up[0]-5:.1f},{p_up[1]-9:.1f} {p_up[0]+5:.1f},{p_up[1]-9:.1f}" fill="#059669"/>')
-    text(802, -152, "4 trinn OPP", size=8.5, weight="800", fill="#047857")
+    # ONLY 2 STEPS UP south from flatt repos (Z=0,00 -> +0,40 m, Y=-198 -> -152!)
+    line(758, -175, 848, -175, stroke="#0369a1", sw=1.5)
+    line(803, -196, 803, -158, stroke="#059669", sw=2.0)
+    p_up = p(803, -153)
+    els.append(f'<polygon points="{p_up[0]:.1f},{p_up[1]:.1f} {p_up[0]-5:.1f},{p_up[1]-8:.1f} {p_up[0]+5:.1f},{p_up[1]-8:.1f}" fill="#059669"/>')
+    text(803, -178, "KUN 2 TRINN", size=8.0, weight="900", fill="#047857")
 
-    # LÅSBAR M9-dør øverst i 4-trinnstrappen (Y=-96, X=760..844 -> slår sør mot østveggen!)
-    door_h(844, -96, 82, "down_left", wall_t=14)
-    text(798, -76, "Låsbar M9", size=8.5, weight="900", fill="#dc2626")
-    text(798, -64, "(stenger 1F!)", size=8.0, weight="800", fill="#dc2626")
+    # LÅSBAR M9-dør øverst i 2-trinnstrappen (Y=-146, X=760..844 -> slår sør mot østveggen!)
+    door_h(844, -146, 82, "down_left", wall_t=14)
+    text(798, -124, "Låsbar M9", size=8.5, weight="900", fill="#dc2626")
+    text(798, -112, "(stenger 1F!)", size=8.0, weight="800", fill="#dc2626")
 
-    # Felles innv. fordelingsrepos label
-    text(800, -252, "BI-REPOS", size=9.5, weight="900", fill="#1e3a8a")
-    text(800, -238, "Z=-0,36 m", size=8.5, weight="800", fill="#1d4ed8")
-    text(800, -225, "(sluk/rist)", size=8.0, weight="700", fill="#0369a1")
+    # Flatt innv. bi-repos label
+    text(803, -252, "BI-REPOS", size=9.5, weight="900", fill="#1e3a8a")
+    text(803, -238, "Z = 0,00 m", size=8.8, weight="900", fill="#15803d")
+    text(803, -225, "(flatt!)", size=8.2, weight="700", fill="#0369a1")
 
-    # Sunken exterior east entry FLUSH with Y=-310! Only 2 gentle outdoor steps down (-0,36 m)!
-    rect(866, -310, 115, 118, fill="#cbd5e1", stroke="#334155", sw=2.0)
-    rect(981, -310, 56, 118, fill="#f1f5f9", stroke="#475569", sw=1.8)
-    line(1009, -310, 1009, -192, stroke="#64748b", sw=1.4)
-    line(1030, -251, 987, -251, stroke="#0369a1", sw=2.0)
-    p_at = p(982, -251)
-    els.append(f'<polygon points="{p_at[0]:.1f},{p_at[1]:.1f} {p_at[0]+9:.1f},{p_at[1]-4.5:.1f} {p_at[0]+9:.1f},{p_at[1]+4.5:.1f}" fill="#0369a1"/>')
-    circle(962, -210, 6, fill="#475569", stroke="#0f172a", sw=1.2)
-    text(926, -264, "BIINNGANG ØST", size=9.2, weight="900", fill="#0f172a")
-    text(926, -249, "Repos -0,36 m", size=8.8, weight="800", fill="#0369a1")
-    text(926, -235, "(kun 2 trinn ned!)", size=8.2, weight="700", fill="#475569")
-    # 110/210 combined biinngang door on east wall (Y=-295..-200)
+    # FLAT EXTERIOR EAST ENTRY (Z=0,00 — ZERO outdoor steps, ZERO concrete pit, ZERO snowmelt needed!)
+    rect(866, -310, 125, 118, fill="#f0fdf4", stroke="#15803d", sw=2.0, dash="6,4")
+    text(930, -264, "FLATT BAKKENIVÅ", size=9.2, weight="900", fill="#15803d")
+    text(930, -249, "Z = 0,00 m (0 trinn!)", size=8.8, weight="800", fill="#047857")
+    text(930, -234, "Ingen grop / snøsmelt!", size=8.2, weight="700", fill="#0369a1")
+    text(930, -219, "(lite baldakintak over)", size=8.0, weight="600", fill="#475569")
+    # 100/210 combined biinngang door on east wall (Y=-295..-200, swings OUT north/east!)
     door_v(857, -204, 90, "right_up", wall_t=20)
 
-    # Innvendig skyvedør fra Barne-Groventré til Utvidet Hovedsluse (X=526, Y=-96..-12)
-    rect(524, -95, 22, 82, fill="#ffffff", stroke="none")
-    line(535, -95, 535, -13, stroke="#059669", sw=3.5, dash="7,3")
-    text(508, -54, "Skyvedør", size=9.5, weight="800", fill="#047857", rotate=-90)
-    # Windows
-    win_v(857, -85, -18, wall_t=18)
+    # Innvendig skyvedør fra Barne-Groventré til Utvidet Hovedsluse (X=526, Y=-105..-15)
+    rect(524, -104, 22, 88, fill="#ffffff", stroke="none")
+    line(535, -104, 535, -16, stroke="#059669", sw=3.5, dash="7,3")
+    text(508, -60, "Skyvedør", size=9.5, weight="800", fill="#047857", rotate=-90)
+    # Windows (larger east window now possible!)
+    win_v(857, -110, -20, wall_t=18)
     win_h(635, 745, -301, wall_t=18)
 
-    # Furniture inside ~5,1 m2 Varm Barne-Groventre (clean layout around 4-step entry!)
-    rect(550, -186, 188, 36, fill="#ffffff", stroke="#059669", sw=1.5, rx=3)
-    text(644, -164, "Knagger + Benk / Skotørker (1,9 m)", size=9.0, weight="800", fill="#047857")
-    rect(665, -56, 78, 52, fill="#bae6fd", stroke="#0284c7", sw=1.6, rx=3)
-    text(704, -27, "Vask/Spyl", size=9.2, weight="800", fill="#0369a1")
+    # Furniture inside ~5,6 m2 Varm Barne-Groventre
+    rect(550, -186, 190, 36, fill="#ffffff", stroke="#059669", sw=1.5, rx=3)
+    text(645, -164, "Knagger + Benk / Skotørker (1,9 m)", size=9.0, weight="800", fill="#047857")
+    rect(665, -56, 82, 52, fill="#bae6fd", stroke="#0284c7", sw=1.6, rx=3)
+    text(706, -27, "Vask/Spyl", size=9.2, weight="800", fill="#0369a1")
     rect(598, -56, 62, 52, fill="#fde68a", stroke="#b45309", sw=1.6, rx=3)
     text(629, -27, "Tørkeskap", size=8.8, weight="800", fill="#92400e")
     circle(645, -104, 6.5, fill="#0284c7", stroke="#ffffff", sw=1.4)
     text(645, -86, "Sluk", size=8.5, weight="800", fill="#0369a1")
     text(645, -130, "VARM BARNE-GROVENTRÉ", size=11.5, weight="900", fill="#065f46")
-    text(645, -116, "~5,1 m² (1. etg-nivå +0,40 m)", size=9.8, weight="800", fill="#047857")
+    text(645, -116, "~5,6 m² (kun 2 trinn opp!)", size=9.8, weight="800", fill="#047857")
 
     # Old 2,10 m reference line
     line(255, -210, 885, -210, stroke="#dc2626", sw=2.0, dash="8,5")
@@ -367,14 +361,14 @@ def build_plan_studie():
     text(398, -240, "Ø700 tett + radonsperre", size=9.0, weight="800", fill="#991b1b", anchor="start")
     text(398, -225, "Gasstett lokk i gulvnivå!", size=8.8, weight="700", fill="#991b1b", anchor="start")
 
-    # 9 steps down (Ø->V) along north wall
+    # 10 risers down (Ø->V: 9 treads x 23,8 cm = 214 cm, Z=0,00 -> -2,00 m!)
     for i in range(10):
-        sx = 558 + i * 22.0
+        sx = 556 + i * 23.0
         line(sx, -280, sx, -198, stroke="#475569", sw=1.3)
-    line(755, -239, 570, -239, stroke="#0f172a", sw=2.0)
-    p_tip2 = p(562, -239)
+    line(762, -239, 568, -239, stroke="#0f172a", sw=2.0)
+    p_tip2 = p(560, -239)
     els.append(f'<polygon points="{p_tip2[0]:.1f},{p_tip2[1]:.1f} {p_tip2[0]+10:.1f},{p_tip2[1]-5:.1f} {p_tip2[0]+10:.1f},{p_tip2[1]+5:.1f}" fill="#0f172a"/>')
-    text(660, -252, "9 trinn NED (Z=-2,00 m)", size=9.8, weight="800", fill="#1e293b")
+    text(662, -252, "10 trinn NED (Z=-2,00 m)", size=9.6, weight="800", fill="#1e293b")
 
     # Lockable cellar door at foot of stairs (Y=-198, X=560..640)
     rect(556, -200, 88, 6, fill="#ecfdf5", stroke="none")
@@ -401,13 +395,11 @@ def build_plan_studie():
     door_h(330, 27, 90, "down_right", wall_t=42)
     text(375, 134, "M10 dør → U.02 Gang", size=10.5, weight="800", fill="#047857")
 
-    # Sunken exterior east biinngang (flush Y=-310, only 2 steps down!)
-    rect(866, -310, 115, 118, fill="#cbd5e1", stroke="#334155", sw=2.0)
-    rect(981, -310, 56, 118, fill="#f1f5f9", stroke="#475569", sw=1.8)
-    line(1009, -310, 1009, -192, stroke="#64748b", sw=1.4)
+    # Flat exterior east biinngang (Z=0,00 — ZERO pit, ZERO outdoor steps!)
+    rect(866, -310, 125, 118, fill="#f0fdf4", stroke="#15803d", sw=2.0, dash="6,4")
     door_v(852, -204, 90, "right_up", wall_t=32)
-    text(940, -264, "Repos -0,36 m", size=9.2, weight="800", fill="#0f172a")
-    text(940, -249, "0 cm ut i nord!", size=8.6, weight="700", fill="#0369a1")
+    text(940, -264, "Flatt Z=0,00 m", size=9.2, weight="800", fill="#15803d")
+    text(940, -249, "0 grop / 0 trinn!", size=8.6, weight="700", fill="#0369a1")
 
     for sy in range(60, 235, 22):
         line(55, sy, 145, sy, stroke="#64748b", sw=1.1)
@@ -432,10 +424,10 @@ def build_plan_studie():
     # Bottom summary cards
     els.append(f'<rect x="36" y="1264" width="{W-72}" height="114" rx="10" fill="#0f172a"/>')
     cards = [
-        ("1. REN HOVEDPORTAL VEST", "KUN 1,5-hoveddøren på hovedplattingen (ingen ekstra dør!)", "Utvidet ~4,8 m² lys hovedsluse + 14,6 m siktlinje → Sør!", "#38bdf8", 56),
-        ("2. KOMBINERT BIINNGANG ØST", "Én 110/210-dør (-0,36 m, kun 2 trinn ned) → felles bi-repos", "Velg: 4 trinn OPP til 1F Barne-Groventré eller 9 trinn NED til U.01!", "#10b981", 636),
-        ("3. FULL KJELLER + INNV. BH1?-KUM", "~7,5 m² U.01 + ~5,5 m² sykkelbod (13 m² flatt!) • ren forskaling", "Ø700 vanntett & radontett kum m/ gasstett lokk + brønnborer-sjekk!", "#f59e0b", 1216),
-        ("4. BØK, TAK, %BYA & PRIS", "Full 3,10 m kjeller NV er fortsatt 7,96 m fra bøk (1,96 m klar R=6 m!)", "Uendret 5,11 m møne • +5,95 m² BYA (5,7 %) • ca. +140–180 k", "#c084fc", 1796),
+        ("1. REN HOVEDPORTAL + GJESTESKAP", "KUN 1,5-hoveddør ute • 110×60 cm gjesteskap mot vest i vindfang", "158 cm fri bredde i vindfang + 14,6 m ubrutt siktlinje → Sør!", "#38bdf8", 56),
+        ("2. FLATT BIINNGANG ØST (Z=0,00!)", "0 utetrinn ned • sparer ~35–50 k på betonggrop, sluk & snøsmelting!", "KUN 2 trinn OPP bak låsbar M9 → ~5,6 m² varm Barne-Groventré!", "#10b981", 636),
+        ("3. FULL KJELLER + INNV. BH1?-KUM", "10 trinn NED (20/24 cm = 64 cm formel) → full 2,15 m frihøyde i U.01!", "~7,5 m² U.01 m/ Ø700 radon-/gasstett BH1?-kum + ~5,5 m² sykkelbod", "#f59e0b", 1216),
+        ("4. BØK, TAK, %BYA & NETTO PRIS", "Full 3,10 m kjeller NV er 7,96 m fra bøk (1,96 m klar R=6 m!)", "Uendret 5,11 m møne • +5,95 m² BYA (5,7 %) • netto ca. +95–135 k*", "#c084fc", 1796),
     ]
     for head, sub1, sub2, col, cx in cards:
         els.append(f'<rect x="{cx}" y="1278" width="550" height="86" rx="8" fill="#1e293b" stroke="{col}" stroke-width="1.6"/>')
