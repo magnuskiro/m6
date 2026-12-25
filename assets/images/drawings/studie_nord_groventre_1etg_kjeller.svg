@@ -51,28 +51,33 @@
 <rect x="675.5" y="909.4" width="226.5" height="11.3" fill="#475569" fill-opacity="1.0" stroke="#0f172a" stroke-width="1.2"/>
 <rect x="127.4" y="975.2" width="277.3" height="13.2" fill="#475569" fill-opacity="1.0" stroke="#0f172a" stroke-width="1.4"/>
 <rect x="535.4" y="975.2" width="27.3" height="13.2" fill="#475569" fill-opacity="1.0" stroke="#0f172a" stroke-width="1.4"/>
-<rect x="362.4" y="274.9" width="239.7" height="183.3" fill="#f1f5f9" fill-opacity="1.0" stroke="#334155" stroke-width="2.2"/>
+<rect x="362.4" y="274.9" width="239.7" height="169.2" fill="#f1f5f9" fill-opacity="1.0" stroke="#334155" stroke-width="2.2"/>
 <rect x="368.1" y="280.5" width="16.9" height="16.9" fill="#ffffff" fill-opacity="1.0" stroke="#0f172a" stroke-width="2.0"/>
-<rect x="368.1" y="439.4" width="16.9" height="16.9" fill="#ffffff" fill-opacity="1.0" stroke="#0f172a" stroke-width="2.0"/>
-<circle cx="497.8" cy="367.0" r="70.5" fill="none" fill-opacity="1.0" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4"/>
-<rect x="380.3" y="303.1" width="52.6" height="92.1" fill="#ffffff" fill-opacity="1.0" stroke="#0284c7" stroke-width="1.4" rx="8"/>
-<text x="406.6" y="352.0" font-size="10" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 406.6 352.0)">Vogn</text>
-<text x="497.8" y="370.8" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">Ø 1,50 m</text>
-<text x="481.8" y="291.8" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">REN HOVEDPORTAL (KUN 1 DØR!)</text>
-<text x="481.8" y="444.1" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">(full kjeller under portal!)</text>
+<rect x="368.1" y="425.3" width="16.9" height="16.9" fill="#ffffff" fill-opacity="1.0" stroke="#0f172a" stroke-width="2.0"/>
+<circle cx="504.4" cy="359.5" r="70.5" fill="none" fill-opacity="1.0" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="380.3" y="303.1" width="50.8" height="90.2" fill="#ffffff" fill-opacity="1.0" stroke="#0284c7" stroke-width="1.4" rx="8"/>
+<text x="405.7" y="350.1" font-size="9.8" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 405.7 350.1)">Vogn</text>
+<text x="504.4" y="363.3" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">Ø 1,50 m</text>
+<text x="481.8" y="291.8" font-size="10.2" font-weight="800" fill="#0369a1" text-anchor="middle">REN HOVEDPORTAL (2,55 × 1,80 m)</text>
+<text x="481.8" y="432.8" font-size="9.2" font-weight="700" fill="#64748b" text-anchor="middle">(KUN 1,5-hoveddør! Full kjeller under)</text>
 <circle cx="596.5" cy="314.4" r="4.7" fill="#0284c7" fill-opacity="1.0" stroke="#ffffff" stroke-width="1.2"/>
 <text x="587.1" y="318.1" font-size="8.2" font-weight="800" fill="#0369a1" text-anchor="end">Utekran</text>
-<rect x="362.4" y="458.2" width="239.7" height="108.1" fill="#334155" fill-opacity="1.0" stroke="#0f172a" stroke-width="2.4"/>
-<rect x="379.4" y="475.1" width="205.9" height="91.2" fill="#ffedd5" fill-opacity="1.0" stroke="none" stroke-width="1.5"/>
-<rect x="432.0" y="564.4" width="112.8" height="23.5" fill="#ffedd5" fill-opacity="1.0" stroke="none" stroke-width="1.5"/>
-<line x1="432.0" y1="566.3" x2="432.0" y2="586.0" stroke="#0f172a" stroke-width="2.0"/>
-<line x1="544.8" y1="566.3" x2="544.8" y2="586.0" stroke="#0f172a" stroke-width="2.0"/>
-<rect x="463.0" y="455.4" width="90.2" height="22.6" fill="#ffffff" fill-opacity="1.0" stroke="none" stroke-width="1.5"/>
-<line x1="553.3" y1="466.7" x2="553.3" y2="376.4" stroke="#0f172a" stroke-width="2.6"/>
-<path d="M 553.3 376.4 A 90.2 90.2 0 0 0 463.0 466.7" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5,4"/>
-<rect x="425.4" y="458.2" width="37.6" height="16.9" fill="#e0f2fe" fill-opacity="1.0" stroke="#0284c7" stroke-width="1.6"/>
-<text x="481.8" y="523.1" font-size="11" font-weight="800" fill="#c2410c" text-anchor="middle">UTVIDET HOVEDSLUSE</text>
-<text x="481.8" y="538.1" font-size="10" font-weight="700" fill="#9a3412" text-anchor="middle">~4,8 m² (alltid ryddig!)</text>
+<rect x="362.4" y="444.1" width="239.7" height="122.2" fill="#334155" fill-opacity="1.0" stroke="#0f172a" stroke-width="2.4"/>
+<rect x="379.4" y="461.0" width="205.9" height="105.3" fill="#ffedd5" fill-opacity="1.0" stroke="none" stroke-width="1.5"/>
+<rect x="438.6" y="564.4" width="110.9" height="23.5" fill="#ffedd5" fill-opacity="1.0" stroke="none" stroke-width="1.5"/>
+<line x1="438.6" y1="566.3" x2="438.6" y2="586.0" stroke="#0f172a" stroke-width="2.0"/>
+<line x1="549.5" y1="566.3" x2="549.5" y2="586.0" stroke="#0f172a" stroke-width="2.0"/>
+<rect x="485.6" y="441.3" width="90.2" height="22.6" fill="#ffffff" fill-opacity="1.0" stroke="none" stroke-width="1.5"/>
+<line x1="575.8" y1="452.6" x2="575.8" y2="362.3" stroke="#0f172a" stroke-width="2.6"/>
+<path d="M 575.8 362.3 A 90.2 90.2 0 0 0 485.6 452.6" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5,4"/>
+<rect x="448.0" y="444.1" width="37.6" height="16.9" fill="#e0f2fe" fill-opacity="1.0" stroke="#0284c7" stroke-width="1.6"/>
+<rect x="381.2" y="462.9" width="54.5" height="101.5" fill="#ffffff" fill-opacity="1.0" stroke="#c2410c" stroke-width="1.8" rx="3"/>
+<line x1="435.8" y1="462.9" x2="435.8" y2="564.4" stroke="#c2410c" stroke-width="2.2"/>
+<text x="408.5" y="513.7" font-size="9.2" font-weight="900" fill="#9a3412" text-anchor="middle" transform="rotate(-90 408.5 513.7)">Gjesteskap</text>
+<text x="420.7" y="513.7" font-size="8.4" font-weight="700" fill="#c2410c" text-anchor="middle" transform="rotate(-90 420.7 513.7)">110×60 cm</text>
+<text x="513.8" y="508.0" font-size="10.8" font-weight="800" fill="#c2410c" text-anchor="middle">VINDFANG / SLUSE</text>
+<text x="513.8" y="523.1" font-size="9.5" font-weight="700" fill="#9a3412" text-anchor="middle">158 cm fri bredde!</text>
+<text x="513.8" y="536.2" font-size="9.2" font-weight="700" fill="#9a3412" text-anchor="middle">(~5,0 m² samlet)</text>
 <rect x="602.1" y="274.9" width="319.6" height="291.4" fill="#334155" fill-opacity="1.0" stroke="#0f172a" stroke-width="2.6"/>
 <rect x="619.1" y="291.8" width="285.8" height="88.4" fill="#e2e8f0" fill-opacity="1.0" stroke="none" stroke-width="1.5"/>
 <rect x="814.6" y="291.8" width="90.2" height="88.4" fill="#dbeafe" fill-opacity="1.0" stroke="none" stroke-width="1.5"/>
