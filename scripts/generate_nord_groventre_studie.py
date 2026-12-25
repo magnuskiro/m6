@@ -251,11 +251,11 @@ def build_plan_studie():
     text(803, -225, "(flatt!)", size=8.2, weight="700", fill="#0369a1")
 
     # FLAT EXTERIOR EAST ENTRY (Z=0,00 — ZERO outdoor steps, ZERO concrete pit, ZERO snowmelt needed!)
-    rect(866, -310, 125, 118, fill="#f0fdf4", stroke="#15803d", sw=2.0, dash="6,4")
-    text(930, -264, "FLATT BAKKENIVÅ", size=9.2, weight="900", fill="#15803d")
-    text(930, -249, "Z = 0,00 m (0 trinn!)", size=8.8, weight="800", fill="#047857")
-    text(930, -234, "Ingen grop / snøsmelt!", size=8.2, weight="700", fill="#0369a1")
-    text(930, -219, "(lite baldakintak over)", size=8.0, weight="600", fill="#475569")
+    rect(866, -310, 162, 118, fill="#f0fdf4", stroke="#15803d", sw=2.0, dash="6,4")
+    text(958, -264, "FLATT BAKKENIVÅ", size=8.8, weight="900", fill="#15803d")
+    text(958, -249, "Z = 0,00 m (0 trinn!)", size=8.4, weight="800", fill="#047857")
+    text(958, -234, "Ingen grop / snøsmelt!", size=7.8, weight="700", fill="#0369a1")
+    text(958, -219, "(30 cm takutstikk over)", size=7.6, weight="600", fill="#475569")
     # 100/210 combined biinngang door on east wall (Y=-295..-200, swings OUT north/east!)
     door_v(857, -204, 90, "right_up", wall_t=20)
 
@@ -263,8 +263,10 @@ def build_plan_studie():
     rect(524, -104, 22, 88, fill="#ffffff", stroke="none")
     line(535, -104, 535, -16, stroke="#059669", sw=3.5, dash="7,3")
     text(508, -60, "Skyvedør", size=9.5, weight="800", fill="#047857", rotate=-90)
-    # Windows (larger east window now possible!)
-    win_v(857, -110, -20, wall_t=18)
+    # Windows: Standard M6×14 (60×140 cm, lik Bad 2.etg øst!) på østvegg (Y=-128..-68 -> 68 cm klar av sør-knaggvegg!)
+    win_v(857, -128, -68, wall_t=18)
+    text(888, -101, "M6×14", size=8.4, weight="900", fill="#0369a1", anchor="start")
+    text(888, -89, "(60×140)", size=7.6, weight="700", fill="#475569", anchor="start")
     win_h(635, 745, -301, wall_t=18)
 
     # Furniture inside ~5,6 m2 Varm Barne-Groventre — BYTTET OM (60 cm vaskebenk nord + HEL 3,0 m knagg-/hyllevegg sør!)
@@ -329,7 +331,7 @@ def build_plan_studie():
     dim_h(271, 526, -345, "2,55 m Ren Portal", "#0369a1")
     dim_h(526, 866, -345, "3,40 m Groventré + Biinngang", "#047857")
     dim_v(242, -310, 0, "3,10 m (+1,00 m)", "#dc2626", offset_x=-14)
-    dim_v(888, -200, 0, "2,00 m", "#047857", offset_x=16)
+    dim_v(960, -200, 0, "2,00 m", "#047857", offset_x=16)
 
     # =========================================================================
     # PANEL 2: KJELLER NORD (U. ETG) — L-FORMET KJELLER + LÅSBAR AVSTENGING!
