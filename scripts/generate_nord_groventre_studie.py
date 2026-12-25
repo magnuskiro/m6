@@ -267,17 +267,24 @@ def build_plan_studie():
     win_v(857, -110, -20, wall_t=18)
     win_h(635, 745, -301, wall_t=18)
 
-    # Furniture inside ~5,6 m2 Varm Barne-Groventre
-    rect(550, -186, 190, 36, fill="#ffffff", stroke="#059669", sw=1.5, rx=3)
-    text(645, -164, "Knagger + Benk / Skotørker (1,9 m)", size=9.0, weight="800", fill="#047857")
-    rect(665, -56, 82, 52, fill="#bae6fd", stroke="#0284c7", sw=1.6, rx=3)
-    text(706, -27, "Vask/Spyl", size=9.2, weight="800", fill="#0369a1")
-    rect(598, -56, 62, 52, fill="#fde68a", stroke="#b45309", sw=1.6, rx=3)
-    text(629, -27, "Tørkeskap", size=8.8, weight="800", fill="#92400e")
-    circle(645, -104, 6.5, fill="#0284c7", stroke="#ffffff", sw=1.4)
-    text(645, -86, "Sluk", size=8.5, weight="800", fill="#0369a1")
-    text(645, -130, "VARM BARNE-GROVENTRÉ", size=11.5, weight="900", fill="#065f46")
-    text(645, -116, "~5,6 m² (kun 2 trinn opp!)", size=9.8, weight="800", fill="#047857")
+    # Furniture inside ~5,6 m2 Varm Barne-Groventre — BYTTET OM (60 cm vaskebenk nord + HEL 3,0 m knagg-/hyllevegg sør!)
+    # North wall (204 x 60 cm wet/laundry counter under 60 cm bench!):
+    rect(546, -190, 62, 58, fill="#fde68a", stroke="#b45309", sw=1.5, rx=2)
+    text(577, -158, "Vaskem.", size=8.4, weight="800", fill="#92400e")
+    rect(610, -190, 62, 58, fill="#fef3c7", stroke="#b45309", sw=1.5, rx=2)
+    text(641, -158, "Tørk/Skap", size=8.0, weight="800", fill="#92400e")
+    rect(674, -190, 72, 58, fill="#bae6fd", stroke="#0284c7", sw=1.6, rx=2)
+    text(710, -158, "Vask/Spyl", size=8.4, weight="800", fill="#0369a1")
+    text(646, -177, "60 cm benkeplate (2,04 m)", size=7.8, weight="800", fill="#78350f")
+
+    # South wall: HEL 3,00 m sammenhengende knagger, benk & hyller (38 cm dyp -> 24 cm klar av M9-dørblad & ~95 cm fri gulvpassasje!)
+    rect(548, -40, 296, 38, fill="#ffffff", stroke="#059669", sw=1.6, rx=3)
+    text(696, -18, "HEL 3,0 m: Knagger, benk, skotørk & hyller (38 cm)", size=8.2, weight="800", fill="#047857")
+
+    circle(660, -86, 6.5, fill="#0284c7", stroke="#ffffff", sw=1.4)
+    text(660, -68, "Sluk (~95 cm passasje)", size=8.2, weight="800", fill="#0369a1")
+    text(650, -112, "VARM BARNE-GROVENTRÉ", size=11.0, weight="900", fill="#065f46")
+    text(650, -99, "~5,6 m² (Vaskerom + Groventré!)", size=9.2, weight="800", fill="#047857")
 
     # Old 2,10 m reference line
     line(255, -210, 885, -210, stroke="#dc2626", sw=2.0, dash="8,5")
@@ -289,8 +296,9 @@ def build_plan_studie():
     win_v(855, 390, 470, wall_t=21)
     rect(774, 30, 68, 165, fill="#ffffff", stroke="#0284c7", sw=1.5, rx=8)
     text(808, 115, "Badekar", size=9.5, weight="700", fill="#0369a1", rotate=-90)
-    rect(698, 28, 60, 60, fill="#ffffff", stroke="#475569", sw=1.4)
-    text(728, 62, "V/T", size=10, weight="800", fill="#334155")
+    rect(698, 28, 60, 60, fill="#f0fdf4", stroke="#15803d", sw=1.3, dash="4,3")
+    text(728, 55, "Fri plass!", size=8.2, weight="800", fill="#15803d")
+    text(728, 68, "(V/T flyttet)", size=7.2, weight="700", fill="#047857")
     rect(632, 28, 42, 54, fill="#ffffff", stroke="#475569", sw=1.4, rx=6)
     text(653, 59, "WC", size=9.5, weight="800", fill="#334155")
     rect(616, 152, 92, 118, fill="#e0f2fe", stroke="#0284c7", sw=1.4, dash="4,3")
