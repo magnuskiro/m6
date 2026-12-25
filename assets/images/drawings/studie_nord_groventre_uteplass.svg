@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="2340" height="1460" fill="#f8fafc"/>
 <rect x="0" y="0" width="2340" height="92" fill="#0f172a"/>
 <text x="40" y="40" font-size="27" font-weight="800" fill="#ffffff">M6 — PRESIS 1:150 UTEPLASS-STUDIE: EKSAKTE AVSTANDER HUS ↔ BØK ↔ PIAZZA ↔ GARASJE</text>
-<text x="40" y="70" font-size="15.5" font-weight="500" fill="#94a3b8">100 % kalibrert på Vestfoldkart 1:500 (19/12-2026) &amp; KB Arkitekter A-001 • 3,10 m nord-tilbygg m/ portal på pilarer og kombinert øst-biinngang (-0,36 m)</text>
+<text x="40" y="70" font-size="15.5" font-weight="500" fill="#94a3b8">100 % kalibrert på Vestfoldkart 1:500 (19/12-2026) &amp; KB Arkitekter A-001 • Full 5,95 × 3,10 m kjeller m/ innv. BH1?-kum og kombinert øst-biinngang (-0,36 m)</text>
 <defs><clipPath id="mapClip"><rect x="36" y="114" width="1300" height="1300" rx="10"/></clipPath></defs>
 <rect x="36" y="114" width="1300" height="1300" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
 <g clip-path="url(#mapClip)">
@@ -70,7 +70,7 @@
 <circle cx="767.1" cy="1032.4" r="3.2" fill="#dc2626"/>
 <line x1="767.1" y1="1032.4" x2="825.9" y2="913.5" stroke="#dc2626" stroke-width="1.5"/>
 <rect x="743.9" y="896.5" width="164" height="20" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
-<text x="825.9" y="910.5" text-anchor="middle" font-size="10.8" font-weight="900" fill="#dc2626">BH1? (fri under portal!)</text>
+<text x="825.9" y="910.5" text-anchor="middle" font-size="10.8" font-weight="900" fill="#dc2626">BH1? (innv. kum i U.01!)</text>
 <circle cx="817.1" cy="661.6" r="7.5" fill="#fee2e2" stroke="#dc2626" stroke-width="2.0"/>
 <circle cx="817.1" cy="661.6" r="3" fill="#dc2626"/>
 <rect x="763.1" y="652.6" width="42" height="18" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1"/>
@@ -86,15 +86,15 @@
 <line x1="563.7" y1="836.5" x2="743.1" y2="1017.3" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="7,4"/>
 <circle cx="563.7" cy="836.5" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.3"/>
 <circle cx="743.1" cy="1017.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.3"/>
-<line x1="653.4" y1="926.9" x2="579.4" y2="1195.5" stroke="#dc2626" stroke-width="1.5" stroke-opacity="0.7"/>
-<rect x="415.4" y="1183.5" width="328.0" height="22" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#dc2626" stroke-width="1.4"/>
-<text x="579.4" y="1198.5" text-anchor="middle" font-size="12.5" font-weight="900" fill="#dc2626">7,96 m (Bøk → Portal • 1,96 m fra R=6 m)</text>
-<line x1="563.7" y1="836.5" x2="758.3" y2="1064.4" stroke="#15803d" stroke-width="2.6" stroke-dasharray="7,4"/>
-<circle cx="563.7" cy="836.5" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.3"/>
-<circle cx="758.3" cy="1064.4" r="4.5" fill="#15803d" stroke="#ffffff" stroke-width="1.3"/>
-<line x1="661.0" y1="950.5" x2="594.6" y2="1304.9" stroke="#15803d" stroke-width="1.5" stroke-opacity="0.7"/>
-<rect x="422.8" y="1292.9" width="343.6" height="22" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#15803d" stroke-width="1.4"/>
-<text x="594.6" y="1307.9" text-anchor="middle" font-size="12.5" font-weight="900" fill="#15803d">9,37 m (Bøk → Kjellergrøft • 3,37 m klar!)</text>
+<line x1="653.4" y1="926.9" x2="581.4" y2="1201.6" stroke="#dc2626" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="370.6" y="1189.6" width="421.6" height="22" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#dc2626" stroke-width="1.4"/>
+<text x="581.4" y="1204.6" text-anchor="middle" font-size="12.5" font-weight="900" fill="#dc2626">7,96 m (Bøk → 3,10 m Kjeller NV • 1,96 m klar R=6 m)</text>
+<line x1="563.7" y1="836.5" x2="752.9" y2="1047.7" stroke="#64748b" stroke-width="1.8" stroke-dasharray="7,4"/>
+<circle cx="563.7" cy="836.5" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="752.9" cy="1047.7" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="658.3" y1="942.1" x2="600.7" y2="1302.9" stroke="#64748b" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="475.7" y="1290.9" width="250.0" height="22" rx="5" fill="#ffffff" fill-opacity="0.96" stroke="#64748b" stroke-width="1.4"/>
+<text x="600.7" y="1305.9" text-anchor="middle" font-size="12.5" font-weight="900" fill="#64748b">8,86 m (Gl. 2,10 m tilbygg NV)</text>
 <line x1="563.7" y1="836.5" x2="854.4" y2="742.6" stroke="#b45309" stroke-width="2.6" stroke-dasharray="7,4"/>
 <circle cx="563.7" cy="836.5" r="4.5" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>
 <circle cx="854.4" cy="742.6" r="4.5" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>
@@ -143,57 +143,54 @@
 <text x="2059" y="277" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">8,86 m</text>
 <text x="2272" y="277" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">2,86 m klar av R=6 m</text>
 <rect x="1384" y="288" width="900" height="32" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="1396" y="309" font-size="12.2" font-weight="800" fill="#0f172a">Bøk stamme → NY 3,10 m Portal NV (pilar)</text>
+<text x="1396" y="309" font-size="12.2" font-weight="800" fill="#0f172a">Bøk stamme → FULL 3,10 m Kjeller NV</text>
 <text x="2059" y="309" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">7,96 m</text>
 <text x="2272" y="309" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">1,96 m klar av R=6 m!</text>
-<rect x="1384" y="320" width="900" height="32" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="1396" y="341" font-size="12.2" font-weight="800" fill="#0f172a">Bøk stamme → NY L-kjellergrøft NV</text>
-<text x="2059" y="341" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">9,37 m</text>
-<text x="2272" y="341" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">3,37 m klar av R=6 m!</text>
+<rect x="1384" y="320" width="900" height="32" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="1396" y="341" font-size="12.2" font-weight="600" fill="#0f172a">Bøk stamme → Ø-kjeller NV (+0,93,-8,93)</text>
+<text x="2059" y="341" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">9,39 m</text>
+<text x="2272" y="341" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">3,39 m klar av R=6 m!</text>
 <rect x="1384" y="352" width="900" height="32" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="1396" y="373" font-size="12.2" font-weight="600" fill="#0f172a">Bøk stamme → NY Ø-kjellergrøft NV</text>
-<text x="2059" y="373" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">9,39 m</text>
-<text x="2272" y="373" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">3,39 m klar av R=6 m!</text>
+<text x="1396" y="373" font-size="12.2" font-weight="600" fill="#0f172a">Bøk stamme → Fremt. garasjeport (vest)</text>
+<text x="2059" y="373" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">9,55 m</text>
+<text x="2272" y="373" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">5,55 m fra R=4 m krone</text>
 <rect x="1384" y="384" width="900" height="32" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="1396" y="405" font-size="12.2" font-weight="600" fill="#0f172a">Bøk stamme → Fremt. garasjeport (vest)</text>
-<text x="2059" y="405" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">9,55 m</text>
-<text x="2272" y="405" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">5,55 m fra R=4 m krone</text>
-<rect x="1384" y="416" width="900" height="32" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="1396" y="437" font-size="12.2" font-weight="600" fill="#0f172a">Bøk stamme → Fremt. garasje SV-hjørne</text>
-<text x="2059" y="437" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">10,02 m</text>
-<text x="2272" y="437" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">Romslig piazza-åpning</text>
-<rect x="1384" y="448" width="900" height="32" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="1396" y="469" font-size="12.2" font-weight="800" fill="#0f172a">3,10 m tilbygg → Fremt. garasje sørvegg</text>
-<text x="2059" y="469" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">4,07 m</text>
-<text x="2272" y="469" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">Full 5+5 m henger-lomme</text>
+<text x="1396" y="405" font-size="12.2" font-weight="600" fill="#0f172a">Bøk stamme → Fremt. garasje SV-hjørne</text>
+<text x="2059" y="405" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">10,02 m</text>
+<text x="2272" y="405" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">Romslig piazza-åpning</text>
+<rect x="1384" y="416" width="900" height="32" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="1396" y="437" font-size="12.2" font-weight="800" fill="#0f172a">3,10 m tilbygg → Fremt. garasje sørvegg</text>
+<text x="2059" y="437" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">4,07 m</text>
+<text x="2272" y="437" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">Full 5+5 m henger-lomme</text>
+<rect x="1384" y="448" width="900" height="32" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="1396" y="469" font-size="12.2" font-weight="600" fill="#0f172a">3,10 m tilbygg NØ → Stort tre øst</text>
+<text x="2059" y="469" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">9,69 m</text>
+<text x="2272" y="469" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">Rikelig arbeidsrom øst</text>
 <rect x="1384" y="480" width="900" height="32" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="1396" y="501" font-size="12.2" font-weight="600" fill="#0f172a">3,10 m tilbygg NØ → Stort tre øst</text>
-<text x="2059" y="501" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">9,69 m</text>
-<text x="2272" y="501" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">Rikelig arbeidsrom øst</text>
-<rect x="1384" y="512" width="900" height="32" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="1396" y="533" font-size="12.2" font-weight="600" fill="#0f172a">Fremt. garasje nord → Myrteveien asfalt</text>
-<text x="2059" y="533" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">10,50 m</text>
-<text x="2272" y="533" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">&gt;2× minstekravet (5 m)</text>
-<rect x="1384" y="566" width="900" height="144" rx="9" fill="#f8fafc" stroke="#15803d" stroke-width="1.8"/>
-<rect x="1384" y="566" width="8" height="144" rx="4" fill="#15803d"/>
-<text x="1404" y="592" font-size="14.5" font-weight="800" fill="#15803d">1. Hvorfor kjelleren faktisk kommer LENGRE UNNA bøketreet!</text>
-<text x="1404" y="616" font-size="12.6" font-weight="600" fill="#1e293b">• På gammel 2,10 m-plan gikk dyp kjeller helt ut til NV-hjørnet (8,86 m fra bøk).</text>
-<text x="1404" y="639" font-size="12.6" font-weight="600" fill="#1e293b">• Med L-formet kjeller + åpen NV-portal på PILARER ligger nærmeste dype</text>
-<text x="1404" y="662" font-size="12.6" font-weight="600" fill="#1e293b">  kjellergrøft hele 9,37 m fra bøke-stammen (3,37 m klar av R=6,0 m rotsonen!).</text>
-<text x="1404" y="685" font-size="12.6" font-weight="600" fill="#1e293b">• Samtidig beskyttes BH1? (2018-borehull) under portalen med inspeksjonsluke!</text>
-<rect x="1384" y="726" width="900" height="167" rx="9" fill="#f8fafc" stroke="#0369a1" stroke-width="1.8"/>
-<rect x="1384" y="726" width="8" height="167" rx="4" fill="#0369a1"/>
-<text x="1404" y="752" font-size="14.5" font-weight="800" fill="#0369a1">2. Ren herskapelig hovedinngang + diskret kombinert biinngang øst</text>
-<text x="1404" y="776" font-size="12.6" font-weight="600" fill="#1e293b">• Hovedportalen vest (mot piazzaen) har KUN den pene 1,5-hoveddøren — ingen</text>
-<text x="1404" y="799" font-size="12.6" font-weight="600" fill="#1e293b">  rar ekstra dør på samme platting!</text>
-<text x="1404" y="822" font-size="12.6" font-weight="600" fill="#1e293b">• Biinngangen øst (110/210-dør på -0,36 m, kun 2 trinn ned fra øst, 0 cm ut</text>
-<text x="1404" y="845" font-size="12.6" font-weight="600" fill="#1e293b">  i nord!) fungerer for BÅDE ungenes 1F Barne-Groventré (+4 trinn opp bak</text>
-<text x="1404" y="868" font-size="12.6" font-weight="600" fill="#1e293b">  låsbar M9-dør) OG Magnus' kjeller-groventré/verksted (-9 trinn ned)!</text>
-<rect x="1384" y="909" width="900" height="144" rx="9" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.8"/>
-<rect x="1384" y="909" width="8" height="144" rx="4" fill="#7c3aed"/>
-<text x="1404" y="935" font-size="14.5" font-weight="800" fill="#7c3aed">3. Piazza, garasje &amp; bil/henger-flyt er 100 % intakt</text>
-<text x="1404" y="959" font-size="12.6" font-weight="600" fill="#1e293b">• Mellom bøketreets stamme og fremtidig garasjeport er det hele 9,55 m</text>
-<text x="1404" y="982" font-size="12.6" font-weight="600" fill="#1e293b">  (5,55 m åpent selv utenfor 8 m krone!), og piazzaen er ~6,6 × 11,7 m.</text>
-<text x="1404" y="1005" font-size="12.6" font-weight="600" fill="#1e293b">• Fremtidig 7×10 garasje skyves +1,0 m nord (10,5 m til Myrteveien) →</text>
-<text x="1404" y="1028" font-size="12.6" font-weight="600" fill="#1e293b">  full 4,07 m henger-lomme bevares rett foran øst-biinngangen!</text>
+<text x="1396" y="501" font-size="12.2" font-weight="600" fill="#0f172a">Fremt. garasje nord → Myrteveien asfalt</text>
+<text x="2059" y="501" font-size="12.8" font-weight="900" fill="#0369a1" text-anchor="end">10,50 m</text>
+<text x="2272" y="501" font-size="11.8" font-weight="700" fill="#15803d" text-anchor="end">&gt;2× minstekravet (5 m)</text>
+<rect x="1384" y="534" width="900" height="167" rx="9" fill="#f8fafc" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="1384" y="534" width="8" height="167" rx="4" fill="#dc2626"/>
+<text x="1404" y="560" font-size="14.5" font-weight="800" fill="#dc2626">1. Full 5,95 × 3,10 m kjeller + innvendig brønnkum (BH1?)</text>
+<text x="1404" y="584" font-size="12.6" font-weight="600" fill="#1e293b">• Full rektangulær kjeller gir enklere støp og hele ~13 m² flatt kjellerareal!</text>
+<text x="1404" y="607" font-size="12.6" font-weight="600" fill="#1e293b">• NV-grøften (7,96 m fra bøk) er fortsatt 1,96 m klar av hele R=6,0 m rotsonen.</text>
+<text x="1404" y="630" font-size="12.6" font-weight="600" fill="#1e293b">• KRITISK FOR BH1?: Avklar med brønnborer i DP00 (kapping av stålfôringsrør +</text>
+<text x="1404" y="653" font-size="12.6" font-weight="600" fill="#1e293b">  vanntett Ø700 kum med heltrukket radonsperre, gasstett pakningslokk i gulv</text>
+<text x="1404" y="676" font-size="12.6" font-weight="600" fill="#1e293b">  og stenge-/luftenippler frostfritt inne i U.01!).</text>
+<rect x="1384" y="717" width="900" height="167" rx="9" fill="#f8fafc" stroke="#0369a1" stroke-width="1.8"/>
+<rect x="1384" y="717" width="8" height="167" rx="4" fill="#0369a1"/>
+<text x="1404" y="743" font-size="14.5" font-weight="800" fill="#0369a1">2. Ren herskapelig hovedinngang + diskret kombinert biinngang øst</text>
+<text x="1404" y="767" font-size="12.6" font-weight="600" fill="#1e293b">• Hovedportalen vest (mot piazzaen) har KUN den pene 1,5-hoveddøren — ingen</text>
+<text x="1404" y="790" font-size="12.6" font-weight="600" fill="#1e293b">  rar ekstra dør på samme platting!</text>
+<text x="1404" y="813" font-size="12.6" font-weight="600" fill="#1e293b">• Biinngangen øst (110/210-dør på -0,36 m, kun 2 trinn ned fra øst, 0 cm ut</text>
+<text x="1404" y="836" font-size="12.6" font-weight="600" fill="#1e293b">  i nord!) fungerer for BÅDE ungenes 1F Barne-Groventré (+4 trinn opp bak</text>
+<text x="1404" y="859" font-size="12.6" font-weight="600" fill="#1e293b">  låsbar M9-dør) OG Magnus' kjeller-groventré/verksted (-9 trinn ned)!</text>
+<rect x="1384" y="900" width="900" height="144" rx="9" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="1384" y="900" width="8" height="144" rx="4" fill="#7c3aed"/>
+<text x="1404" y="926" font-size="14.5" font-weight="800" fill="#7c3aed">3. Piazza, garasje &amp; bil/henger-flyt er 100 % intakt</text>
+<text x="1404" y="950" font-size="12.6" font-weight="600" fill="#1e293b">• Mellom bøketreets stamme og fremtidig garasjeport er det hele 9,55 m</text>
+<text x="1404" y="973" font-size="12.6" font-weight="600" fill="#1e293b">  (5,55 m åpent selv utenfor 8 m krone!), og piazzaen er ~6,6 × 11,7 m.</text>
+<text x="1404" y="996" font-size="12.6" font-weight="600" fill="#1e293b">• Fremtidig 7×10 garasje skyves +1,0 m nord (10,5 m til Myrteveien) →</text>
+<text x="1404" y="1019" font-size="12.6" font-weight="600" fill="#1e293b">  full 4,07 m henger-lomme bevares rett foran øst-biinngangen!</text>
 </svg>

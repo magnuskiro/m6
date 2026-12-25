@@ -52,12 +52,12 @@ def build_plan_studie():
     )
     els.append(
         '<text x="42" y="74" font-size="15.5" font-weight="500" fill="#94a3b8">'
-        '5,95 × 3,10 m nord-tilbygg • Hovedportal vest har KUN 1,5-hoveddør • Én kombinert biinngang øst (-0,36 m) med låsbar avstenging mellom 1. etg groventré og kjeller!</text>'
+        '5,95 × 3,10 m nord-tilbygg • Ren hovedportal vest • Kombinert biinngang øst (-0,36 m, låsbar 1F/kjeller) • Full kjeller m/ radon- &amp; gasstett innvendig brønnkum for BH1?!</text>'
     )
 
     panels = [
         ("1. ETASJE NORD — Ren Hovedportal + Kombinert Biinngang Øst → Varm Barne-Groventré (~5,1 m²)", 36, 120, 1146, 1130),
-        ("KJELLER NORD (U. ETG) — L-formet kjeller: U.01 Arbeidsklær + Sykkelbod + BH1? fri under portal", 1218, 120, 1146, 1130),
+        ("KJELLER NORD (U. ETG) — Full 5,95 × 3,10 m kjeller: U.01 (~7,5 m²) m/ innv. BH1?-kum + Sykkelbod (~5,5 m²)", 1218, 120, 1146, 1130),
     ]
     for title, x, y, w, h in panels:
         els.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>')
@@ -186,7 +186,7 @@ def build_plan_studie():
     text(318, -228, "Vogn", size=10, weight="800", fill="#0369a1", rotate=-90)
     text(415, -208, "Ø 1,50 m", size=11, weight="800", fill="#0284c7")
     text(398, -292, "REN HOVEDPORTAL (KUN 1 DØR!)", size=10.5, weight="800", fill="#0369a1")
-    text(398, -130, "(på pilarer over BH1?)", size=9.5, weight="700", fill="#64748b")
+    text(398, -130, "(full kjeller under portal!)", size=9.5, weight="700", fill="#64748b")
     # Utekran på ren, hel østvegg i portalen
     circle(520, -268, 5, fill="#0284c7", stroke="#ffffff", sw=1.2)
     text(510, -264, "Utekran", size=8.2, weight="800", fill="#0369a1", anchor="end")
@@ -342,26 +342,23 @@ def build_plan_studie():
     rect(47, 420, 396, 13, fill="#475569", stroke="#0f172a", sw=1.2)
     rect(47, 433, 372, 47, fill="#e0f2fe", opacity=0.72)
 
-    # Open pillar portal footprint protecting BH1? & beech root zone!
-    rect(271, -310, 255, 155, fill="#f1f5f9", stroke="#64748b", sw=1.8, dash="7,4")
-    rect(277, -304, 18, 18, fill="#ffffff", stroke="#0f172a", sw=2.0)
-    circle(335, -252, 20, fill="#fee2e2", stroke="#dc2626", sw=2.2, dash="5,3")
-    circle(335, -252, 6, fill="#dc2626", stroke="#ffffff", sw=1.5)
-    text(398, -288, "ÅPEN PORTAL PÅ PILARER", size=10.5, weight="800", fill="#475569")
-    text(422, -250, "BH1? (2018)", size=10.5, weight="900", fill="#dc2626")
-    text(398, -190, "Inspeksjonsluke i dekke", size=9.5, weight="700", fill="#991b1b")
-    text(398, -173, "3,37 m klar av R=6 m bøk!", size=9.5, weight="700", fill="#047857")
+    # FULL RECTANGULAR 5,95 x 3,10 m BASEMENT (30 cm insulated walls!) — clean formwork, max space, indoor BH1? well pit!
+    rect(271, -310, 595, 318, fill="#475569", stroke="#0f172a", sw=2.6)
+    rect(301, -280, 535, 288, fill="#ecfdf5", stroke="#334155", sw=1.5)
 
-    # L-shaped 30 cm insulated basement shell
-    pts_l = [p(271, -155), p(526, -155), p(526, -310), p(866, -310), p(866, 8), p(271, 8)]
-    els.append(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in pts_l)}" fill="#475569" stroke="#0f172a" stroke-width="2.6"/>')
-    pts_in = [p(301, -125), p(556, -125), p(556, -280), p(836, -280), p(836, 8), p(301, 8)]
-    els.append(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in pts_in)}" fill="#ecfdf5" stroke="#334155" stroke-width="1.5"/>')
-
-    rect(556, -280, 280, 82, fill="#e2e8f0", opacity=0.90)
-    rect(556, -198, 280, 206, fill="#fefce8", opacity=0.90)
-    rect(301, -125, 255, 133, fill="#d1fae5", opacity=0.85)
+    # Zone fills inside full 5,95 x 3,10 m basement (~13,0 m2 flat floor + stair!)
+    rect(556, -280, 280, 82, fill="#e2e8f0", opacity=0.90)   # Stair well north
+    rect(556, -198, 280, 206, fill="#fefce8", opacity=0.90)  # Sykkel- & Sportsbod (~5,5 m2)
+    rect(301, -280, 255, 288, fill="#d1fae5", opacity=0.82)  # U.01 Arbeidsklær-Groventré + Brønnkum (~7,5 m2!)
     line(556, -198, 836, -198, stroke="#475569", sw=2.0)
+
+    # Indoor watertight & radon-tight BH1? well pit (Ø 700 mm) flush in basement floor!
+    circle(355, -238, 34, fill="#fee2e2", stroke="#dc2626", sw=2.4)
+    circle(355, -238, 22, fill="#ffffff", stroke="#dc2626", sw=1.6, dash="5,3")
+    circle(355, -238, 7, fill="#dc2626", stroke="#ffffff", sw=1.5)
+    text(398, -255, "INNV. BRØNNKUM BH1?", size=9.8, weight="900", fill="#dc2626", anchor="start")
+    text(398, -240, "Ø700 tett + radonsperre", size=9.0, weight="800", fill="#991b1b", anchor="start")
+    text(398, -225, "Gasstett lokk i gulvnivå!", size=8.8, weight="700", fill="#991b1b", anchor="start")
 
     # 9 steps down (Ø->V) along north wall
     for i in range(10):
@@ -372,7 +369,7 @@ def build_plan_studie():
     els.append(f'<polygon points="{p_tip2[0]:.1f},{p_tip2[1]:.1f} {p_tip2[0]+10:.1f},{p_tip2[1]-5:.1f} {p_tip2[0]+10:.1f},{p_tip2[1]+5:.1f}" fill="#0f172a"/>')
     text(660, -252, "9 trinn NED (Z=-2,00 m)", size=9.8, weight="800", fill="#1e293b")
 
-    # Lockable cellar door at foot of stairs (Y=-198, X=560..640) -> isolates cellar completely!
+    # Lockable cellar door at foot of stairs (Y=-198, X=560..640)
     rect(556, -200, 88, 6, fill="#ecfdf5", stroke="none")
     door_h(562, -198, 80, "down_right", wall_t=10)
     text(672, -172, "Låsbar kjellerdør (valgfritt)", size=8.5, weight="800", fill="#dc2626")
@@ -387,10 +384,12 @@ def build_plan_studie():
     text(712, -92, "~5,5 m² (under barne-groventré)", size=10, weight="700", fill="#a16207")
     text(712, -74, "Sykler, ski, dekk, arbeidsbenk", size=9.5, weight="600", fill="#713f12")
 
-    rect(310, -118, 175, 38, fill="#ffffff", stroke="#059669", sw=1.4, rx=3)
-    text(397, -95, "Arbeidsklær / Støvler", size=9.5, weight="800", fill="#047857")
-    text(428, -42, "U.01 GROVENTRÉ", size=12, weight="900", fill="#065f46")
-    text(428, -25, "~4,2 m² (arbeidsklær)", size=10, weight="800", fill="#047857")
+    # Workwear wardrobe along west wall (X=306..352, Y=-160..-10) -> plenty of space in 7,5 m2 U.01!
+    rect(306, -155, 52, 145, fill="#ffffff", stroke="#059669", sw=1.5, rx=3)
+    text(332, -82, "Arbeidsklær / Støvler", size=9.2, weight="800", fill="#047857", rotate=-90)
+    text(452, -135, "U.01 GROVENTRÉ", size=12.5, weight="900", fill="#065f46")
+    text(452, -118, "~7,5 m² (arbeidsklær + kum)", size=9.8, weight="800", fill="#047857")
+    text(452, -45, "Frostsikkert & romslig!", size=9.5, weight="700", fill="#059669")
 
     door_h(330, 27, 90, "down_right", wall_t=42)
     text(375, 134, "M10 dør → U.02 Gang", size=10.5, weight="800", fill="#047857")
@@ -418,9 +417,9 @@ def build_plan_studie():
     line(255, -210, 885, -210, stroke="#dc2626", sw=2.0, dash="8,5")
     text(192, -206, "Gl. 2,10 m →", size=10, weight="800", fill="#dc2626", anchor="end")
 
-    dim_h(271, 526, -345, "2,55 m (NV på pilarer)", "#64748b")
-    dim_h(526, 866, -345, "3,40 m full kjeller", "#047857")
-    dim_v(242, -155, 8, "1,63 m kjeller", "#047857", offset_x=-14)
+    dim_h(271, 526, -345, "2,55 m full kjeller (U.01 + kum)", "#047857")
+    dim_h(526, 866, -345, "3,40 m full kjeller (trapp + bod)", "#047857")
+    dim_v(242, -310, 8, "3,18 m full kjeller", "#047857", offset_x=-14)
     dim_v(888, -310, 8, "3,18 m", "#dc2626", offset_x=16)
 
     # Bottom summary cards
@@ -428,8 +427,8 @@ def build_plan_studie():
     cards = [
         ("1. REN HOVEDPORTAL VEST", "KUN 1,5-hoveddøren på hovedplattingen (ingen ekstra dør!)", "Utvidet ~4,8 m² lys hovedsluse + 14,6 m siktlinje → Sør!", "#38bdf8", 56),
         ("2. KOMBINERT BIINNGANG ØST", "Én 110/210-dør (-0,36 m, kun 2 trinn ned) → felles bi-repos", "Velg: 4 trinn OPP til 1F Barne-Groventré eller 9 trinn NED til U.01!", "#10b981", 636),
-        ("3. 100 % FLEKSIBEL AVSTENGING", "Låsbar M9 øverst i 4-trinnstrappen stenger 1F helt av!", "Låsbar kjellerdør nederst stenger kjeller av ved behov!", "#f59e0b", 1216),
-        ("4. BØK, BH1?, TAK & PRIS", "Kjellergrøft 3,37 m klar av R=6 m bøk! Portal beskytter BH1?", "Uendret 5,11 m møne • +5,95 m² BYA (5,7 %) • ca. +110–150 k", "#c084fc", 1796),
+        ("3. FULL KJELLER + INNV. BH1?-KUM", "~7,5 m² U.01 + ~5,5 m² sykkelbod (13 m² flatt!) • ren forskaling", "Ø700 vanntett & radontett kum m/ gasstett lokk + brønnborer-sjekk!", "#f59e0b", 1216),
+        ("4. BØK, TAK, %BYA & PRIS", "Full 3,10 m kjeller NV er fortsatt 7,96 m fra bøk (1,96 m klar R=6 m!)", "Uendret 5,11 m møne • +5,95 m² BYA (5,7 %) • ca. +140–180 k", "#c084fc", 1796),
     ]
     for head, sub1, sub2, col, cx in cards:
         els.append(f'<rect x="{cx}" y="1278" width="550" height="86" rx="8" fill="#1e293b" stroke="{col}" stroke-width="1.6"/>')
@@ -535,7 +534,7 @@ def build_uteplass_studie():
     )
     els.append(
         '<text x="40" y="70" font-size="15.5" font-weight="500" fill="#94a3b8">'
-        '100 % kalibrert på Vestfoldkart 1:500 (19/12-2026) &amp; KB Arkitekter A-001 • 3,10 m nord-tilbygg m/ portal på pilarer og kombinert øst-biinngang (-0,36 m)</text>'
+        '100 % kalibrert på Vestfoldkart 1:500 (19/12-2026) &amp; KB Arkitekter A-001 • Full 5,95 × 3,10 m kjeller m/ innv. BH1?-kum og kombinert øst-biinngang (-0,36 m)</text>'
     )
 
     els.append(f'<defs><clipPath id="mapClip"><rect x="{MAP_OX}" y="{MAP_OY}" width="{MAP_W}" height="{MAP_H}" rx="10"/></clipPath></defs>')
@@ -642,7 +641,7 @@ def build_uteplass_studie():
     pbh1_l = hpt(1.9, -11.4)
     els.append(f'<line x1="{pbh1[0]:.1f}" y1="{pbh1[1]:.1f}" x2="{pbh1_l[0]:.1f}" y2="{pbh1_l[1]+6:.1f}" stroke="#dc2626" stroke-width="1.5"/>')
     els.append(f'<rect x="{pbh1_l[0]-82:.1f}" y="{pbh1_l[1]-11:.1f}" width="164" height="20" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>')
-    els.append(f'<text x="{pbh1_l[0]:.1f}" y="{pbh1_l[1]+3:.1f}" text-anchor="middle" font-size="10.8" font-weight="900" fill="#dc2626">BH1? (fri under portal!)</text>')
+    els.append(f'<text x="{pbh1_l[0]:.1f}" y="{pbh1_l[1]+3:.1f}" text-anchor="middle" font-size="10.8" font-weight="900" fill="#dc2626">BH1? (innv. kum i U.01!)</text>')
 
     pbh2 = hpt(4.0, -18.8)
     els.append(f'<circle cx="{pbh2[0]:.1f}" cy="{pbh2[1]:.1f}" r="7.5" fill="#fee2e2" stroke="#dc2626" stroke-width="2.0"/>')
@@ -660,10 +659,10 @@ def build_uteplass_studie():
     # =========================================================================
     # 1) Bøk stamme (-5.22,-16.03) -> Hus NV-hjørne (-4.33,-5.83) = 10,24 m
     draw_dim_exact(els, (-5.22, -16.03), (-4.33, -5.83), "10,24 m (Bøk → Hus NV)", "#0f172a", pill_xy_m=(-9.2, -9.2))
-    # 2) Bøk stamme (-5.22,-16.03) -> Ny 3,10 m portal NV (-1.62,-8.93) = 7,96 m (1,96 m klar av R=6 m!)
-    draw_dim_exact(els, (-5.22, -16.03), (-1.62, -8.93), "7,96 m (Bøk → Portal • 1,96 m fra R=6 m)", "#dc2626", pill_xy_m=(-8.2, -5.2))
-    # 3) Bøk stamme (-5.22,-16.03) -> Ny L-kjellergrøft NV (-1.62,-7.38) = 9,37 m (3,37 m klar av R=6 m!)
-    draw_dim_exact(els, (-5.22, -16.03), (-1.62, -7.38), "9,37 m (Bøk → Kjellergrøft • 3,37 m klar!)", "#15803d", pill_xy_m=(-8.8, -1.8))
+    # 2) Bøk stamme (-5.22,-16.03) -> Ny full 3,10 m kjeller/portal NV (-1.62,-8.93) = 7,96 m (1,96 m klar av R=6 m!)
+    draw_dim_exact(els, (-5.22, -16.03), (-1.62, -8.93), "7,96 m (Bøk → 3,10 m Kjeller NV • 1,96 m klar R=6 m)", "#dc2626", pill_xy_m=(-8.2, -5.0))
+    # 3) Bøk stamme (-5.22,-16.03) -> Gl. 2,10 m tilbygg NV (-1.62,-7.93) = 8,86 m
+    draw_dim_exact(els, (-5.22, -16.03), (-1.62, -7.93), "8,86 m (Gl. 2,10 m tilbygg NV)", "#64748b", pill_xy_m=(-8.6, -1.8), sw=1.8)
     # 4) Bøk stamme (-5.22,-16.03) -> Fremt. garasje vestvegg (4.33,-16.03) = 9,55 m
     draw_dim_exact(els, (-5.22, -16.03), (4.33, -16.03), "9,55 m (Bøk → Garasjeport)", "#b45309", pill_xy_m=(0.0, -21.2))
     # 5) 4,07 m gap mellom ny garasje (-13.0) og 3,10 m tilbygg (-8.93)
@@ -704,9 +703,8 @@ def build_uteplass_studie():
     rows = [
         ("Bøk stamme → Eksist. hus NV-hjørne", "10,24 m", "4,24 m klar av R=6 m"),
         ("Bøk stamme → Gl. 2,10 m tilbygg NV", "8,86 m", "2,86 m klar av R=6 m"),
-        ("Bøk stamme → NY 3,10 m Portal NV (pilar)", "7,96 m", "1,96 m klar av R=6 m!"),
-        ("Bøk stamme → NY L-kjellergrøft NV", "9,37 m", "3,37 m klar av R=6 m!"),
-        ("Bøk stamme → NY Ø-kjellergrøft NV", "9,39 m", "3,39 m klar av R=6 m!"),
+        ("Bøk stamme → FULL 3,10 m Kjeller NV", "7,96 m", "1,96 m klar av R=6 m!"),
+        ("Bøk stamme → Ø-kjeller NV (+0,93,-8,93)", "9,39 m", "3,39 m klar av R=6 m!"),
         ("Bøk stamme → Fremt. garasjeport (vest)", "9,55 m", "5,55 m fra R=4 m krone"),
         ("Bøk stamme → Fremt. garasje SV-hjørne", "10,02 m", "Romslig piazza-åpning"),
         ("3,10 m tilbygg → Fremt. garasje sørvegg", "4,07 m", "Full 5+5 m henger-lomme"),
@@ -716,7 +714,7 @@ def build_uteplass_studie():
     ry = ty0 + 40
     for idx, (lbl, mval, status) in enumerate(rows):
         bg = "#f8fafc" if idx % 2 == 0 else "#ffffff"
-        hi = idx in (2, 3, 7)
+        hi = idx in (2, 6)
         if hi:
             bg = "#f0fdf4"
         els.append(f'<rect x="{RX+20}" y="{ry}" width="{RW-40}" height="32" fill="{bg}" stroke="#e2e8f0" stroke-width="0.9"/>')
@@ -728,13 +726,14 @@ def build_uteplass_studie():
     # Key takeaways below table
     blocks = [
         (
-            "1. Hvorfor kjelleren faktisk kommer LENGRE UNNA bøketreet!",
-            "#15803d",
+            "1. Full 5,95 × 3,10 m kjeller + innvendig brønnkum (BH1?)",
+            "#dc2626",
             [
-                "• På gammel 2,10 m-plan gikk dyp kjeller helt ut til NV-hjørnet (8,86 m fra bøk).",
-                "• Med L-formet kjeller + åpen NV-portal på PILARER ligger nærmeste dype",
-                "  kjellergrøft hele 9,37 m fra bøke-stammen (3,37 m klar av R=6,0 m rotsonen!).",
-                "• Samtidig beskyttes BH1? (2018-borehull) under portalen med inspeksjonsluke!",
+                "• Full rektangulær kjeller gir enklere støp og hele ~13 m² flatt kjellerareal!",
+                "• NV-grøften (7,96 m fra bøk) er fortsatt 1,96 m klar av hele R=6,0 m rotsonen.",
+                "• KRITISK FOR BH1?: Avklar med brønnborer i DP00 (kapping av stålfôringsrør +",
+                "  vanntett Ø700 kum med heltrukket radonsperre, gasstett pakningslokk i gulv",
+                "  og stenge-/luftenippler frostfritt inne i U.01!).",
             ],
         ),
         (
