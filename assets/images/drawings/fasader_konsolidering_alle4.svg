@@ -10,9 +10,23 @@
 <rect x="92.8" y="945.0" width="1195.2" height="33.1" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
 <line x1="92.8" y1="947.9" x2="1288.0" y2="947.9" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>
 <line x1="92.8" y1="945.0" x2="1288.0" y2="945.0" stroke="#15803d" stroke-width="2.8"/>
-<rect x="128.8" y="714.6" width="11.5" height="214.6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="128.8" y="714.6" width="151.2" height="214.6" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<line x1="128.8" y1="731.9" x2="280.0" y2="731.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="749.2" x2="280.0" y2="749.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="766.4" x2="280.0" y2="766.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="783.7" x2="280.0" y2="783.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="801.0" x2="280.0" y2="801.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="818.3" x2="280.0" y2="818.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="835.6" x2="280.0" y2="835.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="852.8" x2="280.0" y2="852.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="870.1" x2="280.0" y2="870.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="887.4" x2="280.0" y2="887.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="128.8" y1="904.7" x2="280.0" y2="904.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<rect x="128.8" y="916.2" width="151.2" height="13.0" fill="#64748b" stroke="#334155" stroke-width="1.2"/>
+<rect x="128.8" y="714.6" width="151.2" height="10.1" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="128.8" y="714.6" width="11.5" height="214.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
 <rect x="128.8" y="929.2" width="151.2" height="15.8" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
-<polygon points="107.2,714.6 280.0,714.6 280.0,577.1 107.2,577.1" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
+<polygon points="107.2,728.5 280.0,728.5 280.0,577.1 107.2,577.1" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="miter"/>
 <line x1="110.1" y1="593.6" x2="278.6" y2="593.6" stroke="#334155" stroke-width="0.9"/>
 <line x1="110.1" y1="612.4" x2="278.6" y2="612.4" stroke="#334155" stroke-width="0.9"/>
 <line x1="110.1" y1="631.1" x2="278.6" y2="631.1" stroke="#334155" stroke-width="0.9"/>
@@ -20,6 +34,7 @@
 <line x1="110.1" y1="668.5" x2="278.6" y2="668.5" stroke="#334155" stroke-width="0.9"/>
 <line x1="110.1" y1="687.2" x2="278.6" y2="687.2" stroke="#334155" stroke-width="0.9"/>
 <line x1="110.1" y1="706.0" x2="278.6" y2="706.0" stroke="#334155" stroke-width="0.9"/>
+<line x1="110.1" y1="724.7" x2="278.6" y2="724.7" stroke="#334155" stroke-width="0.9"/>
 <text x="193.6" y="564.1" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Nord-overbygg (32,7°)</text>
 <rect x="280.0" y="505.8" width="839.5" height="439.2" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
 <line x1="280.0" y1="523.1" x2="1119.5" y2="523.1" stroke="#e2e8f0" stroke-width="0.9"/>

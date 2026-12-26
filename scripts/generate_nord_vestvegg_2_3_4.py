@@ -67,6 +67,10 @@ def draw_west_alt(d, alt):
 
     elif alt == 3:
         # ALT 3: HEL-ÅPEN 3,10 m VERANDA-PORTAL (0 blindvegg, 2 hvite stolper + spilerekkverk i bakre felt!)
+        # Skyggelagt hel bakvegg (PX2 Groventré, 2,55 m bak stolpene!)
+        d.rect(-NEW_D, -fk.Z_NORTH_EAVES, NEW_D, fk.Z_NORTH_EAVES - 22, fill="#f1f5f9", stroke="#475569", sw=1.4)
+        d.siding(-NEW_D, -fk.Z_NORTH_EAVES, NEW_D, fk.Z_NORTH_EAVES - 40)
+        d.rect(-NEW_D, -40, NEW_D, 18, fill="#64748b", stroke="#334155", sw=1.2)
         # Gulvplate 0..22 i hele 3,10 m
         d.rect(-NEW_D, -22, NEW_D, 22, fill="#94a3b8", stroke="#334155", sw=1.4)
         # Takbjelke/drager langs hele 3,10 m
@@ -92,9 +96,12 @@ def draw_west_alt(d, alt):
         fk.draw_kors_win_12(d, -95, -270, 60, 140, single=True)
         d.text(-65, -96, "M6×14", size=8.0, weight="800", fill="#d97706")
         d.text(-65, -83, "(benk under)", size=7.4, weight="700", fill="#92400e")
-        # Åpen 1,80 m portal foran
-        d.rect(-NEW_D, -fk.Z_NORTH_EAVES, 16, fk.Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.7)
+        # Åpen 1,80 m portal foran — med HEL, skyggelagt hvit bakvegg (PX2 Groventré, 2,55 m bak stolpen!)
+        d.rect(-NEW_D, -fk.Z_NORTH_EAVES, NEW_D - VIND_D, fk.Z_NORTH_EAVES - 22, fill="#f1f5f9", stroke="#475569", sw=1.4)
+        d.siding(-NEW_D, -fk.Z_NORTH_EAVES, NEW_D - VIND_D, fk.Z_NORTH_EAVES - 40)
+        d.rect(-NEW_D, -40, NEW_D - VIND_D, 18, fill="#64748b", stroke="#334155", sw=1.2)
         d.rect(-NEW_D, -fk.Z_NORTH_EAVES, NEW_D - VIND_D, 14, fill="#ffffff", stroke="#1e293b", sw=1.5)
+        d.rect(-NEW_D, -fk.Z_NORTH_EAVES, 16, fk.Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.7)
         d.rect(-NEW_D, -22, NEW_D - VIND_D, 22, fill="#94a3b8", stroke="#334155", sw=1.4)
         d.text(-220, -158, "Åpen portal", size=8.2, weight="800", fill="#0369a1")
         d.text(-220, -145, "(1,80 m)", size=7.6, weight="700", fill="#0369a1")

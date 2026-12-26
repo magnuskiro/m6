@@ -172,12 +172,19 @@ def draw_west_konsolidering(d: ElevDraw):
     d.rect(-260, -1020, 1660, 1020, fill="#f0f9ff", opacity=0.40)
     draw_terrain_lines(d, -260, 1400)
 
-    # North 1-story overbygg peeking on LEFT
-    d.rect(-NORTH_D, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#334155", sw=1.5)
+    # North 1-story overbygg peeking on LEFT:
+    # 2,55 m behind the open portal sits the SOLID white clapboard inner wall (PX2, Kjellertrapp/Utebod) in soft porch shadow!
+    d.rect(-NORTH_D, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES - 22, fill="#f1f5f9", stroke="#475569", sw=1.4)
+    d.siding(-NORTH_D, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES - 40)
+    d.rect(-NORTH_D, -40, NORTH_D, 18, fill="#64748b", stroke="#334155", sw=1.2)
+    # Front portal plane (X=271): 16 cm white corner post + 14 cm white header beam + 22 cm slate landing
+    d.rect(-NORTH_D, -Z_NORTH_EAVES, NORTH_D, 14, fill="#ffffff", stroke="#1e293b", sw=1.5)
+    d.rect(-NORTH_D, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.6)
     d.rect(-NORTH_D, -22, NORTH_D, 22, fill="#94a3b8", stroke="#334155", sw=1.4)
-    d.poly([(-NORTH_D - 30, -Z_NORTH_EAVES), (0, -Z_NORTH_EAVES), (0, -Z_NORTH_RIDGE), (-NORTH_D - 30, -Z_NORTH_RIDGE)],
+    z_ov_nw = Z_NORTH_EAVES - 30.0 * T_NORTH  # 300.7 cm (30 cm symmetric west roof overhang)
+    d.poly([(-NORTH_D - 30, -z_ov_nw), (0, -z_ov_nw), (0, -Z_NORTH_RIDGE), (-NORTH_D - 30, -Z_NORTH_RIDGE)],
            fill="#1e293b", stroke="#0f172a", sw=2)
-    for ry in range(int(-Z_NORTH_RIDGE) + 22, int(-Z_NORTH_EAVES), 26):
+    for ry in range(int(-Z_NORTH_RIDGE) + 22, int(-z_ov_nw), 26):
         d.line(-NORTH_D - 26, ry, -2, ry, stroke="#334155", sw=0.9)
     d.text(-NORTH_D / 2 - 15, -Z_NORTH_RIDGE - 18, "Nord-overbygg (32,7°)", size=9.8, weight="700", fill="#0369a1")
 
