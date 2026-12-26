@@ -276,33 +276,33 @@ def main():
         (1.6, -31.5),
         (2.4, -28.0),
         (4.8, -24.5),    # Smooth NE sweep
-        (10.0, -21.5),   # Parking bays P1-P3 today (future 7x10 garage footprint at y=-22.0..-12.0!)
-        (10.0, -12.0),
-        (9.5, -12.0),    # Flat graded 5 m trailer backing pocket in the ~4.1 m gap!
-        (9.5, -8.3),     # Cleanly north of sunken east basement stairwell (-7.93)!
-        (4.33, -8.3),
-        (4.33, -10.2),
-        (-2.2, -10.2),   # Framed piazza south edge (north of dedicated 2.25 m welcome strip!)
-        (-2.6, -13.2),   # Curves cleanly ~2.6 m east of beech trunk (existing driven zone -> no-dig permeable paving!)
-        (-2.5, -18.5),
-        (-5.0, -18.8),   # Apron to existing garage today
+        (10.0, -22.5),   # Future 6.9x9.9 garage footprint at y=-22.9..-13.0!
+        (10.0, -13.0),
+        (9.5, -13.0),    # Flat graded 5 m trailer backing pocket in the 4.07 m gap (clear of ALT 4 at y=-8.93)!
+        (9.5, -8.93),
+        (4.33, -8.93),
+        (4.33, -10.6),
+        (-2.2, -10.6),   # Framed piazza south edge (north of welcome strip!)
+        (-3.7, -13.5),   # Drives cleanly ~1.0 m east of beech trunk bark (existing driven zone -> permeable no-dig paving -> 8.1-9.65 m apron!)
+        (-3.8, -18.2),
+        (-5.0, -18.8),   # Apron to existing garage G1 today
         (-5.4, -22.8),
         (-4.6, -31.5),
         (-5.4, -33.8),
     ]
     els.append(f'<polygon points="{poly_pts(driveway_poly)}" fill="#e2e8f0" fill-opacity="0.74" stroke="#475569" stroke-width="2.4"/>')
 
-    # Flat graded trailer backing pocket highlight in the 4.1 m gap (max 3-4 % slope, gravel/grass-grid, clear of stairwell!)
-    pocket_poly = [(4.33, -12.0), (9.5, -12.0), (9.5, -8.3), (4.33, -8.3)]
+    # Flat graded trailer backing pocket highlight in the 4.07 m gap (between ALT 4 y=-8.93 and garage south wall y=-13.00!)
+    pocket_poly = [(4.33, -13.0), (9.5, -13.0), (9.5, -8.93), (4.33, -8.93)]
     els.append(f'<polygon points="{poly_pts(pocket_poly)}" fill="#f3e8ff" fill-opacity="0.65" stroke="#7c3aed" stroke-width="2.0" stroke-dasharray="6,4"/>')
 
-    # Subtle warm stone-piazza highlight inside the framed portrom between beech tree, house portal & west garage doors!
-    piazza_poly = [(-2.4, -21.8), (4.2, -21.8), (4.2, -10.2), (-2.2, -10.2)]
+    # Subtle warm stone-piazza highlight inside the framed portrom between beech tree (-3.7), house portal & west garage doors (+4.33)!
+    piazza_poly = [(-3.7, -22.5), (4.2, -22.5), (4.2, -10.6), (-3.5, -10.6)]
     els.append(f'<polygon points="{poly_pts(piazza_poly)}" fill="#fde68a" fill-opacity="0.24" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6,4"/>')
 
     # 3) PEDESTRIAN WELCOME PLAZA & STEP-FREE PATH TO TROLLHEGGVEIEN (separated from cars!)
     ped_plaza = [
-        (-4.8, -10.2), (4.5, -10.2), (4.5, -7.93), (-1.62, -7.93), (-1.62, -5.83), (-4.8, -5.83)
+        (-4.8, -10.6), (4.5, -10.6), (4.5, -7.93), (-1.62, -7.93), (-1.62, -5.83), (-4.8, -5.83)
     ]
     els.append(f'<polygon points="{poly_pts(ped_plaza)}" fill="#fef3c7" fill-opacity="0.82" stroke="#b45309" stroke-width="2.0"/>')
     # Step-free west garden path to Trollheggveien (bins/mailbox, C+26,4)
@@ -324,17 +324,13 @@ def main():
     # 5) HOUSE + NEW NORTH EXTENSION + SUNKEN BASEMENT STAIRWELL + WEST WING + NV BALCONY
     # Existing main house
     els.append(f'<polygon points="{poly_pts(rect_m(-4.33, -5.83, 4.33, 5.83))}" fill="#fde68a" fill-opacity="0.65" stroke="#0f172a" stroke-width="3.0"/>')
-    # New North Extension (5.95 x 2.10 m) — split portal west (-1.62..+0.93) + bod east (+0.93..+4.33)
+    # New North Extension (5.95 x 2.10 m) + optional ALT 4 (+1.00 m -> y=-8.93 m, dashed!)
     els.append(f'<polygon points="{poly_pts(rect_m(-1.62, -7.93, 4.33, -5.83))}" fill="#ef4444" fill-opacity="0.48" stroke="#b91c1c" stroke-width="3.0"/>')
-    els.append(f'<line x1="{hpt(0.93, -7.93)[0]:.1f}" y1="{hpt(0.93, -7.93)[1]:.1f}" x2="{hpt(0.93, -5.83)[0]:.1f}" y2="{hpt(0.93, -5.83)[1]:.1f}" stroke="#991b1b" stroke-width="2.0" stroke-dasharray="4,3"/>')
-    # Entrance door marker on north portal
+    els.append(f'<polygon points="{poly_pts(rect_m(-1.62, -8.93, 4.33, -7.93))}" fill="#f59e0b" fill-opacity="0.28" stroke="#b45309" stroke-width="2.2" stroke-dasharray="6,4"/>')
+    els.append(f'<line x1="{hpt(0.93, -8.93)[0]:.1f}" y1="{hpt(0.93, -8.93)[1]:.1f}" x2="{hpt(0.93, -5.83)[0]:.1f}" y2="{hpt(0.93, -5.83)[1]:.1f}" stroke="#991b1b" stroke-width="2.0" stroke-dasharray="4,3"/>')
+    # Entrance door marker on north portal + FLAT Z=0.00 east groventré/bod door (no concrete pit!)
     els.append(f'<line x1="{hpt(-0.95, -7.93)[0]:.1f}" y1="{hpt(-0.95, -7.93)[1]:.1f}" x2="{hpt(0.35, -7.93)[0]:.1f}" y2="{hpt(0.35, -7.93)[1]:.1f}" stroke="#0f172a" stroke-width="5.5"/>')
-    # Sunken exterior basement stair east of north ext (1.30 x 2.10 m, repos -0.54 m)
-    els.append(f'<polygon points="{poly_pts(rect_m(4.33, -7.93, 5.63, -5.83))}" fill="#fb923c" fill-opacity="0.62" stroke="#c2410c" stroke-width="2.4"/>')
-    # 3 steps lines inside stairwell
-    for sy in [-7.55, -7.25, -6.95]:
-        p_a, p_b = hpt(4.42, sy), hpt(5.54, sy)
-        els.append(f'<line x1="{p_a[0]:.1f}" y1="{p_a[1]:.1f}" x2="{p_b[0]:.1f}" y2="{p_b[1]:.1f}" stroke="#7c2d12" stroke-width="1.4"/>')
+    els.append(f'<line x1="{hpt(4.33, -7.65)[0]:.1f}" y1="{hpt(4.33, -7.65)[1]:.1f}" x2="{hpt(4.33, -6.55)[0]:.1f}" y2="{hpt(4.33, -6.55)[1]:.1f}" stroke="#059669" stroke-width="5.5"/>')
     # West wing 2-story + NV cantilevered glass balcony
     els.append(f'<polygon points="{poly_pts(rect_m(-7.33, -2.38, -4.33, 2.39))}" fill="#ef4444" fill-opacity="0.42" stroke="#b91c1c" stroke-width="2.6"/>')
     els.append(f'<polygon points="{poly_pts(rect_m(-7.33, -3.97, -4.33, -2.38))}" fill="#38bdf8" fill-opacity="0.42" stroke="#0369a1" stroke-width="2.2" stroke-dasharray="6,3"/>')
@@ -347,88 +343,97 @@ def main():
     els.append(f'<text x="{hc[0]:.1f}" y="{hc[1]+9:.1f}" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e293b">1. etg: +26,1 (C+26,8)</text>')
     els.append(f'<text x="{hc[0]:.1f}" y="{hc[1]+26:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Planert: +25,7 (C+26,4)</text>')
 
-    # 6) 3 PARKING BAYS (P1, P2, P3 inside future garage footprint y=-20.5..-12.55!) + 1 GARAGE BAY (G1)
-    bay_ys = [(-20.5, -17.85, "P1"), (-17.85, -15.20, "P2"), (-15.20, -12.55, "P3")]
+    # 6) 2 FULL-SIZE 5.0x2.0 m SUV BAYS (P1, P2) INSIDE FUTURE 6.9x9.9 m GARAGE + WORKBENCH + SOUTH SYKKELBOD + G1!
+    #    Garage footprint shifted 1.0 m north (y=-22.90..-13.00) -> EXACT 4.07 m gap to ALT 4 (-8.93), ~10.3 m to Myrteveien!
+    #    - 1.01 Garasje (y=-22.90..-16.00 = 6.9 m wide -> 2x 2.75 m insulated SUV doors H=2.4 m, full door swing + 0.65 m east workbench!)
+    #    - 1.02 Sykkelbod (y=-16.00..-13.00 = 3.0 m -> ~17 m² bod, door FAR WEST on SOUTH wall x=+4.7..+5.6 -> 4 m straight walk to Groventré!)
+    bay_ys = [(-22.40, -19.20, "P1 (5m)"), (-19.20, -16.00, "P2 (5m)")]
     for y1, y2, plbl in bay_ys:
-        els.append(f'<polygon points="{poly_pts(rect_m(4.33, y1, 9.33, y2))}" fill="#10b981" fill-opacity="0.22" stroke="#047857" stroke-width="2.0" stroke-dasharray="5,3"/>')
-        draw_car(els, 6.85, (y1 + y2) / 2.0, length=4.5, width=1.82, angle_deg=180, fill="#0f766e", stroke="#ecfdf5", label=plbl)
-    # Optional car parked in garage (dashed)
-    draw_car(els, -8.5, -19.8, length=4.4, width=1.80, angle_deg=-8, fill="#7c2d12", stroke="#ffedd5", label="G1")
+        els.append(f'<polygon points="{poly_pts(rect_m(4.55, y1, 10.10, y2))}" fill="#10b981" fill-opacity="0.22" stroke="#047857" stroke-width="1.8" stroke-dasharray="5,3"/>')
+        draw_car(els, 7.25, (y1 + y2) / 2.0, length=5.0, width=2.00, angle_deg=180, fill="#0f766e", stroke="#ecfdf5", label=plbl)
+    # 0.65 m deep workbench along east inner wall of garage bay (x=10.35..11.00, y=-22.5..-16.2)
+    els.append(f'<polygon points="{poly_pts(rect_m(10.35, -22.5, 11.00, -16.2))}" fill="#f59e0b" fill-opacity="0.55" stroke="#b45309" stroke-width="1.6"/>')
+    # South Sykkelbod (y=-16.0..-13.0, x=4.33..11.23)
+    els.append(f'<polygon points="{poly_pts(rect_m(4.33, -16.0, 11.23, -13.0))}" fill="#dbeafe" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5,3"/>')
+    bc_lbl = hpt(7.9, -14.5)
+    els.append(f'<text x="{bc_lbl[0]:.1f}" y="{bc_lbl[1]+4:.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e3a8a">BOD / SYKLER (~17 m²)</text>')
+    # 5.0x2.0 m car parked inside G1
+    draw_car(els, -8.8, -19.8, length=5.0, width=2.00, angle_deg=-8, fill="#7c2d12", stroke="#ffedd5", label="G1 (5m)")
 
-    # 6b) FUTURE 7 x 10 m GARAGE (x=+4.33..+11.33, y=-22.0..-12.0 -> 4.1 m GAP TO NEW STAIRWELL/HOUSE, 11.5 m TO MYRTEVEIEN!)
+    # 6b) FUTURE 6.9 x 9.9 m GARAGE (x=+4.33..+11.23, y=-22.90..-13.00 -> EXACT 4.07 m GAP TO ALT 4, ~10.3 m TO MYRTEVEIEN!)
     ne_ramp_poly = [
-        (7.8, -22.0),    # North-gable NE port west edge
-        (11.33, -22.0),  # Garage NE corner
-        (11.33, -18.4),  # East-wall NE port south edge
-        (15.2, -19.0),   # Smooth curve onto lower east lawn (+23.3-+23.7)
-        (17.5, -24.2),   # Sloping gently NE toward lower Myrteveien (+24.0-+24.3)
+        (7.8, -22.9),    # North-gable NE port west edge
+        (11.23, -22.9),  # Garage NE corner
+        (11.23, -19.3),  # East-wall NE port south edge
+        (15.2, -19.8),   # Smooth curve onto lower east lawn (+23.3-+23.7)
+        (17.5, -24.8),   # Sloping gently NE toward lower Myrteveien (+24.0-+24.3)
         (15.2, -31.8),   # Optional NE ramp mouth toward lower Myrteveien (+24.3, 6-7.5 %)
         (11.2, -31.8),
-        (11.8, -26.0),
-        (7.8, -24.8),
+        (11.8, -26.5),
+        (7.8, -25.5),
     ]
     els.append(f'<polygon points="{poly_pts(ne_ramp_poly)}" fill="#fed7aa" fill-opacity="0.48" stroke="#ea580c" stroke-width="2.0" stroke-dasharray="8,5"/>')
 
-    els.append(f'<polygon points="{poly_pts(rect_m(4.33, -22.0, 11.33, -12.0))}" fill="#6366f1" fill-opacity="0.12" stroke="#4f46e5" stroke-width="3.0" stroke-dasharray="11,6"/>')
+    els.append(f'<polygon points="{poly_pts(rect_m(4.33, -22.9, 11.23, -13.0))}" fill="#6366f1" fill-opacity="0.12" stroke="#4f46e5" stroke-width="3.0" stroke-dasharray="11,6"/>')
     # Dashed alignment line showing east wall of house aligned with west wall of future garage!
-    ax1, ax2 = hpt(4.33, -22.8), hpt(4.33, -5.83)
+    ax1, ax2 = hpt(4.33, -23.5), hpt(4.33, -5.83)
     els.append(f'<line x1="{ax1[0]:.1f}" y1="{ax1[1]:.1f}" x2="{ax2[0]:.1f}" y2="{ax2[1]:.1f}" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="4,4" stroke-opacity="0.7"/>')
-    # Double garage door ticks on west wall (1. etg, x=4.33)
-    for dy1, dy2 in [(-20.5, -17.7), (-16.7, -13.9)]:
+    # 2x WIDE insulated SUV garage doors (2.75 m wide x 2.40 m high) on west wall (BOTH cleanly north of beech trunk y=-16.03!)
+    for dy1, dy2 in [(-22.15, -19.40), (-18.90, -16.15)]:
         p_d1, p_d2 = hpt(4.33, dy1), hpt(4.33, dy2)
-        els.append(f'<line x1="{p_d1[0]:.1f}" y1="{p_d1[1]:.1f}" x2="{p_d2[0]:.1f}" y2="{p_d2[1]:.1f}" stroke="#4f46e5" stroke-width="5.2"/>')
-    # Basement port markers in NE corner (Primary: north gable NE x=8.2..10.9; Alt: east wall NE y=-21.5..-18.8)
-    pn1, pn2 = hpt(8.2, -22.0), hpt(10.9, -22.0)
+        els.append(f'<line x1="{p_d1[0]:.1f}" y1="{p_d1[1]:.1f}" x2="{p_d2[0]:.1f}" y2="{p_d2[1]:.1f}" stroke="#4f46e5" stroke-width="5.6"/>')
+    # Bod side door FAR WEST on SOUTH wall (x=+4.70..+5.65, y=-13.00) + short straight walk arrow to Groventré!
+    sd1, sd2 = hpt(4.70, -13.0), hpt(5.65, -13.0)
+    els.append(f'<line x1="{sd1[0]:.1f}" y1="{sd1[1]:.1f}" x2="{sd2[0]:.1f}" y2="{sd2[1]:.1f}" stroke="#059669" stroke-width="6.0"/>')
+    walk_bod = [(5.15, -12.9), (5.0, -10.5), (4.5, -7.4)]
+    els.append(f'<path d="{path_pts(walk_bod)}" fill="none" stroke="#059669" stroke-width="2.6" stroke-dasharray="5,4"/>')
+    # Basement port markers in NE corner (Primary: north gable NE x=8.2..10.9; Alt: east wall NE y=-22.4..-19.7)
+    pn1, pn2 = hpt(8.2, -22.9), hpt(10.9, -22.9)
     els.append(f'<line x1="{pn1[0]:.1f}" y1="{pn1[1]:.1f}" x2="{pn2[0]:.1f}" y2="{pn2[1]:.1f}" stroke="#ea580c" stroke-width="6.0"/>')
-    pe1, pe2 = hpt(11.33, -21.5), hpt(11.33, -18.8)
+    pe1, pe2 = hpt(11.23, -22.4), hpt(11.23, -19.7)
     els.append(f'<line x1="{pe1[0]:.1f}" y1="{pe1[1]:.1f}" x2="{pe2[0]:.1f}" y2="{pe2[1]:.1f}" stroke="#ea580c" stroke-width="4.5" stroke-dasharray="5,3"/>')
     # Curved flow arrows out of NE basement port
-    ne_flow_road = [(9.6, -21.8), (11.5, -24.8), (13.4, -30.0)]
+    ne_flow_road = [(9.6, -22.7), (11.5, -25.4), (13.4, -30.2)]
     els.append(f'<path d="{path_pts(ne_flow_road)}" fill="none" stroke="#ea580c" stroke-width="3.0" stroke-dasharray="6,4" marker-end="url(#arrowOrange)"/>')
-    ne_flow_lawn = [(11.5, -20.2), (14.8, -20.2)]
+    ne_flow_lawn = [(11.4, -21.0), (14.8, -21.0)]
     els.append(f'<path d="{path_pts(ne_flow_lawn)}" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arrowOrange)"/>')
 
     # Label pill placed cleanly north of future garage
-    fg_lbl = hpt(7.2, -24.0)
-    els.append(f'<rect x="{fg_lbl[0]-116:.1f}" y="{fg_lbl[1]-22:.1f}" width="232" height="42" rx="6" fill="#eef2ff" fill-opacity="0.96" stroke="#4f46e5" stroke-width="1.8"/>')
-    els.append(f'<text x="{fg_lbl[0]:.1f}" y="{fg_lbl[1]-4:.1f}" text-anchor="middle" font-size="11.8" font-weight="800" fill="#312e81">FREMTIDIG GARASJE (7 × 10 m)</text>')
-    els.append(f'<text x="{fg_lbl[0]:.1f}" y="{fg_lbl[1]+12:.1f}" text-anchor="middle" font-size="10.4" font-weight="700" fill="#4338ca">1. etg +25,8 (V) • Kjeller +23,25 (NØ, H=2,35 m)</text>')
+    fg_lbl = hpt(7.2, -25.0)
+    els.append(f'<rect x="{fg_lbl[0]-124:.1f}" y="{fg_lbl[1]-22:.1f}" width="248" height="42" rx="6" fill="#eef2ff" fill-opacity="0.96" stroke="#4f46e5" stroke-width="1.8"/>')
+    els.append(f'<text x="{fg_lbl[0]:.1f}" y="{fg_lbl[1]-4:.1f}" text-anchor="middle" font-size="11.6" font-weight="800" fill="#312e81">FREMTIDIG GARASJE (6,9 × 9,9 m)</text>')
+    els.append(f'<text x="{fg_lbl[0]:.1f}" y="{fg_lbl[1]+12:.1f}" text-anchor="middle" font-size="10.0" font-weight="700" fill="#4338ca">2× 2,75×2,4 m SUV-porter • Benk Ø • Bod-dør SV</text>')
 
     # NE basement port callout pill (placed cleanly in NE open area)
-    ne_lbl = hpt(14.8, -27.6)
+    ne_lbl = hpt(14.8, -27.8)
     els.append(f'<rect x="{ne_lbl[0]-92:.1f}" y="{ne_lbl[1]-21:.1f}" width="184" height="40" rx="6" fill="#fff7ed" fill-opacity="0.96" stroke="#ea580c" stroke-width="1.7"/>')
     els.append(f'<text x="{ne_lbl[0]:.1f}" y="{ne_lbl[1]-4:.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">Kjellerport NØ (+23,25)</text>')
     els.append(f'<text x="{ne_lbl[0]:.1f}" y="{ne_lbl[1]+12:.1f}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#c2410c">6–7,5 % rampe NØ / rett på plen</text>')
 
-    # Ø110 conduit stub from house/north ext to SW corner of future garage (x=4.33, y=-12.0)
-    conduit_pts = [(2.6, -7.93), (3.4, -10.2), (4.33, -12.0)]
+    # Ø110 conduit stub from house/north ext to SW corner of future garage (x=4.33, y=-13.0)
+    conduit_pts = [(2.6, -8.93), (3.4, -11.0), (4.33, -13.0)]
     els.append(f'<path d="{path_pts(conduit_pts)}" fill="none" stroke="#dc2626" stroke-width="3.0" stroke-dasharray="5,4"/>')
-    c_end = hpt(4.33, -12.0)
+    c_end = hpt(4.33, -13.0)
     els.append(f'<circle cx="{c_end[0]:.1f}" cy="{c_end[1]:.1f}" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.6"/>')
 
-    # 7) 5+5 m CAR + TRAILER MANEUVER & BACKING POCKET IN 4.1 m GAP!
-    #    Draw 5 m trailer backed cleanly into the flat 4.1 m east pocket (x=+5.0..+9.0, y=-10.1) + hitch + 5 m car ready to drive OUT!
-    draw_car(els, 7.0, -10.1, length=4.2, width=2.0, angle_deg=0, fill="#7c3aed", stroke="#f3e8ff", label="5m HENGER")
-    # Trailer tongue + hitch bar extending west to car rear
-    th1, th2 = hpt(4.9, -10.1), hpt(3.8, -10.5)
+    # 7) 5+5 m CAR + TRAILER MANEUVER & BACKING POCKET IN 4.07 m GAP!
+    draw_car(els, 7.0, -11.0, length=4.2, width=2.0, angle_deg=0, fill="#7c3aed", stroke="#f3e8ff", label="5m HENGER")
+    th1, th2 = hpt(4.9, -11.0), hpt(3.8, -11.3)
     els.append(f'<line x1="{th1[0]:.1f}" y1="{th1[1]:.1f}" x2="{th2[0]:.1f}" y2="{th2[1]:.1f}" stroke="#5b21b6" stroke-width="3.2"/>')
-    # Swept path for 5+5 m car+trailer: IN -> swing W south of beech -> REVERSE E into 4.1 m gap -> OUT forward!
-    tr_swing = [(-1.8, -35.8), (-1.2, -26.0), (-0.8, -14.0), (-3.8, -11.0)]
+    tr_swing = [(-1.8, -35.8), (-1.2, -26.0), (-0.8, -14.5), (-3.8, -11.8)]
     els.append(f'<path d="{path_pts(tr_swing)}" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-dasharray="6,4"/>')
-    tr_rev = [(-3.8, -11.0), (1.2, -10.6), (5.0, -10.1)]
+    tr_rev = [(-3.8, -11.8), (1.2, -11.4), (5.0, -11.0)]
     els.append(f'<path d="{path_pts(tr_rev)}" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-dasharray="3,4"/>')
     # Turning circle inside Piazza
-    tc = hpt(1.2, -16.2)
-    els.append(f'<circle cx="{tc[0]:.1f}" cy="{tc[1]:.1f}" r="{4.3 * PPM:.1f}" fill="#10b981" fill-opacity="0.08" stroke="#059669" stroke-width="2.0" stroke-dasharray="10,6"/>')
+    tc = hpt(0.6, -17.5)
+    els.append(f'<circle cx="{tc[0]:.1f}" cy="{tc[1]:.1f}" r="{4.5 * PPM:.1f}" fill="#10b981" fill-opacity="0.08" stroke="#059669" stroke-width="2.0" stroke-dasharray="10,6"/>')
 
     # 8) VEHICLE FLOW ARROWS (DELIVERY 10 m TRUCK EASTWARD TRUMPET + PASSENGER CAR!)
-    #    10 m crane/delivery truck turning smoothly OUT EAST down Myrteveien via R=6.0 m east trumpet (1.8 m clear of lamppost!)
-    delivery_out = [(1.0, -15.0), (0.4, -22.5), (-1.2, -29.8), (0.6, -34.2), (7.2, -37.2)]
+    delivery_out = [(0.6, -15.5), (0.2, -23.0), (-1.2, -29.8), (0.6, -34.2), (7.2, -37.2)]
     els.append(f'<path d="{path_pts(delivery_out)}" fill="none" stroke="#ea580c" stroke-width="4.0" stroke-opacity="0.85" stroke-dasharray="12,6" marker-end="url(#arrowOrange)"/>')
-    car_in = [(-2.2, -36.5), (-1.4, -29.0), (0.4, -22.5), (1.4, -17.0), (3.8, -16.2)]
+    car_in = [(-2.2, -36.5), (-1.4, -29.0), (0.2, -23.0), (1.2, -18.0), (3.8, -17.5)]
     els.append(f'<path d="{path_pts(car_in)}" fill="none" stroke="#059669" stroke-width="3.2" marker-end="url(#arrowGreen)"/>')
-    # 5m car angled north-west ready to pull 5m trailer forward out to Myrteveien!
-    draw_car(els, 1.5, -11.6, length=4.8, width=1.95, angle_deg=140, fill="#5b21b6", stroke="#f3e8ff", label="5m BIL")
+    draw_car(els, 1.5, -12.3, length=4.8, width=1.95, angle_deg=140, fill="#5b21b6", stroke="#f3e8ff", label="5m BIL")
 
     # 9) THE BEECH TREE (BØK — exact KB A-001 position: x=-5.22, y=-16.03) + R=6.0 m NO-DIG ROOT ZONE!
     tx, ty = hpt(-5.22, -16.03)
@@ -513,11 +518,11 @@ def main():
     els.append(f'<text x="{bh2_lbl[0]:.1f}" y="{bh2_lbl[1]-2:.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#9f1239">BH2? (foto: v/ stein Ø)</text>')
     els.append(f'<text x="{bh2_lbl[0]:.1f}" y="{bh2_lbl[1]+12:.1f}" text-anchor="middle" font-size="9.8" font-weight="700" fill="#be123c">Kjøresterkt lokk i piazza!</text>')
 
-    # 11) EXACT MEASURED DIMENSIONS (6.0 m NECK + EAST R=6.0 m TRUMPET, 6.7 m PIAZZA, 4.1 m TRAILER GAP!)
+    # 11) EXACT MEASURED DIMENSIONS (6.0 m NECK + EAST R=6.0 m TRUMPET, 8.1 m PIAZZA TO TREE, 4.07 m ALT4 -> GARAGE!)
     draw_dim(els, (-4.6, -34.8), (1.6, -34.8), "6,0 m hals (Ø-trompet R=6 m)", color="#dc2626", offset_px=(-32, -22))
-    draw_dim(els, (-2.4, -16.2), (4.33, -16.2), "6,7 m portrom / piazza (no-dig)", color="#b45309", offset_px=(8, -22))
-    draw_dim(els, (-5.2, -16.0), (-1.62, -7.93), "8,9 m (2,9 m klar av rot)", color="#b91c1c", offset_px=(-12, 26))
-    draw_dim(els, (4.8, -12.0), (4.8, -7.93), "4,1 m trapp → garasje", color="#7c3aed", offset_px=(102, 22))
+    draw_dim(els, (-3.7, -17.5), (4.33, -17.5), "8,0–9,6 m portrom (5m bil OK!)", color="#b45309", offset_px=(8, -22))
+    draw_dim(els, (-5.2, -16.0), (-1.62, -8.93), "7,9 m (klar av bøk)", color="#b91c1c", offset_px=(-12, 26))
+    draw_dim(els, (4.8, -13.0), (4.8, -8.93), "4,07 m ALT 4 → garasje", color="#7c3aed", offset_px=(108, 22))
 
     # 12) SECTION CUT LINES A-A (N-S) & B-B (V-Ø)
     a1, a2 = hpt(-0.8, -37.2), hpt(-0.8, -4.8)
@@ -541,7 +546,7 @@ def main():
     draw_kote_pill(els, (11.8, -16.0), "+24,4 (østvegg)", bg="#eef2ff", fg="#3730a3", stroke="#4f46e5", offset_px=(20, 0))
     draw_kote_pill(els, (15.5, -19.2), "+23,5 (plen Ø)", bg="#ccfbf1", fg="#0f766e", stroke="#0d9488")
     draw_kote_pill(els, (-0.3, -8.9), "+25,7 / C+26,4", bg="#fef3c7", fg="#92400e", stroke="#b45309", offset_px=(-42, -8))
-    draw_kote_pill(els, (5.0, -5.0), "Repos +25,16", bg="#ffedd5", fg="#9a3412", stroke="#ea580c", offset_px=(34, 8))
+    draw_kote_pill(els, (5.0, -5.0), "Flat østdør +25,7", bg="#dcfce7", fg="#166534", stroke="#15803d", offset_px=(34, 8))
 
     # Label for Trollheggveien path & LOD zone
     pl_lbl = hpt(-12.5, -9.8)
@@ -693,11 +698,11 @@ def main():
     els.append(f'<text x="{c1x}" y="{py4+72}" font-size="13.5" font-weight="800" fill="#0f172a">1. PORTROM / PIAZZA, BØK &amp; 7×10 GARASJE</text>')
     items_l = [
         ("OK", "#059669", "Varelevering 10 m kranbil:", "6,0 m hals + ØST-trompet R=6 m ned bakken (Vest R=4 m)!"),
-        ("OK", "#7c3aed", "5+5 m bil + henger (snuing):", "4,1 m gap (trapp → garasje) + flat ryggelomme Ø!"),
-        ("OK", "#059669", "Portrom / Italiensk piazza:", "6,7–9,5 m mellom bøk, husportal & vestporter!"),
-        ("OBS", "#b45309", "Gammel bøk (R=6,0 m rot):", "NULL dyp graving innenfor 6 m! No-dig brostein Ø."),
+        ("OK", "#7c3aed", "5+5 m bil + henger (ALT 4):", "4,07 m gap (ALT 4 → garasje) + flat ryggelomme Ø!"),
+        ("OK", "#059669", "Alle 3 garasjeplasser (5 m):", "8,1–9,65 m fri dybde • 2× 2,75×2,4 m isol. SUV-porter!"),
+        ("OK", "#b45309", "Innv. 6,9×9,9 m + Bod SV:", "6,4 m dybde (5m+benk) • Full døråpning • Bod-dør mot grovinng.!"),
         ("OK", "#ea580c", "Garasjekjeller + port NØ:", "1. etg +25,8 / kjeller +23,25 (H=2,35 m) • 6–7,5 % NØ"),
-        ("OK", "#15803d", "Lyktestolpe (beholdes urørt):", "1,8 m fra kjørespor • ≥0,5 m kant (0 graving v/ fot)!"),
+        ("OK", "#15803d", "Gammel bøk (no-dig Ø):", "Kjører helt inntil treet i dag (0 graving) • ~10,3 m til vei!"),
     ]
     for i, (badge, col, k, v) in enumerate(items_l):
         yy = py4 + 92 + i * 54
