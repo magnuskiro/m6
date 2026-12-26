@@ -10,31 +10,30 @@
 <text x="960.0" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — A-10PS grunnlag (minus syd-tilbygg) • Inngang rett i U.02</text>
 <rect x="791.0" y="370.0" width="595.0" height="218.0" fill="#475569" stroke="#0f172a" stroke-width="2.6"/>
 <rect x="821.0" y="400.0" width="535.0" height="188.0" fill="#f0fdf4" stroke="#334155" stroke-width="1.5"/>
-<rect x="821.0" y="400.0" width="259.0" height="188.0" fill="#ecfdf5" stroke="none" stroke-width="1" opacity="0.95"/>
-<rect x="1080.0" y="400.0" width="276.0" height="84.0" fill="#fefce8" stroke="none" stroke-width="1" opacity="0.88"/>
-<line x1="1080.0" y1="484.0" x2="1356.0" y2="484.0" stroke="#475569" stroke-width="2.0"/>
-<text x="1218.0" y="438.0" font-size="8.0" font-weight="700" fill="#854d0e" text-anchor="middle">Lagring / Bod under utebod (~2,3 m²)</text>
-<rect x="1084.0" y="486.0" width="206.0" height="90.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
-<line x1="1104.6" y1="486.0" x2="1104.6" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1125.2" y1="486.0" x2="1125.2" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1145.8" y1="486.0" x2="1145.8" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1166.4" y1="486.0" x2="1166.4" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1187.0" y1="486.0" x2="1187.0" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1207.6" y1="486.0" x2="1207.6" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1228.2" y1="486.0" x2="1228.2" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1248.8" y1="486.0" x2="1248.8" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1269.4" y1="486.0" x2="1269.4" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
-<path d="M 1272.0 531.0 L 1106.0 531.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
-<path d="M 1118.0 521.0 L 1106.0 531.0 L 1118.0 541.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
-<text x="1323.0" y="530.0" font-size="8.0" font-weight="700" fill="#475569" text-anchor="middle">Øvre</text>
-<text x="1188.0" y="564.0" font-size="8.2" font-weight="800" fill="#047857" text-anchor="middle">8 trinn ned (Ø→V)</text>
-<text x="950.0" y="475.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.01 Kjellerentré</text>
-<text x="950.0" y="500.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~4,9 m²</text>
-<text x="950.0" y="522.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(full kjeller under portal)</text>
-<rect x="1386.0" y="410.0" width="130.0" height="130.0" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.78"/>
-<rect x="1386.0" y="335.0" width="130.0" height="75.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4" opacity="0.75"/>
-<text x="1451.0" y="472.0" font-size="7.6" font-weight="700" fill="#334155" text-anchor="middle">Repos -0,54 m</text>
-<text x="1451.0" y="487.0" font-size="7.2" font-weight="600" fill="#0369a1" text-anchor="middle">3 trinn NED + sluk</text>
+<rect x="821.0" y="400.0" width="241.0" height="188.0" fill="#ecfdf5" stroke="none" stroke-width="1" opacity="0.95"/>
+<rect x="1062.0" y="400.0" width="294.0" height="84.0" fill="#fefce8" stroke="none" stroke-width="1" opacity="0.88"/>
+<line x1="1062.0" y1="484.0" x2="1356.0" y2="484.0" stroke="#475569" stroke-width="2.0"/>
+<text x="1209.0" y="438.0" font-size="8.0" font-weight="700" fill="#854d0e" text-anchor="middle">Lagring / Bod under utebod (~2,5 m²)</text>
+<rect x="1062.0" y="486.0" width="216.0" height="90.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+<line x1="1083.6" y1="486.0" x2="1083.6" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1105.2" y1="486.0" x2="1105.2" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1126.8" y1="486.0" x2="1126.8" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1148.4" y1="486.0" x2="1148.4" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1170.0" y1="486.0" x2="1170.0" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1191.6" y1="486.0" x2="1191.6" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1213.2" y1="486.0" x2="1213.2" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1234.8" y1="486.0" x2="1234.8" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1256.4" y1="486.0" x2="1256.4" y2="576.0" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 1260.0 531.0 L 1084.0 531.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
+<path d="M 1096.0 521.0 L 1084.0 531.0 L 1096.0 541.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="1317.0" y="530.0" font-size="8.0" font-weight="700" fill="#15803d" text-anchor="middle">Flatt</text>
+<text x="1170.0" y="564.0" font-size="8.0" font-weight="800" fill="#047857" text-anchor="middle">10 trinn ned (Ø→V • 20/24)</text>
+<text x="942.0" y="475.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.01 Kjellerentré</text>
+<text x="942.0" y="500.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~4,5 m²</text>
+<text x="942.0" y="522.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(full kjeller under portal)</text>
+<rect x="1386.0" y="415.0" width="110.0" height="125.0" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.85"/>
+<text x="1441.0" y="470.0" font-size="7.6" font-weight="800" fill="#15803d" text-anchor="middle">Flatt Z=0,00</text>
+<text x="1441.0" y="485.0" font-size="7.2" font-weight="700" fill="#047857" text-anchor="middle">(0 grop/utetrinn!)</text>
 <line x1="791.0" y1="334.0" x2="1386.0" y2="334.0" stroke="#ea580c" stroke-width="2"/>
 <line x1="791.0" y1="320.0" x2="791.0" y2="348.0" stroke="#ea580c" stroke-width="2"/>
 <line x1="1386.0" y1="320.0" x2="1386.0" y2="348.0" stroke="#ea580c" stroke-width="2"/>

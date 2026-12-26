@@ -294,25 +294,18 @@ def draw_east_konsolidering(d: ElevDraw):
     draw_picket_railing(d, -230, 0, 320, 102)
     d.text(-115, -438, "Syd-veranda 2,30 m", size=9.5, weight="700", fill="#047857")
 
-    # 1-story NORTH OVERBYGG (2,10 m) + sunken east basement door (110/210, 4-pane 1:2 glass!) + 3 descending steps
+    # 1-story NORTH OVERBYGG (2,10 m) + FLAT ground-level east door (110/210, Z=0,00 — ZERO concrete pit/railing!)
     d.rect(TOTAL_L, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.4)
     d.siding(TOTAL_L, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES - 40)
     d.rect(TOTAL_L, -40, NORTH_D, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # Sunken basement door (110×210, threshold Z=-54 -> top Z=+156)
-    d.rect(TOTAL_L + 50, -156, 110, 210, fill="#f8fafc", stroke="#1e293b", sw=1.6)
-    d.rect(TOTAL_L + 64, -142, 82, 92, fill="#dbeafe", stroke="#475569", sw=1.0)
-    d.line(TOTAL_L + 64, -110, TOTAL_L + 146, -110, stroke="#ffffff", sw=2.6)
-    d.line(TOTAL_L + 105, -142, TOTAL_L + 105, -50, stroke="#ffffff", sw=2.6)
-    d.text(TOTAL_L + 105, -172, "Kjellerdør (110/210)", size=9.0, weight="700", fill="#334155")
-    # Sunken stairwell pit (100 % confined to north extension!)
-    d.rect(TOTAL_L + 40, 0, 130, 54, fill="#94a3b8", stroke="#334155", sw=1.6)
-    d.rect(TOTAL_L + 170, 0, 25, 36, fill="#cbd5e1", stroke="#334155", sw=1.3)
-    d.rect(TOTAL_L + 195, 0, 25, 18, fill="#cbd5e1", stroke="#334155", sw=1.3)
-    d.rect(TOTAL_L + 40, -14, 180, 14, fill="#64748b", stroke="#1e293b", sw=1.4)
-    for rx in (TOTAL_L + 44, TOTAL_L + 132, TOTAL_L + 220):
-        d.line(rx, -14, rx, -104, stroke="#1e293b", sw=1.9)
-    d.line(TOTAL_L + 44, -104, TOTAL_L + 220, -104, stroke="#1e293b", sw=2.2)
-    d.text(TOTAL_L + 105, 32, "Repos -0,54 m", size=7.8, weight="800", fill="#ffffff")
+    # Centered flat ground-level door (110×210, threshold Z=+4 -> top Z=+214, clean flat slate pad!)
+    d.rect(TOTAL_L + 50, -214, 110, 210, fill="#f8fafc", stroke="#1e293b", sw=1.8)
+    d.rect(TOTAL_L + 64, -200, 82, 92, fill="#dbeafe", stroke="#475569", sw=1.0)
+    d.line(TOTAL_L + 64, -168, TOTAL_L + 146, -168, stroke="#ffffff", sw=2.6)
+    d.line(TOTAL_L + 105, -200, TOTAL_L + 105, -108, stroke="#ffffff", sw=2.6)
+    d.rect(TOTAL_L + 64, -96, 82, 82, fill="none", stroke="#94a3b8", sw=1.0)
+    d.text(TOTAL_L + 105, -230, "Kjeller-/boddør (110/210)", size=8.6, weight="700", fill="#334155")
+    d.text(TOTAL_L + 105, 22, "Flatt Z=0,00 (0 grop!)", size=8.0, weight="800", fill="#15803d")
     # North extension 32,7° roof
     d.poly([(TOTAL_L, -Z_NORTH_EAVES), (TOTAL_L + NORTH_D + 30, -Z_NORTH_EAVES),
             (TOTAL_L + NORTH_D + 30, -Z_NORTH_RIDGE), (TOTAL_L, -Z_NORTH_RIDGE)],
@@ -493,12 +486,8 @@ def draw_north_konsolidering(d: ElevDraw):
     px_l, px_r = W_MAIN - PORCH_X2, W_MAIN - PORCH_X1  # 340..595
     nx_mid = px_r / 2.0
 
-    # Sunken exterior basement stair pit on east side (x_plot = -130..0, 3 steps DOWN to -0,54 m!)
-    d.rect(-130, 0, 130, 54, fill="#94a3b8", stroke="#334155", sw=1.4, dash="6,4")
-    d.rect(-130, -14, 130, 14, fill="#64748b", stroke="#1e293b", sw=1.4)
-    d.line(-126, -14, -126, -104, stroke="#1e293b", sw=2.2)
-    d.line(-126, -104, -2, -104, stroke="#1e293b", sw=2.0)
-    d.text(-65, -114, "3 trinn NED (-0,54)", size=7.6, weight="800", fill="#047857")
+    # Clean flat terrain on east side (Z=0,00 — ZERO concrete pit / railing!)
+    d.text(-68, 22, "Flatt Z=0,00!", size=8.0, weight="800", fill="#15803d")
 
     # Left 3,40 m: Enclosed Kjeller + Bod
     d.rect(0, -Z_NORTH_EAVES, px_l, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.6)

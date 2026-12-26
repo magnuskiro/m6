@@ -68,17 +68,16 @@ def draw_byggesak_kjeller(pb: PlanBuilder):
     px1, py1, ann_t = 271, -210, 30
     pb.rect(px1, py1, 866 - px1, -py1 + 8, fill="#b91c1c", stroke="#7f1d1d", sw=2.6)  # Red = new construction!
     pb.rect(px1 + ann_t, py1 + ann_t, 866 - px1 - 2 * ann_t, -py1 + 8 - ann_t, fill="#f8fafc", stroke="#334155", sw=1.5)
-    pb.line(560, -96, 836, -96, stroke="#475569", sw=2.0)
-    pb.text(698, -142, "Ny kjellerbod nord (~2,3 m²)", size=8.0, weight="700", fill="#334155")
-    pb.basement_stairs_h(564, -94, 206, 90)
-    pb.text(803, -50, "Øvre", size=7.8, weight="700", fill="#475569")
-    pb.text(668, -16, "8 trinn ned (Ø→V)", size=8.0, weight="800", fill="#0f172a")
-    pb.room_label(430, -95, "U.01 Kjellernedgang", "~4,9 m²", "(nytt nord-tilbygg • tilleggsdel)")
-    # Sunken exterior stairwell east (100 % confined to north extension)
-    pb.rect(866, -170, 130, 130, fill="#cbd5e1", stroke="#b91c1c", sw=1.6, dash="6,4", opacity=0.82)
-    pb.rect(866, -245, 130, 75, fill="#f1f5f9", stroke="#64748b", sw=1.4, dash="6,4", opacity=0.80)
-    pb.text(931, -108, "Repos -0,54 m", size=7.6, weight="700", fill="#0f172a")
-    pb.text(931, -93, "3 trinn NED + sluk", size=7.2, weight="700", fill="#0369a1")
+    pb.line(542, -96, 836, -96, stroke="#475569", sw=2.0)
+    pb.text(689, -142, "Ny kjellerbod nord (~2,5 m²)", size=8.0, weight="700", fill="#334155")
+    pb.basement_stairs_h(542, -94, 216, 90)
+    pb.text(797, -50, "Flatt", size=7.8, weight="700", fill="#15803d")
+    pb.text(650, -16, "10 trinn ned (Ø→V • 20/24)", size=7.8, weight="800", fill="#0f172a")
+    pb.room_label(422, -95, "U.01 Kjellernedgang", "~4,5 m²", "(nytt nord-tilbygg • tilleggsdel)")
+    # Flat exterior entry east (Z=0,00 — ZERO concrete pit!)
+    pb.rect(866, -165, 110, 125, fill="#f0fdf4", stroke="#15803d", sw=1.5, dash="6,4", opacity=0.85)
+    pb.text(921, -110, "Flatt Z=0,00", size=7.6, weight="800", fill="#15803d")
+    pb.text(921, -95, "(0 grop/utetrinn!)", size=7.2, weight="700", fill="#047857")
     pb.dim_h(px1, 866, -252, "5,95 m nytt nord-tilbygg kjeller (tilleggsdel / bod)", color="#b91c1c", bold=True)
 
     # 2. NEW RING BEAM WEST (+76 cm under 2-story west wing) + EXISTING 1946 CONCRETE SHELL

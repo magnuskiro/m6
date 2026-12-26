@@ -388,39 +388,17 @@ def add_main_house_shell(sc: Scene3D, view: str):
             sc.add_poly([(PX2, L_MAIN, 40), (PX2, PY_N, 40), (PX2, PY_N, NZ_EAVES), (PX2, L_MAIN, NZ_EAVES)],
                         "#f8fafc", stroke="#1e293b", sw=1.6, layer=4)
             sc.add_siding_west(PX2, L_MAIN, PY_N, 40, NZ_EAVES, step=28, layer=4)
-        # East wall flush with main east facade (X=866, Y=1166..1376) + 100/210 Kjeller/Bod door + entry step — visible from NØ & N!
-        if view in ("no", "n"):
+        # East wall flush with main east facade (X=866, Y=1166..1376) + FLAT 110/210 Kjeller/Bod door (Z=0,00!) — ONLY visible from NO!
+        if view == "no":
             sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.3, layer=4)
             sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)],
                         "#f8fafc", stroke="#1e293b", sw=1.8, layer=4)
             for sz in range(68, int(NZ_EAVES) - 6, 28):
                 sc.add_line((W_MAIN + 0.4, L_MAIN, sz), (W_MAIN + 0.4, PY_N, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
-            # NEDTRAPPET KJELLERNEDGANG ØST (3 trinn NED fra gårdsplass Z=0 -> utvendig repos Z=-54 cm -> 8 innv. trinn i 3,40 m!)
-            # Senket 110/210 Bod/Kjeller-dør (Z=-50..+160) ned på det nedtrappede reposet!
-            add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 4.0, 210.0, layer=5)
-            # Lav betongkant/støttemur (Z=0..+16) rundt nedtrappet utvendig kjellertrapp (3 trinn NED fra nord til repos!)
-            x_r1, x_r2 = W_MAIN, W_MAIN + 130.0
-            y_r1, y_r2 = L_MAIN + 40.0, L_MAIN + 225.0
-            sc.add_poly([(x_r1, y_r1, 0), (x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r1, y_r2, 0)],
-                        "#64748b", stroke="#334155", sw=1.1, layer=4.4)
-            # Neat low concrete retaining curb around sunken steps (south & east edge, Z=0..+16)
-            sc.add_poly([(x_r2 - 12, y_r1, 16), (x_r2, y_r1, 16), (x_r2, y_r2, 16), (x_r2 - 12, y_r2, 16)],
-                        "#cbd5e1", stroke="#475569", sw=1.1, layer=4.6)
-            sc.add_poly([(x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r2, y_r2, 16), (x_r2, y_r1, 16)],
-                        "#94a3b8", stroke="#475569", sw=1.1, layer=4.6)
-            sc.add_poly([(x_r1, y_r1, 16), (x_r2, y_r1, 16), (x_r2, y_r1 + 12, 16), (x_r1, y_r1 + 12, 16)],
-                        "#cbd5e1", stroke="#475569", sw=1.1, layer=4.6)
-            # 3 step lines descending southward into sunken landing
-            for idx_s in range(3):
-                ys = y_r2 - idx_s * 26.0
-                sc.add_line((x_r1 + 4, ys, 2), (x_r2 - 12, ys, 2), stroke="#334155", sw=1.3, layer=4.7)
-            # Slim dark safety handrail along south & east curb of sunken basement steps
-            xr_h, yr_s, yr_n = x_r2 - 6.0, y_r1 + 6.0, y_r2 - 6.0
-            for px_h, py_h in [(W_MAIN + 6, yr_s), (xr_h, yr_s), (xr_h, (yr_s + yr_n) / 2.0), (xr_h, yr_n)]:
-                sc.add_line((px_h, py_h, 16), (px_h, py_h, 102), stroke="#334155", sw=2.1, layer=5.2, depth_bias=-4.0)
-            for zh, sw_h in [(102.0, 2.4), (60.0, 1.4)]:
-                sc.add_line((W_MAIN + 6, yr_s, zh), (xr_h, yr_s, zh), stroke="#334155", sw=sw_h, layer=5.2, depth_bias=-5.0)
-                sc.add_line((xr_h, yr_s, zh), (xr_h, yr_n, zh), stroke="#334155", sw=sw_h, layer=5.2, depth_bias=-5.0)
+            # FLAT KJELLER-/BODINNGANG ØST (Z=0,00 — 0 utetrinn, 0 betonggrop, 0 rekkverk! 10 innv. trinn!)
+            sc.add_poly([(W_MAIN, L_MAIN + 40.0, 4), (W_MAIN + 115.0, L_MAIN + 40.0, 4), (W_MAIN + 115.0, L_MAIN + 170.0, 4), (W_MAIN, L_MAIN + 170.0, 4)],
+                        "#94a3b8", stroke="#475569", sw=1.1, layer=4.4)
+            add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 4.0, 214.0, layer=5)
         # North wall of enclosed Kjellernedgang + Utebod (Y=1376, X=526..866 = 3,40 m) + centered M12×14 kors-sprosse window (X=636..756)!
         sc.add_poly([(PX2, PY_N, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (PX2, PY_N, 40)], "#64748b", stroke="#334155", sw=1.3, layer=4)
         sc.add_poly([(PX2, PY_N, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (PX2, PY_N, NZ_EAVES)],
@@ -465,34 +443,15 @@ def add_main_house_shell(sc: Scene3D, view: str):
             sc.add_poly(near_ann, "#1e293b", stroke="#0f172a", sw=1.8, layer=8)
             sc.add_line((NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), stroke="#475569", sw=1.8, layer=8, depth_bias=-6.0)
     elif view == "so":
-        # Clean east face of north overbygg + centered 110/210 door + landing + 3 north steps + handrail peeking behind main east wall (layer < 2)!
+        # Clean east face of north overbygg + centered FLAT 110/210 door + slate pad peeking behind main east wall (layer < 2)!
         sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.1, layer=1.0)
         sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)], "#f8fafc", stroke="#1e293b", sw=1.4, layer=1.0)
         for sz in range(68, int(NZ_EAVES) - 6, 28):
             sc.add_line((W_MAIN + 0.4, L_MAIN, sz), (W_MAIN + 0.4, PY_N, sz), stroke="#cbd5e1", sw=0.6, layer=1.0, depth_bias=-2.0, opacity=0.65)
-        # NEDTRAPPET KJELLERNEDGANG ØST (identisk med NØ: senket 110/210 dør + 3 trinn NED + støttemur/rekkverk KUN på nord-tilbygget!)
-        add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 4.0, 210.0, layer=1.2)
-        x_r1, x_r2 = W_MAIN, W_MAIN + 130.0
-        y_r1, y_r2 = L_MAIN + 40.0, L_MAIN + 225.0
-        sc.add_poly([(x_r1, y_r1, 0), (x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r1, y_r2, 0)],
-                    "#64748b", stroke="#334155", sw=1.0, layer=1.3)
-        sc.add_poly([(x_r2 - 12, y_r1, 16), (x_r2, y_r1, 16), (x_r2, y_r2, 16), (x_r2 - 12, y_r2, 16)],
-                    "#cbd5e1", stroke="#475569", sw=1.0, layer=1.4)
-        sc.add_poly([(x_r2, y_r1, 0), (x_r2, y_r2, 0), (x_r2, y_r2, 16), (x_r2, y_r1, 16)],
-                    "#94a3b8", stroke="#475569", sw=1.0, layer=1.4)
-        sc.add_poly([(x_r1, y_r1, 16), (x_r2, y_r1, 16), (x_r2, y_r1 + 12, 16), (x_r1, y_r1 + 12, 16)],
-                    "#cbd5e1", stroke="#475569", sw=1.0, layer=1.4)
-        sc.add_poly([(x_r1, y_r1, 0), (x_r2, y_r1, 0), (x_r2, y_r1, 16), (x_r1, y_r1, 16)],
-                    "#94a3b8", stroke="#475569", sw=1.0, layer=1.4)
-        for idx_s in range(3):
-            ys = y_r2 - idx_s * 26.0
-            sc.add_line((x_r1 + 4, ys, 2), (x_r2 - 12, ys, 2), stroke="#334155", sw=1.2, layer=1.5)
-        xr_h, yr_s, yr_n = x_r2 - 6.0, y_r1 + 6.0, y_r2 - 6.0
-        for px_h, py_h in [(W_MAIN + 6, yr_s), (xr_h, yr_s), (xr_h, (yr_s + yr_n) / 2.0), (xr_h, yr_n)]:
-            sc.add_line((px_h, py_h, 16), (px_h, py_h, 102), stroke="#334155", sw=1.8, layer=1.6, depth_bias=-4.0)
-        for zh, sw_h in [(102.0, 2.0), (60.0, 1.2)]:
-            sc.add_line((W_MAIN + 6, yr_s, zh), (xr_h, yr_s, zh), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
-            sc.add_line((xr_h, yr_s, zh), (xr_h, yr_n, zh), stroke="#334155", sw=sw_h, layer=1.6, depth_bias=-5.0)
+        # FLAT KJELLER-/BODINNGANG ØST (Z=0,00 — 0 betonggrop, 0 rekkverk!)
+        sc.add_poly([(W_MAIN, L_MAIN + 40.0, 4), (W_MAIN + 115.0, L_MAIN + 40.0, 4), (W_MAIN + 115.0, L_MAIN + 170.0, 4), (W_MAIN, L_MAIN + 170.0, 4)],
+                    "#94a3b8", stroke="#475569", sw=1.0, layer=1.2)
+        add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 4.0, 214.0, layer=1.3)
         # East roof slope of north annex
         sc.add_poly([(NM_X, L_MAIN, NZ_RIDGE), (NM_X, PY_N + N_OV, NZ_RIDGE), (W_MAIN + N_OV_S, PY_N + N_OV, NZ_OV), (W_MAIN + N_OV_S, L_MAIN, NZ_OV)],
                     "#1e293b", stroke="#0f172a", sw=1.5, layer=1.8)

@@ -8,29 +8,28 @@
 <text x="1000.0" y="182" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">PLAN KJELLER (U. ETG) — Nytt nord-tilbygg kjeller (5,95×2,10 m), ringmur vest (+76 cm) &amp; 3 nye 120×80 lysvinduer øst</text>
 <rect x="791.0" y="350.0" width="595.0" height="218.0" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.6"/>
 <rect x="821.0" y="380.0" width="535.0" height="188.0" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-<line x1="1080.0" y1="464.0" x2="1356.0" y2="464.0" stroke="#475569" stroke-width="2.0"/>
-<text x="1218.0" y="418.0" font-size="8.0" font-weight="700" fill="#334155" text-anchor="middle">Ny kjellerbod nord (~2,3 m²)</text>
-<rect x="1084.0" y="466.0" width="206.0" height="90.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
-<line x1="1104.6" y1="466.0" x2="1104.6" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1125.2" y1="466.0" x2="1125.2" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1145.8" y1="466.0" x2="1145.8" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1166.4" y1="466.0" x2="1166.4" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1187.0" y1="466.0" x2="1187.0" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1207.6" y1="466.0" x2="1207.6" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1228.2" y1="466.0" x2="1228.2" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1248.8" y1="466.0" x2="1248.8" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
-<line x1="1269.4" y1="466.0" x2="1269.4" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
-<path d="M 1272.0 511.0 L 1106.0 511.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
-<path d="M 1118.0 501.0 L 1106.0 511.0 L 1118.0 521.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
-<text x="1323.0" y="510.0" font-size="7.8" font-weight="700" fill="#475569" text-anchor="middle">Øvre</text>
-<text x="1188.0" y="544.0" font-size="8.0" font-weight="800" fill="#0f172a" text-anchor="middle">8 trinn ned (Ø→V)</text>
-<text x="950.0" y="455.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.01 Kjellernedgang</text>
-<text x="950.0" y="480.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~4,9 m²</text>
-<text x="950.0" y="502.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(nytt nord-tilbygg • tilleggsdel)</text>
-<rect x="1386.0" y="390.0" width="130.0" height="130.0" fill="#cbd5e1" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="6,4" opacity="0.82"/>
-<rect x="1386.0" y="315.0" width="130.0" height="75.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,4" opacity="0.8"/>
-<text x="1451.0" y="452.0" font-size="7.6" font-weight="700" fill="#0f172a" text-anchor="middle">Repos -0,54 m</text>
-<text x="1451.0" y="467.0" font-size="7.2" font-weight="700" fill="#0369a1" text-anchor="middle">3 trinn NED + sluk</text>
+<line x1="1062.0" y1="464.0" x2="1356.0" y2="464.0" stroke="#475569" stroke-width="2.0"/>
+<text x="1209.0" y="418.0" font-size="8.0" font-weight="700" fill="#334155" text-anchor="middle">Ny kjellerbod nord (~2,5 m²)</text>
+<rect x="1062.0" y="466.0" width="216.0" height="90.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+<line x1="1083.6" y1="466.0" x2="1083.6" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1105.2" y1="466.0" x2="1105.2" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1126.8" y1="466.0" x2="1126.8" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1148.4" y1="466.0" x2="1148.4" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1170.0" y1="466.0" x2="1170.0" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1191.6" y1="466.0" x2="1191.6" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1213.2" y1="466.0" x2="1213.2" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1234.8" y1="466.0" x2="1234.8" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="1256.4" y1="466.0" x2="1256.4" y2="556.0" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 1260.0 511.0 L 1084.0 511.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
+<path d="M 1096.0 501.0 L 1084.0 511.0 L 1096.0 521.0" fill="none" stroke="#334155" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="1317.0" y="510.0" font-size="7.8" font-weight="700" fill="#15803d" text-anchor="middle">Flatt</text>
+<text x="1170.0" y="544.0" font-size="7.8" font-weight="800" fill="#0f172a" text-anchor="middle">10 trinn ned (Ø→V • 20/24)</text>
+<text x="942.0" y="455.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.01 Kjellernedgang</text>
+<text x="942.0" y="480.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~4,5 m²</text>
+<text x="942.0" y="502.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(nytt nord-tilbygg • tilleggsdel)</text>
+<rect x="1386.0" y="395.0" width="110.0" height="125.0" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.85"/>
+<text x="1441.0" y="450.0" font-size="7.6" font-weight="800" fill="#15803d" text-anchor="middle">Flatt Z=0,00</text>
+<text x="1441.0" y="465.0" font-size="7.2" font-weight="700" fill="#047857" text-anchor="middle">(0 grop/utetrinn!)</text>
 <line x1="791.0" y1="308.0" x2="1386.0" y2="308.0" stroke="#b91c1c" stroke-width="2"/>
 <line x1="791.0" y1="294.0" x2="791.0" y2="322.0" stroke="#b91c1c" stroke-width="2"/>
 <line x1="1386.0" y1="294.0" x2="1386.0" y2="322.0" stroke="#b91c1c" stroke-width="2"/>
