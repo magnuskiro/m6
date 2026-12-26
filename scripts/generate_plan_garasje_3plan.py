@@ -28,7 +28,7 @@ S = 0.80  # px per cm
 GW = 690.0  # utv bredde V-Ø (cm)
 GL = 990.0  # utv lengde N-S (cm)
 WT = 25.0   # yttervegg tykkelse (cm)
-DIV_Y = 670.0  # skillevegg nord-kant (cm fra nord); 20 cm tykk -> 670..690 cm!
+DIV_Y = 725.0  # skillevegg nord-kant (cm fra nord); 20 cm tykk -> 725..745 cm! (44,8 m² garasje + 14,1 m² sykkelbod)
 DIV_T = 20.0   # bærende skillevegg tykkelse (cm)
 
 
@@ -223,43 +223,39 @@ def build_kjeller(ox, oy):
     d.text(GW + 16, 175, "Alt. port Ø (NØ)", size=9.6, weight="700", fill="#c2410c", rot=-90)
 
     # Østvinduer over terreng (østplen +23,25!)
-    d.win_v(GW - WT, 440, 560)
-    d.win_v(GW - WT, 790, 910)
+    d.win_v(GW - WT, 460, 580)
+    d.win_v(GW - WT, 830, 930)
 
-    # Innvendig dør U.01 <-> U.02 (X=165..255)
-    d.door_h(165, 255, DIV_Y, DIV_T, swing_dir="down", hinge="left", color="#0f172a")
+    # Innvendig dør U.01 <-> U.02 helt i vestenden (X=60..150, rett under 1.etg boddør!)
+    d.door_h(60, 150, DIV_Y, DIV_T, swing_dir="down", hinge="left", color="#0f172a")
 
-    # Trapp opp til 1. etg Bod (langs skillevegg Y=690..780, X=340..655: OPP Ø -> V eller V -> Ø)
-    # Husk: 1.etg->Loft går OPP Ø(655)->V(340), så Kjeller->1.etg går OPP Ø(655)->V(340) rett under (topp på 1.etg ved X=340)!
-    d.draw_stair_h(340, 655, 690, 780, steps=14, arrow_dir="left", label="OPP → 1. etg")
+    # Trapp opp til 1. etg Bod (langs skillevegg Y=745..835, X=340..655: OPP Ø -> V!)
+    d.draw_stair_h(340, 655, DIV_Y + DIV_T, DIV_Y + DIV_T + 90, steps=14, arrow_dir="left", label="OPP → 1. etg")
 
     # U.01 innhold: tilhenger / traktor / lagerreoler + sluk m/ sandfang
-    # Reoler langs vestvegg (X=25..90)
-    d.rect(28, 55, 62, 580, fill="#e2e8f0", stroke="#64748b", sw=1.4)
-    d.text(59, 345, "Dekk- / materialreoler (60 cm)", size=9.6, weight="700", fill="#475569", rot=-90)
-    # Tilhenger / båthenger / plenklipper i NØ-kjørefelt
-    d.rect(410, 90, 200, 400, fill="#ffedd5", stroke="#c2410c", sw=1.8, rx=10, dash="6,4")
-    d.text(510, 275, "Tilhenger / båt /", size=10.5, weight="800", fill="#9a3412")
-    d.text(510, 294, "hagetraktor / 3. bil", size=10.2, weight="700", fill="#c2410c")
-    # Sluk m/ sandfang + gravitasjonsdren øst
-    d.circle(510, 540, 14, fill="#bae6fd", stroke="#0284c7", sw=2.0)
-    d.line(524, 540, GW + 25, 540, stroke="#0284c7", sw=2.2, dash="5,4")
-    d.text(510, 574, "Sluk + grav.dren Ø (<+23,0)", size=9.5, weight="700", fill="#0369a1")
+    d.rect(28, 55, 62, 620, fill="#e2e8f0", stroke="#64748b", sw=1.4)
+    d.text(59, 365, "Dekk- / materialreoler (60 cm)", size=9.6, weight="700", fill="#475569", rot=-90)
+    d.rect(410, 90, 200, 420, fill="#ffedd5", stroke="#c2410c", sw=1.8, rx=10, dash="6,4")
+    d.text(510, 285, "Tilhenger / båt /", size=10.5, weight="800", fill="#9a3412")
+    d.text(510, 304, "hagetraktor / 3. bil", size=10.2, weight="700", fill="#c2410c")
+    d.circle(510, 585, 14, fill="#bae6fd", stroke="#0284c7", sw=2.0)
+    d.line(524, 585, GW + 25, 585, stroke="#0284c7", sw=2.2, dash="5,4")
+    d.text(510, 618, "Sluk + grav.dren Ø (<+23,0)", size=9.5, weight="700", fill="#0369a1")
 
     # Romtekst U.01
-    d.text(245, 290, "U.01 GARASJEKJELLER", size=13.0, weight="800", fill="#0f172a")
-    d.text(245, 312, "41,3 m² • 6,40 × 6,45 m", size=11.0, weight="700", fill="#475569")
-    d.text(245, 332, "H = 2,35 m (under 250 mm dekke)", size=10.2, weight="600", fill="#64748b")
+    d.text(245, 310, "U.01 GARASJEKJELLER", size=13.0, weight="800", fill="#0f172a")
+    d.text(245, 332, "44,8 m² • 6,40 × 7,00 m", size=11.0, weight="700", fill="#475569")
+    d.text(245, 352, "H = 2,35 m (under 250 mm dekke)", size=10.2, weight="600", fill="#64748b")
 
     # Romtekst U.02
-    d.text(200, 860, "U.02 SØR-KJELLER / HOBBY", size=12.0, weight="800", fill="#0f172a")
-    d.text(200, 882, "16,5 m² • 6,40 × 2,75 m", size=10.6, weight="700", fill="#475569")
-    d.text(200, 902, "Østvindu over terreng", size=9.8, weight="600", fill="#64748b")
+    d.text(225, 888, "U.02 SØR-KJELLER / HOBBY", size=11.5, weight="800", fill="#0f172a")
+    d.text(225, 908, "14,1 m² • 6,40 × 2,20 m", size=10.2, weight="700", fill="#475569")
+    d.text(225, 926, "Østvindu over terreng", size=9.4, weight="600", fill="#64748b")
 
     # Målsettinger
     d.dim_h(0, GW, GL + 52, "6,90 m (utv.) • 6,40 m (innv.)", color="#0f172a")
-    d.dim_v(-52, 0, DIV_Y, "6,70 m", color="#334155")
-    d.dim_v(-52, DIV_Y, GL, "3,20 m", color="#334155")
+    d.dim_v(-52, 0, DIV_Y, "7,25 m", color="#334155")
+    d.dim_v(-52, DIV_Y, GL, "2,65 m", color="#334155")
     return d.els
 
 
@@ -268,64 +264,70 @@ def build_1etg(ox, oy):
     d.rect(-45, -112, GW + 105, 58, fill="#0f172a", rx=8)
     d.rect(-45, -58, GW + 105, 5, fill="#10b981")
     d.text(GW / 2.0 + 8, -87, "2. 1. ETASJE — HOVEDPLAN (1:100)", size=16.5, weight="800", fill="#ffffff")
-    d.text(GW / 2.0 + 8, -68, "OK gulv +25,85 NN2000 • H = 2,65 m • 2× 5m SUV + benk Ø + sykkelbod SV", size=11.0, weight="600", fill="#a7f3d0")
+    d.text(GW / 2.0 + 8, -68, "OK gulv +25,85 NN2000 • H = 2,65 m • 2× 5m SUV + benk SØR + sykkelbod SV", size=11.0, weight="600", fill="#a7f3d0")
 
     draw_shell(d, wall_fill="#334155", div_wall=True, floor_north="#ffffff", floor_south="#f0fdf4")
 
-    # 2 × 2,75 m brede × 2,40 m høye isolerte SUV-porter mot VEST (tunet)!
-    # Nord-port P1: Y=55..330 (2,75 m); Midtpilar: Y=330..375 (0,45 m); Sør-port P2: Y=375..650 (2,75 m)!
-    d.garage_port_v(0, 55, 330, thick=WT, color="#1d4ed8", label="Port P1: 2,75×2,40 m")
-    d.garage_port_v(0, 375, 650, thick=WT, color="#1d4ed8", label="Port P2: 2,75×2,40 m")
+    # 2 × 2,75 m brede × 2,40 m høye isolerte SUV-porter mot VEST — skjøvet nordover for 1,50 m arbeidsbenk-sone mot sør!
+    # Nord-port P1: Y=40..315 (2,75 m); Midtpilar: Y=315..350 (0,35 m); Sør-port P2: Y=350..625 (2,75 m)!
+    d.garage_port_v(0, 40, 315, thick=WT, color="#1d4ed8", label="Port P1: 2,75×2,40 m")
+    d.garage_port_v(0, 350, 625, thick=WT, color="#1d4ed8", label="Port P2: 2,75×2,40 m")
 
-    # Nordvinduer (2 × 120×140 som arkitektens fasade nordvest!)
+    # Nordvinduer (2 × 120×140 som arkitektens fasade nordvest!) + dagslysvindu øst over verkstedsone!
     d.win_h(140, 260, 0)
     d.win_h(410, 530, 0)
+    d.win_v(GW - WT, 540, 660)
 
-    # Bod-vinduer (vest 120×140 mot tunet + øst 120×140!)
-    d.win_v(0, 770, 890)
-    d.win_v(GW - WT, 790, 910)
+    # Bod-vinduer (vest 120×140 mot tunet + øst 100×140!)
+    d.win_v(0, 795, 915)
+    d.win_v(GW - WT, 830, 930)
 
-    # YTTERDØR BOD: HELT VEST PÅ SØRVEGGEN (X=48..148, Y=965..990) — korteste vei (4,0 m) til grovinngang!
+    # YTTERDØR BOD: HELT VEST PÅ SØRVEGGEN (X=48..148, Y=965..990) — rett inn i bod og videre rett inn i garasje!
     d.door_h(48, 148, GL - WT, WT, swing_dir="down", hinge="left", color="#059669")
     d.text(165, GL + 32, "← Dør SV: 4,0 m rett til grovinngang", size=10.5, weight="800", fill="#059669", anchor="start")
 
-    # Innvendig dør 1.01 Garasje <-> 1.02 Bod (X=165..255)
-    d.door_h(165, 255, DIV_Y, DIV_T, swing_dir="down", hinge="left", color="#0f172a")
+    # Innvendig dør 1.01 Garasje <-> 1.02 Bod HELT I VEST (X=60..150, som KB A-105PS!) -> 4,95 m ubrutt benkvegg mot øst!
+    d.door_h(60, 150, DIV_Y, DIV_T, swing_dir="down", hinge="left", color="#0f172a")
 
-    # 0,65 m dyp ARBEIDSBENK langs hele østveggen i garasjedelen (X=598..663, Y=30..665)!
-    d.rect(598, 30, 65, 635, fill="#fde68a", stroke="#b45309", sw=1.8)
-    d.text(631, 345, "ARBEIDSBENK & VERKTØY (65 cm × 6,35 m)", size=10.2, weight="800", fill="#92400e", rot=-90)
+    # 0,65 m dyp ARBEIDSBENK MOT SØRVEGGEN AV BILDELEN (X=175..660, Y=660..725 = 4,85 m lang!) + oppbevaring/skap langs øst!
+    d.rect(175, DIV_Y - 65, 485, 65, fill="#fde68a", stroke="#b45309", sw=2.0)
+    d.text(418, DIV_Y - 28, "ARBEIDSBENK & VERKTØYVEGG MOT SØR (4,85 m × 65 cm)", size=10.4, weight="800", fill="#92400e")
 
-    # 2 stk elbilladere på øst/nord-vegg
-    d.rect(580, 175, 16, 26, fill="#10b981", stroke="#065f46", sw=1.2)
-    d.rect(580, 495, 16, 26, fill="#10b981", stroke="#065f46", sw=1.2)
+    # Smale veggskap/ladere på østvegg (X=635..663) — fortsatt >1,05 m fri gang/arbeidsplass bak bilene!
+    d.rect(635, 115, 28, 410, fill="#f1f5f9", stroke="#64748b", sw=1.3, dash="4,3")
+    d.text(649, 320, "Skap / ladevegg Ø", size=9.0, weight="700", fill="#475569", rot=-90)
+    d.rect(616, 165, 16, 26, fill="#10b981", stroke="#065f46", sw=1.2)
+    d.rect(616, 465, 16, 26, fill="#10b981", stroke="#065f46", sw=1.2)
 
     # 2 fulle 5,00 × 2,00 m SUV-biler med åpne bildører!
-    # Bil-lengde 500 cm: X = 65..565 (40 cm foran port, 33 cm foran arbeidsbenk -> totalt 73 cm gangmargin!)
-    # P1 senter Y = 192.5 (70 cm fra nordvegg!), P2 senter Y = 507.5 (63 cm fra sør-skillevegg, 115 cm mellom bilene!)
-    d.draw_suv(315, 192.5, length=500.0, width=200.0, open_doors=True, label="P1: 5,0 × 2,0 m SUV")
-    d.draw_suv(315, 507.5, length=500.0, width=200.0, open_doors=True, label="P2: 5,0 × 2,0 m SUV")
+    # Bil-lengde 500 cm: X = 55..555 (30 cm fra port, hele 1,10 m fri arbeids-/gangplass mot østveggen!)
+    # P1 senter Y = 177,5 (52,5 cm fra nordvegg), P2 senter Y = 477,5 (1,00 m mellom bilene, 82,5 cm arbeidsplass foran 65 cm sørbenk!)
+    d.draw_suv(305, 177.5, length=500.0, width=200.0, open_doors=True, label="P1: 5,0 × 2,0 m SUV")
+    d.draw_suv(305, 477.5, length=500.0, width=200.0, open_doors=True, label="P2: 5,0 × 2,0 m SUV")
 
-    # Klaring-notat mellom bilene (i ren hvit pille over dørspissene)
-    d.rect(95, 338, 250, 24, fill="#ffffff", stroke="#a7f3d0", sw=1.2, rx=4, opacity=0.95)
-    d.text(220, 354, "1,15 m mellom biler — full døråpning!", size=10.2, weight="800", fill="#047857")
+    # Klaring-notater (rene hvite piller)
+    d.rect(92, 315, 256, 23, fill="#ffffff", stroke="#a7f3d0", sw=1.2, rx=4, opacity=0.96)
+    d.text(220, 331, "1,00 m mellom biler — full døråpning!", size=10.0, weight="800", fill="#047857")
+    d.rect(250, 616, 275, 22, fill="#ffffff", stroke="#fde68a", sw=1.2, rx=4, opacity=0.96)
+    d.text(388, 631, "82 cm fri ståplass foran benk (m/ 2 biler inne!)", size=9.6, weight="800", fill="#92400e")
+    d.text(596, 328, "1,10 m fri bak biler", size=9.6, weight="800", fill="#0369a1", rot=-90)
 
-    # Stablet trapp i 1.02 Bod: OPP til Loft (Ø->V langs skillevegg Y=690..780, X=340..655) + NED til Kjeller rett under!
-    d.draw_stair_h(340, 655, 690, 780, steps=15, arrow_dir="left", label="OPP Loft / NED Kj.")
+    # Stablet trapp i 1.02 Bod: OPP til Loft (Ø->V langs skillevegg Y=745..835, X=340..655) + NED til Kjeller rett under!
+    d.draw_stair_h(340, 655, DIV_Y + DIV_T, DIV_Y + DIV_T + 90, steps=15, arrow_dir="left", label="OPP Loft / NED Kj.")
 
-    # Sykkelstativer / ski / barnevogn i 1.02 Bod (sørvegg øst + vestvegg)
-    d.rect(340, 908, 280, 52, fill="#dbeafe", stroke="#1d4ed8", sw=1.4, rx=4)
-    d.text(480, 938, "Sykler (5–6 stk) / ski / barnevogn", size=10.0, weight="700", fill="#1e3a8a")
+    # Sykkelstativer / ski / barnevogn i 1.02 Bod (sørvegg øst — 1,30 m fri gang foran trapp!)
+    d.rect(355, 912, 280, 48, fill="#dbeafe", stroke="#1d4ed8", sw=1.4, rx=4)
+    d.text(495, 940, "Sykler (5–6 stk) / ski / barnevogn", size=9.8, weight="700", fill="#1e3a8a")
 
     # Romtekst 1.02 Bod
-    d.text(225, 845, "1.02 SYKKEL- & UTSTYRSBOD", size=12.0, weight="800", fill="#065f46")
-    d.text(225, 866, "17,6 m² • 6,40 × 2,75 m", size=10.6, weight="700", fill="#047857")
-    d.text(225, 886, "Isolert • Dør helt vest på sørvegg", size=9.8, weight="600", fill="#065f46")
+    d.text(230, 868, "1.02 SYKKEL- & UTSTYRSBOD", size=11.5, weight="800", fill="#065f46")
+    d.text(230, 888, "14,1 m² • 6,40 × 2,20 m", size=10.2, weight="700", fill="#047857")
+    d.text(230, 906, "Isolert • Dør SV rett mot hus", size=9.4, weight="600", fill="#065f46")
 
     # Målsettinger
-    d.dim_h(0, GW, GL + 64, "6,90 m (utv.) • 6,40 m (5 m bil + 0,65 m benk + 0,75 m)", color="#0f172a")
-    d.dim_v(GW + 42, 0, DIV_Y, "6,70 m (Garasje 41,3 m²)", color="#1d4ed8", right=True)
-    d.dim_v(GW + 42, DIV_Y, GL, "3,20 m (Bod 17,6 m²)", color="#059669", right=True)
+    d.dim_h(0, GW, GL + 64, "6,90 m (utv.) • 6,40 m (5 m bil + 1,10 m fri sone Ø)", color="#0f172a")
+    d.dim_v(GW + 42, 0, DIV_Y, "7,25 m (Garasje 44,8 m²)", color="#1d4ed8", right=True)
+    d.dim_v(GW + 42, DIV_Y, GL, "2,65 m (Bod 14,1 m²)", color="#059669", right=True)
     return d.els
 
 
@@ -366,10 +368,10 @@ def build_loft(ox, oy):
     d.rect(438, 260, 72, 118, fill="#bae6fd", stroke="#0284c7", sw=1.8, dash="4,3")
     d.text(474, 323, "Velux", size=9.2, weight="800", fill="#0369a1")
 
-    # Trappeåpning (X=340..585, Y=690..780 — ankomst rett under mønet ved X=340 med H=2,41 m!) + rekkverk
-    d.draw_stair_h(340, 585, 690, 780, steps=12, arrow_dir="right", label="NED → 1. etg")
-    d.line(340, 688, 525, 688, stroke="#0f172a", sw=2.6)
-    d.line(340, 782, 525, 782, stroke="#0f172a", sw=2.6)
+    # Trappeåpning (X=340..585, Y=745..835 — rett over trappen i 1. etg Bod!) + rekkverk
+    d.draw_stair_h(340, 585, DIV_Y + DIV_T, DIV_Y + DIV_T + 90, steps=12, arrow_dir="right", label="NED → 1. etg")
+    d.line(340, DIV_Y + DIV_T - 2, 525, DIV_Y + DIV_T - 2, stroke="#0f172a", sw=2.6)
+    d.line(340, DIV_Y + DIV_T + 92, 525, DIV_Y + DIV_T + 92, stroke="#0f172a", sw=2.6)
 
     # Eksempelmøblering: hjemmekontor / hobby / sesonglager
     d.rect(250, 95, 190, 70, fill="#dbeafe", stroke="#1d4ed8", sw=1.4, rx=5)
@@ -457,8 +459,8 @@ def build_section_and_notes():
     # 2,15 m basement port indication on East/NE
     line_s(6.9, 23.25, 6.9, 25.40, stroke="#ea580c", sw=4.0, dash="5,3")
     txt_s(7.2, 24.45, "Kjellerport NØ (2,15 m)", sz=9.8, w="800", fill="#c2410c", anc="start")
-    # Workbench on east wall 1F
-    poly_s([(6.0, Z_1F), (6.65, Z_1F), (6.65, Z_1F + 0.90), (6.0, Z_1F + 0.90)], "#fde68a", stroke="#b45309", sw=1.3)
+    # Wall cabinets / EV chargers on east wall 1F (workbench is along south wall!)
+    poly_s([(6.35, Z_1F + 1.10), (6.65, Z_1F + 1.10), (6.65, Z_1F + 2.15), (6.35, Z_1F + 2.15)], "#f1f5f9", stroke="#64748b", sw=1.2)
 
     # Labels inside section rooms
     txt_s(3.45, 24.55, "KJELLER • H = 2,35 m (+23,25)", sz=11.0, w="800", fill="#1e293b")
@@ -477,18 +479,19 @@ def build_section_and_notes():
     rows = [
         ("AREAL & BYA:", "#0f172a", "Fotavtrykk 6,90 × 9,90 m = 68,3 m² BYA • Samlet gulvareal ca. 151 m² (Kjeller 58 + 1. etg 59 + Loft 34 m²)."),
         ("PLASSERING:", "#1d4ed8", "Vestvegg på linje med husets østvegg • 4,07 m fri klaring til ALT 4 (5,07 m til 2,10 m) • ~10,3 m til Myrteveien."),
-        ("5 m SUV-BILER:", "#059669", "2× 2,75 × 2,40 m isolerte porter (tar SUV m/ takboks) • 1,15 m mellom bilene (full døråpning) + 65 cm arbeidsbenk Ø."),
-        ("SYKKELBOD SV:", "#047857", "17,6 m² isolert bod mot sør med ytterdør helt vest på sørveggen — kun 4,0 m rett bort til husets grovinngang!"),
-        ("STABLET TRAPP:", "#b45309", "Trapp til kjeller & loft ligger rett over hverandre i boden (kun 2,8 m² fotavtrykk, fri høyde ≥2,07 m TEK17)."),
+        ("5 m SUV-BILER:", "#059669", "44,8 m² bil-/verksteddel • 2× 2,75×2,40 m isol. porter • 1,00 m mellom biler + 1,10 m fri bak bilene!"),
+        ("BENK MOT SØR:", "#b45309", "4,85 m × 65 cm arbeidsbenk mot sørveggen m/ 82 cm ståplass — fullt brukbar inne selv med 2 biler parkert!"),
+        ("SYKKELBOD SV:", "#047857", "14,1 m² isolert bod mot sør m/ ytterdør SV + rett-frem boddør (kun 4,0 m til husets grovinngang!)."),
+        ("STABLET TRAPP:", "#7c3aed", "Trapp til kjeller & loft rett over hverandre i boden (2,8 m² fotavtrykk, fri høyde ≥2,07 m TEK17)."),
         ("KJELLER & NØ:", "#ea580c", "250 mm isolert betong/thermomur + 250 mm betongdekke (bil/løftebukk) • Port 2,60×2,15 m i NØ-hjørnet • Gravitasjonsdren."),
         ("TAK & LOFT:", "#2563eb", "32,7° A-takstoler (eksakt lik hovedhuset!) + 55 cm knevegg → 2,44 m mønehøyde inne, 33,8 m² loftsrom, møne +5,66 m."),
         ("BYGGEFASE:", "#475569", "Kjeller + betongdekke tas i DP02 (grunnarbeid/stordriftsfordel) — treverk over dekke kan bygges selv i neste etappe!"),
     ]
     for i, (k, col, val) in enumerate(rows):
-        ry = ny0 + 66 + i * 38.5
-        els.append(f'<rect x="{nx0+18}" y="{ry-15}" width="138" height="23" rx="4" fill="{col}"/>')
-        els.append(f'<text x="{nx0+87}" y="{ry+1}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#ffffff">{esc(k)}</text>')
-        els.append(f'<text x="{nx0+170}" y="{ry+1}" font-size="12.2" font-weight="600" fill="#1e293b">{esc(val)}</text>')
+        ry = ny0 + 62 + i * 34.5
+        els.append(f'<rect x="{nx0+18}" y="{ry-14}" width="138" height="22" rx="4" fill="{col}"/>')
+        els.append(f'<text x="{nx0+87}" y="{ry+1}" text-anchor="middle" font-size="10.6" font-weight="800" fill="#ffffff">{esc(k)}</text>')
+        els.append(f'<text x="{nx0+170}" y="{ry+1}" font-size="12.0" font-weight="600" fill="#1e293b">{esc(val)}</text>')
 
     return els
 
@@ -500,7 +503,7 @@ def main():
     els.append(f'<rect x="0" y="0" width="{W}" height="96" fill="#0f172a"/>')
     els.append(f'<rect x="0" y="90" width="{W}" height="6" fill="#10b981"/>')
     els.append(f'<text x="40" y="46" font-size="30" font-weight="800" fill="#ffffff">{esc("FREMTIDIG GARASJE (6,90 × 9,90 m) — ALLE 3 PLAN + TVERRSNITT (1:100)")}</text>')
-    els.append(f'<text x="40" y="76" font-size="15.5" font-weight="500" fill="#cbd5e1">{esc("Myrteveien 6 (Gnr 140 / Bnr 371, Tolvsrød) • Kjeller m/ NØ-port + 1. etg (2× 5m SUV, arbeidsbenk Ø, sykkelbod SV) + 32,7° A-takstol-loft")}</text>')
+    els.append(f'<text x="40" y="76" font-size="15.5" font-weight="500" fill="#cbd5e1">{esc("Myrteveien 6 (Gnr 140 / Bnr 371, Tolvsrød) • Kjeller m/ NØ-port + 1. etg (44,8 m² bil/verksted m/ 4,85 m sørbenk + 14,1 m² sykkelbod SV) + 32,7° loft")}</text>')
 
     # North Arrow top-right of banner
     nx, ny = W - 64, 48
