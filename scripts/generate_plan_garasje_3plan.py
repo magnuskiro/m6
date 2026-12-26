@@ -224,33 +224,42 @@ def build_kjeller(ox, oy):
 
     # Østvinduer over terreng (østplen +23,25!)
     d.win_v(GW - WT, 460, 580)
-    d.win_v(GW - WT, 830, 930)
+    d.win_v(GW - WT, 850, 945)
 
-    # Innvendig dør U.01 <-> U.02 helt i vestenden (X=60..150, rett under 1.etg boddør!)
-    d.door_h(60, 150, DIV_Y, DIV_T, swing_dir="down", hinge="left", color="#0f172a")
+    # DIREKTE DØR U.01 <-> TRAPPEN I ØST (X=575..665, Y=725..745) — 0 METER OMVEI GJENNOM U.02 BOD!
+    d.door_h(575, 665, DIV_Y, DIV_T, swing_dir="up", hinge="right", color="#059669")
 
-    # Trapp opp til 1. etg Bod (langs skillevegg Y=745..835, X=340..655: OPP Ø -> V!)
-    d.draw_stair_h(340, 655, DIV_Y + DIV_T, DIV_Y + DIV_T + 90, steps=14, arrow_dir="left", label="OPP → 1. etg")
+    # Trapp fra 1. etg Bod NED til flatt repos (X=575..665) rett ved døra inn til U.01 Garasjekjeller!
+    # Trappeløp X=285 (topp i 1.etg) -> X=575 (bunn i kjeller, 14 opptrinn), flatt 90×95 cm repos X=575..665!
+    d.draw_stair_h(285, 575, DIV_Y + DIV_T, DIV_Y + DIV_T + 90, steps=14, arrow_dir="left", label="OPP → 1. etg")
+    # Flatt trapperepos / forstue rett ved døra inn i U.01 (X=575..665, Y=745..845)
+    d.rect(575, DIV_Y + DIV_T, 90, 95, fill="#dcfce7", stroke="#15803d", sw=1.6, dash="4,3")
+    d.text(620, DIV_Y + DIV_T + 46, "Repos", size=9.2, weight="800", fill="#166534")
+    d.text(620, DIV_Y + DIV_T + 60, "0 m → U.01!", size=8.6, weight="800", fill="#059669")
+    # Skillevegg/åpning mot lukket U.02 bod i vest (valgfri lettvegg/dør ved X=575, Y=835..965!)
+    d.line(575, DIV_Y + DIV_T + 95, 575, GL - WT, stroke="#64748b", sw=1.4, dash="5,4")
 
     # U.01 innhold: tilhenger / traktor / lagerreoler + sluk m/ sandfang
-    d.rect(28, 55, 62, 620, fill="#e2e8f0", stroke="#64748b", sw=1.4)
-    d.text(59, 365, "Dekk- / materialreoler (60 cm)", size=9.6, weight="700", fill="#475569", rot=-90)
+    d.rect(28, 55, 62, 635, fill="#e2e8f0", stroke="#64748b", sw=1.4)
+    d.text(59, 372, "Dekk- / materialreoler (60 cm)", size=9.6, weight="700", fill="#475569", rot=-90)
     d.rect(410, 90, 200, 420, fill="#ffedd5", stroke="#c2410c", sw=1.8, rx=10, dash="6,4")
     d.text(510, 285, "Tilhenger / båt /", size=10.5, weight="800", fill="#9a3412")
     d.text(510, 304, "hagetraktor / 3. bil", size=10.2, weight="700", fill="#c2410c")
-    d.circle(510, 585, 14, fill="#bae6fd", stroke="#0284c7", sw=2.0)
-    d.line(524, 585, GW + 25, 585, stroke="#0284c7", sw=2.2, dash="5,4")
-    d.text(510, 618, "Sluk + grav.dren Ø (<+23,0)", size=9.5, weight="700", fill="#0369a1")
+    d.circle(475, 585, 14, fill="#bae6fd", stroke="#0284c7", sw=2.0)
+    d.line(489, 585, GW + 25, 585, stroke="#0284c7", sw=2.2, dash="5,4")
+    d.text(465, 618, "Sluk + grav.dren Ø (<+23,0)", size=9.5, weight="700", fill="#0369a1")
+    # Grønn ganglinje fra repos rett inn i U.01 mot NØ-porten
+    d.line(620, DIV_Y + DIV_T + 15, 620, 560, stroke="#059669", sw=2.0, dash="5,4")
 
     # Romtekst U.01
     d.text(245, 310, "U.01 GARASJEKJELLER", size=13.0, weight="800", fill="#0f172a")
     d.text(245, 332, "44,8 m² • 6,40 × 7,00 m", size=11.0, weight="700", fill="#475569")
     d.text(245, 352, "H = 2,35 m (under 250 mm dekke)", size=10.2, weight="600", fill="#64748b")
 
-    # Romtekst U.02
-    d.text(225, 888, "U.02 SØR-KJELLER / HOBBY", size=11.5, weight="800", fill="#0f172a")
-    d.text(225, 908, "14,1 m² • 6,40 × 2,20 m", size=10.2, weight="700", fill="#475569")
-    d.text(225, 926, "Østvindu over terreng", size=9.4, weight="600", fill="#64748b")
+    # Romtekst U.02 (nå 100 % fri for gjennomgangstrafikk!)
+    d.text(260, 888, "U.02 SØR-KJELLER / HOBBY (0 gjennomgang!)", size=11.0, weight="800", fill="#0f172a")
+    d.text(260, 908, "12,5 m² skjermet bod • 5,45 × 2,20 m", size=10.0, weight="700", fill="#475569")
+    d.text(260, 926, "Inngang rett fra trapperepos i øst", size=9.4, weight="600", fill="#64748b")
 
     # Målsettinger
     d.dim_h(0, GW, GL + 52, "6,90 m (utv.) • 6,40 m (innv.)", color="#0f172a")
@@ -312,17 +321,22 @@ def build_1etg(ox, oy):
     d.text(388, 631, "82 cm fri ståplass foran benk (m/ 2 biler inne!)", size=9.6, weight="800", fill="#92400e")
     d.text(596, 328, "1,10 m fri bak biler", size=9.6, weight="800", fill="#0369a1", rot=-90)
 
-    # Stablet trapp i 1.02 Bod: OPP til Loft (Ø->V langs skillevegg Y=745..835, X=340..655) + NED til Kjeller rett under!
-    d.draw_stair_h(340, 655, DIV_Y + DIV_T, DIV_Y + DIV_T + 90, steps=15, arrow_dir="left", label="OPP Loft / NED Kj.")
+    # Stablet trapp i 1.02 Bod:
+    #   - NED til Kjeller starter ved X=285 (kun 1,3 m rett fra SV-døra!) -> lander ved repos + direkte U.01-dør i øst!
+    #   - OPP til Loft starter ved X=655 (SØ-hjørne) -> går rett over kjellertrappen opp til 2,44 m møne ved X=340!
+    d.draw_stair_h(285, 655, DIV_Y + DIV_T, DIV_Y + DIV_T + 90, steps=16, arrow_dir="right", label="NED Kj. (→) / OPP Loft (←)")
+    # Diskret påstigningspil fra SV-dør til kjellertrapp (X=285) og til garasjedør (X=105)
+    d.line(105, GL - WT - 10, 105, DIV_Y + 25, stroke="#059669", sw=1.8, dash="4,3")
+    d.line(105, DIV_Y + DIV_T + 45, 280, DIV_Y + DIV_T + 45, stroke="#ea580c", sw=1.8, dash="4,3")
 
-    # Sykkelstativer / ski / barnevogn i 1.02 Bod (sørvegg øst — 1,30 m fri gang foran trapp!)
-    d.rect(355, 912, 280, 48, fill="#dbeafe", stroke="#1d4ed8", sw=1.4, rx=4)
-    d.text(495, 940, "Sykler (5–6 stk) / ski / barnevogn", size=9.8, weight="700", fill="#1e3a8a")
+    # Sykkelstativer / ski / barnevogn langs sørvegg midt (X=280..540 — SØ-hjørnet X=545..665 holdes fritt til loftstrapp!)
+    d.rect(290, 912, 255, 48, fill="#dbeafe", stroke="#1d4ed8", sw=1.4, rx=4)
+    d.text(418, 940, "Sykler (5–6 stk) / ski / vogn", size=9.6, weight="700", fill="#1e3a8a")
 
     # Romtekst 1.02 Bod
-    d.text(230, 868, "1.02 SYKKEL- & UTSTYRSBOD", size=11.5, weight="800", fill="#065f46")
-    d.text(230, 888, "14,1 m² • 6,40 × 2,20 m", size=10.2, weight="700", fill="#047857")
-    d.text(230, 906, "Isolert • Dør SV rett mot hus", size=9.4, weight="600", fill="#065f46")
+    d.text(215, 868, "1.02 SYKKEL- & UTSTYRSBOD", size=11.0, weight="800", fill="#065f46")
+    d.text(215, 888, "14,1 m² • 6,40 × 2,20 m", size=10.0, weight="700", fill="#047857")
+    d.text(215, 906, "1,3 m til kjellertrapp • rett til bil", size=9.2, weight="600", fill="#065f46")
 
     # Målsettinger
     d.dim_h(0, GW, GL + 64, "6,90 m (utv.) • 6,40 m (5 m bil + 1,10 m fri sone Ø)", color="#0f172a")
@@ -482,7 +496,7 @@ def build_section_and_notes():
         ("5 m SUV-BILER:", "#059669", "44,8 m² bil-/verksteddel • 2× 2,75×2,40 m isol. porter • 1,00 m mellom biler + 1,10 m fri bak bilene!"),
         ("BENK MOT SØR:", "#b45309", "4,85 m × 65 cm arbeidsbenk mot sørveggen m/ 82 cm ståplass — fullt brukbar inne selv med 2 biler parkert!"),
         ("SYKKELBOD SV:", "#047857", "14,1 m² isolert bod mot sør m/ ytterdør SV + rett-frem boddør (kun 4,0 m til husets grovinngang!)."),
-        ("STABLET TRAPP:", "#7c3aed", "Trapp til kjeller & loft rett over hverandre i boden (2,8 m² fotavtrykk, fri høyde ≥2,07 m TEK17)."),
+        ("STABLET TRAPP:", "#7c3aed", "Kjellertrapp starter 1,3 m fra SV-dør → lander på repos RETT ved dør inn i U.01 (0 m gjennom kjellerbod!)."),
         ("KJELLER & NØ:", "#ea580c", "250 mm isolert betong/thermomur + 250 mm betongdekke (bil/løftebukk) • Port 2,60×2,15 m i NØ-hjørnet • Gravitasjonsdren."),
         ("TAK & LOFT:", "#2563eb", "32,7° A-takstoler (eksakt lik hovedhuset!) + 55 cm knevegg → 2,44 m mønehøyde inne, 33,8 m² loftsrom, møne +5,66 m."),
         ("BYGGEFASE:", "#475569", "Kjeller + betongdekke tas i DP02 (grunnarbeid/stordriftsfordel) — treverk over dekke kan bygges selv i neste etappe!"),
