@@ -3,7 +3,7 @@
   <rect x="0" y="0" width="2400" height="96" fill="#0f172a"/>
   <rect x="0" y="90" width="2400" height="6" fill="#10b981"/>
   <text x="40" y="46" font-size="30" font-weight="800" fill="#ffffff">FREMTIDIG GARASJE (6,90 × 9,90 m) — ALLE 3 PLAN + TVERRSNITT (1:100)</text>
-  <text x="40" y="76" font-size="15.5" font-weight="500" fill="#cbd5e1">Myrteveien 6 (Gnr 140 / Bnr 371, Tolvsrød) • Kjeller m/ NØ-port + 1. etg (44,8 m² bil/verksted m/ 4,85 m sørbenk + 14,1 m² sykkelbod SV) + 32,7° loft</text>
+  <text x="40" y="76" font-size="15.5" font-weight="500" fill="#cbd5e1">Myrteveien 6 (Gnr 140 / Bnr 371, Tolvsrød) • Kjeller m/ NØ-port + 1. etg (44,8 m² bil/verksted m/ 3,95 m sørbenk &amp; slange/luft-sone + 14,1 m² bod) + 32,7° loft</text>
   <circle cx="2336" cy="48" r="26" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
   <polygon points="2336,30 2344,55 2336,49 2328,55" fill="#ffffff"/>
   <text x="2336" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#38bdf8">N</text>
@@ -114,11 +114,13 @@
   <line x1="958.4" y1="1017.0" x2="958.4" y2="1097.0" stroke="#059669" stroke-width="2.6"/>
   <polyline points="1038.4,1017.0 1037.7,1027.4 1035.7,1037.7 1032.3,1047.6 1027.7,1057.0 1021.9,1065.7 1015.0,1073.6 1007.1,1080.5 998.4,1086.3 989.0,1090.9 979.1,1094.3 968.8,1096.3 958.4,1097.0" fill="none" stroke="#059669" stroke-width="1.2" stroke-dasharray="4,3"/>
   <text x="1052.0" y="1042.6" text-anchor="start" font-size="10.5" font-weight="800" fill="#059669">← Dør SV: 4,0 m rett til grovinngang</text>
-  <rect x="968.0" y="805.0" width="72.0" height="16.0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
-  <line x1="968.0" y1="821.0" x2="968.0" y2="893.0" stroke="#0f172a" stroke-width="2.6"/>
-  <polyline points="1040.0,821.0 1039.4,830.4 1037.5,839.6 1034.5,848.6 1030.4,857.0 1025.1,864.8 1018.9,871.9 1011.8,878.1 1004.0,883.4 995.6,887.5 986.6,890.5 977.4,892.4 968.0,893.0" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4,3"/>
-  <rect x="1060.0" y="753.0" width="388.0" height="52.0" fill="#fde68a" stroke="#b45309" stroke-width="2.0"/>
-  <text x="1254.4" y="782.6" text-anchor="middle" font-size="10.4" font-weight="800" fill="#92400e">ARBEIDSBENK &amp; VERKTØYVEGG MOT SØR (4,85 m × 65 cm)</text>
+  <rect x="1048.0" y="805.0" width="72.0" height="16.0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <line x1="1048.0" y1="821.0" x2="1048.0" y2="893.0" stroke="#0f172a" stroke-width="2.6"/>
+  <polyline points="1120.0,821.0 1119.4,830.4 1117.5,839.6 1114.5,848.6 1110.4,857.0 1105.1,864.8 1098.9,871.9 1091.8,878.1 1084.0,883.4 1075.6,887.5 1066.6,890.5 1057.4,892.4 1048.0,893.0" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="944.0" y="777.0" width="97.6" height="28.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" rx="3"/>
+  <text x="992.8" y="793.8" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0369a1">Slange/luft/støvs.</text>
+  <rect x="1132.0" y="753.0" width="316.0" height="52.0" fill="#fde68a" stroke="#b45309" stroke-width="2.0"/>
+  <text x="1289.6" y="782.6" text-anchor="middle" font-size="10.2" font-weight="800" fill="#92400e">ARBEIDSBENK &amp; VERKTØYVEGG (3,95 m × 65 cm)</text>
   <rect x="1428.0" y="317.0" width="22.4" height="328.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
   <text x="1439.2" y="481.0" text-anchor="middle" font-size="9.0" font-weight="700" fill="#475569" transform="rotate(-90 1439.2 481.0)">Skap / ladevegg Ø</text>
   <rect x="1412.8" y="357.0" width="12.8" height="20.8" fill="#10b981" stroke="#065f46" stroke-width="1.2"/>
@@ -164,13 +166,15 @@
   <polygon points="1432.8,857.0 1418.4,849.8 1418.4,864.2" fill="#92400e" stroke="none" stroke-width="1.5"/>
   <rect x="1207.7" y="847.4" width="176.6" height="19.2" fill="#ffffff" stroke="#b45309" stroke-width="1.1" rx="4"/>
   <text x="1296.0" y="860.2" text-anchor="middle" font-size="9.4" font-weight="800" fill="#92400e">NED Kj. (→) / OPP Loft (←)</text>
-  <line x1="1004.0" y1="989.0" x2="1004.0" y2="825.0" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3"/>
-  <line x1="1004.0" y1="857.0" x2="1144.0" y2="857.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,3"/>
-  <rect x="1152.0" y="954.6" width="204.0" height="38.4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4" rx="4"/>
-  <text x="1254.4" y="977.0" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1e3a8a">Sykler (5–6 stk) / ski / vogn</text>
-  <text x="1092.0" y="919.4" text-anchor="middle" font-size="11.0" font-weight="800" fill="#065f46">1.02 SYKKEL- &amp; UTSTYRSBOD</text>
-  <text x="1092.0" y="935.4" text-anchor="middle" font-size="10.0" font-weight="700" fill="#047857">14,1 m² • 6,40 × 2,20 m</text>
-  <text x="1092.0" y="949.8" text-anchor="middle" font-size="9.2" font-weight="600" fill="#065f46">1,3 m til kjellertrapp • rett til bil</text>
+  <line x1="1004.0" y1="989.0" x2="1004.0" y2="903.4" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="1004.0" y1="903.4" x2="1084.0" y2="903.4" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="1084.0" y1="903.4" x2="1084.0" y2="821.0" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="1084.0" y1="865.0" x2="1144.0" y2="865.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <rect x="1192.0" y="954.6" width="184.0" height="38.4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4" rx="4"/>
+  <text x="1284.0" y="977.0" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1e3a8a">Sykler (5–6) / ski / vogn</text>
+  <text x="1080.0" y="930.6" text-anchor="middle" font-size="10.8" font-weight="800" fill="#065f46">1.02 SYKKEL- &amp; UTSTYRSBOD</text>
+  <text x="1080.0" y="945.8" text-anchor="middle" font-size="9.8" font-weight="700" fill="#047857">14,1 m² • 6,40 × 2,20 m</text>
+  <text x="1080.0" y="960.2" text-anchor="middle" font-size="9.0" font-weight="600" fill="#065f46">1,3 m til kjellertrapp • rett til bil</text>
   <line x1="920.0" y1="1068.2" x2="1472.0" y2="1068.2" stroke="#0f172a" stroke-width="1.3"/>
   <line x1="920.0" y1="1061.8" x2="920.0" y2="1074.6" stroke="#0f172a" stroke-width="1.5"/>
   <line x1="1472.0" y1="1061.8" x2="1472.0" y2="1074.6" stroke="#0f172a" stroke-width="1.5"/>
@@ -285,8 +289,8 @@
   <text x="1352" y="1267.0" text-anchor="middle" font-size="10.6" font-weight="800" fill="#ffffff">5 m SUV-BILER:</text>
   <text x="1435" y="1267.0" font-size="12.0" font-weight="600" fill="#1e293b">44,8 m² bil-/verksteddel • 2× 2,75×2,40 m isol. porter • 1,00 m mellom biler + 1,10 m fri bak bilene!</text>
   <rect x="1283" y="1286.5" width="138" height="22" rx="4" fill="#b45309"/>
-  <text x="1352" y="1301.5" text-anchor="middle" font-size="10.6" font-weight="800" fill="#ffffff">BENK MOT SØR:</text>
-  <text x="1435" y="1301.5" font-size="12.0" font-weight="600" fill="#1e293b">4,85 m × 65 cm arbeidsbenk mot sørveggen m/ 82 cm ståplass — fullt brukbar inne selv med 2 biler parkert!</text>
+  <text x="1352" y="1301.5" text-anchor="middle" font-size="10.6" font-weight="800" fill="#ffffff">BENK &amp; SV-SONE:</text>
+  <text x="1435" y="1301.5" font-size="12.0" font-weight="600" fill="#1e293b">3,95 m × 65 cm sørbenk (82 cm ståplass) + 1,35 m vegg rett innenfor port P2 (hageslange, trykkluft, støvsuger).</text>
   <rect x="1283" y="1321.0" width="138" height="22" rx="4" fill="#047857"/>
   <text x="1352" y="1336.0" text-anchor="middle" font-size="10.6" font-weight="800" fill="#ffffff">SYKKELBOD SV:</text>
   <text x="1435" y="1336.0" font-size="12.0" font-weight="600" fill="#1e293b">14,1 m² isolert bod mot sør m/ ytterdør SV + rett-frem boddør (kun 4,0 m til husets grovinngang!).</text>

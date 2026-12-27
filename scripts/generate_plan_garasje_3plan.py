@@ -295,12 +295,16 @@ def build_1etg(ox, oy):
     d.door_h(48, 148, GL - WT, WT, swing_dir="down", hinge="left", color="#059669")
     d.text(165, GL + 32, "← Dør SV: 4,0 m rett til grovinngang", size=10.5, weight="800", fill="#059669", anchor="start")
 
-    # Innvendig dør 1.01 Garasje <-> 1.02 Bod HELT I VEST (X=60..150, som KB A-105PS!) -> 4,95 m ubrutt benkvegg mot øst!
-    d.door_h(60, 150, DIV_Y, DIV_T, swing_dir="down", hinge="left", color="#0f172a")
+    # Innvendig dør 1.01 Garasje <-> 1.02 Bod flyttet 1,0 m øst (X=160..250) -> 1,35 m vegg rett innenfor Port P2 til slange/luft/støvsuger!
+    d.door_h(160, 250, DIV_Y, DIV_T, swing_dir="down", hinge="left", color="#0f172a")
 
-    # 0,65 m dyp ARBEIDSBENK MOT SØRVEGGEN AV BILDELEN (X=175..660, Y=660..725 = 4,85 m lang!) + oppbevaring/skap langs øst!
-    d.rect(175, DIV_Y - 65, 485, 65, fill="#fde68a", stroke="#b45309", sw=2.0)
-    d.text(418, DIV_Y - 28, "ARBEIDSBENK & VERKTØYVEGG MOT SØR (4,85 m × 65 cm)", size=10.4, weight="800", fill="#92400e")
+    # Veggstasjon rett innenfor Port P2 (X=30..152, Y=690..725): hageslange, trykkluft & vegghengt støvsuger!
+    d.rect(30, DIV_Y - 35, 122, 35, fill="#e0f2fe", stroke="#0284c7", sw=1.6, rx=3)
+    d.text(91, DIV_Y - 14, "Slange/luft/støvs.", size=8.6, weight="800", fill="#0369a1")
+
+    # 0,65 m dyp ARBEIDSBENK MOT SØRVEGGEN AV BILDELEN (X=265..660, Y=660..725 = 3,95 m lang!) + skap/ladevegg Ø!
+    d.rect(265, DIV_Y - 65, 395, 65, fill="#fde68a", stroke="#b45309", sw=2.0)
+    d.text(462, DIV_Y - 28, "ARBEIDSBENK & VERKTØYVEGG (3,95 m × 65 cm)", size=10.2, weight="800", fill="#92400e")
 
     # Smale veggskap/ladere på østvegg (X=635..663) — fortsatt >1,05 m fri gang/arbeidsplass bak bilene!
     d.rect(635, 115, 28, 410, fill="#f1f5f9", stroke="#64748b", sw=1.3, dash="4,3")
@@ -325,18 +329,20 @@ def build_1etg(ox, oy):
     #   - NED til Kjeller starter ved X=285 (kun 1,3 m rett fra SV-døra!) -> lander ved repos + direkte U.01-dør i øst!
     #   - OPP til Loft starter ved X=655 (SØ-hjørne) -> går rett over kjellertrappen opp til 2,44 m møne ved X=340!
     d.draw_stair_h(285, 655, DIV_Y + DIV_T, DIV_Y + DIV_T + 90, steps=16, arrow_dir="right", label="NED Kj. (→) / OPP Loft (←)")
-    # Diskret påstigningspil fra SV-dør til kjellertrapp (X=285) og til garasjedør (X=105)
-    d.line(105, GL - WT - 10, 105, DIV_Y + 25, stroke="#059669", sw=1.8, dash="4,3")
-    d.line(105, DIV_Y + DIV_T + 45, 280, DIV_Y + DIV_T + 45, stroke="#ea580c", sw=1.8, dash="4,3")
+    # Diskret ganglinje fra SV-dør (X=105) -> innvendig garasjedør (X=205) og rett til kjellertrapp (X=285)
+    d.line(105, GL - WT - 10, 105, 848, stroke="#059669", sw=1.8, dash="4,3")
+    d.line(105, 848, 205, 848, stroke="#059669", sw=1.8, dash="4,3")
+    d.line(205, 848, 205, DIV_Y + 20, stroke="#059669", sw=1.8, dash="4,3")
+    d.line(205, 800, 280, 800, stroke="#ea580c", sw=1.8, dash="4,3")
 
-    # Sykkelstativer / ski / barnevogn langs sørvegg midt (X=280..540 — SØ-hjørnet X=545..665 holdes fritt til loftstrapp!)
-    d.rect(290, 912, 255, 48, fill="#dbeafe", stroke="#1d4ed8", sw=1.4, rx=4)
-    d.text(418, 940, "Sykler (5–6 stk) / ski / vogn", size=9.6, weight="700", fill="#1e3a8a")
+    # Sykkelstativer / ski / barnevogn langs sørvegg midt (X=340..560 — SØ-hjørnet fritt til loftstrapp!)
+    d.rect(340, 912, 230, 48, fill="#dbeafe", stroke="#1d4ed8", sw=1.4, rx=4)
+    d.text(455, 940, "Sykler (5–6) / ski / vogn", size=9.6, weight="700", fill="#1e3a8a")
 
-    # Romtekst 1.02 Bod
-    d.text(215, 868, "1.02 SYKKEL- & UTSTYRSBOD", size=11.0, weight="800", fill="#065f46")
-    d.text(215, 888, "14,1 m² • 6,40 × 2,20 m", size=10.0, weight="700", fill="#047857")
-    d.text(215, 906, "1,3 m til kjellertrapp • rett til bil", size=9.2, weight="600", fill="#065f46")
+    # Romtekst 1.02 Bod (helt rent i åpent felt under ganglinjen!)
+    d.text(200, 882, "1.02 SYKKEL- & UTSTYRSBOD", size=10.8, weight="800", fill="#065f46")
+    d.text(200, 901, "14,1 m² • 6,40 × 2,20 m", size=9.8, weight="700", fill="#047857")
+    d.text(200, 919, "1,3 m til kjellertrapp • rett til bil", size=9.0, weight="600", fill="#065f46")
 
     # Målsettinger
     d.dim_h(0, GW, GL + 64, "6,90 m (utv.) • 6,40 m (5 m bil + 1,10 m fri sone Ø)", color="#0f172a")
@@ -494,7 +500,7 @@ def build_section_and_notes():
         ("AREAL & BYA:", "#0f172a", "Fotavtrykk 6,90 × 9,90 m = 68,3 m² BYA • Samlet gulvareal ca. 151 m² (Kjeller 58 + 1. etg 59 + Loft 34 m²)."),
         ("PLASSERING:", "#1d4ed8", "Vestvegg på linje med husets østvegg • 4,07 m fri klaring til ALT 4 (5,07 m til 2,10 m) • ~10,3 m til Myrteveien."),
         ("5 m SUV-BILER:", "#059669", "44,8 m² bil-/verksteddel • 2× 2,75×2,40 m isol. porter • 1,00 m mellom biler + 1,10 m fri bak bilene!"),
-        ("BENK MOT SØR:", "#b45309", "4,85 m × 65 cm arbeidsbenk mot sørveggen m/ 82 cm ståplass — fullt brukbar inne selv med 2 biler parkert!"),
+        ("BENK & SV-SONE:", "#b45309", "3,95 m × 65 cm sørbenk (82 cm ståplass) + 1,35 m vegg rett innenfor port P2 (hageslange, trykkluft, støvsuger)."),
         ("SYKKELBOD SV:", "#047857", "14,1 m² isolert bod mot sør m/ ytterdør SV + rett-frem boddør (kun 4,0 m til husets grovinngang!)."),
         ("STABLET TRAPP:", "#7c3aed", "Kjellertrapp starter 1,3 m fra SV-dør → lander på repos RETT ved dør inn i U.01 (0 m gjennom kjellerbod!)."),
         ("KJELLER & NØ:", "#ea580c", "250 mm isolert betong/thermomur + 250 mm betongdekke (bil/løftebukk) • Port 2,60×2,15 m i NØ-hjørnet • Gravitasjonsdren."),
@@ -517,7 +523,7 @@ def main():
     els.append(f'<rect x="0" y="0" width="{W}" height="96" fill="#0f172a"/>')
     els.append(f'<rect x="0" y="90" width="{W}" height="6" fill="#10b981"/>')
     els.append(f'<text x="40" y="46" font-size="30" font-weight="800" fill="#ffffff">{esc("FREMTIDIG GARASJE (6,90 × 9,90 m) — ALLE 3 PLAN + TVERRSNITT (1:100)")}</text>')
-    els.append(f'<text x="40" y="76" font-size="15.5" font-weight="500" fill="#cbd5e1">{esc("Myrteveien 6 (Gnr 140 / Bnr 371, Tolvsrød) • Kjeller m/ NØ-port + 1. etg (44,8 m² bil/verksted m/ 4,85 m sørbenk + 14,1 m² sykkelbod SV) + 32,7° loft")}</text>')
+    els.append(f'<text x="40" y="76" font-size="15.5" font-weight="500" fill="#cbd5e1">{esc("Myrteveien 6 (Gnr 140 / Bnr 371, Tolvsrød) • Kjeller m/ NØ-port + 1. etg (44,8 m² bil/verksted m/ 3,95 m sørbenk & slange/luft-sone + 14,1 m² bod) + 32,7° loft")}</text>')
 
     # North Arrow top-right of banner
     nx, ny = W - 64, 48
