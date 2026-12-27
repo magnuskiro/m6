@@ -109,9 +109,9 @@ Z_EAV = Z_1F + 345.0
 Z_RID = Z_EAV + 345.0 * math.tan(math.radians(32.7))
 
 # NØ Sokkelbolig + integrated north basement garage (in House CAD coords cm):
-# Red sokkelgarasje: xm = +16.6..+22.6 -> X = 2093..2693, ym = -23.0..-16.5 -> Y = 2250..2900 (north end of new house!)
-# Main NØ house south of it: X = 2120..2880, Y = 1150..2250 (1. etg = +26.40 -> Z=+70 cm, sokkel = +23.70 -> Z=-200 cm!)
-NX1, NX2 = 2100.0, 2720.0
+# M6 garage east wall GX2 = 1556 -> Parcel boundary (+1.0 m) = 1656 -> NØ house west wall (+4.0 m) = 2056!
+# Total building-to-building clearance = 5.0 m (EI30 on M6 garage east wall; 0 disp for NØ house!).
+NX1, NX2 = 2056.0, 2856.0
 NY1, NY2 = 1350.0, 2820.0   # north end (2250..2820) = integrated double sokkelgarasje; south end (1350..2250) = living + south garden!
 NMX = 0.5 * (NX1 + NX2)
 
@@ -291,10 +291,10 @@ def build_3d_neighborhood(PW=RW, PH=560):
     sc.add_poly([(NMX, NY1 - 35, NZ_RID), (NMX, NY2 + 35, NZ_RID),
                  (NX2 + 35, NY2 + 35, nz_ov), (NX2 + 35, NY1 - 35, nz_ov)], "#334155", stroke="#0f172a", sw=1.6, layer=8.4)
 
-    # Red parcel boundary line (+4.0 m east of M6 garage -> X=1956), draped cleanly on terrain BELOW buildings!
+    # Red parcel boundary line (+1.0 m east of M6 garage -> X=1656; +4.0 m west of NØ house -> X=2056!), draped cleanly on terrain BELOW buildings!
     for y_seg in range(1200, 3800, 200):
-        sc.add_line((GX2 + 400, y_seg, graded_z_sketch(GX2 + 400, y_seg) + 5),
-                    (GX2 + 400, y_seg + 200, graded_z_sketch(GX2 + 400, y_seg + 200) + 5),
+        sc.add_line((GX2 + 100, y_seg, graded_z_sketch(GX2 + 100, y_seg) + 5),
+                    (GX2 + 100, y_seg + 200, graded_z_sketch(GX2 + 100, y_seg + 200) + 5),
                     stroke="#dc2626", sw=2.6, layer=-1.4)
 
     out = sc.render()
@@ -308,8 +308,8 @@ def build_3d_neighborhood(PW=RW, PH=560):
         out.append(f'<rect x="{px-bw/2:.1f}" y="{py-10:.1f}" width="{bw:.1f}" height="20" rx="5" fill="{bg}" fill-opacity="0.95" stroke="{stroke}" stroke-width="1.4"/>')
         out.append(f'<text x="{px:.1f}" y="{py+3.5:.1f}" text-anchor="middle" font-size="10.2" font-weight="800" fill="{fg}">{esc(text)}</text>')
 
-    pill3d((2410, 2050, NZ_RID + 95), "RØD NØ-SOKKELBOLIG (+26,4 / +23,7)", "#fef2f2", "#991b1b", "#dc2626", dx=-12, dy=-8)
-    pill3d((1210, 2400, Z_RID + 95), "M6 GARASJE (+26,3 / Nordgavl +23,7)", "#eef2ff", "#1e1b4b", "#3730a3", dx=82, dy=26)
+    pill3d((2450, 2050, NZ_RID + 95), "RØD NØ-SOKKELBOLIG (4,0 m fra grense)", "#fef2f2", "#991b1b", "#dc2626", dx=-10, dy=-8)
+    pill3d((1210, 2400, Z_RID + 95), "M6 GARASJE (1,0 m fra grense)", "#eef2ff", "#1e1b4b", "#3730a3", dx=86, dy=26)
     pill3d((1950, 3550, -160), "BLÅ FELLESVEI (+3,8 %)", "#dbeafe", "#1e3a8a", "#2563eb", dx=-10, dy=0)
     pill3d((2080, 3920, -149), "MYRTEVEIEN (+24,21)", "#f1f5f9", "#334155", "#64748b", dx=24, dy=-16)
     return out
@@ -348,31 +348,38 @@ def build_profile_panel(ox, oy, pw, ph):
     els.append(f'<text x="{px(30.15):.1f}" y="{pz(26.7):.1f}" text-anchor="middle" font-size="9.0" font-weight="700" fill="#3730a3">1F +26,30</text>')
     els.append(f'<text x="{px(30.15):.1f}" y="{pz(24.7):.1f}" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">Kj +23,70</text>')
 
-    # Red boundary line at xp=37.6 (+4.0 m east of M6 garage)
-    els.append(f'<line x1="{px(37.6):.1f}" y1="{gy0}" x2="{px(37.6):.1f}" y2="{gy0+gh}" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,4"/>')
-    els.append(f'<rect x="{px(37.6)-42:.1f}" y="{gy0+4}" width="84" height="16" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>')
-    els.append(f'<text x="{px(37.6):.1f}" y="{gy0+15.5}" text-anchor="middle" font-size="9.0" font-weight="800" fill="#dc2626">Grense (4,0 m)</text>')
+    # Red boundary line at xp=34.6 (+1.0 m east of M6 garage 33.6; +4.0 m west of NØ house 38.6 -> 5.0 m total!)
+    els.append(f'<line x1="{px(34.6):.1f}" y1="{gy0}" x2="{px(34.6):.1f}" y2="{gy0+gh}" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,4"/>')
+    els.append(f'<rect x="{px(34.6)-32:.1f}" y="{gy0+4}" width="64" height="16" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>')
+    els.append(f'<text x="{px(34.6):.1f}" y="{gy0+15.5}" text-anchor="middle" font-size="9.0" font-weight="800" fill="#dc2626">Ny grense</text>')
 
-    # NØ Sokkelbolig (xp = 39.2..47.5, sokkel/garage +23.70, 1F +26.40 — LEVEL WITH M6 GARAGE! — walk-out to east lawn +22.7!)
-    els.append(f'<rect x="{px(39.2):.1f}" y="{pz(26.4):.1f}" width="{px(47.5)-px(39.2):.1f}" height="{pz(23.7)-pz(26.4):.1f}" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>')
-    els.append(f'<polygon points="{px(39.2):.1f},{pz(26.4):.1f} {px(47.5):.1f},{pz(26.4):.1f} {px(47.5):.1f},{pz(29.3):.1f} {px(43.35):.1f},{pz(31.6):.1f} {px(39.2):.1f},{pz(29.3):.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>')
-    els.append(f'<text x="{px(43.35):.1f}" y="{pz(28.0):.1f}" text-anchor="middle" font-size="10.0" font-weight="800" fill="#92400e">NY SOKKELBOLIG (NØ)</text>')
-    els.append(f'<text x="{px(43.35):.1f}" y="{pz(26.8):.1f}" text-anchor="middle" font-size="9.0" font-weight="700" fill="#b45309">1F +26,40 (lik M6!)</text>')
-    els.append(f'<text x="{px(43.35):.1f}" y="{pz(24.7):.1f}" text-anchor="middle" font-size="9.0" font-weight="800" fill="#b91c1c">Sokkel/gar. +23,70</text>')
+    # Dimension arrows: 1,0 m (M6 garage -> boundary) + 4,0 m (boundary -> NØ house) = 5,0 m!
+    y_dim = pz(30.4)
+    els.append(f'<line x1="{px(33.6):.1f}" y1="{y_dim:.1f}" x2="{px(34.6):.1f}" y2="{y_dim:.1f}" stroke="#1e293b" stroke-width="1.4"/>')
+    els.append(f'<text x="{px(34.1):.1f}" y="{y_dim-5:.1f}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e293b">1m</text>')
+    els.append(f'<line x1="{px(34.6):.1f}" y1="{y_dim:.1f}" x2="{px(38.6):.1f}" y2="{y_dim:.1f}" stroke="#dc2626" stroke-width="1.5"/>')
+    els.append(f'<text x="{px(36.6):.1f}" y="{y_dim-5:.1f}" text-anchor="middle" font-size="9.0" font-weight="800" fill="#dc2626">4,0 m</text>')
+
+    # NØ Sokkelbolig (xp = 38.6..46.6 -> 4.0 m from west boundary + ~4.8 m from east boundary; sokkel +23.70, 1F +26.40!)
+    els.append(f'<rect x="{px(38.6):.1f}" y="{pz(26.4):.1f}" width="{px(46.6)-px(38.6):.1f}" height="{pz(23.7)-pz(26.4):.1f}" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>')
+    els.append(f'<polygon points="{px(38.6):.1f},{pz(26.4):.1f} {px(46.6):.1f},{pz(26.4):.1f} {px(46.6):.1f},{pz(29.3):.1f} {px(42.6):.1f},{pz(31.6):.1f} {px(38.6):.1f},{pz(29.3):.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>')
+    els.append(f'<text x="{px(42.6):.1f}" y="{pz(28.0):.1f}" text-anchor="middle" font-size="10.0" font-weight="800" fill="#92400e">NY SOKKELBOLIG (NØ)</text>')
+    els.append(f'<text x="{px(42.6):.1f}" y="{pz(26.8):.1f}" text-anchor="middle" font-size="9.0" font-weight="700" fill="#b45309">1F +26,40 (lik M6!)</text>')
+    els.append(f'<text x="{px(42.6):.1f}" y="{pz(24.7):.1f}" text-anchor="middle" font-size="9.0" font-weight="800" fill="#b91c1c">Sokkel/gar. +23,70</text>')
 
     # Horizontal dashed alignment line showing M6 garage 1F (+26.30) aligns seamlessly with NØ house 1F (+26.40)!
-    els.append(f'<line x1="{px(26.7):.1f}" y1="{pz(26.35):.1f}" x2="{px(47.5):.1f}" y2="{pz(26.35):.1f}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3"/>')
+    els.append(f'<line x1="{px(26.7):.1f}" y1="{pz(26.35):.1f}" x2="{px(46.6):.1f}" y2="{pz(26.35):.1f}" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3"/>')
     # East lawn walkout callout
-    els.append(f'<text x="{px(49.8):.1f}" y="{pz(24.4):.1f}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#15803d">Trinnfri utgang</text>')
-    els.append(f'<text x="{px(49.8):.1f}" y="{pz(23.5):.1f}" text-anchor="middle" font-size="9.0" font-weight="700" fill="#15803d">øst (+22,7–23,4)</text>')
+    els.append(f'<text x="{px(49.4):.1f}" y="{pz(24.4):.1f}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#15803d">Trinnfri utgang</text>')
+    els.append(f'<text x="{px(49.4):.1f}" y="{pz(23.5):.1f}" text-anchor="middle" font-size="9.0" font-weight="700" fill="#15803d">øst (+22,7–23,4)</text>')
 
     # Key advantages below section
     notes = [
         ("BLÅ", "#2563eb", "Felles diagonal NØ-vei (+3,8 %!):", "Rett skrått ut fra M6 nordgavl-port (+23,70) til Myrteveien (+24,21) over 13,5 m — paddeflatt m/ henger!"),
         ("RØD", "#dc2626", "Delvis nedsenket sokkelgarasje på NØ-tomt:", "Integrert i nordenden av ny sokkelbolig (+23,70) → 0 arealsløsing + maks solrik sørhage (~20 m dyp)!"),
-        ("HØYDE", "#059669", "Perfekt høydeharmoni i skråningen:", "Ny bolig 1. etg (+26,40) flukter med M6-garasjen (+26,30), mens sokkel (+23,70) åpner rett ut på østplenen!"),
-        ("SKJULT", "#475569", "M6-kjelleren 100 % skjult mot øst:", "Hele 9,9 m østvegg på M6-garasjen får rolig gressbakke (0 kjøring langs østveggen, 4,0 m grenseavstand)!"),
-        ("1 VEI", "#ea580c", "Kun 1 felles avkjørsel i NØ:", "M6 hovedinnkjøring forblir urørt vest for lyktestolpen; M6 kjeller + ny NØ-tomt deler den ene NØ-avkjørselen!"),
+        ("GRENSE", "#059669", "Riktig PBL § 29-4 (1,0 m garasje / 4,0 m hus = 5,0 m!):", "1,0 m fra M6-garasje (nabosamtykke + EI30 østvegg) + 4,0 m til NØ-hus (og >4 m øst) → NØ-tomt ~707 m²!"),
+        ("HØYDE", "#475569", "Perfekt høydeharmoni + skjult M6-kjeller mot øst:", "Ny 1. etg (+26,40) flukter med M6 (+26,30), sokkel åpner mot østplenen, og M6 østvegg får rolig gressbakke!"),
+        ("1 VEI", "#ea580c", "Kun 1 felles avkjørsel i NØ (tinglyst veirett):", "M6 hovedinnkjøring forblir urørt vest for lyktestolpen; blå NØ-vei ligger på NØ-tomten m/ veirett for M6!"),
     ]
     for i, (tag, col, k, v) in enumerate(notes):
         yy = oy + 324 + i * 52
@@ -401,8 +408,8 @@ def main():
     els.append('<g clip-path="url(#mapC)">')
     els.append(f'<image xlink:href="data:image/png;base64,{b64_map}" href="data:image/png;base64,{b64_map}" x="{MAP_OX}" y="{MAP_OY}" width="{MAP_W}" height="{MAP_H}" opacity="0.88"/>')
 
-    # 1. NØ Parcel (#110: x = 15.23 .. 29.4 -> 4.0 m clear of M6 garage east wall x=11.23 -> ~650-700 m²!)
-    no_parcel = [(15.23, -33.2), (29.4, -33.2), (29.4, 8.0), (15.23, 8.0)]
+    # 1. NØ Parcel: x = 12.23 .. 29.4 (1.0 m east of M6 garage wall x=11.23 -> 17.17 m wide, ~707 m²!)
+    no_parcel = [(12.23, -33.2), (29.4, -33.2), (29.4, 8.0), (12.23, 8.0)]
     els.append(f'<polygon points="{poly_pts(no_parcel)}" fill="#fef3c7" fill-opacity="0.30" stroke="#dc2626" stroke-width="2.8" stroke-dasharray="11,6"/>')
 
     # 2. Existing M6 Main Driveway (100 % UNTOUCHED west of lamppost!)
@@ -423,36 +430,37 @@ def main():
         (21.6, -34.0),   # Shared exit east edge at Myrteveien (4.5 m mouth!)
         (21.2, -28.2),   # Straight south branch into RED NØ sokkelgarasje!
         (21.8, -22.5),
-        (16.6, -22.5),   # West edge of RED NØ sokkelgarasje
-        (16.2, -25.8),
+        (16.23, -22.5),  # West edge of RED NØ sokkelgarasje (4.0 m from boundary!)
+        (15.8, -25.8),
         (11.3, -22.9),   # East edge of M6 north-gable port
     ]
     els.append(f'<polygon points="{poly_pts(blue_road)}" fill="#93c5fd" fill-opacity="0.62" stroke="#1d4ed8" stroke-width="3.0"/>')
 
-    # 4. ENTIRE 9.9 m EAST WALL OF M6 GARAGE -> QUIET HALF-BURIED GREEN LAWN BANK (0 traffic on east side!)
-    e_bank = [(11.23, -22.9), (15.1, -22.9), (15.1, -13.0), (11.23, -13.0)]
-    els.append(f'<polygon points="{poly_pts(e_bank)}" fill="#4ade80" fill-opacity="0.52" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3"/>')
+    # 4. ENTIRE 9.9 m EAST WALL OF M6 GARAGE -> QUIET HALF-BURIED GREEN LAWN BANK (1.0 m M6 + 4.0 m NØ = 5.0 m green corridor!)
+    e_bank = [(11.23, -22.9), (16.1, -22.9), (16.1, -13.0), (11.23, -13.0)]
+    els.append(f'<polygon points="{poly_pts(e_bank)}" fill="#4ade80" fill-opacity="0.46" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5,3"/>')
+    # Re-draw red dashed boundary cleanly on top of green corridor at x=12.23!
+    b1, b2 = hpt(12.23, -33.2), hpt(12.23, 8.0)
+    els.append(f'<line x1="{b1[0]:.1f}" y1="{b1[1]:.1f}" x2="{b2[0]:.1f}" y2="{b2[1]:.1f}" stroke="#dc2626" stroke-width="2.8" stroke-dasharray="10,6"/>')
 
-    # 5. RED INTEGRATED SOKKELGARASJE (NORTH END) + SOKKELBOLIG ON NØ PARCEL!
-    #    - Red sokkelgarasje at north end (xm = 16.6..22.8, ym = -22.5..-16.2 -> 6.2 x 6.3 m double basement garage!)
-    #    - Main NØ Sokkelbolig directly integrated south (xm = 16.6..24.8, ym = -16.2..-7.5 -> 1F +26.40, sokkel +23.70 walkout east!)
-    red_gar = rect_m(16.6, -22.5, 22.8, -16.2)
-    red_house = rect_m(16.6, -16.2, 24.8, -7.5)
+    # 5. RED INTEGRATED SOKKELGARASJE (NORTH END) + SOKKELBOLIG ON NØ PARCEL (4.0 m from west boundary -> xm=16.23; ~4.8 m from east boundary!)
+    red_gar = rect_m(16.23, -22.5, 22.63, -16.2)
+    red_house = rect_m(16.23, -16.2, 24.63, -7.5)
     els.append(f'<polygon points="{poly_pts(red_house)}" fill="#fde68a" fill-opacity="0.68" stroke="#b45309" stroke-width="2.4"/>')
     els.append(f'<polygon points="{poly_pts(red_gar)}" fill="#fecaca" fill-opacity="0.82" stroke="#dc2626" stroke-width="3.2"/>')
     # Garage door on north face of RED sokkelgarasje!
-    rg1, rg2 = hpt(17.2, -22.5), hpt(22.2, -22.5)
+    rg1, rg2 = hpt(16.9, -22.5), hpt(22.0, -22.5)
     els.append(f'<line x1="{rg1[0]:.1f}" y1="{rg1[1]:.1f}" x2="{rg2[0]:.1f}" y2="{rg2[1]:.1f}" stroke="#dc2626" stroke-width="6.5"/>')
     # Labels inside RED garage & NØ house
-    prg = hpt(19.7, -19.4)
+    prg = hpt(19.4, -19.4)
     els.append(f'<text x="{prg[0]:.1f}" y="{prg[1]-4:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#991b1b">SOKKELGARASJE</text>')
     els.append(f'<text x="{prg[0]:.1f}" y="{prg[1]+10:.1f}" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b91c1c">Nedsenket +23,70</text>')
-    prh = hpt(20.7, -11.8)
+    prh = hpt(20.4, -11.8)
     els.append(f'<text x="{prh[0]:.1f}" y="{prh[1]-6:.1f}" text-anchor="middle" font-size="12.0" font-weight="800" fill="#92400e">NY SOKKELBOLIG</text>')
     els.append(f'<text x="{prh[0]:.1f}" y="{prh[1]+9:.1f}" text-anchor="middle" font-size="10.0" font-weight="700" fill="#b45309">1F +26,4 (lik M6!)</text>')
     els.append(f'<text x="{prh[0]:.1f}" y="{prh[1]+23:.1f}" text-anchor="middle" font-size="9.6" font-weight="700" fill="#15803d">Utgang øst (+22,7)</text>')
-    # Huge sunny private south garden on NØ parcel (~18-20 m deep!)
-    pill(els, 21.8, -1.5, "STOR, SOLRIK SØRHAGE (~20 m dyp!)", bg="#dcfce7", fg="#166534", stroke="#15803d", sz=10.8)
+    # Huge sunny private south garden on NØ parcel (~707 m² total parcel, ~20 m deep south garden!)
+    pill(els, 20.6, -1.5, "NØ-TOMT ~707 m² • SOLRIK SØRHAGE (~20 m dyp!)", bg="#dcfce7", fg="#166534", stroke="#15803d", sz=10.5)
 
     # 6. M6 Buildings: G1, Future 6.9x9.9 Garage, M6 House + ALT 4, Beech, Lamppost
     gar_g1 = [(-13.15, -21.31), (-5.60, -22.32), (-5.04, -18.04), (-12.59, -17.04)]
@@ -494,7 +502,8 @@ def main():
     pill(els, 19.2, -34.2, "FELLES AVKJØRSEL NØ (+24,21)", bg="#eff6ff", fg="#1e3a8a", stroke="#1d4ed8", dy=-14, sz=11.0)
     pill(els, 12.2, -28.2, "BLÅ skrå vei: +3,8 % (henger OK!)", bg="#dbeafe", fg="#1e40af", stroke="#2563eb", dx=-12, sz=10.2)
     pill(els, 8.8, -24.2, "3,0 m Nordgavl-port (+23,70)", bg="#fff7ed", fg="#c2410c", stroke="#ea580c", dx=-28, dy=-6, sz=9.8)
-    pill(els, 13.4, -16.5, "Hele østvegg skjult!", bg="#dcfce7", fg="#166534", stroke="#15803d", sz=9.4)
+    pill(els, 13.7, -16.8, "1 m gar. + 4 m hus = 5 m!", bg="#fef2f2", fg="#991b1b", stroke="#dc2626", sz=9.4)
+    pill(els, 13.7, -14.2, "Hele østvegg skjult!", bg="#dcfce7", fg="#166534", stroke="#15803d", sz=9.0)
     pill(els, 7.6, -10.9, "4,07 m til ALT 4", bg="#f3e8ff", fg="#5b21b6", stroke="#7c3aed", sz=10.0)
 
     els.append('</g>')
