@@ -208,19 +208,19 @@ def build_kjeller(ox, oy):
     d.rect(-45, -112, GW + 105, 58, fill="#0f172a", rx=8)
     d.rect(-45, -58, GW + 105, 5, fill="#ea580c")
     d.text(GW / 2.0 + 8, -87, "1. KJELLER / UNDERETASJE (1:100)", size=16.5, weight="800", fill="#ffffff")
-    d.text(GW / 2.0 + 8, -68, "OK gulv +23,25 NN2000 • Fri takhøyde 2,35 m • BRA ~58 m² • Kjellerport NØ", size=11.0, weight="600", fill="#fed7aa")
+    d.text(GW / 2.0 + 8, -68, "OK gulv +23,70 NN2000 • Fri takhøyde 2,35 m • BRA ~58 m² • 3,00 m port NØ", size=11.0, weight="600", fill="#fed7aa")
 
-    # Earth-retaining shading outside west & south walls
+    # Earth-retaining shading outside west & south walls + half-buried east slope hiding basement!
     d.rect(-28, 0, 28, GL + 28, fill="#d6d3d1", opacity=0.55)
     d.rect(0, GL, GW, 28, fill="#d6d3d1", opacity=0.55)
     d.text(-14, GL / 2.0, "Motfylt terreng V (+25,8)", size=9.8, weight="700", fill="#57534e", rot=-90)
 
     draw_shell(d, wall_fill="#1e293b", div_wall=True, floor_north="#f8fafc", floor_south="#f1f5f9")
 
-    # Kjellerport i Nord-Øst hjørnet (2,60 × 2,15 m på nordgavl øst: X=385..645) + stiplet alt. østvegg NØ!
-    d.garage_port_h(385, 645, 0, thick=WT, color="#ea580c", label="Kjellerport NØ 2,60×2,15 m")
-    d.garage_port_v(GW - WT, 45, 305, thick=WT, color="#f97316", label=None)
-    d.text(GW + 16, 175, "Alt. port Ø (NØ)", size=9.6, weight="700", fill="#c2410c", rot=-90)
+    # Anbefalt 3,00 × 2,15 m bred henger-kjellerport på NORDGAVLEN i NØ-hjørnet (X=355..655) + klargjort utsparing Ø!
+    d.garage_port_h(355, 655, 0, thick=WT, color="#ea580c", label="Anbefalt: 3,00×2,15 m NØ-port (henger!)")
+    d.garage_port_v(GW - WT, 45, 305, thick=WT, color="#94a3b8", label=None)
+    d.text(GW + 16, 175, "Klargjort bjelke (økt skjuling Ø)", size=9.2, weight="700", fill="#64748b", rot=-90)
 
     # Østvinduer over terreng (østplen +23,25!)
     d.win_v(GW - WT, 460, 580)
@@ -273,7 +273,7 @@ def build_1etg(ox, oy):
     d.rect(-45, -112, GW + 105, 58, fill="#0f172a", rx=8)
     d.rect(-45, -58, GW + 105, 5, fill="#10b981")
     d.text(GW / 2.0 + 8, -87, "2. 1. ETASJE — HOVEDPLAN (1:100)", size=16.5, weight="800", fill="#ffffff")
-    d.text(GW / 2.0 + 8, -68, "OK gulv +25,85 NN2000 • H = 2,65 m • 2× 5m SUV + benk SØR + sykkelbod SV", size=11.0, weight="600", fill="#a7f3d0")
+    d.text(GW / 2.0 + 8, -68, "OK gulv +26,30 NN2000 • H = 2,65 m • 2× 5m SUV + benk SØR + sykkelbod SV", size=11.0, weight="600", fill="#a7f3d0")
 
     draw_shell(d, wall_fill="#334155", div_wall=True, floor_north="#ffffff", floor_south="#f0fdf4")
 
@@ -356,7 +356,7 @@ def build_loft(ox, oy):
     d.rect(-45, -112, GW + 105, 58, fill="#0f172a", rx=8)
     d.rect(-45, -58, GW + 105, 5, fill="#3b82f6")
     d.text(GW / 2.0 + 8, -87, "3. LOFT / 2. ETASJE — A-TAKSTOLER (1:100)", size=16.5, weight="800", fill="#ffffff")
-    d.text(GW / 2.0 + 8, -68, "OK gulv +28,75 • 32,7° tak (lik hovedhus) + 55 cm knevegg • Møne 2,44 m", size=11.0, weight="600", fill="#bfdbfe")
+    d.text(GW / 2.0 + 8, -68, "OK gulv +29,20 • 32,7° tak (lik hovedhus) + 55 cm knevegg • Møne 2,44 m", size=11.0, weight="600", fill="#bfdbfe")
 
     # Outer roof silhouette (dashed overhang 35 cm)
     d.rect(-35, -35, GW + 70, GL + 70, fill="none", stroke="#94a3b8", sw=1.4, dash="7,5")
@@ -483,8 +483,8 @@ def build_section_and_notes():
     poly_s([(6.35, Z_1F + 1.10), (6.65, Z_1F + 1.10), (6.65, Z_1F + 2.15), (6.35, Z_1F + 2.15)], "#f1f5f9", stroke="#64748b", sw=1.2)
 
     # Labels inside section rooms
-    txt_s(3.45, 24.55, "KJELLER • H = 2,35 m (+23,25)", sz=11.0, w="800", fill="#1e293b")
-    txt_s(3.15, 27.35, "1. ETG GARASJE • H = 2,65 m (+25,85)", sz=11.0, w="800", fill="#065f46")
+    txt_s(3.45, 24.55, "KJELLER • H = 2,35 m (+23,70)", sz=11.0, w="800", fill="#1e293b")
+    txt_s(3.15, 27.35, "1. ETG GARASJE • H = 2,65 m (+26,30)", sz=11.0, w="800", fill="#065f46")
     txt_s(3.45, 29.85, "LOFT • Møne H = 2,44 m", sz=10.8, w="800", fill="#1d4ed8")
     txt_s(3.45, 32.05, "Møne +5,66 m (32,7° — lik hovedhuset, >3,2 m lavere!)", sz=10.5, w="800", fill="#0f172a")
     txt_s(7.35, Z_EAV + 0.10, "Gesims +3,45 m", sz=9.8, w="700", fill="#475569", anc="start")
@@ -503,7 +503,7 @@ def build_section_and_notes():
         ("BENK & SV-SONE:", "#b45309", "3,95 m × 65 cm sørbenk (82 cm ståplass) + 1,35 m vegg rett innenfor port P2 (hageslange, trykkluft, støvsuger)."),
         ("SYKKELBOD SV:", "#047857", "14,1 m² isolert bod mot sør m/ ytterdør SV + rett-frem boddør (kun 4,0 m til husets grovinngang!)."),
         ("STABLET TRAPP:", "#7c3aed", "Kjellertrapp starter 1,3 m fra SV-dør → lander på repos RETT ved dør inn i U.01 (0 m gjennom kjellerbod!)."),
-        ("KJELLER & NØ:", "#ea580c", "250 mm isolert betong/thermomur + 250 mm betongdekke (bil/løftebukk) • Port 2,60×2,15 m i NØ-hjørnet • Gravitasjonsdren."),
+        ("KJELLER & NØ:", "#ea580c", "250 mm betong/thermomur + 250 mm dekke • Anbefalt 3,00×2,15 m port i NORDGAVL NØ (0 m² på NØ-tomt + skjult Ø!)."),
         ("TAK & LOFT:", "#2563eb", "32,7° A-takstoler (eksakt lik hovedhuset!) + 55 cm knevegg → 2,44 m mønehøyde inne, 33,8 m² loftsrom, møne +5,66 m."),
         ("BYGGEFASE:", "#475569", "Kjeller + betongdekke tas i DP02 (grunnarbeid/stordriftsfordel) — treverk over dekke kan bygges selv i neste etappe!"),
     ]
