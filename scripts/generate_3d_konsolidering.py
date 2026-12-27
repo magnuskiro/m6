@@ -480,7 +480,7 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((-WEST_D, WY2_3D + 0.5, sz), (0, WY2_3D + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=l_wing, depth_bias=-2.0, opacity=0.65)
         add_kors_north(sc, WY2_3D, -210, -90, 130, 270, single=False, is_door=False, layer=l_det)
-        # Locked cantilevered 3,00 × 1,59 m NV spilebalkong (0 posts, white vertical pickets matching South Veranda) + 120×228 balcony door!
+        # Locked cantilevered 3,00 × 1,59 m NV glassbalkong (0 posts, frameless clear laminated glass) + 120×228 balcony door!
         if view in ("nv", "n"):
             l_bd = 5.0 if view == "nv" else 1.25
             l_bs = 5.5 if view == "nv" else 1.45
@@ -488,6 +488,7 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
             add_kors_north(sc, WY2_3D, -198.0, -102.0, 322.0, 550.0, single=False, is_door=True, layer=l_bd)
             by_n = 980.0
             z0, z1 = 300.0, 320.0
+            rh_g = 104.0
             if view == "n":
                 sc.add_poly([(-WEST_D, WY2_3D, z0), (0.0, WY2_3D, z0), (0.0, by_n, z0), (-WEST_D, by_n, z0)],
                             "#cbd5e1", stroke="#334155", sw=1.2, layer=l_bs, auto_shade=False)
@@ -498,9 +499,24 @@ def add_west_wing_and_veranda(sc: Scene3D, view: str):
                             "#f1f5f9", stroke="#334155", sw=1.4, layer=l_bs)
             sc.add_poly([(-WEST_D, by_n, z0), (0.0, by_n, z0), (0.0, by_n, z1), (-WEST_D, by_n, z1)],
                         "#ffffff", stroke="#334155", sw=1.4, layer=l_bs)
-            add_picket_segment(sc, (-WEST_D + 4.0, by_n - 4.0), (0.0, by_n - 4.0), z_floor=z1, h=102.0, step=16.0, layer=l_br)
+            # Frameless clear laminated glass railing (North face + West face on NV) with slim dark rail cap!
+            sc.add_poly([(-WEST_D + 2.0, by_n - 2.0, z1), (0.0, by_n - 2.0, z1),
+                         (0.0, by_n - 2.0, z1 + rh_g), (-WEST_D + 2.0, by_n - 2.0, z1 + rh_g)],
+                        "#bae6fd", stroke="#0284c7", sw=1.2, layer=l_br, auto_shade=False, opacity=0.38)
+            sc.add_line((-WEST_D + 2.0, by_n - 2.0, z1 + rh_g), (0.0, by_n - 2.0, z1 + rh_g),
+                        stroke="#1e293b", sw=2.4, layer=l_br + 0.05)
+            sc.add_line((-WEST_D + 2.0, by_n - 2.0, z1), (0.0, by_n - 2.0, z1),
+                        stroke="#334155", sw=2.0, layer=l_br + 0.05)
+            sc.add_line((-WEST_D / 2.0, by_n - 2.0, z1), (-WEST_D / 2.0, by_n - 2.0, z1 + rh_g),
+                        stroke="#0284c7", sw=0.8, layer=l_br + 0.03, opacity=0.55)
             if view == "nv":
-                add_picket_segment(sc, (-WEST_D + 4.0, WY2_3D), (-WEST_D + 4.0, by_n - 4.0), z_floor=z1, h=102.0, step=16.0, layer=l_br)
+                sc.add_poly([(-WEST_D + 2.0, WY2_3D, z1), (-WEST_D + 2.0, by_n - 2.0, z1),
+                             (-WEST_D + 2.0, by_n - 2.0, z1 + rh_g), (-WEST_D + 2.0, WY2_3D, z1 + rh_g)],
+                            "#bae6fd", stroke="#0284c7", sw=1.2, layer=l_br, auto_shade=False, opacity=0.38)
+                sc.add_line((-WEST_D + 2.0, WY2_3D, z1 + rh_g), (-WEST_D + 2.0, by_n - 2.0, z1 + rh_g),
+                            stroke="#1e293b", sw=2.4, layer=l_br + 0.05)
+                sc.add_line((-WEST_D + 2.0, WY2_3D, z1), (-WEST_D + 2.0, by_n - 2.0, z1),
+                            stroke="#334155", sw=2.0, layer=l_br + 0.05)
         else:
             add_kors_north(sc, WY2_3D, -210, -90, 410, 550, single=False, is_door=False, layer=l_det)
 
