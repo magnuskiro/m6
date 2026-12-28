@@ -48,9 +48,10 @@ XV = (ZRW - ZE) / T         # 355,1 cm (78 cm vest for hovedmøne 433!)
 ZOV = ZE - OV * T
 OV_Y = OV * (T / T_WING)    # 47,2 cm (eksakt møte i takfot-høyde ZOV!)
 
-# UNMOVED EXISTING 1947 CHIMNEY (X = 135..230, Y_plan = 720..775 -> Y_3d = 695..750!)
+# UNMOVED EXISTING 1947 CHIMNEY (X = 135..230, Y_plan = 735..790 med +15 cm utv. nord-isol. -> Y_3d = 680..735!)
+# Sits 100 % ON THE SOUTH ROOF SLOPE (syd-taket) of the 6,10 m west cross-gable (+52,4 cm clear of south valley!)
 CH_X1, CH_X2 = 135.0, 230.0
-CH_Y1, CH_Y2 = 695.0, 750.0
+CH_Y1, CH_Y2 = 680.0, 735.0
 CH_TOP = 928.0              # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,88 m hovedmøne!)
 
 # ALT 4 North Addition (6,00 × 3,30 m utv. = ~3,00 m innv.: Y = 1470 .. 1800)
@@ -65,8 +66,9 @@ NOV_S = 25.0
 NZOV = NZE - NOV_S * T
 
 # 4 EQUAL SYMMETRICAL EAST WINDOW AXES (140 | 120 | 237 | 120 | 236 | 120 | 237 | 120 | 140 = 1470 cm!)
+# STOR keeps 4 Velux roof windows on east roof (1-to-1 aligned over all 4 east window axes!)
 EAST_4_AXES = [(140.0, 260.0), (497.0, 617.0), (853.0, 973.0), (1210.0, 1330.0)]
-EAST_3_VELUX = [(140.0, 260.0), (675.0, 795.0), (1210.0, 1330.0)]
+EAST_4_VELUX = EAST_4_AXES
 
 
 def add_kors_west(sc: Scene3D, x_wall, y1, y2, z1, z2, single=False, layer=4):
@@ -103,17 +105,24 @@ def add_kors_south(sc: Scene3D, y_wall, x1, x2, z1, z2, single=False, is_door=Fa
 
 
 def add_stor_chimney(sc: Scene3D, view: str):
-    """Exact unmoved 1947 chimney (95×55 cm, X=135..230, Y_3d=695..750, Z_top=928) hugging the 8,38 m cross-gable ridge!"""
-    z_s = ZRW - (WMID - CH_Y1) * T_WING   # 808,1 cm at Y_3d=695
-    z_n = ZRW - (CH_Y2 - WMID) * T_WING   # 826,8 cm at Y_3d=750
-    cl = 9.4 if view in ("nv", "sv") else 2.4
+    """Exact unmoved 1947 chimney (95×55 cm, X=135..230, Y_3d=680..735, Z_top=928)
+    seated 100 % ON THE SOUTH ROOF SLOPE (syd-taket) of the 8,38 m west cross-gable (+52 cm clear of south valley!).
+    Exact painter's layer order per camera view so gable wall & north slope cleanly occlude the base!"""
+    z_s = ZRW - (WMID - CH_Y1) * T_WING   # 796,9 cm at Y_3d=680 (south face on cross-gable south slope)
+    z_n = ZRW - (WMID - CH_Y2) * T_WING   # 838,0 cm at Y_3d=735 (north face flush with 8,38 m cross-gable ridge!)
+    if view == "sv":
+        cl = 9.0      # Rising directly out of visible south slope s_sl (layer=8.6)!
+    elif view == "nv":
+        cl = 7.4      # Above far south slope s_sl (7.2), BEHIND west gable wall (7.6) & north slope n_sl (8.6)!
+    else:
+        cl = 3.0      # In NØ/SØ: above main west slope (2.5), BEHIND main east slope (5.0)!
     sc.add_poly([(CH_X1, CH_Y1, z_s), (CH_X2, CH_Y1, z_s), (CH_X2, CH_Y1, CH_TOP), (CH_X1, CH_Y1, CH_TOP)],
                 "#1e293b", stroke="#020617", sw=1.3, layer=cl)
     sc.add_poly([(CH_X1, CH_Y2, z_n), (CH_X2, CH_Y2, z_n), (CH_X2, CH_Y2, CH_TOP), (CH_X1, CH_Y2, CH_TOP)],
                 "#1e293b", stroke="#020617", sw=1.3, layer=cl)
-    sc.add_poly([(CH_X1, CH_Y1, z_s), (CH_X1, WMID, ZRW), (CH_X1, CH_Y2, z_n), (CH_X1, CH_Y2, CH_TOP), (CH_X1, CH_Y1, CH_TOP)],
+    sc.add_poly([(CH_X1, CH_Y1, z_s), (CH_X1, CH_Y2, z_n), (CH_X1, CH_Y2, CH_TOP), (CH_X1, CH_Y1, CH_TOP)],
                 "#334155", stroke="#020617", sw=1.3, layer=cl)
-    sc.add_poly([(CH_X2, CH_Y1, z_s), (CH_X2, WMID, ZRW), (CH_X2, CH_Y2, z_n), (CH_X2, CH_Y2, CH_TOP), (CH_X2, CH_Y1, CH_TOP)],
+    sc.add_poly([(CH_X2, CH_Y1, z_s), (CH_X2, CH_Y2, z_n), (CH_X2, CH_Y2, CH_TOP), (CH_X2, CH_Y1, CH_TOP)],
                 "#1e293b", stroke="#020617", sw=1.3, layer=cl)
     sc.add_poly([(CH_X1 - 6, CH_Y1 - 6, CH_TOP), (CH_X2 + 6, CH_Y1 - 6, CH_TOP),
                  (CH_X2 + 6, CH_Y2 + 6, CH_TOP), (CH_X1 - 6, CH_Y2 + 6, CH_TOP)],
@@ -263,10 +272,10 @@ def add_stor_house(sc: Scene3D, view: str):
             zp1, zp2 = ZE + p1 * T + 3.8, ZE + p2 * T + 3.8
             sc.add_poly([(p1, 1224, zp1), (p1, 1344, zp1), (p2, 1344, zp2), (p2, 1224, zp2)], "#7dd3fc", stroke="#0f172a", sw=1.4, layer=5.2, auto_shade=False)
     if view in ("no", "so"):
-        # 3 subordinate symmetrically balanced East Velux skylights (140..260, 675..795, 1210..1330)!
+        # 4 symmetrically aligned East Velux skylights (140..260, 497..617, 853..973, 1210..1330 — 4-deling hele veien opp!)
         xa, xb = W - 330.0, W - 165.0
         za, zb = ZE + (W - xa) * T + 3.5, ZE + (W - xb) * T + 3.5
-        for sy1, sy2 in EAST_3_VELUX:
+        for sy1, sy2 in EAST_4_VELUX:
             sc.add_poly([(xa - 4, sy1 - 4, za + 2), (xa - 4, sy2 + 4, za + 2), (xb + 4, sy2 + 4, zb - 2), (xb + 4, sy1 - 4, zb - 2)],
                         "#0f172a", stroke="#475569", sw=1.1, layer=5.15, auto_shade=False)
             sc.add_poly([(xa, sy1, za), (xa, sy2, za), (xb, sy2, zb), (xb, sy1, zb)],
@@ -325,11 +334,11 @@ def build_stor_3d(view: str, PW=1400, PH=900):
         "nv": ((-2950.0, 3950.0, 1040.0), (160.0, 880.0, 320.0), (-0.68, 0.50, 0.53),
                "NORDVEST (NV) — STOR 14,70 m • 6×3 m ALT 4 + 1,84 m NV glass + Møne 8,38 m"),
         "no": ((3550.0, 4050.0, 1040.0), (420.0, 840.0, 320.0), (0.72, 0.46, 0.52),
-               "NORDØST (NØ) — STOR 14,70 m • 4-deling øst (4 vinduer/etg + 3 Velux) + 6×3 m ALT 4"),
+               "NORDØST (NØ) — STOR 14,70 m • 4-deling øst (4 vinduer/etg + 4 Velux) + 6×3 m ALT 4"),
         "sv": ((-2950.0, -2450.0, 1040.0), (200.0, 560.0, 320.0), (-0.72, -0.50, 0.48),
-               "SØRVEST (SV) — STOR 14,70 m • 6,10 m vestfløy (8,38 m) + 0-stolper Syd-veranda"),
+               "SØRVEST (SV) — STOR 14,70 m • Uflyttet pipe på syd-tak vestfløy + 0-stolper Syd"),
         "so": ((3550.0, -2550.0, 1040.0), (380.0, 560.0, 320.0), (0.58, -0.62, 0.53),
-               "SØRØST (SØ) — STOR 14,70 m • 0-stolper Syd-veranda + 4-deling øst + 3 Velux"),
+               "SØRØST (SØ) — STOR 14,70 m • 0-stolper Syd-veranda + 4-deling øst + 4 Velux"),
     }
     pos, tgt, sun, title = configs[view]
     cam = Camera3D(pos=pos, target=tgt, fov_deg=37.0, cx=PW / 2.0, cy=PH * 0.53, width=PW)
@@ -360,7 +369,7 @@ def main():
         f'<rect x="0" y="0" width="{CW}" height="110" fill="#0f172a"/>',
         f'<rect x="0" y="104" width="{CW}" height="6" fill="#059669"/>',
         f'<text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">{esc("STOR VARIANT (ALT 4 6×3 m) — 3D-PERSPEKTIVER ALLE 4 HJØRNER (4,30 | 6,10 | 4,30 m = 14,70 m)")}</text>',
-        f'<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("Komplett 6,00×3,30 m ALT 4 nord • 4-deling øst (4 vinduer/etg + 3 Velux) • Møne vest 8,38 m (-50 cm) • Uflyttet 1947-pipe • 1,84 m NV glass • 0-stolper Syd")}</text>',
+        f'<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("Komplett 6,00×3,30 m ALT 4 nord • 4-deling øst (4 vinduer/etg + 4 Velux) • Møne vest 8,38 m (-50 cm) • Uflyttet 1947-pipe på syd-tak • 1,84 m NV glass • 0-stolper Syd")}</text>',
     ]
     positions = [("nv", 28, 132), ("no", 1452, 132), ("sv", 28, 1056), ("so", 1452, 1056)]
     for v, tx, ty in positions:

@@ -373,12 +373,12 @@
 <rect x="590.2" y="1381.2" width="63.8" height="74.5" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.1" opacity="0.85"/>
 <rect x="1417.8" y="1289.2" width="71.4" height="82.1" fill="#93c5fd" stroke="#0f172a" stroke-width="2.0"/>
 <rect x="1421.6" y="1293.0" width="63.8" height="74.5" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.1" opacity="0.85"/>
-<rect x="1027.2" y="1214.7" width="41.8" height="76.0" fill="#1e293b" stroke="#0f172a" stroke-width="2.0"/>
-<rect x="1022.6" y="1209.4" width="50.9" height="6.1" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
-<rect x="1021.1" y="1193.4" width="54.0" height="4.6" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
-<line x1="1025.7" y1="1209.4" x2="1025.7" y2="1198.0" stroke="#0f172a" stroke-width="1.8"/>
-<line x1="1070.5" y1="1209.4" x2="1070.5" y2="1198.0" stroke="#0f172a" stroke-width="1.8"/>
-<text x="1048.1" y="1184.3" font-size="8.6" font-weight="800" fill="#0f172a" text-anchor="middle">Uflyttet 1947-pipe (Y=7,20..7,75 • +9,28 m)</text>
+<polygon points="1038.6,1214.7 1080.4,1214.7 1080.4,1314.4 1038.6,1283.1" fill="#1e293b" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="miter"/>
+<rect x="1034.0" y="1209.4" width="50.9" height="6.1" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+<rect x="1032.5" y="1193.4" width="54.0" height="4.6" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
+<line x1="1037.1" y1="1209.4" x2="1037.1" y2="1198.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="1081.9" y1="1209.4" x2="1081.9" y2="1198.0" stroke="#0f172a" stroke-width="1.8"/>
+<text x="1059.5" y="1184.3" font-size="8.6" font-weight="800" fill="#0f172a" text-anchor="middle">Uflyttet 1947-pipe på syd-tak vestfløy (Y=7,35..7,90 • +9,28 m)</text>
 <rect x="571.2" y="1710.2" width="100.3" height="115.5" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
 <rect x="575.8" y="1714.8" width="91.2" height="106.4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
 <rect x="581.8" y="1720.9" width="79.0" height="94.2" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>

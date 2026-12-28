@@ -95,12 +95,12 @@
 <rect x="418.6" y="482.9" width="57.1" height="66.6" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.1" opacity="0.85"/>
 <rect x="1159.1" y="400.6" width="63.9" height="73.4" fill="#93c5fd" stroke="#0f172a" stroke-width="2.0"/>
 <rect x="1162.5" y="404.0" width="57.1" height="66.6" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.1" opacity="0.85"/>
-<rect x="809.6" y="334.0" width="37.4" height="68.0" fill="#1e293b" stroke="#0f172a" stroke-width="2.0"/>
-<rect x="805.5" y="329.2" width="45.6" height="5.4" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
-<rect x="804.2" y="314.9" width="48.3" height="4.1" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
-<line x1="808.2" y1="329.2" x2="808.2" y2="319.0" stroke="#0f172a" stroke-width="1.8"/>
-<line x1="848.4" y1="329.2" x2="848.4" y2="319.0" stroke="#0f172a" stroke-width="1.8"/>
-<text x="828.3" y="306.8" font-size="8.6" font-weight="800" fill="#0f172a" text-anchor="middle">Uflyttet 1947-pipe (Y=7,20..7,75 • +9,28 m)</text>
+<polygon points="819.8,334.0 857.2,334.0 857.2,423.1 819.8,395.2" fill="#1e293b" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="miter"/>
+<rect x="815.7" y="329.2" width="45.6" height="5.4" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+<rect x="814.4" y="314.9" width="48.3" height="4.1" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
+<line x1="818.4" y1="329.2" x2="818.4" y2="319.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="858.6" y1="329.2" x2="858.6" y2="319.0" stroke="#0f172a" stroke-width="1.8"/>
+<text x="838.5" y="306.8" font-size="8.6" font-weight="800" fill="#0f172a" text-anchor="middle">Uflyttet 1947-pipe på syd-tak vestfløy (Y=7,35..7,90 • +9,28 m)</text>
 <rect x="401.6" y="777.3" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
 <rect x="405.7" y="781.4" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
 <rect x="411.1" y="786.8" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
@@ -371,13 +371,15 @@
 <line x1="1942.8" y1="553.6" x2="2996.8" y2="553.6" stroke="#334155" stroke-width="0.9"/>
 <rect x="2065.2" y="410.8" width="81.6" height="91.1" fill="#93c5fd" stroke="#0f172a" stroke-width="2.0"/>
 <rect x="2069.3" y="414.9" width="73.4" height="83.0" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.1" opacity="0.85"/>
-<rect x="2429.0" y="410.8" width="81.6" height="91.1" fill="#93c5fd" stroke="#0f172a" stroke-width="2.0"/>
-<rect x="2433.1" y="414.9" width="73.4" height="83.0" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.1" opacity="0.85"/>
+<rect x="2308.0" y="410.8" width="81.6" height="91.1" fill="#93c5fd" stroke="#0f172a" stroke-width="2.0"/>
+<rect x="2312.0" y="414.9" width="73.4" height="83.0" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.1" opacity="0.85"/>
+<rect x="2550.0" y="410.8" width="81.6" height="91.1" fill="#93c5fd" stroke="#0f172a" stroke-width="2.0"/>
+<rect x="2554.1" y="414.9" width="73.4" height="83.0" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.1" opacity="0.85"/>
 <rect x="2792.8" y="410.8" width="81.6" height="91.1" fill="#93c5fd" stroke="#0f172a" stroke-width="2.0"/>
 <rect x="2796.9" y="414.9" width="73.4" height="83.0" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.1" opacity="0.85"/>
-<rect x="2442.6" y="334.0" width="37.4" height="32.7" fill="#1e293b" stroke="#0f172a" stroke-width="2.0"/>
-<rect x="2438.5" y="329.2" width="45.6" height="5.4" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
-<rect x="2437.2" y="314.9" width="48.3" height="4.1" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
+<rect x="2432.4" y="334.0" width="37.4" height="32.7" fill="#1e293b" stroke="#0f172a" stroke-width="2.0"/>
+<rect x="2428.3" y="329.2" width="45.6" height="5.4" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+<rect x="2427.0" y="314.9" width="48.3" height="4.1" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
 <rect x="2061.1" y="777.3" width="89.8" height="103.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
 <rect x="2065.2" y="781.4" width="81.6" height="95.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
 <rect x="2070.6" y="786.8" width="70.7" height="84.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
@@ -465,13 +467,13 @@
 <line x1="1970.0" y1="1038.4" x2="2969.6" y2="1038.4" stroke="#334155" stroke-width="1.8"/>
 <line x1="1970.0" y1="1031.6" x2="1970.0" y2="1045.2" stroke="#334155" stroke-width="1.8"/>
 <line x1="2969.6" y1="1031.6" x2="2969.6" y2="1045.2" stroke="#334155" stroke-width="1.8"/>
-<text x="2469.8" y="1031.6" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">14,70 m østfasade (4-deling: 4 vinduer per etasje + 4 lysgraver + 3 Velux)</text>
+<text x="2469.8" y="1031.6" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">14,70 m østfasade (4-deling: 4 vinduer per etasje + 4 lysgraver + 4 Velux)</text>
 <line x1="2969.6" y1="1038.4" x2="3194.0" y2="1038.4" stroke="#dc2626" stroke-width="1.8"/>
 <line x1="2969.6" y1="1031.6" x2="2969.6" y2="1045.2" stroke="#dc2626" stroke-width="1.8"/>
 <line x1="3194.0" y1="1031.6" x2="3194.0" y2="1045.2" stroke="#dc2626" stroke-width="1.8"/>
 <text x="3081.8" y="1031.6" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">3,30 m ALT 4</text>
-<text x="2469.8" y="244.2" font-size="19.5" font-weight="800" fill="#0f172a" text-anchor="middle">STOR VARIANT — FASADE ØST (4-DELING • 4 VINDUER PER ETG + 3 VELUX • 1:100)</text>
-<text x="2469.8" y="266.0" font-size="11.0" font-weight="600" fill="#059669" text-anchor="middle">4 helt symmetriske vindusakser (større rom inne!) • 3 underordnede Velux • 4 like 120×80 lysgraver • 6×3 m ALT 4 flat øst-inngang</text>
+<text x="2469.8" y="244.2" font-size="19.5" font-weight="800" fill="#0f172a" text-anchor="middle">STOR VARIANT — FASADE ØST (4-DELING • 4 VINDUER PER ETG + 4 VELUX • 1:100)</text>
+<text x="2469.8" y="266.0" font-size="11.0" font-weight="600" fill="#059669" text-anchor="middle">4 helt symmetriske vindusakser (større rom inne!) • 4 takvinduer på loftet • 4 like 120×80 lysgraver • 6×3 m ALT 4 flat øst-inngang</text>
 <rect x="230.8" y="1277.8" width="1006.4" height="707.2" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.4"/>
 <rect x="230.8" y="1985.0" width="1006.4" height="31.3" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
 <line x1="230.8" y1="1987.7" x2="1237.2" y2="1987.7" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>
@@ -530,7 +532,8 @@
 <line x1="292.0" y1="1554.6" x2="530.0" y2="1554.6" stroke="#334155" stroke-width="0.9"/>
 <line x1="292.0" y1="1572.2" x2="530.0" y2="1572.2" stroke="#334155" stroke-width="0.9"/>
 <text x="428.0" y="1404.3" font-size="9.4" font-weight="800" fill="#059669" text-anchor="middle">36,8° vestfløy (+8,38 m • -50 cm!)</text>
-<rect x="621.8" y="1354.0" width="64.6" height="74.8" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+<rect x="621.8" y="1354.0" width="64.6" height="89.2" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="621.8" y1="1443.1" x2="686.4" y2="1443.1" stroke="#94a3b8" stroke-width="2.2"/>
 <rect x="617.7" y="1349.2" width="72.8" height="5.4" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
 <rect x="616.4" y="1334.9" width="75.5" height="4.1" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
 <line x1="620.4" y1="1349.2" x2="620.4" y2="1339.0" stroke="#0f172a" stroke-width="1.8"/>

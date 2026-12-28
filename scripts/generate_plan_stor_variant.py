@@ -47,8 +47,8 @@ X_VALLEY_TOP = 355.1    # Where 8,38 m cross-gable ridge intersects 32,7° main 
 OV_MAIN = 60
 OV_WING_Y = 52          # Eave overhang of steeper 36,8° cross-gable matching main eave height
 
-# UNMOVED EXISTING 1947 CHIMNEY (EXACT COORDINATES — DO NOT MOVE!)
-CHIM_X, CHIM_Y, CHIM_W, CHIM_H = 135, 720, 95, 55
+# UNMOVED EXISTING 1947 CHIMNEY (X=135..230, Y_plan=735..790 med +15 cm utv. nord-isol. -> 100 % på SYD-TAKET av vestfløyen!)
+CHIM_X, CHIM_Y, CHIM_W, CHIM_H = 135, 735, 95, 55
 
 
 def draw_circle(pb: PlanBuilder, cx, cy, r, fill="none", stroke="#0284c7", sw=1.4, dash="5,4"):
@@ -584,12 +584,12 @@ def draw_stor_floor2(pb: PlanBuilder):
     pb.text(735, 1136, "Skrivepult", size=10.0, weight="600", fill="#475569")
     pb.wardrobe(SOV3_X + 12, 1235, 56, 195, "PAX 2,0m")
 
-    # UNMOVED EXISTING 1947 CHIMNEY (EXACT SAME X=135..230, Y=720..775!)
+    # UNMOVED EXISTING 1947 CHIMNEY (EXACT SAME X=135..230, Y=735..790 -> 100 % on SOUTH roof slope of cross-gable!)
     pb.rect(CHIM_X, CHIM_Y, CHIM_W, CHIM_H, fill="#b45309", stroke="#78350f", sw=2.8)
     pb.rect(CHIM_X + 12, CHIM_Y + 12, 28, 31, fill="#fef3c7", stroke="#78350f", sw=1.8)
     pb.rect(CHIM_X + 54, CHIM_Y + 12, 28, 31, fill="#fef3c7", stroke="#78350f", sw=1.8)
-    pb.text(CHIM_X + CHIM_W / 2, CHIM_Y - 10, "UFLYTTET 1947-PIPE", size=9.2, weight="900", fill="#9a3412")
-    pb.text(CHIM_X + CHIM_W / 2, CHIM_Y + CHIM_H + 16, "(midt under 8,38 m møne!)", size=8.4, weight="700", fill="#9a3412")
+    pb.text(CHIM_X + CHIM_W / 2, CHIM_Y - 12, "UFLYTTET 1947-PIPE", size=9.2, weight="900", fill="#9a3412")
+    pb.text(CHIM_X + CHIM_W / 2, CHIM_Y + CHIM_H + 16, "(syd-tak vestfløy • stålmøne!)", size=8.4, weight="700", fill="#9a3412")
 
     # Grand Vestfløy 2.etg furniture (Bibliotek / Hagestue / Hobbyrom ~32 m²!)
     pb.dining_table(-200, 665, 220, 96, seats=8)             # Hobby-/aktivitets-/spisebord i 6,10 m vestfløy!
@@ -681,7 +681,7 @@ def main():
     fy = H - 150
     svg.append(f'<rect x="64" y="{fy}" width="{W - 128}" height="118" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.2" rx="12"/>')
     svg.append(f'<line x1="100" y1="{fy + 38}" x2="165" y2="{fy + 38}" stroke="#ea580c" stroke-width="3.2" stroke-dasharray="9,5"/>')
-    svg.append(f'<text x="178" y="{fy + 45}" font-size="18" font-weight="800" fill="#c2410c">{esc("Eksist. 1947-vegger (11,66 m) + 100 % uflyttet 1947-pipe (X=1,35..2,30 • Y=7,20..7,75)")}</text>')
+    svg.append(f'<text x="178" y="{fy + 45}" font-size="18" font-weight="800" fill="#c2410c">{esc("Eksist. 1947-vegger (11,66 m) + 100 % uflyttet 1947-pipe (X=1,35..2,30 • Y=7,35..7,90 syd-tak vestfløy)")}</text>')
     svg.append(f'<line x1="1020" y1="{fy + 38}" x2="1085" y2="{fy + 38}" stroke="#0284c7" stroke-width="3.2" stroke-dasharray="10,5"/>')
     svg.append(f'<text x="1098" y="{fy + 45}" font-size="18" font-weight="800" fill="#0369a1">{esc("Tak 32,7° hovedmøne 8,88 m • Maksimert vest-tverrgavl 36,8° møne 8,38 m (kun -50 cm!) • gradrenner X=3,55 m")}</text>')
     svg.append(f'<line x1="2300" y1="{fy + 38}" x2="2365" y2="{fy + 38}" stroke="#7c3aed" stroke-width="3.2" stroke-dasharray="7,4"/>')

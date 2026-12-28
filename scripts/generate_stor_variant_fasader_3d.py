@@ -46,8 +46,9 @@ S_Z_RIDGE_WING = S_Z_RIDGE_MAIN - 50.0            # 838,0 cm (KUN 50 cm lavere e
 S_T_WING = (S_Z_RIDGE_WING - S_Z_EAVES) / (S_W_CW / 2.0)  # 228 / 305 = 0.74754 (36,78°!)
 S_Z_N_EAVES = 320.0
 S_Z_N_RIDGE = S_Z_N_EAVES + ((S_W_MAIN - 266.0) / 2.0) * S_T  # 512,6 cm (6,00 m bredde!)
-# UNMOVED EXISTING 1947 CHIMNEY: X=135..230, Y_plan=720..775 cm (straddles 6,10 m cross-gable ridge Y_plan=735!)
-S_CHIM_Y1, S_CHIM_Y2 = 720.0, 775.0
+# UNMOVED EXISTING 1947 CHIMNEY: X=135..230, Y_plan=735..790 cm (med +15 cm utv. nord-isol. -> 100 % på SYD-TAKET av vestfløyen!)
+S_CHIM_Y1, S_CHIM_Y2 = 735.0, 790.0
+S_CHIM_Z_S = S_Z_RIDGE_WING - (S_CHIM_Y2 - S_WMID) * S_T_WING  # 796,9 cm (base på syd-taket av vestfløyen, +52 cm klar av sør-gradrenne!)
 S_CHIM_TOP = 928.0                                # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,88 m hovedmøne, TEK17 OK!)
 
 
@@ -87,13 +88,14 @@ def draw_west_stor(d: ElevDraw):
     for vx, vy, vh in [(140, -830, 108), (140, -714, 108), (1234, -830, 108)]:
         d.rect(vx, vy, 94, vh, fill="#93c5fd", stroke="#0f172a", sw=2.0)
         d.rect(vx + 5, vy + 5, 84, vh - 10, fill="#bfdbfe", opacity=0.85, stroke="#1e293b", sw=1.1)
-    # UNMOVED EXISTING 1947 CHIMNEY (Y_plan = 720..775 -> rises cleanly right behind the 6,10 m cross-gable ridge Y=735, Z_top=928!)
-    d.rect(S_CHIM_Y1, -S_CHIM_TOP, S_CHIM_Y2 - S_CHIM_Y1, S_CHIM_TOP - S_Z_RIDGE_WING + 10, fill="#1e293b", stroke="#0f172a", sw=2.0)
+    # UNMOVED EXISTING 1947 CHIMNEY (Y_plan = 735..790 -> sits 100 % on SOUTH roof slope of 6,10 m cross-gable, Z_s=797..Z_n=838 -> Z_top=928!)
+    d.poly([(S_CHIM_Y1, -S_CHIM_TOP), (S_CHIM_Y2, -S_CHIM_TOP), (S_CHIM_Y2, -S_CHIM_Z_S), (S_CHIM_Y1, -S_Z_RIDGE_WING)],
+           fill="#1e293b", stroke="#0f172a", sw=2.0)
     d.rect(S_CHIM_Y1 - 6, -S_CHIM_TOP - 7, (S_CHIM_Y2 - S_CHIM_Y1) + 12, 8, fill="#0f172a", stroke="#334155", sw=1.2)
     d.rect(S_CHIM_Y1 - 8, -S_CHIM_TOP - 28, (S_CHIM_Y2 - S_CHIM_Y1) + 16, 6, fill="#0f172a", stroke="#334155", sw=1.3)
     d.line(S_CHIM_Y1 - 2, -S_CHIM_TOP - 7, S_CHIM_Y1 - 2, -S_CHIM_TOP - 22, stroke="#0f172a", sw=1.8)
     d.line(S_CHIM_Y2 + 2, -S_CHIM_TOP - 7, S_CHIM_Y2 + 2, -S_CHIM_TOP - 22, stroke="#0f172a", sw=1.8)
-    d.text((S_CHIM_Y1 + S_CHIM_Y2) / 2.0, -S_CHIM_TOP - 40, "Uflyttet 1947-pipe (Y=7,20..7,75 • +9,28 m)", size=8.6, weight="800", fill="#0f172a")
+    d.text((S_CHIM_Y1 + S_CHIM_Y2) / 2.0, -S_CHIM_TOP - 40, "Uflyttet 1947-pipe på syd-tak vestfløy (Y=7,35..7,90 • +9,28 m)", size=8.6, weight="800", fill="#0f172a")
 
     # Symmetric North (0..430) and South (1040..1470) flank windows (120×140 in 1F + 2F!)
     # Existing north stair window: 126..246; Mirrored south window: 1470-246..1470-126 = 1224..1344!
@@ -182,19 +184,19 @@ def draw_east_stor(d: ElevDraw):
     for ry in range(int(-S_Z_N_RIDGE) + 22, int(-z_ov_n), 26):
         d.line(S_TOTAL_L + 4, ry, S_TOTAL_L + S_NORTH_D + 26, ry, stroke="#334155", sw=0.9)
 
-    # Main 14,70 m east roof + 3 subordinate symmetrically balanced Velux roof windows (underordnet 4 vindusakser!) + unmoved chimney
+    # Main 14,70 m east roof + 4 symmetrically aligned Velux roof windows (4-deling hele veien opp!) + unmoved chimney
     z_ov_m = S_Z_EAVES - 45.0 * S_T
     d.poly([(-45, -z_ov_m), (S_TOTAL_L + 45, -z_ov_m), (S_TOTAL_L + 45, -S_Z_RIDGE_MAIN), (-45, -S_Z_RIDGE_MAIN)],
            fill="#1e293b", stroke="#0f172a", sw=2.4)
     for ry in range(int(-S_Z_RIDGE_MAIN) + 22, int(-z_ov_m), 26):
         d.line(-40, ry, S_TOTAL_L + 40, ry, stroke="#334155", sw=0.9)
-    for vx in [140, 675, 1210]:
+    for vx in [140, 497, 853, 1210]:
         d.rect(vx, -815, 120, 134, fill="#93c5fd", stroke="#0f172a", sw=2.0)
         d.rect(vx + 6, -809, 108, 122, fill="#bfdbfe", opacity=0.85, stroke="#1e293b", sw=1.1)
-    # UNMOVED EXISTING 1947 CHIMNEY peeking cleanly above East roof ridge: East elevation X = S_TOTAL_L - Y_plan -> 1470-775..1470-720 = 695..750!
-    d.rect(695, -S_CHIM_TOP, 55, S_CHIM_TOP - S_Z_RIDGE_MAIN + 8, fill="#1e293b", stroke="#0f172a", sw=2.0)
-    d.rect(689, -S_CHIM_TOP - 7, 67, 8, fill="#0f172a", stroke="#334155", sw=1.2)
-    d.rect(687, -S_CHIM_TOP - 28, 71, 6, fill="#0f172a", stroke="#334155", sw=1.3)
+    # UNMOVED EXISTING 1947 CHIMNEY peeking cleanly above East roof ridge: East elevation X = S_TOTAL_L - Y_plan -> 1470-790..1470-735 = 680..735!
+    d.rect(680, -S_CHIM_TOP, 55, S_CHIM_TOP - S_Z_RIDGE_MAIN + 8, fill="#1e293b", stroke="#0f172a", sw=2.0)
+    d.rect(674, -S_CHIM_TOP - 7, 67, 8, fill="#0f172a", stroke="#334155", sw=1.2)
+    d.rect(672, -S_CHIM_TOP - 28, 71, 6, fill="#0f172a", stroke="#334155", sw=1.3)
 
     # 4 EQUAL SYMMETRICAL EAST WINDOW AXES (4 vinduer i hver etasje -> større rom inne!):
     # 140 | 120 | 237 | 120 | 236 | 120 | 237 | 120 | 140 = 1470 cm!
@@ -210,10 +212,10 @@ def draw_east_stor(d: ElevDraw):
         d.line(bx + 60, -14, bx + 60, 42, stroke="#ffffff", sw=2.4)
 
     d.dim_h(-230, 0, 108, "2,30 m", color="#047857", bold=True)
-    d.dim_h(0, S_TOTAL_L, 108, "14,70 m østfasade (4-deling: 4 vinduer per etasje + 4 lysgraver + 3 Velux)", bold=True)
+    d.dim_h(0, S_TOTAL_L, 108, "14,70 m østfasade (4-deling: 4 vinduer per etasje + 4 lysgraver + 4 Velux)", bold=True)
     d.dim_h(S_TOTAL_L, S_TOTAL_L + S_NORTH_D, 108, "3,30 m ALT 4", color="#dc2626", bold=True)
-    d.text(S_TOTAL_L / 2.0, -1060, "STOR VARIANT — FASADE ØST (4-DELING • 4 VINDUER PER ETG + 3 VELUX • 1:100)", size=19.5, weight="800", fill="#0f172a")
-    d.text(S_TOTAL_L / 2.0, -1028, "4 helt symmetriske vindusakser (større rom inne!) • 3 underordnede Velux • 4 like 120×80 lysgraver • 6×3 m ALT 4 flat øst-inngang", size=11.0, weight="600", fill="#059669")
+    d.text(S_TOTAL_L / 2.0, -1060, "STOR VARIANT — FASADE ØST (4-DELING • 4 VINDUER PER ETG + 4 VELUX • 1:100)", size=19.5, weight="800", fill="#0f172a")
+    d.text(S_TOTAL_L / 2.0, -1028, "4 helt symmetriske vindusakser (større rom inne!) • 4 takvinduer på loftet • 4 like 120×80 lysgraver • 6×3 m ALT 4 flat øst-inngang", size=11.0, weight="600", fill="#059669")
 
 
 def draw_south_stor(d: ElevDraw):
@@ -236,8 +238,9 @@ def draw_south_stor(d: ElevDraw):
         d.line(-S_WEST_D - 50, ry, 0, ry, stroke="#334155", sw=0.9)
     d.text(-150, -S_Z_RIDGE_WING - 16, "36,8° vestfløy (+8,38 m • -50 cm!)", size=9.4, weight="800", fill="#059669")
 
-    # UNMOVED EXISTING 1947 CHIMNEY behind south gable (X = 135..230, Z_top = +9,28 m!)
-    d.rect(135, -S_CHIM_TOP, 95, S_CHIM_TOP - S_Z_RIDGE_WING + 20, fill="#1e293b", stroke="#0f172a", sw=2.2)
+    # UNMOVED EXISTING 1947 CHIMNEY rising DIRECTLY OUT OF THE SOUTH ROOF SLOPE of the west cross-gable (X=135..230, Z=797..928)!
+    d.rect(135, -S_CHIM_TOP, 95, S_CHIM_TOP - S_CHIM_Z_S, fill="#1e293b", stroke="#0f172a", sw=2.2)
+    d.line(135, -S_CHIM_Z_S, 230, -S_CHIM_Z_S, stroke="#94a3b8", sw=2.2)   # Pipebeslag mot syd-taket (+7,97 m)
     d.rect(129, -S_CHIM_TOP - 7, 107, 8, fill="#0f172a", stroke="#334155", sw=1.2)
     d.rect(127, -S_CHIM_TOP - 28, 111, 6, fill="#0f172a", stroke="#334155", sw=1.3)
     d.line(133, -S_CHIM_TOP - 7, 133, -S_CHIM_TOP - 22, stroke="#0f172a", sw=1.8)
