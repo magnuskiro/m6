@@ -64,21 +64,28 @@ def draw_byggesak_kjeller(pb: PlanBuilder):
 
     WX0, WY1_EX, WY2_EX = -224.0, 425.0, YS_7N
 
-    # 1. NEW NORTH BASEMENT EXTENSION (5,95 × 2,10 m: X=271..866, Y=-210..8)
-    px1, py1, ann_t = 271, -210, 30
+    # 1. NEW NORTH BASEMENT EXTENSION — ALT 4 (6,00 × 3,30 m utv. / ~3,00 m innv.: X=266..866, Y=-330..8)
+    px1, py1, ann_t = 266, -330, 30
     pb.rect(px1, py1, 866 - px1, -py1 + 8, fill="#b91c1c", stroke="#7f1d1d", sw=2.6)  # Red = new construction!
     pb.rect(px1 + ann_t, py1 + ann_t, 866 - px1 - 2 * ann_t, -py1 + 8 - ann_t, fill="#f8fafc", stroke="#334155", sw=1.5)
-    pb.line(542, -96, 836, -96, stroke="#475569", sw=2.0)
-    pb.text(689, -142, "Ny kjellerbod nord (~2,5 m²)", size=8.0, weight="700", fill="#334155")
-    pb.basement_stairs_h(542, -94, 216, 90)
-    pb.text(797, -50, "Flatt", size=7.8, weight="700", fill="#15803d")
-    pb.text(650, -16, "10 trinn ned (Ø→V • 20/24)", size=7.8, weight="800", fill="#0f172a")
-    pb.room_label(422, -95, "U.01 Kjellernedgang", "~4,5 m²", "(nytt nord-tilbygg • tilleggsdel)")
+    pb.line(556, -212, 836, -212, stroke="#475569", sw=2.2)
+    pb.basement_stairs_h(556, -300, 220, 88)
+    pb.text(806, -256, "Flatt", size=7.8, weight="700", fill="#15803d")
+    pb.text(696, -196, "10 trinn NED (Ø→V • 20/24)", size=7.8, weight="800", fill="#0f172a")
+    pb.door(556, -216, 80, "v_up_left", wall_t=10)
+    # Indoor BH1? well pit (Ø 700 mm)
+    draw_circle(pb, 354, -248, 34, fill="#fee2e2", stroke="#dc2626", sw=2.0)
+    pb.text(396, -254, "BH1? Brønnkum Ø700", size=7.4, weight="800", fill="#b91c1c", anchor="start")
+    pb.text(396, -240, "(radon-/gasstett lokk)", size=6.8, weight="600", fill="#991b1b", anchor="start")
+    pb.room_label(450, -118, "U.01 Kjellernedgang", "~7,8 m²", "(nytt ALT 4 tilbygg • tilleggsdel)")
+    pb.room_label(696, -108, "Ny sykkel-/sportsbod", "~6,1 m²", "(tilleggsdel)")
     # Flat exterior entry east (Z=0,00 — ZERO concrete pit!)
-    pb.rect(866, -165, 110, 125, fill="#f0fdf4", stroke="#15803d", sw=1.5, dash="6,4", opacity=0.85)
-    pb.text(921, -110, "Flatt Z=0,00", size=7.6, weight="800", fill="#15803d")
-    pb.text(921, -95, "(0 grop/utetrinn!)", size=7.2, weight="700", fill="#047857")
-    pb.dim_h(px1, 866, -252, "5,95 m nytt nord-tilbygg kjeller (tilleggsdel / bod)", color="#b91c1c", bold=True)
+    pb.rect(866, -326, 128, 174, fill="#f0fdf4", stroke="#15803d", sw=1.6, dash="6,4", opacity=0.88)
+    pb.door(851, -212, 88, "v_up_right", wall_t=30)
+    pb.text(930, -192, "Flatt Z=0,00", size=7.8, weight="800", fill="#15803d")
+    pb.text(930, -177, "100/210 østdør", size=7.2, weight="700", fill="#047857")
+    pb.text(930, -162, "(0 grop/utetrinn!)", size=7.2, weight="700", fill="#047857")
+    pb.dim_h(px1, 866, -366, "6,00 m nytt ALT 4 nord-tilbygg kjeller (~3,00 m innv. • tilleggsdel / bod)", color="#b91c1c", bold=True)
 
     # 2. NEW RING BEAM WEST (+76 cm under 2-story west wing) + EXISTING 1946 CONCRETE SHELL
     pb.rect(-wd, wy1, 76, wy2 - wy1, fill="#fee2e2", stroke="#b91c1c", sw=1.8, dash="8,4")
@@ -172,25 +179,25 @@ def draw_byggesak_kjeller(pb: PlanBuilder):
     pb.room_label(595, 935, "U.06/U.07 Bod SØ", "~13,8 m²", "(Tilleggsdel)")
 
     # 8. OUTER DIMENSIONS
-    pb.dim_h(FX0, FX1, -298, "8,50 m eksist. hovedgrunnmur (innv. 7,739 m • 0 m syd-tilbygg)", bold=True)
-    pb.dim_h(WX0, FX0, -298, "2,32 m vest", color="#475569", bold=True)
-    pb.dim_h(-wd, WX0, -264, "+0,76", color="#b91c1c", bold=True)
+    pb.dim_h(FX0, FX1, -416, "8,50 m eksist. hovedgrunnmur (innv. 7,739 m • 0 m syd-tilbygg)", bold=True)
+    pb.dim_h(WX0, FX0, -416, "2,32 m vest", color="#475569", bold=True)
+    pb.dim_h(-wd, WX0, -376, "+0,76", color="#b91c1c", bold=True)
 
     pb.dim_v(-335, IY0, YW1_N, "3,733 m", color="#475569", text_offset=-24)
     pb.dim_v(-335, YW1_S, YW2_N, "2,935 m", color="#475569", text_offset=-24)
     pb.dim_v(-335, YW2_S, IY1, "3,617 m", color="#475569", text_offset=-24)
     pb.dim_v(-395, IY0, IY1, "10,716 m innvendig (11,50 m eksist. grunnmur)", bold=True, text_offset=-24)
 
-    pb.dim_v(1042, -210, 0, "2,10 m nord", color="#b91c1c", bold=True, text_offset=24)
+    pb.dim_v(1042, -330, 0, "3,30 m ALT 4 nord", color="#b91c1c", bold=True, text_offset=24)
     pb.dim_v(1042, IY0, YE1_N, "4,114 m", color="#475569", text_offset=24)
     pb.dim_v(1042, YE1_S, YE2_N, "2,418 m", color="#475569", text_offset=24)
     pb.dim_v(1042, YE2_S, IY1, "3,566 m", color="#475569", text_offset=24)
-    pb.dim_v(1110, IY0, IY1, "11,50 m hovedgrunnmur + 2,10 m nord-kjeller", bold=True, text_offset=24)
+    pb.dim_v(1110, -330, IY1, "14,80 m total (11,50 m + 3,30 m ALT 4 nord-kjeller)", bold=True, text_offset=24)
 
 
 def main():
     W, H = 2000, 2240
-    pb = PlanBuilder(ox=520, oy=560)
+    pb = PlanBuilder(ox=520, oy=660)
     draw_byggesak_kjeller(pb)
 
     # Graphic 1:100 scale bar (PlanBuilder uses 1 px = 1 cm -> 1 m = 100 px -> 5 m = 500 px)
@@ -216,7 +223,7 @@ def main():
         '<circle cx="0" cy="0" r="34" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-20 9,12 0,5 -9,12" fill="#ffffff"/>'
         '<text x="0" y="25" font-size="12" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="{W / 2}" y="182" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("PLAN KJELLER (U. ETG) — Nytt nord-tilbygg kjeller (5,95×2,10 m), ringmur vest (+76 cm) & 3 nye 120×80 lysvinduer øst")}</text>',
+        f'<text x="{W / 2}" y="182" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("PLAN KJELLER (U. ETG) — Nytt ALT 4 nord-tilbygg kjeller (6,00×3,30 m), ringmur vest (+76 cm) & 3 nye 120×80 lysvinduer øst")}</text>',
     ]
     svg.extend(pb.els)
 

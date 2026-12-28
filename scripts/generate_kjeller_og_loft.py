@@ -90,24 +90,60 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     WX0, WY1_EX, WY2_EX = -224.0, 425.0, YS_7N  # U.10 south outer wall flush with laser 7 = 2 935 mm!
 
     # =========================================================================
-    # 1. FULL KJELLER UNDER HELE NORD-TILBYGGET (5,95 × 2,10 m: X=271..866, Y=-210..8!)
+    # 1. FULL KJELLER UNDER HELE ALT 4 NORD-TILBYGGET (6,00 × 3,30 m utv. / ~3,00 m innv.: X=266..866, Y=-330..8!)
     # =========================================================================
-    px1, px2, py1 = 271, 526, -210
-    ann_t = 30
+    px1, py1, ann_t = 266, -330, 30
+    # Outer 30 cm insulated foundation walls & interior cavity (X=296..836 = 5,40 m, Y=-300..8 = 3,08 m)
     pb.rect(px1, py1, 866 - px1, -py1 + 8, fill="#475569", stroke="#0f172a", sw=2.6)
-    pb.rect(px1 + ann_t, py1 + ann_t, 866 - px1 - 2 * ann_t, -py1 + 8 - ann_t, fill="#f0fdf4", stroke="#334155", sw=1.5)
-    pb.rect(px1 + ann_t, py1 + ann_t, 542 - (px1 + ann_t), -py1 + 8 - ann_t, fill="#ecfdf5", stroke="none", opacity=0.95)
-    pb.rect(542, py1 + ann_t, 836 - 542, 84, fill="#fefce8", stroke="none", opacity=0.88)
-    pb.line(542, -96, 836, -96, stroke="#475569", sw=2.0)
-    pb.text(689, -142, "Lagring / Bod under utebod (~2,5 m²)", size=8.0, weight="700", fill="#854d0e")
-    pb.basement_stairs_h(542, -94, 216, 90)
-    pb.text(797, -50, "Flatt", size=8.0, weight="700", fill="#15803d")
-    pb.text(650, -16, "10 trinn ned (Ø→V • 20/24)", size=8.0, weight="800", fill="#047857")
-    pb.room_label(422, -95, "U.01 Kjellerentré", "~4,5 m²", "(full kjeller under portal)")
-    pb.rect(866, -165, 110, 125, fill="#f0fdf4", stroke="#15803d", sw=1.4, dash="5,4", opacity=0.85)
-    pb.text(921, -110, "Flatt Z=0,00", size=7.6, weight="800", fill="#15803d")
-    pb.text(921, -95, "(0 grop/utetrinn!)", size=7.2, weight="700", fill="#047857")
-    pb.dim_h(px1, 866, -246, "5,95 m full kjeller under hele nord-tilbygget (~9,5 m² netto)", color="#ea580c", bold=True)
+    pb.rect(px1 + ann_t, py1 + ann_t, 866 - px1 - 2 * ann_t, -py1 + 8 - ann_t, fill="#ecfdf5", stroke="#334155", sw=1.5)
+
+    # Zone fills inside 6,00 × 3,30 m ALT 4 basement (~14,5 m² netto gulv + trappeløp)
+    pb.rect(296, -300, 260, 308, fill="#d1fae5", stroke="none", opacity=0.80)          # U.01 Arbeidsklær / Kjellerentré (~7,8 m²)
+    pb.rect(556, -300, 280, 88, fill="#e2e8f0", stroke="none", opacity=0.92)           # Trappeløp nord (Y=-300..-212)
+    pb.rect(556, -212, 280, 220, fill="#fefce8", stroke="none", opacity=0.90)          # Sykkel- & Sportsbod (~6,1 m²)
+    pb.line(556, -212, 836, -212, stroke="#475569", sw=2.2)                            # Bærende/skillende trappevegg sør for trapp
+
+    # 10 risers down along north strip (Ø→V: 20/24 cm, Z=0,00 -> -2,00 m) + flat east repos (X=776..836)
+    pb.basement_stairs_h(556, -300, 220, 88)
+    pb.text(806, -262, "Flatt", size=7.8, weight="800", fill="#15803d")
+    pb.text(806, -248, "repos", size=7.4, weight="700", fill="#15803d")
+    pb.text(696, -196, "10 trinn NED (Ø→V • 20/24 • Z=0,00 → -2,00)", size=7.8, weight="800", fill="#0f172a")
+
+    # Lockable cellar door at foot of stair (X=556, Y=-296..-216, swings west into U.01 — keeps warm 1F entry & cellar separable!)
+    pb.door(556, -216, 80, "v_up_left", wall_t=10)
+    pb.text(552, -196, "Låsbar M9 (valgfritt)", size=7.2, weight="800", fill="#dc2626", anchor="end")
+
+    # Flat east exterior entry (Z=0,00, 100/210 door at Y=-300..-212 — ZERO concrete pit / ZERO outdoor steps!)
+    pb.rect(866, -326, 128, 174, fill="#f0fdf4", stroke="#15803d", sw=1.6, dash="5,4", opacity=0.90)
+    pb.door(851, -212, 88, "v_up_right", wall_t=30)
+    pb.text(930, -192, "Flatt Z=0,00", size=8.0, weight="800", fill="#15803d")
+    pb.text(930, -177, "100/210 østdør", size=7.4, weight="700", fill="#047857")
+    pb.text(930, -162, "(0 grop/utetrinn!)", size=7.2, weight="700", fill="#0369a1")
+
+    # Indoor watertight & radon-tight BH1? well pit (Ø 700 mm) flush in U.01 floor NW
+    draw_circle(pb, 354, -248, 34, fill="#fee2e2", stroke="#dc2626", sw=2.2)
+    draw_circle(pb, 354, -248, 22, fill="#ffffff", stroke="#dc2626", sw=1.4, dash="5,3")
+    draw_circle(pb, 354, -248, 6, fill="#dc2626", stroke="#ffffff", sw=1.2)
+    pb.text(396, -264, "BH1? Brønnkum", size=7.8, weight="900", fill="#dc2626", anchor="start")
+    pb.text(396, -250, "Ø700 radon-/gasstett", size=7.2, weight="700", fill="#991b1b", anchor="start")
+    pb.text(396, -236, "lokk i gulvnivå", size=7.0, weight="600", fill="#991b1b", anchor="start")
+
+    # Workwear closet along west wall of U.01 (clear of BH1? pit north AND M10 door south!)
+    if not getattr(pb, "tech_mode", False):
+        pb.rect(300, -184, 48, 148, fill="#ffffff", stroke="#059669", sw=1.3, rx=2)
+        pb.text(324, -110, "Arbeidsklær / Sko", size=7.2, weight="800", fill="#047857", rotate=-90)
+
+    pb.room_label(450, -118, "U.01 Kjellerentré", "~7,8 m²", "(arbeidsklær + BH1?-kum)")
+    pb.room_label(696, -108, "Sykkel- & Sportsbod", "~6,1 m²", "(under varm barne-groventré)")
+
+    # Crisp circulation arrow from foot of stair -> U.01 -> M10 door into U.02
+    if not getattr(pb, "tech_mode", False):
+        pb.line(542, -256, 480, -256, stroke="#059669", sw=1.8, dash="6,4", opacity=0.80)
+        pb.line(480, -256, 480, -34, stroke="#059669", sw=1.8, dash="6,4", opacity=0.80)
+        pb.line(480, -34, 375, -34, stroke="#059669", sw=1.8, dash="6,4", opacity=0.80)
+        pb.line(375, -34, 375, 22, stroke="#059669", sw=1.8, dash="6,4", opacity=0.80)
+
+    pb.dim_h(px1, 866, -366, "6,00 m ALT 4 full kjeller (~3,00 m innv. nord • ~14,5 m² netto + trapp)", color="#ea580c", bold=True)
 
     # =========================================================================
     # 2. OUTER CONCRETE SHELL + RING BEAM UNDER 3,00 m WEST WING
@@ -144,9 +180,12 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     wc, ws = "#475569", "#0f172a"
     # North vertical walls:
     pb.rect(XN_C2, IY0, 17.9, YE1_N - IY0, fill=wc, stroke=ws, sw=1.5)                     # Bærevegg U.02 / U.03
-    # NY 15 cm Leca/betongvegg mellom U.03 Kjøkken og U.04 Bad (felles våtsone/vann/avløp iht. #96!)
-    pb.rect(XN_BAD_W, IY0, 15.0, 411.4, fill="#0284c7", stroke="#0f172a", sw=1.6)
-    pb.text(XN_BAD_W + 7.5, 195, "Ny 15 cm Leca/våtvegg (#96)", size=6.6, weight="800", fill="#ffffff", rotate=-90)
+    # NY 15 cm Leca/betongvegg mellom U.03 Kjøkken og U.04 Bad (JANUAR MURER-RUNDE — rettes 100 % parallell + lodd!)
+    pb.rect(XN_BAD_W, IY0, 15.0, 411.4, fill="#dc2626", stroke="#7f1d1d", sw=2.0)
+    pb.text(XN_BAD_W + 7.5, 210, "JANUAR MURER: 15 cm Leca (4,11 m • 90°)", size=6.7, weight="900", fill="#ffffff", rotate=-90)
+    # Vertikal S3 4" soil- & vannsjakt helt inntil nordvegg i Leca-veggen (X=674, Y=56)
+    pb.rect(XN_BAD_W - 1, IY0 + 1, 17, 18, fill="#0284c7", stroke="#ffffff", sw=1.4, rx=2)
+    pb.text(XN_BAD_W + 7.5, IY0 + 13, "S3", size=6.2, weight="900", fill="#ffffff")
     # (Åpent mellom U.03 Kjøkken og U.05 Stue -> ~18 m² sammenhengende Kjøkken + Stue!)
 
     # Middle vertical walls:
@@ -377,7 +416,18 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # =========================================================================
     pb.room_label(345, 378, "U.02 / U.12 Gang & Trapp", "~14,4 m²", "(tørr-teknisk El/Vent under trapp!)")
     pb.room_label(550, 245, "U.03 Kjøkken", "~8,4 m²", "(2,05 m bred • 145 cm foran benk)")
-    pb.room_label(751, 360, "U.04 Bad", "~5,7 m²", "(1,38 × 4,11 m • 68 cm WC)")
+    pb.room_label(751, 372, "U.04 Bad", "~5,7 m²", "(1,38 × 4,11 m • 68 cm WC)")
+
+    # Eksakte murer-mål for januar-vegg (tegnet SIST over møbler/dører for 100 % lesbarhet!)
+    pb.line(XN_B1 + 2, 344, XN_BAD_W - 2, 344, stroke="#dc2626", sw=1.8)
+    pb.line(XN_B1 + 2, 337, XN_B1 + 2, 351, stroke="#dc2626", sw=1.8)
+    pb.line(XN_BAD_W - 2, 337, XN_BAD_W - 2, 351, stroke="#dc2626", sw=1.8)
+    pb.text((XN_B1 + XN_BAD_W) / 2, 337, "205 cm (parallell)", size=9.5, weight="900", fill="#dc2626")
+
+    pb.line(XN_BAD_E + 2, 344, IX1 - 2, 344, stroke="#dc2626", sw=1.8)
+    pb.line(XN_BAD_E + 2, 337, XN_BAD_E + 2, 351, stroke="#dc2626", sw=1.8)
+    pb.line(IX1 - 2, 337, IX1 - 2, 351, stroke="#dc2626", sw=1.8)
+    pb.text((XN_BAD_E + IX1) / 2, 337, "138 cm", size=9.5, weight="900", fill="#dc2626")
     pb.room_label(282, 608, "U.11 Våt-teknisk", "~8,1 m²", "(VP • VVB • Akk • Vann • VBV)")
     pb.room_label(620, 555, "U.05 Stue", "~9,0 m²", "(~18 m² m/ U.03 • østvindu)")
     pb.room_label(-40, 625, "U.10 Matbod", "~9,5 m²", "(helt åpent • skrå NØ-dør)")
@@ -385,20 +435,20 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.room_label(595, 868, "U.06/U.07 Soverom", "~13,8 m²", "(3,87 × 3,57 m • rømningsvindu Ø)")
 
     # Outer & laser dimensions
-    pb.dim_h(FX0, FX1, -296, "8,50 m hovedgrunnmur (innv. L = 7,739 m • 0 m syd-tilbygg)", bold=True)
-    pb.dim_h(WX0, FX0, -296, "2,32 m vest", color="#475569", bold=True)
-    pb.dim_h(-wd, WX0, -264, "+0,76", color="#059669")
+    pb.dim_h(FX0, FX1, -416, "8,50 m hovedgrunnmur (innv. L = 7,739 m • 0 m syd-tilbygg)", bold=True)
+    pb.dim_h(WX0, FX0, -416, "2,32 m vest", color="#475569", bold=True)
+    pb.dim_h(-wd, WX0, -376, "+0,76", color="#059669")
 
     pb.dim_v(-335, IY0, YW1_N, "4: 3,733 m", color="#b91c1c", bold=True, text_offset=-24)
     pb.dim_v(-335, YW1_S, YW2_N, "5: 2,935 m", color="#b91c1c", bold=True, text_offset=-24)
     pb.dim_v(-335, YW2_S, IY1, "6: 3,617 m", color="#b91c1c", bold=True, text_offset=-24)
     pb.dim_v(-395, IY0, IY1, "8: 10,716 m innvendig (11,50 m ytre grunnmur)", bold=True, text_offset=-24)
 
-    pb.dim_v(1042, -210, 0, "2,10 m nord", color="#ea580c", bold=True, text_offset=24)
+    pb.dim_v(1042, -330, 0, "3,30 m ALT 4 (~3 m innv.)", color="#ea580c", bold=True, text_offset=24)
     pb.dim_v(1042, IY0, YE1_N, "1: 4,114 m", color="#b91c1c", bold=True, text_offset=24)
     pb.dim_v(1042, YE1_S, YE2_N, "2: 2,418 m", color="#b91c1c", bold=True, text_offset=24)
     pb.dim_v(1042, YE2_S, IY1, "3: 3,566 m", color="#b91c1c", bold=True, text_offset=24)
-    pb.dim_v(1110, IY0, IY1, "8: 10,716 m innvendig + 2,10 m nord-kjeller", bold=True, text_offset=24)
+    pb.dim_v(1110, -330, IY1, "14,80 m total m/ 3,30 m ALT 4 nord-kjeller", bold=True, text_offset=24)
 
 
 def draw_konsolidering_loft(pb: PlanBuilder):
@@ -500,8 +550,8 @@ def draw_konsolidering_loft(pb: PlanBuilder):
     pb.rect(165, 920, 165, 120, fill="#38bdf8", stroke="#0284c7", sw=2.0, dash="8,4", opacity=0.25)
     pb.text(248, 984, "Velux V2", size=8.4, weight="800", fill="#0369a1")
 
-    # 3) 4 East Velux skylights (X=536..701 — 100 % aligned w/ all 4 east window axes!)
-    for idx_e, (sy1, sy2) in enumerate([(140, 260), (450, 570), (596, 716), (906, 1026)], start=1):
+    # 3) 3 symmetrical East Velux skylights (X=536..701 — underordnet 1F/2F og linjert m/ 3 kjellervinduer!)
+    for idx_e, (sy1, sy2) in enumerate([(140, 260), (523, 643), (906, 1026)], start=1):
         pb.rect(536, sy1, 165, sy2 - sy1, fill="#38bdf8", stroke="#0284c7", sw=2.0, dash="8,4", opacity=0.25)
         pb.text(618, (sy1 + sy2) / 2 + 3, f"Velux Ø{idx_e}", size=8.4, weight="800", fill="#0369a1")
 
@@ -560,8 +610,8 @@ def draw_konsolidering_loft(pb: PlanBuilder):
     # 8. ROOM LABELS & DIMENSIONS
     # =========================================================================
     pb.room_label(445, 292, "Trappehall / Kontor", "~10 m² BRA", "(åpen ankomst • nordgavl + Velux Ø1)")
-    pb.room_label(445, 424, "Åpen Loftsstue / Hobby", "~15 m² BRA", "(~20 m² gulv • 2× Velux Ø)")
-    pb.room_label(433, 986, "Privat Loftsrom Sør", "~12,5 m² BRA", "(~15,5 m² gulv • 2× Velux + sørgavl)")
+    pb.room_label(445, 424, "Åpen Loftsstue / Hobby", "~15 m² BRA", "(~20 m² gulv • Velux Ø2 midt)")
+    pb.room_label(433, 986, "Privat Loftsrom Sør", "~12,5 m² BRA", "(~15,5 m² gulv • Velux Ø3+V2 + sørgavl)")
     pb.text(118, 505, "Kneveggskott vest", size=10.5, weight="800", fill="#64748b", rotate=-90)
     pb.text(136, 505, "(H < 1,20 m • kaldt/lager)", size=8.8, weight="600", fill="#94a3b8", rotate=-90)
     pb.text(746, 505, "Kneveggskott øst", size=10.5, weight="800", fill="#64748b", rotate=-90)
@@ -574,12 +624,13 @@ def draw_konsolidering_loft(pb: PlanBuilder):
     pb.dim_h(0, 866, -176, "8,66 m (32,7° saltak • ~37,5 m² måleverdig BRA • ~48 m² gulv mellom knevegger)", bold=True)
     pb.dim_v(960, 0, Y_SOR, "7,90 m (åpen hall + loftsstue)", bold=True, text_offset=24)
     pb.dim_v(960, Y_SOR, tl, "3,76 m (privat rom sør)", bold=True, text_offset=24)
-    pb.dim_v(1030, 0, tl, "11,66 m (0 m påbygg på loft • 7 Velux + 2 gavl-vinduer)", bold=True, text_offset=24)
+    pb.dim_v(1030, 0, tl, "11,66 m (0 m påbygg på loft • 6 Velux [3 Ø] + 2 gavl-vinduer)", bold=True, text_offset=24)
 
 
 def write_kjeller_only():
+    import subprocess
     W, H = 1920, 2180
-    pb = PlanBuilder(ox=520, oy=580)
+    pb = PlanBuilder(ox=520, oy=670)
     draw_konsolidering_kjeller(pb)
 
     svg = [
@@ -592,24 +643,26 @@ def write_kjeller_only():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="140" fill="#0f172a"/>',
         f'<rect x="0" y="134" width="{W}" height="6" fill="#059669"/>',
-        f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING: KJELLER (U. ETG)")}</text>',
-        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("A-10PS grunnlag (uten 2,31 m syd-tilbygg) • Full kjeller under hele 5,95 × 2,10 m nord-tilbygget (U.01 → U.02) • U.03 Sov/Kontor • U.05 Kjøkken • U.11 Teknisk")}</text>',
+        f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — ALT 4: KJELLER (U. ETG) + MURER-VEGG NØ")}</text>',
+        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("ALT 4: 6,00 × 3,30 m utv. (~3,00 m innv.) full nord-kjeller • Trapp langs nordvegg (Ø→V, Z=0,00) • BH1?-kum • Rød = Januar 15 cm Leca-vegg (138 / 205 cm)")}</text>',
         f'<g transform="translate({W - 115}, 70)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
         '<text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="{W / 2}" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — A-10PS grunnlag (minus syd-tilbygg) • Inngang rett i U.02</text>',
+        f'<text x="{W / 2}" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — ALT 4 (6,00×3,30 m nord • nord-trapp Ø→V) &amp; 15 cm Leca-vegg NØ</text>',
     ]
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 110}" width="{W - 116}" height="82" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="90" y="{H - 76}" font-size="15.5" font-weight="700" fill="#1e293b">{esc("• Full kjeller under hele nord-tilbygget (5,95 × 2,10 m): U.01 Kjellerentré (~4,9 m²) + lagring (~2,3 m²) + 8 trinn (Ø→V) → M10 dør rett inn i U.02 Gang")}</text>')
-    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="600" fill="#475569">{esc("• Romfordeling: U.03 Kjøkken (åpent mot U.05 Stue = ~18 m²) • U.04 Bad (felles 15 cm våtvegg) • U.06/U.07 Soverom (m/ rømningsvindu Ø) • U.08 Verksted • U.10 Matbod")}</text>')
+    svg.append(f'<text x="90" y="{H - 76}" font-size="15.5" font-weight="700" fill="#1e293b">{esc("• ALT 4 Nord-kjeller (6,00 × 3,30 m utv. / ~3,00 m innv.): 10 trinn (Ø→V) langs nordvegg fra flatt øst-inngang Z=0,00 → U.01 (~7,8 m² m/ Ø700 BH1?-kum) + Sykkelbod (~6,1 m²)")}</text>')
+    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="700" fill="#b91c1c">{esc("• JANUAR MURER-RUNDE (rød vegg NØ): 15 cm Leca-våtvegg (L=4,114 m) rettes 100 % parallell & i lodd → U.04 Bad = 138 cm • U.03 Kjøkken = 205 cm • M9-åpning sør • S3 4\" soil nord")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_konsolidering_kjeller.svg")
+    out_png = os.path.join(OUT_DIR, "plan_konsolidering_kjeller.png")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(svg))
-    print(f"Wrote {out}")
+    subprocess.run(["inkscape", out, "--export-type=png", f"--export-filename={out_png}", "--export-width=2000"], check=True)
+    print(f"Wrote {out} and {out_png}")
 
 
 def write_loft_only():
@@ -628,7 +681,7 @@ def write_loft_only():
         f'<rect x="0" y="0" width="{W}" height="140" fill="#0f172a"/>',
         f'<rect x="0" y="134" width="{W}" height="6" fill="#059669"/>',
         f'<text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING: LOFT (LOFTSETASJE • C+32,3)")}</text>',
-        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Låst Loftstrapp Løsning A (X=3,05 + dobbelt Velux) • 7 takvinduer + 2 gavl-vinduer (120×110) • 2,38 m hanebjelke • ~37,5 m² måleverdig BRA")}</text>',
+        f'<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">{esc("Låst Loftstrapp Løsning A (X=3,05 + dobbelt Velux) • 6 takvinduer (3 symm. øst) + 2 gavl-vinduer (120×110) • 2,38 m hanebjelke • ~37,5 m² BRA")}</text>',
         f'<g transform="translate({W - 115}, 70)">'
         '<circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/>'
@@ -638,7 +691,7 @@ def write_loft_only():
     svg.extend(pb.els)
     svg.append(f'<rect x="58" y="{H - 110}" width="{W - 116}" height="82" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     svg.append(f'<text x="90" y="{H - 76}" font-size="15.5" font-weight="700" fill="#1e293b">{esc("• Høydekurver (32,7° tak, 35 cm isolert takoppbygging): Blå = møne 2,38 m (X=4,33) • Grønn = 2,00 m ståhøyde (1,82 m bred) • Oransje = NS 3940 BRA (3,34 m bred)")}</text>')
-    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="600" fill="#475569">{esc("• Låst Loftstrapp Løsning A: Dobbelt stablet Velux over trapp (X=0,65–3,30) gir +36 cm ekstra frihøyde (212–216 cm) ved øvre utstigning mot X=3,05")}</text>')
+    svg.append(f'<text x="90" y="{H - 46}" font-size="15" font-weight="600" fill="#475569">{esc("• Låst Loftstrapp Løsning A: Dobbelt stablet Velux over trapp (X=0,65–3,30) gir +36 cm ekstra frihøyde (212–216 cm) • 3 symm. Velux øst underordnet 1F/2F")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_konsolidering_loft.svg")
@@ -649,8 +702,8 @@ def write_loft_only():
 
 def write_combined_kjeller_og_loft():
     W, H = 3360, 2180
-    pb_k = PlanBuilder(ox=480, oy=580)
-    pb_l = PlanBuilder(ox=2180, oy=480)
+    pb_k = PlanBuilder(ox=480, oy=670)
+    pb_l = PlanBuilder(ox=2180, oy=520)
     draw_konsolidering_kjeller(pb_k)
     draw_konsolidering_loft(pb_l)
 
@@ -664,22 +717,22 @@ def write_combined_kjeller_og_loft():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="142" fill="#0f172a"/>',
         f'<rect x="0" y="136" width="{W}" height="6" fill="#059669"/>',
-        f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING: KJELLER (U. ETG) + LOFT (LOFTSETASJE)")}</text>',
-        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("Komplett 4-etasjers dokumentasjon synkronisert med 1. & 2. etg: 1946 kjeller + innebygd nedgang Ø→V • Loft m/ Løsning A, 7 Velux & eksakte høydekurver")}</text>',
+        f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — ALT 4: KJELLER (U. ETG) + LOFT (LOFTSETASJE)")}</text>',
+        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("Komplett 4-etasjers dokumentasjon synkronisert med ALT 4: 6,00×3,30 m nord-kjeller m/ nord-trapp Ø→V & BH1?-kum • Loft m/ Løsning A & 3 symm. Velux øst")}</text>',
         f'<g transform="translate({W - 115}, 71)">'
         '<circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-24 10,14 0,6 -10,14" fill="#ffffff"/>'
         '<text x="0" y="29" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="860" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — A-10PS grunnlag (minus syd-tilbygg) + 1. etg trapp U.12</text>',
-        f'<text x="2550" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">LOFTSETASJE (C+32,3) — ~37,5 m² BRA • Løsning A • 7 Velux + 2 gavl-vinduer</text>',
+        f'<text x="860" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — ALT 4 (6,00×3,30 m nord • trapp nord Ø→V • BH1?-kum)</text>',
+        f'<text x="2550" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">LOFTSETASJE (C+32,3) — ~37,5 m² BRA • Løsning A • 6 Velux (3 Ø) + 2 gavl</text>',
         f'<line x1="1685" y1="168" x2="1685" y2="{H - 120}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
     svg.extend(pb_k.els)
     svg.extend(pb_l.els)
 
     svg.append(f'<rect x="64" y="{H - 106}" width="{W - 128}" height="78" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="96" y="{H - 72}" font-size="16" font-weight="700" fill="#1e293b">{esc("• Kjeller: 100 % eksakte 1946-vegger fra 10e (8,50×11,50 m grunnmur • U.01–U.08 • begge Ikke utgravd) • Innv. trapp i U.03 + ny M10 dør i eksist. U.05-vindu • Teknisk i U.06")}</text>')
-    svg.append(f'<text x="96" y="{H - 44}" font-size="15.5" font-weight="600" fill="#475569">{esc("• Loft: Blå stiplet = møne 2,38 m (X=4,33) • Grønn = 2,00 m fri høyde (1,82 m bred) • Oransje = NS 3940 BRA (3,34 m bred) • Løsning A loftstrapp ut til X=3,05 under dobbelt Velux")}</text>')
+    svg.append(f'<text x="96" y="{H - 72}" font-size="16" font-weight="700" fill="#1e293b">{esc("• Kjeller (ALT 4): 6,00×3,30 m utv. (~3 m innv.) full nord-kjeller m/ 10 trinn (Ø→V) fra flatt øst Z=0,00, Ø700 BH1?-kum i U.01 (~7,8 m²) + Sykkelbod (~6,1 m²) • 15 cm Leca NØ (138 / 205 cm)")}</text>')
+    svg.append(f'<text x="96" y="{H - 44}" font-size="15.5" font-weight="600" fill="#475569">{esc("• Loft: Blå stiplet = møne 2,38 m (X=4,33) • Grønn = 2,00 m fri høyde (1,82 m bred) • Oransje = NS 3940 BRA (3,34 m bred) • Løsning A loftstrapp ut til X=3,05 • 3 symm. Velux øst")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_konsolidering_kjeller_og_loft.svg")

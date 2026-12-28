@@ -5,7 +5,7 @@
 <rect x="0" y="0" width="1920" height="140" fill="#0f172a"/>
 <rect x="0" y="134" width="1920" height="6" fill="#059669"/>
 <text x="58" y="58" font-size="35" font-weight="800" fill="#ffffff">M6 (#50) — KONSOLIDERING: LOFT (LOFTSETASJE • C+32,3)</text>
-<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">Låst Loftstrapp Løsning A (X=3,05 + dobbelt Velux) • 7 takvinduer + 2 gavl-vinduer (120×110) • 2,38 m hanebjelke • ~37,5 m² måleverdig BRA</text>
+<text x="58" y="102" font-size="19" font-weight="500" fill="#cbd5e1">Låst Loftstrapp Løsning A (X=3,05 + dobbelt Velux) • 6 takvinduer (3 symm. øst) + 2 gavl-vinduer (120×110) • 2,38 m hanebjelke • ~37,5 m² BRA</text>
 <g transform="translate(1805, 70)"><circle cx="0" cy="0" r="36" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><polygon points="0,-22 10,13 0,5 -10,13" fill="#ffffff"/><text x="0" y="27" font-size="13" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>
 <text x="960.0" y="192" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">LOFTSETASJE — Loftsrom Nord • Loftsstue / Hobby • Loftsrom Sør • Kneveggskott øst/vest</text>
 <polygon points="470.0,420.0 1456.0,420.0 1456.0,1706.0 470.0,1706.0 470.0,1362.0 170.0,1362.0 170.0,765.0 470.0,765.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="miter" stroke-dasharray="12,6"/>
@@ -75,12 +75,10 @@
 <text x="778.0" y="1464.0" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">Velux V2</text>
 <rect x="1066.0" y="620.0" width="165.0" height="120.0" fill="#38bdf8" stroke="#0284c7" stroke-width="2.0" stroke-dasharray="8,4" opacity="0.25"/>
 <text x="1148.0" y="683.0" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">Velux Ø1</text>
-<rect x="1066.0" y="930.0" width="165.0" height="120.0" fill="#38bdf8" stroke="#0284c7" stroke-width="2.0" stroke-dasharray="8,4" opacity="0.25"/>
-<text x="1148.0" y="993.0" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">Velux Ø2</text>
-<rect x="1066.0" y="1076.0" width="165.0" height="120.0" fill="#38bdf8" stroke="#0284c7" stroke-width="2.0" stroke-dasharray="8,4" opacity="0.25"/>
-<text x="1148.0" y="1139.0" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">Velux Ø3</text>
+<rect x="1066.0" y="1003.0" width="165.0" height="120.0" fill="#38bdf8" stroke="#0284c7" stroke-width="2.0" stroke-dasharray="8,4" opacity="0.25"/>
+<text x="1148.0" y="1066.0" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">Velux Ø2</text>
 <rect x="1066.0" y="1386.0" width="165.0" height="120.0" fill="#38bdf8" stroke="#0284c7" stroke-width="2.0" stroke-dasharray="8,4" opacity="0.25"/>
-<text x="1148.0" y="1449.0" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">Velux Ø4</text>
+<text x="1148.0" y="1449.0" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">Velux Ø3</text>
 <rect x="665.0" y="1200.0" width="95.0" height="55.0" fill="#b45309" stroke="#78350f" stroke-width="2.6"/>
 <rect x="677.0" y="1212.0" width="28.0" height="31.0" fill="#fef3c7" stroke="#78350f" stroke-width="1.8"/>
 <rect x="719.0" y="1212.0" width="28.0" height="31.0" fill="#fef3c7" stroke="#78350f" stroke-width="1.8"/>
@@ -123,10 +121,10 @@
 <text x="975.0" y="809.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(åpen ankomst • nordgavl + Velux Ø1)</text>
 <text x="975.0" y="894.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Åpen Loftsstue / Hobby</text>
 <text x="975.0" y="919.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~15 m² BRA</text>
-<text x="975.0" y="941.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(~20 m² gulv • 2× Velux Ø)</text>
+<text x="975.0" y="941.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(~20 m² gulv • Velux Ø2 midt)</text>
 <text x="963.0" y="1456.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Privat Loftsrom Sør</text>
 <text x="963.0" y="1481.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~12,5 m² BRA</text>
-<text x="963.0" y="1503.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(~15,5 m² gulv • 2× Velux + sørgavl)</text>
+<text x="963.0" y="1503.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(~15,5 m² gulv • Velux Ø3+V2 + sørgavl)</text>
 <text x="648.0" y="985.0" font-size="10.5" font-weight="800" fill="#64748b" text-anchor="middle" transform="rotate(-90 648.0 985.0)">Kneveggskott vest</text>
 <text x="666.0" y="985.0" font-size="8.8" font-weight="600" fill="#94a3b8" text-anchor="middle" transform="rotate(-90 666.0 985.0)">(H &lt; 1,20 m • kaldt/lager)</text>
 <text x="1276.0" y="985.0" font-size="10.5" font-weight="800" fill="#64748b" text-anchor="middle" transform="rotate(-90 1276.0 985.0)">Kneveggskott øst</text>
@@ -158,8 +156,8 @@
 <line x1="1560.0" y1="480.0" x2="1560.0" y2="1646.0" stroke="#334155" stroke-width="2"/>
 <line x1="1546.0" y1="480.0" x2="1574.0" y2="480.0" stroke="#334155" stroke-width="2"/>
 <line x1="1546.0" y1="1646.0" x2="1574.0" y2="1646.0" stroke="#334155" stroke-width="2"/>
-<text x="1584.0" y="1063.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1584.0 1063.0)">11,66 m (0 m påbygg på loft • 7 Velux + 2 gavl-vinduer)</text>
+<text x="1584.0" y="1063.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 1584.0 1063.0)">11,66 m (0 m påbygg på loft • 6 Velux [3 Ø] + 2 gavl-vinduer)</text>
 <rect x="58" y="2070" width="1804" height="82" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
 <text x="90" y="2104" font-size="15.5" font-weight="700" fill="#1e293b">• Høydekurver (32,7° tak, 35 cm isolert takoppbygging): Blå = møne 2,38 m (X=4,33) • Grønn = 2,00 m ståhøyde (1,82 m bred) • Oransje = NS 3940 BRA (3,34 m bred)</text>
-<text x="90" y="2134" font-size="15" font-weight="600" fill="#475569">• Låst Loftstrapp Løsning A: Dobbelt stablet Velux over trapp (X=0,65–3,30) gir +36 cm ekstra frihøyde (212–216 cm) ved øvre utstigning mot X=3,05</text>
+<text x="90" y="2134" font-size="15" font-weight="600" fill="#475569">• Låst Loftstrapp Løsning A: Dobbelt stablet Velux over trapp (X=0,65–3,30) gir +36 cm ekstra frihøyde (212–216 cm) • 3 symm. Velux øst underordnet 1F/2F</text>
 </svg>
