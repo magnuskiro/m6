@@ -330,12 +330,12 @@ def draw_east_konsolidering(d: ElevDraw):
     d.siding(0, -Z_EAVES, TOTAL_L, Z_EAVES - 40)
     d.rect(0, -40, TOTAL_L, 40, fill="#64748b", stroke="#334155", sw=1.5)
 
-    # Main roof + 4 aligned Velux skylights
+    # Main roof + 3 subordinate symmetrically balanced Velux skylights (underordnet 4 vinduer i 1F/2F & likt 3 lysgraver!)
     d.poly([(-60, -600), (TOTAL_L + 60, -600), (TOTAL_L + 60, -Z_RIDGE_MAIN), (-60, -Z_RIDGE_MAIN)],
            fill="#1e293b", stroke="#0f172a", sw=2.5)
     for ry in range(-860, -600, 34):
         d.line(-56, ry, TOTAL_L + 56, ry, stroke="#334155", sw=1)
-    for y1, y2, _, _ in EAST_WINS:
+    for y1, y2 in [(140, 260), (523, 643), (906, 1026)]:
         xa = TOTAL_L - y2
         wb = y2 - y1
         d.rect(xa - 4, -829, wb + 8, 143, fill="#0f172a", stroke="#334155", sw=1.4)
@@ -372,8 +372,8 @@ def draw_east_konsolidering(d: ElevDraw):
     d.dim_h(-230, 0, 142, "2,30 m", color="#059669", bold=True)
     d.dim_h(0, TOTAL_L, 142, "11,66 m (4 vindusakser + 3 like 120×80 kjellervinduer i 75 cm lysgraver)", bold=True)
     d.dim_h(TOTAL_L, TOTAL_L + NORTH_D, 142, "3,30 m ALT 4", color="#dc2626", bold=True)
-    d.text(583, -1055, "FASADE ØST — NYTT TILTAK (3× 120×80 KJELLERVINDUER + ADSKILT TRAPP • 1:100)", size=20.5, weight="800", fill="#0f172a")
-    d.text(583, -1024, "3 helt like 120×80 kjellervinduer i drenerte lysgraver (1,80 m klar av kjellertrapp i nord-overbygg!)", size=11.5, weight="600", fill="#059669")
+    d.text(583, -1055, "FASADE ØST — NYTT TILTAK (3 VELUX • 4 VINDUSAKSER • 3 LYSGRAVER • 1:100)", size=20.0, weight="800", fill="#0f172a")
+    d.text(583, -1024, "3 symmetriske Velux (underordnet 1F/2F & likt kjeller!) • 3 like 120×80 kjellervinduer i lysgraver • 6×3 m ALT 4 flat øst-inngang", size=11.3, weight="600", fill="#059669")
 
 
 def draw_south_konsolidering(d: ElevDraw):

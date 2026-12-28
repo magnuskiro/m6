@@ -279,12 +279,9 @@
 <polygon points="451.1,201.8 489.4,203.0 457.6,232.2 419.4,230.5" fill="#dbeafe" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
 <polygon points="451.6,200.7 495.3,201.9 424.4,264.0 381.1,261.4" fill="#0f172a" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
 <polygon points="451.3,202.0 491.6,203.2 424.8,262.5 384.8,260.0" fill="#7dd3fc" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="558.8,205.0 601.3,206.3 569.2,237.1 526.7,235.2" fill="#dbeafe" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
-<polygon points="559.0,203.8 607.6,205.2 535.8,270.9 487.6,267.9" fill="#0f172a" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="558.9,205.2 603.7,206.6 536.1,269.2 491.5,266.5" fill="#7dd3fc" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="613.6,206.7 658.4,208.0 626.1,239.7 581.4,237.7" fill="#dbeafe" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
-<polygon points="613.7,205.3 664.8,206.8 592.8,274.3 541.9,271.2" fill="#0f172a" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="613.6,206.9 660.8,208.3 592.9,272.6 546.0,269.8" fill="#7dd3fc" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="585.8,205.8 629.5,207.1 597.3,238.4 553.7,236.4" fill="#dbeafe" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
+<polygon points="586.0,204.5 635.8,206.0 563.9,272.6 514.4,269.5" fill="#0f172a" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="585.9,206.0 631.9,207.4 564.1,270.9 518.4,268.1" fill="#7dd3fc" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
 <polygon points="739.9,210.4 790.2,211.9 757.7,245.5 707.5,243.3" fill="#dbeafe" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
 <polygon points="739.7,209.0 797.0,210.7 724.6,282.4 667.4,278.9" fill="#0f172a" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
 <polygon points="739.8,210.6 792.7,212.2 724.5,280.6 671.7,277.4" fill="#7dd3fc" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
@@ -299,5 +296,5 @@
 <polygon points="843.5,407.7 1025.3,427.8 890.1,591.9 707.7,558.4" fill="#1c2637" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <rect x="0" y="0" width="1400" height="52" fill="#0f172a" opacity="0.90"/>
 <rect x="0" y="48" width="1400" height="4" fill="#059669"/>
-<text x="26" y="34" font-size="20" font-weight="800" fill="#ffffff">M6 KONSOLIDERING (3D) — NORDØST (NØ) — 4 matchende østvinduer + Innebygd kjellernedgang/Utebod + Overbygd portal</text>
+<text x="26" y="34" font-size="20" font-weight="800" fill="#ffffff">M6 KONSOLIDERING (3D) — NORDØST (NØ) — 3 Velux (underordnet 4 vinduer) + 6×3 m ALT 4 flat øst-inngang</text>
 </svg>

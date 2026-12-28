@@ -181,8 +181,8 @@ def draw_stor_floor1(pb: PlanBuilder):
     BAD_X = 604
     BAD_ALCOVE_Y = 245
     SOV_NORTH_Y = 365
-    SPISK_Y = 890       # Walk-in Spiskammer / Grovkjøkken (Y=725..890, cleanly between East Axis 3 & 4!)
-    SPISK_X = 560
+    SPISK_Y = 840       # Walk-in Spiskammer / Grovkjøkken (Y=725..840 — 13 cm klar nord for øst-akse 3 Y=853..973!)
+    SPISK_X = 580
 
     # =========================================================================
     # 1. OUTDOOR TERRACES (1,50 m VEST-PLATTING + NV + SV + SØR m/ 0-STOLPER VERANDA!)
@@ -311,8 +311,8 @@ def draw_stor_floor1(pb: PlanBuilder):
     pb.window_h(85, 205, tl - wo / 2, wo)
     pb.double_terrace_door_h(rx, tl - wo / 2, 160, wall_t=wo, swing_down=True)
     pb.window_h(661, 781, tl - wo / 2, wo)
-    # East Wall (X=866): ALL 5 BALANCED AXES (140, 450, 596, 906, 1210)!
-    for y_e in [140, 450, 596, 906, 1210]:
+    # East Wall (X=866): 4 EQUAL SYMMETRICAL AXES (140, 497, 853, 1210 — 4 vinduer per etasje -> større rom inne!)
+    for y_e in [140, 497, 853, 1210]:
         pb.window_v(W_MAIN - wo / 2, y_e, y_e + 120, wo)
 
     # =========================================================================
@@ -345,13 +345,12 @@ def draw_stor_floor1(pb: PlanBuilder):
     pb.rect(624, 378, 165, 52, fill="#ffffff", stroke="#64748b", sw=1.4, rx=3)
     pb.text(706, 409, "Skrivebord", size=10.0, weight="600", fill="#475569")
 
-    # Walk-in Spiskammer / Grovkjøkken (4,6 m²)
-    pb.rect(570, 736, 266, 38, fill="#ffffff", stroke="#b45309", sw=1.3, rx=2)
-    pb.rect(798, 774, 38, 108, fill="#ffffff", stroke="#b45309", sw=1.3, rx=2)
-    pb.text(703, 759, "Hyller / Frys / Kaffe", size=8.8, weight="700", fill="#92400e")
+    # Walk-in Spiskammer / Grovkjøkken (3,3 m², Y=725..840 — klar nord for Øst-akse 3!)
+    pb.rect(590, 736, 246, 34, fill="#ffffff", stroke="#b45309", sw=1.3, rx=2)
+    pb.text(713, 758, "Hyller / Frys / Kaffe", size=8.4, weight="700", fill="#92400e")
 
-    # Herskapelig Kjøkken (22,8 m²): 5,3 m L-innredning langs øst & sør + 2,80 × 1,10 m Kjøkkenøy m/ 4 barstoler!
-    pb.rect(780, 902, 62, 536, fill="#ffffff", stroke="#475569", sw=1.8, rx=2)  # 5,3 m østbenk + høyskap
+    # Herskapelig Kjøkken (24,5 m²): 5,8 m L-innredning langs øst & sør + 2,80 × 1,10 m Kjøkkenøy m/ 4 barstoler!
+    pb.rect(780, 852, 62, 586, fill="#ffffff", stroke="#475569", sw=1.8, rx=2)  # 5,8 m østbenk + høyskap
     pb.rect(575, 1384, 205, 62, fill="#ffffff", stroke="#475569", sw=1.8, rx=2) # Sørbenk under vindu
     pb.rect(788, 1068, 46, 86, fill="#1e293b", stroke="#0f172a", sw=1.4, rx=2)  # 90 cm komfyr
     pb.text(811, 1114, "90cm", size=8.0, weight="800", fill="#ffffff", rotate=-90)
@@ -402,8 +401,8 @@ def draw_stor_floor1(pb: PlanBuilder):
     pb.room_label(346, 355, "Privat Hall", "9,4 m²")
     pb.room_label(704, 212, "Bad 1.etg", "9,2 m²")
     pb.room_label(658, 590, "Sov / Kontor", "14,4 m²")
-    pb.room_label(700, 822, "Spiskammer", "4,6 m²")
-    pb.text(650, 956, "HERSKAPELIG KJØKKEN ~22,8 m²", size=13.5, weight="800", fill="#854d0e")
+    pb.room_label(712, 800, "Spiskammer", "3,3 m²")
+    pb.text(650, 926, "HERSKAPELIG KJØKKEN ~24,5 m²", size=13.5, weight="800", fill="#854d0e")
     pb.text(175, 512, "GRAND VESTSTUE ~37,5 m²", size=15.0, weight="800", fill="#059669")
     pb.text(175, 532, "(6,10 × 3,00 m vestfløy + peisstue rundt uflyttet 1947-pipe)", size=9.2, weight="700", fill="#047857")
     pb.text(226, 1072, "SPISESTUE SØR ~19,5 m²", size=15.0, weight="800", fill="#854d0e")
@@ -430,11 +429,11 @@ def draw_stor_floor2(pb: PlanBuilder):
     wy1, wy2, wd = WEST_Y1, WEST_Y2, WEST_D
 
     BOD_NY = 258
-    HS_Y = 380
-    BAD2_Y = 583
-    SOV2_Y = 875        # Cleanly between East Axis 3 (596..716) and Axis 4 (906..1026)!
-    SOV3_Y = 1140       # Cleanly between East Axis 4 (906..1026) and Axis 5 (1210..1330)!
-    SOV4_X = 528        # 15 cm clear east of centered 160 cm South Veranda door (353..513)!
+    HS_Y = EX_Y435      # 435 — REUSES existing 1947 load-bearing wall -> GRAND 15,4 m² Hovedsoverom!
+    BAD2_Y = EX_Y725    # 725 — REUSES existing 1947 load-bearing wall -> Spa-Bad 7,0 m² + Walk-in Garderobe 4,6 m²!
+    BAD2_X = 604        # Separates Walk-in Garderobe (434..604) & Spa-Bad 2.etg (604..845)!
+    SOV2_Y = 1085       # Cleanly between East Axis 3 (853..973) and Axis 4 (1210..1330) -> STORT Soverom 2 (14,6 m²)!
+    SOV3_X = 528        # 15 cm clear east of centered 160 cm South Veranda door (353..513) -> STORT Soverom 3 (11,5 m²)!
 
     # =========================================================================
     # 1. OUTER SHELL (14,70 × 8,66 m + FULL 2-ETG 6,10 × 3,00 m WEST WING!)
@@ -486,29 +485,28 @@ def draw_stor_floor2(pb: PlanBuilder):
     pb.text(566.0, -155, "Over 6×3 m ALT 4 (3,30 utv.) • 32,7° tak (1,68 m møne)", size=8.6, weight="700", fill="#0369a1")
 
     # =========================================================================
-    # 3. ROOM ZONE TINTS (4 FULL BEDROOMS + GRAND VESTFLØY + SØRSTUE!)
+    # 3. ROOM ZONE TINTS (4-DELING ØST -> STØRRE ROM INNE: 15,4 + 14,6 + 11,5 m² SOV + WALK-IN!)
     # =========================================================================
     pb.rect(wo, BOD_NY, 307 - wo, EX_Y435 - BOD_NY, fill="#ecfdf5", opacity=0.92)           # Bod / Vask 4,2 m²
     pb.rect(EX_252, BOD_NY, 55, 96, fill="#fef3c7", opacity=0.88)                            # Hall-garderobe
     pb.rect(239, wo, (EX_470 - 7) - 239, BOD_NY - wo, fill="#f8fafc", opacity=0.94)          # Hall / Repos
     pb.rect(307, BOD_NY, (EX_470 - 7) - 307, EX_Y435 - BOD_NY, fill="#f8fafc", opacity=0.82)
-    pb.rect(EX_470 + 7, wo, (W_MAIN - wo) - (EX_470 + 7), HS_Y - wo, fill="#f0fdf4", opacity=0.78)           # Hovedsov 13,4 m²
-    pb.rect(EX_470 + 7, HS_Y, (W_MAIN - wo) - (EX_470 + 7), EX_Y435 - HS_Y, fill="#eff6ff", opacity=0.88)    # Bad 2.etg nord
-    pb.rect(cw + 7.5, EX_Y435, (W_MAIN - wo) - (cw + 7.5), BAD2_Y - EX_Y435, fill="#eff6ff", opacity=0.88)   # Bad 2.etg 7,8 m²
-    pb.rect(cw + 7.5, BAD2_Y, (W_MAIN - wo) - (cw + 7.5), SOV2_Y - BAD2_Y, fill="#fef3c7", opacity=0.68)     # Soverom 2 (11,8 m²)
-    pb.rect(cw + 7.5, SOV2_Y, (W_MAIN - wo) - (cw + 7.5), SOV3_Y - SOV2_Y, fill="#f0fdf4", opacity=0.72)     # Soverom 3 (10,7 m²)
-    pb.rect(SOV4_X + 6, SOV3_Y, (W_MAIN - wo) - (SOV4_X + 6), (tl - wo) - SOV3_Y, fill="#e0f2fe", opacity=0.68)  # Soverom 4 (9,6 m²)
+    pb.rect(EX_470 + 7, wo, (W_MAIN - wo) - (EX_470 + 7), HS_Y - wo, fill="#f0fdf4", opacity=0.78)          # Hovedsov 15,4 m²!
+    pb.rect(cw + 7.5, HS_Y, BAD2_X - (cw + 7.5), BAD2_Y - HS_Y, fill="#fef3c7", opacity=0.72)               # Walk-in Garderobe 4,6 m²!
+    pb.rect(BAD2_X, HS_Y, (W_MAIN - wo) - BAD2_X, BAD2_Y - HS_Y, fill="#eff6ff", opacity=0.88)              # Spa-Bad 2.etg 7,0 m²!
+    pb.rect(cw + 7.5, BAD2_Y, (W_MAIN - wo) - (cw + 7.5), SOV2_Y - BAD2_Y, fill="#fef3c7", opacity=0.65)    # Stort Soverom 2 (14,6 m²)!
+    pb.rect(SOV3_X + 6, SOV2_Y, (W_MAIN - wo) - (SOV3_X + 6), (tl - wo) - SOV2_Y, fill="#e0f2fe", opacity=0.68)  # Stort Soverom 3 (11,5 m²)!
     # Grand Vestfløy 2.etg (Hagestue / Bibliotek / Hobbyrom ~32 m²) + Sørstue (~22 m²)!
     pb.rect(-wd + wo, wy1 + wo, wd, (wy2 - wo) - (wy1 + wo), fill="#fffbeb", opacity=0.92)
-    pb.rect(wo, EX_Y435, (cw - 7.5) - wo, SOV3_Y - EX_Y435, fill="#fffbeb", opacity=0.88)
-    pb.rect(wo, SOV3_Y, (SOV4_X - 6) - wo, (tl - wo) - SOV3_Y, fill="#fefce8", opacity=0.90)
+    pb.rect(wo, EX_Y435, (cw - 7.5) - wo, SOV2_Y - EX_Y435, fill="#fffbeb", opacity=0.88)
+    pb.rect(wo, SOV2_Y, (SOV3_X - 6) - wo, (tl - wo) - SOV2_Y, fill="#fefce8", opacity=0.90)
     # Clean circulation spine along center load-bearing wall (X=309..419)
-    pb.rect(309, EX_Y435, 110, SOV3_Y - EX_Y435, fill="#f1f5f9", opacity=0.75)
-    pb.line(309, EX_Y435, 309, SOV3_Y, stroke="#94a3b8", sw=1.5, dash="6,6")
+    pb.rect(309, EX_Y435, 110, SOV2_Y - EX_Y435, fill="#f1f5f9", opacity=0.75)
+    pb.line(309, EX_Y435, 309, SOV2_Y, stroke="#94a3b8", sw=1.5, dash="6,6")
     pb.text(364, 770, "Galleri / gang 110 cm", size=11.0, weight="700", fill="#64748b", rotate=-90)
 
     # =========================================================================
-    # 4. INTERIOR WALLS & DOORS
+    # 4. INTERIOR WALLS & DOORS (REUSES BOTH EXISTING LOAD-BEARING WALLS Y=435 & Y=725!)
     # =========================================================================
     pb.wall_h(wo, EX_470, BOD_NY, 12)
     pb.wall_v(EX_252, BOD_NY, 354, 12)
@@ -516,86 +514,75 @@ def draw_stor_floor2(pb: PlanBuilder):
     pb.wall_v(307, 354, EX_Y435, 12)
     pb.wall_h(wo, 307, EX_Y435, 14, fill="#1e293b")
     pb.wall_v(EX_470, wo, EX_Y435, 14, fill="#1e293b")
-    pb.wall_h(cw, EX_470, EX_Y435, 14, fill="#1e293b")
-    pb.wall_v(cw, EX_Y435, SOV3_Y, 15, fill="#1e293b")
-    pb.wall_h(EX_470, W_MAIN - wo, HS_Y, 12)
-    pb.wall_h(cw, W_MAIN - wo, BAD2_Y, 12)
+    pb.wall_h(cw, W_MAIN - wo, HS_Y, 14, fill="#1e293b")     # REUSES existing 1947 Y=435!
+    pb.wall_v(cw, HS_Y, SOV2_Y, 15, fill="#1e293b")
+    pb.wall_v(BAD2_X, HS_Y, BAD2_Y, 12)                      # Walk-in Garderobe / Spa-Bad 2.etg divider
+    pb.wall_h(cw, W_MAIN - wo, BAD2_Y, 14, fill="#1e293b")   # REUSES existing 1947 Y=725!
     pb.wall_h(cw, W_MAIN - wo, SOV2_Y, 12)
-    pb.wall_h(cw, W_MAIN - wo, SOV3_Y, 12)
-    pb.wall_v(SOV4_X, SOV3_Y, tl - wo, 12)
+    pb.wall_v(SOV3_X, SOV2_Y, tl - wo, 12)
 
-    pb.door(342, BOD_NY, 90, "h_right_down", wall_t=12)     # 2.etg inngangsdør (EI60-klar)
-    pb.door(307, 356, 80, "v_down_left", wall_t=12)         # Bod/Vask dør
-    pb.door(EX_470, 282, 82, "v_down_right", wall_t=14)     # Hovedsoverom dør
-    pb.door(cw, 571, 80, "v_up_right", wall_t=15)           # Bad 2.etg dør
-    pb.door(cw, 595, 82, "v_down_right", wall_t=15)         # Soverom 2 dør
-    pb.door(cw, 890, 82, "v_down_right", wall_t=15)         # Soverom 3 dør
-    pb.door(SOV4_X, 1158, 82, "v_down_right", wall_t=12)    # Soverom 4 dør
+    pb.door(342, BOD_NY, 90, "h_right_down", wall_t=12)      # 2.etg inngangsdør (EI60-klar)
+    pb.door(307, 356, 80, "v_down_left", wall_t=12)          # Bod/Vask dør
+    pb.door(EX_470, 290, 82, "v_down_right", wall_t=14)      # Hovedsoverom dør
+    pb.door(495, HS_Y, 80, "h_right_down", wall_t=14)        # Walk-in Garderobe dør fra Hovedsov!
+    pb.door(cw, 610, 80, "v_down_right", wall_t=15)          # Direkte tilgang til Bad via gang/garderobe eller skyvedør:
+    pb.door(BAD2_X, 615, 80, "v_down_right", wall_t=12)      # Spa-Bad 2.etg dør
+    pb.door(cw, 742, 82, "v_down_right", wall_t=15)          # Stort Soverom 2 dør
+    pb.door(SOV3_X, 1110, 82, "v_down_right", wall_t=12)     # Stort Soverom 3 dør
 
     # =========================================================================
-    # 5. EXTERIOR WINDOWS & BALCONY DOORS (100 % MATCHING FASADER_STOR_VARIANT!)
+    # 5. EXTERIOR WINDOWS & BALCONY DOORS (100 % MATCHING 4-DELING ØST!)
     # =========================================================================
-    pb.window_h(110, 230, wo / 2, wo)                       # Nord Hall/Trapp 120×140
-    pb.window_v(wo / 2, 126, 246, wo)                       # Vest nord-flanke (100 % klar av NV glassbalkong!)
-    pb.window_v(wo / 2, 1224, 1344, wo)                     # Vest sør-flanke (Sørstue — speilet!)
-    # Grand West Wing 2.etg: 3× 120×140 west + 100×228 NV balcony door north + 120×140 south!
+    pb.window_h(110, 230, wo / 2, wo)                        # Nord Hall/Trapp 120×140
+    pb.window_v(wo / 2, 126, 246, wo)                        # Vest nord-flanke (100 % klar av NV glassbalkong!)
+    pb.window_v(wo / 2, 1224, 1344, wo)                      # Vest sør-flanke (Sørstue — speilet!)
     for wy_w in [wy1 + 79, wy1 + 245, wy1 + 411]:
         pb.window_v(-wd + wo / 2, wy_w, wy_w + 120, wo)
-    pb.door(-200, wy1 + wo / 2, 100, "h_right_up", wall_t=wo)  # Balkongdør ut til 5,52 m² NV glassbalkong!
-    pb.window_h(-210, -90, wy2 - wo / 2, wo)                   # Vestfløy sør-vindu 120×140
-    # South Gable 2.etg: 120 + 160 centered door out to 0-post South Veranda + 120
+    pb.door(-200, wy1 + wo / 2, 100, "h_right_up", wall_t=wo)
+    pb.window_h(-210, -90, wy2 - wo / 2, wo)
     pb.window_h(85, 205, tl - wo / 2, wo)
     pb.double_terrace_door_h(rx, tl - wo / 2, 160, wall_t=wo, swing_down=False)
     pb.window_h(661, 781, tl - wo / 2, wo)
-    # East Wall 2.etg: 5 axes (Axis 2 = slim 60×140 for Bad 2.etg!)
-    pb.window_v(W_MAIN - wo / 2, 140, 260, wo)
-    pb.window_v(W_MAIN - wo / 2, 510, 570, wo)
-    pb.window_v(W_MAIN - wo / 2, 596, 716, wo)
-    pb.window_v(W_MAIN - wo / 2, 906, 1026, wo)
-    pb.window_v(W_MAIN - wo / 2, 1210, 1330, wo)
+    # East Wall 2.etg: EXACT 4 EQUAL SYMMETRICAL AXES (4× 120×140)!
+    for y_e in [140, 497, 853, 1210]:
+        pb.window_v(W_MAIN - wo / 2, y_e, y_e + 120, wo)
 
     # =========================================================================
-    # 6. STAIR, UNMOVED 1947 CHIMNEY & FURNITURE
+    # 6. STAIR, UNMOVED 1947 CHIMNEY & FURNITURE (BIGGER ROOMS!)
     # =========================================================================
     pb.stairs_u(27, 27, 212, 212, floor=2)
-    # Extended loft stair run (Løsning A) + double Velux
     pb.rect(239, 136, 66, 108, fill="#fef3c7", stroke="#d97706", sw=1.8)
     pb.rect(60, 126, 265, 120, fill="#38bdf8", stroke="#0284c7", sw=1.8, dash="8,4", opacity=0.20)
     pb.text(192, 46, "OPP LOFT (Løsning A)", size=8.6, weight="800", fill="#c2410c")
 
-    # Bod / Vask 2.etg + hall wardrobe
     pb.washer_dryer(28, 266, count=2, vertical=False)
     pb.wardrobe(28, 384, 178, 42, "Benk / Skap 1,8m")
     pb.wardrobe(258, 266, 49, 84, "Gard.")
 
-    # Hovedsoverom (13,4 m²)
-    pb.double_bed(635, 34, w=180, h=200, head="top")
-    pb.wardrobe(482, 32, 56, 225, "PAX 2,2m")
+    # Hovedsoverom (15,4 m² — stort rom + direkte walk-in garderobe!)
+    pb.double_bed(635, 52, w=180, h=200, head="top")
+    pb.wardrobe(482, 34, 56, 235, "PAX 2,3m")
 
-    # Bad 2.etg (7,8 m²)
-    pb.rect(746, 388, 90, 88, fill="#dbeafe", stroke="#0284c7", sw=1.6, rx=4)
-    pb.line(746, 388, 836, 476, stroke="#60a5fa", sw=1.1)
-    pb.line(836, 388, 746, 476, stroke="#60a5fa", sw=1.1)
-    pb.rect(550, 390, 156, 48, fill="#ffffff", stroke="#475569", sw=1.5, rx=3)
-    pb.rect(482, 390, 44, 54, fill="#ffffff", stroke="#475569", sw=1.4, rx=8)
+    # Walk-in Garderobe (4,6 m²) + Spa-Bad 2.etg (7,0 m² m/ badekar + dusj + dobbelservant!)
+    pb.wardrobe(444, 450, 48, 145, "Innredn.")
+    pb.wardrobe(552, 450, 44, 145, "Hyller")
+    pb.rect(746, 446, 90, 90, fill="#dbeafe", stroke="#0284c7", sw=1.6, rx=4)   # Dusj 90×90
+    pb.line(746, 446, 836, 536, stroke="#60a5fa", sw=1.1)
+    pb.line(836, 446, 746, 536, stroke="#60a5fa", sw=1.1)
+    pb.rect(655, 668, 170, 48, fill="#ffffff", stroke="#475569", sw=1.5, rx=3)  # Dobbelservant 1,70 m
+    pb.rect(616, 450, 44, 54, fill="#ffffff", stroke="#475569", sw=1.4, rx=8)   # WC
 
-    # Soverom 2 (11,8 m² — m/ opsjon alternativt kjøkken mot Bad-vegg!)
-    pb.rect(596, 594, 236, 70, fill="none", stroke="#ea580c", sw=1.5, dash="6,4")
-    pb.text(714, 634, "Opsjon kjøkken (2-mannsbolig)", size=9.2, weight="700", fill="#c2410c")
-    pb.single_bed(636, 748, w=200, h=110, head="right")
-    pb.wardrobe(444, 718, 56, 145, "Skap")
+    # Stort Soverom 2 (14,6 m² — dobbeltseng + skrivepult + stort skap + opsjon kjøkken!)
+    pb.double_bed(632, 835, w=200, h=160, head="right")
+    pb.rect(648, 740, 175, 50, fill="#ffffff", stroke="#64748b", sw=1.4, rx=3)
+    pb.text(735, 770, "Skrivepult", size=10.0, weight="600", fill="#475569")
+    pb.wardrobe(444, 865, 56, 200, "PAX 2,0m")
 
-    # Soverom 3 (10,7 m²)
-    pb.single_bed(636, 1018, w=200, h=106, head="right")
-    pb.rect(655, 892, 165, 50, fill="#ffffff", stroke="#64748b", sw=1.4, rx=3)
-    pb.text(738, 922, "Skrivepult", size=10.0, weight="600", fill="#475569")
-    pb.wardrobe(444, 996, 56, 132, "Skap")
-
-    # Soverom 4 (9,6 m² — hjørnesoverom SØ!)
-    pb.single_bed(636, 1326, w=200, h=106, head="right")
-    pb.rect(655, 1158, 165, 50, fill="#ffffff", stroke="#64748b", sw=1.4, rx=3)
-    pb.text(738, 1188, "Skrivepult", size=10.0, weight="600", fill="#475569")
-    pb.wardrobe(SOV4_X + 12, 1265, 56, 165, "Skap")
+    # Stort Soverom 3 (11,5 m² — hjørnesoverom SØ m/ øst- og sørvindu!)
+    pb.single_bed(636, 1320, w=200, h=110, head="right")
+    pb.rect(648, 1106, 175, 50, fill="#ffffff", stroke="#64748b", sw=1.4, rx=3)
+    pb.text(735, 1136, "Skrivepult", size=10.0, weight="600", fill="#475569")
+    pb.wardrobe(SOV3_X + 12, 1235, 56, 195, "PAX 2,0m")
 
     # UNMOVED EXISTING 1947 CHIMNEY (EXACT SAME X=135..230, Y=720..775!)
     pb.rect(CHIM_X, CHIM_Y, CHIM_W, CHIM_H, fill="#b45309", stroke="#78350f", sw=2.8)
@@ -626,16 +613,17 @@ def draw_stor_floor2(pb: PlanBuilder):
     pb.room_label(94, 134, "Trapp", "4,8 m²")
     pb.text(114, 356, "Bod / Vask 4,2 m²", size=11.5, weight="800", fill="#0f172a")
     pb.room_label(390, 116, "Hall", "4,4 m²")
-    pb.room_label(692, 286, "Hovedsoverom", "13,4 m²")
-    pb.room_label(640, 492, "Bad 2.etg", "7,8 m²")
-    pb.room_label(595, 706, "Soverom 2", "11,8 m²")
-    pb.room_label(595, 972, "Soverom 3", "10,7 m²")
-    pb.room_label(726, 1254, "Soverom 4", "9,6 m²")
+    pb.room_label(692, 326, "Hovedsoverom", "15,4 m²")
+    pb.text(520, 568, "Walk-in", size=11.0, weight="800", fill="#92400e")
+    pb.text(520, 584, "4,6 m²", size=9.6, weight="700", fill="#b45309")
+    pb.room_label(726, 588, "Bad 2.etg", "7,0 m²")
+    pb.room_label(570, 916, "Soverom 2", "14,6 m²")
+    pb.room_label(720, 1230, "Soverom 3", "11,5 m²")
     pb.text(-80, 526, "VESTFLØY / HAGESTUE", size=14.5, weight="800", fill="#059669")
     pb.text(-80, 547, "Hobby / Bibliotek ~32,0 m²", size=11.5, weight="700", fill="#047857")
     pb.text(-80, 565, "(3× 120×140 vest + utgang NV glassbalkong)", size=8.8, weight="600", fill="#047857")
     pb.text(192, 1138, "SØRSTUE / TV ~22,0 m²", size=14.5, weight="800", fill="#854d0e")
-    pb.text(192, 1158, "(rett ut på 9,0 m² 0-stolper Syd-veranda)", size=9.0, weight="700", fill="#92400e")
+    pb.text(192, 1158, "(rett ut på 9,0 m² 0-stolper Syd-veranda • opsjon Sov 4)", size=8.8, weight="700", fill="#92400e")
 
     # =========================================================================
     # 8. DIMENSIONS
@@ -647,12 +635,11 @@ def draw_stor_floor2(pb: PlanBuilder):
     pb.dim_v(-wd - 75, balc_n, wy1, "1,84 m NV glass", color="#0284c7", bold=True)
     pb.dim_v(-wd - 75, wy1, wy2, "6,10 m vestfløy 2.etg", color="#059669", bold=True)
     pb.dim_v(-wd - 75, wy2, tl, "4,30 m sør", color="#0284c7", bold=True)
-    pb.dim_v(960, wo, HS_Y, "3,59 m", text_offset=22)
-    pb.dim_v(960, HS_Y, BAD2_Y, "2,03 m", text_offset=22)
-    pb.dim_v(960, BAD2_Y, SOV2_Y, "2,92 m", text_offset=22)
-    pb.dim_v(960, SOV2_Y, SOV3_Y, "2,65 m", text_offset=22)
-    pb.dim_v(960, SOV3_Y, tl - wo, "3,09 m", text_offset=22)
-    pb.dim_v(1045, 0, tl, "14,70 m (4 soverom + 2 stuer i 2. etg!)", bold=True, text_offset=22)
+    pb.dim_v(960, wo, HS_Y, "4,14 m (Hovedsov)", text_offset=22)
+    pb.dim_v(960, HS_Y, BAD2_Y, "2,90 m (Bad + Walk-in)", text_offset=22)
+    pb.dim_v(960, BAD2_Y, SOV2_Y, "3,60 m (Sov 2)", text_offset=22)
+    pb.dim_v(960, SOV2_Y, tl - wo, "3,64 m (Sov 3)", text_offset=22)
+    pb.dim_v(1045, 0, tl, "14,70 m (4-deling øst -> store rom 11,5–15,4 m²!)", bold=True, text_offset=22)
     pb.dim_v(sv_x + sv_w + 42, tl, tl + sv_d, "2,30 m", color="#059669", text_offset=20)
 
 
@@ -675,15 +662,15 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="148" fill="#0f172a"/>',
         f'<rect x="0" y="140" width="{W}" height="8" fill="#059669"/>',
         f'<text x="64" y="62" font-size="42" font-weight="800" fill="#ffffff">{esc("MYRTEVEIEN 6 — STOR VARIANT (ALT 4 • 4,30 | 6,10 | 4,30 m = 14,70 × 8,66 m)")}</text>',
-        f'<text x="64" y="110" font-size="22" font-weight="500" fill="#cbd5e1">{esc("Komplett 1. og 2. etasje (~281 m² BRA • 5 soverom • Walk-in spiskammer) • Uflyttet 1947-pipe • Maksimert vest-møne 8,38 m (-50 cm) • 0-stolper Syd-veranda")}</text>',
+        f'<text x="64" y="110" font-size="22" font-weight="500" fill="#cbd5e1">{esc("Komplett 1. og 2. etasje (~281 m² BRA • 4-deling øst → ekstra store rom 11,5–15,4 m² + Walk-in) • Uflyttet 1947-pipe • Møne 8,38 m (-50 cm) • 0-stolper Syd")}</text>',
         # North arrow
         f'<g transform="translate({W - 125}, 74)">'
         '<circle cx="0" cy="0" r="42" fill="#1e293b" stroke="#94a3b8" stroke-width="2.2"/>'
         '<polygon points="0,-26 12,15 0,6 -12,15" fill="#ffffff"/>'
         '<text x="0" y="32" font-size="15" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
         # Floor section headings (cleanly 100 px ABOVE top dimension lines at y=315!)
-        f'<text x="900" y="216" font-size="27" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("1. ETASJE (~146 m² BRA) — Groventré • 37,5 m² Veststue • 19,5 m² Spisestue • 22,8 m² Kjøkken + Spiskammer")}</text>',
-        f'<text x="2660" y="216" font-size="27" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("2. ETASJE (~135 m² BRA + 15,8 m² Kott) — 4 Soverom • 32 m² Vestfløy • 5,5 m² NV Glass • 9,0 m² 0-Stolper Syd")}</text>',
+        f'<text x="900" y="216" font-size="27" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("1. ETASJE (~146 m² BRA) — 6×3 m ALT 4 • 37,5 m² Veststue • 19,5 m² Spisestue • 24,5 m² Kjøkken + Spiskammer")}</text>',
+        f'<text x="2660" y="216" font-size="27" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("2. ETASJE (~135 m² BRA + 17 m² Kott) — 4-deling øst (15,4 / 14,6 / 11,5 m² Sov + Walk-in) • 32 m² Vestfløy • 0-Stolper Syd")}</text>',
         # Vertical divider between 1. etg and 2. etg
         f'<line x1="1760" y1="240" x2="1760" y2="{H - 175}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
@@ -701,7 +688,7 @@ def main():
     svg.append(f'<text x="2378" y="{fy + 45}" font-size="18" font-weight="800" fill="#6d28d9">{esc("Innfelt ståldrager (X=0 & X=4,33) + 0-stolper Syd-veranda")}</text>')
     svg.append(
         f'<text x="100" y="{fy + 88}" font-size="18" font-weight="700" fill="#1e293b">'
-        f'{esc("SAMMENLIGNING LITEN (11,66 m) → STOR (14,70 m):   BRA 1F+2F: ~218 m² → ~281 m² (+63 m²)   •   Soverom: 4 → 5 (1+4)   •   Vestfløy: 4,77 m (møne 7,63 m) → 6,10 m (møne 8,38 m)   •   +Walk-in spiskammer + 22,8 m² kjøkken + 37,5 m² stue")}'
+        f'{esc("SAMMENLIGNING LITEN (11,66 m) → STOR (14,70 m):   BRA 1F+2F: ~218 m² → ~281 m² (+63 m²)   •   4-deling øst: 4 store soverom (11,5–15,4 m² • opsjon 5.) + 4,6 m² Walk-in   •   Vestfløy: 4,77 m (7,63 m) → 6,10 m (8,38 m)   •   24,5 m² kjøkken + 37,5 m² stue")}'
         f'</text>'
     )
     svg.append("</svg>")

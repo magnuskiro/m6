@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """
-Exact mathematical 3D perspectives from all 4 corners (NV, NØ, SV, SØ) for:
-  STOR VARIANT (ALT 4 • 4,30 | 6,10 | 4,30 m = 14,70 m):
-    - 14,70 × 8,66 m main house (+3,04 m south extension!)
+Exact, museum-grade mathematical 3D perspectives from all 4 corners (NV, NØ, SV, SØ) for:
+  STOR VARIANT (ALT 4 6×3 m • 4,30 | 6,10 | 4,30 m = 14,70 × 8,66 m):
+    - 14,70 × 8,66 m main house (+3,04 m south extension!) with horizontal clapboard siding on all walls
     - 6,10 × 3,00 m grand west cross-gable (36,8° maximized ridge +8,38 m = ONLY 50 cm below main ridge +8,88 m!)
     - UNMOVED existing 1947 chimney (X=135..230, Y_plan=720..775 -> Y_3d=695..750, Z_top=+9,28 m!)
-    - 3,10 m ALT 4 north addition (glass-bislag west w/ M6×14 + flush east door Z=0,00 + M6×14 east window)
+    - COMPLETE watertight 6,00 × 3,30 m utv. (~3,00 m innv.) ALT 4 north addition:
+        * Slate portal floor (1,80 m deep) + white corner post + header beams
+        * 1,50 m enclosed glass-bislag/vindfang (1,5-ytterdør M14×23 north + M6×14 west window)
+        * Inner east divider wall (X=526) + 3,40 m Groventré (120×140 north + M6×14 east + flat Z=0,00 east door)
+    - 4 EQUAL SYMMETRICAL EAST WINDOW AXES (4 windows per floor + 4 basement lightwells + 3 subordinate Velux!)
+    - West Velux: stacked double Velux over north stair + single Velux south (mirrored!)
     - Cantilevered NV glass balcony (3,00 × 1,84 m, 0 posts, 100 % clear of entire 2F stair window!)
     - Cantilevered South Veranda (3,90 × 2,30 m, 0 POSTS — steel beam in 2F floor!)
 
@@ -26,8 +31,8 @@ import generate_3d_konsolidering as g3
 
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
-L = 1470.0         # Y_3d = 0 (South) .. 1470 (North)
-W = 866.0          # X = 0 (West) .. 866 (East)
+L = 1470.0                  # Y_3d = 0 (South) .. 1470 (North)
+W = 866.0                   # X = 0 (West) .. 866 (East)
 RX = 433.0
 WY1, WY2 = 430.0, 1040.0    # 4,30 | 6,10 | 4,30 m!
 WMID = 735.0
@@ -50,12 +55,18 @@ CH_TOP = 928.0              # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,
 
 # ALT 4 North Addition (6,00 × 3,30 m utv. = ~3,00 m innv.: Y = 1470 .. 1800)
 PX1, PX2 = 266.0, 526.0
-NMX = (PX1 + W) / 2.0
-PYN = L + 330.0
+NMX = (PX1 + W) / 2.0       # 566,0
+PYN = L + 330.0             # 1800,0
+BISLAG_Y = L + 150.0        # 1620,0 (1,50 m glass-bislag bak + 1,80 m åpen portal foran!)
 NZE = 320.0
 NZR = NZE + ((W - PX1) / 2.0) * T  # 512,6
-NOV = 30.0
-NZOV = NZE - 25.0 * T
+NOV = 35.0
+NOV_S = 25.0
+NZOV = NZE - NOV_S * T
+
+# 4 EQUAL SYMMETRICAL EAST WINDOW AXES (140 | 120 | 237 | 120 | 236 | 120 | 237 | 120 | 140 = 1470 cm!)
+EAST_4_AXES = [(140.0, 260.0), (497.0, 617.0), (853.0, 973.0), (1210.0, 1330.0)]
+EAST_3_VELUX = [(140.0, 260.0), (675.0, 795.0), (1210.0, 1330.0)]
 
 
 def add_kors_west(sc: Scene3D, x_wall, y1, y2, z1, z2, single=False, layer=4):
@@ -91,156 +102,11 @@ def add_kors_south(sc: Scene3D, y_wall, x1, x2, z1, z2, single=False, is_door=Fa
         sc.add_line((xm, yo - 1.2, z1), (xm, yo - 1.2, z2), stroke="#ffffff", sw=2.0, layer=layer, depth_bias=-9.0)
 
 
-def build_stor_3d(view: str, PW=1400, PH=900):
-    configs = {
-        "nv": ((-2950.0, 3950.0, 1040.0), (160.0, 880.0, 320.0), (-0.68, 0.50, 0.53),
-               "NORDVEST (NV) — STOR 14,70 m (4,30 | 6,10 | 4,30) • ALT 4 + NV glassbalkong 1,84 m"),
-        "no": ((3550.0, 4050.0, 1040.0), (420.0, 840.0, 320.0), (0.72, 0.46, 0.52),
-               "NORDØST (NØ) — STOR 14,70 m (5 østvindusakser + 4 lysgraver + 3,10 m ALT 4)"),
-        "sv": ((-2950.0, -2450.0, 1040.0), (200.0, 560.0, 320.0), (-0.72, -0.50, 0.48),
-               "SØRVEST (SV) — STOR 14,70 m (6,10 m vestfløy + 4,30 m sør + 0-stolper Syd-veranda)"),
-        "so": ((3550.0, -2550.0, 1040.0), (380.0, 560.0, 320.0), (0.58, -0.62, 0.53),
-               "SØRØST (SØ) — STOR 14,70 m (symmetrisk sørgavl m/ 0-stolper veranda + 5 akser øst)"),
-    }
-    pos, tgt, sun, title = configs[view]
-    cam = Camera3D(pos=pos, target=tgt, fov_deg=37.0, cx=PW / 2.0, cy=PH * 0.53, width=PW)
-    sc = Scene3D(cam)
-    sc.sun = sun
-
-    # Lawn, gravel north, wrap-around slate terrace
-    sc.add_poly([(-1500, -1200, 0), (2200, -1200, 0), (2200, 2900, 0), (-1500, 2900, 0)],
-                "#bbf7d0", stroke="none", sw=0, layer=0, auto_shade=False)
-    sc.add_poly([(-850, PYN, 1), (1450, PYN, 1), (1450, 2850, 1), (-850, 2850, 1)],
-                "#e7e5e4", stroke="none", sw=0, layer=0, auto_shade=False)
-    sc.add_poly([(-450, -380, 20), (W + 80, -380, 20), (W + 80, 0, 20), (-450, 0, 20)],
-                "#64748b", stroke="#334155", sw=1.2, layer=0.5)
-    sc.add_poly([(-450, 0, 20), (0, 0, 20), (0, L, 20), (-450, L, 20)],
-                "#64748b", stroke="#334155", sw=1.2, layer=0.5)
-
-    # Main House 4 Walls
-    # West wall (X=0, Y=0..L)
-    if view in ("nv", "sv"):
-        sc.add_poly([(0, 0, 0), (0, L, 0), (0, L, 40), (0, 0, 40)], "#64748b", stroke="#334155", sw=1.2, layer=1.5)
-        sc.add_poly([(0, 0, 40), (0, L, 40), (0, L, ZE), (0, 0, ZE)], "#ffffff", stroke="#1e293b", sw=1.8, layer=1.5)
-        # Flank windows: South (126..246) & North (1224..1344) -> 100 % mirror symmetric!
-        for ya, yb in [(126, 246), (1224, 1344)]:
-            add_kors_west(sc, 0, ya, yb, 130, 270, single=False, layer=2.2)
-            add_kors_west(sc, 0, ya, yb, 410, 550, single=False, layer=2.2)
-
-    # East wall (X=W, Y=0..L)
-    if view in ("no", "so"):
-        sc.add_poly([(W, 0, 0), (W, L, 0), (W, L, 40), (W, 0, 40)], "#64748b", stroke="#334155", sw=1.2, layer=1.5)
-        sc.add_poly([(W, 0, 40), (W, L, 40), (W, L, ZE), (W, 0, ZE)], "#ffffff", stroke="#1e293b", sw=1.8, layer=1.5)
-        for ya, yb, slim2 in [(140, 260, False), (444, 564, False), (754, 874, False), (900, 1020, True), (1210, 1330, False)]:
-            g3.add_kors_east(sc, W, ya, yb, 130, 270, single=False, layer=2.2)
-            g3.add_kors_east(sc, W, ya, ya + 60 if slim2 else yb, 410, 550, single=slim2, layer=2.2)
-
-    # South Gable (Y=0) + CANTILEVERED 0-POST SOUTH VERANDA!
-    if view in ("sv", "so"):
-        sc.add_poly([(0, 0, 0), (W, 0, 0), (W, 0, 40), (0, 0, 40)], "#64748b", stroke="#334155", sw=1.2, layer=1.5)
-        sc.add_poly([(0, 0, 40), (W, 0, 40), (W, 0, ZE), (RX, 0, ZR), (0, 0, ZE)], "#f8fafc", stroke="#1e293b", sw=1.8, layer=1.5)
-        add_kors_south(sc, 0, 85, 205, 130, 270, single=False, layer=2.2)
-        add_kors_south(sc, 0, 661, 781, 130, 270, single=False, layer=2.2)
-        add_kors_south(sc, 0, 353, 513, 42, 270, single=False, is_door=True, layer=2.2)
-        add_kors_south(sc, 0, 85, 205, 410, 550, single=False, layer=2.2)
-        add_kors_south(sc, 0, 661, 781, 410, 550, single=False, layer=2.2)
-        add_kors_south(sc, 0, 353, 513, 322, 550, single=False, is_door=True, layer=2.2)
-        add_kors_south(sc, 0, 373, 493, 658, 768, single=False, layer=2.2)
-        # Cantilevered 0-post South Veranda (X=238..628, Y=-230..0, Z=300..320 — ZERO COLUMNS UNDER!)
-        sc.add_poly([(238, 0, 300), (628, 0, 300), (628, -230, 300), (238, -230, 300)], "#94a3b8", stroke="#334155", sw=1.1, layer=3.0)
-        sc.add_poly([(238, 0, 320), (628, 0, 320), (628, -230, 320), (238, -230, 320)], "#d6b084", stroke="#78350f", sw=1.1, layer=3.1)
-        sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.4, layer=3.2)
-        sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#f1f5f9", stroke="#1e293b", sw=1.4, layer=3.2)
-        sc.add_poly([(628, 0, 300), (628, -230, 300), (628, -230, 320), (628, 0, 320)], "#f1f5f9", stroke="#1e293b", sw=1.4, layer=3.2)
-        g3.add_picket_segment(sc, (242, -226), (624, -226), z_floor=320, h=102, step=16.0, layer=3.5)
-        g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=3.5)
-        g3.add_picket_segment(sc, (624, 0), (624, -226), z_floor=320, h=102, step=16.0, layer=3.5)
-
-    # North Gable (Y=L) + ALT 4 3,10 m North Addition!
-    if view in ("nv", "no"):
-        sc.add_poly([(0, L, 0), (W, L, 0), (W, L, 40), (0, L, 40)], "#64748b", stroke="#334155", sw=1.2, layer=1.5)
-        sc.add_poly([(0, L, 40), (W, L, 40), (W, L, ZE), (RX, L, ZR), (0, L, ZE)], "#f8fafc", stroke="#1e293b", sw=1.8, layer=1.5)
-        g3.add_kors_north(sc, L, 373, 493, 658, 768, single=False, layer=2.2)
-        g3.add_kors_north(sc, L, 110, 230, 410, 550, single=False, layer=2.2)
-        g3.add_kors_north(sc, L, 120, 180, 130, 270, single=True, layer=2.2)
-        # ALT 4 3,10 m North Addition (X=271..866, Y=L..PYN)
-        sc.add_poly([(PX2, PYN, 0), (W, PYN, 0), (W, PYN, NZE), (PX2, PYN, NZE)], "#ffffff", stroke="#0f172a", sw=1.6, layer=3.2)
-        sc.add_poly([(PX1, PYN, NZE), (W, PYN, NZE), (NMX, PYN, NZR)], "#f8fafc", stroke="#0f172a", sw=1.6, layer=3.5)
-        g3.add_kors_north(sc, PYN, 620, 740, 130, 270, single=False, layer=3.8)
-        # Enclosed 1,50 m vestibule bislag on west (X=266, Y=L..L+150) + M6×14 window
-        if view == "nv":
-            sc.add_poly([(PX1, L, 0), (PX1, L + 150, 0), (PX1, L + 150, NZE), (PX1, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.6, layer=3.4)
-            add_kors_west(sc, PX1, L + 45, L + 105, 130, 270, single=True, layer=3.8)
-            g3.add_column(sc, PX1 + 8, PYN - 8, 20, NZE, w=15.0, layer=3.7)
-        if view == "no":
-            sc.add_poly([(W, L, 0), (W, PYN, 0), (W, PYN, NZE), (W, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.6, layer=3.4)
-            g3.add_kors_east(sc, W, L + 75, L + 135, 130, 270, single=True, layer=3.8)
-            g3.add_east_door(sc, W, L + 210, L + 310, 4, 214, layer=3.8)
-        # Addition roof
-        sc.add_poly([(NMX, L, NZR), (NMX, PYN + NOV, NZR), (PX1 - 25, PYN + NOV, NZOV), (PX1 - 25, L, NZOV)],
-                    "#1e293b", stroke="#0f172a", sw=1.6, layer=4.0)
-        sc.add_poly([(NMX, L, NZR), (NMX, PYN + NOV, NZR), (W + 25, PYN + NOV, NZOV), (W + 25, L, NZOV)],
-                    "#1e293b", stroke="#0f172a", sw=1.6, layer=4.0)
-
-    # Main Roof (32,7°)
-    sc.add_poly([(RX, -OV, ZR), (RX, L + OV, ZR), (-OV, L + OV, ZOV), (-OV, -OV, ZOV)],
-                "#1e293b", stroke="#0f172a", sw=1.8, layer=2.6)
-    sc.add_poly([(RX, -OV, ZR), (RX, L + OV, ZR), (W + OV, L + OV, ZOV), (W + OV, -OV, ZOV)],
-                "#1e293b", stroke="#0f172a", sw=1.8, layer=2.6)
-
-    # GRAND 6,10 m × 3,00 m WEST CROSS-GABLE (Y = 430..1040, X = -300..0) + 1,84 m NV GLASS BALCONY!
-    if view in ("nv", "sv"):
-        # South wall of cross-wing (Y=WY1=430)
-        if view == "sv":
-            sc.add_poly([(-WD, WY1, 0), (0, WY1, 0), (0, WY1, ZE), (-WD, WY1, ZE)], "#f8fafc", stroke="#1e293b", sw=1.7, layer=5.2)
-            add_kors_south(sc, WY1, -210, -90, 130, 270, single=False, layer=5.5)
-            add_kors_south(sc, WY1, -210, -90, 410, 550, single=False, layer=5.5)
-        # North wall of cross-wing (Y=WY2=1040) + 1,84 m NV GLASS BALCONY (Y=1040..1224 — 100 % clear of 2F stair window!)
-        if view == "nv":
-            sc.add_poly([(-WD, WY2, 0), (0, WY2, 0), (0, WY2, ZE), (-WD, WY2, ZE)], "#f8fafc", stroke="#1e293b", sw=1.7, layer=5.2)
-            g3.add_kors_north(sc, WY2, -210, -90, 130, 270, single=False, layer=5.5)
-            g3.add_kors_north(sc, WY2, -200, -100, 322, 550, single=False, is_door=True, layer=5.5)
-            by_n = 1224.0   # 1,84 m deep -> stops right at south edge of 2F stair window (1224..1344)!
-            sc.add_poly([(-WD, WY2, 320), (0, WY2, 320), (0, by_n, 320), (-WD, by_n, 320)], "#94a3b8", stroke="#334155", sw=1.1, layer=5.8)
-            sc.add_poly([(-WD, by_n, 300), (0, by_n, 300), (0, by_n, 320), (-WD, by_n, 320)], "#ffffff", stroke="#334155", sw=1.3, layer=5.9)
-            sc.add_poly([(-WD, WY2, 300), (-WD, by_n, 300), (-WD, by_n, 320), (-WD, WY2, 320)], "#f1f5f9", stroke="#334155", sw=1.3, layer=5.9)
-            # Frameless glass railing
-            sc.add_poly([(-WD + 2, by_n - 2, 320), (0, by_n - 2, 320), (0, by_n - 2, 424), (-WD + 2, by_n - 2, 424)],
-                        "#bae6fd", stroke="#0284c7", sw=1.2, layer=6.3, auto_shade=False, opacity=0.38)
-            sc.add_poly([(-WD + 2, WY2, 320), (-WD + 2, by_n - 2, 320), (-WD + 2, by_n - 2, 424), (-WD + 2, WY2, 424)],
-                        "#bae6fd", stroke="#0284c7", sw=1.2, layer=6.3, auto_shade=False, opacity=0.38)
-            sc.add_line((-WD + 2, by_n - 2, 424), (0, by_n - 2, 424), stroke="#1e293b", sw=2.3, layer=6.4)
-            sc.add_line((-WD + 2, WY2, 424), (-WD + 2, by_n - 2, 424), stroke="#1e293b", sw=2.3, layer=6.4)
-
-        # Cross-wing West Gable Wall (X=-300, Y=430..1040)
-        sc.add_poly([(-WD, WY1, 0), (-WD, WY2, 0), (-WD, WY2, 40), (-WD, WY1, 40)], "#64748b", stroke="#334155", sw=1.2, layer=7.0)
-        sc.add_poly([(-WD, WY1, 40), (-WD, WY2, 40), (-WD, WY2, ZE), (-WD, WMID, ZRW), (-WD, WY1, ZE)],
-                    "#ffffff", stroke="#0f172a", sw=1.8, layer=7.0)
-        # 1F: 120 + 160 door + 120; 2F: 3× 120×140
-        add_kors_west(sc, -WD, WY1 + 79, WY1 + 199, 130, 270, single=False, layer=7.5)
-        g3.add_kors_west_door(sc, -WD, WY1 + 225, WY1 + 385, 42, 270, layer=7.5)
-        add_kors_west(sc, -WD, WY1 + 411, WY1 + 531, 130, 270, single=False, layer=7.5)
-        for wy in [WY1 + 79, WY1 + 245, WY1 + 411]:
-            add_kors_west(sc, -WD, wy, wy + 120, 410, 550, single=False, layer=7.5)
-        # Cross-wing roof slopes (36,8° maximized ridge +8,38 m = ONLY 50 cm below main ridge +8,88 m!)
-        s_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY1 - OV_Y, ZOV), (-WD - OV, WY1 - OV_Y, ZOV)]
-        n_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY2 + OV_Y, ZOV), (-WD - OV, WY2 + OV_Y, ZOV)]
-        far_sl, near_sl = (n_sl, s_sl) if view == "sv" else (s_sl, n_sl)
-        sc.add_poly(far_sl, "#1e293b", stroke="#0f172a", sw=1.7, layer=6.8)
-        sc.add_poly(near_sl, "#1e293b", stroke="#0f172a", sw=1.8, layer=8.2)
-
-    # UNMOVED EXISTING 1947 CHIMNEY (X=135..230, Y_3d=695..750 -> rises cleanly out of 8,38 m cross-gable ridge!)
-    add_stor_chimney(sc, view)
-
-    return sc.render(), title
-
-
 def add_stor_chimney(sc: Scene3D, view: str):
     """Exact unmoved 1947 chimney (95×55 cm, X=135..230, Y_3d=695..750, Z_top=928) hugging the 8,38 m cross-gable ridge!"""
     z_s = ZRW - (WMID - CH_Y1) * T_WING   # 808,1 cm at Y_3d=695
     z_n = ZRW - (CH_Y2 - WMID) * T_WING   # 826,8 cm at Y_3d=750
-    cl = 8.8 if view in ("nv", "sv") else 2.4
-    # 4 vertical faces hugging the 36,8° cross-gable ridge peak cleanly
+    cl = 9.4 if view in ("nv", "sv") else 2.4
     sc.add_poly([(CH_X1, CH_Y1, z_s), (CH_X2, CH_Y1, z_s), (CH_X2, CH_Y1, CH_TOP), (CH_X1, CH_Y1, CH_TOP)],
                 "#1e293b", stroke="#020617", sw=1.3, layer=cl)
     sc.add_poly([(CH_X1, CH_Y2, z_n), (CH_X2, CH_Y2, z_n), (CH_X2, CH_Y2, CH_TOP), (CH_X1, CH_Y2, CH_TOP)],
@@ -249,7 +115,6 @@ def add_stor_chimney(sc: Scene3D, view: str):
                 "#334155", stroke="#020617", sw=1.3, layer=cl)
     sc.add_poly([(CH_X2, CH_Y1, z_s), (CH_X2, WMID, ZRW), (CH_X2, CH_Y2, z_n), (CH_X2, CH_Y2, CH_TOP), (CH_X2, CH_Y1, CH_TOP)],
                 "#1e293b", stroke="#020617", sw=1.3, layer=cl)
-    # Matte-black crown + raised rain cap (Z=928..954)
     sc.add_poly([(CH_X1 - 6, CH_Y1 - 6, CH_TOP), (CH_X2 + 6, CH_Y1 - 6, CH_TOP),
                  (CH_X2 + 6, CH_Y2 + 6, CH_TOP), (CH_X1 - 6, CH_Y2 + 6, CH_TOP)],
                 "#0f172a", stroke="#020617", sw=1.2, layer=cl + 0.05)
@@ -261,6 +126,230 @@ def add_stor_chimney(sc: Scene3D, view: str):
             sc.add_line((cx_p, cy_p, CH_TOP), (cx_p, cy_p, CH_TOP + 22), stroke="#0f172a", sw=1.6, layer=cl + 0.08)
 
 
+def add_stor_house(sc: Scene3D, view: str):
+    """Add complete, watertight STOR VARIANT (14,70 × 8,66 m + 6×3 m ALT 4 + 6,10 m vestfløy + 4-bay east) into sc!"""
+    # 1. MAIN HOUSE SHELL
+    # West wall (X=0, Y=0..L)
+    if view in ("nv", "sv"):
+        sc.add_poly([(0, 0, 0), (0, L, 0), (0, L, 40), (0, 0, 40)], "#64748b", stroke="#334155", sw=1.2, layer=2.0)
+        sc.add_poly([(0, 0, 40), (0, L, 40), (0, L, ZE), (0, 0, ZE)], "#ffffff", stroke="#1e293b", sw=1.8, layer=2.0)
+        sc.add_siding_west(0, 0, L, 40, ZE, step=28, layer=2.0)
+        for ya, yb in [(126, 246), (1224, 1344)]:
+            add_kors_west(sc, 0, ya, yb, 130, 270, single=False, layer=2.4)
+            add_kors_west(sc, 0, ya, yb, 410, 550, single=False, layer=2.4)
+
+    # East wall (X=W, Y=0..L) — 4 EQUAL SYMMETRICAL WINDOW AXES + 4 BASEMENT LIGHTWELLS!
+    if view in ("no", "so"):
+        sc.add_poly([(W, 0, 0), (W, L, 0), (W, L, 40), (W, 0, 40)], "#64748b", stroke="#334155", sw=1.2, layer=2.0)
+        sc.add_poly([(W, 0, 40), (W, L, 40), (W, L, ZE), (W, 0, ZE)], "#ffffff", stroke="#1e293b", sw=1.8, layer=2.0)
+        for sz in range(68, int(ZE) - 6, 28):
+            sc.add_line((W + 0.5, 0, sz), (W + 0.5, L, sz), stroke="#cbd5e1", sw=0.6, layer=2.0, depth_bias=-2.0, opacity=0.65)
+        for ya, yb in EAST_4_AXES:
+            g3.add_kors_east(sc, W, ya, yb, 130, 270, single=False, layer=2.4)
+            g3.add_kors_east(sc, W, ya, yb, 410, 550, single=False, layer=2.4)
+            # 120×80 basement escape window in concrete lightwell
+            sc.add_poly([(W, ya - 12, 2), (W + 62, ya - 12, 2), (W + 62, yb + 12, 2), (W, yb + 12, 2)],
+                        "#94a3b8", stroke="#334155", sw=1.1, layer=2.2)
+            sc.add_poly([(W + 4, ya - 4, 3), (W + 56, ya - 4, 3), (W + 56, yb + 4, 3), (W + 4, yb + 4, 3)],
+                        "#334155", stroke="#1e293b", sw=0.9, layer=2.25)
+
+    # South Gable (Y=0) + CANTILEVERED 0-POST SOUTH VERANDA!
+    if view in ("sv", "so"):
+        sc.add_poly([(0, 0, 0), (W, 0, 0), (W, 0, 40), (0, 0, 40)], "#64748b", stroke="#334155", sw=1.2, layer=2.0)
+        sc.add_poly([(0, 0, 40), (W, 0, 40), (W, 0, ZE), (RX, 0, ZR), (0, 0, ZE)], "#f8fafc", stroke="#1e293b", sw=1.8, layer=2.0)
+        sc.add_siding_south(0, 0, W, 40, ZE, step=28, layer=2.0)
+        add_kors_south(sc, 0, 85, 205, 130, 270, single=False, layer=2.4)
+        add_kors_south(sc, 0, 661, 781, 130, 270, single=False, layer=2.4)
+        add_kors_south(sc, 0, 353, 513, 42, 270, single=False, is_door=True, layer=2.4)
+        add_kors_south(sc, 0, 85, 205, 410, 550, single=False, layer=2.4)
+        add_kors_south(sc, 0, 661, 781, 410, 550, single=False, layer=2.4)
+        add_kors_south(sc, 0, 353, 513, 322, 550, single=False, is_door=True, layer=2.4)
+        add_kors_south(sc, 0, 373, 493, 658, 768, single=False, layer=2.4)
+        # Cantilevered 0-post South Veranda (X=238..628, Y=-230..0, Z=300..320 — ZERO COLUMNS UNDER!)
+        sc.add_poly([(238, 0, 300), (628, 0, 300), (628, -230, 300), (238, -230, 300)], "#94a3b8", stroke="#334155", sw=1.1, layer=3.0)
+        sc.add_poly([(238, 0, 320), (628, 0, 320), (628, -230, 320), (238, -230, 320)], "#d6b084", stroke="#78350f", sw=1.1, layer=3.1)
+        sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.4, layer=3.2)
+        sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#f1f5f9", stroke="#1e293b", sw=1.4, layer=3.2)
+        sc.add_poly([(628, 0, 300), (628, -230, 300), (628, -230, 320), (628, 0, 320)], "#f1f5f9", stroke="#1e293b", sw=1.4, layer=3.2)
+        g3.add_picket_segment(sc, (242, -226), (624, -226), z_floor=320, h=102, step=16.0, layer=3.5)
+        g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=3.5)
+        g3.add_picket_segment(sc, (624, 0), (624, -226), z_floor=320, h=102, step=16.0, layer=3.5)
+
+    # 2. NORTH GABLE (Y=L) + COMPLETE WATERTIGHT 6,00 × 3,30 m ALT 4 NORTH ADDITION!
+    if view in ("nv", "no"):
+        sc.add_poly([(0, L, 0), (W, L, 0), (W, L, 40), (0, L, 40)], "#64748b", stroke="#334155", sw=1.2, layer=2.0)
+        sc.add_poly([(0, L, 40), (W, L, 40), (W, L, ZE), (RX, L, ZR), (0, L, ZE)], "#f8fafc", stroke="#1e293b", sw=1.8, layer=2.0)
+        for sz in range(68, int(ZE) - 6, 28):
+            sc.add_line((0, L + 0.5, sz), (W, L + 0.5, sz), stroke="#cbd5e1", sw=0.6, layer=2.0, depth_bias=-2.0, opacity=0.65)
+        g3.add_kors_north(sc, L, 373, 493, 658, 768, single=False, layer=2.4)
+        g3.add_kors_north(sc, L, 110, 230, 410, 550, single=False, layer=2.4)
+        g3.add_kors_north(sc, L, 120, 180, 130, 270, single=True, layer=2.4)
+
+        # 2a) Enclosed 1,50 m warm Glass-Bislag / Vindfang (X=PX1..PX2, Y=L..BISLAG_Y) w/ 1,5-ytterdør M14×23 + M6×14 west window!
+        sc.add_poly([(PX1, BISLAG_Y, 0), (PX2, BISLAG_Y, 0), (PX2, BISLAG_Y, 40), (PX1, BISLAG_Y, 40)], "#64748b", stroke="#334155", sw=1.2, layer=3.3)
+        sc.add_poly([(PX1, BISLAG_Y, 40), (PX2, BISLAG_Y, 40), (PX2, BISLAG_Y, NZE), (PX1, BISLAG_Y, NZE)], "#f8fafc", stroke="#1e293b", sw=1.6, layer=3.3)
+        g3.add_entry_door_north(sc, BISLAG_Y, 340.0, 382.0, 478.0, 42.0, 268.0, layer=3.6)
+        if view == "nv":
+            sc.add_poly([(PX1, L, 0), (PX1, BISLAG_Y, 0), (PX1, BISLAG_Y, 40), (PX1, L, 40)], "#64748b", stroke="#334155", sw=1.2, layer=3.4)
+            sc.add_poly([(PX1, L, 40), (PX1, BISLAG_Y, 40), (PX1, BISLAG_Y, NZE), (PX1, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.7, layer=3.4)
+            sc.add_siding_west(PX1, L, BISLAG_Y, 40, NZE, step=28, layer=3.45)
+            add_kors_west(sc, PX1, L + 45, L + 105, 130, 270, single=True, layer=3.7)
+
+        # 2b) Front 1,80 m open covered portal (X=PX1..PX2, Y=BISLAG_Y..PYN): slate floor + risers + corner column + header beams!
+        sc.add_poly([(PX1, BISLAG_Y, 22), (PX2, BISLAG_Y, 22), (PX2, PYN, 22), (PX1, PYN, 22)], "#94a3b8", stroke="#334155", sw=1.3, layer=3.15)
+        sc.add_poly([(PX1, PYN, 0), (PX2, PYN, 0), (PX2, PYN, 22), (PX1, PYN, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3.15)
+        sc.add_poly([(PX1, BISLAG_Y, 0), (PX1, PYN, 0), (PX1, PYN, 22), (PX1, BISLAG_Y, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3.15)
+        # Inner east divider wall of portal (X=PX2, Y=BISLAG_Y..PYN) — NO MORE HOLLOW GAP!
+        if view == "nv":
+            sc.add_poly([(PX2, BISLAG_Y, 0), (PX2, PYN, 0), (PX2, PYN, 40), (PX2, BISLAG_Y, 40)], "#64748b", stroke="#334155", sw=1.2, layer=3.5)
+            sc.add_poly([(PX2, BISLAG_Y, 40), (PX2, PYN, 40), (PX2, PYN, NZE), (PX2, BISLAG_Y, NZE)], "#f8fafc", stroke="#1e293b", sw=1.6, layer=3.5)
+            sc.add_siding_west(PX2, BISLAG_Y, PYN, 40, NZE, step=28, layer=3.52)
+        g3.add_column(sc, PX1 + 9, PYN - 10, 22, NZE, w=16.0, layer=4.1)
+        sc.add_poly([(PX1, PYN, NZE - 14), (PX2, PYN, NZE - 14), (PX2, PYN, NZE), (PX1, PYN, NZE)], "#ffffff", stroke="#1e293b", sw=1.3, layer=4.1)
+        sc.add_poly([(PX1, BISLAG_Y, NZE - 14), (PX1, PYN, NZE - 14), (PX1, PYN, NZE), (PX1, BISLAG_Y, NZE)], "#f8fafc", stroke="#1e293b", sw=1.2, layer=4.1)
+
+        # 2c) Enclosed 3,40 × 3,30 m East Groventré + Kjellernedgang (X=PX2..W, Y=L..PYN)
+        sc.add_poly([(PX2, PYN, 0), (W, PYN, 0), (W, PYN, 40), (PX2, PYN, 40)], "#64748b", stroke="#334155", sw=1.2, layer=3.8)
+        sc.add_poly([(PX2, PYN, 40), (W, PYN, 40), (W, PYN, NZE), (PX2, PYN, NZE)], "#ffffff", stroke="#0f172a", sw=1.7, layer=3.8)
+        for sz in range(68, int(NZE) - 6, 28):
+            sc.add_line((PX2, PYN + 0.5, sz), (W, PYN + 0.5, sz), stroke="#cbd5e1", sw=0.6, layer=3.82, depth_bias=-2.0, opacity=0.65)
+        g3.add_kors_north(sc, PYN, 636, 756, 130, 270, single=False, layer=4.0)
+        if view == "no":
+            sc.add_poly([(W, L, 0), (W, PYN, 0), (W, PYN, 40), (W, L, 40)], "#64748b", stroke="#334155", sw=1.2, layer=3.8)
+            sc.add_poly([(W, L, 40), (W, PYN, 40), (W, PYN, NZE), (W, L, NZE)], "#f8fafc", stroke="#0f172a", sw=1.7, layer=3.8)
+            for sz in range(68, int(NZE) - 6, 28):
+                sc.add_line((W + 0.5, L, sz), (W + 0.5, PYN, sz), stroke="#cbd5e1", sw=0.6, layer=3.82, depth_bias=-2.0, opacity=0.65)
+            g3.add_kors_east(sc, W, L + 75, L + 135, 130, 270, single=True, layer=4.0)
+            sc.add_poly([(W, L + 200, 4), (W + 115, L + 200, 4), (W + 115, L + 320, 4), (W, L + 320, 4)],
+                        "#94a3b8", stroke="#475569", sw=1.1, layer=3.9)
+            g3.add_east_door(sc, W, L + 210, L + 310, 4, 214, layer=4.0)
+
+        # 2d) 32,7° Parallel Gable Roof over FULL 6,00 × 3,30 m ALT 4 (proper painter order!)
+        e_ann = [(NMX, L, NZR), (NMX, PYN + NOV, NZR), (W + NOV_S, PYN + NOV, NZOV), (W + NOV_S, L, NZOV)]
+        w_ann = [(NMX, L, NZR), (NMX, PYN + NOV, NZR), (PX1 - NOV_S, PYN + NOV, NZOV), (PX1 - NOV_S, L, NZOV)]
+        far_ann, near_ann = (e_ann, w_ann) if view == "nv" else (w_ann, e_ann)
+        sc.add_poly(far_ann, "#1e293b", stroke="#0f172a", sw=1.6, layer=4.2)
+        sc.add_poly([(PX1, PYN, NZE), (W, PYN, NZE), (NMX, PYN, NZR)], "#ffffff", stroke="#0f172a", sw=1.7, layer=4.4)
+        for sz in range(int(NZE) + 26, int(NZR) - 10, 26):
+            frac = (sz - NZE) / (NZR - NZE)
+            hw = ((W - PX1) / 2.0) * (1.0 - frac) - 6
+            if hw > 14:
+                sc.add_line((NMX - hw, PYN + 0.5, sz), (NMX + hw, PYN + 0.5, sz), stroke="#cbd5e1", sw=0.6, layer=4.42, opacity=0.65)
+        sc.add_poly(near_ann, "#1e293b", stroke="#0f172a", sw=1.7, layer=4.6)
+        sc.add_line((NMX, L, NZR), (NMX, PYN + NOV, NZR), stroke="#475569", sw=1.8, layer=4.65)
+    elif view == "so":
+        # East face of 6×3 m ALT 4 peeking behind main east wall from SØ!
+        sc.add_poly([(W, L, 0), (W, PYN, 0), (W, PYN, 40), (W, L, 40)], "#64748b", stroke="#334155", sw=1.1, layer=1.0)
+        sc.add_poly([(W, L, 40), (W, PYN, 40), (W, PYN, NZE), (W, L, NZE)], "#f8fafc", stroke="#1e293b", sw=1.4, layer=1.0)
+        g3.add_kors_east(sc, W, L + 75, L + 135, 130, 270, single=True, layer=1.2)
+        g3.add_east_door(sc, W, L + 210, L + 310, 4, 214, layer=1.2)
+        sc.add_poly([(NMX, L, NZR), (NMX, PYN + NOV, NZR), (W + NOV_S, PYN + NOV, NZOV), (W + NOV_S, L, NZOV)],
+                    "#1e293b", stroke="#0f172a", sw=1.4, layer=1.3)
+
+    # 3. MAIN ROOF (32,7°) + VELUX SKYLIGHTS (West: double N + single S; East: 3 subordinate Velux!)
+    l_rw = 5.0 if view in ("nv", "sv") else 2.5
+    l_re = 5.0 if view in ("no", "so") else 2.5
+    sc.add_poly([(RX, -OV, ZR), (RX, L + OV, ZR), (-OV, L + OV, ZOV), (-OV, -OV, ZOV)],
+                "#1e293b", stroke="#0f172a", sw=1.9, layer=l_rw)
+    sc.add_poly([(RX, -OV, ZR), (RX, L + OV, ZR), (W + OV, L + OV, ZOV), (W + OV, -OV, ZOV)],
+                "#1e293b", stroke="#0f172a", sw=1.9, layer=l_re)
+    if view in ("nv", "sv"):
+        # South single Velux (Y_3d=126..246)
+        xa, xb = 165.0, 330.0
+        za, zb = ZE + xa * T + 3.5, ZE + xb * T + 3.5
+        sc.add_poly([(xa, 126, za), (xa, 246, za), (xb, 246, zb), (xb, 126, zb)], "#7dd3fc", stroke="#0f172a", sw=1.5, layer=5.2, auto_shade=False)
+        # North stacked double Velux over stair (Y_3d=1224..1344)
+        for p1, p2 in [(65.0, 192.0), (200.0, 330.0)]:
+            zp1, zp2 = ZE + p1 * T + 3.8, ZE + p2 * T + 3.8
+            sc.add_poly([(p1, 1224, zp1), (p1, 1344, zp1), (p2, 1344, zp2), (p2, 1224, zp2)], "#7dd3fc", stroke="#0f172a", sw=1.4, layer=5.2, auto_shade=False)
+    if view in ("no", "so"):
+        # 3 subordinate symmetrically balanced East Velux skylights (140..260, 675..795, 1210..1330)!
+        xa, xb = W - 330.0, W - 165.0
+        za, zb = ZE + (W - xa) * T + 3.5, ZE + (W - xb) * T + 3.5
+        for sy1, sy2 in EAST_3_VELUX:
+            sc.add_poly([(xa - 4, sy1 - 4, za + 2), (xa - 4, sy2 + 4, za + 2), (xb + 4, sy2 + 4, zb - 2), (xb + 4, sy1 - 4, zb - 2)],
+                        "#0f172a", stroke="#475569", sw=1.1, layer=5.15, auto_shade=False)
+            sc.add_poly([(xa, sy1, za), (xa, sy2, za), (xb, sy2, zb), (xb, sy1, zb)],
+                        "#7dd3fc", stroke="#1e293b", sw=1.4, layer=5.2, auto_shade=False)
+
+    # 4. GRAND 6,10 × 3,00 m WEST CROSS-GABLE (36,8° maximized ridge +8,38 m!) + 1,84 m NV GLASS BALCONY!
+    if view in ("nv", "sv"):
+        if view == "sv":
+            sc.add_poly([(-WD, WY1, 0), (0, WY1, 0), (0, WY1, 40), (-WD, WY1, 40)], "#64748b", stroke="#334155", sw=1.2, layer=6.0)
+            sc.add_poly([(-WD, WY1, 40), (0, WY1, 40), (0, WY1, ZE), (-WD, WY1, ZE)], "#f8fafc", stroke="#1e293b", sw=1.7, layer=6.0)
+            sc.add_siding_south(WY1, -WD, 0, 40, ZE, step=28, layer=6.02)
+            add_kors_south(sc, WY1, -210, -90, 130, 270, single=False, layer=6.3)
+            add_kors_south(sc, WY1, -210, -90, 410, 550, single=False, layer=6.3)
+        if view == "nv":
+            sc.add_poly([(-WD, WY2, 0), (0, WY2, 0), (0, WY2, 40), (-WD, WY2, 40)], "#64748b", stroke="#334155", sw=1.2, layer=6.0)
+            sc.add_poly([(-WD, WY2, 40), (0, WY2, 40), (0, WY2, ZE), (-WD, WY2, ZE)], "#f8fafc", stroke="#1e293b", sw=1.7, layer=6.0)
+            for sz in range(68, int(ZE) - 6, 28):
+                sc.add_line((-WD, WY2 + 0.5, sz), (0, WY2 + 0.5, sz), stroke="#cbd5e1", sw=0.6, layer=6.02, opacity=0.65)
+            g3.add_kors_north(sc, WY2, -210, -90, 130, 270, single=False, layer=6.3)
+            g3.add_kors_north(sc, WY2, -200, -100, 322, 550, single=False, is_door=True, layer=6.3)
+            by_n = 1224.0   # 1,84 m deep -> 100 % clear of entire 2F stair window (1224..1344)!
+            sc.add_poly([(-WD, WY2, 320), (0, WY2, 320), (0, by_n, 320), (-WD, by_n, 320)], "#94a3b8", stroke="#334155", sw=1.1, layer=6.5)
+            sc.add_poly([(-WD, by_n, 300), (0, by_n, 300), (0, by_n, 320), (-WD, by_n, 320)], "#ffffff", stroke="#334155", sw=1.3, layer=6.6)
+            sc.add_poly([(-WD, WY2, 300), (-WD, by_n, 300), (-WD, by_n, 320), (-WD, WY2, 320)], "#f1f5f9", stroke="#334155", sw=1.3, layer=6.6)
+            sc.add_poly([(-WD + 2, by_n - 2, 320), (0, by_n - 2, 320), (0, by_n - 2, 424), (-WD + 2, by_n - 2, 424)],
+                        "#bae6fd", stroke="#0284c7", sw=1.2, layer=6.8, auto_shade=False, opacity=0.38)
+            sc.add_poly([(-WD + 2, WY2, 320), (-WD + 2, by_n - 2, 320), (-WD + 2, by_n - 2, 424), (-WD + 2, WY2, 424)],
+                        "#bae6fd", stroke="#0284c7", sw=1.2, layer=6.8, auto_shade=False, opacity=0.38)
+            sc.add_line((-WD + 2, by_n - 2, 424), (0, by_n - 2, 424), stroke="#1e293b", sw=2.3, layer=6.9)
+            sc.add_line((-WD + 2, WY2, 424), (-WD + 2, by_n - 2, 424), stroke="#1e293b", sw=2.3, layer=6.9)
+
+        # Cross-wing West Gable Wall (X=-300, Y=430..1040)
+        sc.add_poly([(-WD, WY1, 0), (-WD, WY2, 0), (-WD, WY2, 40), (-WD, WY1, 40)], "#64748b", stroke="#334155", sw=1.2, layer=7.6)
+        sc.add_poly([(-WD, WY1, 40), (-WD, WY2, 40), (-WD, WY2, ZE), (-WD, WMID, ZRW), (-WD, WY1, ZE)],
+                    "#ffffff", stroke="#0f172a", sw=1.8, layer=7.6)
+        sc.add_siding_west(-WD, WY1, WY2, 40, ZE, step=28, layer=7.62)
+        add_kors_west(sc, -WD, WY1 + 79, WY1 + 199, 130, 270, single=False, layer=8.0)
+        g3.add_kors_west_door(sc, -WD, WY1 + 225, WY1 + 385, 42, 270, layer=8.0)
+        add_kors_west(sc, -WD, WY1 + 411, WY1 + 531, 130, 270, single=False, layer=8.0)
+        for wy in [WY1 + 79, WY1 + 245, WY1 + 411]:
+            add_kors_west(sc, -WD, wy, wy + 120, 410, 550, single=False, layer=8.0)
+        # Cross-wing roof slopes (36,8° maximized ridge +8,38 m = ONLY 50 cm below main ridge +8,88 m!)
+        s_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY1 - OV_Y, ZOV), (-WD - OV, WY1 - OV_Y, ZOV)]
+        n_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY2 + OV_Y, ZOV), (-WD - OV, WY2 + OV_Y, ZOV)]
+        far_sl, near_sl = (n_sl, s_sl) if view == "sv" else (s_sl, n_sl)
+        sc.add_poly(far_sl, "#1e293b", stroke="#0f172a", sw=1.7, layer=7.2)
+        sc.add_poly(near_sl, "#1e293b", stroke="#0f172a", sw=1.8, layer=8.6)
+        sc.add_line((-WD - OV, WMID, ZRW), (XV, WMID, ZRW), stroke="#475569", sw=2.0, layer=8.7)
+
+    # 5. UNMOVED EXISTING 1947 CHIMNEY (X=135..230, Y_3d=695..750, Z_top=928)
+    add_stor_chimney(sc, view)
+
+
+def build_stor_3d(view: str, PW=1400, PH=900):
+    configs = {
+        "nv": ((-2950.0, 3950.0, 1040.0), (160.0, 880.0, 320.0), (-0.68, 0.50, 0.53),
+               "NORDVEST (NV) — STOR 14,70 m • 6×3 m ALT 4 + 1,84 m NV glass + Møne 8,38 m"),
+        "no": ((3550.0, 4050.0, 1040.0), (420.0, 840.0, 320.0), (0.72, 0.46, 0.52),
+               "NORDØST (NØ) — STOR 14,70 m • 4-deling øst (4 vinduer/etg + 3 Velux) + 6×3 m ALT 4"),
+        "sv": ((-2950.0, -2450.0, 1040.0), (200.0, 560.0, 320.0), (-0.72, -0.50, 0.48),
+               "SØRVEST (SV) — STOR 14,70 m • 6,10 m vestfløy (8,38 m) + 0-stolper Syd-veranda"),
+        "so": ((3550.0, -2550.0, 1040.0), (380.0, 560.0, 320.0), (0.58, -0.62, 0.53),
+               "SØRØST (SØ) — STOR 14,70 m • 0-stolper Syd-veranda + 4-deling øst + 3 Velux"),
+    }
+    pos, tgt, sun, title = configs[view]
+    cam = Camera3D(pos=pos, target=tgt, fov_deg=37.0, cx=PW / 2.0, cy=PH * 0.53, width=PW)
+    sc = Scene3D(cam)
+    sc.sun = sun
+
+    # Lawn, gravel north, wrap-around slate terrace
+    sc.add_poly([(-1500, -1200, 0), (2200, -1200, 0), (2200, 3000, 0), (-1500, 3000, 0)],
+                "#bbf7d0", stroke="none", sw=0, layer=0, auto_shade=False)
+    sc.add_poly([(-850, PYN, 1), (1450, PYN, 1), (1450, 2950, 1), (-850, 2950, 1)],
+                "#e7e5e4", stroke="none", sw=0, layer=0, auto_shade=False)
+    sc.add_poly([(-450, -380, 20), (W + 80, -380, 20), (W + 80, 0, 20), (-450, 0, 20)],
+                "#64748b", stroke="#334155", sw=1.2, layer=0.5)
+    sc.add_poly([(-450, 0, 20), (0, 0, 20), (0, L, 20), (-450, L, 20)],
+                "#64748b", stroke="#334155", sw=1.2, layer=0.5)
+
+    add_stor_house(sc, view)
+    return sc.render(), title
+
+
 def main():
     PW, PH = 1400, 900
     CW, CH = 2880, 1980
@@ -270,8 +359,8 @@ def main():
         f'<rect width="{CW}" height="{CH}" fill="#faf9f6"/>',
         f'<rect x="0" y="0" width="{CW}" height="110" fill="#0f172a"/>',
         f'<rect x="0" y="104" width="{CW}" height="6" fill="#059669"/>',
-        f'<text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">{esc("STOR VARIANT (ALT 4) — 3D-PERSPEKTIVER ALLE 4 HJØRNER (4,30 | 6,10 | 4,30 m = 14,70 m)")}</text>',
-        f'<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("6,10 × 3,00 m tverrfløy vest (møne 8,38 m = kun -50 cm under 8,88 m • 36,8°) • Uflyttet 1947-pipe • 1,84 m NV glassbalkong • 0-stolper Syd-veranda")}</text>',
+        f'<text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">{esc("STOR VARIANT (ALT 4 6×3 m) — 3D-PERSPEKTIVER ALLE 4 HJØRNER (4,30 | 6,10 | 4,30 m = 14,70 m)")}</text>',
+        f'<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("Komplett 6,00×3,30 m ALT 4 nord • 4-deling øst (4 vinduer/etg + 3 Velux) • Møne vest 8,38 m (-50 cm) • Uflyttet 1947-pipe • 1,84 m NV glass • 0-stolper Syd")}</text>',
     ]
     positions = [("nv", 28, 132), ("no", 1452, 132), ("sv", 28, 1056), ("so", 1452, 1056)]
     for v, tx, ty in positions:

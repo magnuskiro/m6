@@ -636,13 +636,13 @@ def add_main_roof(sc: Scene3D, view: str):
         (W_MAIN + OV, L_MAIN + OV, Z_OV),
         (W_MAIN + OV, -OV, Z_OV),
     ], "#1e293b", stroke="#0f172a", sw=2.0, layer=l_east)
-    # 4 flush skylights on east roof slope (100 % aligned over all 4 mirror-symmetric east window axes — layer=6.5 always above roof=6!)
+    # 3 subordinate symmetrically balanced skylights on east roof slope (underordnet 4 vindusakser i 1F/2F & mer likt 3 lysgraver!)
     if view in ("no", "so"):
         l_sky_e = 6.5
         xa, xb = W_MAIN - 330.0, W_MAIN - 165.0  # 536..701 (mirrored w/ west skylights 165..330!)
         za = Z_EAVES + (W_MAIN - xa) * T_MAIN + 3.5
         zb = Z_EAVES + (W_MAIN - xb) * T_MAIN + 3.5
-        for sy1, sy2 in EAST_WINS_3D:
+        for sy1, sy2 in [(140.0, 260.0), (523.0, 643.0), (906.0, 1026.0)]:
             sc.add_poly([(xa - 5, sy1 - 5, za + 2.5), (xa - 5, sy2 + 5, za + 2.5),
                          (xb + 5, sy2 + 5, zb - 2.5), (xb + 5, sy1 - 5, zb - 2.5)],
                         "#0f172a", stroke="#475569", sw=1.2, layer=l_sky_e, auto_shade=False, depth_bias=-5.0)
@@ -661,25 +661,25 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2620.0, -2140.0, 960.0),
             "target": (240.0, 420.0, 310.0),
             "sun": (-0.72, -0.50, 0.48),
-            "title": "SØRVEST (SV) — 2-etg vest-fløy (ALT B: 3×100 over 80+160+80) + 9,0 m² Syd-veranda",
+            "title": "SØRVEST (SV) — 2-etg vest-fløy (ALT B) + 0-stolper Syd-veranda",
         },
         "nv": {
             "pos": (-2580.0, 3380.0, 960.0),
             "target": (200.0, 740.0, 310.0),
             "sun": (-0.68, 0.50, 0.53),
-            "title": "NORDVEST (NV) — 5,95×2,10 m nord-overbygg (32,7°) + 160 cm verandadør vest (4 like) + 32,7° Vestgavl",
+            "title": "NORDVEST (NV) — 6×3 m ALT 4 + NV glassbalkong (0 søyler) + 32,7° Vestgavl",
         },
         "no": {
             "pos": (3240.0, 3420.0, 940.0),
             "target": (420.0, 700.0, 315.0),
             "sun": (0.72, 0.46, 0.52),
-            "title": "NORDØST (NØ) — 4 matchende østvinduer + Innebygd kjellernedgang/Utebod + Overbygd portal",
+            "title": "NORDØST (NØ) — 3 Velux (underordnet 4 vinduer) + 6×3 m ALT 4 flat øst-inngang",
         },
         "so": {
             "pos": (3260.0, -2260.0, 960.0),
             "target": (360.0, 420.0, 310.0),
             "sun": (0.58, -0.62, 0.53),
-            "title": "SØRØST (SØ) — 100 % symmetrisk sørgavl + 4 matchende østvinduer + 4,0 m Skiferterrasse",
+            "title": "SØRØST (SØ) — 0-stolper Syd-veranda + 3 Velux øst + 4 vindusakser",
         },
         "n": {
             "pos": (420.0, 4150.0, 200.0),

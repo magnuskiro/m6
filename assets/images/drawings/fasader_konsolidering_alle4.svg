@@ -386,10 +386,8 @@
 <line x1="1789.7" y1="497.2" x2="2709.8" y2="497.2" stroke="#334155" stroke-width="1"/>
 <rect x="2479.4" y="348.1" width="92.2" height="103.0" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
 <rect x="2482.3" y="351.0" width="86.4" height="97.2" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
-<rect x="2256.2" y="348.1" width="92.2" height="103.0" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
-<rect x="2259.1" y="351.0" width="86.4" height="97.2" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
-<rect x="2151.1" y="348.1" width="92.2" height="103.0" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
-<rect x="2154.0" y="351.0" width="86.4" height="97.2" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="2203.7" y="348.1" width="92.2" height="103.0" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
+<rect x="2206.6" y="351.0" width="86.4" height="97.2" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
 <rect x="1927.9" y="348.1" width="92.2" height="103.0" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
 <rect x="1930.8" y="351.0" width="86.4" height="97.2" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
 <rect x="2478.0" y="746.3" width="95.0" height="109.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
@@ -490,8 +488,8 @@
 <line x1="2669.5" y1="1040.0" x2="2669.5" y2="1054.4" stroke="#dc2626" stroke-width="1.8"/>
 <line x1="2907.1" y1="1040.0" x2="2907.1" y2="1054.4" stroke="#dc2626" stroke-width="1.8"/>
 <text x="2788.3" y="1040.0" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">3,30 m ALT 4</text>
-<text x="2249.8" y="185.4" font-size="20.5" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE ØST — NYTT TILTAK (3× 120×80 KJELLERVINDUER + ADSKILT TRAPP • 1:100)</text>
-<text x="2249.8" y="207.7" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">3 helt like 120×80 kjellervinduer i drenerte lysgraver (1,80 m klar av kjellertrapp i nord-overbygg!)</text>
+<text x="2249.8" y="185.4" font-size="20.0" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE ØST — NYTT TILTAK (3 VELUX • 4 VINDUSAKSER • 3 LYSGRAVER • 1:100)</text>
+<text x="2249.8" y="207.7" font-size="11.3" font-weight="600" fill="#059669" text-anchor="middle">3 symmetriske Velux (underordnet 1F/2F &amp; likt kjeller!) • 3 like 120×80 kjellervinduer i lysgraver • 6×3 m ALT 4 flat øst-inngang</text>
 <rect x="107.6" y="1160.6" width="1051.2" height="734.4" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.4"/>
 <rect x="107.6" y="1895.0" width="1051.2" height="33.1" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
 <line x1="107.6" y1="1897.9" x2="1158.8" y2="1897.9" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>

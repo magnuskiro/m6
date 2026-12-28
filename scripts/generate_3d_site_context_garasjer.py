@@ -165,60 +165,22 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
     # Draw Main House (Stor or Liten) into sc!
     if is_stor:
         v_house = "nv" if view in ("nv", "vest") else "no"
-        # Reuse STOR geometry directly inside same Scene3D
-        L, W, RX, WY1, WY2, WMID, WD, OV, ZE, T = gs.L, gs.W, gs.RX, gs.WY1, gs.WY2, gs.WMID, gs.WD, gs.OV, gs.ZE, gs.T
-        ZR, ZRW, XV, ZOV = gs.ZR, gs.ZRW, gs.XV, gs.ZOV
-        PX1, PX2, NMX, PYN, NZE, NZR, NOV, NZOV = gs.PX1, gs.PX2, gs.NMX, gs.PYN, gs.NZE, gs.NZR, gs.NOV, gs.NZOV
-        if v_house == "nv":
-            sc.add_poly([(0, 0, 0), (0, L, 0), (0, L, ZE), (0, 0, ZE)], "#ffffff", stroke="#1e293b", sw=1.7, layer=2.0)
-            for ya, yb in [(126, 246), (1224, 1344)]:
-                gs.add_kors_west(sc, 0, ya, yb, 130, 270, single=False, layer=2.4)
-                gs.add_kors_west(sc, 0, ya, yb, 410, 550, single=False, layer=2.4)
-        sc.add_poly([(0, L, 0), (W, L, 0), (W, L, ZE), (RX, L, ZR), (0, L, ZE)], "#f8fafc", stroke="#1e293b", sw=1.7, layer=2.0)
-        g3.add_kors_north(sc, L, 373, 493, 658, 768, single=False, layer=2.4)
-        g3.add_kors_north(sc, L, 110, 230, 410, 550, single=False, layer=2.4)
-        # ALT 4 6,00 × 3,30 m utv. (~3,00 m innv.) North Addition
-        sc.add_poly([(PX2, PYN, 0), (W, PYN, 0), (W, PYN, NZE), (PX2, PYN, NZE)], "#ffffff", stroke="#0f172a", sw=1.5, layer=3.0)
-        sc.add_poly([(PX1, PYN, NZE), (W, PYN, NZE), (NMX, PYN, NZR)], "#f8fafc", stroke="#0f172a", sw=1.5, layer=3.2)
-        sc.add_poly([(PX1, L, 0), (PX1, L + 150, 0), (PX1, L + 150, NZE), (PX1, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.5, layer=3.2)
-        gs.add_kors_west(sc, PX1, L + 45, L + 105, 130, 270, single=True, layer=3.5)
-        g3.add_column(sc, PX1 + 8, PYN - 8, 20, NZE, w=14.0, layer=3.5)
-        sc.add_poly([(NMX, L, NZR), (NMX, PYN + NOV, NZR), (PX1 - 25, PYN + NOV, NZOV), (PX1 - 25, L, NZOV)], "#1e293b", stroke="#0f172a", sw=1.5, layer=3.8)
-        sc.add_poly([(NMX, L, NZR), (NMX, PYN + NOV, NZR), (W + 25, PYN + NOV, NZOV), (W + 25, L, NZOV)], "#1e293b", stroke="#0f172a", sw=1.5, layer=3.8)
-        # Main roof
-        sc.add_poly([(RX, -OV, ZR), (RX, L + OV, ZR), (-OV, L + OV, ZOV), (-OV, -OV, ZOV)], "#1e293b", stroke="#0f172a", sw=1.7, layer=2.6)
-        sc.add_poly([(RX, -OV, ZR), (RX, L + OV, ZR), (W + OV, L + OV, ZOV), (W + OV, -OV, ZOV)], "#1e293b", stroke="#0f172a", sw=1.7, layer=2.6)
-        # 6.10 m West Cross-Gable + 1.84 m NV Glass Balcony + 0-post South Veranda
-        sc.add_poly([(-WD, WY2, 0), (0, WY2, 0), (0, WY2, ZE), (-WD, WY2, ZE)], "#f8fafc", stroke="#1e293b", sw=1.6, layer=5.0)
-        g3.add_kors_north(sc, WY2, -210, -90, 130, 270, single=False, layer=5.2)
-        g3.add_kors_north(sc, WY2, -200, -100, 322, 550, single=False, is_door=True, layer=5.2)
-        sc.add_poly([(-WD, WY1, 0), (-WD, WY2, 0), (-WD, WY2, ZE), (-WD, WMID, ZRW), (-WD, WY1, ZE)], "#ffffff", stroke="#0f172a", sw=1.7, layer=6.0)
-        gs.add_kors_west(sc, -WD, WY1 + 79, WY1 + 199, 130, 270, single=False, layer=6.4)
-        g3.add_kors_west_door(sc, -WD, WY1 + 225, WY1 + 385, 42, 270, layer=6.4)
-        gs.add_kors_west(sc, -WD, WY1 + 411, WY1 + 531, 130, 270, single=False, layer=6.4)
-        for wy in [WY1 + 79, WY1 + 245, WY1 + 411]:
-            gs.add_kors_west(sc, -WD, wy, wy + 120, 410, 550, single=False, layer=6.4)
-        # NV glass balcony
-        by_n = 1224.0
-        sc.add_poly([(-WD, WY2, 320), (0, WY2, 320), (0, by_n, 320), (-WD, by_n, 320)], "#94a3b8", stroke="#334155", sw=1.1, layer=5.4)
-        sc.add_poly([(-WD + 2, by_n - 2, 320), (0, by_n - 2, 320), (0, by_n - 2, 424), (-WD + 2, by_n - 2, 424)], "#bae6fd", stroke="#0284c7", sw=1.1, layer=5.6, auto_shade=False, opacity=0.4)
-        sc.add_poly([(-WD + 2, WY2, 320), (-WD + 2, by_n - 2, 320), (-WD + 2, by_n - 2, 424), (-WD + 2, WY2, 424)], "#bae6fd", stroke="#0284c7", sw=1.1, layer=5.6, auto_shade=False, opacity=0.4)
-        sc.add_line((-WD + 2, by_n - 2, 424), (0, by_n - 2, 424), stroke="#1e293b", sw=2.1, layer=5.7)
-        sc.add_line((-WD + 2, WY2, 424), (-WD + 2, by_n - 2, 424), stroke="#1e293b", sw=2.1, layer=5.7)
-        # Cross-wing roof (maximized 36,8° ridge 8,38 m = ONLY 50 cm below main ridge 8,88 m!) + UNMOVED 1947 CHIMNEY!
-        sc.add_poly([(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY1 - gs.OV_Y, ZOV), (-WD - OV, WY1 - gs.OV_Y, ZOV)], "#1e293b", stroke="#0f172a", sw=1.6, layer=5.8)
-        sc.add_poly([(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY2 + gs.OV_Y, ZOV), (-WD - OV, WY2 + gs.OV_Y, ZOV)], "#1e293b", stroke="#0f172a", sw=1.7, layer=6.8)
-        gs.add_stor_chimney(sc, v_house)
-        # South 0-post veranda
-        sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=2.8)
-        sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=2.8)
-        g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=2.9)
+        gs.add_stor_house(sc, v_house)
+        # Also show 0-post South Veranda peeking cleanly from Vest view!
+        if view in ("nv", "vest"):
+            sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
+            sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
+            g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=1.9)
     else:
         v_house = "n" if view in ("nord", "innkjoring") else ("nv" if view in ("nv", "vest") else "no")
         g3.add_main_house_shell(sc, v_house)
         g3.add_main_roof(sc, v_house)
         g3.add_west_wing_and_veranda(sc, v_house)
         g3.add_chimney(sc, v_house, layer=7.2 if v_house == "nv" else 1.5)
+        if view in ("nv", "vest"):
+            sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
+            sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
+            g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=1.9)
 
     els = sc.render()
     svg = [
