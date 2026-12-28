@@ -42,9 +42,13 @@ S_BALC_N = 246.0           # Starts right at south edge of 2F stair window (126.
 S_Z_EAVES = 610.0
 S_T = math.tan(math.radians(32.7))
 S_Z_RIDGE_MAIN = S_Z_EAVES + 433.0 * S_T          # 888,0 cm
-S_Z_RIDGE_WING = S_Z_EAVES + (S_W_CW / 2.0) * S_T # 805,8 cm (82 cm below main ridge!)
+S_Z_RIDGE_WING = S_Z_RIDGE_MAIN - 50.0            # 838,0 cm (KUN 50 cm lavere enn hovedmøne 8,88 m -> 36,8° tverrgavl!)
+S_T_WING = (S_Z_RIDGE_WING - S_Z_EAVES) / (S_W_CW / 2.0)  # 228 / 305 = 0.74754 (36,78°!)
 S_Z_N_EAVES = 320.0
 S_Z_N_RIDGE = S_Z_N_EAVES + ((S_W_MAIN - 271.0) / 2.0) * S_T  # 511,0 cm
+# UNMOVED EXISTING 1947 CHIMNEY: X=135..230, Y_plan=720..775 cm (straddles 6,10 m cross-gable ridge Y_plan=735!)
+S_CHIM_Y1, S_CHIM_Y2 = 720.0, 775.0
+S_CHIM_TOP = 928.0                                # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,88 m hovedmøne, TEK17 OK!)
 
 
 def draw_west_stor(d: ElevDraw):
@@ -86,10 +90,13 @@ def draw_west_stor(d: ElevDraw):
     for vx, vy, vh in [(140, -830, 108), (140, -714, 108), (1234, -830, 108)]:
         d.rect(vx, vy, 94, vh, fill="#93c5fd", stroke="#0f172a", sw=2.0)
         d.rect(vx + 5, vy + 5, 84, vh - 10, fill="#bfdbfe", opacity=0.85, stroke="#1e293b", sw=1.1)
-    # Chimney right of cross-gable ridge
-    d.rect(945, -935, 55, 195, fill="#1e293b", stroke="#0f172a", sw=2.0)
-    d.rect(938, -942, 69, 8, fill="#0f172a", stroke="#334155", sw=1.2)
-    d.rect(936, -964, 73, 6, fill="#0f172a", stroke="#334155", sw=1.3)
+    # UNMOVED EXISTING 1947 CHIMNEY (Y_plan = 720..775 -> rises cleanly right behind the 6,10 m cross-gable ridge Y=735, Z_top=928!)
+    d.rect(S_CHIM_Y1, -S_CHIM_TOP, S_CHIM_Y2 - S_CHIM_Y1, S_CHIM_TOP - S_Z_RIDGE_WING + 10, fill="#1e293b", stroke="#0f172a", sw=2.0)
+    d.rect(S_CHIM_Y1 - 6, -S_CHIM_TOP - 7, (S_CHIM_Y2 - S_CHIM_Y1) + 12, 8, fill="#0f172a", stroke="#334155", sw=1.2)
+    d.rect(S_CHIM_Y1 - 8, -S_CHIM_TOP - 28, (S_CHIM_Y2 - S_CHIM_Y1) + 16, 6, fill="#0f172a", stroke="#334155", sw=1.3)
+    d.line(S_CHIM_Y1 - 2, -S_CHIM_TOP - 7, S_CHIM_Y1 - 2, -S_CHIM_TOP - 22, stroke="#0f172a", sw=1.8)
+    d.line(S_CHIM_Y2 + 2, -S_CHIM_TOP - 7, S_CHIM_Y2 + 2, -S_CHIM_TOP - 22, stroke="#0f172a", sw=1.8)
+    d.text((S_CHIM_Y1 + S_CHIM_Y2) / 2.0, -S_CHIM_TOP - 40, "Uflyttet 1947-pipe (Y=7,20..7,75 • +9,28 m)", size=8.6, weight="800", fill="#0f172a")
 
     # Symmetric North (0..430) and South (1040..1470) flank windows (120×140 in 1F + 2F!)
     # Existing north stair window: 126..246; Mirrored south window: 1470-246..1470-126 = 1224..1344!
@@ -129,7 +136,7 @@ def draw_west_stor(d: ElevDraw):
         frac = (y_s - (-S_Z_RIDGE_WING)) / ((-S_Z_EAVES) - (-S_Z_RIDGE_WING))
         dx = frac * (S_W_CW / 2.0)
         d.line(S_WMID - dx + 4, y_s, S_WMID + dx - 4, y_s, stroke="#cbd5e1", sw=0.8)
-    z_ov_w = S_Z_EAVES - 45.0 * S_T
+    z_ov_w = S_Z_EAVES - 45.0 * S_T_WING
     d.poly([(S_WY1 - 45, -z_ov_w), (S_WMID, -S_Z_RIDGE_WING - 22), (S_WY2 + 45, -z_ov_w),
             (S_WY2 + 45, -z_ov_w + 18), (S_WMID, -S_Z_RIDGE_WING - 2), (S_WY1 - 45, -z_ov_w + 18)],
            fill="#0f172a", stroke="#0f172a", sw=1.5)
@@ -137,12 +144,12 @@ def draw_west_stor(d: ElevDraw):
     # Dimensions
     d.dim_h(-S_NORTH_D, 0, 58, "3,10 m ALT 4", color="#dc2626", bold=True)
     d.dim_h(0, S_WY1, 58, "4,30 m nord (eksist.)", color="#0284c7", bold=True)
-    d.dim_h(S_WY1, S_WY2, 58, "6,10 m tverrfløy vest", color="#059669", bold=True)
+    d.dim_h(S_WY1, S_WY2, 58, "6,10 m tverrfløy vest (36,8°)", color="#059669", bold=True)
     d.dim_h(S_WY2, S_TOTAL_L, 58, "4,30 m sør (speilet!)", color="#0284c7", bold=True)
     d.dim_h(S_TOTAL_L, S_TOTAL_L + 230, 58, "2,30 m", color="#047857", bold=True)
-    d.dim_h(0, S_TOTAL_L, 108, "14,70 m hovedkropp (+3,04 m sør) • Møne tverrfløy 8,06 m • Hovedmøne 8,88 m (32,7°)", bold=True)
+    d.dim_h(0, S_TOTAL_L, 108, "14,70 m hovedkropp (+3,04 m sør) • Tverrfløy-møne 8,38 m (kun -50 cm under 8,88 m hovedmøne!) • Uflyttet pipe", bold=True)
     d.text(S_TOTAL_L / 2.0, -1060, "STOR VARIANT — FASADE VEST (4,30 | 6,10 | 4,30 m = 14,70 m • 1:100)", size=21, weight="800", fill="#0f172a")
-    d.text(S_TOTAL_L / 2.0, -1028, "100 % speilsymmetrisk vestfasade • NV glassbalkong 1,84 m klar av trappevindu • 0-stolper Syd-veranda • ALT 4 3,10 m nord", size=11.5, weight="600", fill="#059669")
+    d.text(S_TOTAL_L / 2.0, -1028, "Maksimert vest-tverrgavl (møne 8,38 m = -50 cm under hovedmøne • 36,8°) • Uflyttet 1947-pipe • 1,84 m NV glass • 0-stolper Syd", size=11.2, weight="600", fill="#059669")
 
 
 def draw_east_stor(d: ElevDraw):
@@ -187,8 +194,10 @@ def draw_east_stor(d: ElevDraw):
     for vx in [145, 445, 755, 895, 1215]:
         d.rect(vx, -815, 114, 134, fill="#93c5fd", stroke="#0f172a", sw=2.0)
         d.rect(vx + 6, -809, 102, 122, fill="#bfdbfe", opacity=0.85, stroke="#1e293b", sw=1.1)
-    d.rect(470, -920, 55, 45, fill="#1e293b", stroke="#0f172a", sw=2.0)
-    d.rect(464, -926, 67, 7, fill="#0f172a", stroke="#334155", sw=1.2)
+    # UNMOVED EXISTING 1947 CHIMNEY peeking cleanly above East roof ridge: East elevation X = S_TOTAL_L - Y_plan -> 1470-775..1470-720 = 695..750!
+    d.rect(695, -S_CHIM_TOP, 55, S_CHIM_TOP - S_Z_RIDGE_MAIN + 8, fill="#1e293b", stroke="#0f172a", sw=2.0)
+    d.rect(689, -S_CHIM_TOP - 7, 67, 8, fill="#0f172a", stroke="#334155", sw=1.2)
+    d.rect(687, -S_CHIM_TOP - 28, 71, 6, fill="#0f172a", stroke="#334155", sw=1.3)
 
     # 5 balanced East Window Axes (South extension adds 1 mirrored south bay on the left!)
     # Left=South (x=0), Right=North (x=1470):
@@ -229,8 +238,8 @@ def main():
         f'<rect width="{W}" height="{H}" fill="#faf9f6"/>',
         f'<rect x="0" y="0" width="{W}" height="96" fill="#0f172a"/>',
         f'<rect x="0" y="90" width="{W}" height="6" fill="#059669"/>',
-        f'<text x="48" y="44" font-size="29" font-weight="800" fill="#ffffff">{esc("STOR VARIANT (ALT 4) — 4,30 | 6,10 | 4,30 m = 14,70 m • 0-STOLPER SYD-VERANDA • NV GLASS")}</text>',
-        f'<text x="48" y="75" font-size="16" font-weight="500" fill="#cbd5e1">{esc("100 % speilsymmetrisk vestfasade (+3,04 m sørutvidelse • +30,3 m² per etasje = +60,6 m² 1F+2F!) • Møne tverrfløy 8,06 m (82 cm under hovedmøne 8,88 m)")}</text>',
+        f'<text x="48" y="44" font-size="29" font-weight="800" fill="#ffffff">{esc("STOR VARIANT (ALT 4) — 4,30 | 6,10 | 4,30 m = 14,70 m • MØNE 8,38 m (-50 cm) • UFLYTTET PIPE")}</text>',
+        f'<text x="48" y="75" font-size="16" font-weight="500" fill="#cbd5e1">{esc("100 % speilsymmetrisk vestfasade (+3,04 m sør • +60,6 m² i 1F+2F!) • Maksimert vest-tverrgavl 8,38 m (36,8° • 50 cm under 8,88 m) • Uflyttet 1947-pipe")}</text>',
     ]
     d_w = ElevDraw(ox=480, oy=960, scale=0.76)
     draw_west_stor(d_w)

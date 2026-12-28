@@ -3,7 +3,8 @@
 Exact mathematical 3D perspectives from all 4 corners (NV, NØ, SV, SØ) for:
   STOR VARIANT (ALT 4 • 4,30 | 6,10 | 4,30 m = 14,70 m):
     - 14,70 × 8,66 m main house (+3,04 m south extension!)
-    - 6,10 × 3,00 m grand west cross-gable (32,7° ridge +8,06 m = 82 cm below main ridge +8,88 m!)
+    - 6,10 × 3,00 m grand west cross-gable (36,8° maximized ridge +8,38 m = ONLY 50 cm below main ridge +8,88 m!)
+    - UNMOVED existing 1947 chimney (X=135..230, Y_plan=720..775 -> Y_3d=695..750, Z_top=+9,28 m!)
     - 3,10 m ALT 4 north addition (glass-bislag west w/ M6×14 + flush east door Z=0,00 + M6×14 east window)
     - Cantilevered NV glass balcony (3,00 × 1,84 m, 0 posts, 100 % clear of entire 2F stair window!)
     - Cantilevered South Veranda (3,90 × 2,30 m, 0 POSTS — steel beam in 2F floor!)
@@ -35,10 +36,17 @@ OV = 55.0
 Z2 = 320.0
 ZE = 610.0
 T = math.tan(math.radians(32.7))
-ZR = ZE + 433.0 * T         # 888,0
-ZRW = ZE + 305.0 * T        # 805,8
-XV = 305.0
+ZR = ZE + 433.0 * T         # 888,0 cm
+ZRW = ZR - 50.0             # 838,0 cm (KUN 50 cm lavere enn hovedmøne 8,88 m!)
+T_WING = (ZRW - ZE) / 305.0 # 228 / 305 = 0.74754 (36,78° maksimert vest-tverrgavl!)
+XV = (ZRW - ZE) / T         # 355,1 cm (78 cm vest for hovedmøne 433!)
 ZOV = ZE - OV * T
+OV_Y = OV * (T / T_WING)    # 47,2 cm (eksakt møte i takfot-høyde ZOV!)
+
+# UNMOVED EXISTING 1947 CHIMNEY (X = 135..230, Y_plan = 720..775 -> Y_3d = 695..750!)
+CH_X1, CH_X2 = 135.0, 230.0
+CH_Y1, CH_Y2 = 695.0, 750.0
+CH_TOP = 928.0              # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,88 m hovedmøne!)
 
 # ALT 4 North Addition (3,10 m: Y = 1470 .. 1780)
 PX1, PX2 = 271.0, 526.0
@@ -214,24 +222,43 @@ def build_stor_3d(view: str, PW=1400, PH=900):
         add_kors_west(sc, -WD, WY1 + 411, WY1 + 531, 130, 270, single=False, layer=7.5)
         for wy in [WY1 + 79, WY1 + 245, WY1 + 411]:
             add_kors_west(sc, -WD, wy, wy + 120, 410, 550, single=False, layer=7.5)
-        # Cross-wing roof slopes (32,7°, ridge +8,06 m!)
-        s_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY1 - OV, ZOV), (-WD - OV, WY1 - OV, ZOV)]
-        n_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY2 + OV, ZOV), (-WD - OV, WY2 + OV, ZOV)]
+        # Cross-wing roof slopes (36,8° maximized ridge +8,38 m = ONLY 50 cm below main ridge +8,88 m!)
+        s_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY1 - OV_Y, ZOV), (-WD - OV, WY1 - OV_Y, ZOV)]
+        n_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY2 + OV_Y, ZOV), (-WD - OV, WY2 + OV_Y, ZOV)]
         far_sl, near_sl = (n_sl, s_sl) if view == "sv" else (s_sl, n_sl)
         sc.add_poly(far_sl, "#1e293b", stroke="#0f172a", sw=1.7, layer=6.8)
         sc.add_poly(near_sl, "#1e293b", stroke="#0f172a", sw=1.8, layer=8.2)
 
-    # Matte black chimney south of cross-gable ridge (Y = 470..525, X = 390..445)
-    cl = 9.0 if view == "sv" else 6.6
-    for poly in [
-        [(390, 470, 740), (445, 470, 740), (445, 470, 950), (390, 470, 950)],
-        [(390, 525, 740), (445, 525, 740), (445, 525, 950), (390, 525, 950)],
-        [(390, 470, 740), (390, 525, 740), (390, 525, 950), (390, 470, 950)],
-        [(445, 470, 740), (445, 525, 740), (445, 525, 950), (445, 470, 950)],
-    ]:
-        sc.add_poly(poly, "#1e293b", stroke="#020617", sw=1.3, layer=cl)
+    # UNMOVED EXISTING 1947 CHIMNEY (X=135..230, Y_3d=695..750 -> rises cleanly out of 8,38 m cross-gable ridge!)
+    add_stor_chimney(sc, view)
 
     return sc.render(), title
+
+
+def add_stor_chimney(sc: Scene3D, view: str):
+    """Exact unmoved 1947 chimney (95×55 cm, X=135..230, Y_3d=695..750, Z_top=928) hugging the 8,38 m cross-gable ridge!"""
+    z_s = ZRW - (WMID - CH_Y1) * T_WING   # 808,1 cm at Y_3d=695
+    z_n = ZRW - (CH_Y2 - WMID) * T_WING   # 826,8 cm at Y_3d=750
+    cl = 8.8 if view in ("nv", "sv") else 2.4
+    # 4 vertical faces hugging the 36,8° cross-gable ridge peak cleanly
+    sc.add_poly([(CH_X1, CH_Y1, z_s), (CH_X2, CH_Y1, z_s), (CH_X2, CH_Y1, CH_TOP), (CH_X1, CH_Y1, CH_TOP)],
+                "#1e293b", stroke="#020617", sw=1.3, layer=cl)
+    sc.add_poly([(CH_X1, CH_Y2, z_n), (CH_X2, CH_Y2, z_n), (CH_X2, CH_Y2, CH_TOP), (CH_X1, CH_Y2, CH_TOP)],
+                "#1e293b", stroke="#020617", sw=1.3, layer=cl)
+    sc.add_poly([(CH_X1, CH_Y1, z_s), (CH_X1, WMID, ZRW), (CH_X1, CH_Y2, z_n), (CH_X1, CH_Y2, CH_TOP), (CH_X1, CH_Y1, CH_TOP)],
+                "#334155", stroke="#020617", sw=1.3, layer=cl)
+    sc.add_poly([(CH_X2, CH_Y1, z_s), (CH_X2, WMID, ZRW), (CH_X2, CH_Y2, z_n), (CH_X2, CH_Y2, CH_TOP), (CH_X2, CH_Y1, CH_TOP)],
+                "#1e293b", stroke="#020617", sw=1.3, layer=cl)
+    # Matte-black crown + raised rain cap (Z=928..954)
+    sc.add_poly([(CH_X1 - 6, CH_Y1 - 6, CH_TOP), (CH_X2 + 6, CH_Y1 - 6, CH_TOP),
+                 (CH_X2 + 6, CH_Y2 + 6, CH_TOP), (CH_X1 - 6, CH_Y2 + 6, CH_TOP)],
+                "#0f172a", stroke="#020617", sw=1.2, layer=cl + 0.05)
+    sc.add_poly([(CH_X1 - 8, CH_Y1 - 8, CH_TOP + 22), (CH_X2 + 8, CH_Y1 - 8, CH_TOP + 22),
+                 (CH_X2 + 8, CH_Y2 + 8, CH_TOP + 22), (CH_X1 - 8, CH_Y2 + 8, CH_TOP + 22)],
+                "#0f172a", stroke="#334155", sw=1.3, layer=cl + 0.1)
+    for cx_p in (CH_X1, CH_X2):
+        for cy_p in (CH_Y1, CH_Y2):
+            sc.add_line((cx_p, cy_p, CH_TOP), (cx_p, cy_p, CH_TOP + 22), stroke="#0f172a", sw=1.6, layer=cl + 0.08)
 
 
 def main():
@@ -244,7 +271,7 @@ def main():
         f'<rect x="0" y="0" width="{CW}" height="110" fill="#0f172a"/>',
         f'<rect x="0" y="104" width="{CW}" height="6" fill="#059669"/>',
         f'<text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">{esc("STOR VARIANT (ALT 4) — 3D-PERSPEKTIVER ALLE 4 HJØRNER (4,30 | 6,10 | 4,30 m = 14,70 m)")}</text>',
-        f'<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("6,10 × 3,00 m tverrfløy vest (møne 8,06 m) • 1,84 m NV glassbalkong klar av trappevindu • 0-stolper Syd-veranda • 3,10 m ALT 4 nord")}</text>',
+        f'<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("6,10 × 3,00 m tverrfløy vest (møne 8,38 m = kun -50 cm under 8,88 m • 36,8°) • Uflyttet 1947-pipe • 1,84 m NV glassbalkong • 0-stolper Syd-veranda")}</text>',
     ]
     positions = [("nv", 28, 132), ("no", 1452, 132), ("sv", 28, 1056), ("so", 1452, 1056)]
     for v, tx, ty in positions:

@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="2880" height="110" fill="#0f172a"/>
 <rect x="0" y="104" width="2880" height="6" fill="#059669"/>
 <text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">STOR VARIANT (ALT 4) — 3D-PERSPEKTIVER ALLE 4 HJØRNER (4,30 | 6,10 | 4,30 m = 14,70 m)</text>
-<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">6,10 × 3,00 m tverrfløy vest (møne 8,06 m) • 1,84 m NV glassbalkong klar av trappevindu • 0-stolper Syd-veranda • 3,10 m ALT 4 nord</text>
+<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">6,10 × 3,00 m tverrfløy vest (møne 8,38 m = kun -50 cm under 8,88 m • 36,8°) • Uflyttet 1947-pipe • 1,84 m NV glassbalkong • 0-stolper Syd-veranda</text>
 <defs><clipPath id="c3s_nv"><rect x="0" y="0" width="1400" height="900" rx="10"/></clipPath></defs>
 <g transform="translate(28, 132)"><g clip-path="url(#c3s_nv)">
 <rect width="1400" height="900" fill="#e0f2fe"/>
@@ -88,13 +88,9 @@
 <polygon points="808.8,514.3 742.4,526.8 742.5,471.3 809.3,460.5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" stroke-linejoin="round" opacity="0.38"/>
 <line x1="742.5" y1="471.3" x2="632.5" y2="453.8" stroke="#1e293b" stroke-width="2.3"/>
 <line x1="809.3" y1="460.5" x2="742.5" y2="471.3" stroke="#1e293b" stroke-width="2.3"/>
-<polygon points="739.5,263.6 722.8,264.6 723.0,172.3 739.8,172.0" fill="#1a2434" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="756.7,264.7 739.5,263.6 739.8,172.0 757.1,172.3" fill="#192231" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="740.0,265.7 722.8,264.6 723.0,172.3 740.2,172.6" fill="#192231" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="756.7,264.7 740.0,265.7 740.2,172.6 757.1,172.3" fill="#1a2434" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="937.9,253.8 700.6,241.4 932.8,347.4 1044.8,357.8" fill="#141b28" stroke="#0f172a" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="938.2,237.2 684.5,225.8 930.6,347.7 1042.6,358.0" fill="#141b28" stroke="#0f172a" stroke-width="1.7" stroke-linejoin="round"/>
 <polygon points="1001.1,625.6 808.2,677.2 808.4,657.1 1001.6,607.4" fill="#59687c" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="1001.6,607.4 808.4,657.1 810.9,363.3 916.1,252.6 1008.0,340.9" fill="#e4e4e4" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="1001.6,607.4 808.4,657.1 810.9,363.3 916.4,236.2 1008.0,340.9" fill="#e4e4e4" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="981.8,573.9 942.2,583.3 943.6,510.6 983.4,502.7" fill="#ffffff" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
 <polygon points="980.3,571.6 944.3,580.0 945.6,513.2 981.8,505.9" fill="#475569" stroke="#1e293b" stroke-width="1.2" stroke-linejoin="round"/>
 <line x1="962.7" y1="575.8" x2="964.1" y2="509.6" stroke="#ffffff" stroke-width="2.0"/>
@@ -126,7 +122,17 @@
 <line x1="859.2" y1="460.1" x2="860.1" y2="388.7" stroke="#ffffff" stroke-width="2.0"/>
 <line x1="880.0" y1="410.2" x2="839.2" y2="416.0" stroke="#ffffff" stroke-width="2.0"/>
 <polygon points="879.1,410.3 839.8,415.9 840.0,392.3 879.5,387.2" fill="#bae6fd" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
-<polygon points="937.9,253.8 700.6,241.4 699.0,373.7 812.7,386.8" fill="#1b2535" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="938.2,237.2 684.5,225.8 701.8,373.4 815.5,386.4" fill="#1b2535" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="738.1,240.9 725.1,227.6 720.2,233.1 720.3,185.4 738.3,185.0" fill="#1a2434" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="770.0,242.6 738.1,240.9 738.3,185.0 770.3,185.8" fill="#192231" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="752.1,234.6 720.2,233.1 720.3,185.4 752.3,186.2" fill="#192231" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="770.0,242.6 757.1,229.1 752.1,234.6 752.3,186.2 770.3,185.8" fill="#2d3a4c" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="774.3,185.8 738.2,184.9 716.3,185.4 752.4,186.4" fill="#0c1323" stroke="#020617" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="738.3" y1="185.0" x2="738.3" y2="174.7" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="720.3" y1="185.4" x2="720.3" y2="175.0" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="770.3" y1="185.8" x2="770.4" y2="175.3" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="752.3" y1="186.2" x2="752.4" y2="175.7" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="775.7,175.3 738.3,174.6 715.0,175.0 752.4,175.8" fill="#0c1323" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
 <rect x="0" y="0" width="1400" height="46" fill="#0f172a" opacity="0.88"/>
 <text x="20" y="30" font-size="17.5" font-weight="800" fill="#ffffff">NORDVEST (NV) — STOR 14,70 m (4,30 | 6,10 | 4,30) • ALT 4 + NV glassbalkong 1,84 m</text>
 </g><rect width="1400" height="900" fill="none" stroke="#94a3b8" stroke-width="2" rx="10"/></g>
@@ -204,6 +210,16 @@
 <line x1="688.7" y1="482.1" x2="688.7" y2="407.9" stroke="#ffffff" stroke-width="2.4"/>
 <line x1="666.6" y1="430.1" x2="711.3" y2="436.4" stroke="#ffffff" stroke-width="2.4"/>
 <polygon points="667.5,430.1 710.7,436.3 710.7,411.8 667.4,406.1" fill="#bae6fd" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
+<polygon points="745.2,244.2 757.8,231.5 762.6,236.7 762.8,191.5 745.4,191.1" fill="#2e3b4d" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="745.2,244.2 715.5,245.7 715.6,191.8 745.4,191.1" fill="#182130" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="762.6,236.7 732.9,238.1 733.0,192.2 762.8,191.5" fill="#182130" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="715.5,245.7 728.1,232.8 732.9,238.1 733.0,192.2 715.6,191.8" fill="#1b2535" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="745.3,191.0 711.8,191.8 733.0,192.3 766.6,191.5" fill="#0c1323" stroke="#020617" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="745.4" y1="191.1" x2="745.4" y2="181.3" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="762.8" y1="191.5" x2="762.8" y2="181.6" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="715.6" y1="191.8" x2="715.6" y2="181.8" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="733.0" y1="192.2" x2="733.0" y2="182.2" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="745.3,181.2 710.5,181.8 733.1,182.3 767.9,181.6" fill="#0c1323" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
 <polygon points="438.6,204.5 947.9,222.4 1094.1,368.0 590.9,321.6" fill="#141b28" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="438.6,204.5 947.9,222.4 768.1,409.6 270.2,347.0" fill="#1c2637" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="1015.0,712.8 894.7,749.8 897.5,568.5 1019.2,542.2" fill="#d2d2d2" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
@@ -226,10 +242,6 @@
 <line x1="883.5" y1="690.2" x2="883.6" y2="683.5" stroke="#334155" stroke-width="2.0"/>
 <polygon points="876.1,423.9 1020.8,442.1 1121.7,533.1 979.9,510.8" fill="#141b28" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
 <polygon points="876.1,423.9 1020.8,442.1 901.3,582.5 756.9,554.3" fill="#1c2637" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
-<polygon points="595.8,274.7 577.5,275.7 576.7,181.7 595.1,181.4" fill="#182130" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="595.8,274.7 612.0,275.8 611.4,181.7 595.1,181.4" fill="#1b2535" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="577.5,275.7 593.7,276.9 592.9,182.1 576.7,181.7" fill="#1b2535" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="612.0,275.8 593.7,276.9 592.9,182.1 611.4,181.7" fill="#182130" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
 <rect x="0" y="0" width="1400" height="46" fill="#0f172a" opacity="0.88"/>
 <text x="20" y="30" font-size="17.5" font-weight="800" fill="#ffffff">NORDØST (NØ) — STOR 14,70 m (5 østvindusakser + 4 lysgraver + 3,10 m ALT 4)</text>
 </g><rect width="1400" height="900" fill="none" stroke="#94a3b8" stroke-width="2" rx="10"/></g>
@@ -427,9 +439,9 @@
 <line x1="624.9" y1="460.2" x2="624.4" y2="388.6" stroke="#ffffff" stroke-width="2.0"/>
 <line x1="602.1" y1="416.0" x2="646.6" y2="410.1" stroke="#ffffff" stroke-width="2.0"/>
 <polygon points="602.7,415.9 645.7,410.1 645.6,387.0 602.5,392.2" fill="#bae6fd" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
-<polygon points="437.2,253.6 675.1,240.9 441.6,347.8 329.0,358.4" fill="#141b28" stroke="#0f172a" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="436.9,236.9 691.1,225.2 443.8,348.0 331.2,358.7" fill="#141b28" stroke="#0f172a" stroke-width="1.7" stroke-linejoin="round"/>
 <polygon points="569.2,679.5 373.6,628.1 373.1,609.7 569.0,659.2" fill="#5b697e" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="569.0,659.2 373.1,609.7 366.1,341.4 459.1,252.4 565.9,363.7" fill="#e8e8e8" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="569.0,659.2 373.1,609.7 366.1,341.4 458.8,235.9 565.9,363.7" fill="#e8e8e8" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="433.3,585.3 393.1,576.0 391.3,504.3 431.8,512.2" fill="#ffffff" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
 <polygon points="431.2,582.1 394.6,573.6 393.0,507.5 429.8,514.8" fill="#475569" stroke="#1e293b" stroke-width="1.2" stroke-linejoin="round"/>
 <line x1="412.5" y1="577.9" x2="410.9" y2="511.2" stroke="#ffffff" stroke-width="2.0"/>
@@ -461,11 +473,17 @@
 <line x1="517.2" y1="461.2" x2="516.2" y2="389.3" stroke="#ffffff" stroke-width="2.0"/>
 <line x1="537.4" y1="416.8" x2="496.1" y2="411.0" stroke="#ffffff" stroke-width="2.0"/>
 <polygon points="536.8,416.7 496.9,411.1 496.5,387.8 536.5,392.9" fill="#bae6fd" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
-<polygon points="437.2,253.6 675.1,240.9 678.2,373.9 564.4,387.4" fill="#1a2434" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
-<polygon points="809.9,273.9 790.5,272.7 791.2,174.0 810.7,174.4" fill="#1b2535" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="773.5,273.9 790.5,272.7 791.2,174.0 774.0,174.4" fill="#192231" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="792.9,275.1 809.9,273.9 810.7,174.4 793.6,174.8" fill="#192231" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="792.9,275.1 773.5,273.9 774.0,174.4 793.6,174.8" fill="#1b2535" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="436.9,236.9 691.1,225.2 675.3,373.6 561.6,387.0" fill="#1a2435" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="663.9,241.8 650.5,227.1 645.6,232.1 645.4,184.4 663.7,184.9" fill="#1b2535" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="613.7,233.6 645.6,232.1 645.4,184.4 613.3,185.2" fill="#192231" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="632.0,243.5 663.9,241.8 663.7,184.9 631.7,185.7" fill="#192231" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="632.0,243.5 618.6,228.5 613.7,233.6 613.3,185.2 631.7,185.7" fill="#2e3b4d" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="631.6,185.8 667.7,184.9 645.4,184.3 609.3,185.3" fill="#0c1323" stroke="#020617" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="645.4" y1="184.4" x2="645.3" y2="174.0" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="663.7" y1="184.9" x2="663.7" y2="174.4" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="613.3" y1="185.2" x2="613.3" y2="174.7" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="631.7" y1="185.7" x2="631.6" y2="175.1" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="631.6,175.2 669.0,174.4 645.4,173.9 607.9,174.7" fill="#0c1323" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
 <rect x="0" y="0" width="1400" height="46" fill="#0f172a" opacity="0.88"/>
 <text x="20" y="30" font-size="17.5" font-weight="800" fill="#ffffff">SØRVEST (SV) — STOR 14,70 m (6,10 m vestfløy + 4,30 m sør + 0-stolper Syd-veranda)</text>
 </g><rect width="1400" height="900" fill="none" stroke="#94a3b8" stroke-width="2" rx="10"/></g>
@@ -566,6 +584,16 @@
 <line x1="611.6" y1="484.2" x2="611.1" y2="408.8" stroke="#ffffff" stroke-width="2.0"/>
 <line x1="589.6" y1="431.3" x2="633.4" y2="437.8" stroke="#ffffff" stroke-width="2.0"/>
 <polygon points="590.5,431.4 632.9,437.7 632.7,412.8 590.3,407.0" fill="#bae6fd" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
+<polygon points="666.4,242.7 679.3,228.7 684.1,233.5 684.0,188.3 666.3,188.7" fill="#2c3849" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="684.1,233.5 713.7,234.9 713.8,189.0 684.0,188.3" fill="#1a2433" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="666.4,242.7 696.1,244.2 696.1,189.4 666.3,188.7" fill="#1a2433" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="696.1,244.2 709.0,230.0 713.7,234.9 713.8,189.0 696.1,189.4" fill="#192333" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="662.5,188.7 696.0,189.5 717.6,189.0 684.1,188.2" fill="#0c1323" stroke="#020617" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="684.0" y1="188.3" x2="684.0" y2="178.4" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="666.3" y1="188.7" x2="666.3" y2="178.7" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="713.8" y1="189.0" x2="713.8" y2="179.0" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="696.1" y1="189.4" x2="696.0" y2="179.3" stroke="#0f172a" stroke-width="1.6"/>
+<polygon points="661.2,178.7 696.0,179.4 718.9,179.0 684.1,178.3" fill="#0c1323" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
 <polygon points="486.9,219.5 1001.5,201.8 848.0,319.4 341.5,365.1" fill="#141b28" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="486.9,219.5 1001.5,201.8 1170.9,345.7 665.5,407.9" fill="#1b2536" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
 <polygon points="452.2,509.9 580.0,535.9 484.1,552.6 357.8,524.5" fill="#7d8a9c" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
@@ -681,10 +709,6 @@
 <line x1="478.4" y1="534.5" x2="477.5" y2="484.4" stroke="#ffffff" stroke-width="1.4"/>
 <line x1="491.1" y1="534.5" x2="490.3" y2="484.5" stroke="#475569" stroke-width="2.2"/>
 <line x1="491.1" y1="534.5" x2="490.3" y2="484.5" stroke="#ffffff" stroke-width="1.4"/>
-<polygon points="672.5,283.6 691.5,282.3 691.4,181.5 672.3,181.9" fill="#192333" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="691.5,282.3 709.9,283.6 709.9,181.9 691.4,181.5" fill="#1a2433" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="672.5,283.6 690.9,284.9 690.9,182.3 672.3,181.9" fill="#1a2433" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
-<polygon points="690.9,284.9 709.9,283.6 709.9,181.9 690.9,182.3" fill="#192333" stroke="#020617" stroke-width="1.3" stroke-linejoin="round"/>
 <rect x="0" y="0" width="1400" height="46" fill="#0f172a" opacity="0.88"/>
 <text x="20" y="30" font-size="17.5" font-weight="800" fill="#ffffff">SØRØST (SØ) — STOR 14,70 m (symmetrisk sørgavl m/ 0-stolper veranda + 5 akser øst)</text>
 </g><rect width="1400" height="900" fill="none" stroke="#94a3b8" stroke-width="2" rx="10"/></g>

@@ -50,12 +50,28 @@ def add_garages_and_beech(sc: Scene3D, y_shift: float, base_layer: float, view: 
         sc.add_poly([(gx1, gy1, z0), (gx2, gy1, z0), (gx2, gy1, z1f), (gx1, gy1, z1f)], "#64748b", stroke="#334155", sw=1.1, layer=l_new)
         sc.add_poly([(gx1, gy1, z1f), (gx2, gy1, z1f), (gx2, gy1, ze), (gmx, gy1, zr), (gx1, gy1, ze)], "#f8fafc", stroke="#0f172a", sw=1.5, layer=l_new + 0.1)
         sc.add_poly([(gx1, gy1, z1f), (gx1, gy2, z1f), (gx1, gy2, ze), (gx1, gy1, ze)], "#ffffff", stroke="#0f172a", sw=1.6, layer=l_new + 0.15)
+        # West wall: ONLY 2× 2,75 m SUV garage doors + 1 centered bod window (NO exterior door on west wall!)
         for py1, py2 in [(gy1 + 315, gy1 + 590), (gy1 + 640, gy1 + 915)]:
             sc.add_poly([(gx1 - 1.0, py1, z1f), (gx1 - 1.0, py2, z1f), (gx1 - 1.0, py2, z1f + 240), (gx1 - 1.0, py1, z1f + 240)],
                         "#f1f5f9", stroke="#334155", sw=1.4, layer=l_new + 0.25, auto_shade=False)
-        sc.add_poly([(gx1 - 1.0, gy1 + 40, z1f), (gx1 - 1.0, gy1 + 135, z1f), (gx1 - 1.0, gy1 + 135, z1f + 210), (gx1 - 1.0, gy1 + 40, z1f + 210)],
-                    "#f8fafc", stroke="#1e293b", sw=1.3, layer=l_new + 0.25, auto_shade=False)
-        gs.add_kors_west(sc, gx1, gy1 + 175, gy1 + 275, z1f + 95, z1f + 215, single=False, layer=l_new + 0.25)
+            # Subtle horizontal sectional door lines
+            for dz in (60, 120, 180):
+                sc.add_line((gx1 - 1.4, py1 + 4, z1f + dz), (gx1 - 1.4, py2 - 4, z1f + dz), stroke="#94a3b8", sw=0.9, layer=l_new + 0.27)
+        gs.add_kors_west(sc, gx1, gy1 + 108, gy1 + 208, z1f + 95, z1f + 215, single=False, layer=l_new + 0.25)
+        # SOUTH GABLE WALL (Y = gy1): Exterior bod door (100 × 210 cm) at FAR-WEST corner (X = gx1+48..gx1+148) — shortest path to Groventré!
+        dx1, dx2 = gx1 + 48.0, gx1 + 148.0
+        sc.add_poly([(dx1 - 5, gy1 - 1.2, z1f), (dx2 + 5, gy1 - 1.2, z1f), (dx2 + 5, gy1 - 1.2, z1f + 215), (dx1 - 5, gy1 - 1.2, z1f + 215)],
+                    "#ffffff", stroke="#1e293b", sw=1.3, layer=l_new + 0.25, auto_shade=False)
+        sc.add_poly([(dx1, gy1 - 1.6, z1f + 2), (dx2, gy1 - 1.6, z1f + 2), (dx2, gy1 - 1.6, z1f + 210), (dx1, gy1 - 1.6, z1f + 210)],
+                    "#f8fafc", stroke="#0f172a", sw=1.4, layer=l_new + 0.27, auto_shade=False)
+        # Upper 4-pane glass in south bod door
+        sc.add_poly([(dx1 + 14, gy1 - 2.0, z1f + 115), (dx2 - 14, gy1 - 2.0, z1f + 115),
+                     (dx2 - 14, gy1 - 2.0, z1f + 196), (dx1 + 14, gy1 - 2.0, z1f + 196)],
+                    "#93c5fd", stroke="#1e293b", sw=1.0, layer=l_new + 0.29, auto_shade=False)
+        sc.add_line((0.5 * (dx1 + dx2), gy1 - 2.3, z1f + 115), (0.5 * (dx1 + dx2), gy1 - 2.3, z1f + 196), stroke="#ffffff", sw=1.6, layer=l_new + 0.30)
+        sc.add_line((dx1 + 14, gy1 - 2.3, z1f + 155), (dx2 - 14, gy1 - 2.3, z1f + 155), stroke="#ffffff", sw=1.6, layer=l_new + 0.30)
+        # Discreet centered south loft gable window
+        gs.add_kors_south(sc, gy1, gmx - 55, gmx + 55, ze + 35, ze + 145, single=False, layer=l_new + 0.25)
         sc.add_poly([(gmx, gy1 - ov, zr), (gmx, gy2 + ov, zr), (gx1 - ov, gy2 + ov, zov), (gx1 - ov, gy1 - ov, zov)],
                     "#1e293b", stroke="#0f172a", sw=1.6, layer=l_new + 0.4)
     else:
@@ -163,6 +179,8 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
         sc.add_poly([(RX, -OV, ZR), (RX, L + OV, ZR), (W + OV, L + OV, ZOV), (W + OV, -OV, ZOV)], "#1e293b", stroke="#0f172a", sw=1.7, layer=2.6)
         # 6.10 m West Cross-Gable + 1.84 m NV Glass Balcony + 0-post South Veranda
         sc.add_poly([(-WD, WY2, 0), (0, WY2, 0), (0, WY2, ZE), (-WD, WY2, ZE)], "#f8fafc", stroke="#1e293b", sw=1.6, layer=5.0)
+        g3.add_kors_north(sc, WY2, -210, -90, 130, 270, single=False, layer=5.2)
+        g3.add_kors_north(sc, WY2, -200, -100, 322, 550, single=False, is_door=True, layer=5.2)
         sc.add_poly([(-WD, WY1, 0), (-WD, WY2, 0), (-WD, WY2, ZE), (-WD, WMID, ZRW), (-WD, WY1, ZE)], "#ffffff", stroke="#0f172a", sw=1.7, layer=6.0)
         gs.add_kors_west(sc, -WD, WY1 + 79, WY1 + 199, 130, 270, single=False, layer=6.4)
         g3.add_kors_west_door(sc, -WD, WY1 + 225, WY1 + 385, 42, 270, layer=6.4)
@@ -174,9 +192,12 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
         sc.add_poly([(-WD, WY2, 320), (0, WY2, 320), (0, by_n, 320), (-WD, by_n, 320)], "#94a3b8", stroke="#334155", sw=1.1, layer=5.4)
         sc.add_poly([(-WD + 2, by_n - 2, 320), (0, by_n - 2, 320), (0, by_n - 2, 424), (-WD + 2, by_n - 2, 424)], "#bae6fd", stroke="#0284c7", sw=1.1, layer=5.6, auto_shade=False, opacity=0.4)
         sc.add_poly([(-WD + 2, WY2, 320), (-WD + 2, by_n - 2, 320), (-WD + 2, by_n - 2, 424), (-WD + 2, WY2, 424)], "#bae6fd", stroke="#0284c7", sw=1.1, layer=5.6, auto_shade=False, opacity=0.4)
-        # Cross-wing roof
-        sc.add_poly([(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY1 - OV, ZOV), (-WD - OV, WY1 - OV, ZOV)], "#1e293b", stroke="#0f172a", sw=1.6, layer=5.8)
-        sc.add_poly([(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY2 + OV, ZOV), (-WD - OV, WY2 + OV, ZOV)], "#1e293b", stroke="#0f172a", sw=1.7, layer=6.8)
+        sc.add_line((-WD + 2, by_n - 2, 424), (0, by_n - 2, 424), stroke="#1e293b", sw=2.1, layer=5.7)
+        sc.add_line((-WD + 2, WY2, 424), (-WD + 2, by_n - 2, 424), stroke="#1e293b", sw=2.1, layer=5.7)
+        # Cross-wing roof (maximized 36,8° ridge 8,38 m = ONLY 50 cm below main ridge 8,88 m!) + UNMOVED 1947 CHIMNEY!
+        sc.add_poly([(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY1 - gs.OV_Y, ZOV), (-WD - OV, WY1 - gs.OV_Y, ZOV)], "#1e293b", stroke="#0f172a", sw=1.6, layer=5.8)
+        sc.add_poly([(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY2 + gs.OV_Y, ZOV), (-WD - OV, WY2 + gs.OV_Y, ZOV)], "#1e293b", stroke="#0f172a", sw=1.7, layer=6.8)
+        gs.add_stor_chimney(sc, v_house)
         # South 0-post veranda
         sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=2.8)
         sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=2.8)
@@ -209,6 +230,37 @@ def main():
     render_context_view("liten", "ost", "/tmp/ref_3d_ctx_liten_ost.png")
     render_context_view("stor", "nv", "/tmp/ref_3d_ctx_stor_nv.png")
     render_context_view("stor", "vest", "/tmp/ref_3d_ctx_stor_vest.png")
+
+    # Assemble clean 2×2 site verification sheet showing garages (bod door on SOUTH gable!) + beech + Liten/Stor!
+    from PIL import Image, ImageDraw, ImageFont
+    try:
+        f_title = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
+        f_sub = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 18)
+        f_lbl = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 18)
+    except Exception:
+        f_title = f_sub = f_lbl = ImageFont.load_default()
+    panels = [
+        ("/tmp/ref_3d_ctx_liten_nv.png", "LITEN (11,66 m) NV — Eksist. G1 + Bøk + Ny garasje (boddør MOT SØR!)"),
+        ("/tmp/ref_3d_ctx_stor_nv.png", "STOR (14,70 m) NV — Møne 8,38 m (-50 cm) • Uflyttet pipe • Garasjedør MOT SØR!"),
+        ("/tmp/ref_3d_ctx_liten_vest.png", "LITEN (11,66 m) VEST — 2× SUV-porter vest + boddør på sørgavl"),
+        ("/tmp/ref_3d_ctx_stor_vest.png", "STOR (14,70 m) VEST — 4,30|6,10|4,30 m • Møne 8,38 m • Uflyttet pipe"),
+    ]
+    pw, ph = 1160, 746
+    sheet = Image.new("RGB", (2400, 1700), (15, 23, 42))
+    draw = ImageDraw.Draw(sheet)
+    for idx, (path, label) in enumerate(panels):
+        r, c = divmod(idx, 2)
+        im = Image.open(path).convert("RGB").resize((pw, ph), Image.LANCZOS)
+        x0 = 28 + c * (pw + 24)
+        y0 = 122 + r * (ph + 52)
+        sheet.paste(im, (x0, y0))
+        draw.rectangle([x0, y0 - 36, x0 + pw, y0], fill=(30, 41, 59))
+        draw.text((x0 + 14, y0 - 29), label, fill=(255, 255, 255), font=f_lbl)
+    draw.text((30, 22), "3D TOMT & TUN — EKSIST. G1 + BØK + NY 6,9×9,9 GARASJE (BODDØR MOT SØR) • LITEN VS. STOR", fill=(255, 255, 255), font=f_title)
+    draw.text((30, 62), "Garasjedør flyttet til SØRGAVL (vestkant) • Stor variant: tverrfløy-møne 8,38 m (-50 cm) + uflyttet 1947-pipe", fill=(148, 163, 184), font=f_sub)
+    out_sheet = os.path.join(OUT_DIR, "modell_3d_tun_med_garasjer.png")
+    sheet.save(out_sheet)
+    print("Wrote verification sheet:", out_sheet)
 
 
 if __name__ == "__main__":
