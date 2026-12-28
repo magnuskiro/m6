@@ -227,11 +227,10 @@ def draw_west_konsolidering(d: ElevDraw):
     draw_glass_balcony_front(d, BALC_N, WY1, 320, 104)
     d.text((BALC_N + WY1) / 2.0, -438, "NV glassbalkong (0 søyler)", size=8.6, weight="800", fill="#0284c7")
 
-    # South Veranda peeking on RIGHT
-    d.rect(TOTAL_L, -320, 230, 20, fill="#ffffff", stroke="#334155", sw=1.6)
-    d.rect(TOTAL_L + 210, -300, 14, 278, fill="#ffffff", stroke="#334155", sw=1.5)
+    # South Veranda peeking on RIGHT (CANTILEVERED 0 POSTS — steel beam in 2F floor!)
+    d.rect(TOTAL_L, -320, 230, 22, fill="#ffffff", stroke="#334155", sw=1.8)
     draw_picket_railing(d, TOTAL_L, TOTAL_L + 230, 320, 102)
-    d.text(TOTAL_L + 115, -438, "Syd-veranda 2,30 m", size=9.5, weight="700", fill="#047857")
+    d.text(TOTAL_L + 115, -438, "Syd-veranda 2,30 m (0 stolper)", size=9.2, weight="700", fill="#047857")
 
     # 2-STORY ENCLOSED WEST WING (ALT B: y = 345..822, Z = 0..610 seamless cladding!)
     d.rect(WY2, -605, 18, 605, fill="#94a3b8", opacity=0.30)
@@ -295,11 +294,10 @@ def draw_east_konsolidering(d: ElevDraw):
     d.line(445, -911, 445, -928, stroke="#0f172a", sw=1.8)
     d.rect(383, -933, 71, 6, fill="#0f172a", stroke="#334155", sw=1.3)
 
-    # South Veranda on LEFT
-    d.rect(-230, -320, 230, 20, fill="#ffffff", stroke="#334155", sw=1.6)
-    d.rect(-224, -300, 14, 278, fill="#ffffff", stroke="#334155", sw=1.5)
+    # South Veranda on LEFT (CANTILEVERED 0 POSTS — steel beam in 2F floor!)
+    d.rect(-230, -320, 230, 22, fill="#ffffff", stroke="#334155", sw=1.8)
     draw_picket_railing(d, -230, 0, 320, 102)
-    d.text(-115, -438, "Syd-veranda 2,30 m", size=9.5, weight="700", fill="#047857")
+    d.text(-115, -438, "Syd-veranda 2,30 m (0 stolper)", size=9.2, weight="700", fill="#047857")
 
     # 1-story NORTH OVERBYGG (2,10 m) + FLAT ground-level east door (110/210, Z=0,00 — ZERO concrete pit/railing!)
     d.rect(TOTAL_L, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.4)
@@ -421,12 +419,10 @@ def draw_south_konsolidering(d: ElevDraw):
     draw_kors_win_12(d, 661, -550, 120, 140, single=False)
     draw_kors_win_12(d, 373, -768, 120, 110, single=False)
 
-    # Centered 9,0 m² South Veranda (3,90 × 2,30 m)
-    d.rect(246, -300, 14, 278, fill="#ffffff", stroke="#334155", sw=1.6)
-    d.rect(606, -300, 14, 278, fill="#ffffff", stroke="#334155", sw=1.6)
-    d.rect(238, -320, 390, 20, fill="#ffffff", stroke="#1e293b", sw=2.0)
+    # Centered 9,0 m² Cantilevered South Veranda (3,90 × 2,30 m — 0 POSTS! Steel beam in 2F floor!)
+    d.rect(238, -320, 390, 22, fill="#ffffff", stroke="#1e293b", sw=2.0)
     draw_picket_railing(d, 238, 628, 320, 102)
-    d.text(433, -570, "Syd-veranda 9,0 m² (3,90 × 2,30 m)", size=10.2, weight="700", fill="#047857")
+    d.text(433, -570, "Utkraget Syd-veranda 9,0 m² (0 stolper • stålbjelke i gulv)", size=9.8, weight="800", fill="#047857")
 
     d.rect(-WEST_D, -22, WEST_D + W_MAIN, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.8)
     d.dim_h(-WEST_D, 0, 75, "3,00 m vest", color="#059669", bold=True)

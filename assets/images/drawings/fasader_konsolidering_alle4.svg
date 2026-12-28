@@ -123,8 +123,7 @@
 <line x1="413.9" y1="639.7" x2="528.4" y2="639.7" stroke="#0f172a" stroke-width="2.2"/>
 <line x1="471.2" y1="639.7" x2="471.2" y2="714.6" stroke="#64748b" stroke-width="0.8"/>
 <text x="471.2" y="629.6" font-size="8.6" font-weight="800" fill="#0284c7" text-anchor="middle">NV glassbalkong (0 søyler)</text>
-<rect x="1119.5" y="714.6" width="165.6" height="14.4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
-<rect x="1270.7" y="729.0" width="10.1" height="200.2" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="1119.5" y="714.6" width="165.6" height="15.8" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
 <rect x="1119.5" y="641.2" width="165.6" height="5.8" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
 <rect x="1119.5" y="706.0" width="165.6" height="5.0" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
 <rect x="1126.0" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
@@ -142,7 +141,7 @@
 <rect x="1255.6" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
 <rect x="1266.4" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
 <rect x="1277.2" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
-<text x="1202.3" y="629.6" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">Syd-veranda 2,30 m</text>
+<text x="1202.3" y="629.6" font-size="9.2" font-weight="700" fill="#047857" text-anchor="middle">Syd-veranda 2,30 m (0 stolper)</text>
 <rect x="871.8" y="509.4" width="13.0" height="435.6" fill="#94a3b8" stroke="none" stroke-width="1.5" opacity="0.3"/>
 <rect x="528.4" y="505.8" width="343.4" height="439.2" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
 <line x1="528.4" y1="523.1" x2="871.8" y2="523.1" stroke="#e2e8f0" stroke-width="0.9"/>
@@ -278,8 +277,7 @@
 <line x1="2112.2" y1="289.1" x2="2112.2" y2="276.8" stroke="#0f172a" stroke-width="1.8"/>
 <line x1="2150.4" y1="289.1" x2="2150.4" y2="276.8" stroke="#0f172a" stroke-width="1.8"/>
 <rect x="2105.8" y="273.2" width="51.1" height="4.3" fill="#0f172a" stroke="#334155" stroke-width="1.3"/>
-<rect x="1664.4" y="714.6" width="165.6" height="14.4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
-<rect x="1668.7" y="729.0" width="10.1" height="200.2" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="1664.4" y="714.6" width="165.6" height="15.8" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
 <rect x="1664.4" y="641.2" width="165.6" height="5.8" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
 <rect x="1664.4" y="706.0" width="165.6" height="5.0" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
 <rect x="1670.9" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
@@ -297,7 +295,7 @@
 <rect x="1800.5" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
 <rect x="1811.3" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
 <rect x="1822.1" y="646.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
-<text x="1747.2" y="629.6" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">Syd-veranda 2,30 m</text>
+<text x="1747.2" y="629.6" font-size="9.2" font-weight="700" fill="#047857" text-anchor="middle">Syd-veranda 2,30 m (0 stolper)</text>
 <rect x="2669.5" y="714.6" width="151.2" height="230.4" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
 <line x1="2669.5" y1="731.9" x2="2820.7" y2="731.9" stroke="#e2e8f0" stroke-width="0.9"/>
 <line x1="2669.5" y1="749.2" x2="2820.7" y2="749.2" stroke="#e2e8f0" stroke-width="0.9"/>
@@ -621,9 +619,7 @@
 <line x1="684.3" y1="1370.1" x2="759.2" y2="1370.1" stroke="#94a3b8" stroke-width="0.6"/>
 <line x1="721.8" y1="1347.8" x2="721.8" y2="1415.5" stroke="#ffffff" stroke-width="3.4"/>
 <line x1="721.8" y1="1347.8" x2="721.8" y2="1415.5" stroke="#94a3b8" stroke-width="0.6"/>
-<rect x="587.1" y="1679.0" width="10.1" height="200.2" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
-<rect x="846.3" y="1679.0" width="10.1" height="200.2" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
-<rect x="581.4" y="1664.6" width="280.8" height="14.4" fill="#ffffff" stroke="#1e293b" stroke-width="2.0"/>
+<rect x="581.4" y="1664.6" width="280.8" height="15.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.0"/>
 <rect x="581.4" y="1591.2" width="280.8" height="5.8" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
 <rect x="581.4" y="1656.0" width="280.8" height="5.0" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
 <rect x="587.8" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
@@ -651,7 +647,7 @@
 <rect x="825.4" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
 <rect x="836.2" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
 <rect x="847.0" y="1596.9" width="4.3" height="59.0" fill="#ffffff" stroke="#475569" stroke-width="0.85"/>
-<text x="721.8" y="1484.6" font-size="10.2" font-weight="700" fill="#047857" text-anchor="middle">Syd-veranda 9,0 m² (3,90 × 2,30 m)</text>
+<text x="721.8" y="1484.6" font-size="9.8" font-weight="800" fill="#047857" text-anchor="middle">Utkraget Syd-veranda 9,0 m² (0 stolper • stålbjelke i gulv)</text>
 <rect x="194.0" y="1879.2" width="839.5" height="15.8" fill="#64748b" stroke="#334155" stroke-width="1.8" opacity="0.72"/>
 <line x1="194.0" y1="1949.0" x2="410.0" y2="1949.0" stroke="#059669" stroke-width="1.8"/>
 <line x1="194.0" y1="1941.8" x2="194.0" y2="1956.2" stroke="#059669" stroke-width="1.8"/>
