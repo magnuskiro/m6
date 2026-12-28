@@ -104,75 +104,68 @@ def draw_roof_overlay(pb: PlanBuilder, show_north_loft=False):
     pb.line(-ov, WEST_Y2 + ovy, X_VALLEY_TOP, WMID, stroke="#0284c7", sw=2.0, dash="8,5", opacity=0.85)
     pb.text(-160, WMID - 12, "Møne 8,38 m (36,8° • -50 cm)", size=9.2, weight="800", fill="#0369a1")
     pb.text(286, WMID - 12, "Gradrenne X=3,55", size=8.2, weight="800", fill="#0369a1")
-    # ALT 4 3,10 m north addition roof (32,7° parallel ridge at X=568,5, Z=5,11 m)
-    pb.rect(271 - 22, -310 - 30, (W_MAIN + 22) - (271 - 22), 340, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
-    pb.line(568.5, -340, 568.5, 0, stroke="#0284c7", sw=2.0, dash="10,5", opacity=0.84)
+    # ALT 4 6,00 × 3,30 m utv. (~3,00 m innv.) north addition roof (32,7° parallel ridge at X=566, Z=5,13 m)
+    pb.rect(266 - 22, -330 - 30, (W_MAIN + 22) - (266 - 22), 360, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
+    pb.line(566.0, -360, 566.0, 0, stroke="#0284c7", sw=2.0, dash="10,5", opacity=0.84)
     if not show_north_loft:
-        pb.text(568.5, -352, "32,7° saltak over 5,95 × 3,10 m ALT 4 (møne 5,11 m)", size=9.2, weight="800", fill="#0369a1")
+        pb.text(566.0, -372, "32,7° saltak over 6,00 × 3,30 m utv. (~3,00 m innv. • møne 5,13 m)", size=9.0, weight="800", fill="#0369a1")
 
 
 def draw_alt4_north_1etg(pb: PlanBuilder):
-    """Exact ALT 4 5,95 × 3,10 m North Addition (1. etg): 1,80 m portal + 1,30 m glass-bislag (M6×14) + flatt øst-biinngang -> Groventré."""
-    ann_t = 18
-    # 1) West: 1,80 m open portal (X=271..526, Y=-310..-130)
-    pb.rect(271, -310, 255, 180, fill="#f1f5f9", stroke="#334155", sw=2.2)
-    pb.rect(277, -304, 16, 16, fill="#ffffff", stroke="#0f172a", sw=1.8)
-    pb.rect(288, -280, 54, 96, fill="#ffffff", stroke="#0284c7", sw=1.3, rx=8)
-    pb.text(315, -230, "Vogn", size=8.6, weight="800", fill="#0369a1", rotate=-90)
-    draw_circle(pb, 422, -220, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
-    pb.text(422, -216, "Ø 1,50 m", size=9.6, weight="800", fill="#0284c7")
-    pb.text(398, -294, "REN HOVEDPORTAL (2,55 × 1,80 m)", size=8.8, weight="800", fill="#0369a1")
+    """Exact ALT 4 6,00 × 3,30 m utv. (~3,00 m innv. nordover + kledning): 1,80 m portal + 1,50 m glass-bislag + ~6,2 m² Groventré."""
+    ann_t = 22
+    # 1) West: 1,80 m open portal (X=266..526 = 2,60 m, Y=-330..-150)
+    pb.rect(266, -330, 260, 180, fill="#f1f5f9", stroke="#334155", sw=2.2)
+    pb.rect(272, -324, 16, 16, fill="#ffffff", stroke="#0f172a", sw=1.8)
+    pb.rect(284, -298, 54, 96, fill="#ffffff", stroke="#0284c7", sw=1.3, rx=8)
+    pb.text(311, -248, "Vogn", size=8.6, weight="800", fill="#0369a1", rotate=-90)
+    draw_circle(pb, 420, -240, 72, fill="none", stroke="#0284c7", sw=1.3, dash="5,4")
+    pb.text(420, -236, "Ø 1,50 m", size=9.6, weight="800", fill="#0284c7")
+    pb.text(396, -312, "REN HOVEDPORTAL (2,60 × 1,80 m)", size=8.6, weight="800", fill="#0369a1")
 
-    # 2) West-South: 1,30 m warm Glass-Bislag / Vindfang (X=271..526, Y=-130..0) w/ M6×14 west window + 110×42 bench!
-    pb.rect(271, -130, 255, 130, fill="#334155", stroke="#0f172a", sw=2.4)
-    pb.rect(289, -112, 219, 112, fill="#ffedd5", stroke="none")
+    # 2) West-South: 1,50 m utv. (~1,25 m innv.) warm Glass-Bislag / Vindfang (X=266..526, Y=-150..0) w/ M6×14 west window!
+    pb.rect(266, -150, 260, 150, fill="#334155", stroke="#0f172a", sw=2.4)
+    pb.rect(288, -128, 218, 128, fill="#ffedd5", stroke="none")
     pb.rect(352, -2, 118, 25, fill="#ffedd5", stroke="none")
-    pb.window_v(280, -95, -35, wall_t=18)
-    pb.text(255, -66, "M6×14", size=8.2, weight="800", fill="#0369a1", anchor="end")
-    pb.rect(291, -110, 42, 108, fill="#ffffff", stroke="#d97706", sw=1.6, rx=3)
-    pb.text(312, -56, "Benk 110×42", size=7.8, weight="800", fill="#92400e", rotate=-90)
-    # 1,5 main entrance door (north face Y=-130)
-    pb.door(496, -121, 96, "h_left_up", wall_t=18)
-    pb.rect(362, -130, 38, 18, fill="#e0f2fe", stroke="#0284c7", sw=1.5)
-    pb.text(422, -58, "VINDFANG", size=9.8, weight="800", fill="#c2410c")
-    pb.text(422, -42, "(~5,0 m² m/ sluse)", size=8.2, weight="700", fill="#9a3412")
+    pb.window_v(277, -105, -45, wall_t=ann_t)
+    pb.text(250, -76, "M6×14", size=8.2, weight="800", fill="#0369a1", anchor="end")
+    pb.rect(290, -124, 42, 120, fill="#ffffff", stroke="#d97706", sw=1.6, rx=3)
+    pb.text(311, -64, "Benk 120×42", size=7.8, weight="800", fill="#92400e", rotate=-90)
+    pb.door(496, -139, 96, "h_left_up", wall_t=ann_t)
+    pb.rect(362, -150, 38, ann_t, fill="#e0f2fe", stroke="#0284c7", sw=1.5)
+    pb.text(422, -68, "VINDFANG", size=9.8, weight="800", fill="#c2410c")
+    pb.text(422, -52, "(~5,4 m² m/ sluse)", size=8.2, weight="700", fill="#9a3412")
 
-    # 3) East: 3,40 × 3,10 m (X=526..866, Y=-310..0) — Flatt biinngang øst (Z=0,00) + Kjellertrapp + Varm Groventré (~5,6 m²)!
-    pb.rect(526, -310, 340, 310, fill="#334155", stroke="#0f172a", sw=2.5)
-    pb.rect(544, -292, 304, 94, fill="#e2e8f0", stroke="none")
-    pb.rect(758, -292, 90, 94, fill="#dbeafe", stroke="none")        # Flat repos Z=0,00
-    pb.rect(758, -198, 90, 50, fill="#e0f2fe", stroke="none")        # 2 steps up to 1F (+0,40)
-    pb.rect(544, -192, 206, 192, fill="#dcfce7", stroke="none")      # Warm Groventré west
-    pb.rect(750, -148, 98, 148, fill="#dcfce7", stroke="none")       # Warm Groventré east
-    pb.rect(526, -200, 232, 12, fill="#334155", stroke="#0f172a", sw=1.4)
-    pb.rect(748, -200, 10, 54, fill="#334155", stroke="#0f172a", sw=1.4)
-    pb.rect(748, -152, 100, 12, fill="#334155", stroke="#0f172a", sw=1.4)
-    # 10 steps down west to basement (X=758 -> 542)
-    pb.basement_stairs_h(544, -290, 214, 88)
-    pb.text(650, -244, "10 trinn ned (Ø→V)", size=8.0, weight="800", fill="#334155")
-    pb.text(803, -252, "Z=0,00", size=8.0, weight="800", fill="#15803d")
-    # 2 steps up south
-    pb.line(758, -173, 848, -173, stroke="#0284c7", sw=1.4)
-    pb.text(803, -179, "2 trinn↑", size=7.4, weight="800", fill="#0369a1")
-    # Windows & Doors on East/North of ALT 4
-    pb.window_h(620, 740, -310 + ann_t / 2, ann_t)
-    pb.window_v(W_MAIN - ann_t / 2, -128, -68, ann_t)
-    pb.door(W_MAIN - ann_t / 2, -195, 100, "v_up_right", wall_t=ann_t)
-    pb.door(760, -146, 80, "h_right_down", wall_t=12)
-    # Sliding door between Groventré and Vindfang/Sluse (X=526, Y=-110..-25)
-    pb.rect(518, -108, 16, 82, fill="#ffffff", stroke="#059669", sw=1.5)
-    pb.line(526, -108, 526, -26, stroke="#059669", sw=2.6, dash="6,3")
-    # Groventré furniture: 60 cm wash bench north (washer/dryer under!) + full coat/hook wall south!
-    pb.rect(548, -186, 196, 58, fill="#ffffff", stroke="#059669", sw=1.6, rx=3)
-    pb.text(646, -153, "Vaskebenk 60 cm (V+T)", size=8.0, weight="800", fill="#047857")
-    pb.rect(552, -42, 286, 36, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)
-    pb.text(695, -20, "Hel knagg-/hyllevegg (2,8 m)", size=8.0, weight="700", fill="#334155")
-    pb.text(648, -96, "GROVENTRÉ", size=11.0, weight="800", fill="#047857")
-    pb.text(648, -80, "5,6 m² (varmt gulv)", size=8.6, weight="700", fill="#059669")
-    # Flat outdoor slate pad outside east door
-    pb.rect(W_MAIN, -295, 95, 110, fill="#f0fdf4", stroke="#15803d", sw=1.5, dash="5,4")
-    pb.text(W_MAIN + 48, -242, "Flat Z=0,00", size=8.0, weight="800", fill="#15803d")
-    pb.text(W_MAIN + 48, -228, "100/210 dør", size=7.6, weight="700", fill="#047857")
+    # 3) East: 3,40 × 3,30 m utv. (~3,00 m innv.) — Flatt biinngang øst (Z=0,00) + Kjellertrapp + Varm Groventré (~6,2 m²)!
+    pb.rect(526, -330, 340, 330, fill="#334155", stroke="#0f172a", sw=2.5)
+    pb.rect(546, -308, 298, 94, fill="#e2e8f0", stroke="none")
+    pb.rect(756, -308, 88, 94, fill="#dbeafe", stroke="none")        # Flat repos Z=0,00
+    pb.rect(756, -214, 88, 50, fill="#e0f2fe", stroke="none")        # 2 steps up to 1F (+0,40)
+    pb.rect(546, -208, 202, 208, fill="#dcfce7", stroke="none")      # Warm Groventré west (~2,06 m innv. dybde!)
+    pb.rect(748, -164, 96, 164, fill="#dcfce7", stroke="none")       # Warm Groventré east
+    pb.rect(526, -216, 230, 12, fill="#334155", stroke="#0f172a", sw=1.4)
+    pb.rect(746, -216, 10, 54, fill="#334155", stroke="#0f172a", sw=1.4)
+    pb.rect(746, -168, 100, 12, fill="#334155", stroke="#0f172a", sw=1.4)
+    pb.basement_stairs_h(546, -306, 210, 88)
+    pb.text(650, -260, "10 trinn ned (Ø→V)", size=8.0, weight="800", fill="#334155")
+    pb.text(800, -266, "Z=0,00", size=8.0, weight="800", fill="#15803d")
+    pb.line(756, -189, 844, -189, stroke="#0284c7", sw=1.4)
+    pb.text(800, -195, "2 trinn↑", size=7.4, weight="800", fill="#0369a1")
+    pb.window_h(620, 740, -330 + ann_t / 2, ann_t)
+    pb.window_v(W_MAIN - ann_t / 2, -135, -75, ann_t)
+    pb.door(W_MAIN - ann_t / 2, -210, 100, "v_up_right", wall_t=ann_t)
+    pb.door(758, -162, 80, "h_right_down", wall_t=12)
+    pb.rect(518, -118, 16, 86, fill="#ffffff", stroke="#059669", sw=1.5)
+    pb.line(526, -118, 526, -32, stroke="#059669", sw=2.6, dash="6,3")
+    pb.rect(550, -200, 192, 58, fill="#ffffff", stroke="#059669", sw=1.6, rx=3)
+    pb.text(646, -167, "Vaskebenk 60 cm (V+T)", size=8.0, weight="800", fill="#047857")
+    pb.rect(552, -42, 284, 36, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)
+    pb.text(694, -20, "Hel knagg-/hyllevegg (2,8 m)", size=8.0, weight="700", fill="#334155")
+    pb.text(648, -104, "GROVENTRÉ", size=11.0, weight="800", fill="#047857")
+    pb.text(648, -88, "6,2 m² (~3,0 m innv.)", size=8.6, weight="700", fill="#059669")
+    pb.rect(W_MAIN, -310, 95, 110, fill="#f0fdf4", stroke="#15803d", sw=1.5, dash="5,4")
+    pb.text(W_MAIN + 48, -258, "Flat Z=0,00", size=8.0, weight="800", fill="#15803d")
+    pb.text(W_MAIN + 48, -244, "100/210 dør", size=7.6, weight="700", fill="#047857")
 
 
 def draw_stor_floor1(pb: PlanBuilder):
@@ -419,9 +412,9 @@ def draw_stor_floor1(pb: PlanBuilder):
     # =========================================================================
     # 9. DIMENSIONS
     # =========================================================================
-    pb.dim_h(0, W_MAIN, -395, "8,66 m hovedkropp (ALT 4 nord-tilbygg 5,95 × 3,10 m)", bold=True)
-    pb.dim_h(-wd, 0, -395, "3,00 m vestfløy", color="#059669", bold=True)
-    pb.dim_v(1000, -310, 0, "3,10 m ALT 4", color="#dc2626", bold=True, text_offset=22)
+    pb.dim_h(0, W_MAIN, -415, "8,66 m hovedkropp (ALT 4 nord-tilbygg 6,00 × 3,30 m utv. / ~3,00 m innv.)", bold=True)
+    pb.dim_h(-wd, 0, -415, "3,00 m vestfløy", color="#059669", bold=True)
+    pb.dim_v(1000, -330, 0, "3,30 m (~3m innv.)", color="#dc2626", bold=True, text_offset=22)
     pb.dim_v(1000, 0, tl, "14,70 m hovedkropp (+3,04 m sør • 100 % speilsymmetrisk!)", bold=True, text_offset=22)
     pb.dim_v(-wd - WEST_SLATE - 42, 0, wy1, "4,30 m nord (eksist.)", color="#0284c7", bold=True)
     pb.dim_v(-wd - WEST_SLATE - 42, wy1, wy2, "6,10 m vestfløy (36,8° • møne 8,38 m)", color="#059669", bold=True)
@@ -482,15 +475,15 @@ def draw_stor_floor2(pb: PlanBuilder):
         pb.rect(cx_c, tl + 166, 40, 24, fill="#e0f2fe", stroke="#0284c7", sw=1.2, rx=4)
     pb.text(rx, tl + 32, "SYD-VERANDA — 9,0 m² (0 STOLPER • utkraget!)", size=12.0, weight="800", fill="#047857")
 
-    # KOTT / LOFT NORD OVER ALT 4 (5,95 × 3,10 m = ~15,8 m² gulv, 32,7° tak -> 1,66 m møne!)
-    pb.rect(271, -310, W_MAIN - 271, 310, fill="#334155", stroke="#0f172a", sw=2.2)
-    pb.rect(289, -292, (W_MAIN - 18) - 289, 292, fill="#fefce8", stroke="#475569", sw=1.4, opacity=0.92)
-    pb.line(466, -292, 466, 0, stroke="#d97706", sw=1.4, dash="5,4")
-    pb.line(671, -292, 671, 0, stroke="#d97706", sw=1.4, dash="5,4")
+    # KOTT / LOFT NORD OVER ALT 4 (6,00 × 3,30 m utv. = ~17,0 m² gulv, 32,7° tak -> 1,68 m møne!)
+    pb.rect(266, -330, W_MAIN - 266, 330, fill="#334155", stroke="#0f172a", sw=2.2)
+    pb.rect(288, -308, (W_MAIN - 22) - 288, 308, fill="#fefce8", stroke="#475569", sw=1.4, opacity=0.92)
+    pb.line(464, -308, 464, 0, stroke="#d97706", sw=1.4, dash="5,4")
+    pb.line(668, -308, 668, 0, stroke="#d97706", sw=1.4, dash="5,4")
     pb.door(538, wo / 2, 70, "h_right_up", wall_t=wo)
     pb.text(573, -12, "Kottdør 70×140", size=8.2, weight="800", fill="#c2410c")
-    pb.text(568.5, -165, "KOTT / LOFT NORD (~15,8 m² gulv)", size=10.5, weight="800", fill="#0f172a")
-    pb.text(568.5, -145, "Over 3,10 m ALT 4 • 32,7° tak (1,66 m møne)", size=8.8, weight="700", fill="#0369a1")
+    pb.text(566.0, -175, "KOTT / LOFT NORD (~17,0 m² gulv)", size=10.5, weight="800", fill="#0f172a")
+    pb.text(566.0, -155, "Over 6×3 m ALT 4 (3,30 utv.) • 32,7° tak (1,68 m møne)", size=8.6, weight="700", fill="#0369a1")
 
     # =========================================================================
     # 3. ROOM ZONE TINTS (4 FULL BEDROOMS + GRAND VESTFLØY + SØRSTUE!)
@@ -647,8 +640,8 @@ def draw_stor_floor2(pb: PlanBuilder):
     # =========================================================================
     # 8. DIMENSIONS
     # =========================================================================
-    pb.dim_h(0, W_MAIN, -395, "8,66 m hovedkropp (+ 15,8 m² Kott/Loft Nord over ALT 4)", bold=True)
-    pb.dim_h(-wd, 0, -395, "3,00 m vestfløy", color="#059669", bold=True)
+    pb.dim_h(0, W_MAIN, -415, "8,66 m hovedkropp (+ 17,0 m² Kott/Loft Nord over 6×3 m ALT 4)", bold=True)
+    pb.dim_h(-wd, 0, -415, "3,00 m vestfløy", color="#059669", bold=True)
     pb.dim_h(sv_x, sv_x + sv_w, tl + sv_d + 48, "3,90 m (9,0 m² Syd-veranda — 0 STOLPER!)", color="#059669", bold=True)
     pb.dim_v(-wd - 75, 0, balc_n, "2,46 m", color="#64748b", bold=True)
     pb.dim_v(-wd - 75, balc_n, wy1, "1,84 m NV glass", color="#0284c7", bold=True)

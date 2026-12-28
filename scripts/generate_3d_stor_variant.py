@@ -48,12 +48,12 @@ CH_X1, CH_X2 = 135.0, 230.0
 CH_Y1, CH_Y2 = 695.0, 750.0
 CH_TOP = 928.0              # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,88 m hovedmøne!)
 
-# ALT 4 North Addition (3,10 m: Y = 1470 .. 1780)
-PX1, PX2 = 271.0, 526.0
+# ALT 4 North Addition (6,00 × 3,30 m utv. = ~3,00 m innv.: Y = 1470 .. 1800)
+PX1, PX2 = 266.0, 526.0
 NMX = (PX1 + W) / 2.0
-PYN = L + 310.0
+PYN = L + 330.0
 NZE = 320.0
-NZR = NZE + ((W - PX1) / 2.0) * T  # 511,0
+NZR = NZE + ((W - PX1) / 2.0) * T  # 512,6
 NOV = 30.0
 NZOV = NZE - 25.0 * T
 
@@ -167,15 +167,15 @@ def build_stor_3d(view: str, PW=1400, PH=900):
         sc.add_poly([(PX2, PYN, 0), (W, PYN, 0), (W, PYN, NZE), (PX2, PYN, NZE)], "#ffffff", stroke="#0f172a", sw=1.6, layer=3.2)
         sc.add_poly([(PX1, PYN, NZE), (W, PYN, NZE), (NMX, PYN, NZR)], "#f8fafc", stroke="#0f172a", sw=1.6, layer=3.5)
         g3.add_kors_north(sc, PYN, 620, 740, 130, 270, single=False, layer=3.8)
-        # Enclosed 1,30 m vestibule bislag on west (X=271, Y=L..L+130) + M6×14 window
+        # Enclosed 1,50 m vestibule bislag on west (X=266, Y=L..L+150) + M6×14 window
         if view == "nv":
-            sc.add_poly([(PX1, L, 0), (PX1, L + 130, 0), (PX1, L + 130, NZE), (PX1, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.6, layer=3.4)
-            add_kors_west(sc, PX1, L + 35, L + 95, 130, 270, single=True, layer=3.8)
+            sc.add_poly([(PX1, L, 0), (PX1, L + 150, 0), (PX1, L + 150, NZE), (PX1, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.6, layer=3.4)
+            add_kors_west(sc, PX1, L + 45, L + 105, 130, 270, single=True, layer=3.8)
             g3.add_column(sc, PX1 + 8, PYN - 8, 20, NZE, w=15.0, layer=3.7)
         if view == "no":
             sc.add_poly([(W, L, 0), (W, PYN, 0), (W, PYN, NZE), (W, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.6, layer=3.4)
-            g3.add_kors_east(sc, W, L + 68, L + 128, 130, 270, single=True, layer=3.8)
-            g3.add_east_door(sc, W, L + 195, L + 295, 4, 214, layer=3.8)
+            g3.add_kors_east(sc, W, L + 75, L + 135, 130, 270, single=True, layer=3.8)
+            g3.add_east_door(sc, W, L + 210, L + 310, 4, 214, layer=3.8)
         # Addition roof
         sc.add_poly([(NMX, L, NZR), (NMX, PYN + NOV, NZR), (PX1 - 25, PYN + NOV, NZOV), (PX1 - 25, L, NZOV)],
                     "#1e293b", stroke="#0f172a", sw=1.6, layer=4.0)

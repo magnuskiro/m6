@@ -38,9 +38,10 @@ W_CW = WY2 - WY1           # 477,0 cm
 WEST_D = 300.0             # 3,00 m west wing depth
 BALC_N = 186.0             # NV cantilevered glass balcony north edge = center mullion of 2F stair window (126..246 -> 186)!
 BALC_L = WY1 - BALC_N      # 159,0 cm
-PORCH_X1 = 271.0
+PORCH_X1 = 266.0              # 6,00 m bredde utvendig (X=266..866 = 3,40 m øst + 2,60 m vest portal/bislag!)
 PORCH_X2 = 526.0
-NORTH_D = 210.0
+NORTH_D = 330.0               # ALT 4: 3,30 m utvendig (~3,00 m innvendig nordover + ny yttervegg/kledning!)
+BISLAG_D = 150.0              # 1,50 m lukket glass-bislag/vindfang bak + 1,80 m åpen portal foran!
 Z_FLOOR1 = 40.0            # OK gulv 1. etg = +40 cm over terreng (±0,00 intern referanse)
 Z_FLOOR2 = 320.0
 Z_EAVES = 610.0
@@ -172,21 +173,26 @@ def draw_west_konsolidering(d: ElevDraw):
     d.rect(-260, -1020, 1660, 1020, fill="#f0f9ff", opacity=0.40)
     draw_terrain_lines(d, -260, 1400)
 
-    # North 1-story overbygg peeking on LEFT:
-    # 2,55 m behind the open portal sits the SOLID white clapboard inner wall (PX2, Kjellertrapp/Utebod) in soft porch shadow!
-    d.rect(-NORTH_D, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES - 22, fill="#f1f5f9", stroke="#475569", sw=1.4)
+    # ALT 4 6,00 × 3,30 m utv. (~3,00 m innv.) Nord-tilbygg peeking on LEFT:
+    # 1,80 m åpen portal (-330..-150) foran + 1,50 m lukket glass-bislag (-150..0) m/ M6×14 vestvindu!
+    d.rect(-NORTH_D, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES - 22, fill="#e2e8f0", stroke="#475569", sw=1.4)
     d.siding(-NORTH_D, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES - 40)
     d.rect(-NORTH_D, -40, NORTH_D, 18, fill="#64748b", stroke="#334155", sw=1.2)
-    # Front portal plane (X=271): 16 cm white corner post + 14 cm white header beam + 22 cm slate landing
-    d.rect(-NORTH_D, -Z_NORTH_EAVES, NORTH_D, 14, fill="#ffffff", stroke="#1e293b", sw=1.5)
+    # 1,50 m enclosed glass-bislag / vindfang (-150..0) + centered M6×14 west window (-105..-45)
+    d.rect(-BISLAG_D, -Z_NORTH_EAVES, BISLAG_D, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.3)
+    d.siding(-BISLAG_D, -Z_NORTH_EAVES, BISLAG_D, Z_NORTH_EAVES - 40)
+    d.rect(-BISLAG_D, -40, BISLAG_D, 40, fill="#475569", stroke="#1e293b", sw=1.5)
+    draw_kors_win_12(d, -105, -270, 60, 140, single=True)
+    # Front portal plane (X=266): 16 cm white corner post + 14 cm white header beam + 22 cm slate landing
+    d.rect(-NORTH_D, -Z_NORTH_EAVES, NORTH_D - BISLAG_D, 14, fill="#ffffff", stroke="#1e293b", sw=1.5)
     d.rect(-NORTH_D, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.6)
-    d.rect(-NORTH_D, -22, NORTH_D, 22, fill="#94a3b8", stroke="#334155", sw=1.4)
+    d.rect(-NORTH_D, -22, NORTH_D - BISLAG_D, 22, fill="#94a3b8", stroke="#334155", sw=1.4)
     z_ov_nw = Z_NORTH_EAVES - 30.0 * T_NORTH  # 300.7 cm (30 cm symmetric west roof overhang)
     d.poly([(-NORTH_D - 30, -z_ov_nw), (0, -z_ov_nw), (0, -Z_NORTH_RIDGE), (-NORTH_D - 30, -Z_NORTH_RIDGE)],
            fill="#1e293b", stroke="#0f172a", sw=2)
     for ry in range(int(-Z_NORTH_RIDGE) + 22, int(-z_ov_nw), 26):
         d.line(-NORTH_D - 26, ry, -2, ry, stroke="#334155", sw=0.9)
-    d.text(-NORTH_D / 2 - 15, -Z_NORTH_RIDGE - 18, "Nord-overbygg (32,7°)", size=9.8, weight="700", fill="#0369a1")
+    d.text(-NORTH_D / 2 - 15, -Z_NORTH_RIDGE - 18, "ALT 4 6×3m (~3,30 utv.)", size=9.2, weight="800", fill="#0369a1")
 
     # Main 11,66 m west wall
     d.rect(0, -Z_EAVES, TOTAL_L, Z_EAVES, fill="#ffffff", stroke="#1e293b", sw=2.5)
@@ -271,7 +277,7 @@ def draw_west_konsolidering(d: ElevDraw):
     draw_kote(d, -195, Z_FLOOR1, "1F C+26,8 (+0,4)", align_right=False)
     draw_kote(d, -195, 0.0, "Planert C+26,4", align_right=False)
 
-    d.dim_h(-NORTH_D, 0, 75, "2,10 m", color="#ea580c", bold=True)
+    d.dim_h(-NORTH_D, 0, 75, "3,30 m (~3m innv.)", color="#dc2626", bold=True)
     d.dim_h(0, BALC_N, 75, "1,86", color="#475569")
     d.dim_h(BALC_N, WY1, 75, "1,59 (Balk.)", color="#0284c7", bold=True)
     d.dim_h(WY1, WY2, 75, "4,77 m (2-etg Vestfløy ALT B)", color="#0f172a", bold=True)
@@ -299,18 +305,19 @@ def draw_east_konsolidering(d: ElevDraw):
     draw_picket_railing(d, -230, 0, 320, 102)
     d.text(-115, -438, "Syd-veranda 2,30 m (0 stolper)", size=9.2, weight="700", fill="#047857")
 
-    # 1-story NORTH OVERBYGG (2,10 m) + FLAT ground-level east door (110/210, Z=0,00 — ZERO concrete pit/railing!)
+    # ALT 4 6,00 × 3,30 m utv. (~3,00 m innv.) NORD-TILBYGG + M6×14 østvindu + FLAT østdør (100/210, Z=0,00!)
     d.rect(TOTAL_L, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.4)
     d.siding(TOTAL_L, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES - 40)
     d.rect(TOTAL_L, -40, NORTH_D, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # Centered flat ground-level door (110×210, threshold Z=+4 -> top Z=+214, clean flat slate pad!)
-    d.rect(TOTAL_L + 50, -214, 110, 210, fill="#f8fafc", stroke="#1e293b", sw=1.8)
-    d.rect(TOTAL_L + 64, -200, 82, 92, fill="#dbeafe", stroke="#475569", sw=1.0)
-    d.line(TOTAL_L + 64, -168, TOTAL_L + 146, -168, stroke="#ffffff", sw=2.6)
-    d.line(TOTAL_L + 105, -200, TOTAL_L + 105, -108, stroke="#ffffff", sw=2.6)
-    d.rect(TOTAL_L + 64, -96, 82, 82, fill="none", stroke="#94a3b8", sw=1.0)
-    d.text(TOTAL_L + 105, -230, "Kjeller-/boddør (110/210)", size=8.6, weight="700", fill="#334155")
-    d.text(TOTAL_L + 105, 22, "Flatt Z=0,00 (0 grop!)", size=8.0, weight="800", fill="#15803d")
+    # Slim M6×14 Groventré east window (TOTAL_L + 75..135) + flat ground-level east door (TOTAL_L + 210..310, Z=0,00!)
+    draw_kors_win_12(d, TOTAL_L + 75, -270, 60, 140, single=True)
+    d.rect(TOTAL_L + 210, -214, 100, 210, fill="#f8fafc", stroke="#1e293b", sw=1.8)
+    d.rect(TOTAL_L + 224, -200, 72, 86, fill="#dbeafe", stroke="#475569", sw=1.0)
+    d.line(TOTAL_L + 224, -168, TOTAL_L + 296, -168, stroke="#ffffff", sw=2.4)
+    d.line(TOTAL_L + 260, -200, TOTAL_L + 260, -114, stroke="#ffffff", sw=2.4)
+    d.rect(TOTAL_L + 224, -102, 72, 84, fill="none", stroke="#94a3b8", sw=1.0)
+    d.text(TOTAL_L + 260, -230, "Groventré/kjeller (100/210)", size=8.0, weight="700", fill="#334155")
+    d.text(TOTAL_L + 260, 22, "Flatt Z=0,00 (0 grop!)", size=8.0, weight="800", fill="#15803d")
     # North extension 32,7° roof
     d.poly([(TOTAL_L, -Z_NORTH_EAVES), (TOTAL_L + NORTH_D + 30, -Z_NORTH_EAVES),
             (TOTAL_L + NORTH_D + 30, -Z_NORTH_RIDGE), (TOTAL_L, -Z_NORTH_RIDGE)],
@@ -364,7 +371,7 @@ def draw_east_konsolidering(d: ElevDraw):
     d.rect(-250, -22, 250, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
     d.dim_h(-230, 0, 142, "2,30 m", color="#059669", bold=True)
     d.dim_h(0, TOTAL_L, 142, "11,66 m (4 vindusakser + 3 like 120×80 kjellervinduer i 75 cm lysgraver)", bold=True)
-    d.dim_h(TOTAL_L, TOTAL_L + NORTH_D, 142, "2,10 m nord", color="#ea580c", bold=True)
+    d.dim_h(TOTAL_L, TOTAL_L + NORTH_D, 142, "3,30 m ALT 4", color="#dc2626", bold=True)
     d.text(583, -1055, "FASADE ØST — NYTT TILTAK (3× 120×80 KJELLERVINDUER + ADSKILT TRAPP • 1:100)", size=20.5, weight="800", fill="#0f172a")
     d.text(583, -1024, "3 helt like 120×80 kjellervinduer i drenerte lysgraver (1,80 m klar av kjellertrapp i nord-overbygg!)", size=11.5, weight="600", fill="#059669")
 
@@ -530,15 +537,15 @@ def draw_north_konsolidering(d: ElevDraw):
     d.poly([(-ov_n, z_ov_n), (nx_mid, -Z_NORTH_RIDGE - 13), (px_r + ov_n, z_ov_n),
             (px_r + ov_n - 9, z_ov_n + 9), (nx_mid, -Z_NORTH_RIDGE + 4), (-ov_n + 9, z_ov_n + 9)],
            fill="#1e293b", stroke="#0f172a", sw=1.9)
-    d.text(nx_mid, -Z_NORTH_RIDGE - 22, "32,7° parallelt saltak (møne +5,11)", size=9.8, weight="700", fill="#ea580c")
+    d.text(nx_mid, -Z_NORTH_RIDGE - 22, "32,7° parallelt saltak (6,00 m • møne +5,13)", size=9.6, weight="700", fill="#ea580c")
 
     d.rect(W_MAIN, -22, WEST_D, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.4)
-    d.dim_h(0, px_l, 75, "3,40 m (Kjeller+bod)", color="#ea580c", bold=True)
-    d.dim_h(px_l, px_r, 75, "2,55 m (Portal 1,5-dør)", color="#0369a1", bold=True)
-    d.dim_h(px_r, W_MAIN, 75, "2,71 m fri", color="#047857", bold=True)
+    d.dim_h(0, px_l, 75, "3,40 m (Groventré/kj.)", color="#ea580c", bold=True)
+    d.dim_h(px_l, px_r, 75, "2,60 m (Portal+bislag)", color="#0369a1", bold=True)
+    d.dim_h(px_r, W_MAIN, 75, "2,66 m fri", color="#047857", bold=True)
     d.dim_h(W_MAIN, W_MAIN + WEST_D, 75, "3,00 m vestfløy + NV balkong", color="#0284c7", bold=True)
-    d.text(583, -1055, "FASADE NORD — NYTT TILTAK (1,5-DØR + NV GLASSBALKONG • 1:100)", size=20.5, weight="800", fill="#0f172a")
-    d.text(583, -1024, "5,95×2,10 m nord-overbygg (møne 5,11 m) • 1,5-ytterdør M14×23 • Utkraget NV glassbalkong (0 søyler • rammeløst glass)", size=11.5, weight="600", fill="#ea580c")
+    d.text(583, -1055, "FASADE NORD — NYTT TILTAK (ALT 4 6×3 m + NV GLASSBALKONG • 1:100)", size=20.0, weight="800", fill="#0f172a")
+    d.text(583, -1024, "6,00×3,30 m utv. (~3,00 m innv.) ALT 4 nord-tilbygg (møne 5,13 m) • 1,5-ytterdør M14×23 • Utkraget NV glassbalkong (0 søyler)", size=11.3, weight="600", fill="#ea580c")
 
 
 def main():

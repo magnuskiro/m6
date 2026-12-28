@@ -47,31 +47,29 @@ def add_garages_and_beech(sc: Scene3D, y_shift: float, base_layer: float, view: 
     # Only draw visible faces of New Garage to avoid back-face painter overlap
     if view in ("nv", "vest"):
         sc.add_poly([(gx1, gy1, z0), (gx1, gy2, z0), (gx1, gy2, z1f), (gx1, gy1, z1f)], "#64748b", stroke="#334155", sw=1.1, layer=l_new)
-        sc.add_poly([(gx1, gy1, z0), (gx2, gy1, z0), (gx2, gy1, z1f), (gx1, gy1, z1f)], "#64748b", stroke="#334155", sw=1.1, layer=l_new)
-        sc.add_poly([(gx1, gy1, z1f), (gx2, gy1, z1f), (gx2, gy1, ze), (gmx, gy1, zr), (gx1, gy1, ze)], "#f8fafc", stroke="#0f172a", sw=1.5, layer=l_new + 0.1)
+        # Only draw south gable & south bod door when camera is south of gy1 (e.g. "vest" view!)
+        if view == "vest":
+            sc.add_poly([(gx1, gy1, z0), (gx2, gy1, z0), (gx2, gy1, z1f), (gx1, gy1, z1f)], "#64748b", stroke="#334155", sw=1.1, layer=l_new)
+            sc.add_poly([(gx1, gy1, z1f), (gx2, gy1, z1f), (gx2, gy1, ze), (gmx, gy1, zr), (gx1, gy1, ze)], "#f8fafc", stroke="#0f172a", sw=1.5, layer=l_new + 0.1)
+            dx1, dx2 = gx1 + 48.0, gx1 + 148.0
+            sc.add_poly([(dx1 - 5, gy1 - 1.2, z1f), (dx2 + 5, gy1 - 1.2, z1f), (dx2 + 5, gy1 - 1.2, z1f + 215), (dx1 - 5, gy1 - 1.2, z1f + 215)],
+                        "#ffffff", stroke="#1e293b", sw=1.3, layer=l_new + 0.25, auto_shade=False)
+            sc.add_poly([(dx1, gy1 - 1.6, z1f + 2), (dx2, gy1 - 1.6, z1f + 2), (dx2, gy1 - 1.6, z1f + 210), (dx1, gy1 - 1.6, z1f + 210)],
+                        "#f8fafc", stroke="#0f172a", sw=1.4, layer=l_new + 0.27, auto_shade=False)
+            sc.add_poly([(dx1 + 14, gy1 - 2.0, z1f + 115), (dx2 - 14, gy1 - 2.0, z1f + 115),
+                         (dx2 - 14, gy1 - 2.0, z1f + 196), (dx1 + 14, gy1 - 2.0, z1f + 196)],
+                        "#93c5fd", stroke="#1e293b", sw=1.0, layer=l_new + 0.29, auto_shade=False)
+            sc.add_line((0.5 * (dx1 + dx2), gy1 - 2.3, z1f + 115), (0.5 * (dx1 + dx2), gy1 - 2.3, z1f + 196), stroke="#ffffff", sw=1.6, layer=l_new + 0.30)
+            sc.add_line((dx1 + 14, gy1 - 2.3, z1f + 155), (dx2 - 14, gy1 - 2.3, z1f + 155), stroke="#ffffff", sw=1.6, layer=l_new + 0.30)
+            gs.add_kors_south(sc, gy1, gmx - 55, gmx + 55, ze + 35, ze + 145, single=False, layer=l_new + 0.25)
         sc.add_poly([(gx1, gy1, z1f), (gx1, gy2, z1f), (gx1, gy2, ze), (gx1, gy1, ze)], "#ffffff", stroke="#0f172a", sw=1.6, layer=l_new + 0.15)
         # West wall: ONLY 2× 2,75 m SUV garage doors + 1 centered bod window (NO exterior door on west wall!)
         for py1, py2 in [(gy1 + 315, gy1 + 590), (gy1 + 640, gy1 + 915)]:
             sc.add_poly([(gx1 - 1.0, py1, z1f), (gx1 - 1.0, py2, z1f), (gx1 - 1.0, py2, z1f + 240), (gx1 - 1.0, py1, z1f + 240)],
                         "#f1f5f9", stroke="#334155", sw=1.4, layer=l_new + 0.25, auto_shade=False)
-            # Subtle horizontal sectional door lines
             for dz in (60, 120, 180):
                 sc.add_line((gx1 - 1.4, py1 + 4, z1f + dz), (gx1 - 1.4, py2 - 4, z1f + dz), stroke="#94a3b8", sw=0.9, layer=l_new + 0.27)
         gs.add_kors_west(sc, gx1, gy1 + 108, gy1 + 208, z1f + 95, z1f + 215, single=False, layer=l_new + 0.25)
-        # SOUTH GABLE WALL (Y = gy1): Exterior bod door (100 × 210 cm) at FAR-WEST corner (X = gx1+48..gx1+148) — shortest path to Groventré!
-        dx1, dx2 = gx1 + 48.0, gx1 + 148.0
-        sc.add_poly([(dx1 - 5, gy1 - 1.2, z1f), (dx2 + 5, gy1 - 1.2, z1f), (dx2 + 5, gy1 - 1.2, z1f + 215), (dx1 - 5, gy1 - 1.2, z1f + 215)],
-                    "#ffffff", stroke="#1e293b", sw=1.3, layer=l_new + 0.25, auto_shade=False)
-        sc.add_poly([(dx1, gy1 - 1.6, z1f + 2), (dx2, gy1 - 1.6, z1f + 2), (dx2, gy1 - 1.6, z1f + 210), (dx1, gy1 - 1.6, z1f + 210)],
-                    "#f8fafc", stroke="#0f172a", sw=1.4, layer=l_new + 0.27, auto_shade=False)
-        # Upper 4-pane glass in south bod door
-        sc.add_poly([(dx1 + 14, gy1 - 2.0, z1f + 115), (dx2 - 14, gy1 - 2.0, z1f + 115),
-                     (dx2 - 14, gy1 - 2.0, z1f + 196), (dx1 + 14, gy1 - 2.0, z1f + 196)],
-                    "#93c5fd", stroke="#1e293b", sw=1.0, layer=l_new + 0.29, auto_shade=False)
-        sc.add_line((0.5 * (dx1 + dx2), gy1 - 2.3, z1f + 115), (0.5 * (dx1 + dx2), gy1 - 2.3, z1f + 196), stroke="#ffffff", sw=1.6, layer=l_new + 0.30)
-        sc.add_line((dx1 + 14, gy1 - 2.3, z1f + 155), (dx2 - 14, gy1 - 2.3, z1f + 155), stroke="#ffffff", sw=1.6, layer=l_new + 0.30)
-        # Discreet centered south loft gable window
-        gs.add_kors_south(sc, gy1, gmx - 55, gmx + 55, ze + 35, ze + 145, single=False, layer=l_new + 0.25)
         sc.add_poly([(gmx, gy1 - ov, zr), (gmx, gy2 + ov, zr), (gx1 - ov, gy2 + ov, zov), (gx1 - ov, gy1 - ov, zov)],
                     "#1e293b", stroke="#0f172a", sw=1.6, layer=l_new + 0.4)
     else:
@@ -136,6 +134,18 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
         tgt = (650.0, 1120.0 + y_shift * 0.5, 360.0)
         sun = (0.75, 0.35, 0.55)
         fov = 48.0
+    elif view == "nord":
+        # Direct eye-level North (N) view showing exact 6,00 × 3,30 m utv. (~3,00 m innv.) ALT 4 depth + 1,50 m glass-bislag!
+        pos = (280.0, 3250.0 + y_shift, 220.0)
+        tgt = (320.0, 1166.0 + y_shift, 330.0)
+        sun = (0.35, 0.72, 0.58)
+        fov = 44.0
+    elif view == "innkjoring":
+        # Driveway entrance from Myrteveien looking straight south past G1 + beech + new 6,9×9,9 garage to ALT 4 6×3 m!
+        pos = (260.0, 3850.0 + y_shift, 220.0)
+        tgt = (340.0, 1400.0 + y_shift, 310.0)
+        sun = (0.35, 0.72, 0.58)
+        fov = 54.0
 
     cam = Camera3D(pos=pos, target=tgt, fov_deg=fov, cx=PW / 2.0, cy=PH * 0.54, width=PW)
     sc = Scene3D(cam)
@@ -147,9 +157,10 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
     sc.add_poly([(-450, 1476 + y_shift, 2), (1050, 1476 + y_shift, 2), (1050, 3350 + y_shift, 2), (-450, 3350 + y_shift, 2)],
                 "#e7e5e4", stroke="none", sw=0, layer=-1.5, auto_shade=False)
 
-    # Layer ordering: in NV/Vest, garages are BEHIND/LEFT of house -> layer 0.5; in NØ/Øst, new garage is slightly closer on right -> layer 9.0!
-    g_layer = 9.0 if view in ("no", "ost") else 0.5
-    add_garages_and_beech(sc, y_shift, base_layer=g_layer, view=view)
+    # Layer ordering: in NV/Vest, garages are BEHIND/LEFT of house -> layer 0.5; in NØ/Øst/Innkjoring, garages are closer -> layer 9.0!
+    if view != "nord":
+        g_layer = 9.0 if view in ("no", "ost", "innkjoring") else 0.5
+        add_garages_and_beech(sc, y_shift, base_layer=g_layer, view="nv" if view in ("nv", "vest", "innkjoring") else view)
 
     # Draw Main House (Stor or Liten) into sc!
     if is_stor:
@@ -166,11 +177,11 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
         sc.add_poly([(0, L, 0), (W, L, 0), (W, L, ZE), (RX, L, ZR), (0, L, ZE)], "#f8fafc", stroke="#1e293b", sw=1.7, layer=2.0)
         g3.add_kors_north(sc, L, 373, 493, 658, 768, single=False, layer=2.4)
         g3.add_kors_north(sc, L, 110, 230, 410, 550, single=False, layer=2.4)
-        # ALT 4 3.10 m North Addition
+        # ALT 4 6,00 × 3,30 m utv. (~3,00 m innv.) North Addition
         sc.add_poly([(PX2, PYN, 0), (W, PYN, 0), (W, PYN, NZE), (PX2, PYN, NZE)], "#ffffff", stroke="#0f172a", sw=1.5, layer=3.0)
         sc.add_poly([(PX1, PYN, NZE), (W, PYN, NZE), (NMX, PYN, NZR)], "#f8fafc", stroke="#0f172a", sw=1.5, layer=3.2)
-        sc.add_poly([(PX1, L, 0), (PX1, L + 130, 0), (PX1, L + 130, NZE), (PX1, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.5, layer=3.2)
-        gs.add_kors_west(sc, PX1, L + 35, L + 95, 130, 270, single=True, layer=3.5)
+        sc.add_poly([(PX1, L, 0), (PX1, L + 150, 0), (PX1, L + 150, NZE), (PX1, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.5, layer=3.2)
+        gs.add_kors_west(sc, PX1, L + 45, L + 105, 130, 270, single=True, layer=3.5)
         g3.add_column(sc, PX1 + 8, PYN - 8, 20, NZE, w=14.0, layer=3.5)
         sc.add_poly([(NMX, L, NZR), (NMX, PYN + NOV, NZR), (PX1 - 25, PYN + NOV, NZOV), (PX1 - 25, L, NZOV)], "#1e293b", stroke="#0f172a", sw=1.5, layer=3.8)
         sc.add_poly([(NMX, L, NZR), (NMX, PYN + NOV, NZR), (W + 25, PYN + NOV, NZOV), (W + 25, L, NZOV)], "#1e293b", stroke="#0f172a", sw=1.5, layer=3.8)
@@ -203,7 +214,7 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
         sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=2.8)
         g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=2.9)
     else:
-        v_house = "nv" if view in ("nv", "vest") else "no"
+        v_house = "n" if view in ("nord", "innkjoring") else ("nv" if view in ("nv", "vest") else "no")
         g3.add_main_house_shell(sc, v_house)
         g3.add_main_roof(sc, v_house)
         g3.add_west_wing_and_veranda(sc, v_house)
@@ -228,6 +239,8 @@ def main():
     render_context_view("liten", "vest", "/tmp/ref_3d_ctx_liten_vest.png")
     render_context_view("liten", "no", "/tmp/ref_3d_ctx_liten_no.png")
     render_context_view("liten", "ost", "/tmp/ref_3d_ctx_liten_ost.png")
+    render_context_view("liten", "nord", "/tmp/ref_3d_nord_alt4_6x3.png")
+    render_context_view("liten", "innkjoring", "/tmp/ref_3d_innkjoring_alt4_6x3.png")
     render_context_view("stor", "nv", "/tmp/ref_3d_ctx_stor_nv.png")
     render_context_view("stor", "vest", "/tmp/ref_3d_ctx_stor_vest.png")
 

@@ -37,7 +37,7 @@ S_WY2 = 1040.0             # 6,10 m wide west cross-gable wing!
 S_W_CW = S_WY2 - S_WY1     # 610,0 cm
 S_WMID = (S_WY1 + S_WY2) / 2.0  # 735,0 cm
 S_WEST_D = 300.0
-S_NORTH_D = 310.0          # ALT 4 3,10 m north addition!
+S_NORTH_D = 330.0          # ALT 4: 6,00 × 3,30 m utv. (~3,00 m innv. nordover + kledning!)
 S_BALC_N = 246.0           # Starts right at south edge of 2F stair window (126..246) -> 1,84 m deep (100 % clear of window!)
 S_Z_EAVES = 610.0
 S_T = math.tan(math.radians(32.7))
@@ -45,7 +45,7 @@ S_Z_RIDGE_MAIN = S_Z_EAVES + 433.0 * S_T          # 888,0 cm
 S_Z_RIDGE_WING = S_Z_RIDGE_MAIN - 50.0            # 838,0 cm (KUN 50 cm lavere enn hovedmøne 8,88 m -> 36,8° tverrgavl!)
 S_T_WING = (S_Z_RIDGE_WING - S_Z_EAVES) / (S_W_CW / 2.0)  # 228 / 305 = 0.74754 (36,78°!)
 S_Z_N_EAVES = 320.0
-S_Z_N_RIDGE = S_Z_N_EAVES + ((S_W_MAIN - 271.0) / 2.0) * S_T  # 511,0 cm
+S_Z_N_RIDGE = S_Z_N_EAVES + ((S_W_MAIN - 266.0) / 2.0) * S_T  # 512,6 cm (6,00 m bredde!)
 # UNMOVED EXISTING 1947 CHIMNEY: X=135..230, Y_plan=720..775 cm (straddles 6,10 m cross-gable ridge Y_plan=735!)
 S_CHIM_Y1, S_CHIM_Y2 = 720.0, 775.0
 S_CHIM_TOP = 928.0                                # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,88 m hovedmøne, TEK17 OK!)
@@ -61,18 +61,15 @@ def draw_west_stor(d: ElevDraw):
     d.siding(0, -S_Z_EAVES, S_TOTAL_L, S_Z_EAVES - 40)
     d.rect(0, -40, S_TOTAL_L, 40, fill="#475569", stroke="#1e293b", sw=1.5)
 
-    # ALT 4 3,10 m North Addition on LEFT (-310..0): 1,80 m open portal (-310..-130) + 1,30 m glass-bislag (-130..0) w/ M6×14!
-    # Back inner recessed wall behind open portal
+    # ALT 4 6,00 × 3,30 m utv. (~3,00 m innv.) North Addition on LEFT (-330..0): 1,80 m open portal + 1,50 m glass-bislag w/ M6×14!
     d.rect(-S_NORTH_D, -S_Z_N_EAVES, S_NORTH_D, S_Z_N_EAVES, fill="#e2e8f0", stroke="#0f172a", sw=2.0)
     d.siding(-S_NORTH_D, -S_Z_N_EAVES, S_NORTH_D, S_Z_N_EAVES - 40)
-    # 1,30 m enclosed vestibule bislag (-130..0) + slim M6×14 west window (-95..-35)
-    d.rect(-130, -S_Z_N_EAVES, 130, S_Z_N_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.4)
-    d.siding(-130, -S_Z_N_EAVES, 130, S_Z_N_EAVES - 40)
-    d.rect(-130, -40, 130, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    fk.draw_kors_win_12(d, -95, -270, 60, 140, single=True)
-    # Slim white NW corner post at -306
-    d.rect(-306, -S_Z_N_EAVES, 14, S_Z_N_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.6)
-    d.rect(-310, -22, 180, 22, fill="#64748b", stroke="#334155", sw=1.4)
+    d.rect(-150, -S_Z_N_EAVES, 150, S_Z_N_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.4)
+    d.siding(-150, -S_Z_N_EAVES, 150, S_Z_N_EAVES - 40)
+    d.rect(-150, -40, 150, 40, fill="#475569", stroke="#1e293b", sw=1.5)
+    fk.draw_kors_win_12(d, -105, -270, 60, 140, single=True)
+    d.rect(-S_NORTH_D + 4, -S_Z_N_EAVES, 14, S_Z_N_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.6)
+    d.rect(-S_NORTH_D, -22, S_NORTH_D - 150, 22, fill="#64748b", stroke="#334155", sw=1.4)
     # 32,7° north roof over full 3,10 m
     z_ov_n = S_Z_N_EAVES - 30.0 * S_T
     d.poly([(-S_NORTH_D - 30, -z_ov_n), (0, -z_ov_n), (0, -S_Z_N_RIDGE), (-S_NORTH_D - 30, -S_Z_N_RIDGE)],
@@ -142,7 +139,7 @@ def draw_west_stor(d: ElevDraw):
            fill="#0f172a", stroke="#0f172a", sw=1.5)
 
     # Dimensions
-    d.dim_h(-S_NORTH_D, 0, 58, "3,10 m ALT 4", color="#dc2626", bold=True)
+    d.dim_h(-S_NORTH_D, 0, 58, "3,30 m (~3m innv.)", color="#dc2626", bold=True)
     d.dim_h(0, S_WY1, 58, "4,30 m nord (eksist.)", color="#0284c7", bold=True)
     d.dim_h(S_WY1, S_WY2, 58, "6,10 m tverrfløy vest (36,8°)", color="#059669", bold=True)
     d.dim_h(S_WY2, S_TOTAL_L, 58, "4,30 m sør (speilet!)", color="#0284c7", bold=True)
@@ -218,7 +215,7 @@ def draw_east_stor(d: ElevDraw):
 
     d.dim_h(-230, 0, 108, "2,30 m", color="#047857", bold=True)
     d.dim_h(0, S_TOTAL_L, 108, "14,70 m østfasade (5 vindusakser + 4 like lysgraver)", bold=True)
-    d.dim_h(S_TOTAL_L, S_TOTAL_L + S_NORTH_D, 108, "3,10 m ALT 4", color="#dc2626", bold=True)
+    d.dim_h(S_TOTAL_L, S_TOTAL_L + S_NORTH_D, 108, "3,30 m ALT 4", color="#dc2626", bold=True)
     d.text(S_TOTAL_L / 2.0, -1060, "STOR VARIANT — FASADE ØST (14,70 m + 3,10 m ALT 4 • 1:100)", size=21, weight="800", fill="#0f172a")
     d.text(S_TOTAL_L / 2.0, -1028, "5 symmetriske vindusakser • 4 like 120×80 kjellervinduer i lysgraver • 0-stolper Syd-veranda • Flat øst-inngang Z=0,00", size=11.5, weight="600", fill="#059669")
 

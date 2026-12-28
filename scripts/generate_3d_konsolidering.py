@@ -44,11 +44,12 @@ Z_RIDGE_WING = Z_EAVES + 238.5 * T_MAIN            # 763,1 cm (4,77 m bred tverr
 X_VALLEY_TOP = 238.5                               # Exact 45° valley meeting main slope (+33 cm clear chimney!)
 Z_OV = Z_EAVES - OV * T_MAIN                       # 571,5 cm
 
-# Unified 1-story north overbygg (5,95 × 2,10 m = 67 % av 8,66 m: 2,40 m portal + 3,40 m bod/kjeller + 3 ext. steps east — 27° subordinate symmetric gable!)
-PX1_REPO = 271.0                                   # Portal west edge & column (X=286 -> 96 cm free wall to 1F Trapp window!)
-PX1, PX2 = 271.0, 526.0                            # Full 5,80 m symmetric gable west edge (286) | Divider wall (526)
-NM_X = (PX1 + W_MAIN) / 2.0                        # 568,5 (exact center of 5,80 m symmetric gable!)
-PY_N = L_MAIN + 210.0                              # 1376,0 (2,10 m north of main house!)
+# ALT 4 6,00 × 3,30 m utv. (~3,00 m innv.) north addition: 3,40 m east Groventré/kjeller + 2,60 m west portal/bislag!
+PX1_REPO = 266.0                                   # 6,00 m bredde utvendig (X=266..866)
+PX1, PX2 = 266.0, 526.0                            # Full 6,00 m symmetric gable west edge (266) | Divider wall (526)
+NM_X = (PX1 + W_MAIN) / 2.0                        # 566,0 (exact center of 6,00 m symmetric gable!)
+PY_N = L_MAIN + 330.0                              # 1496,0 (3,30 m utv. = ~3,00 m innv. nordover + kledning!)
+BISLAG_Y = L_MAIN + 150.0                          # 1316,0 (1,50 m lukket glass-bislag bak + 1,80 m åpen portal foran!)
 T_NORTH = math.tan(math.radians(32.7))             # 32,7° parallel gable roof (100 % matches main roof & west cross-gable!)
 NZ_EAVES = 320.0                                   # Flushes 100 % with 2. etg floor deck Z=320 cm!
 NZ_RIDGE = NZ_EAVES + ((W_MAIN - PX1) / 2.0) * T_NORTH  # 511,0 cm (0,99 m below main eaves!)
@@ -352,53 +353,63 @@ def add_main_house_shell(sc: Scene3D, view: str):
         sc.add_kors_window_south(0, 353, 513, 322, 550, is_door=True, layer=3)
         sc.add_kors_window_south(0, 661, 781, 410, 550, layer=3)
         sc.add_kors_window_south(0, 373, 493, 658, 768, layer=3)
-        # Centered 9,0 m² South Veranda (3,90 × 2,30 m, white picket railing + 2 columns!)
-        sc.add_south_balcony(238.0, 628.0, depth=230.0, z_floor=320.0, layer=5, columns=True, rail_style="picket_white")
+        # Centered 9,0 m² South Veranda (3,90 × 2,30 m, white picket railing, 0 POSTS — cantilevered!)
+        sc.add_south_balcony(238.0, 628.0, depth=230.0, z_floor=320.0, layer=5, columns=False, rail_style="picket_white")
 
-    # NORTH GABLE (Y=1166, X=0..866) + UNIFIED 1-STORY NORTH OVERBYGG (6,22 × 2,10 m — mal: render_4hjorner_nordost.jpg!)
+    # NORTH GABLE (Y=1166, X=0..866) + ALT 4 6,00 × 3,30 m utv. (~3,00 m innv.) NORTH ADDITION!
     if view in ("nv", "no", "n"):
         sc.add_poly([(0, L_MAIN, 0), (W_MAIN, L_MAIN, 0), (W_MAIN, L_MAIN, 40), (0, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.3, layer=2)
         sc.add_poly([(0, L_MAIN, 40), (W_MAIN, L_MAIN, 40), (W_MAIN, L_MAIN, Z_EAVES), (RIDGE_X, L_MAIN, Z_RIDGE_MAIN), (0, L_MAIN, Z_EAVES)],
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         for sz in range(68, int(Z_EAVES) - 6, 28):
             sc.add_line((0, L_MAIN + 0.5, sz), (W_MAIN, L_MAIN + 0.5, sz), stroke="#cbd5e1", sw=0.65, layer=2, depth_bias=-2.0, opacity=0.65)
-        # Unified 1,5-ytterdør (M14×23: 42 cm side leaf WEST 328..370 + 96 cm main leaf EAST 370..466!)
-        add_entry_door_north(sc, L_MAIN, 328.0, 370.0, 466.0, 42.0, 268.0, layer=3)
         add_kors_north(sc, L_MAIN, 130, 190, 130, 270, single=True, layer=3)
         add_kors_north(sc, L_MAIN, 130, 250, 410, 550, single=False, layer=3)
         add_kors_north(sc, L_MAIN, 373, 493, 658, 768, single=False, layer=3)
 
-        # 1) Extended covered entrance portal floor (X=194..474 = 2,80 m wide -> flushes w/ west roof edge & fits stroller!)
-        sc.add_poly([(PX1_REPO, L_MAIN, 22), (PX2, L_MAIN, 22), (PX2, PY_N, 22), (PX1_REPO, PY_N, 22)],
-                    "#94a3b8", stroke="#334155", sw=1.3, layer=3)
-        sc.add_poly([(PX1_REPO, PY_N, 0), (PX2, PY_N, 0), (PX2, PY_N, 22), (PX1_REPO, PY_N, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3)
-        sc.add_poly([(PX1_REPO, L_MAIN, 0), (PX1_REPO, PY_N, 0), (PX1_REPO, PY_N, 22), (PX1_REPO, L_MAIN, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3)
-        # West corner column at X=194 under full 2,90 m symmetric eaves (Z=22..290)
+        # 1a) Enclosed 1,50 m warm Glass-Bislag / Vindfang (X=266..526, Y=L_MAIN..BISLAG_Y) w/ M14×23 1,5-ytterdør north + M6×14 west window!
+        sc.add_poly([(PX1, BISLAG_Y, 0), (PX2, BISLAG_Y, 0), (PX2, BISLAG_Y, 40), (PX1, BISLAG_Y, 40)], "#64748b", stroke="#334155", sw=1.2, layer=3.4)
+        sc.add_poly([(PX1, BISLAG_Y, 40), (PX2, BISLAG_Y, 40), (PX2, BISLAG_Y, NZ_EAVES), (PX1, BISLAG_Y, NZ_EAVES)],
+                    "#f8fafc", stroke="#1e293b", sw=1.6, layer=3.4)
+        add_entry_door_north(sc, BISLAG_Y, 340.0, 382.0, 478.0, 42.0, 268.0, layer=3.8)
+        if view in ("nv", "n"):
+            sc.add_poly([(PX1, L_MAIN, 0), (PX1, BISLAG_Y, 0), (PX1, BISLAG_Y, 40), (PX1, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.2, layer=3.6)
+            sc.add_poly([(PX1, L_MAIN, 40), (PX1, BISLAG_Y, 40), (PX1, BISLAG_Y, NZ_EAVES), (PX1, L_MAIN, NZ_EAVES)],
+                        "#ffffff", stroke="#1e293b", sw=1.7, layer=3.6)
+            sc.add_siding_west(PX1, L_MAIN, BISLAG_Y, 40, NZ_EAVES, step=28, layer=3.65)
+            # M6×14 slim west window on glass-bislag
+            sc.add_poly([(PX1 - 1.5, L_MAIN + 45, 130), (PX1 - 1.5, L_MAIN + 105, 130),
+                         (PX1 - 1.5, L_MAIN + 105, 270), (PX1 - 1.5, L_MAIN + 45, 270)],
+                        "#475569", stroke="#ffffff", sw=2.4, layer=3.9, auto_shade=False)
+            sc.add_line((PX1 - 2.0, L_MAIN + 45, 222), (PX1 - 2.0, L_MAIN + 105, 222), stroke="#ffffff", sw=2.0, layer=3.95)
+
+        # 1b) Front 1,80 m open covered portal (X=266..526, Y=BISLAG_Y..PY_N)
+        sc.add_poly([(PX1_REPO, BISLAG_Y, 22), (PX2, BISLAG_Y, 22), (PX2, PY_N, 22), (PX1_REPO, PY_N, 22)],
+                    "#94a3b8", stroke="#334155", sw=1.3, layer=3.2)
+        sc.add_poly([(PX1_REPO, PY_N, 0), (PX2, PY_N, 0), (PX2, PY_N, 22), (PX1_REPO, PY_N, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3.2)
+        sc.add_poly([(PX1_REPO, BISLAG_Y, 0), (PX1_REPO, PY_N, 0), (PX1_REPO, PY_N, 22), (PX1_REPO, BISLAG_Y, 22)], "#64748b", stroke="#334155", sw=1.1, layer=3.2)
         add_column(sc, PX1 + 9, PY_N - 10, 22, NZ_EAVES, w=16.0, layer=5)
-        # Full-width level portal eaves header beam (X=194..474 at Y=1376) + west beam (X=194, Y=1166..1376)
         sc.add_poly([(PX1, PY_N, NZ_EAVES - 14), (PX2, PY_N, NZ_EAVES - 14), (PX2, PY_N, NZ_EAVES), (PX1, PY_N, NZ_EAVES)],
                     "#ffffff", stroke="#1e293b", sw=1.3, layer=5)
-        sc.add_poly([(PX1, L_MAIN, NZ_EAVES - 14), (PX1, PY_N, NZ_EAVES - 14), (PX1, PY_N, NZ_EAVES), (PX1, L_MAIN, NZ_EAVES)],
+        sc.add_poly([(PX1, BISLAG_Y, NZ_EAVES - 14), (PX1, PY_N, NZ_EAVES - 14), (PX1, PY_N, NZ_EAVES), (PX1, BISLAG_Y, NZ_EAVES)],
                     "#f8fafc", stroke="#1e293b", sw=1.2, layer=5)
 
-        # 2) Enclosed Innebygd kjellernedgang + Utebod (X=474..866, Y=1166..1376, Z=0..278)
-        # West divider wall (X=474, Y=1166..1376) — visible from NV!
+        # 2) Enclosed Groventré + Kjellernedgang (X=526..866, Y=L_MAIN..PY_N = 3,40 × 3,30 m utv.)
         if view in ("nv", "n"):
-            sc.add_poly([(PX2, L_MAIN, 0), (PX2, PY_N, 0), (PX2, PY_N, 40), (PX2, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.2, layer=4)
-            sc.add_poly([(PX2, L_MAIN, 40), (PX2, PY_N, 40), (PX2, PY_N, NZ_EAVES), (PX2, L_MAIN, NZ_EAVES)],
+            sc.add_poly([(PX2, BISLAG_Y, 0), (PX2, PY_N, 0), (PX2, PY_N, 40), (PX2, BISLAG_Y, 40)], "#64748b", stroke="#334155", sw=1.2, layer=4)
+            sc.add_poly([(PX2, BISLAG_Y, 40), (PX2, PY_N, 40), (PX2, PY_N, NZ_EAVES), (PX2, BISLAG_Y, NZ_EAVES)],
                         "#f8fafc", stroke="#1e293b", sw=1.6, layer=4)
-            sc.add_siding_west(PX2, L_MAIN, PY_N, 40, NZ_EAVES, step=28, layer=4)
-        # East wall flush with main east facade (X=866, Y=1166..1376) + FLAT 110/210 Kjeller/Bod door (Z=0,00!) — ONLY visible from NO!
+            sc.add_siding_west(PX2, BISLAG_Y, PY_N, 40, NZ_EAVES, step=28, layer=4)
         if view == "no":
             sc.add_poly([(W_MAIN, L_MAIN, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (W_MAIN, L_MAIN, 40)], "#64748b", stroke="#334155", sw=1.3, layer=4)
             sc.add_poly([(W_MAIN, L_MAIN, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (W_MAIN, L_MAIN, NZ_EAVES)],
                         "#f8fafc", stroke="#1e293b", sw=1.8, layer=4)
             for sz in range(68, int(NZ_EAVES) - 6, 28):
                 sc.add_line((W_MAIN + 0.4, L_MAIN, sz), (W_MAIN + 0.4, PY_N, sz), stroke="#cbd5e1", sw=0.65, layer=4, depth_bias=-2.0, opacity=0.65)
-            # FLAT KJELLER-/BODINNGANG ØST (Z=0,00 — 0 utetrinn, 0 betonggrop, 0 rekkverk! 10 innv. trinn!)
-            sc.add_poly([(W_MAIN, L_MAIN + 40.0, 4), (W_MAIN + 115.0, L_MAIN + 40.0, 4), (W_MAIN + 115.0, L_MAIN + 170.0, 4), (W_MAIN, L_MAIN + 170.0, 4)],
+            add_kors_east(sc, W_MAIN, L_MAIN + 75, L_MAIN + 135, 130, 270, single=True, layer=5)
+            sc.add_poly([(W_MAIN, L_MAIN + 200.0, 4), (W_MAIN + 115.0, L_MAIN + 200.0, 4), (W_MAIN + 115.0, L_MAIN + 320.0, 4), (W_MAIN, L_MAIN + 320.0, 4)],
                         "#94a3b8", stroke="#475569", sw=1.1, layer=4.4)
-            add_east_door(sc, W_MAIN, L_MAIN + 50, L_MAIN + 160, 4.0, 214.0, layer=5)
+            add_east_door(sc, W_MAIN, L_MAIN + 210, L_MAIN + 310, 4.0, 214.0, layer=5)
         # North wall of enclosed Kjellernedgang + Utebod (Y=1376, X=526..866 = 3,40 m) + centered M12×14 kors-sprosse window (X=636..756)!
         sc.add_poly([(PX2, PY_N, 0), (W_MAIN, PY_N, 0), (W_MAIN, PY_N, 40), (PX2, PY_N, 40)], "#64748b", stroke="#334155", sw=1.3, layer=4)
         sc.add_poly([(PX2, PY_N, 40), (W_MAIN, PY_N, 40), (W_MAIN, PY_N, NZ_EAVES), (PX2, PY_N, NZ_EAVES)],
