@@ -32,9 +32,9 @@ def add_garages_and_beech(sc: Scene3D, y_shift: float, base_layer: float, view: 
     l_g1 = base_layer + 1.2 if view in ("nv", "vest") else -0.6
     l_beech = base_layer + 0.8 if view in ("nv", "vest") else -0.4
 
-    # 1. NEW 6.9 x 9.9 m DOUBLE GARAGE: X = 866..1556, Y = (1883..2873) + y_shift (4,07 m north of ALT 4!)
+    # 1. NEW 6.9 x 9.9 m DOUBLE GARAGE: X = 866..1556, Y = (1896..2886) + y_shift (EXACT 4,00 m north of 3,30 m ALT 4!)
     gx1, gx2 = 866.0, 1556.0
-    gy1, gy2 = 1883.0 + y_shift, 2873.0 + y_shift
+    gy1, gy2 = 1896.0 + y_shift, 2886.0 + y_shift
     gmx = 0.5 * (gx1 + gx2)
     z0 = 0.0
     z1f = 60.0
@@ -146,6 +146,12 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
         tgt = (340.0, 1400.0 + y_shift, 310.0)
         sun = (0.35, 0.72, 0.58)
         fov = 54.0
+    elif view == "trollheggveien":
+        # Exact Kartverket DTM1 eye-level (+3,99 m over house terrain) standing on Trollheggveien West looking ESE across lawn, beech, G1, new garage & ALT 4!
+        pos = (-2650.0, 1650.0 + y_shift, 399.0)
+        tgt = (320.0, 1380.0 + y_shift, 310.0)
+        sun = (-0.65, 0.48, 0.58)
+        fov = 52.0
 
     cam = Camera3D(pos=pos, target=tgt, fov_deg=fov, cx=PW / 2.0, cy=PH * 0.54, width=PW)
     sc = Scene3D(cam)
@@ -160,24 +166,24 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
     # Layer ordering: in NV/Vest, garages are BEHIND/LEFT of house -> layer 0.5; in NØ/Øst/Innkjoring, garages are closer -> layer 9.0!
     if view != "nord":
         g_layer = 9.0 if view in ("no", "ost", "innkjoring") else 0.5
-        add_garages_and_beech(sc, y_shift, base_layer=g_layer, view="nv" if view in ("nv", "vest", "innkjoring") else view)
+        add_garages_and_beech(sc, y_shift, base_layer=g_layer, view="nv" if view in ("nv", "vest", "innkjoring", "trollheggveien") else view)
 
     # Draw Main House (Stor or Liten) into sc!
     if is_stor:
-        v_house = "nv" if view in ("nv", "vest") else "no"
+        v_house = "nv" if view in ("nv", "vest", "trollheggveien") else "no"
         gs.add_stor_house(sc, v_house)
         # Also show 0-post South Veranda peeking cleanly from Vest view!
-        if view in ("nv", "vest"):
+        if view in ("nv", "vest", "trollheggveien"):
             sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
             sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
             g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=1.9)
     else:
-        v_house = "n" if view in ("nord", "innkjoring") else ("nv" if view in ("nv", "vest") else "no")
+        v_house = "n" if view in ("nord", "innkjoring") else ("nv" if view in ("nv", "vest", "trollheggveien") else "no")
         g3.add_main_house_shell(sc, v_house)
         g3.add_main_roof(sc, v_house)
         g3.add_west_wing_and_veranda(sc, v_house)
         g3.add_chimney(sc, v_house, layer=7.2 if v_house == "nv" else 1.5)
-        if view in ("nv", "vest"):
+        if view in ("nv", "vest", "trollheggveien"):
             sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
             sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
             g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=1.9)
@@ -205,6 +211,7 @@ def main():
     render_context_view("liten", "innkjoring", "/tmp/ref_3d_innkjoring_alt4_6x3.png")
     render_context_view("stor", "nv", "/tmp/ref_3d_ctx_stor_nv.png")
     render_context_view("stor", "vest", "/tmp/ref_3d_ctx_stor_vest.png")
+    render_context_view("liten", "trollheggveien", "/tmp/ref_3d_ctx_trollheggveien.png")
 
     # Assemble clean 2×2 site verification sheet showing garages (bod door on SOUTH gable!) + beech + Liten/Stor!
     from PIL import Image, ImageDraw, ImageFont
