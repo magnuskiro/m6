@@ -88,6 +88,9 @@
 <line x1="1276.8" y1="748.4" x2="960.4" y2="748.7" stroke="#334155" stroke-width="0.65" opacity="0.5"/>
 <line x1="1290.7" y1="751.2" x2="967.1" y2="751.6" stroke="#334155" stroke-width="0.65" opacity="0.5"/>
 <polygon points="1292.9,768.1 968.2,768.4 968.1,752.4 1292.6,752.1" fill="#3f4b5d" stroke="#1e293b" stroke-width="1.0" stroke-linejoin="round"/>
+<line x1="863.7" y1="709.1" x2="450.5" y2="709.4" stroke="#dc2626" stroke-width="2.0" opacity="0.78"/>
+<line x1="878.3" y1="715.4" x2="863.7" y2="709.1" stroke="#dc2626" stroke-width="1.8" opacity="0.72"/>
+<line x1="434.8" y1="715.7" x2="450.5" y2="709.4" stroke="#dc2626" stroke-width="1.8" opacity="0.72"/>
 <polygon points="1075.8,672.5 990.5,672.5 989.6,573.9 1074.7,574.0" fill="#ffffff" stroke="#475569" stroke-width="1.0" stroke-linejoin="round"/>
 <polygon points="1070.0,608.6 995.2,608.6 994.9,579.1 1069.7,579.1" fill="#bae6fd" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.45"/>
 <polygon points="1071.9,668.6 994.4,668.6 993.6,577.8 1070.9,577.8" fill="#475569" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>

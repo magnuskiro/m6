@@ -244,6 +244,10 @@ def add_ground_and_terraces(sc: Scene3D):
     for gy in range(-320, int(WY1_3D), 80):
         x_end = W_MAIN if gy <= 0 else 0.0
         sc.add_line((xs_w, gy, 22.6), (x_end, gy, 22.6), stroke="#334155", sw=0.7, layer=1, depth_bias=-2.0, opacity=0.55)
+    # Subtle architectural outline on south slate terrace marking prepared +3,04 m south basement foundation (Y_3d=0..-304, X=8..858)!
+    sc.add_line((8, -304, 23.2), (858, -304, 23.2), stroke="#dc2626", sw=2.0, layer=1.1, opacity=0.78)
+    sc.add_line((8, 0, 23.2), (8, -304, 23.2), stroke="#dc2626", sw=1.8, layer=1.1, opacity=0.72)
+    sc.add_line((858, 0, 23.2), (858, -304, 23.2), stroke="#dc2626", sw=1.8, layer=1.1, opacity=0.72)
     # Terrace vertical riser edges
     sc.add_poly([(xs_w, -400, 0), (W_MAIN, -400, 0), (W_MAIN, -400, 22), (xs_w, -400, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
     sc.add_poly([(xs_w, -400, 0), (xs_w, WY1_3D, 0), (xs_w, WY1_3D, 22), (xs_w, -400, 22)], "#475569", stroke="#1e293b", sw=1.0, layer=1)
@@ -353,8 +357,8 @@ def add_main_house_shell(sc: Scene3D, view: str):
         sc.add_kors_window_south(0, 353, 513, 322, 550, is_door=True, layer=3)
         sc.add_kors_window_south(0, 661, 781, 410, 550, layer=3)
         sc.add_kors_window_south(0, 373, 493, 658, 768, layer=3)
-        # Centered 9,0 m² South Veranda (3,90 × 2,30 m, white picket railing, 0 POSTS — cantilevered!)
-        sc.add_south_balcony(238.0, 628.0, depth=230.0, z_floor=320.0, layer=5, columns=False, rail_style="picket_white")
+        # Centered 11,9 m² South Veranda (3,90 × 3,04 m, white picket railing, 2 COLUMNS landing directly on prepared +3,04 m south foundation!)
+        sc.add_south_balcony(238.0, 628.0, depth=304.0, z_floor=320.0, layer=5, columns=True, rail_style="picket_white")
 
     # NORTH GABLE (Y=1166, X=0..866) + ALT 4 6,00 × 3,30 m utv. (~3,00 m innv.) NORTH ADDITION!
     if view in ("nv", "no", "n"):
@@ -661,7 +665,7 @@ def build_view(view: str, W=1400, H=900):
             "pos": (-2620.0, -2140.0, 960.0),
             "target": (240.0, 420.0, 310.0),
             "sun": (-0.72, -0.50, 0.48),
-            "title": "SØRVEST (SV) — 2-etg vest-fløy (ALT B) + 0-stolper Syd-veranda",
+            "title": "SØRVEST (SV) — 11,9 m² Syd-veranda (3,90×3,04 m • 2 søyler på ny grunnmur!)",
         },
         "nv": {
             "pos": (-2580.0, 3380.0, 960.0),
@@ -679,7 +683,7 @@ def build_view(view: str, W=1400, H=900):
             "pos": (3260.0, -2260.0, 960.0),
             "target": (360.0, 420.0, 310.0),
             "sun": (0.58, -0.62, 0.53),
-            "title": "SØRØST (SØ) — 0-stolper Syd-veranda + 3 Velux øst + 4 vindusakser",
+            "title": "SØRØST (SØ) — 11,9 m² Syd-veranda (3,04 m • 2 søyler på grunnmur) + 3 Velux øst",
         },
         "n": {
             "pos": (420.0, 4150.0, 200.0),
@@ -744,7 +748,7 @@ def main():
         f'<rect x="0" y="0" width="{CW}" height="110" fill="#0f172a"/>',
         f'<rect x="0" y="104" width="{CW}" height="6" fill="#059669"/>',
         f'<text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">{esc("M6 (#50) — KONSOLIDERING: 3D-PERSPEKTIVER FRA ALLE 4 HJØRNER")}</text>',
-        f'<text x="48" y="86" font-size="18" font-weight="500" fill="#cbd5e1">{esc("Eksakt matematisk 3D-projeksjon i sann målestokk • Låst ALT B: 2-etg vest-fløy (3×100 over 80+160+80 • hel vestgavl) • 32,7° nord-overbygg • 9,0 m² Syd-veranda")}</text>',
+        f'<text x="48" y="86" font-size="18" font-weight="500" fill="#cbd5e1">{esc("Eksakt matematisk 3D-projeksjon • ALT 4 6×3 m nord • 2-etg vest-fløy (NV glass) • 11,9 m² (3,90×3,04 m) Syd-veranda m/ 2 søyler på forberedt +3,04 m sør-grunnmur")}</text>',
     ]
     positions = [("sv", 28, 130), ("nv", 1452, 130), ("no", 28, 1054), ("so", 1452, 1054)]
     for view, tx, ty in positions:
