@@ -169,17 +169,23 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
         pb.rect(-128, wy2 + 202, 62, 62, fill="#ffffff", stroke="#475569", sw=1.4, rx=8, opacity=0.92)
     pb.text(-wd / 2, tl - 34, "Lun solkrok SV (10,3 m²)", size=11.5, weight="800", fill="#334155")
     pb.text(-wd / 2, tl - 18, "(3,00 × 3,44 m skifer)", size=9.8, weight="600", fill="#64748b")
-    pb.text(433, tl + 332, "SKIFERTERRASSE SØR — 4,00 m dyp (i plan m/ 1.etg • Alt 1)", size=14.5, weight="800", fill="#334155")
-    pb.text(433, tl + 356, "(HC-terskel <= 2,5 cm + drensrist • går rundt SV-hjørnet til eksist. grunnmur Y=8,22 m!)", size=11.5, weight="600", fill="#64748b")
+    pb.text(433, tl + 354, "SKIFERTERRASSE SØR — 4,00 m dyp (isolert betongdekke over ny sør-kjeller Y=11,66..14,70 m!)", size=13.5, weight="800", fill="#334155")
+    pb.text(433, tl + 376, "(HC-terskel <= 2,5 cm + drensrist • klargjort grunnmur for fremtidig +3,04 m Stor-utvidelse!)", size=11.0, weight="600", fill="#64748b")
 
-    sv_w, sv_d = 390, 230
+    # FORBEREDT GRUNNMUR / KJELLERDEKKE SØR (+3,04 m: X=0..866, Y=1166..1470 -> fremtidig STOR-sørvegg!)
+    pb.rect(8, tl, 850, 304, fill="none", stroke="#dc2626", sw=2.2, dash="10,6")
+    pb.text(118, tl + 322, "Ny sør-grunnmur (+3,04 m • Y=14,70)", size=9.6, weight="800", fill="#dc2626")
+
+    # STØRRE SYD-VERANDA 2. ETG (3,90 × 3,04 m = 11,9 m²): 2 SØYLER LANDER RETT PÅ NY SØR-GRUNNMUR (Y=14,62 m)!
+    sv_w, sv_d = 390, 304
     sv_x = int(rx - sv_w / 2)   # 238..628
-    pb.rect(sv_x, tl, sv_w, sv_d, fill="none", stroke="#475569", sw=1.8, dash="8,5")
-    pb.rect(sv_x + 8, tl + sv_d - 22, 14, 14, fill="#ffffff", stroke="#0f172a", sw=1.8)
-    pb.rect(sv_x + sv_w - 22, tl + sv_d - 22, 14, 14, fill="#ffffff", stroke="#0f172a", sw=1.8)
-    pb.text(rx, tl + 195, "Overbygd 9,0 m² syd-veranda 2.etg (2 søyler)", size=11.2, weight="700", fill="#475569")
-    # Outdoor 10-seat dining table pulled out toward sunny SOUTH-WEST terrace (clear of veranda & SV lounge!)
-    pb.dining_table(40, tl + 206, 276, 96, seats=10)
+    pb.rect(sv_x, tl, sv_w, sv_d, fill="none", stroke="#059669", sw=2.2, dash="8,5")
+    # 2 veranda posts landing squarely on the new south basement foundation wall!
+    pb.rect(sv_x + 8, tl + sv_d - 22, 16, 16, fill="#dc2626", stroke="#7f1d1d", sw=1.8)
+    pb.rect(sv_x + sv_w - 24, tl + sv_d - 22, 16, 16, fill="#dc2626", stroke="#7f1d1d", sw=1.8)
+    pb.text(rx, tl + 264, "Overbygd 11,9 m² syd-veranda (3,90 × 3,04 m • 2 søyler PÅ ny grunnmur!)", size=10.2, weight="800", fill="#047857")
+    # Outdoor 10-seat dining table cleanly centered under the generous 3,90 × 3,04 m covered veranda (clear of door & posts!)
+    pb.dining_table(305, tl + 114, 256, 96, seats=10)
     # Outdoor Grill / Utekjøkken on SE side of south terrace (open sky outside 0,60 m eave, steps from Kjøkken!)
     if not getattr(pb, "tech_mode", False):
         pb.rect(674, tl + 114, 174, 62, fill="#ffffff", stroke="#334155", sw=1.8, rx=4)
@@ -676,20 +682,30 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.text(-wd / 2, (wy1 + wy2) / 2 + 12, "14,3 m² (4,77 × 3,00 m)", size=12, weight="700", fill="#334155")
     pb.text(-wd / 2, (wy1 + wy2) / 2 + 30, "(følger 1.etg stuetak Y=3,45..8,22)", size=10, weight="600", fill="#475569")
 
-    sv_w, sv_d = 390, 230
+    # STØRRE SYD-VERANDA 2. ETG — 11,9 m² (3,90 × 3,04 m): 2 SØYLER LANDER RETT PÅ FORBEREDT SØR-GRUNNMUR (Y=14,70 m)!
+    pb.rect(8, tl, 850, 304, fill="none", stroke="#dc2626", sw=1.8, dash="10,6", opacity=0.72)
+    pb.text(122, tl + 294, "Forberedt sør-grunnmur (+3,04 m)", size=9.2, weight="800", fill="#dc2626")
+    # HEB 220 innfelt i 20 cm gulv langs X=4,27 (Y=7,25..11,66 — klargjort for søyle ved Y=11,66 ved fremt. Stor!)
+    pb.line(cw, EX_Y725, cw, tl, stroke="#7c3aed", sw=2.6, dash="8,4")
+    pb.text(cw - 12, 960, "HEB 220 i 20 cm gulv", size=8.6, weight="800", fill="#6d28d9", rotate=-90)
+
+    sv_w, sv_d = 390, 304
     sv_x = int(rx - sv_w / 2)
-    pb.rect(sv_x, tl, sv_w, sv_d, fill="#fef3c7", stroke="#334155", sw=2.6, opacity=0.76)
+    pb.rect(sv_x, tl, sv_w, sv_d, fill="#fef3c7", stroke="#334155", sw=2.6, opacity=0.78)
     for bx in range(sv_x + 20, sv_x + sv_w, 20):
         pb.line(bx, tl + 2, bx, tl + sv_d - 2, stroke="#d97706", sw=0.85, opacity=0.45)
-    pb.rect(sv_x + 6, tl + 6, sv_w - 12, sv_d - 12, fill="none", stroke="#0284c7", sw=1.6, dash="6,4")
-    pb.rect(sv_x + 8, tl + sv_d - 22, 14, 14, fill="#ffffff", stroke="#0f172a", sw=1.8)
-    pb.rect(sv_x + sv_w - 22, tl + sv_d - 22, 14, 14, fill="#ffffff", stroke="#0f172a", sw=1.8)
+    pb.rect(sv_x + 6, tl + 6, sv_w - 12, sv_d - 12, fill="none", stroke="#059669", sw=1.6, dash="6,4")
+    # 2 solide søyler som lander RETT PÅ den nye sør-grunnmuren (Y = 14,62 m)!
+    pb.rect(sv_x + 8, tl + sv_d - 22, 16, 16, fill="#dc2626", stroke="#7f1d1d", sw=1.8)
+    pb.rect(sv_x + sv_w - 24, tl + sv_d - 22, 16, 16, fill="#dc2626", stroke="#7f1d1d", sw=1.8)
     if not getattr(pb, "tech_mode", False):
-        pb.rect(363, tl + 86, 140, 76, fill="#ffffff", stroke="#475569", sw=1.6, rx=4)
-        for cx_c in [384, 446]:
-            pb.rect(cx_c, tl + 56, 42, 24, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
-            pb.rect(cx_c, tl + 168, 42, 24, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
-    pb.text(rx, tl + 32, "SYD-VERANDA — 9,0 m² (3,90 × 2,30 m • 2 søyler)", size=12.5, weight="800", fill="#047857")
+        # Generous 6-seat dining / lounge table on the enlarged 11,9 m² South Veranda!
+        pb.rect(343, tl + 112, 180, 86, fill="#ffffff", stroke="#475569", sw=1.6, rx=4)
+        for cx_c in [356, 412, 468]:
+            pb.rect(cx_c, tl + 80, 42, 24, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
+            pb.rect(cx_c, tl + 206, 42, 24, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
+    pb.text(rx, tl + 34, "SYD-VERANDA — 11,9 m² (3,90 × 3,04 m)", size=12.5, weight="800", fill="#047857")
+    pb.text(rx, tl + 54, "(2 søyler PÅ forberedt sør-grunnmur Y=14,70 • HEB 220 inne)", size=9.6, weight="700", fill="#dc2626")
 
     # North-west core in 2.etg:
     #   * Bod / Vask (4,3 m², X=21..307, Y=250..435 minus recessed 95×55 cm hallway wardrobe in NE!)
@@ -900,7 +916,7 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.dim_h(0, rx, -280, "4,33 m (vest — 3 980 mm innv.)", color="#047857", bold=True)
     pb.dim_h(rx, 866, -280, "4,33 m (øst — 4 110 mm / 3 855 mm)", color="#047857", bold=True)
     pb.dim_h(-wd, 0, -326, "3,00 m vest-veranda", color="#059669", bold=True)
-    pb.dim_h(sv_x, sv_x + sv_w, tl + sv_d + 55, "3,90 m (9,0 m² syd-veranda — sentrert)", color="#059669", bold=True)
+    pb.dim_h(sv_x, sv_x + sv_w, tl + sv_d + 52, "3,90 m (11,9 m² syd-veranda • 2 søyler på ny grunnmur)", color="#059669", bold=True)
     pb.dim_v(-wd - 95, 0, wy1, "3,45 m", color="#059669", bold=True)
     pb.dim_v(-wd - 95, wy1, wy2, "4,77 m (14,3 m² Vest-veranda!)", color="#0f172a", bold=True)
     pb.dim_v(-wd - 95, wy2, tl, "3,44 m", color="#059669", bold=True)
@@ -908,8 +924,9 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     pb.dim_v(965, HS_Y, BAD2_Y, "2,03 m", text_offset=24)
     pb.dim_v(965, BAD2_Y, SOV2_Y, "2,50 m", text_offset=24)
     pb.dim_v(965, SOV2_Y, tl - wo, "3,12 m", text_offset=24)
-    pb.dim_v(1045, 0, tl, "11,66 m (0 m syd-tilbygg i 2. etg!)", bold=True, text_offset=24)
-    pb.dim_v(sv_x + sv_w + 45, tl, tl + sv_d, "2,30 m", color="#059669", text_offset=22)
+    pb.dim_v(1045, 0, tl, "11,66 m (Liten nå)", bold=True, text_offset=24)
+    pb.dim_v(1045, tl, tl + sv_d, "+3,04 m sør-grunnmur", color="#dc2626", bold=True, text_offset=24)
+    pb.dim_v(sv_x + sv_w + 45, tl, tl + sv_d, "3,04 m", color="#059669", bold=True, text_offset=22)
 
 
 def write_floor1_only():

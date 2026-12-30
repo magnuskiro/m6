@@ -102,24 +102,26 @@
 <rect x="442.0" y="1584.0" width="62.0" height="62.0" fill="#ffffff" stroke="#475569" stroke-width="1.4" opacity="0.92" rx="8"/>
 <text x="420.0" y="1692.0" font-size="11.5" font-weight="800" fill="#334155" text-anchor="middle">Lun solkrok SV (10,3 m²)</text>
 <text x="420.0" y="1708.0" font-size="9.8" font-weight="600" fill="#64748b" text-anchor="middle">(3,00 × 3,44 m skifer)</text>
-<text x="1003.0" y="2058.0" font-size="14.5" font-weight="800" fill="#334155" text-anchor="middle">SKIFERTERRASSE SØR — 4,00 m dyp (i plan m/ 1.etg • Alt 1)</text>
-<text x="1003.0" y="2082.0" font-size="11.5" font-weight="600" fill="#64748b" text-anchor="middle">(HC-terskel &lt;= 2,5 cm + drensrist • går rundt SV-hjørnet til eksist. grunnmur Y=8,22 m!)</text>
-<rect x="808.0" y="1726.0" width="390.0" height="230.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="8,5"/>
-<rect x="816.0" y="1934.0" width="14.0" height="14.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-<rect x="1176.0" y="1934.0" width="14.0" height="14.0" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-<text x="1003.0" y="1921.0" font-size="11.2" font-weight="700" fill="#475569" text-anchor="middle">Overbygd 9,0 m² syd-veranda 2.etg (2 søyler)</text>
-<rect x="480.0" y="1850.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="480.0" y="1984.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="553.3" y="1850.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="553.3" y="1984.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="626.7" y="1850.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="626.7" y="1984.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="700.0" y="1850.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="700.0" y="1984.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="438.0" y="1912.0" width="30.0" height="40.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="752.0" y="1912.0" width="30.0" height="40.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
-<rect x="472.0" y="1884.0" width="276.0" height="96.0" fill="#fefce8" stroke="#a16207" stroke-width="2.2" rx="4"/>
-<text x="610.0" y="1939.0" font-size="17" font-weight="600" fill="#854d0e" text-anchor="middle">Spisebord (10 pers)</text>
+<text x="1003.0" y="2080.0" font-size="13.5" font-weight="800" fill="#334155" text-anchor="middle">SKIFERTERRASSE SØR — 4,00 m dyp (isolert betongdekke over ny sør-kjeller Y=11,66..14,70 m!)</text>
+<text x="1003.0" y="2102.0" font-size="11.0" font-weight="600" fill="#64748b" text-anchor="middle">(HC-terskel &lt;= 2,5 cm + drensrist • klargjort grunnmur for fremtidig +3,04 m Stor-utvidelse!)</text>
+<rect x="578.0" y="1726.0" width="850.0" height="304.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="10,6"/>
+<text x="688.0" y="2048.0" font-size="9.6" font-weight="800" fill="#dc2626" text-anchor="middle">Ny sør-grunnmur (+3,04 m • Y=14,70)</text>
+<rect x="808.0" y="1726.0" width="390.0" height="304.0" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="8,5"/>
+<rect x="816.0" y="2008.0" width="16.0" height="16.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+<rect x="1174.0" y="2008.0" width="16.0" height="16.0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+<text x="1003.0" y="1990.0" font-size="10.2" font-weight="800" fill="#047857" text-anchor="middle">Overbygd 11,9 m² syd-veranda (3,90 × 3,04 m • 2 søyler PÅ ny grunnmur!)</text>
+<rect x="755.0" y="1758.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="755.0" y="1892.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="821.7" y="1758.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="821.7" y="1892.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="888.3" y="1758.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="888.3" y="1892.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="955.0" y="1758.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="955.0" y="1892.0" width="40.0" height="30.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="713.0" y="1820.0" width="30.0" height="40.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="1007.0" y="1820.0" width="30.0" height="40.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" rx="4"/>
+<rect x="747.0" y="1792.0" width="256.0" height="96.0" fill="#fefce8" stroke="#a16207" stroke-width="2.2" rx="4"/>
+<text x="875.0" y="1847.0" font-size="17" font-weight="600" fill="#854d0e" text-anchor="middle">Spisebord (10 pers)</text>
 <rect x="1244.0" y="1840.0" width="174.0" height="62.0" fill="#ffffff" stroke="#334155" stroke-width="1.8" rx="4"/>
 <rect x="1252.0" y="1847.0" width="72.0" height="48.0" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" rx="3"/>
 <line x1="1262.0" y1="1852.0" x2="1262.0" y2="1890.0" stroke="#94a3b8" stroke-width="1.3"/>

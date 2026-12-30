@@ -178,26 +178,40 @@ def draw_byggesak_kjeller(pb: PlanBuilder):
     pb.room_label(230, 965, "U.08 Verksted / Bod", "~12,8 m²", "(Tilleggsdel)")
     pb.room_label(595, 935, "U.06/U.07 Bod SØ", "~13,8 m²", "(Tilleggsdel)")
 
+    # 7B. NEW PREPARED +3,04 m SOUTH BASEMENT / FOUNDATION (U.13 Sør-kjeller / Terrassedekke — bærer 2 søyler for 11,9 m² Syd-veranda!)
+    SY1, SY2 = FY1, FY1 + 304.0
+    s_t = 30.0
+    pb.rect(FX0, SY1, FX1 - FX0, SY2 - SY1, fill="#b91c1c", stroke="#7f1d1d", sw=2.6)  # Red = new construction!
+    pb.rect(FX0 + s_t, SY1, (FX1 - FX0) - 2 * s_t, (SY2 - SY1) - s_t, fill="#f8fafc", stroke="#334155", sw=1.5)
+    pb.door(268, FY1 - 19, 90, "h_right_down", wall_t=42)
+    for sx_p in (246.0, 620.0):
+        pb.rect(sx_p - 10, SY2 - 22, 20, 20, fill="#b91c1c", stroke="#ffffff", sw=1.6)
+    pb.text(246, SY2 + 16, "Søyle V (Syd-veranda)", size=7.4, weight="800", fill="#b91c1c")
+    pb.text(620, SY2 + 16, "Søyle Ø (Syd-veranda)", size=7.4, weight="800", fill="#b91c1c")
+    pb.room_label(433, SY1 + 130, "U.13 Ny Sør-kjeller / Bod", "~21,6 m²", "(+3,04 m under skiferterrasse • tilleggsdel)")
+
     # 8. OUTER DIMENSIONS
-    pb.dim_h(FX0, FX1, -416, "8,50 m eksist. hovedgrunnmur (innv. 7,739 m • 0 m syd-tilbygg)", bold=True)
+    pb.dim_h(FX0, FX1, -416, "8,50 m hovedgrunnmur (innv. 7,739 m • +3,04 m ny sør-kjeller under terrasse)", bold=True)
     pb.dim_h(WX0, FX0, -416, "2,32 m vest", color="#475569", bold=True)
     pb.dim_h(-wd, WX0, -376, "+0,76", color="#b91c1c", bold=True)
 
     pb.dim_v(-335, IY0, YW1_N, "3,733 m", color="#475569", text_offset=-24)
     pb.dim_v(-335, YW1_S, YW2_N, "2,935 m", color="#475569", text_offset=-24)
     pb.dim_v(-335, YW2_S, IY1, "3,617 m", color="#475569", text_offset=-24)
-    pb.dim_v(-395, IY0, IY1, "10,716 m innvendig (11,50 m eksist. grunnmur)", bold=True, text_offset=-24)
+    pb.dim_v(-335, SY1, SY2, "+3,04 m sør", color="#b91c1c", bold=True, text_offset=-24)
+    pb.dim_v(-395, IY0, SY2, "14,54 m grunnmur total (11,50 m eksist. + 3,04 m ny sør-kjeller)", bold=True, text_offset=-24)
 
     pb.dim_v(1042, -330, 0, "3,30 m ALT 4 nord", color="#b91c1c", bold=True, text_offset=24)
     pb.dim_v(1042, IY0, YE1_N, "4,114 m", color="#475569", text_offset=24)
     pb.dim_v(1042, YE1_S, YE2_N, "2,418 m", color="#475569", text_offset=24)
     pb.dim_v(1042, YE2_S, IY1, "3,566 m", color="#475569", text_offset=24)
-    pb.dim_v(1110, -330, IY1, "14,80 m total (11,50 m + 3,30 m ALT 4 nord-kjeller)", bold=True, text_offset=24)
+    pb.dim_v(1042, SY1, SY2, "+3,04 m sør", color="#b91c1c", bold=True, text_offset=24)
+    pb.dim_v(1110, -330, SY2, "17,92 m total (ALT 4 nord + eksist. + 3,04 m sør-kjeller)", bold=True, text_offset=24)
 
 
 def main():
-    W, H = 2000, 2240
-    pb = PlanBuilder(ox=520, oy=660)
+    W, H = 2000, 2440
+    pb = PlanBuilder(ox=520, oy=650)
     draw_byggesak_kjeller(pb)
 
     # Graphic 1:100 scale bar (PlanBuilder uses 1 px = 1 cm -> 1 m = 100 px -> 5 m = 500 px)

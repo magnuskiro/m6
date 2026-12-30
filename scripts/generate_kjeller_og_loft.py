@@ -406,10 +406,10 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     for rx_c, ry_c in [(470, 28), (470, 435), (427, 435), (427, 725), (232, 725)]:
         pb.rect(rx_c - 7, ry_c - 7, 14, 14, fill="#dc2626", stroke="#7f1d1d", sw=1.4)
 
-    # U.08 Verksted arbeidsbenk langs sørvegg (klar av SLUK!)
+    # U.08 Verksted arbeidsbenk langs sørvegg vest (X=64..256 — 100 % klar av M10-dør til U.13 og SLUK!)
     if not getattr(pb, "tech_mode", False):
-        pb.rect(IX0 + 18, IY1 - 68, 280, 58, fill="#ffffff", stroke="#475569", sw=1.4, rx=2)
-        pb.text(IX0 + 158, IY1 - 35, "Arbeidsbenk / Verktøy", size=7.6, weight="700", fill="#334155")
+        pb.rect(IX0 + 18, IY1 - 68, 192, 58, fill="#ffffff", stroke="#475569", sw=1.4, rx=2)
+        pb.text(IX0 + 114, IY1 - 35, "Arbeidsbenk / Verktøy", size=7.4, weight="700", fill="#334155")
 
     # =========================================================================
     # 7. ARCHITECT'S ROOM NUMBERING (U.01–U.12) & LASER DIMENSIONS
@@ -434,21 +434,45 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.room_label(230, 965, "U.08 Verksted", "~12,8 m²", "(J: 3,743 • K: 2,719 • 7: 2,935)")
     pb.room_label(595, 868, "U.06/U.07 Soverom", "~13,8 m²", "(3,87 × 3,57 m • rømningsvindu Ø)")
 
+    # =========================================================================
+    # 7B. FORBEREDT SØR-KJELLER / GRUNNMUR (+3,04 m: Y=1158..1462 — KLAR FOR STOR-UTVIDELSE + SØYLEFESTE SYD-VERANDA!)
+    # =========================================================================
+    SY1, SY2 = FY1, FY1 + 304.0    # 1158.0 .. 1462.0 (+3,04 m sørover = 14,54 m grunnmur / 14,70 m treverk!)
+    s_t = 30.0
+    pb.rect(FX0, SY1, FX1 - FX0, SY2 - SY1, fill="#475569", stroke="#0f172a", sw=2.6)
+    pb.rect(FX0 + s_t, SY1, (FX1 - FX0) - 2 * s_t, (SY2 - SY1) - s_t, fill="#f0fdf4", stroke="#334155", sw=1.5)
+    # Innvendig M10 dør fra U.08 Verksted rett inn i ny U.13 Sør-kjeller (linjert langs 125 cm bærepassasje X=268!)
+    pb.door(268, FY1 - 19, 90, "h_right_down", wall_t=42)
+    pb.text(315, FY1 + 32, "M10 dør fra U.08", size=7.6, weight="800", fill="#047857")
+    # 2 tydelige søylepunkter PÅ ny sør-grunnmur for 2. etg Syd-veranda (3,90 × 3,04 m = 11,9 m²!)
+    for sx_p in (246.0, 620.0):
+        pb.rect(sx_p - 10, SY2 - 22, 20, 20, fill="#dc2626", stroke="#7f1d1d", sw=1.8)
+    pb.text(246, SY2 + 16, "Søyle V (Syd-veranda)", size=7.6, weight="900", fill="#dc2626")
+    pb.text(620, SY2 + 16, "Søyle Ø (Syd-veranda)", size=7.6, weight="900", fill="#dc2626")
+    # Klargjort søylepunkt på eksist. sørvegg for ev. HEB 220-søyle ved fremtidig Stor-utvidelse
+    pb.rect(427 - 8, FY1 - 24, 16, 16, fill="#7c3aed", stroke="#ffffff", sw=1.4)
+    pb.text(433, FY1 + 14, "HEB 220 søylepunkt (ev. Stor)", size=7.4, weight="800", fill="#6d28d9")
+    # Isolert betongdekke over U.13 -> bærer 8,66 × 3,04 m skiferterrasse + 2 veranda-søyler!
+    pb.room_label(433, SY1 + 128, "U.13 Forberedt Sør-kjeller", "~21,6 m²", "(+3,04 m • 7,90 × 2,74 m innv. • isolert betongdekke over)")
+    pb.text(433, SY1 + 186, "Klargjort grunnmur for fremtidig Stor-utvidelse (+3,04 m) + bærer begge søylene til 11,9 m² Syd-veranda!", size=8.4, weight="800", fill="#047857")
+
     # Outer & laser dimensions
-    pb.dim_h(FX0, FX1, -416, "8,50 m hovedgrunnmur (innv. L = 7,739 m • 0 m syd-tilbygg)", bold=True)
+    pb.dim_h(FX0, FX1, -416, "8,50 m hovedgrunnmur (innv. L = 7,739 m • +3,04 m forberedt sør-kjeller!)", bold=True)
     pb.dim_h(WX0, FX0, -416, "2,32 m vest", color="#475569", bold=True)
     pb.dim_h(-wd, WX0, -376, "+0,76", color="#059669")
 
     pb.dim_v(-335, IY0, YW1_N, "4: 3,733 m", color="#b91c1c", bold=True, text_offset=-24)
     pb.dim_v(-335, YW1_S, YW2_N, "5: 2,935 m", color="#b91c1c", bold=True, text_offset=-24)
     pb.dim_v(-335, YW2_S, IY1, "6: 3,617 m", color="#b91c1c", bold=True, text_offset=-24)
-    pb.dim_v(-395, IY0, IY1, "8: 10,716 m innvendig (11,50 m ytre grunnmur)", bold=True, text_offset=-24)
+    pb.dim_v(-335, SY1, SY2, "+3,04 m sør", color="#059669", bold=True, text_offset=-24)
+    pb.dim_v(-395, IY0, SY2, "14,54 m grunnmur total (11,50 m eksist. + 3,04 m forberedt sør)", bold=True, text_offset=-24)
 
     pb.dim_v(1042, -330, 0, "3,30 m ALT 4 (~3 m innv.)", color="#ea580c", bold=True, text_offset=24)
     pb.dim_v(1042, IY0, YE1_N, "1: 4,114 m", color="#b91c1c", bold=True, text_offset=24)
     pb.dim_v(1042, YE1_S, YE2_N, "2: 2,418 m", color="#b91c1c", bold=True, text_offset=24)
     pb.dim_v(1042, YE2_S, IY1, "3: 3,566 m", color="#b91c1c", bold=True, text_offset=24)
-    pb.dim_v(1110, -330, IY1, "14,80 m total m/ 3,30 m ALT 4 nord-kjeller", bold=True, text_offset=24)
+    pb.dim_v(1042, SY1, SY2, "+3,04 m sør-kjeller", color="#059669", bold=True, text_offset=24)
+    pb.dim_v(1110, -330, SY2, "17,92 m total m/ ALT 4 nord + 3,04 m forberedt sør-kjeller", bold=True, text_offset=24)
 
 
 def draw_konsolidering_loft(pb: PlanBuilder):
@@ -629,8 +653,8 @@ def draw_konsolidering_loft(pb: PlanBuilder):
 
 def write_kjeller_only():
     import subprocess
-    W, H = 1920, 2180
-    pb = PlanBuilder(ox=520, oy=670)
+    W, H = 1920, 2380
+    pb = PlanBuilder(ox=520, oy=660)
     draw_konsolidering_kjeller(pb)
 
     svg = [
@@ -701,8 +725,8 @@ def write_loft_only():
 
 
 def write_combined_kjeller_og_loft():
-    W, H = 3360, 2180
-    pb_k = PlanBuilder(ox=480, oy=670)
+    W, H = 3360, 2380
+    pb_k = PlanBuilder(ox=480, oy=660)
     pb_l = PlanBuilder(ox=2180, oy=520)
     draw_konsolidering_kjeller(pb_k)
     draw_konsolidering_loft(pb_l)
