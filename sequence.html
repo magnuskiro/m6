@@ -895,25 +895,25 @@
       {
         code: "DP02",
         maint: 400000,
-        taxNote: "Faktura A (Vedlikehold ~400 k → ~88 k spart!): Drenering/fuktsikring eksist. 1946-grunnmur, senking drenskum + separat OV-anlegg eksist. hus (TEK17 § 13-14), riving av sprukket støttemur vest (nødvendig for drenering/planering), istandsetting/grusing & avrenning av eksist. innkjøring, planering for fasadestillas (kledning/tak-vedlikehold!), OG utskifting av gammel, utlutt U-støttemur sør (4×8,66 m) + plant betongdekke (~35 m², uten skifer!). Faktura B (Påkostning): Ny nord-kjeller, ringmur vest, 3 lysgraver, utvidet Ø-trompet/hengerlomme & evt. merkostnad ved underbygd sør-kjeller.",
-        title: "Grunnarbeid, Nord-kjeller, Sør-støttemur (Vedlikehold!), Ringmur Vest, 3 Lysgraver & Tun",
+        taxNote: "Faktura A (Vedlikehold ~400 k → ~88 k spart!): Drenering/fuktsikring eksist. 1946-grunnmur, senking drenskum + separat OV-anlegg eksist. hus (TEK17 § 13-14), riving av sprukket støttemur vest, istandsetting/grusing av eksist. innkjøring, planering for fasadestillas, OG tenkt vedlikehold for riving/utskifting av utlutt U-støttemur sør (4×8,66 m) + betongdekke (~160 k). Faktura B (Påkostning): Full ALT 4 nord-kjeller (6,00×3,30 m m/ Ø700 BH1?-kum), netto tillegg for underbygd +3,04 m U.13 sør-kjeller (~190 k over ren støttemur!), ringmur vest, 3 lysgraver & utvidet Ø-trompet.",
+        title: "Grunnarbeid, ALT 4 Nord-kjeller (6×3 m), U.13 Sør-kjeller (+3,04 m), Ringmur Vest & 3 Lysgraver",
         group: "tenant_ok",
         isCore: true,
         noPermit: false,
         tenantBadge: { cls: "b-tenant-ok", text: "✅ Med leieboere (utv.)" },
         permitBadge: { cls: "b-permit-yes", text: "✅ Krever IG" },
-        price: 890000,
-        range: "770 000 – 1 050 000 kr",
-        duration: "4–5 uker i SEP 2027 (mens 1F-leieboere er på ferie!)",
-        gantt: { start: 2.0, span: 1.3, cls: "bar-tenant", text: "Sep 27 (Ferie!): Grunn/Muring/Sør-mur" },
-        deps: "Forutsetter: IG fra DP01 + påvisning DP00 • Inkl. realistisk fjellpigging NV + sør-støttemur & plant betongdekke",
+        price: 1080000,
+        range: "930 000 – 1 260 000 kr",
+        duration: "5–6 uker i SEP 2027 (mens 1F-leieboere er på ferie!)",
+        gantt: { start: 2.0, span: 1.4, cls: "bar-tenant", text: "Sep 27 (Ferie!): Grunn/ALT4/U.13" },
+        deps: "Forutsetter: IG fra DP01 + påvisning DP00 • Inkl. realistisk fjellpigging NV + 6×3 m ALT 4 nord + forberedt +3,04 m U.13 sør-kjeller",
         disciplines: ["GRV (Hoved)", "BET/MUR (Hoved)", "RØR (overvann/sluk)"],
         matrix: { grv:"H", bet:"H", ror:"●" },
         breakdown: [
           ["Graving, fjellpigging NV, massetransport, pukk/isolering + innkjøring/tun nord (Ø-trompet R=6 m) & separate vannløp", "330 000 kr"],
-          ["Full nord-kjeller (5,95×2,10 m), flat øst-inngang Z=0,00 (0 betonggrop!) + ringmur vest (+76 cm)", "300 000 kr"],
+          ["Full ALT 4 nord-kjeller (6,00×3,30 m m/ Ø700 BH1?-kum & flat øst-inngang Z=0,00) + ringmur vest (+76 cm)", "350 000 kr"],
           ["Betongsaging + 3 helt like 120×80 lysgraver øst (75 cm dype, tilkoblet 2023-dren)", "100 000 kr"],
-          ["SØR-TERRASSE [VEDLIKEHOLD Faktura A]: Riving/utskifting av utlutt U-støttemur (4×8,66 m, ~16,7 lm) + plant betongdekke (~35 m², uten skifer)", "160 000 kr"]
+          ["SØR-KJELLER U.13 (+3,04 m, ~21,6 m²): Riving utlutt U-støttemur [~160 k Faktura A] + underbygd kjeller/isolert betongdekke som bærer begge søylene til 11,9 m² Syd-veranda [~140 k Faktura B]", "300 000 kr"]
         ],
         specs: [
           "Gjennomføres utvendig mens leieboerne fortsatt bor i 1.+2. etg (midlertidig sikker adkomst til eksisterende inngang opprettholdes).",
@@ -949,18 +949,18 @@
         range: "1 320 000 – 1 680 000 kr",
         duration: "9–11 uker (Kritisk linje)",
         gantt: { start: 5.0, span: 2.7, cls: "bar-core", text: "Des 27–Feb 28: Tett bygg" },
-        deps: "Realistisk 2027/28-estimat (spart 5 Velux!) • Ventil: utsett NV spilebalkong/syd-veranda (-180–250 k) ved behov",
+        deps: "Realistisk 2027/28-estimat (HEB 220 i 20 cm gulv • 0 dyr kuldebrobryter!) • Ventil: utsett NV glassbalkong (-110–150 k) ved behov",
         disciplines: ["TØM (Hovedentreprenør tett bygg)", "STILLAS"],
         matrix: { tom:"H" },
         breakdown: [
-          ["Stillas (~3 mnd), full innvendig ribbing 1F+2F, riving tak/kledning, ståldragere & trappehull", "320 000 kr"],
-          ["Råbygg vestfløy 2-etg ALT B, utkraget NV spilebalkong (0 stolper), syd-veranda & nord-overbygg", "510 000 kr"],
-          ["Nytt 32,7° tak (takstoler/sperrer/undertak/350 mm isol.) + innsetting av KUN 2 Velux i trapp", "210 000 kr"],
+          ["Stillas (~3 mnd), full innvendig ribbing 1F+2F, riving tak/kledning, HEB 220 i 20 cm gulv & trappehull", "320 000 kr"],
+          ["Råbygg ALT B vestfløy 2-etg, fritthengende NV glassbalkong (0 stolper), 11,9 m² (3,90×3,04 m) Syd-veranda (2 søyler) & 6×3 m ALT 4 nord", "510 000 kr"],
+          ["Nytt 32,7° tak (takstoler/sperrer/undertak/350 mm isol.) + innsetting av Velux (2 i trapp • opsjon 3 symm. øst)", "210 000 kr"],
           ["Krysslektet trefiber 100+70+70 mm (240 mm, U≈0,14), 12 mm Hunton Vindtett, Intello Plus, brannstopp, kledning & vinduer", "450 000 kr"]
         ],
         specs: [
-          "Full innvendig ribbing av 1. og 2. etg til stenderverk/bjelkelag (kjeller forblir i drift med strøm og vann som byggebase), montering av RIB-dimensjonerte ståldragere og nye trappeutsparinger (kjellertrapp, hovedtrapp og Loftstrapp Løsning A). (Bes priset separat slik at innvendig ribbing ev. kan tas som egeninnsats.)",
-          "Råbygg 2-etg vestfløy (4,77 × 3,00 m) med sømløs kledning mellom 2F og loft, utkraget 3,00 × 1,59 m NV spilebalkong uten søyler (hvitt klassisk tre-spilerekkverk 100 % lik syd-verandaen, linjert nøyaktig mot midtsprossen på 2F trappevindu), 3,90 × 2,30 m syd-veranda (2 søyler, hvitt spilerekkverk) og 5,95 × 2,10 m nord-overbygg (32,7° parallelt saltak uten loftsvindu).",
+          "Full innvendig ribbing av 1. og 2. etg til stenderverk/bjelkelag (kjeller forblir i drift med strøm og vann som byggebase), montering av RIB-dimensjonert HEB 220 ståldrager innfelt i eksist. 20 cm bjelkelag langs X=4,27 (ingen utkraging/kuldebrobryter ut gjennom sørvegg!) og nye trappeutsparinger (kjellertrapp, hovedtrapp og Loftstrapp Løsning A).",
+          "Råbygg 2-etg vestfløy ALT B (4,77 × 3,00 m) med sømløs kledning mellom 2F og loft, fritthengende 3,00 × 1,59 m NV glassbalkong uten søyler (rammeløst laminert glassrekkverk ≥ 1,0 m, flukter midtsprosse 2F trappevindu), låst 11,9 m² (3,90 × 3,04 m) Syd-veranda på 2 hvite 14×14 søyler rett på forberedt +3,04 m sør-grunnmur (U.13), samt 6,00 × 3,30 m ALT 4 nord-tilbygg (portal + glass-bislag + barne-groventré + flat Z=0,00).",
           "Klimaskall etter Hunton/SINTEF-prinsipp med dobbel krysslekting (dobbelt brutt kuldebro): Riving av 80 år gl. kledning for kontroll av 1947-bindingsverk/svill samt etablering av tverrblokkeringer (brannstopp/stabilitet), fuktsikring og lufttette overganger (TEK17). Veggoppbygging innenfra: Intello Plus fuktvariabel dampbrems på innv. rupanel → 100 mm Hunton Nativo trefiberplater i eksist. vertikalt 1947-bindingsverk → 70 mm (48×73 mm) horisontal krysslekting m/ 70 mm trefiberplater → 70 mm (48×73 mm) vertikal krysslekting m/ 70 mm trefiberplater (= 240 mm totalt, U ≈ 0,14–0,15 W/m²K) → 12 mm Hunton Vindtett → luftet, utlektet hvit liggende kledning m/ klemlist, sokkelbeslag, omramming og komplett montering av vinduer/dører/Velux (DP03B). KRAV FOR ENOVA-STØTTE: Foretaket som utfører etterisolering/tetting MÅ være oppført i Mesterregisteret eller Sentral godkjenning (DiBK). OBS: Oppmåling og bestilling av alle trapper (8–12 u lev.tid) skjer i uke 3–4!"
         ],
         drawings: [

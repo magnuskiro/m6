@@ -504,7 +504,7 @@ def draw_konsolidering_loft(pb: PlanBuilder):
     pb.line(-ov, wy1 - ov, half_w, wy_mid, stroke="#0284c7", sw=1.8, dash="8,5", opacity=0.75)
     pb.line(-ov, wy2 + ov, half_w, wy_mid, stroke="#0284c7", sw=1.8, dash="8,5", opacity=0.75)
     pb.text(-wd / 2, wy_mid - 10, "Tverrgavl 32,7° over", size=10.5, weight="800", fill="#0369a1")
-    pb.text(-wd / 2, wy_mid + 8, "Vest-veranda (møne 7,41 m)", size=9.2, weight="600", fill="#475569")
+    pb.text(-wd / 2, wy_mid + 8, "Vestfløy ALT B (møne 7,63 m)", size=9.2, weight="600", fill="#475569")
 
     # =========================================================================
     # 2. MAIN LOFT SHELL (8,66 × 11,66 m) & ZONE FILLS
@@ -719,12 +719,16 @@ def write_loft_only():
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_konsolidering_loft.svg")
+    out_png = os.path.join(OUT_DIR, "plan_konsolidering_loft.png")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(svg))
-    print(f"Wrote {out}")
+    import subprocess
+    subprocess.run(["inkscape", out, "--export-type=png", f"--export-filename={out_png}", "--export-width=2000"], check=True)
+    print(f"Wrote {out} and {out_png}")
 
 
 def write_combined_kjeller_og_loft():
+    import subprocess
     W, H = 3360, 2380
     pb_k = PlanBuilder(ox=480, oy=660)
     pb_l = PlanBuilder(ox=2180, oy=520)
@@ -741,28 +745,30 @@ def write_combined_kjeller_og_loft():
         f'<rect width="{W}" height="{H}" fill="url(#grid)" opacity="0.6"/>',
         f'<rect x="0" y="0" width="{W}" height="142" fill="#0f172a"/>',
         f'<rect x="0" y="136" width="{W}" height="6" fill="#059669"/>',
-        f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — ALT 4: KJELLER (U. ETG) + LOFT (LOFTSETASJE)")}</text>',
-        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("Komplett 4-etasjers dokumentasjon synkronisert med ALT 4: 6,00×3,30 m nord-kjeller m/ nord-trapp Ø→V & BH1?-kum • Loft m/ Løsning A & 3 symm. Velux øst")}</text>',
+        f'<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">{esc("M6 (#50) — LÅST ALT 4: KJELLER (U. ETG + U.13) + LOFTSETASJE")}</text>',
+        f'<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">{esc("ALT 4: 6,00×3,30 m nord-kjeller m/ nord-trapp Ø→V & BH1?-kum + forberedt +3,04 m U.13 sør-kjeller • Loft m/ Løsning A & 3 symm. Velux øst")}</text>',
         f'<g transform="translate({W - 115}, 71)">'
         '<circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>'
         '<polygon points="0,-24 10,14 0,6 -10,14" fill="#ffffff"/>'
         '<text x="0" y="29" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>',
-        f'<text x="860" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — ALT 4 (6,00×3,30 m nord • trapp nord Ø→V • BH1?-kum)</text>',
-        f'<text x="2550" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">LOFTSETASJE (C+32,3) — ~37,5 m² BRA • Løsning A • 6 Velux (3 Ø) + 2 gavl</text>',
+        f'<text x="860" y="196" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — ALT 4 6×3 m Nord + Forberedt +3,04 m U.13 Sør</text>',
+        f'<text x="2550" y="196" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">LOFTSETASJE (C+32,3) — ~37,5 m² BRA • Løsning A • 6 Velux (3 Ø) + 2 gavl</text>',
         f'<line x1="1685" y1="168" x2="1685" y2="{H - 120}" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>',
     ]
     svg.extend(pb_k.els)
     svg.extend(pb_l.els)
 
     svg.append(f'<rect x="64" y="{H - 106}" width="{W - 128}" height="78" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="96" y="{H - 72}" font-size="16" font-weight="700" fill="#1e293b">{esc("• Kjeller (ALT 4): 6,00×3,30 m utv. (~3 m innv.) full nord-kjeller m/ 10 trinn (Ø→V) fra flatt øst Z=0,00, Ø700 BH1?-kum i U.01 (~7,8 m²) + Sykkelbod (~6,1 m²) • 15 cm Leca NØ (138 / 205 cm)")}</text>')
+    svg.append(f'<text x="96" y="{H - 72}" font-size="16" font-weight="700" fill="#1e293b">{esc("• Kjeller (ALT 4): 6,00×3,30 m nord-kjeller m/ 10 trinn (Ø→V) fra flatt øst Z=0,00, Ø700 BH1?-kum + forberedt +3,04 m U.13 sør-kjeller (~21,6 m²) som bærer 2 veranda-søyler")}</text>')
     svg.append(f'<text x="96" y="{H - 44}" font-size="15.5" font-weight="600" fill="#475569">{esc("• Loft: Blå stiplet = møne 2,38 m (X=4,33) • Grønn = 2,00 m fri høyde (1,82 m bred) • Oransje = NS 3940 BRA (3,34 m bred) • Løsning A loftstrapp ut til X=3,05 • 3 symm. Velux øst")}</text>')
     svg.append("</svg>")
 
     out = os.path.join(OUT_DIR, "plan_konsolidering_kjeller_og_loft.svg")
+    out_png = os.path.join(OUT_DIR, "plan_konsolidering_kjeller_og_loft.png")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(svg))
-    print(f"Wrote {out}")
+    subprocess.run(["inkscape", out, "--export-type=png", f"--export-filename={out_png}", "--export-width=2400"], check=True)
+    print(f"Wrote {out} and {out_png}")
 
 
 if __name__ == "__main__":

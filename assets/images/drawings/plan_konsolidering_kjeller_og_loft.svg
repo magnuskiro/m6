@@ -4,11 +4,11 @@
 <rect width="3360" height="2380" fill="url(#grid)" opacity="0.6"/>
 <rect x="0" y="0" width="3360" height="142" fill="#0f172a"/>
 <rect x="0" y="136" width="3360" height="6" fill="#059669"/>
-<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">M6 (#50) — ALT 4: KJELLER (U. ETG) + LOFT (LOFTSETASJE)</text>
-<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">Komplett 4-etasjers dokumentasjon synkronisert med ALT 4: 6,00×3,30 m nord-kjeller m/ nord-trapp Ø→V &amp; BH1?-kum • Loft m/ Løsning A &amp; 3 symm. Velux øst</text>
+<text x="64" y="60" font-size="38" font-weight="800" fill="#ffffff">M6 (#50) — LÅST ALT 4: KJELLER (U. ETG + U.13) + LOFTSETASJE</text>
+<text x="64" y="106" font-size="21" font-weight="500" fill="#cbd5e1">ALT 4: 6,00×3,30 m nord-kjeller m/ nord-trapp Ø→V &amp; BH1?-kum + forberedt +3,04 m U.13 sør-kjeller • Loft m/ Løsning A &amp; 3 symm. Velux øst</text>
 <g transform="translate(3245, 71)"><circle cx="0" cy="0" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><polygon points="0,-24 10,14 0,6 -10,14" fill="#ffffff"/><text x="0" y="29" font-size="14" font-weight="800" fill="#cbd5e1" text-anchor="middle">N</text></g>
-<text x="860" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — ALT 4 (6,00×3,30 m nord • trapp nord Ø→V • BH1?-kum)</text>
-<text x="2550" y="196" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">LOFTSETASJE (C+32,3) — ~37,5 m² BRA • Løsning A • 6 Velux (3 Ø) + 2 gavl</text>
+<text x="860" y="196" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">KJELLER (U. ETG) — ALT 4 6×3 m Nord + Forberedt +3,04 m U.13 Sør</text>
+<text x="2550" y="196" font-size="25" font-weight="800" fill="#0f172a" text-anchor="middle">LOFTSETASJE (C+32,3) — ~37,5 m² BRA • Løsning A • 6 Velux (3 Ø) + 2 gavl</text>
 <line x1="1685" y1="168" x2="1685" y2="2260" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10,8"/>
 <rect x="746.0" y="330.0" width="600.0" height="338.0" fill="#475569" stroke="#0f172a" stroke-width="2.6"/>
 <rect x="776.0" y="360.0" width="540.0" height="308.0" fill="#ecfdf5" stroke="#334155" stroke-width="1.5"/>
@@ -365,7 +365,7 @@
 <line x1="2120.0" y1="805.0" x2="2418.5" y2="1103.5" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="8,5" opacity="0.75"/>
 <line x1="2120.0" y1="1402.0" x2="2418.5" y2="1103.5" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="8,5" opacity="0.75"/>
 <text x="2030.0" y="1093.5" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">Tverrgavl 32,7° over</text>
-<text x="2030.0" y="1111.5" font-size="9.2" font-weight="600" fill="#475569" text-anchor="middle">Vest-veranda (møne 7,41 m)</text>
+<text x="2030.0" y="1111.5" font-size="9.2" font-weight="600" fill="#475569" text-anchor="middle">Vestfløy ALT B (møne 7,63 m)</text>
 <rect x="2180.0" y="520.0" width="866.0" height="1166.0" fill="#334155" stroke="#0f172a" stroke-width="3.0"/>
 <rect x="2201.0" y="541.0" width="824.0" height="1124.0" fill="#ffffff" stroke="#334155" stroke-width="2.0"/>
 <rect x="2201.0" y="770.0" width="196.0" height="895.0" fill="#f1f5f9" stroke="none" stroke-width="1" opacity="0.92"/>
@@ -510,6 +510,6 @@
 <line x1="3196.0" y1="1686.0" x2="3224.0" y2="1686.0" stroke="#334155" stroke-width="2"/>
 <text x="3234.0" y="1103.0" font-size="20" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 3234.0 1103.0)">11,66 m (0 m påbygg på loft • 6 Velux [3 Ø] + 2 gavl-vinduer)</text>
 <rect x="64" y="2274" width="3232" height="78" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
-<text x="96" y="2308" font-size="16" font-weight="700" fill="#1e293b">• Kjeller (ALT 4): 6,00×3,30 m utv. (~3 m innv.) full nord-kjeller m/ 10 trinn (Ø→V) fra flatt øst Z=0,00, Ø700 BH1?-kum i U.01 (~7,8 m²) + Sykkelbod (~6,1 m²) • 15 cm Leca NØ (138 / 205 cm)</text>
+<text x="96" y="2308" font-size="16" font-weight="700" fill="#1e293b">• Kjeller (ALT 4): 6,00×3,30 m nord-kjeller m/ 10 trinn (Ø→V) fra flatt øst Z=0,00, Ø700 BH1?-kum + forberedt +3,04 m U.13 sør-kjeller (~21,6 m²) som bærer 2 veranda-søyler</text>
 <text x="96" y="2336" font-size="15.5" font-weight="600" fill="#475569">• Loft: Blå stiplet = møne 2,38 m (X=4,33) • Grønn = 2,00 m fri høyde (1,82 m bred) • Oransje = NS 3940 BRA (3,34 m bred) • Løsning A loftstrapp ut til X=3,05 • 3 symm. Velux øst</text>
 </svg>

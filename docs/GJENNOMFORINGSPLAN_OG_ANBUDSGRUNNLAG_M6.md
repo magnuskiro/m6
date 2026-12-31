@@ -12,9 +12,9 @@
 ## 1. Hovedstruktur: 3 Tydelige Faser (Leieboer-vennlig!)
 
 ### FASE A — Mens leieboerne fortsatt bor i 1.+2. etg (Oppstart NÅ!)
-- **DP00 — Søknadsfri oppstart & klargjøring i kjeller** *(Starter NÅ — 0 søknad!)*: Kabelpåvisning, prøvegraving (fjelldybde), miljøkartlegging (asbest/PCB), murer retter `15 cm` Leca-vegg NØ, og **nytt `400V` hovedskap/byggestrøm + vann/VVB i kjelleren (`U.11`/`U.12`)** (Del 1 av Rør/El-kontraktene).
-- **DP01 — Prosjektering, Byggesøknad & RIB**: Ramme/IG til Tønsberg kommune, RIB-beregninger (ståldragere, utkraget NV spilebalkong, takstoler, Velux-utveksling).
-- **DP02 — Grunnarbeid, Nord-kjeller, Ringmur Vest, 3 Lysgraver & Grovplanering Utomhus** *(Etter IG — mens leieboere fortsatt bor der!)*: Full nord-kjeller (`5,95 × 2,10 m`), senket kjellertrapp øst, `+76 cm` ringmur vest, 3 like `120 × 80` lysgraver øst og **grovplanering/pukk/drensrør for utomhus** (sparer `40–60 k` i ny maskinrigg!).
+- **DP00 — Søknadsfri oppstart & klargjøring i kjeller** *(Starter NÅ — 0 søknad!)*: Kabelpåvisning, prøvegraving (fjelldybde), miljøkartlegging (asbest/PCB), murer retter **én** `15 cm` Leca-vegg NØ (`138 / 205 cm`, se `docs/ARBEIDSORDRE_MURER_JANUAR.md`), og **nytt `400V` hovedskap/byggestrøm + vann/VVB i kjelleren (`U.11`/`U.12`)** (Del 1 av Rør/El-kontraktene).
+- **DP01 — Prosjektering, Byggesøknad & RIB**: Ramme/IG til Tønsberg kommune (søker helheten inkl. 7 Velux, kan reduseres ved ferdigattest), RIB-beregninger (`HEB 220` i 20 cm gulv, utkraget NV glassbalkong, takstoler, Velux-utveksling).
+- **DP02 — Grunnarbeid, ALT 4 Nord-kjeller (`6,00×3,30 m`), Forberedt `+3,04 m` Sør-kjeller (`U.13`), Ringmur Vest, 3 Lysgraver & Tun** *(Etter IG — mens leieboere fortsatt bor der!)*: Full ALT 4 nord-kjeller (`6,00 × 3,30 m`, innvendig `Ø700 BH1?`-kum, flat øst-inngang `Z=0,00`), **forberedt `+3,04 m` sør-kjeller `U.13` (`~21,6 m²`) under isolert betongdekke** (erstatter skjev sør-støttemur, bærer begge søylene til `11,9 m²` Syd-veranda og er klargjort for fremtidig Stor-utvidelse!), `+76 cm` ringmur vest, 3 like `120 × 80` lysgraver øst og grovplanering/pukk/drensrør for utomhus.
 
 ### FASE B — Leieboere ute: Full ribbing, Tett bygg & Komplett 1.+2. etg (Kritisk linje!)
 - **DP03A — Tømrer: Ribbing, Råbygg, Takkonstruksjon, Kledning & Montering** *(Hovedentreprenør tett bygg — inkl. tidlig bestilling av alle trapper etter oppmåling!)*
@@ -40,21 +40,21 @@
 |---|---|---|---|---|---:|---:|---:|
 | **DP00** | Søknadsfri oppstart, prøvegraving, påvisning & Leca-retting | ✅ Bor der | ❌ Søknadsfritt | 2–3 uker | 55 000 | **75 000** | 100 000 |
 | **DP01** | Prosjektering, Byggesøknad (ARK/SØK), RIB & Kontroll | ✅ Bor der | 📄 Søknad | 8–12 uker | 190 000 | **240 000** | 300 000 |
-| **DP02** | Grunnarbeid, Nord-kjeller, Ringmur Vest, 3 Lysgraver & Grovplan. ute | ✅ Bor der | ✅ Krever IG | 4–5 uker | 540 000 | **640 000** | 770 000 |
-| **DP03A** | Tømrer: Ribbing, Råbygg, Tak, NV-balkong, Kledning & Montering | 🚧 Ute | ✅ Krever IG | 9–11 uker | 1 020 000 | **1 180 000** | 1 380 000 |
-| **DP03B** | Vindus-, Dør- & 7× Velux-leveranse (ALT B, direkte innkjøp) | 🚧 Ute | *(Bestilles tidlig)* | 6–8 u lev.tid | 360 000 | **420 000** | 490 000 |
+| **DP02** | Grunnarbeid, ALT 4 Nord-kjeller (`6×3 m`), Forberedt Sør-kjeller (`U.13 +3,04 m`), Ringmur Vest, 3 Lysgraver & Tun | ✅ Bor der | ✅ Krever IG | 5–6 uker | 930 000 | **1 080 000** | 1 260 000 |
+| **DP03A** | Tømrer: Ribbing, Råbygg ALT 4 + ALT B, NV glassbalkong, `3,04 m` Syd-veranda (2 søyler) & `HEB 220` | 🚧 Ute | ✅ Krever IG | 9–11 uker | 1 320 000 | **1 490 000** | 1 680 000 |
+| **DP03B** | Vindus-, Dør- & Velux-leveranse (ALT B, direkte innkjøp • 2 i trapp / 3 Ø valgfri) | 🚧 Ute | *(Bestilles tidlig)* | 6–8 u lev.tid | 400 000 | **455 000** | 520 000 |
 | **DP03C** | Taktekking (`32,7°`), Blikkenslager & Svart 2-løps Pipebeslag | 🚧 Ute | ✅ Krever IG | 2–3 uker | 240 000 | **290 000** | 350 000 |
 | **DP04-RØR** | Samlet Rørlegger (U.11 base + Kjerne 1F/2F: VVS, VBV, VP, VVB) | ✅ Del 1 / 🚧 Del 2 | ✅/❌ | Løpende | 560 000 | **660 000** | 780 000 |
 | **DP04-EL** | Samlet Elektriker + UniFi (U.12 400V base + Kjerne 1F/2F) | ✅ Del 1 / 🚧 Del 2 | ❌ NEK 400 | Løpende | 360 000 | **430 000** | 510 000 |
 | **DP04-VENT** | Balansert Ventilasjon (Aggregat U.12 + alle 4 etg) | 🚧 Ute | ✅ | 2–3 uker | 145 000 | **170 000** | 200 000 |
-| **DP05** | 1. Etasje Innvendig (Tømrer, Bad/WC flis, Kjøkken, H2O Peis, Mal) | 🚧 Ute | ✅ | 7–9 uker | 790 000 | **950 000** | 1 150 000 |
-| **DP06** | 2. Etasje Innvendig (Tømrer, Bad/Vask flis, Mal & Trapper A) | 🚧 Ute | ✅ | 5–7 uker | 480 000 | **575 000** | 690 000 |
-| | **SUM KJERNEPROSJEKT (DP00–DP06)** | | | **~7–8 mnd uten leieboer** | **4 740 000** | **5 630 000** | **6 720 000** |
+| **DP05** | 1. Etasje Innvendig (Tømrer, Bad/WC flis, gjenbruk 2022-kjøkken, Mal — Peis valgfri Pri 2!) | 🚧 Ute | ✅ | 7–9 uker | 740 000 | **890 000** | 1 080 000 |
+| **DP06** | 2. Etasje Innvendig (Tømrer, Bad/Vask flis, Mal & Trapper inkl. Loftstrapp A) | 🚧 Ute | ✅ | 5–7 uker | 480 000 | **575 000** | 690 000 |
+| | **SUM KJERNEPROSJEKT (DP00–DP06 — realistisk inkl. U.13 & ALT 4)** | | | **~7–8 mnd uten leieboer** | **5 420 000** | **6 355 000** | **7 470 000** |
 | **DP07** | Kjeller Innredning (`U.03`–`U.10`, inkl. Rør/El-opsjon kjeller) | 🌿 Valgfritt | ✅ Bruksendring | 6–8 uker | 520 000 | **640 000** | 780 000 |
 | **DP08** | Loft Innredning (`~37,5 m²` BRA, inkl. El-opsjon loft) | 🌿 Valgfritt | ✅ | 3–4 uker | 190 000 | **240 000** | 300 000 |
 | **DP09** | Solskifer / Integrert Solcelletak (`#106`) *(netto tillegg i DP03C)* | 🚧 I DP03C | ✅ | +1 uke | 220 000 | **260 000** | 310 000 |
 | **DP10** | Utomhus Topplag (`4,0 m` Skiferterrasse, Grus & Sti) | 🌿 Etterpå | ❌ | 2–3 uker | 250 000 | **330 000** | 420 000 |
-| | **TOTALT KOMPLETT (DP00–DP10)** | *(+ 10 % buffer = 7,81 mill.)* | | | **5 920 000** | **7 100 000** | **8 530 000** |
+| | **TOTALT KOMPLETT (DP00–DP10)** | *(før skattefradrag/Enova)* | | | **6 600 000** | **7 825 000** | **9 280 000** |
 
 > **Realitetssjekk mot innflytting 1. september / 1. oktober:**
 > - **Fase B (fra utflytting av leieboere til innflyttingsklar 1.+2. etg)** tar realistisk **7–8 måneder** effektiv entreprenørtid (`~30–34 uker` med stram koordinering).

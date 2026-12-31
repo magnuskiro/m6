@@ -67,70 +67,41 @@ def wrap_sak10_sheet(pb: PlanBuilder, W, H, code, title_top, subtitle_top, floor
 
 
 def build_a102_floor1():
-    W, H = 1980, 2400
-    pb = PlanBuilder(ox=580, oy=560)
+    W, H = 2000, 2540
+    pb = PlanBuilder(ox=580, oy=660)
     gk.draw_konsolidering_floor1(pb)
     wrap_sak10_sheet(
         pb, W, H,
-        code="A-102 PLAN 1. ETASJE (NYTT TILTAK)",
-        title_top="BYGGESAKSTEGNING: PLAN 1. ETASJE (A-102) — NYTT TILTAK",
+        code="A-102 PLAN 1. ETASJE (NYTT TILTAK — ALT 4)",
+        title_top="BYGGESAKSTEGNING: PLAN 1. ETASJE (A-102) — NYTT TILTAK (ALT 4)",
         subtitle_top="Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • M = 1:100 (A3) • OK gulv 1. etg = C+26,8 (NN2000)",
-        floor_heading="PLAN 1. ETASJE (OK gulv C+26,8 • fri høyde 2,45 m) — Nord-overbygg 5,95×2,10 m • Vestfløy 4,77×3,00 m • 0 m syd-tilbygg",
-        footer_l1="OK gulv 1. etg: C+26,8 (planert terreng C+26,4) • Fri romhøyde: 2,45 m • Eksisterende 1946-hovedkropp (11,66 × 8,66 m) beholdes",
-        footer_l2="Tilbygg nord (1,5-ytterdør M14×23 + innebygd kjellernedgang), vestfløy (4,77 × 3,00 m), skiferterrasse sør (4,0 m) • Eksist. arkivtegninger vedlegges",
+        floor_heading="PLAN 1. ETASJE (C+26,8 • fri høyde 2,45 m) — ALT 4 Nord 6,00×3,30 m • ALT B Vestfløy 4,77×3,00 m • 3,04 m Syd-veranda over",
+        footer_l1="OK gulv 1. etg: C+26,8 (planert terreng C+26,4) • Fri romhøyde: 2,45 m • Eksist. 1946-hovedkropp (11,66 × 8,66 m) + 6,00 × 3,30 m ALT 4 nord-tilbygg",
+        footer_l2="ALT 4 Nord (portal + glass-bislag + barne-groventré + flat øst-inngang Z=0,00), ALT B vestfløy (4,77×3,00 m), 4,0 m skifer sør over forberedt +3,04 m U.13",
         out_stem="byggesak_plan_1etg_1_100",
     )
 
 
 def build_a103_floor2():
-    W, H = 1980, 2360
-    pb = PlanBuilder(ox=560, oy=560)
+    W, H = 2000, 2540
+    pb = PlanBuilder(ox=560, oy=660)
     gk.draw_konsolidering_floor2(pb)
-    # Clean up legacy veranda labels & hide internal "Alternativt kjøkken" note on official permit sheet A-103
+    # Hide internal "Alternativt kjøkken" note on official permit sheet A-103
     cleaned = []
     for el in pb.els:
-        if "Alternativt kjøkken" in el or "rør rett mot Bad-vegg" in el or "#fef3c7" in el and 'stroke="#f59e0b"' in el:
+        if "Alternativt kjøkken" in el or "rør rett mot Bad-vegg" in el or ('stroke="#ea580c"' in el and 'width="236"' in el):
             continue
-        el = el.replace("3,00 m vest-veranda", "3,00 m vestfløy")
-        el = el.replace("4,77 m (14,3 m² Vest-veranda!)", "4,77 m (Vestfløy ALT B)")
         cleaned.append(el)
     pb.els = cleaned
 
-    # Apply locked ALT B enclosed 2F Hagestue + cantilevered 3,00 × 1,59 m NV glass balcony (0 posts!)
-    wy1, wy2, wd, wo = gk.WEST_Y1, gk.WEST_Y2, gk.WEST_D, gk.WALL_OUT
-    wmid = (wy1 + wy2) / 2.0
-    outer_v = [(-wd, wy1), (0, wy1), (0, wy2), (-wd, wy2)]
-    inner_v = [(-wd + wo, wy1 + wo), (0, wy1 + wo), (0, wy2 - wo), (-wd + wo, wy2 - wo)]
-    pb.poly(outer_v, fill="#334155", stroke="#0f172a", sw=2.8)
-    pb.poly(inner_v, fill="#fffbeb", stroke="#334155", sw=1.8)
-    for y1, y2 in [(407.5, 507.5), (533.5, 633.5), (659.5, 759.5)]:
-        pb.window_v(-wd + wo / 2, y1, y2, wo)
-    pb.window_h(-210, -90, wy2 - wo / 2, wo)
-
-    by_n = 186.0  # Aligned with center mullion of 2F stair window (126..246)
-    bd = wy1 - by_n
-    pb.rect(-wd, by_n, wd, bd, fill="#fef3c7", stroke="#334155", sw=2.4, opacity=0.85)
-    pb.line(-wd + 3, wy1, -wd + 3, by_n + 3, stroke="#334155", sw=4.0)
-    pb.line(-wd + 3, by_n + 3, -3, by_n + 3, stroke="#334155", sw=4.0)
-    pb.line(-wd + 3, wy1, -wd + 3, by_n + 3, stroke="#ffffff", sw=1.8)
-    pb.line(-wd + 3, by_n + 3, -3, by_n + 3, stroke="#ffffff", sw=1.8)
-    pb.double_terrace_door_h(-150, wy1 + wo / 2, 120, wall_t=wo, swing_down=False)
-
-    pb.dim_h(-wd, 0, by_n - 26, "3,00 m (NV spilebalkong, 0 søyler)", color="#059669", bold=True)
-    pb.dim_v(-wd - 36, by_n, wy1, "1,59 m", color="#059669", bold=True)
-    pb.text(-150, by_n + 86, "Utkraget NV spilebalkong", size=9.2, weight="800", fill="#059669")
-    pb.text(-150, by_n + 104, "4,77 m² (hvitt spilerekkverk ≥ 1,0 m)", size=8.0, weight="700", fill="#047857")
-    pb.text(-18, 152, "Fastkarm", size=7.8, weight="800", fill="#059669", rotate=-90)
-    pb.room_label(-wd / 2, wmid, "Hagestue 2. etg", "~12,1 m²", "(ALT B: 3×100 vest • 1×120 sør)")
-
     wrap_sak10_sheet(
         pb, W, H,
-        code="A-103 PLAN 2. ETASJE (NYTT TILTAK — ALT B)",
+        code="A-103 PLAN 2. ETASJE (NYTT TILTAK — ALT B + NV GLASS + 3,04 m SYD)",
         title_top="BYGGESAKSTEGNING: PLAN 2. ETASJE (A-103) — NYTT TILTAK",
         subtitle_top="Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • M = 1:100 (A3) • OK gulv 2. etg = C+29,6 (NN2000)",
-        floor_heading="PLAN 2. ETASJE (OK gulv C+29,6 • fri høyde 2,40 m) — 2-etg Vestfløy ALT B + Fritthengende NV spilebalkong + Syd-veranda",
-        footer_l1="OK gulv 2. etg: C+29,6 • Fri romhøyde: 2,40 m • Utkraget NV spilebalkong (3,00 × 1,59 m, 0 søyler, hvitt spilerekkverk ≥ 1,0 m lik syd-veranda)",
-        footer_l2="Eksisterende bærevegg X=4,70 beholdes • Overbygd syd-veranda (3,90 × 2,30 m, 2 søyler) • Loftstrapp Løsning A • 4 sentrerte østvinduer",
+        floor_heading="PLAN 2. ETASJE (C+29,6 • fri høyde 2,40 m) — ALT B Hagestue + NV Glassbalkong (0 søyler) + 11,9 m² (3,04 m) Syd-veranda (2 søyler)",
+        footer_l1="OK gulv 2. etg: C+29,6 • Fri høyde: 2,40 m • Fritthengende NV glassbalkong (3,00 × 1,59 m, 0 søyler, rammeløst laminert glass ≥ 1,0 m) • 17,0 m² Kott Nord",
+        footer_l2="Låst 11,9 m² (3,90 × 3,04 m) Syd-veranda på 2 hvite 14×14 søyler rett på forberedt +3,04 m sør-grunnmur (U.13) • HEB 220 i 20 cm gulv • Loftstrapp A",
         out_stem="byggesak_plan_2etg_1_100",
     )
 
@@ -144,9 +115,9 @@ def build_a104_loft():
         code="A-104 PLAN LOFT (NYTT TILTAK)",
         title_top="BYGGESAKSTEGNING: PLAN LOFT (A-104) — NYTT TILTAK",
         subtitle_top="Myrteveien 6, 3152 Tolvsrød • Gnr 140 / Bnr 371 • Tønsberg kommune • M = 1:100 (A3) • OK gulv Loft = C+32,3 (NN2000)",
-        floor_heading="PLAN LOFT (OK gulv C+32,3 • hanebjelke 2,38 m / C+34,7) — ~37,5 m² BRA • 7 Velux takvinduer • Loftstrapp A",
+        floor_heading="PLAN LOFT (OK gulv C+32,3 • hanebjelke 2,38 m / C+34,7) — ~37,5 m² BRA • 3 symm. Velux øst + dobbelt trapp-Velux • Loftstrapp A",
         footer_l1="OK gulv Loft: C+32,3 • Hanebjelke: 2,38 m fri høyde (C+34,7) • Møne: C+35,3 (8,9 m ≤ 9,0 m over planert C+26,4) • Takvinkel 32,7°",
-        footer_l2="NS 3940 BRA: ~37,5 m² (3,34 m bredde) • 7 stk 120 cm Velux takvinduer (4 øst + 1 vest + 1 dobbelt kombi over loftstrapp) + 2 gavlvinduer 120×110",
+        footer_l2="NS 3940 BRA: ~37,5 m² (3,34 m bredde) • 6 stk 120 cm Velux (3 symm. øst + 1 SV + dobbelt kombi over loftstrapp; 7 søkes samlet) + 2 gavlvinduer 120×110",
         out_stem="byggesak_plan_loft_1_100",
     )
 
