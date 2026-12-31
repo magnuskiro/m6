@@ -342,19 +342,19 @@
 <line x1="2669.5" y1="887.4" x2="2907.1" y2="887.4" stroke="#e2e8f0" stroke-width="0.9"/>
 <line x1="2669.5" y1="904.7" x2="2907.1" y2="904.7" stroke="#e2e8f0" stroke-width="0.9"/>
 <rect x="2669.5" y="916.2" width="237.6" height="28.8" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
-<rect x="2719.2" y="746.3" width="51.8" height="109.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
-<rect x="2723.5" y="750.6" width="43.2" height="100.8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-<rect x="2729.3" y="756.4" width="31.7" height="89.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
-<rect x="2731.4" y="758.5" width="27.4" height="25.0" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
-<line x1="2729.3" y1="785.8" x2="2761.0" y2="785.8" stroke="#ffffff" stroke-width="3.2"/>
-<line x1="2729.3" y1="785.8" x2="2761.0" y2="785.8" stroke="#94a3b8" stroke-width="0.6"/>
-<rect x="2820.7" y="790.9" width="72.0" height="151.2" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
-<rect x="2830.8" y="801.0" width="51.8" height="61.9" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
-<line x1="2830.8" y1="824.0" x2="2882.6" y2="824.0" stroke="#ffffff" stroke-width="2.4"/>
-<line x1="2856.7" y1="801.0" x2="2856.7" y2="862.9" stroke="#ffffff" stroke-width="2.4"/>
-<rect x="2830.8" y="871.6" width="51.8" height="60.5" fill="none" stroke="#94a3b8" stroke-width="1.0"/>
-<text x="2856.7" y="779.4" font-size="8.0" font-weight="700" fill="#334155" text-anchor="middle">Groventré/kjeller (100/210)</text>
-<text x="2856.7" y="960.8" font-size="8.0" font-weight="800" fill="#15803d" text-anchor="middle">Flatt Z=0,00 (0 grop!)</text>
+<rect x="2712.0" y="746.3" width="51.8" height="109.4" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+<rect x="2716.3" y="750.6" width="43.2" height="100.8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2722.1" y="756.4" width="31.7" height="89.3" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<rect x="2724.2" y="758.5" width="27.4" height="25.0" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="0.55"/>
+<line x1="2722.1" y1="785.8" x2="2753.8" y2="785.8" stroke="#ffffff" stroke-width="3.2"/>
+<line x1="2722.1" y1="785.8" x2="2753.8" y2="785.8" stroke="#94a3b8" stroke-width="0.6"/>
+<rect x="2813.5" y="790.9" width="79.2" height="151.2" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="2824.3" y="801.0" width="57.6" height="61.9" fill="#dbeafe" stroke="#475569" stroke-width="1.0"/>
+<line x1="2824.3" y1="824.0" x2="2881.9" y2="824.0" stroke="#ffffff" stroke-width="2.4"/>
+<line x1="2853.1" y1="801.0" x2="2853.1" y2="862.9" stroke="#ffffff" stroke-width="2.4"/>
+<rect x="2824.3" y="871.6" width="57.6" height="60.5" fill="none" stroke="#94a3b8" stroke-width="1.0"/>
+<text x="2845.9" y="779.4" font-size="7.8" font-weight="800" fill="#0369a1" text-anchor="middle">Biinngang M11 (110/210)</text>
+<text x="2853.1" y="960.8" font-size="8.0" font-weight="800" fill="#15803d" text-anchor="middle">Flatt Z=0,00 (0 grop!)</text>
 <polygon points="2669.5,714.6 2928.7,714.6 2928.7,575.9 2669.5,575.9" fill="#1e293b" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="miter"/>
 <line x1="2671.0" y1="592.2" x2="2925.8" y2="592.2" stroke="#334155" stroke-width="1.0"/>
 <line x1="2671.0" y1="609.5" x2="2925.8" y2="609.5" stroke="#334155" stroke-width="1.0"/>
@@ -491,11 +491,16 @@
 <text x="1974.0" y="1011.2" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">U.06/07 Bod 120×80</text>
 <rect x="1585.2" y="929.2" width="244.8" height="15.8" fill="#64748b" stroke="#334155" stroke-width="1.5" opacity="0.72"/>
 <rect x="1611.1" y="945.0" width="218.9" height="64.8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6,4" opacity="0.45"/>
-<text x="1720.6" y="979.6" font-size="7.6" font-weight="800" fill="#dc2626" text-anchor="middle">Forberedt sør-kjeller (+3,04 m)</text>
+<rect x="1703.3" y="945.0" width="103.7" height="54.0" fill="#cbd5e1" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="6,4" opacity="0.72"/>
+<rect x="1711.9" y="934.2" width="86.4" height="57.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="1716.2" y="938.5" width="77.8" height="49.0" fill="#bae6fd" stroke="#334155" stroke-width="1.0"/>
+<line x1="1755.1" y1="938.5" x2="1755.1" y2="987.5" stroke="#ffffff" stroke-width="2.4"/>
+<text x="1755.1" y="1011.2" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">U.13 120×80 (test)</text>
+<text x="1660.8" y="1027.1" font-size="7.4" font-weight="800" fill="#dc2626" text-anchor="middle">Forberedt U.13 (+3,04 m)</text>
 <line x1="1611.1" y1="1047.2" x2="1830.0" y2="1047.2" stroke="#059669" stroke-width="1.8"/>
 <line x1="1611.1" y1="1040.0" x2="1611.1" y2="1054.4" stroke="#059669" stroke-width="1.8"/>
 <line x1="1830.0" y1="1040.0" x2="1830.0" y2="1054.4" stroke="#059669" stroke-width="1.8"/>
-<text x="1720.6" y="1040.0" font-size="14" font-weight="700" fill="#059669" text-anchor="middle">3,04 m (2 søyler)</text>
+<text x="1720.6" y="1040.0" font-size="14" font-weight="700" fill="#059669" text-anchor="middle">3,04 m (2 søyler + U.13 lysgrav)</text>
 <line x1="1830.0" y1="1047.2" x2="2669.5" y2="1047.2" stroke="#334155" stroke-width="1.8"/>
 <line x1="1830.0" y1="1040.0" x2="1830.0" y2="1054.4" stroke="#334155" stroke-width="1.8"/>
 <line x1="2669.5" y1="1040.0" x2="2669.5" y2="1054.4" stroke="#334155" stroke-width="1.8"/>
@@ -504,8 +509,8 @@
 <line x1="2669.5" y1="1040.0" x2="2669.5" y2="1054.4" stroke="#dc2626" stroke-width="1.8"/>
 <line x1="2907.1" y1="1040.0" x2="2907.1" y2="1054.4" stroke="#dc2626" stroke-width="1.8"/>
 <text x="2788.3" y="1040.0" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">3,30 m ALT 4</text>
-<text x="2249.8" y="185.4" font-size="20.0" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE ØST — NYTT TILTAK (3 VELUX • 4 VINDUSAKSER • 3 LYSGRAVER • 1:100)</text>
-<text x="2249.8" y="207.7" font-size="11.3" font-weight="600" fill="#059669" text-anchor="middle">3 symmetriske Velux (underordnet 1F/2F &amp; likt kjeller!) • 3 like 120×80 kjellervinduer i lysgraver • 6×3 m ALT 4 flat øst-inngang</text>
+<text x="2249.8" y="185.4" font-size="19.2" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE ØST — NYTT TILTAK (3 VELUX • 4 VINDUSAKSER • 3+1 LYSGRAVER • M11 ØST)</text>
+<text x="2249.8" y="207.7" font-size="11.3" font-weight="600" fill="#059669" text-anchor="middle">3 symm. Velux • 3+1 like 120×80 kjellervinduer i lysgraver (inkl. test U.13!) • 6×3 m ALT 4 flat M11 (110/210) øst-inngang</text>
 <rect x="107.6" y="1160.6" width="1051.2" height="734.4" fill="#f0f9ff" stroke="none" stroke-width="1.5" opacity="0.4"/>
 <rect x="107.6" y="1895.0" width="1051.2" height="33.1" fill="#dcfce7" stroke="none" stroke-width="1.5" opacity="0.72"/>
 <line x1="107.6" y1="1897.9" x2="1158.8" y2="1897.9" stroke="#92400e" stroke-width="1.6" stroke-dasharray="10,6"/>
@@ -838,21 +843,21 @@
 <line x1="1952.4" y1="1707.8" x2="1952.4" y2="1797.1" stroke="#94a3b8" stroke-width="0.6"/>
 <text x="1952.4" y="1843.2" font-size="9.4" font-weight="700" fill="#475569" text-anchor="middle">Kjeller + Bod (3,40 m)</text>
 <rect x="2074.8" y="1664.6" width="187.2" height="214.6" fill="#e2e8f0" stroke="none" stroke-width="1.5" opacity="0.3"/>
-<rect x="2113.7" y="1697.7" width="108.0" height="168.5" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
-<rect x="2118.0" y="1702.0" width="69.1" height="164.2" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
-<rect x="2187.1" y="1702.0" width="30.2" height="164.2" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
-<rect x="2128.1" y="1713.6" width="49.0" height="70.6" fill="#dbeafe" stroke="#475569" stroke-width="1.2"/>
-<line x1="2128.1" y1="1738.0" x2="2177.0" y2="1738.0" stroke="#ffffff" stroke-width="2.6"/>
-<line x1="2152.6" y1="1713.6" x2="2152.6" y2="1784.1" stroke="#ffffff" stroke-width="2.6"/>
-<rect x="2193.6" y="1713.6" width="17.3" height="70.6" fill="#dbeafe" stroke="#475569" stroke-width="1.1"/>
-<line x1="2193.6" y1="1738.0" x2="2210.9" y2="1738.0" stroke="#ffffff" stroke-width="2.6"/>
-<rect x="2128.1" y="1795.6" width="49.0" height="59.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
-<rect x="2193.6" y="1795.6" width="17.3" height="59.0" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
+<rect x="2109.4" y="1697.7" width="116.6" height="168.5" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<rect x="2113.7" y="1702.0" width="79.2" height="164.2" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="2192.9" y="1702.0" width="28.8" height="164.2" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="2124.5" y="1713.6" width="57.6" height="70.6" fill="#dbeafe" stroke="#475569" stroke-width="1.2"/>
+<line x1="2124.5" y1="1738.0" x2="2182.1" y2="1738.0" stroke="#ffffff" stroke-width="2.6"/>
+<line x1="2153.3" y1="1713.6" x2="2153.3" y2="1784.1" stroke="#ffffff" stroke-width="2.6"/>
+<rect x="2198.6" y="1713.6" width="17.3" height="70.6" fill="#dbeafe" stroke="#475569" stroke-width="1.1"/>
+<line x1="2198.6" y1="1738.0" x2="2215.9" y2="1738.0" stroke="#ffffff" stroke-width="2.6"/>
+<rect x="2124.5" y="1795.6" width="57.6" height="59.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="2198.6" y="1795.6" width="17.3" height="59.0" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
 <rect x="2074.8" y="1664.6" width="11.5" height="214.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
 <rect x="2250.5" y="1664.6" width="11.5" height="214.6" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
 <rect x="2074.8" y="1664.6" width="187.2" height="10.1" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
 <rect x="2074.8" y="1879.2" width="187.2" height="15.8" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
-<text x="2168.4" y="1693.4" font-size="8.6" font-weight="800" fill="#0369a1" text-anchor="middle">1,5-ytterdør M14×23</text>
+<text x="2168.4" y="1693.4" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">1,5-ytterdør M15×23 (M11+40)</text>
 <polygon points="1830.0,1664.6 2046.0,1525.9 2262.0,1664.6" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="miter"/>
 <line x1="1830.5" y1="1668.9" x2="2261.5" y2="1668.9" stroke="#e2e8f0" stroke-width="0.9"/>
 <line x1="1857.4" y1="1651.6" x2="2234.6" y2="1651.6" stroke="#e2e8f0" stroke-width="0.9"/>
@@ -882,7 +887,7 @@
 <line x1="2669.5" y1="1941.8" x2="2669.5" y2="1956.2" stroke="#0284c7" stroke-width="1.8"/>
 <text x="2561.5" y="1941.8" font-size="14" font-weight="700" fill="#0284c7" text-anchor="middle">3,00 m vestfløy + NV balkong</text>
 <text x="2249.8" y="1135.4" font-size="20.0" font-weight="800" fill="#0f172a" text-anchor="middle">FASADE NORD — NYTT TILTAK (ALT 4 6×3 m + NV GLASSBALKONG • 1:100)</text>
-<text x="2249.8" y="1157.7" font-size="11.3" font-weight="600" fill="#ea580c" text-anchor="middle">6,00×3,30 m utv. (~3,00 m innv.) ALT 4 nord-tilbygg (møne 5,13 m) • 1,5-ytterdør M14×23 • Utkraget NV glassbalkong (0 søyler)</text>
+<text x="2249.8" y="1157.7" font-size="11.3" font-weight="600" fill="#ea580c" text-anchor="middle">6,00×3,30 m utv. (~3,00 m innv.) ALT 4 nord-tilbygg (møne 5,13 m) • 1,5-ytterdør M15×23 (M11+40) • Utkraget NV glassbalkong (0 søyler)</text>
 <rect x="58" y="2072" width="3044" height="82" fill="#ffffff" stroke="#0f172a" stroke-width="2" rx="6"/>
 <text x="82" y="2106" font-size="16" font-weight="800" fill="#0f172a">TITTELFELT (SAK10 § 5-4): Myrteveien 6 • Gnr 140 / Bnr 371 • Tønsberg kommune • Tegningsnr: A-201 Fasader Nytt</text>
 <text x="82" y="2136" font-size="14" font-weight="600" fill="#334155">NN2000-koter (Planert terreng C+26,4 m/ oppfylling rundt lysgraver): 1F C+26,8 • 2F C+29,6 • Gesims C+32,5 (6,1 m ≤ 8,0) • Vestfløy C+34,0 (7,6 m) • Hovedmøne C+35,3 (8,9 m ≤ 9,0) • Nord C+31,5</text>

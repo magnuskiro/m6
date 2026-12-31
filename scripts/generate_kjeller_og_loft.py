@@ -97,28 +97,28 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     pb.rect(px1, py1, 866 - px1, -py1 + 8, fill="#475569", stroke="#0f172a", sw=2.6)
     pb.rect(px1 + ann_t, py1 + ann_t, 866 - px1 - 2 * ann_t, -py1 + 8 - ann_t, fill="#ecfdf5", stroke="#334155", sw=1.5)
 
-    # Zone fills inside 6,00 × 3,30 m ALT 4 basement (~14,5 m² netto gulv + trappeløp)
+    # Zone fills inside 6,00 × 3,30 m ALT 4 basement (~14,0 m² netto gulv + 110 cm trappeløp for M11 østdør!)
     pb.rect(296, -300, 260, 308, fill="#d1fae5", stroke="none", opacity=0.80)          # U.01 Arbeidsklær / Kjellerentré (~7,8 m²)
-    pb.rect(556, -300, 280, 88, fill="#e2e8f0", stroke="none", opacity=0.92)           # Trappeløp nord (Y=-300..-212)
-    pb.rect(556, -212, 280, 220, fill="#fefce8", stroke="none", opacity=0.90)          # Sykkel- & Sportsbod (~6,1 m²)
-    pb.line(556, -212, 836, -212, stroke="#475569", sw=2.2)                            # Bærende/skillende trappevegg sør for trapp
+    pb.rect(556, -300, 280, 110, fill="#e2e8f0", stroke="none", opacity=0.92)          # Trappeløp nord (Y=-300..-190 = 110 cm for M11!)
+    pb.rect(556, -190, 280, 198, fill="#fefce8", stroke="none", opacity=0.90)          # Sykkel- & Sportsbod (~5,5 m²)
+    pb.line(556, -190, 836, -190, stroke="#475569", sw=2.2)                            # Bærende/skillende trappevegg sør for trapp
 
     # 10 risers down along north strip (Ø→V: 20/24 cm, Z=0,00 -> -2,00 m) + flat east repos (X=776..836)
-    pb.basement_stairs_h(556, -300, 220, 88)
-    pb.text(806, -262, "Flatt", size=7.8, weight="800", fill="#15803d")
-    pb.text(806, -248, "repos", size=7.4, weight="700", fill="#15803d")
-    pb.text(696, -196, "10 trinn NED (Ø→V • 20/24 • Z=0,00 → -2,00)", size=7.8, weight="800", fill="#0f172a")
+    pb.basement_stairs_h(556, -300, 220, 110)
+    pb.text(806, -252, "Flatt", size=7.8, weight="800", fill="#15803d")
+    pb.text(806, -238, "repos", size=7.4, weight="700", fill="#15803d")
+    pb.text(696, -174, "10 trinn NED (Ø→V • 20/24 • Z=0,00 → -2,00)", size=7.8, weight="800", fill="#0f172a")
 
-    # Lockable cellar door at foot of stair (X=556, Y=-296..-216, swings west into U.01 — keeps warm 1F entry & cellar separable!)
-    pb.door(556, -216, 80, "v_up_left", wall_t=10)
-    pb.text(552, -196, "Låsbar M9 (valgfritt)", size=7.2, weight="800", fill="#dc2626", anchor="end")
+    # Lockable cellar door at foot of stair (X=556, Y=-296..-206, swings west into U.01 — keeps warm 1F entry & cellar separable!)
+    pb.door(556, -206, 90, "v_up_left", wall_t=10)
+    pb.text(552, -174, "Låsbar M10 (valgfritt)", size=7.2, weight="800", fill="#dc2626", anchor="end")
 
-    # Flat east exterior entry (Z=0,00, 100/210 door at Y=-300..-212 — ZERO concrete pit / ZERO outdoor steps!)
-    pb.rect(866, -326, 128, 174, fill="#f0fdf4", stroke="#15803d", sw=1.6, dash="5,4", opacity=0.90)
-    pb.door(851, -212, 88, "v_up_right", wall_t=30)
-    pb.text(930, -192, "Flatt Z=0,00", size=8.0, weight="800", fill="#15803d")
-    pb.text(930, -177, "100/210 østdør", size=7.4, weight="700", fill="#047857")
-    pb.text(930, -162, "(0 grop/utetrinn!)", size=7.2, weight="700", fill="#0369a1")
+    # Flat east exterior entry (Z=0,00, M11 110/210 door at Y=-300..-190 — ZERO concrete pit / ZERO outdoor steps!)
+    pb.rect(866, -326, 152, 186, fill="#f0fdf4", stroke="#15803d", sw=1.6, dash="5,4", opacity=0.90)
+    pb.door(851, -190, 110, "v_up_right", wall_t=30)
+    pb.text(942, -178, "Flatt Z=0,00", size=8.0, weight="800", fill="#15803d")
+    pb.text(942, -163, "M11 (110/210) østdør", size=7.6, weight="900", fill="#0369a1")
+    pb.text(942, -148, "(0 grop/utetrinn!)", size=7.2, weight="700", fill="#047857")
 
     # Indoor watertight & radon-tight BH1? well pit (Ø 700 mm) flush in U.01 floor NW
     draw_circle(pb, 354, -248, 34, fill="#fee2e2", stroke="#dc2626", sw=2.2)
@@ -134,7 +134,7 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
         pb.text(324, -110, "Arbeidsklær / Sko", size=7.2, weight="800", fill="#047857", rotate=-90)
 
     pb.room_label(450, -118, "U.01 Kjellerentré", "~7,8 m²", "(arbeidsklær + BH1?-kum)")
-    pb.room_label(696, -108, "Sykkel- & Sportsbod", "~6,1 m²", "(under varm barne-groventré)")
+    pb.room_label(696, -98, "Sykkel- & Sportsbod", "~5,5 m²", "(under varm barne-groventré)")
 
     # Crisp circulation arrow from foot of stair -> U.01 -> M10 door into U.02
     if not getattr(pb, "tech_mode", False):
@@ -452,9 +452,14 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # Klargjort søylepunkt på eksist. sørvegg for ev. HEB 220-søyle ved fremtidig Stor-utvidelse
     pb.rect(427 - 8, FY1 - 24, 16, 16, fill="#7c3aed", stroke="#ffffff", sw=1.4)
     pb.text(433, FY1 + 14, "HEB 220 søylepunkt (ev. Stor)", size=7.4, weight="800", fill="#6d28d9")
+    # TEST: 4. 120×80 TEK17 rømningsvindu + 75 cm drenert lysgrav på østvegg av U.13 (Y=1210..1330 — 100 % linjert m/ fremt. Stor #4 & klar av skiferterrasse!)
+    pb.rect(FX1, 1200, 75, 140, fill="#e0f2fe", stroke="#0284c7", sw=1.8, dash="6,4", opacity=0.88)
+    pb.window_v(FX1 - 15, 1210, 1330, 30)
+    pb.text(FX1 - 44, 1270, "Rømningsvindu 120×80", size=6.6, weight="800", fill="#047857", rotate=-90)
+    pb.text(FX1 + 38, 1270, "Lysgrav 75 cm (U.13)", size=7.2, weight="800", fill="#0369a1", rotate=-90)
     # Isolert betongdekke over U.13 -> bærer 8,66 × 3,04 m skiferterrasse + 2 veranda-søyler!
-    pb.room_label(433, SY1 + 128, "U.13 Forberedt Sør-kjeller", "~21,6 m²", "(+3,04 m • 7,90 × 2,74 m innv. • isolert betongdekke over)")
-    pb.text(433, SY1 + 186, "Klargjort grunnmur for fremtidig Stor-utvidelse (+3,04 m) + bærer begge søylene til 11,9 m² Syd-veranda!", size=8.4, weight="800", fill="#047857")
+    pb.room_label(433, SY1 + 128, "U.13 Forberedt Sør-kjeller", "~21,6 m²", "(+3,04 m • 7,90 × 2,74 m innv. • 120×80 østvindu + lysgrav!)")
+    pb.text(433, SY1 + 186, "Klargjort grunnmur for fremtidig Stor (+3,04 m) • Bærer 2 veranda-søyler • Vindu Y=12,10–13,30 linjert m/ Stor #4!", size=8.2, weight="800", fill="#047857")
 
     # Outer & laser dimensions
     pb.dim_h(FX0, FX1, -416, "8,50 m hovedgrunnmur (innv. L = 7,739 m • +3,04 m forberedt sør-kjeller!)", bold=True)

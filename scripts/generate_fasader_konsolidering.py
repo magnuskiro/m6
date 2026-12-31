@@ -313,15 +313,15 @@ def draw_east_konsolidering(d: ElevDraw):
     d.rect(TOTAL_L, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.4)
     d.siding(TOTAL_L, -Z_NORTH_EAVES, NORTH_D, Z_NORTH_EAVES - 40)
     d.rect(TOTAL_L, -40, NORTH_D, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    # Slim M6×14 Groventré east window (TOTAL_L + 75..135) + flat ground-level east door (TOTAL_L + 210..310, Z=0,00!)
-    draw_kors_win_12(d, TOTAL_L + 75, -270, 60, 140, single=True)
-    d.rect(TOTAL_L + 210, -214, 100, 210, fill="#f8fafc", stroke="#1e293b", sw=1.8)
-    d.rect(TOTAL_L + 224, -200, 72, 86, fill="#dbeafe", stroke="#475569", sw=1.0)
-    d.line(TOTAL_L + 224, -168, TOTAL_L + 296, -168, stroke="#ffffff", sw=2.4)
-    d.line(TOTAL_L + 260, -200, TOTAL_L + 260, -114, stroke="#ffffff", sw=2.4)
-    d.rect(TOTAL_L + 224, -102, 72, 84, fill="none", stroke="#94a3b8", sw=1.0)
-    d.text(TOTAL_L + 260, -230, "Groventré/kjeller (100/210)", size=8.0, weight="700", fill="#334155")
-    d.text(TOTAL_L + 260, 22, "Flatt Z=0,00 (0 grop!)", size=8.0, weight="800", fill="#15803d")
+    # Slim M6×14 Groventré east window (TOTAL_L + 65..125) + flat ground-level M11 (110/210) east door (TOTAL_L + 200..310, Z=0,00!)
+    draw_kors_win_12(d, TOTAL_L + 65, -270, 60, 140, single=True)
+    d.rect(TOTAL_L + 200, -214, 110, 210, fill="#f8fafc", stroke="#1e293b", sw=1.8)
+    d.rect(TOTAL_L + 215, -200, 80, 86, fill="#dbeafe", stroke="#475569", sw=1.0)
+    d.line(TOTAL_L + 215, -168, TOTAL_L + 295, -168, stroke="#ffffff", sw=2.4)
+    d.line(TOTAL_L + 255, -200, TOTAL_L + 255, -114, stroke="#ffffff", sw=2.4)
+    d.rect(TOTAL_L + 215, -102, 80, 84, fill="none", stroke="#94a3b8", sw=1.0)
+    d.text(TOTAL_L + 245, -230, "Biinngang M11 (110/210)", size=7.8, weight="800", fill="#0369a1")
+    d.text(TOTAL_L + 255, 22, "Flatt Z=0,00 (0 grop!)", size=8.0, weight="800", fill="#15803d")
     # North extension 32,7° roof
     d.poly([(TOTAL_L, -Z_NORTH_EAVES), (TOTAL_L + NORTH_D + 30, -Z_NORTH_EAVES),
             (TOTAL_L + NORTH_D + 30, -Z_NORTH_RIDGE), (TOTAL_L, -Z_NORTH_RIDGE)],
@@ -374,12 +374,20 @@ def draw_east_konsolidering(d: ElevDraw):
 
     d.rect(-340, -22, 340, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
     d.rect(-304, 0, 304, 90, fill="#e2e8f0", opacity=0.45, stroke="#dc2626", sw=1.4, dash="6,4")
-    d.text(-152, 48, "Forberedt sør-kjeller (+3,04 m)", size=7.6, weight="800", fill="#dc2626")
-    d.dim_h(-304, 0, 142, "3,04 m (2 søyler)", color="#059669", bold=True)
+    # TEST: 4. 120×80 kjellervindu + 75 cm lysgrav i U.13 øst (Y_plan=1210..1330 -> x = -164..-44, linjert m/ fremt. Stor #4!)
+    u13_xa, u13_wb = -164, 120
+    u13_cx = u13_xa + u13_wb / 2.0
+    d.rect(u13_xa - 12, 0, u13_wb + 24, 75, fill="#cbd5e1", opacity=0.72, stroke="#0284c7", sw=1.6, dash="6,4")
+    d.rect(u13_xa, -15, u13_wb, 80, fill="#ffffff", stroke="#0f172a", sw=1.6)
+    d.rect(u13_xa + 6, -9, u13_wb - 12, 68, fill="#bae6fd", stroke="#334155", sw=1.0)
+    d.line(u13_cx, -9, u13_cx, 59, stroke="#ffffff", sw=2.4)
+    d.text(u13_cx, 92, "U.13 120×80 (test)", size=8.0, weight="800", fill="#0369a1")
+    d.text(-235, 114, "Forberedt U.13 (+3,04 m)", size=7.4, weight="800", fill="#dc2626")
+    d.dim_h(-304, 0, 142, "3,04 m (2 søyler + U.13 lysgrav)", color="#059669", bold=True)
     d.dim_h(0, TOTAL_L, 142, "11,66 m (4 vindusakser + 3 like 120×80 kjellervinduer i 75 cm lysgraver)", bold=True)
     d.dim_h(TOTAL_L, TOTAL_L + NORTH_D, 142, "3,30 m ALT 4", color="#dc2626", bold=True)
-    d.text(583, -1055, "FASADE ØST — NYTT TILTAK (3 VELUX • 4 VINDUSAKSER • 3 LYSGRAVER • 1:100)", size=20.0, weight="800", fill="#0f172a")
-    d.text(583, -1024, "3 symmetriske Velux (underordnet 1F/2F & likt kjeller!) • 3 like 120×80 kjellervinduer i lysgraver • 6×3 m ALT 4 flat øst-inngang", size=11.3, weight="600", fill="#059669")
+    d.text(583, -1055, "FASADE ØST — NYTT TILTAK (3 VELUX • 4 VINDUSAKSER • 3+1 LYSGRAVER • M11 ØST)", size=19.2, weight="800", fill="#0f172a")
+    d.text(583, -1024, "3 symm. Velux • 3+1 like 120×80 kjellervinduer i lysgraver (inkl. test U.13!) • 6×3 m ALT 4 flat M11 (110/210) øst-inngang", size=11.3, weight="600", fill="#059669")
 
 
 def draw_south_konsolidering(d: ElevDraw):
@@ -514,23 +522,23 @@ def draw_north_konsolidering(d: ElevDraw):
     draw_kors_win_12(d, 110, -268, 120, 140, single=False)
     d.text(170, -72, "Kjeller + Bod (3,40 m)", size=9.4, weight="700", fill="#475569")
 
-    # Right 2,55 m: Open portal w/ UNIFIED 1,5-YTTERDØR (M14×23: 96 + 42 cm in single white frame!)
+    # Right 2,60 m: Open portal w/ UNIFIED 1,5-YTTERDØR (M15×23: M11 110 cm main leaf + 40 cm side leaf in single white frame!)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, Z_NORTH_EAVES - 22, fill="#e2e8f0", opacity=0.30)
-    d.rect(394, -274, 150, 234, fill="#ffffff", stroke="#334155", sw=1.4)
-    d.rect(400, -268, 96, 228, fill="#f8fafc", stroke="#1e293b", sw=1.6)
-    d.rect(496, -268, 42, 228, fill="#f8fafc", stroke="#1e293b", sw=1.5)
-    d.rect(414, -252, 68, 98, fill="#dbeafe", stroke="#475569", sw=1.2)
-    d.line(414, -218, 482, -218, stroke="#ffffff", sw=2.6)
-    d.line(448, -252, 448, -154, stroke="#ffffff", sw=2.6)
-    d.rect(505, -252, 24, 98, fill="#dbeafe", stroke="#475569", sw=1.1)
-    d.line(505, -218, 529, -218, stroke="#ffffff", sw=2.6)
-    d.rect(414, -138, 68, 82, fill="none", stroke="#94a3b8", sw=1.2)
-    d.rect(505, -138, 24, 82, fill="none", stroke="#94a3b8", sw=1.1)
+    d.rect(388, -274, 162, 234, fill="#ffffff", stroke="#334155", sw=1.4)
+    d.rect(394, -268, 110, 228, fill="#f8fafc", stroke="#1e293b", sw=1.6)
+    d.rect(504, -268, 40, 228, fill="#f8fafc", stroke="#1e293b", sw=1.5)
+    d.rect(409, -252, 80, 98, fill="#dbeafe", stroke="#475569", sw=1.2)
+    d.line(409, -218, 489, -218, stroke="#ffffff", sw=2.6)
+    d.line(449, -252, 449, -154, stroke="#ffffff", sw=2.6)
+    d.rect(512, -252, 24, 98, fill="#dbeafe", stroke="#475569", sw=1.1)
+    d.line(512, -218, 536, -218, stroke="#ffffff", sw=2.6)
+    d.rect(409, -138, 80, 82, fill="none", stroke="#94a3b8", sw=1.2)
+    d.rect(512, -138, 24, 82, fill="none", stroke="#94a3b8", sw=1.1)
     d.rect(px_l, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_r - 16, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, 14, fill="#ffffff", stroke="#1e293b", sw=1.6)
     d.rect(px_l, -22, px_r - px_l, 22, fill="#94a3b8", stroke="#334155", sw=1.5)
-    d.text((px_l + px_r) / 2, -280, "1,5-ytterdør M14×23", size=8.6, weight="800", fill="#0369a1")
+    d.text((px_l + px_r) / 2, -280, "1,5-ytterdør M15×23 (M11+40)", size=8.4, weight="800", fill="#0369a1")
 
     # 32,7° parallel north gable
     ov_n = 20.0
@@ -553,7 +561,7 @@ def draw_north_konsolidering(d: ElevDraw):
     d.dim_h(px_r, W_MAIN, 75, "2,66 m fri", color="#047857", bold=True)
     d.dim_h(W_MAIN, W_MAIN + WEST_D, 75, "3,00 m vestfløy + NV balkong", color="#0284c7", bold=True)
     d.text(583, -1055, "FASADE NORD — NYTT TILTAK (ALT 4 6×3 m + NV GLASSBALKONG • 1:100)", size=20.0, weight="800", fill="#0f172a")
-    d.text(583, -1024, "6,00×3,30 m utv. (~3,00 m innv.) ALT 4 nord-tilbygg (møne 5,13 m) • 1,5-ytterdør M14×23 • Utkraget NV glassbalkong (0 søyler)", size=11.3, weight="600", fill="#ea580c")
+    d.text(583, -1024, "6,00×3,30 m utv. (~3,00 m innv.) ALT 4 nord-tilbygg (møne 5,13 m) • 1,5-ytterdør M15×23 (M11+40) • Utkraget NV glassbalkong (0 søyler)", size=11.3, weight="600", fill="#ea580c")
 
 
 def main():

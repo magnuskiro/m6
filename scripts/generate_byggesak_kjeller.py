@@ -68,23 +68,23 @@ def draw_byggesak_kjeller(pb: PlanBuilder):
     px1, py1, ann_t = 266, -330, 30
     pb.rect(px1, py1, 866 - px1, -py1 + 8, fill="#b91c1c", stroke="#7f1d1d", sw=2.6)  # Red = new construction!
     pb.rect(px1 + ann_t, py1 + ann_t, 866 - px1 - 2 * ann_t, -py1 + 8 - ann_t, fill="#f8fafc", stroke="#334155", sw=1.5)
-    pb.line(556, -212, 836, -212, stroke="#475569", sw=2.2)
-    pb.basement_stairs_h(556, -300, 220, 88)
-    pb.text(806, -256, "Flatt", size=7.8, weight="700", fill="#15803d")
-    pb.text(696, -196, "10 trinn NED (Ø→V • 20/24)", size=7.8, weight="800", fill="#0f172a")
-    pb.door(556, -216, 80, "v_up_left", wall_t=10)
+    pb.line(556, -190, 836, -190, stroke="#475569", sw=2.2)
+    pb.basement_stairs_h(556, -300, 220, 110)
+    pb.text(806, -248, "Flatt", size=7.8, weight="700", fill="#15803d")
+    pb.text(696, -174, "10 trinn NED (Ø→V • 20/24)", size=7.8, weight="800", fill="#0f172a")
+    pb.door(556, -206, 90, "v_up_left", wall_t=10)
     # Indoor BH1? well pit (Ø 700 mm)
     draw_circle(pb, 354, -248, 34, fill="#fee2e2", stroke="#dc2626", sw=2.0)
     pb.text(396, -254, "BH1? Brønnkum Ø700", size=7.4, weight="800", fill="#b91c1c", anchor="start")
     pb.text(396, -240, "(radon-/gasstett lokk)", size=6.8, weight="600", fill="#991b1b", anchor="start")
     pb.room_label(450, -118, "U.01 Kjellernedgang", "~7,8 m²", "(nytt ALT 4 tilbygg • tilleggsdel)")
-    pb.room_label(696, -108, "Ny sykkel-/sportsbod", "~6,1 m²", "(tilleggsdel)")
-    # Flat exterior entry east (Z=0,00 — ZERO concrete pit!)
-    pb.rect(866, -326, 128, 174, fill="#f0fdf4", stroke="#15803d", sw=1.6, dash="6,4", opacity=0.88)
-    pb.door(851, -212, 88, "v_up_right", wall_t=30)
-    pb.text(930, -192, "Flatt Z=0,00", size=7.8, weight="800", fill="#15803d")
-    pb.text(930, -177, "100/210 østdør", size=7.2, weight="700", fill="#047857")
-    pb.text(930, -162, "(0 grop/utetrinn!)", size=7.2, weight="700", fill="#047857")
+    pb.room_label(696, -98, "Ny sykkel-/sportsbod", "~5,5 m²", "(tilleggsdel)")
+    # Flat exterior entry east (Z=0,00, M11 110/210 door — ZERO concrete pit!)
+    pb.rect(866, -326, 152, 186, fill="#f0fdf4", stroke="#15803d", sw=1.6, dash="6,4", opacity=0.88)
+    pb.door(851, -190, 110, "v_up_right", wall_t=30)
+    pb.text(942, -178, "Flatt Z=0,00", size=7.8, weight="800", fill="#15803d")
+    pb.text(942, -163, "M11 (110/210) østdør", size=7.4, weight="800", fill="#0369a1")
+    pb.text(942, -148, "(0 grop/utetrinn!)", size=7.2, weight="700", fill="#047857")
     pb.dim_h(px1, 866, -366, "6,00 m nytt ALT 4 nord-tilbygg kjeller (~3,00 m innv. • tilleggsdel / bod)", color="#b91c1c", bold=True)
 
     # 2. NEW RING BEAM WEST (+76 cm under 2-story west wing) + EXISTING 1946 CONCRETE SHELL
@@ -184,11 +184,16 @@ def draw_byggesak_kjeller(pb: PlanBuilder):
     pb.rect(FX0, SY1, FX1 - FX0, SY2 - SY1, fill="#b91c1c", stroke="#7f1d1d", sw=2.6)  # Red = new construction!
     pb.rect(FX0 + s_t, SY1, (FX1 - FX0) - 2 * s_t, (SY2 - SY1) - s_t, fill="#f8fafc", stroke="#334155", sw=1.5)
     pb.door(268, FY1 - 19, 90, "h_right_down", wall_t=42)
+    # TEST: 4. 120×80 lysvindu + 75 cm lysgrav på østvegg av U.13 (Y=1210..1330 — linjert m/ fremtidig Stor #4!)
+    pb.window_v(FX1 - 15, 1210, 1330, 30)
+    pb.rect(FX1, 1200, 75, 140, fill="#dbeafe", opacity=0.75, stroke="#b91c1c", sw=1.6, dash="5,3")
+    pb.text(FX1 + 38, 1270, "Lysgrav U.13", size=6.8, weight="800", fill="#b91c1c", rotate=-90)
+    pb.text(FX1 - 44, 1270, "Nytt 120×80", size=6.6, weight="800", fill="#0369a1", rotate=-90)
     for sx_p in (246.0, 620.0):
         pb.rect(sx_p - 10, SY2 - 22, 20, 20, fill="#b91c1c", stroke="#ffffff", sw=1.6)
     pb.text(246, SY2 + 16, "Søyle V (Syd-veranda)", size=7.4, weight="800", fill="#b91c1c")
     pb.text(620, SY2 + 16, "Søyle Ø (Syd-veranda)", size=7.4, weight="800", fill="#b91c1c")
-    pb.room_label(433, SY1 + 130, "U.13 Ny Sør-kjeller / Bod", "~21,6 m²", "(+3,04 m under skiferterrasse • tilleggsdel)")
+    pb.room_label(433, SY1 + 130, "U.13 Ny Sør-kjeller / Bod", "~21,6 m²", "(+3,04 m • 120×80 østvindu + lysgrav • tilleggsdel)")
 
     # 8. OUTER DIMENSIONS
     pb.dim_h(FX0, FX1, -416, "8,50 m hovedgrunnmur (innv. 7,739 m • +3,04 m ny sør-kjeller under terrasse)", bold=True)
