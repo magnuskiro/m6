@@ -230,16 +230,20 @@ def build_plan_panel(d: Draw):
     d.text(187, 287, "(3 skuffer)", size=7.2, weight="600", fill="#0284c7")
     d.rect(145, 308, 60, 3, fill="#e2e8f0", stroke="#64748b", sw=0.9)
 
-    # OVERHEAD DASHED UPPER CABINETS (35 cm deep!)
-    # North: 60 Vifte (63..123) + 80 Overskap #1 (123..203)
+    # OVERHEAD DASHED UPPER CABINETS (35 cm deep + 68×68 NE corner wall cabinet!):
+    # North: 60 Vifte (63..123) + 14 åpen krydderhylle (123..137) + 68×68 Hjørneoverskap (X=137..205, Y=0..68)!
     d.rect(63, 0, 60, 35, fill="none", stroke="#0284c7", sw=1.8, dash="6,4")
-    d.rect(123, 0, 80, 35, fill="none", stroke="#0284c7", sw=1.8, dash="6,4")
+    d.rect(123, 0, 14, 35, fill="none", stroke="#d97706", sw=1.5, dash="4,3")
+    # Diagonal 68×68 corner upper cabinet footprint in NE corner (exact L/chamfer polygon!)
+    c_pts = [(137, 0), (205, 0), (205, 68), (170, 68), (137, 35)]
+    c_path = "M " + " L ".join(f"{d.p(px, py)[0]:.1f} {d.p(px, py)[1]:.1f}" for px, py in c_pts) + " Z"
+    d.path(c_path, fill="none", stroke="#0284c7", sw=2.1, dash="6,3")
     d.text(93, -34, "60 Vifte", size=9.0, weight="800", fill="#0284c7")
-    d.text(163, -34, "80 Overskap #1", size=9.0, weight="800", fill="#0284c7")
-    # East: 80 Overskap #2 (48..128) + 60 #3 (128..188) + 60 #4 (188..248) + 60 #5/Mikro (248..308)
-    for oy1, oh in [(48, 80), (128, 60), (188, 60), (248, 60)]:
+    d.text(171, -34, "68×68 Hjørne*", size=9.0, weight="800", fill="#0284c7")
+    # East: 4 × 60 cm upper cabinets (Y = 68..128, 128..188, 188..248, 248..308) — 100 % aligned over base doors!
+    for oy1, oh in [(68, 60), (128, 60), (188, 60), (248, 60)]:
         d.rect(170, oy1, 35, oh, fill="none", stroke="#0284c7", sw=1.8, dash="6,4")
-    d.text(234, 178, "↑ Overskap øst: 80 + 60 + 60 + 60 (Mikro) = 260 cm", size=8.8, weight="800", fill="#0284c7", rotate=-90)
+    d.text(234, 178, "↑ Overskap øst: 68×68 Hjørne + 4×60 (100 % linjert!)", size=8.6, weight="800", fill="#0284c7", rotate=-90)
 
     # =========================================================================
     # 3. DINING TABLE ALONG WEST WALL (X = 0..56, Y = 118..228 -> 110×56 cm for 2–3 pers!)
@@ -309,16 +313,27 @@ def build_north_elevation(d: Draw):
     d.rect(63, y_cnt, 142, 3.5, fill="#334155", stroke="#0f172a", sw=1.2)
     d.rect(3, y_sok, 202, 8, fill="#334155", stroke="#0f172a", sw=1.3)
 
-    # Upper cabinets: 60 Vifteskap (63..123) + 80 Overskap #1 (123..203)
+    # Upper cabinets: 60 Vifteskap (63..123) + 14 åpen krydderhylle (123..137) + 68×68 Hjørneoverskap (137..205)!
     d.rect(63, y_top_hi, 60, y_up_bot - y_top_hi - 8, fill="#e0f2fe", stroke="#0284c7", sw=1.8)
     d.line(71, y_up_bot - 14, 115, y_up_bot - 14, stroke="#0f172a", sw=2.4)
     d.text(93, 42, "60 VIFTE", size=8.8, weight="800", fill="#0369a1")
     d.text(93, 55, "(kullfilter /", size=7.4, weight="600", fill="#0284c7")
     d.text(93, 66, "ev. til U.01)", size=7.4, weight="600", fill="#0284c7")
 
-    draw_cabinet_doors(d, 123, y_top_hi, 80, y_up_bot - y_top_hi, n_doors=2, fill="#e0f2fe", stroke="#0284c7")
-    d.text(163, 45, "80 OVERSKAP #1", size=8.8, weight="800", fill="#0369a1")
-    d.text(163, 58, "2 dører", size=7.8, weight="600", fill="#0284c7")
+    # 14 cm open spice/bottle shelf directly over 15 cm tray bay!
+    d.rect(123, y_top_hi, 14, y_up_bot - y_top_hi, fill="#fef3c7", stroke="#d97706", sw=1.4)
+    for hy_s in [y_top_hi + 17, y_top_hi + 35, y_top_hi + 53]:
+        d.line(124, hy_s, 136, hy_s, stroke="#b45309", sw=1.1)
+    d.text(130, 50, "14", size=7.2, weight="800", fill="#92400e")
+
+    # 68×68 Diagonal/L Corner Upper Cabinet (X = 137..205 = 68 cm wide!)
+    d.rect(137, y_top_hi, 68, y_up_bot - y_top_hi, fill="#dbeafe", stroke="#0284c7", sw=1.9)
+    # Show angled front face edge at X=170 (33 cm diagonal door projection + 35 cm east side)
+    d.line(170, y_top_hi, 170, y_up_bot, stroke="#0284c7", sw=1.1, dash="4,3", opacity=0.32)
+    d.line(143, y_up_bot - 18, 143, y_up_bot - 8, stroke="#475569", sw=2.0)
+    d.text(171, 44, "68×68", size=9.0, weight="800", fill="#0369a1")
+    d.text(171, 57, "HJØRNE", size=8.4, weight="800", fill="#0369a1")
+    d.text(171, 69, "(overskap)", size=7.2, weight="600", fill="#0284c7")
     d.text(175, 118, "Kaffemaskin", size=7.8, weight="700", fill="#64748b")
 
     d.dim_v(-22, 0, H_CEIL, "223 cm", color="#0f172a", bold=True, left=True)
@@ -343,17 +358,19 @@ def build_east_elevation(d: Draw):
     d.rect(0, 0, 311, y_top_hi, fill="#f1f5f9", stroke="#94a3b8", sw=1.2, dash="5,3")
     d.text(155, 11, "15 cm takforing til 223 cm takhøyde (over hele L-kjøkkenet)", size=8.4, weight="700", fill="#475569")
 
-    # Side profile of North Overskap #1 (Y = 0..35)
-    d.rect(0, y_top_hi, 35, y_up_bot - y_top_hi, fill="#e0f2fe", stroke="#0284c7", sw=1.6)
-    d.text(17.5, 52, "Nord #1", size=7.4, weight="700", fill="#0369a1", rotate=-90)
-    # 13 cm corner air/filler Y=35..48 so upper doors open freely
-    d.rect(35, y_top_hi, 13, y_up_bot - y_top_hi, fill="#f1f5f9", stroke="#94a3b8", sw=1.0)
+    # 68×68 NE Corner Upper Cabinet (Y = 0..68 — aligns 100 % with 60 blind + 8 filler below!)
+    d.rect(0, y_top_hi, 68, y_up_bot - y_top_hi, fill="#dbeafe", stroke="#0284c7", sw=1.9)
+    d.line(35, y_top_hi, 35, y_up_bot, stroke="#0284c7", sw=1.1, dash="4,3", opacity=0.32)
+    d.line(62, y_up_bot - 18, 62, y_up_bot - 8, stroke="#475569", sw=2.0)
+    d.text(34, 44, "68×68", size=8.8, weight="800", fill="#0369a1")
+    d.text(34, 57, "HJØRNE", size=8.2, weight="800", fill="#0369a1")
+    d.text(34, 69, "(overskap)", size=7.0, weight="600", fill="#0284c7")
 
-    # UPPER CABINETS ON EAST WALL (100 % aligned with base cabinets!):
-    # Y = 48..128: 80 Overskap #2 | 128..188: 60 #3 | 188..248: 60 #4 | 248..308: 60 #5 (Mikro/skap)
-    draw_cabinet_doors(d, 48, y_top_hi, 80, y_up_bot - y_top_hi, n_doors=2, fill="#e0f2fe", stroke="#0284c7")
-    d.text(88, 45, "80 OVERSKAP #2", size=8.6, weight="800", fill="#0369a1")
-    d.text(88, 58, "2 dører", size=7.6, weight="600", fill="#0284c7")
+    # UPPER CABINETS ON EAST WALL (100 % aligned over EVERY SINGLE 60 cm base cabinet!):
+    # Y = 68..128: 60 #2 | 128..188: 60 #3 | 188..248: 60 #4 | 248..308: 60 #5 (Mikro/skap)
+    draw_cabinet_doors(d, 68, y_top_hi, 60, y_up_bot - y_top_hi, n_doors=1, fill="#e0f2fe", stroke="#0284c7")
+    d.text(98, 45, "60 #2", size=8.8, weight="800", fill="#0369a1")
+    d.text(98, 58, "(tørrvarer)", size=7.4, weight="600", fill="#0284c7")
 
     draw_cabinet_doors(d, 128, y_top_hi, 60, y_up_bot - y_top_hi, n_doors=1, fill="#e0f2fe", stroke="#0284c7")
     d.text(158, 45, "60 #3", size=8.8, weight="800", fill="#0369a1")
@@ -448,7 +465,7 @@ def main():
 
         # Section headers
         f'<text x="640" y="180" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("1. PLANTEGNING U.03 KJØKKEN (~8,4 m² • 205 × 411 cm)")}</text>',
-        f'<text x="1930" y="180" font-size="21" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("2. OPPRISS NORDVEGG (205 × 223 cm) — 60 Kjøl + 60 Komfyr + 80 Overskap")}</text>',
+        f'<text x="1930" y="180" font-size="21" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("2. OPPRISS NORDVEGG (205 × 223 cm) — 60 Kjøl + 60 Komfyr + 68×68 Hjørneoverskap")}</text>',
         f'<text x="1930" y="965" font-size="21" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("3. OPPRISS ØSTVEGG / 15 cm LECA VÅTVEGG (411 × 223 cm) — Vask rett på S3/soil!")}</text>',
         f'<line x1="1295" y1="158" x2="1295" y2="{H - 190}" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="10,8"/>',
     ]
@@ -461,9 +478,9 @@ def main():
     by = H - 170
     svg.append(f'<rect x="54" y="{by}" width="{W - 108}" height="142" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     svg.append(f'<text x="82" y="{by + 30}" font-size="14.8" font-weight="800" fill="#0f172a">{esc("MODULOPPSETT (100 % standard IKEA METOD 208 cm høyde m/ 8 cm sokkel → 15 cm takforing til 223 cm kjellertak!):")}</text>')
-    svg.append(f'<text x="82" y="{by + 58}" font-size="14.2" font-weight="700" fill="#0369a1">{esc("• Nordvegg (205 cm): 3 foring + 60 Kjøl/Frys høyskap + 60 Induksjon/Stekeovn + 15 åpen bretthylle + 7 foring • Over: 60 Vifte + 80 Overskap #1.")}</text>')
+    svg.append(f'<text x="82" y="{by + 58}" font-size="14.2" font-weight="700" fill="#0369a1">{esc("• Nordvegg (205 cm): 3 foring + 60 Kjøl/Frys + 60 Komfyr + 15 brett + 7 foring • Over: 60 Vifte + 14 krydderhylle + 68×68 Hjørneoverskap i NØ.")}</text>')
     svg.append(f'<text x="82" y="{by + 86}" font-size="14.2" font-weight="700" fill="#047857">{esc("• Østvegg / 15 cm Leca våtvegg (311 cm før M9 baddør): 128×68 hjørneskap (60 blind + 8 for. + 60 dør) + 60 Vask (rett på S3/soil!) + 60 Oppvask + 60 Skuff (3 skuffer) + 3 foring.")}</text>')
-    svg.append(f'<text x="82" y="{by + 114}" font-size="14.2" font-weight="700" fill="#92400e">{esc("• Overskap øst (260 cm): 80 + 60 + 60 + 60 (Mikro) i 100 % linje • 145 cm fri gulvbredde gir plass til 110×55 spisebord vest • Estimat IKEA METOD komplett m/ hvitevarer: ~55–85 k!")}</text>')
+    svg.append(f'<text x="82" y="{by + 114}" font-size="14.2" font-weight="700" fill="#92400e">{esc("• Overskap øst (311 cm): 68×68 Hjørne + 4×60 (60 #2 + 60 #3 + 60 #4 + 60 Mikro) = 100 % vertikal linjeføring gulv→tak! • Estimat IKEA METOD komplett m/ hvitevarer: ~55–85 k.")}</text>')
     svg.append("</svg>")
 
     out_svg = os.path.join(OUT_DIR, "plan_kjokken_kjeller.svg")
