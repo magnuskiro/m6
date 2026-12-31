@@ -228,11 +228,12 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     if not getattr(pb, "tech_mode", False):
         pb.rect(px1 + ann_t + 3, py_bis + ann_t + 4, 40, 118, fill="#ffffff", stroke="#d97706", sw=1.5, rx=3)
         pb.text(px1 + ann_t + 23, -72, "Benk + sko", size=7.6, weight="800", fill="#92400e", rotate=-90)
-    # 1,5-ytterdør M15×23 ved Y=-150: M11 (110 cm) HOVEDBLAD på VEST/SENTER (X=354..464) + 40 cm sideblad øst (X=464..504) -> RETT PÅ LYSLINJEN NORD→SØR!
-    pb.door(354, py_bis + ann_t / 2, 110, "h_right_up", wall_t=ann_t)
-    pb.door(504, py_bis + ann_t / 2, 40, "h_left_up", wall_t=ann_t)
+    # 1,5-ytterdør M16/17×23 ved Y=-150: 54 cm HELGLASS sidefelt vest (X=340..394 -> rett på lyslinjen!) + M11 (110 cm) hovedblad øst (X=394..504, slår ut ØSTOVER!)
+    pb.rect(340, py_bis, 54, ann_t, fill="#ffffff", stroke="#334155", sw=1.8)
+    pb.line(342, py_bis + ann_t / 2, 392, py_bis + ann_t / 2, stroke="#0284c7", sw=3.6)
+    pb.door(504, py_bis + ann_t / 2, 110, "h_left_up", wall_t=ann_t)
     pb.text(422, -76, "VINDFANG / BISLAG", size=9.2, weight="800", fill="#c2410c")
-    pb.text(422, -62, "(M15×23: M11+40 • lyslinje!)", size=7.4, weight="700", fill="#9a3412")
+    pb.text(422, -62, "(54 cm helglass V + M11 slår Ø!)", size=7.4, weight="700", fill="#9a3412")
 
     # Belagt trinnfri sti vestover langs innkjøring
     pb.rect(-340, -280, px1 + 340, 105, fill="#e0f2fe", stroke="#0284c7", sw=1.5, dash="6,4", opacity=0.80)
@@ -669,12 +670,12 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.line(566.0, py1 - 30, 566.0, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
     pb.text(566.0, py1 - 40, "32,7° parallelt saltak (ALT 4: 6,00 × 3,30 m • møne 5,13 m)", size=9.2, weight="800", fill="#0369a1")
 
-    # 100 % UBRUTT LYSLINJE / GJENNOMSYN NORD → SØR (M11 hoveddør Y=-150 → 140 cm åpning → 96 cm Hall → 135 cm glassdør → M20×23 Syd!)
+    # 100 % UBRUTT LYSLINJE / GJENNOMSYN NORD → SØR (54 cm helglass sidefelt V + M11 øst → 140 cm åpning → 96 cm Hall → 135 cm glassdør → M20×23 Syd!)
     if not getattr(pb, "tech_mode", False):
-        pb.poly([(354, -150), (402, -150), (402, 725), (521, tl), (345, tl), (354, 725)],
+        pb.poly([(344, -150), (402, -150), (402, 725), (521, tl), (345, tl), (344, 725)],
                 fill="#f59e0b", stroke="#d97706", sw=1.5, dash="8,5", opacity=0.14)
-        pb.line(378, -150, 378, tl + 60, stroke="#d97706", sw=2.0, dash="10,6")
-        pb.text(366, 705, "LYSLINJE NORD → SØR (ubrutt gjennomsyn!)", size=8.4, weight="900", fill="#b45309", rotate=-90)
+        pb.line(374, -150, 374, tl + 60, stroke="#d97706", sw=2.0, dash="10,6")
+        pb.text(362, 705, "LYSLINJE NORD → SØR (helglass V → M20 Syd!)", size=8.2, weight="900", fill="#b45309", rotate=-90)
 
     # =========================================================================
     # 9. ROOM LABELS
@@ -852,8 +853,8 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     _, py_w2 = pb.p(0, DY2)
     pb.path(f"M {px_w - 78:.1f} {py_w1:.1f} A 78 78 0 0 0 {px_w:.1f} {py_w1 + 78:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
     pb.path(f"M {px_w - 78:.1f} {py_w2:.1f} A 78 78 0 0 1 {px_w:.1f} {py_w2 - 78:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
-    pb.double_terrace_door_h(rx, tl - wo / 2, 200, wall_t=wo, swing_down=False)
-    pb.text(rx, tl - 26, "Verandadør S: M20×23 (200 cm)", size=8.2, weight="800", fill="#0369a1")
+    pb.double_terrace_door_h(rx, tl - wo / 2, 160, wall_t=wo, swing_down=False)
+    pb.text(rx, tl - 26, "Verandadør S 2F: M16×23 (9 cm klar Sov 3!)", size=8.0, weight="800", fill="#0369a1")
 
     pb.window_h(130, 250, wo / 2, wo)           # Hall/Trapp nord (M12×14 = 120×140 -> flukter 100 % med 1.etg halvvindu 130..190 & klar av portal!)
     pb.window_v(wo / 2, 126, 246, wo)           # Trapp vest (M12×14 = 120×140 — 126 cm fra nord, 100 % speiler SV 920..1040!)

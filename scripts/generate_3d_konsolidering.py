@@ -352,10 +352,10 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         sc.add_siding_south(0, 0, W_MAIN, 40, Z_EAVES, step=28, layer=2)
         sc.add_kors_window_south(0, 85, 205, 130, 270, layer=3)
-        sc.add_kors_window_south(0, 333, 533, 42, 270, is_door=True, layer=3)   # M20×23 (200 cm) for ubrutt N→S lyslinje!
+        sc.add_kors_window_south(0, 333, 533, 42, 270, is_door=True, layer=3)   # 1F: M20×23 (200 cm) for ubrutt N→S lyslinje!
         sc.add_kors_window_south(0, 661, 781, 130, 270, layer=3)
         sc.add_kors_window_south(0, 85, 205, 410, 550, layer=3)
-        sc.add_kors_window_south(0, 333, 533, 322, 550, is_door=True, layer=3)  # M20×23 (200 cm) 100 % linjert over 1F!
+        sc.add_kors_window_south(0, 353, 513, 322, 550, is_door=True, layer=3)  # 2F: M16×23 (160 cm — bevarer Sov 3 urørt!)
         sc.add_kors_window_south(0, 661, 781, 410, 550, layer=3)
         sc.add_kors_window_south(0, 373, 493, 658, 768, layer=3)
         # Centered 11,9 m² South Veranda (3,90 × 3,04 m, white picket railing, 2 COLUMNS landing directly on prepared +3,04 m south foundation!)

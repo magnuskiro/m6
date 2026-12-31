@@ -158,14 +158,13 @@
 <text x="809.0" y="582.0" font-size="7.8" font-weight="800" fill="#0369a1" text-anchor="end">M6×14</text>
 <rect x="842.0" y="532.0" width="40.0" height="118.0" fill="#ffffff" stroke="#d97706" stroke-width="1.5" rx="3"/>
 <text x="862.0" y="588.0" font-size="7.6" font-weight="800" fill="#92400e" text-anchor="middle" transform="rotate(-90 862.0 588.0)">Benk + sko</text>
-<rect x="909.0" y="509.0" width="110.0" height="20.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="909.0" y1="519.0" x2="909.0" y2="409.0" stroke="#334155" stroke-width="3.5"/>
-<path d="M 909.0 409.0 A 110 110 0 0 1 1019.0 519.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
-<rect x="1019.0" y="509.0" width="40.0" height="20.0" fill="#ffffff" stroke="none" stroke-width="1"/>
-<line x1="1059.0" y1="519.0" x2="1059.0" y2="479.0" stroke="#334155" stroke-width="3.5"/>
-<path d="M 1059.0 479.0 A 40 40 0 0 0 1019.0 519.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
+<rect x="895.0" y="510.0" width="54.0" height="18.0" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<line x1="897.0" y1="519.0" x2="947.0" y2="519.0" stroke="#0284c7" stroke-width="3.6"/>
+<rect x="949.0" y="509.0" width="110.0" height="20.0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="1059.0" y1="519.0" x2="1059.0" y2="409.0" stroke="#334155" stroke-width="3.5"/>
+<path d="M 1059.0 409.0 A 110 110 0 0 0 949.0 519.0" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6,5"/>
 <text x="977.0" y="584.0" font-size="9.2" font-weight="800" fill="#c2410c" text-anchor="middle">VINDFANG / BISLAG</text>
-<text x="977.0" y="598.0" font-size="7.4" font-weight="700" fill="#9a3412" text-anchor="middle">(M15×23: M11+40 • lyslinje!)</text>
+<text x="977.0" y="598.0" font-size="7.4" font-weight="700" fill="#9a3412" text-anchor="middle">(54 cm helglass V + M11 slår Ø!)</text>
 <rect x="215.0" y="380.0" width="606.0" height="105.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.8"/>
 <text x="521.0" y="428.0" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">Belagt trinnfri sti vestover</text>
 <text x="521.0" y="444.0" font-size="9.5" font-weight="600" fill="#0284c7" text-anchor="middle">(følger naturlig terreng V→Ø)</text>
@@ -573,9 +572,9 @@
 <rect x="801.0" y="300.0" width="640.0" height="360.0" fill="none" stroke="#0284c7" stroke-width="1.9" stroke-dasharray="10,5" opacity="0.84"/>
 <line x1="1121.0" y1="300.0" x2="1121.0" y2="660.0" stroke="#0284c7" stroke-width="1.9" stroke-dasharray="10,5" opacity="0.84"/>
 <text x="1121.0" y="290.0" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">32,7° parallelt saltak (ALT 4: 6,00 × 3,30 m • møne 5,13 m)</text>
-<polygon points="909.0,510.0 957.0,510.0 957.0,1385.0 1076.0,1826.0 900.0,1826.0 909.0,1385.0" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" stroke-linejoin="miter" stroke-dasharray="8,5" opacity="0.14"/>
-<line x1="933.0" y1="510.0" x2="933.0" y2="1886.0" stroke="#d97706" stroke-width="2.0" stroke-dasharray="10,6"/>
-<text x="921.0" y="1365.0" font-size="8.4" font-weight="900" fill="#b45309" text-anchor="middle" transform="rotate(-90 921.0 1365.0)">LYSLINJE NORD → SØR (ubrutt gjennomsyn!)</text>
+<polygon points="899.0,510.0 957.0,510.0 957.0,1385.0 1076.0,1826.0 900.0,1826.0 899.0,1385.0" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" stroke-linejoin="miter" stroke-dasharray="8,5" opacity="0.14"/>
+<line x1="929.0" y1="510.0" x2="929.0" y2="1886.0" stroke="#d97706" stroke-width="2.0" stroke-dasharray="10,6"/>
+<text x="917.0" y="1365.0" font-size="8.2" font-weight="900" fill="#b45309" text-anchor="middle" transform="rotate(-90 917.0 1365.0)">LYSLINJE NORD → SØR (helglass V → M20 Syd!)</text>
 <rect x="603.0" y="920.0" width="66.0" height="26.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3" rx="2"/>
 <text x="636.0" y="937.0" font-size="6.4" font-weight="800" fill="#ffffff" text-anchor="middle">Sjakt El+Vent</text>
 <text x="649.0" y="790.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">Trapp</text>
@@ -774,13 +773,13 @@
 <line x1="2220.0" y1="1323.5" x2="2142.0" y2="1323.5" stroke="#334155" stroke-width="2.4"/>
 <path d="M 2142.0 1163.5 A 78 78 0 0 0 2220.0 1241.5" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linejoin="miter" stroke-dasharray="5,4"/>
 <path d="M 2142.0 1323.5 A 78 78 0 0 1 2220.0 1245.5" fill="none" stroke="#64748b" stroke-width="1.4" stroke-linejoin="miter" stroke-dasharray="5,4"/>
-<rect x="2553.0" y="1805.0" width="200.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="2553.0" y1="1815.5" x2="2753.0" y2="1815.5" stroke="#0284c7" stroke-width="3"/>
-<line x1="2553.0" y1="1815.5" x2="2553.0" y2="1715.5" stroke="#334155" stroke-width="3"/>
-<line x1="2753.0" y1="1815.5" x2="2753.0" y2="1715.5" stroke="#334155" stroke-width="3"/>
-<path d="M 2553.0 1715.5 A 100.0 100.0 0 0 1 2653.0 1815.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5,4"/>
-<path d="M 2753.0 1715.5 A 100.0 100.0 0 0 0 2653.0 1815.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5,4"/>
-<text x="2653.0" y="1800.0" font-size="8.2" font-weight="800" fill="#0369a1" text-anchor="middle">Verandadør S: M20×23 (200 cm)</text>
+<rect x="2573.0" y="1805.0" width="160.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<line x1="2573.0" y1="1815.5" x2="2733.0" y2="1815.5" stroke="#0284c7" stroke-width="3"/>
+<line x1="2573.0" y1="1815.5" x2="2573.0" y2="1735.5" stroke="#334155" stroke-width="3"/>
+<line x1="2733.0" y1="1815.5" x2="2733.0" y2="1735.5" stroke="#334155" stroke-width="3"/>
+<path d="M 2573.0 1735.5 A 80.0 80.0 0 0 1 2653.0 1815.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<path d="M 2733.0 1735.5 A 80.0 80.0 0 0 0 2653.0 1815.5" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="miter" stroke-dasharray="5,4"/>
+<text x="2653.0" y="1800.0" font-size="8.0" font-weight="800" fill="#0369a1" text-anchor="middle">Verandadør S 2F: M16×23 (9 cm klar Sov 3!)</text>
 <rect x="2350.0" y="660.0" width="120.0" height="21.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
 <line x1="2350.0" y1="665.5" x2="2470.0" y2="665.5" stroke="#0284c7" stroke-width="3.5"/>
 <line x1="2350.0" y1="675.5" x2="2470.0" y2="675.5" stroke="#0284c7" stroke-width="3.5"/>

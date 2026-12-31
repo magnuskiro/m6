@@ -426,12 +426,12 @@ def draw_south_konsolidering(d: ElevDraw):
             (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
            fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # Strict 4-pane '+' windows & grand M20×23 (200 cm) double terrace doors for full N→S sightline!
+    # Strict 4-pane '+' windows & classic tapered south center axis: 1F M20×23 (200 cm) -> 2F M16×23 (160 cm, clears Sov 3!) -> Loft M12×11 (120 cm)!
     draw_kors_win_12(d, 85, -270, 120, 140, single=False)
     draw_french_door_12(d, 333, -270, 200, 230)
     draw_kors_win_12(d, 661, -270, 120, 140, single=False)
     draw_kors_win_12(d, 85, -550, 120, 140, single=False)
-    draw_french_door_12(d, 333, -550, 200, 228)
+    draw_french_door_12(d, 353, -550, 160, 228)
     draw_kors_win_12(d, 661, -550, 120, 140, single=False)
     draw_kors_win_12(d, 373, -768, 120, 110, single=False)
 
@@ -521,23 +521,25 @@ def draw_north_konsolidering(d: ElevDraw):
     draw_kors_win_12(d, 110, -268, 120, 140, single=False)
     d.text(170, -72, "Kjeller + Bod (3,40 m)", size=9.4, weight="700", fill="#475569")
 
-    # Right 2,60 m: Open portal w/ UNIFIED 1,5-YTTERDØR (M15×23: 40 cm east side leaf + M11 110 cm west/center main leaf on N→S sightline!)
+    # Right 2,60 m: Open portal w/ M11 (110 cm) main leaf EAST (swings east!) + 54 cm FULL-GLASS sidefelt WEST (on N→S sightline!)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, Z_NORTH_EAVES - 22, fill="#e2e8f0", opacity=0.30)
-    d.rect(356, -274, 162, 234, fill="#ffffff", stroke="#334155", sw=1.4)
-    d.rect(362, -268, 40, 228, fill="#f8fafc", stroke="#1e293b", sw=1.5)
-    d.rect(402, -268, 110, 228, fill="#f8fafc", stroke="#1e293b", sw=1.6)
-    d.rect(370, -252, 24, 98, fill="#dbeafe", stroke="#475569", sw=1.1)
-    d.line(370, -218, 394, -218, stroke="#ffffff", sw=2.6)
-    d.rect(417, -252, 80, 98, fill="#dbeafe", stroke="#475569", sw=1.2)
-    d.line(417, -218, 497, -218, stroke="#ffffff", sw=2.6)
-    d.line(457, -252, 457, -154, stroke="#ffffff", sw=2.6)
-    d.rect(370, -138, 24, 82, fill="none", stroke="#94a3b8", sw=1.1)
-    d.rect(417, -138, 80, 82, fill="none", stroke="#94a3b8", sw=1.2)
+    d.rect(356, -274, 176, 234, fill="#ffffff", stroke="#334155", sw=1.4)
+    # East/left (x=362..472): M11 (110 cm) main leaf swinging east
+    d.rect(362, -268, 110, 228, fill="#f8fafc", stroke="#1e293b", sw=1.6)
+    d.rect(377, -252, 80, 98, fill="#dbeafe", stroke="#475569", sw=1.2)
+    d.line(377, -218, 457, -218, stroke="#ffffff", sw=2.6)
+    d.line(417, -252, 417, -154, stroke="#ffffff", sw=2.6)
+    d.rect(377, -138, 80, 82, fill="none", stroke="#94a3b8", sw=1.2)
+    # West/right (x=472..526): 54 cm FULL-HEIGHT GLASS sidefelt (full daylight & N→S sightline!)
+    d.rect(472, -268, 54, 228, fill="#f8fafc", stroke="#1e293b", sw=1.5)
+    d.rect(480, -252, 38, 198, fill="#dbeafe", stroke="#475569", sw=1.2)
+    d.line(480, -218, 518, -218, stroke="#ffffff", sw=2.6)
+    d.line(480, -154, 518, -154, stroke="#ffffff", sw=2.0)
     d.rect(px_l, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_r - 16, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, 14, fill="#ffffff", stroke="#1e293b", sw=1.6)
     d.rect(px_l, -22, px_r - px_l, 22, fill="#94a3b8", stroke="#334155", sw=1.5)
-    d.text((px_l + px_r) / 2, -280, "1,5-ytterdør M15×23 (M11+40)", size=8.4, weight="800", fill="#0369a1")
+    d.text((px_l + px_r) / 2, -280, "M11 (slår Ø) + 54 cm helglass V", size=8.2, weight="800", fill="#0369a1")
 
     # 32,7° parallel north gable
     ov_n = 20.0
