@@ -452,14 +452,17 @@ def draw_konsolidering_kjeller(pb: PlanBuilder):
     # Klargjort søylepunkt på eksist. sørvegg for ev. HEB 220-søyle ved fremtidig Stor-utvidelse
     pb.rect(427 - 8, FY1 - 24, 16, 16, fill="#7c3aed", stroke="#ffffff", sw=1.4)
     pb.text(433, FY1 + 14, "HEB 220 søylepunkt (ev. Stor)", size=7.4, weight="800", fill="#6d28d9")
-    # TEST: 4. 120×80 TEK17 rømningsvindu + 75 cm drenert lysgrav på østvegg av U.13 (Y=1210..1330 — 100 % linjert m/ fremt. Stor #4 & klar av skiferterrasse!)
-    pb.rect(FX1, 1200, 75, 140, fill="#e0f2fe", stroke="#0284c7", sw=1.8, dash="6,4", opacity=0.88)
-    pb.window_v(FX1 - 15, 1210, 1330, 30)
-    pb.text(FX1 - 44, 1270, "Rømningsvindu 120×80", size=6.6, weight="800", fill="#047857", rotate=-90)
-    pb.text(FX1 + 38, 1270, "Lysgrav 75 cm (U.13)", size=7.2, weight="800", fill="#0369a1", rotate=-90)
+    # KLARGJØRING (IKKE ÅPNET NÅ!): 1) 120×80 østvindu i U.13 (Y=1210..1330 — linjert m/ fremt. Stor #4!) + 2) M11 (110×210) kjellerdør i SØ-hjørnet (X=700..810)!
+    # 1) Klargjort utsparing / overdekning for 120×80 østvindu (Leca-fylt nå, 0 lysgrav bygges i Liten!)
+    pb.rect(FX1 - s_t, 1210, s_t, 120, fill="#fef3c7", stroke="#d97706", sw=2.0, dash="6,3")
+    pb.text(FX1 - 44, 1270, "Klargjort 120×80", size=6.6, weight="800", fill="#b45309", rotate=-90)
+    pb.text(FX1 + 14, 1270, "Utsparing Ø (fremt. Stor #4 • 0 lysgrav nå)", size=6.6, weight="800", fill="#b45309", rotate=-90)
+    # 2) Klargjort utsparing / overdekning for M11 (110×210) kjellerdør i SØ-hjørnet (X=700..810 — 70 cm klar øst for Søyle Ø!)
+    pb.rect(700, SY2 - s_t, 110, s_t, fill="#fef3c7", stroke="#d97706", sw=2.0, dash="6,3")
+    pb.text(755, SY2 + 16, "Klargjort M11 dør SØ (overdekning)", size=7.4, weight="900", fill="#b45309")
     # Isolert betongdekke over U.13 -> bærer 8,66 × 3,04 m skiferterrasse + 2 veranda-søyler!
-    pb.room_label(433, SY1 + 128, "U.13 Forberedt Sør-kjeller", "~21,6 m²", "(+3,04 m • 7,90 × 2,74 m innv. • 120×80 østvindu + lysgrav!)")
-    pb.text(433, SY1 + 186, "Klargjort grunnmur for fremtidig Stor (+3,04 m) • Bærer 2 veranda-søyler • Vindu Y=12,10–13,30 linjert m/ Stor #4!", size=8.2, weight="800", fill="#047857")
+    pb.room_label(433, SY1 + 122, "U.13 Forberedt Sør-kjeller", "~21,6 m²", "(+3,04 m • 7,90 × 2,74 m innv. • isolert betongdekke over)")
+    pb.text(433, SY1 + 180, "Klargjort i mur: 120×80 østvindu (fremt. Stor #4) + M11 (110×210) kjellerdør i SØ-hjørnet (70 cm klar av Søyle Ø)!", size=8.0, weight="800", fill="#b45309")
 
     # Outer & laser dimensions
     pb.dim_h(FX0, FX1, -416, "8,50 m hovedgrunnmur (innv. L = 7,739 m • +3,04 m forberedt sør-kjeller!)", bold=True)

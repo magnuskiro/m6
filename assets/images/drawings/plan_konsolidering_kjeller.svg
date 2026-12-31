@@ -298,16 +298,15 @@
 <text x="1140.0" y="2138.0" font-size="7.6" font-weight="900" fill="#dc2626" text-anchor="middle">Søyle Ø (Syd-veranda)</text>
 <rect x="939.0" y="1794.0" width="16.0" height="16.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
 <text x="953.0" y="1832.0" font-size="7.4" font-weight="800" fill="#6d28d9" text-anchor="middle">HEB 220 søylepunkt (ev. Stor)</text>
-<rect x="1378.0" y="1860.0" width="75.0" height="140.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,4" opacity="0.88"/>
-<rect x="1348.0" y="1870.0" width="30.0" height="120.0" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-<line x1="1358.0" y1="1870.0" x2="1358.0" y2="1990.0" stroke="#0284c7" stroke-width="3.5"/>
-<line x1="1368.0" y1="1870.0" x2="1368.0" y2="1990.0" stroke="#0284c7" stroke-width="3.5"/>
-<text x="1334.0" y="1930.0" font-size="6.6" font-weight="800" fill="#047857" text-anchor="middle" transform="rotate(-90 1334.0 1930.0)">Rømningsvindu 120×80</text>
-<text x="1416.0" y="1930.0" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 1416.0 1930.0)">Lysgrav 75 cm (U.13)</text>
-<text x="953.0" y="1936.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.13 Forberedt Sør-kjeller</text>
-<text x="953.0" y="1961.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~21,6 m²</text>
-<text x="953.0" y="1983.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(+3,04 m • 7,90 × 2,74 m innv. • 120×80 østvindu + lysgrav!)</text>
-<text x="953.0" y="2004.0" font-size="8.2" font-weight="800" fill="#047857" text-anchor="middle">Klargjort grunnmur for fremtidig Stor (+3,04 m) • Bærer 2 veranda-søyler • Vindu Y=12,10–13,30 linjert m/ Stor #4!</text>
+<rect x="1348.0" y="1870.0" width="30.0" height="120.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.0" stroke-dasharray="6,3"/>
+<text x="1334.0" y="1930.0" font-size="6.6" font-weight="800" fill="#b45309" text-anchor="middle" transform="rotate(-90 1334.0 1930.0)">Klargjort 120×80</text>
+<text x="1392.0" y="1930.0" font-size="6.6" font-weight="800" fill="#b45309" text-anchor="middle" transform="rotate(-90 1392.0 1930.0)">Utsparing Ø (fremt. Stor #4 • 0 lysgrav nå)</text>
+<rect x="1220.0" y="2092.0" width="110.0" height="30.0" fill="#fef3c7" stroke="#d97706" stroke-width="2.0" stroke-dasharray="6,3"/>
+<text x="1275.0" y="2138.0" font-size="7.4" font-weight="900" fill="#b45309" text-anchor="middle">Klargjort M11 dør SØ (overdekning)</text>
+<text x="953.0" y="1930.0" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">U.13 Forberedt Sør-kjeller</text>
+<text x="953.0" y="1955.0" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">~21,6 m²</text>
+<text x="953.0" y="1977.0" font-size="14" font-weight="500" fill="#64748b" text-anchor="middle">(+3,04 m • 7,90 × 2,74 m innv. • isolert betongdekke over)</text>
+<text x="953.0" y="1998.0" font-size="8.0" font-weight="800" fill="#b45309" text-anchor="middle">Klargjort i mur: 120×80 østvindu (fremt. Stor #4) + M11 (110×210) kjellerdør i SØ-hjørnet (70 cm klar av Søyle Ø)!</text>
 <line x1="528.0" y1="244.0" x2="1378.0" y2="244.0" stroke="#334155" stroke-width="2"/>
 <line x1="528.0" y1="230.0" x2="528.0" y2="258.0" stroke="#334155" stroke-width="2"/>
 <line x1="1378.0" y1="230.0" x2="1378.0" y2="258.0" stroke="#334155" stroke-width="2"/>

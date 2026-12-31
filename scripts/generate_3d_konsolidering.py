@@ -331,26 +331,19 @@ def add_main_house_shell(sc: Scene3D, view: str):
                 add_kors_east(sc, W_MAIN, 596.0, 656.0, 410, 550, single=True, layer=3)
             else:
                 add_kors_east(sc, W_MAIN, y1, y2, 410, 550, layer=3)
-        # 3 + 1 (test U.13!) HELT LIKE kjellervinduer på ØSTVEGGEN (120×80 cm TEK17 rømningsvinduer + 75 cm lysgrav!)
-        # U.13 (Y_plan=1210..1330 -> Y_3d = -164..-44) ligger rett langs østkanten av 4,0 m skiferterrasse, 100 % linjert m/ fremtidig Stor #4!
-        for ky1, ky2, l_d in [(-164.0, -44.0, 75.0), (140.0, 260.0, 75.0), (501.0, 621.0, 75.0), (906.0, 1026.0, 75.0)]:
+        # 3 HELT LIKE kjellervinduer på ØSTVEGGEN (3 × 120×80 cm TEK17 rømningsvinduer + 75 cm lysgrav: U.06/U.07 Sov, U.05 Stue, U.04 Bad!)
+        # (U.13 klargjøres KUN i mur for fremtidig 120×80 østvindu ved Stor — 0 lysgrav i Liten nå!)
+        for ky1, ky2, l_d in [(140.0, 260.0, 75.0), (501.0, 621.0, 75.0), (906.0, 1026.0, 75.0)]:
             # Lysgrav (betongkant på bakkenivå X=866..866+l_d, dyp mørk åpning)
             sc.add_poly([(W_MAIN, ky1 - 10, 2), (W_MAIN + l_d, ky1 - 10, 2), (W_MAIN + l_d, ky2 + 10, 2), (W_MAIN, ky2 + 10, 2)],
                         "#94a3b8", stroke="#334155", sw=1.1, layer=1, auto_shade=False)
             sc.add_poly([(W_MAIN + 6, ky1 - 2, 2.8), (W_MAIN + l_d - 8, ky1 - 2, 2.8), (W_MAIN + l_d - 8, ky2 + 2, 2.8), (W_MAIN + 6, ky2 + 2, 2.8)],
                         "#1e293b", stroke="#334155", sw=0.9, layer=1, auto_shade=False)
             # Rømningsvindu i grunnmur (hvit karm + glass synlig i grunnmur + ned i lysgrav)
-            if ky1 >= 0:
-                sc.add_poly([(W_MAIN + 1.0, ky1 - 4, 2), (W_MAIN + 1.0, ky2 + 4, 2), (W_MAIN + 1.0, ky2 + 4, 36), (W_MAIN + 1.0, ky1 - 4, 36)],
-                            "#ffffff", stroke="#334155", sw=1.0, layer=3, auto_shade=False, depth_bias=-4.0)
-                sc.add_poly([(W_MAIN + 1.4, ky1, 5), (W_MAIN + 1.4, ky2, 5), (W_MAIN + 1.4, ky2, 33), (W_MAIN + 1.4, ky1, 33)],
-                            "#475569", stroke="#1e293b", sw=1.1, layer=3, auto_shade=False, depth_bias=-6.0)
-            else:
-                # U.13 under terrace edge (foundation wall visible at terrace rim Z=0..22 + down into lightwell)
-                sc.add_poly([(W_MAIN + 1.0, ky1 - 4, 2), (W_MAIN + 1.0, ky2 + 4, 2), (W_MAIN + 1.0, ky2 + 4, 20), (W_MAIN + 1.0, ky1 - 4, 20)],
-                            "#ffffff", stroke="#334155", sw=1.0, layer=3, auto_shade=False, depth_bias=-4.0)
-                sc.add_poly([(W_MAIN + 1.4, ky1, 4), (W_MAIN + 1.4, ky2, 4), (W_MAIN + 1.4, ky2, 18), (W_MAIN + 1.4, ky1, 18)],
-                            "#475569", stroke="#1e293b", sw=1.1, layer=3, auto_shade=False, depth_bias=-6.0)
+            sc.add_poly([(W_MAIN + 1.0, ky1 - 4, 2), (W_MAIN + 1.0, ky2 + 4, 2), (W_MAIN + 1.0, ky2 + 4, 36), (W_MAIN + 1.0, ky1 - 4, 36)],
+                        "#ffffff", stroke="#334155", sw=1.0, layer=3, auto_shade=False, depth_bias=-4.0)
+            sc.add_poly([(W_MAIN + 1.4, ky1, 5), (W_MAIN + 1.4, ky2, 5), (W_MAIN + 1.4, ky2, 33), (W_MAIN + 1.4, ky1, 33)],
+                        "#475569", stroke="#1e293b", sw=1.1, layer=3, auto_shade=False, depth_bias=-6.0)
 
     # SOUTH GABLE (Y=0, X=0..866)
     if view in ("sv", "so"):
@@ -359,10 +352,10 @@ def add_main_house_shell(sc: Scene3D, view: str):
                     "#ffffff", stroke="#1e293b", sw=1.9, layer=2)
         sc.add_siding_south(0, 0, W_MAIN, 40, Z_EAVES, step=28, layer=2)
         sc.add_kors_window_south(0, 85, 205, 130, 270, layer=3)
-        sc.add_kors_window_south(0, 353, 513, 42, 270, is_door=True, layer=3)
+        sc.add_kors_window_south(0, 333, 533, 42, 270, is_door=True, layer=3)   # M20×23 (200 cm) for ubrutt N→S lyslinje!
         sc.add_kors_window_south(0, 661, 781, 130, 270, layer=3)
         sc.add_kors_window_south(0, 85, 205, 410, 550, layer=3)
-        sc.add_kors_window_south(0, 353, 513, 322, 550, is_door=True, layer=3)
+        sc.add_kors_window_south(0, 333, 533, 322, 550, is_door=True, layer=3)  # M20×23 (200 cm) 100 % linjert over 1F!
         sc.add_kors_window_south(0, 661, 781, 410, 550, layer=3)
         sc.add_kors_window_south(0, 373, 493, 658, 768, layer=3)
         # Centered 11,9 m² South Veranda (3,90 × 3,04 m, white picket railing, 2 COLUMNS landing directly on prepared +3,04 m south foundation!)

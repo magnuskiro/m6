@@ -184,16 +184,16 @@ def draw_byggesak_kjeller(pb: PlanBuilder):
     pb.rect(FX0, SY1, FX1 - FX0, SY2 - SY1, fill="#b91c1c", stroke="#7f1d1d", sw=2.6)  # Red = new construction!
     pb.rect(FX0 + s_t, SY1, (FX1 - FX0) - 2 * s_t, (SY2 - SY1) - s_t, fill="#f8fafc", stroke="#334155", sw=1.5)
     pb.door(268, FY1 - 19, 90, "h_right_down", wall_t=42)
-    # TEST: 4. 120×80 lysvindu + 75 cm lysgrav på østvegg av U.13 (Y=1210..1330 — linjert m/ fremtidig Stor #4!)
-    pb.window_v(FX1 - 15, 1210, 1330, 30)
-    pb.rect(FX1, 1200, 75, 140, fill="#dbeafe", opacity=0.75, stroke="#b91c1c", sw=1.6, dash="5,3")
-    pb.text(FX1 + 38, 1270, "Lysgrav U.13", size=6.8, weight="800", fill="#b91c1c", rotate=-90)
-    pb.text(FX1 - 44, 1270, "Nytt 120×80", size=6.6, weight="800", fill="#0369a1", rotate=-90)
+    # KLARGJØRING I MUR (støpt overdekning, ikke åpnet nå!): 120×80 østvindu (Y=1210..1330) + M11 (110×210) kjellerdør SØ (X=700..810)
+    pb.rect(FX1 - s_t, 1210, s_t, 120, fill="#fef3c7", stroke="#d97706", sw=1.8, dash="5,3")
+    pb.text(FX1 + 14, 1270, "Klargjort 120×80 Ø (fremt.)", size=6.6, weight="800", fill="#b45309", rotate=-90)
+    pb.rect(700, SY2 - s_t, 110, s_t, fill="#fef3c7", stroke="#d97706", sw=1.8, dash="5,3")
+    pb.text(755, SY2 + 16, "Klargjort M11 dør SØ", size=7.2, weight="800", fill="#b45309")
     for sx_p in (246.0, 620.0):
         pb.rect(sx_p - 10, SY2 - 22, 20, 20, fill="#b91c1c", stroke="#ffffff", sw=1.6)
     pb.text(246, SY2 + 16, "Søyle V (Syd-veranda)", size=7.4, weight="800", fill="#b91c1c")
     pb.text(620, SY2 + 16, "Søyle Ø (Syd-veranda)", size=7.4, weight="800", fill="#b91c1c")
-    pb.room_label(433, SY1 + 130, "U.13 Ny Sør-kjeller / Bod", "~21,6 m²", "(+3,04 m • 120×80 østvindu + lysgrav • tilleggsdel)")
+    pb.room_label(433, SY1 + 130, "U.13 Ny Sør-kjeller / Bod", "~21,6 m²", "(+3,04 m • klargjort 120×80 Ø + M11 dør SØ • tilleggsdel)")
 
     # 8. OUTER DIMENSIONS
     pb.dim_h(FX0, FX1, -416, "8,50 m hovedgrunnmur (innv. 7,739 m • +3,04 m ny sør-kjeller under terrasse)", bold=True)

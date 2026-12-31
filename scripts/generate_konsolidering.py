@@ -175,10 +175,11 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     # FORBEREDT GRUNNMUR / KJELLERDEKKE SØR (+3,04 m: X=0..866, Y=1166..1470 -> fremtidig STOR-sørvegg!)
     pb.rect(8, tl, 850, 304, fill="none", stroke="#dc2626", sw=2.2, dash="10,6")
     pb.text(118, tl + 322, "Ny sør-grunnmur (+3,04 m • Y=14,70)", size=9.6, weight="800", fill="#dc2626")
-    # TEST: 4. lysgrav (75 cm) + 120×80 kjellervindu i U.13 mot øst (Y=1210..1330 — helt utenfor skiferterrassen & 100 % linjert m/ Stor #4!)
-    pb.rect(866, 1200, 75, 140, fill="#e0f2fe", stroke="#0284c7", sw=1.8, dash="6,4", opacity=0.85)
-    pb.text(904, 1270, "Lysgrav U.13", size=7.6, weight="800", fill="#0369a1", rotate=-90)
-    pb.text(918, 1270, "120×80 (test)", size=7.0, weight="700", fill="#0284c7", rotate=-90)
+    # Klargjorte utsparinger i U.13-mur under terrasse (IKKE åpnet nå!): 120×80 østvindu (Y=1210..1330) + M11 dør SØ (X=700..810)
+    pb.line(858, 1210, 858, 1330, stroke="#d97706", sw=4.0, dash="6,3")
+    pb.text(880, 1270, "Klargj. 120×80 Ø", size=7.2, weight="800", fill="#b45309", rotate=-90)
+    pb.line(700, tl + 304, 810, tl + 304, stroke="#d97706", sw=4.0, dash="6,3")
+    pb.text(755, tl + 322, "Klargj. M11 dør SØ (U.13)", size=8.0, weight="800", fill="#b45309")
 
     # STØRRE SYD-VERANDA 2. ETG (3,90 × 3,04 m = 11,9 m²): 2 SØYLER LANDER RETT PÅ NY SØR-GRUNNMUR (Y=14,62 m)!
     sv_w, sv_d = 390, 304
@@ -227,11 +228,11 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     if not getattr(pb, "tech_mode", False):
         pb.rect(px1 + ann_t + 3, py_bis + ann_t + 4, 40, 118, fill="#ffffff", stroke="#d97706", sw=1.5, rx=3)
         pb.text(px1 + ann_t + 23, -72, "Benk + sko", size=7.6, weight="800", fill="#92400e", rotate=-90)
-    # 1,5-ytterdør M15×23 ved Y=-150 (40 cm sideblad vest + M11 110 cm hovedblad øst, begge utadslående!)
-    pb.door(354, py_bis + ann_t / 2, 40, "h_right_up", wall_t=ann_t)
-    pb.door(504, py_bis + ann_t / 2, 110, "h_left_up", wall_t=ann_t)
+    # 1,5-ytterdør M15×23 ved Y=-150: M11 (110 cm) HOVEDBLAD på VEST/SENTER (X=354..464) + 40 cm sideblad øst (X=464..504) -> RETT PÅ LYSLINJEN NORD→SØR!
+    pb.door(354, py_bis + ann_t / 2, 110, "h_right_up", wall_t=ann_t)
+    pb.door(504, py_bis + ann_t / 2, 40, "h_left_up", wall_t=ann_t)
     pb.text(422, -76, "VINDFANG / BISLAG", size=9.2, weight="800", fill="#c2410c")
-    pb.text(422, -62, "(M15×23: M11+40 • ~5 m²)", size=7.6, weight="700", fill="#9a3412")
+    pb.text(422, -62, "(M15×23: M11+40 • lyslinje!)", size=7.4, weight="700", fill="#9a3412")
 
     # Belagt trinnfri sti vestover langs innkjøring
     pb.rect(-340, -280, px1 + 340, 105, fill="#e0f2fe", stroke="#0284c7", sw=1.5, dash="6,4", opacity=0.80)
@@ -395,21 +396,21 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.text(148, 832, "Eksist. murvegg SV (åpent øst for pipe)", size=8.8, weight="800", fill="#334155", anchor="start")
 
     # =========================================================================
-    # 5. DOORS (ALT 4 OPEN PASSAGE FROM VINDFANG + M8 WC DOOR IN SLUSE + FULL M9 KJELLERDØR!)
+    # 5. DOORS (100 % UBRUTT LYSLINJE NORD→SØR: M15×23 → 140 cm åpning → 96 cm Hall-åpning → 135 cm glassdør → M20×23 Syd verandadør!)
     # =========================================================================
-    # Open 118 cm portal opening between warm ALT 4 Vindfang (Y=-150..0) and inner Sluse (Y=21..140)
-    pb.rect(352, -2, 118, wo + 4, fill="#ffedd5", stroke="none")
-    pb.line(352, 0, 352, wo, stroke="#0f172a", sw=2.0)
+    # Open 140 cm portal opening between warm ALT 4 Vindfang (Y=-150..0) and inner Sluse (Y=21..140)
+    pb.rect(330, -2, 140, wo + 4, fill="#ffedd5", stroke="none")
+    pb.line(330, 0, 330, wo, stroke="#0f172a", sw=2.0)
     pb.line(470, 0, 470, wo, stroke="#0f172a", sw=2.0)
     pb.rect(EX_252 - 7, 27, 14, 104, fill="#ffedd5")        # Open 104 cm access from Felles sluse into Trapp OPP 2.etg
     # WC door (M8 = 80 cm, Y=40..120 -> 19 cm top / 13 cm bottom margin!) opening OUT into Felles sluse
     pb.door(SLUSE_X, 120, 80, "v_up_left", wall_t=14)
-    # 1. ETG'S OWN PRIVATE APARTMENT ENTRY DOOR (M10 = 90 cm, KUN ved ev. utleie / 2-mannsbolig -> åpen i enebolig! 47 cm nisje for Skohylle!)
-    pb.door(416, SLUSE_Y, 90, "h_left_down", wall_t=14)
-    pb.text(371, SLUSE_Y + 17, "EI60 dør (kun v/ utleie)", size=8.0, weight="800", fill="#c2410c")
-    # Skohylle (32 × 98 cm) along X=470 wall behind open EI60 door (14 cm free of door handle, 100 % clear of 122 cm green opening!)
-    pb.rect(430, SLUSE_Y + 8, 32, 98, fill="#ffffff", stroke="#475569", sw=1.5, rx=3)
-    pb.text(446, SLUSE_Y + 57, "Skohylle", size=8.0, weight="700", fill="#334155", rotate=-90)
+    # 1. ETG'S OWN PRIVATE APARTMENT ENTRY DOOR (M10 = 96 cm åpning X=330..426, KUN ved ev. utleie -> åpen i enebolig! 44 cm nisje for Skohylle!)
+    pb.door(426, SLUSE_Y, 96, "h_left_down", wall_t=14)
+    pb.text(378, SLUSE_Y + 17, "EI60 dør (åpen i enebolig)", size=7.8, weight="800", fill="#c2410c")
+    # Skohylle (30 × 98 cm) along X=470 wall behind open EI60 door (X=434..464 -> 100 % klar av lyslinje X=354..411!)
+    pb.rect(434, SLUSE_Y + 8, 30, 98, fill="#ffffff", stroke="#475569", sw=1.5, rx=3)
+    pb.text(449, SLUSE_Y + 57, "Skohylle", size=8.0, weight="700", fill="#334155", rotate=-90)
 
     # Full-size M9 (90 cm) private door to basement stair (Y=155..245 in 105 cm wall -> 8 cm top + 7 cm bottom margin!)
     pb.door(EX_252, 245, 90, "v_up_right", wall_t=12)
@@ -429,9 +430,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.line(275, WARD_Y2, 411, WARD_Y2, stroke="#0284c7", sw=3)
     pb.text(343, WARD_Y2 + 19, "Glassdør 135 cm (flyttet)", size=9.2, weight="800", fill="#0369a1")
 
-    # Terrace doors — 4 IDENTICAL DOUBLE VERANDA DOORS (M16×23 = 160 × 230 cm modul -> >=150 cm fri åpning! HC-terskel <= 2,5 cm):
-    # 1) Syd 1.etg (X=353..513, sentrert på 433)
-    pb.double_terrace_door_h(rx, tl - wo / 2, 160, wall_t=wo, swing_down=True)
+    # Terrace doors — SYD UPGRADED TO GRAND M20×23 (200 × 230 cm, X=333..533) FOR FULL UNBROKEN N→S SIGHTLINE! VEST = M16×23 (160×230):
+    # 1) Syd 1.etg (M20×23 = 200 cm, X=333..533, sentrert på 433 -> 128 cm lik vegg på begge sider & full lyslinje fra norddøra!)
+    pb.double_terrace_door_h(rx, tl - wo / 2, 200, wall_t=wo, swing_down=True)
+    pb.text(rx, tl - 26, "Verandadør S: M20×23 (200 cm)", size=8.2, weight="800", fill="#0369a1")
     # 2) Vest 1.etg på tverrfløyen (Y=503,5..663,5, sentrert på WMID=583,5 -> 100 % linjert m/ 2.etg Vest-verandadør & 32,7° møne!)
     DY1, DY2 = WMID_W - 80, WMID_W + 80
     pb.rect(-wd, DY1, wo, 160, fill="#ffffff", stroke="#334155", sw=2)
@@ -533,8 +535,8 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
         pb.rect(762, 434, 44, 42, fill="#e0f2fe", stroke="#0284c7", sw=1.4, rx=8)   # Office chair (>2,40 m clear behind desk!)
         pb.text(784, 459, "Stol", size=8.5, weight="700", fill="#0369a1")
 
-    # Hel 2,70 m bokhylle på stuesiden av Sov/Kontor-veggen (0 dører på hele stueveggen!)
-    pb.wardrobe(388, 496, 30, 224, "Bokhylle 2,2 m (0 dører!)")
+    # Smal 18 cm galleri-/bokhylle på stuesiden av Sov/Kontor-veggen (X=400..418 -> 100 % klar av lyslinje X=354..400!)
+    pb.wardrobe(400, 496, 18, 224, "Bokhylle 18 cm")
 
     # STUE (~28,9 m² — +70 cm nord (4,35 m innv.) + åpen stuesone vest for 210×80-skapet! 3-seter sør + 2-seter nord + 2 stoler + 180×100 bord!)
     if not getattr(pb, "tech_mode", False):
@@ -595,10 +597,10 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
         pb.rect(28, 824, 100, 40, fill="#fefce8", stroke="#92400e", sw=1.6, rx=3)
         pb.line(34, 862, 122, 862, stroke="#0284c7", sw=2.2)
         pb.text(78, 848, "Vitrineskap 1,0 m", size=8.0, weight="700", fill="#92400e")
-        # Vitrineskap 2 (1,10 × 0,40 m) på fast sørvegg mellom sørvindu & terrassedør (X=224..334, Y=1102..1142 -> 90 cm til bord!)
-        pb.rect(224, 1102, 110, 40, fill="#fefce8", stroke="#92400e", sw=1.6, rx=3)
-        pb.line(230, 1104, 328, 1104, stroke="#0284c7", sw=2.2)
-        pb.text(279, 1126, "Vitrineskap 1,1 m", size=8.0, weight="700", fill="#92400e")
+        # Vitrineskap 2 (1,04 × 0,40 m) på fast sørvegg mellom sørvindu & M20×23 verandadør (X=214..318 -> 15 cm klar av dørkarm!)
+        pb.rect(214, 1102, 104, 40, fill="#fefce8", stroke="#92400e", sw=1.6, rx=3)
+        pb.line(220, 1104, 312, 1104, stroke="#0284c7", sw=2.2)
+        pb.text(266, 1126, "Vitrineskap 1,0 m", size=8.0, weight="700", fill="#92400e")
     # 1) Full symmetrisk herskapelig nordvegg (4,02 m — X=440..842, Y=734..794): Kjøl | Vitrine/Ovn | GRUVE + 90 cm Komfyr | Vitrine/Skafferi | Frys | Kaffe
     pb.rect(440, 734, 402, 60, fill="#ffffff", stroke="#334155", sw=1.8)
     pb.rect(444, 738, 54, 52, fill="#f8fafc", stroke="#64748b", sw=1.2)
@@ -666,6 +668,13 @@ def draw_konsolidering_floor1(pb: PlanBuilder):
     pb.rect(px1 - 20, py1 - 30, (866 + 20) - (px1 - 20), -py1 + 30, fill="none", stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
     pb.line(566.0, py1 - 30, 566.0, 0, stroke="#0284c7", sw=1.9, dash="10,5", opacity=0.84)
     pb.text(566.0, py1 - 40, "32,7° parallelt saltak (ALT 4: 6,00 × 3,30 m • møne 5,13 m)", size=9.2, weight="800", fill="#0369a1")
+
+    # 100 % UBRUTT LYSLINJE / GJENNOMSYN NORD → SØR (M11 hoveddør Y=-150 → 140 cm åpning → 96 cm Hall → 135 cm glassdør → M20×23 Syd!)
+    if not getattr(pb, "tech_mode", False):
+        pb.poly([(354, -150), (402, -150), (402, 725), (521, tl), (345, tl), (354, 725)],
+                fill="#f59e0b", stroke="#d97706", sw=1.5, dash="8,5", opacity=0.14)
+        pb.line(378, -150, 378, tl + 60, stroke="#d97706", sw=2.0, dash="10,6")
+        pb.text(366, 705, "LYSLINJE NORD → SØR (ubrutt gjennomsyn!)", size=8.4, weight="900", fill="#b45309", rotate=-90)
 
     # =========================================================================
     # 9. ROOM LABELS
@@ -843,7 +852,8 @@ def draw_konsolidering_floor2(pb: PlanBuilder):
     _, py_w2 = pb.p(0, DY2)
     pb.path(f"M {px_w - 78:.1f} {py_w1:.1f} A 78 78 0 0 0 {px_w:.1f} {py_w1 + 78:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
     pb.path(f"M {px_w - 78:.1f} {py_w2:.1f} A 78 78 0 0 1 {px_w:.1f} {py_w2 - 78:.1f}", stroke="#64748b", sw=1.4, dash="5,4")
-    pb.double_terrace_door_h(rx, tl - wo / 2, 160, wall_t=wo, swing_down=False)
+    pb.double_terrace_door_h(rx, tl - wo / 2, 200, wall_t=wo, swing_down=False)
+    pb.text(rx, tl - 26, "Verandadør S: M20×23 (200 cm)", size=8.2, weight="800", fill="#0369a1")
 
     pb.window_h(130, 250, wo / 2, wo)           # Hall/Trapp nord (M12×14 = 120×140 -> flukter 100 % med 1.etg halvvindu 130..190 & klar av portal!)
     pb.window_v(wo / 2, 126, 246, wo)           # Trapp vest (M12×14 = 120×140 — 126 cm fra nord, 100 % speiler SV 920..1040!)

@@ -374,20 +374,15 @@ def draw_east_konsolidering(d: ElevDraw):
 
     d.rect(-340, -22, 340, 22, fill="#64748b", opacity=0.72, stroke="#334155", sw=1.5)
     d.rect(-304, 0, 304, 90, fill="#e2e8f0", opacity=0.45, stroke="#dc2626", sw=1.4, dash="6,4")
-    # TEST: 4. 120×80 kjellervindu + 75 cm lysgrav i U.13 øst (Y_plan=1210..1330 -> x = -164..-44, linjert m/ fremt. Stor #4!)
-    u13_xa, u13_wb = -164, 120
-    u13_cx = u13_xa + u13_wb / 2.0
-    d.rect(u13_xa - 12, 0, u13_wb + 24, 75, fill="#cbd5e1", opacity=0.72, stroke="#0284c7", sw=1.6, dash="6,4")
-    d.rect(u13_xa, -15, u13_wb, 80, fill="#ffffff", stroke="#0f172a", sw=1.6)
-    d.rect(u13_xa + 6, -9, u13_wb - 12, 68, fill="#bae6fd", stroke="#334155", sw=1.0)
-    d.line(u13_cx, -9, u13_cx, 59, stroke="#ffffff", sw=2.4)
-    d.text(u13_cx, 92, "U.13 120×80 (test)", size=8.0, weight="800", fill="#0369a1")
-    d.text(-235, 114, "Forberedt U.13 (+3,04 m)", size=7.4, weight="800", fill="#dc2626")
-    d.dim_h(-304, 0, 142, "3,04 m (2 søyler + U.13 lysgrav)", color="#059669", bold=True)
+    # KLARGJØRING I MUR (IKKE ÅPNET NÅ!): stiplet 120×80 overdekning i U.13 øst (Y_plan=1210..1330 -> x=-164..-44, fremt. Stor #4)
+    d.rect(-164, 8, 120, 68, fill="#fef3c7", opacity=0.55, stroke="#d97706", sw=1.5, dash="5,3")
+    d.text(-104, 46, "Klargj. 120×80", size=7.2, weight="800", fill="#b45309")
+    d.text(-152, 108, "Forberedt U.13 (+3,04 m • 0 lysgrav nå)", size=7.4, weight="800", fill="#dc2626")
+    d.dim_h(-304, 0, 142, "3,04 m (2 søyler)", color="#059669", bold=True)
     d.dim_h(0, TOTAL_L, 142, "11,66 m (4 vindusakser + 3 like 120×80 kjellervinduer i 75 cm lysgraver)", bold=True)
     d.dim_h(TOTAL_L, TOTAL_L + NORTH_D, 142, "3,30 m ALT 4", color="#dc2626", bold=True)
-    d.text(583, -1055, "FASADE ØST — NYTT TILTAK (3 VELUX • 4 VINDUSAKSER • 3+1 LYSGRAVER • M11 ØST)", size=19.2, weight="800", fill="#0f172a")
-    d.text(583, -1024, "3 symm. Velux • 3+1 like 120×80 kjellervinduer i lysgraver (inkl. test U.13!) • 6×3 m ALT 4 flat M11 (110/210) øst-inngang", size=11.3, weight="600", fill="#059669")
+    d.text(583, -1055, "FASADE ØST — NYTT TILTAK (3 VELUX • 4 VINDUSAKSER • 3 LYSGRAVER • M11 ØST)", size=19.2, weight="800", fill="#0f172a")
+    d.text(583, -1024, "3 symm. Velux • 3 like 120×80 lysgraver (U.13 kun klargjort i mur!) • 6×3 m ALT 4 flat M11 (110/210) øst-inngang", size=11.3, weight="600", fill="#059669")
 
 
 def draw_south_konsolidering(d: ElevDraw):
@@ -431,14 +426,18 @@ def draw_south_konsolidering(d: ElevDraw):
             (W_MAIN + 46, z_ov_m + 12), (433, -Z_RIDGE_MAIN + 6), (-46, z_ov_m + 12)],
            fill="#1e293b", stroke="#0f172a", sw=2)
 
-    # Strict 4-pane '+' windows & double terrace doors
+    # Strict 4-pane '+' windows & grand M20×23 (200 cm) double terrace doors for full N→S sightline!
     draw_kors_win_12(d, 85, -270, 120, 140, single=False)
-    draw_french_door_12(d, 353, -270, 160, 230)
+    draw_french_door_12(d, 333, -270, 200, 230)
     draw_kors_win_12(d, 661, -270, 120, 140, single=False)
     draw_kors_win_12(d, 85, -550, 120, 140, single=False)
-    draw_french_door_12(d, 353, -550, 160, 228)
+    draw_french_door_12(d, 333, -550, 200, 228)
     draw_kors_win_12(d, 661, -550, 120, 140, single=False)
     draw_kors_win_12(d, 373, -768, 120, 110, single=False)
+
+    # Underground dashed marker on U.13 SE corner: prepared M11 (110×210) cellar door opening (X=700..810, 70 cm clear of Column Ø!)
+    d.rect(700, 4, 110, 76, fill="#fef3c7", opacity=0.60, stroke="#d97706", sw=1.5, dash="5,3")
+    d.text(755, 48, "Klargj. M11 SØ", size=7.2, weight="800", fill="#b45309")
 
     # Centered 11,9 m² South Veranda (3,90 × 3,04 m — 2 slim 14×14 cm white columns landing squarely on prepared +3,04 m south foundation!)
     d.rect(238, -320, 390, 22, fill="#ffffff", stroke="#1e293b", sw=2.0)
@@ -522,18 +521,18 @@ def draw_north_konsolidering(d: ElevDraw):
     draw_kors_win_12(d, 110, -268, 120, 140, single=False)
     d.text(170, -72, "Kjeller + Bod (3,40 m)", size=9.4, weight="700", fill="#475569")
 
-    # Right 2,60 m: Open portal w/ UNIFIED 1,5-YTTERDØR (M15×23: M11 110 cm main leaf + 40 cm side leaf in single white frame!)
+    # Right 2,60 m: Open portal w/ UNIFIED 1,5-YTTERDØR (M15×23: 40 cm east side leaf + M11 110 cm west/center main leaf on N→S sightline!)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, Z_NORTH_EAVES - 22, fill="#e2e8f0", opacity=0.30)
-    d.rect(388, -274, 162, 234, fill="#ffffff", stroke="#334155", sw=1.4)
-    d.rect(394, -268, 110, 228, fill="#f8fafc", stroke="#1e293b", sw=1.6)
-    d.rect(504, -268, 40, 228, fill="#f8fafc", stroke="#1e293b", sw=1.5)
-    d.rect(409, -252, 80, 98, fill="#dbeafe", stroke="#475569", sw=1.2)
-    d.line(409, -218, 489, -218, stroke="#ffffff", sw=2.6)
-    d.line(449, -252, 449, -154, stroke="#ffffff", sw=2.6)
-    d.rect(512, -252, 24, 98, fill="#dbeafe", stroke="#475569", sw=1.1)
-    d.line(512, -218, 536, -218, stroke="#ffffff", sw=2.6)
-    d.rect(409, -138, 80, 82, fill="none", stroke="#94a3b8", sw=1.2)
-    d.rect(512, -138, 24, 82, fill="none", stroke="#94a3b8", sw=1.1)
+    d.rect(356, -274, 162, 234, fill="#ffffff", stroke="#334155", sw=1.4)
+    d.rect(362, -268, 40, 228, fill="#f8fafc", stroke="#1e293b", sw=1.5)
+    d.rect(402, -268, 110, 228, fill="#f8fafc", stroke="#1e293b", sw=1.6)
+    d.rect(370, -252, 24, 98, fill="#dbeafe", stroke="#475569", sw=1.1)
+    d.line(370, -218, 394, -218, stroke="#ffffff", sw=2.6)
+    d.rect(417, -252, 80, 98, fill="#dbeafe", stroke="#475569", sw=1.2)
+    d.line(417, -218, 497, -218, stroke="#ffffff", sw=2.6)
+    d.line(457, -252, 457, -154, stroke="#ffffff", sw=2.6)
+    d.rect(370, -138, 24, 82, fill="none", stroke="#94a3b8", sw=1.1)
+    d.rect(417, -138, 80, 82, fill="none", stroke="#94a3b8", sw=1.2)
     d.rect(px_l, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_r - 16, -Z_NORTH_EAVES, 16, Z_NORTH_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.8)
     d.rect(px_l, -Z_NORTH_EAVES, px_r - px_l, 14, fill="#ffffff", stroke="#1e293b", sw=1.6)
