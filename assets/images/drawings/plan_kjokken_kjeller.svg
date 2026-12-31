@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2640 1840" width="2640" height="1840" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+<rect width="2640" height="1840" fill="#faf9f6"/>
+<rect x="0" y="0" width="2640" height="128" fill="#0f172a"/>
+<rect x="0" y="122" width="2640" height="6" fill="#0284c7"/>
+<text x="54" y="54" font-size="34" font-weight="800" fill="#ffffff">MYRTEVEIEN 6 — DETALJPLAN HYBELKJØKKEN KJELLER (U.03 • ~8,4 m²)</text>
+<text x="54" y="96" font-size="18.0" font-weight="500" fill="#bae6fd">Komplett L-kjøkken langs nordvegg + ny 15 cm Leca-våtvegg (205 × 411 cm • 223 cm takhøyde) • 100 % standard 60/80-moduler (IKEA METOD / Sigdal) • M ≈ 1:25</text>
+<text x="640" y="180" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">1. PLANTEGNING U.03 KJØKKEN (~8,4 m² • 205 × 411 cm)</text>
+<text x="1930" y="180" font-size="21" font-weight="800" fill="#0f172a" text-anchor="middle">2. OPPRISS NORDVEGG (205 × 223 cm) — 60 Kjøl + 60 Komfyr + 80 Overskap</text>
+<text x="1930" y="965" font-size="21" font-weight="800" fill="#0f172a" text-anchor="middle">3. OPPRISS ØSTVEGG / 15 cm LECA VÅTVEGG (411 × 223 cm) — Vask rett på S3/soil!</text>
+<line x1="1295" y1="158" x2="1295" y2="1650" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="10,8"/>
+<rect x="310.0" y="375.0" width="543.2" height="1089.1" fill="#fffdf7" stroke="none" stroke-width="1.5"/>
+<line x1="442.5" y1="375.0" x2="442.5" y2="1464.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="575.0" y1="375.0" x2="575.0" y2="1464.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="707.5" y1="375.0" x2="707.5" y2="1464.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="840.0" y1="375.0" x2="840.0" y2="1464.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="310.0" y1="507.5" x2="853.2" y2="507.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="310.0" y1="640.0" x2="853.2" y2="640.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="310.0" y1="772.5" x2="853.2" y2="772.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="310.0" y1="905.0" x2="853.2" y2="905.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="310.0" y1="1037.5" x2="853.2" y2="1037.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="310.0" y1="1170.0" x2="853.2" y2="1170.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="310.0" y1="1302.5" x2="853.2" y2="1302.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<line x1="310.0" y1="1435.0" x2="853.2" y2="1435.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="262.3" y="311.4" width="630.7" height="63.6" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+<text x="581.6" y="351.1" font-size="9.2" font-weight="700" fill="#f8fafc" text-anchor="middle">Eksisterende betonggrunnmur nord (mot U.01 Kjellerentré)</text>
+<rect x="262.3" y="375.0" width="47.7" height="749.9" fill="#475569" stroke="#0f172a" stroke-width="2.0"/>
+<rect x="262.3" y="1352.8" width="47.7" height="111.3" fill="#475569" stroke="#0f172a" stroke-width="2.0"/>
+<rect x="262.3" y="1124.9" width="47.7" height="227.9" fill="#ffffff" stroke="#64748b" stroke-width="1.0"/>
+<line x1="310.0" y1="1352.8" x2="537.9" y2="1352.8" stroke="#0369a1" stroke-width="2.4"/>
+<path d="M 310.0 1124.9 A 227.9 227.9 0 0 1 537.9 1352.8" fill="none" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="426.6" y="1286.6" font-size="9.0" font-weight="800" fill="#0369a1" text-anchor="middle">NY M9 dør</text>
+<text x="426.6" y="1321.0" font-size="7.8" font-weight="600" fill="#0369a1" text-anchor="middle">(fra U.02 Gang)</text>
+<rect x="853.2" y="375.0" width="39.8" height="824.1" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.0"/>
+<rect x="853.2" y="1427.0" width="39.8" height="37.1" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.0"/>
+<text x="873.1" y="812.2" font-size="8.4" font-weight="800" fill="#ffffff" text-anchor="middle" transform="rotate(-90 873.1 812.2)">NY 15 cm Leca våtvegg (mot U.04 Bad)</text>
+<rect x="847.9" y="375.0" width="50.4" height="53.0" fill="#0284c7" stroke="#ffffff" stroke-width="1.8" rx="2"/>
+<text x="873.1" y="409.4" font-size="8.5" font-weight="900" fill="#ffffff" text-anchor="middle">S3</text>
+<rect x="853.2" y="1199.2" width="39.8" height="227.9" fill="#ffffff" stroke="#64748b" stroke-width="1.0"/>
+<line x1="893.0" y1="1427.0" x2="1105.0" y2="1427.0" stroke="#0369a1" stroke-width="2.2"/>
+<path d="M 893.0 1199.2 A 217.3 217.3 0 0 1 1105.0 1427.0" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="1001.6" y="1315.8" font-size="8.6" font-weight="800" fill="#0369a1" text-anchor="middle">M9 → U.04 Bad</text>
+<text x="1001.6" y="1352.8" font-size="7.6" font-weight="600" fill="#64748b" text-anchor="middle">(slår inn i bad)</text>
+<line x1="310.0" y1="1464.1" x2="853.2" y2="1464.1" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="9,6"/>
+<text x="581.6" y="1517.1" font-size="9.6" font-weight="800" fill="#0369a1" text-anchor="middle">↓ ÅPEN UNDER STÅLDRAGER INN I U.05 STUE (~9,0 m² → ~18 m² samlet!) ↓</text>
+<rect x="310.0" y="375.0" width="7.9" height="159.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.0"/>
+<rect x="317.9" y="375.0" width="159.0" height="159.0" fill="#dcfce7" stroke="#047857" stroke-width="2.0"/>
+<text x="397.4" y="438.6" font-size="9.8" font-weight="800" fill="#065f46" text-anchor="middle">60 KJØL /</text>
+<text x="397.4" y="473.1" font-size="9.8" font-weight="800" fill="#065f46" text-anchor="middle">FRYS</text>
+<text x="397.4" y="510.1" font-size="7.8" font-weight="600" fill="#059669" text-anchor="middle">Høyskap 208</text>
+<line x1="317.9" y1="534.0" x2="317.9" y2="687.7" stroke="#059669" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="476.9" y="375.0" width="159.0" height="159.0" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+<circle cx="519.4" cy="422.7" r="21.7" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+<circle cx="593.5" cy="422.7" r="21.7" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+<circle cx="519.4" cy="486.3" r="21.7" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+<circle cx="593.5" cy="486.3" r="21.7" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="556.5" y="571.1" font-size="8.8" font-weight="800" fill="#0f172a" text-anchor="middle">60 Komfyr/Ovn</text>
+<rect x="636.0" y="375.0" width="39.8" height="159.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="655.8" y="454.5" font-size="7.4" font-weight="800" fill="#92400e" text-anchor="middle" transform="rotate(-90 655.8 454.5)">15 brett</text>
+<rect x="675.7" y="375.0" width="18.6" height="159.0" fill="#e2e8f0" stroke="#64748b" stroke-width="1.0"/>
+<rect x="694.2" y="375.0" width="159.0" height="339.2" fill="#fef3c7" stroke="#d97706" stroke-width="2.0" stroke-dasharray="6,3"/>
+<line x1="694.2" y1="534.0" x2="853.2" y2="534.0" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="694.2" y1="555.2" x2="853.2" y2="555.2" stroke="#d97706" stroke-width="1.3"/>
+<circle cx="773.8" cy="454.5" r="45.0" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="773.8" y="446.6" font-size="8.6" font-weight="800" fill="#92400e" text-anchor="middle">Hjørne</text>
+<text x="773.8" y="478.4" font-size="7.6" font-weight="700" fill="#b45309" text-anchor="middle">blinddel</text>
+<text x="773.8" y="510.1" font-size="6.8" font-weight="600" fill="#64748b" text-anchor="middle">(kaffehjørne)</text>
+<text x="805.5" y="618.8" font-size="8.6" font-weight="800" fill="#92400e" text-anchor="middle">128×68</text>
+<text x="805.5" y="653.2" font-size="8.0" font-weight="700" fill="#b45309" text-anchor="middle">60 dør</text>
+<text x="805.5" y="687.7" font-size="7.0" font-weight="600" fill="#b45309" text-anchor="middle">(karusell)</text>
+<rect x="694.2" y="714.2" width="159.0" height="159.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+<rect x="715.5" y="735.4" width="111.3" height="116.6" fill="#ffffff" stroke="#0284c7" stroke-width="1.6" rx="4"/>
+<circle cx="813.5" cy="793.7" r="10.1" fill="#0284c7" stroke="#ffffff" stroke-width="1.0"/>
+<text x="659.8" y="793.7" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle" transform="rotate(-90 659.8 793.7)">60 VASK (rett på S3/soil!)</text>
+<line x1="826.8" y1="793.7" x2="871.8" y2="793.7" stroke="#0284c7" stroke-width="2.2"/>
+<rect x="694.2" y="873.2" width="159.0" height="159.0" fill="#dcfce7" stroke="#047857" stroke-width="2.0"/>
+<text x="805.5" y="939.4" font-size="8.4" font-weight="800" fill="#065f46" text-anchor="middle">60 OPPV.</text>
+<text x="805.5" y="976.5" font-size="7.2" font-weight="600" fill="#059669" text-anchor="middle">(full-size)</text>
+<rect x="540.5" y="878.5" width="153.7" height="148.4" fill="#dcfce7" stroke="#059669" stroke-width="1.0" stroke-dasharray="4,3" opacity="0.25"/>
+<text x="617.4" y="960.6" font-size="7.5" font-weight="700" fill="#047857" text-anchor="middle">Dør åpen</text>
+<rect x="694.2" y="1032.2" width="159.0" height="159.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.0"/>
+<text x="805.5" y="1098.4" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">60 SKUFF</text>
+<text x="805.5" y="1135.5" font-size="7.2" font-weight="600" fill="#0284c7" text-anchor="middle">(3 skuffer)</text>
+<rect x="694.2" y="1191.2" width="159.0" height="7.9" fill="#e2e8f0" stroke="#64748b" stroke-width="0.9"/>
+<rect x="476.9" y="375.0" width="159.0" height="92.8" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="636.0" y="375.0" width="212.0" height="92.8" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="556.5" y="284.9" font-size="9.0" font-weight="800" fill="#0284c7" text-anchor="middle">60 Vifte</text>
+<text x="742.0" y="284.9" font-size="9.0" font-weight="800" fill="#0284c7" text-anchor="middle">80 Overskap #1</text>
+<rect x="760.5" y="502.2" width="92.8" height="212.0" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="760.5" y="714.2" width="92.8" height="159.0" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="760.5" y="873.2" width="92.8" height="159.0" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="760.5" y="1032.2" width="92.8" height="159.0" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="930.1" y="846.7" font-size="8.8" font-weight="800" fill="#0284c7" text-anchor="middle" transform="rotate(-90 930.1 846.7)">↑ Overskap øst: 80 + 60 + 60 + 60 (Mikro) = 260 cm</text>
+<rect x="315.3" y="698.3" width="143.1" height="291.5" fill="#ffffff" stroke="#b45309" stroke-width="1.8" rx="5"/>
+<text x="386.9" y="844.0" font-size="8.6" font-weight="800" fill="#92400e" text-anchor="middle" transform="rotate(-90 386.9 844.0)">Spisebord 110×55</text>
+<rect x="463.7" y="751.3" width="47.7" height="79.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.2" rx="3"/>
+<rect x="463.7" y="883.8" width="47.7" height="79.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.2" rx="3"/>
+<text x="431.9" y="1048.1" font-size="7.8" font-weight="700" fill="#059669" text-anchor="middle">48 cm klaring til dør!</text>
+<path d="M 397.4 544.6 L 556.5 544.6 L 683.6 793.7 Z" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="516.7" y="645.3" font-size="8.4" font-weight="800" fill="#b45309" text-anchor="middle">Trekant ~3,4 m</text>
+<line x1="310.0" y1="1095.8" x2="694.2" y2="1095.8" stroke="#059669" stroke-width="1.4"/>
+<line x1="310.0" y1="1079.9" x2="310.0" y2="1111.7" stroke="#059669" stroke-width="1.4"/>
+<line x1="694.2" y1="1079.9" x2="694.2" y2="1111.7" stroke="#059669" stroke-width="1.4"/>
+<text x="502.1" y="1074.6" font-size="12.0" font-weight="800" fill="#059669" text-anchor="middle">145 cm fri foran benk!</text>
+<line x1="458.4" y1="841.4" x2="633.3" y2="841.4" stroke="#059669" stroke-width="1.4"/>
+<line x1="458.4" y1="825.5" x2="458.4" y2="857.3" stroke="#059669" stroke-width="1.4"/>
+<line x1="633.3" y1="825.5" x2="633.3" y2="857.3" stroke="#059669" stroke-width="1.4"/>
+<text x="545.9" y="820.2" font-size="11.0" font-weight="700" fill="#059669" text-anchor="middle">89 cm fri</text>
+<line x1="310.0" y1="226.6" x2="853.2" y2="226.6" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="310.0" y1="210.7" x2="310.0" y2="242.5" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="853.2" y1="210.7" x2="853.2" y2="242.5" stroke="#0f172a" stroke-width="1.4"/>
+<text x="581.6" y="205.4" font-size="12.0" font-weight="800" fill="#0f172a" text-anchor="middle">205 cm innvendig bredde (100 % parallell)</text>
+<line x1="198.7" y1="375.0" x2="198.7" y2="1464.1" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="182.8" y1="375.0" x2="214.6" y2="375.0" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="182.8" y1="1464.1" x2="214.6" y2="1464.1" stroke="#0f172a" stroke-width="1.4"/>
+<text x="169.6" y="919.6" font-size="12.0" font-weight="800" fill="#0f172a" text-anchor="middle" transform="rotate(-90 169.6 919.6)">411 cm innvendig lengde (U.03 → åpen U.05)</text>
+<rect x="1555.0" y="265.0" width="522.8" height="568.6" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+<rect x="1562.7" y="265.0" width="510.0" height="38.2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="1817.7" y="293.1" font-size="8.0" font-weight="700" fill="#475569" text-anchor="middle">15 cm takforing til 223 cm (null støvsamler + skjult avtrekk)</text>
+<rect x="1562.7" y="303.2" width="153.0" height="510.0" fill="#dcfce7" stroke="#047857" stroke-width="1.8"/>
+<line x1="1695.2" y1="527.6" x2="1695.2" y2="588.9" stroke="#475569" stroke-width="2.0"/>
+<line x1="1567.8" y1="634.8" x2="1710.5" y2="634.8" stroke="#047857" stroke-width="1.3"/>
+<text x="1639.2" y="453.7" font-size="9.6" font-weight="800" fill="#065f46" text-anchor="middle">60 KJØL</text>
+<text x="1639.2" y="489.4" font-size="8.0" font-weight="600" fill="#059669" text-anchor="middle">(integrert)</text>
+<text x="1639.2" y="718.9" font-size="9.4" font-weight="800" fill="#065f46" text-anchor="middle">FRYS</text>
+<rect x="1715.7" y="616.9" width="153.0" height="196.3" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="1733.5" y="645.0" width="117.3" height="91.8" fill="#334155" stroke="#94a3b8" stroke-width="1.2" rx="2"/>
+<line x1="1743.7" y1="657.7" x2="1840.6" y2="657.7" stroke="#e2e8f0" stroke-width="2.2"/>
+<text x="1792.2" y="775.0" font-size="8.8" font-weight="800" fill="#ffffff" text-anchor="middle">60 Ovn</text>
+<rect x="1868.7" y="616.9" width="38.2" height="196.3" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="1887.8" y="713.8" font-size="8.0" font-weight="800" fill="#92400e" text-anchor="middle">15</text>
+<rect x="1906.9" y="616.9" width="17.8" height="196.3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.0"/>
+<rect x="1924.8" y="616.9" width="153.0" height="196.3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="2001.2" y="708.7" font-size="8.4" font-weight="700" fill="#475569" text-anchor="middle">Østbenk</text>
+<text x="2001.2" y="744.4" font-size="7.6" font-weight="600" fill="#64748b" text-anchor="middle">(snitt)</text>
+<rect x="1715.7" y="609.2" width="362.1" height="8.9" fill="#334155" stroke="#0f172a" stroke-width="1.2"/>
+<rect x="1562.7" y="813.2" width="515.1" height="20.4" fill="#334155" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="1715.7" y="303.2" width="153.0" height="158.1" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1736.0" y1="446.0" x2="1848.2" y2="446.0" stroke="#0f172a" stroke-width="2.4"/>
+<text x="1792.2" y="372.1" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">60 VIFTE</text>
+<text x="1792.2" y="405.2" font-size="7.4" font-weight="600" fill="#0284c7" text-anchor="middle">(kullfilter /</text>
+<text x="1792.2" y="433.3" font-size="7.4" font-weight="600" fill="#0284c7" text-anchor="middle">ev. til U.01)</text>
+<rect x="1868.7" y="303.2" width="204.0" height="178.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1970.7" y1="308.4" x2="1970.7" y2="476.6" stroke="#0284c7" stroke-width="1.1" opacity="0.4"/>
+<line x1="1957.9" y1="435.9" x2="1957.9" y2="461.4" stroke="#475569" stroke-width="2.0"/>
+<line x1="1983.4" y1="435.9" x2="1983.4" y2="461.4" stroke="#475569" stroke-width="2.0"/>
+<text x="1970.7" y="379.8" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">80 OVERSKAP #1</text>
+<text x="1970.7" y="412.9" font-size="7.8" font-weight="600" fill="#0284c7" text-anchor="middle">2 dører</text>
+<text x="2001.2" y="565.9" font-size="7.8" font-weight="700" fill="#64748b" text-anchor="middle">Kaffemaskin</text>
+<line x1="1498.9" y1="265.0" x2="1498.9" y2="833.6" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="1483.6" y1="265.0" x2="1514.2" y2="265.0" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="1483.6" y1="833.6" x2="1514.2" y2="833.6" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1470.8" y="549.3" font-size="12.0" font-weight="800" fill="#0f172a" text-anchor="middle" transform="rotate(-90 1470.8 549.3)">223 cm</text>
+<line x1="2123.7" y1="481.8" x2="2123.7" y2="609.2" stroke="#0369a1" stroke-width="1.4"/>
+<line x1="2108.3" y1="481.8" x2="2138.9" y2="481.8" stroke="#0369a1" stroke-width="1.4"/>
+<line x1="2108.3" y1="609.2" x2="2138.9" y2="609.2" stroke="#0369a1" stroke-width="1.4"/>
+<text x="2161.9" y="545.5" font-size="11.0" font-weight="700" fill="#0369a1" text-anchor="middle" transform="rotate(-90 2161.9 545.5)">50 cm</text>
+<line x1="1562.7" y1="894.8" x2="1715.7" y2="894.8" stroke="#047857" stroke-width="1.4"/>
+<line x1="1562.7" y1="879.5" x2="1562.7" y2="910.1" stroke="#047857" stroke-width="1.4"/>
+<line x1="1715.7" y1="879.5" x2="1715.7" y2="910.1" stroke="#047857" stroke-width="1.4"/>
+<text x="1639.2" y="933.1" font-size="11.0" font-weight="700" fill="#047857" text-anchor="middle">60</text>
+<line x1="1715.7" y1="894.8" x2="1868.7" y2="894.8" stroke="#334155" stroke-width="1.4"/>
+<line x1="1715.7" y1="879.5" x2="1715.7" y2="910.1" stroke="#334155" stroke-width="1.4"/>
+<line x1="1868.7" y1="879.5" x2="1868.7" y2="910.1" stroke="#334155" stroke-width="1.4"/>
+<text x="1792.2" y="933.1" font-size="11.0" font-weight="700" fill="#334155" text-anchor="middle">60</text>
+<line x1="1868.7" y1="894.8" x2="1924.8" y2="894.8" stroke="#b45309" stroke-width="1.4"/>
+<line x1="1868.7" y1="879.5" x2="1868.7" y2="910.1" stroke="#b45309" stroke-width="1.4"/>
+<line x1="1924.8" y1="879.5" x2="1924.8" y2="910.1" stroke="#b45309" stroke-width="1.4"/>
+<text x="1896.7" y="933.1" font-size="11.0" font-weight="700" fill="#b45309" text-anchor="middle">22</text>
+<line x1="1924.8" y1="894.8" x2="2077.8" y2="894.8" stroke="#334155" stroke-width="1.4"/>
+<line x1="1924.8" y1="879.5" x2="1924.8" y2="910.1" stroke="#334155" stroke-width="1.4"/>
+<line x1="2077.8" y1="879.5" x2="2077.8" y2="910.1" stroke="#334155" stroke-width="1.4"/>
+<text x="2001.2" y="933.1" font-size="11.0" font-weight="700" fill="#334155" text-anchor="middle">60</text>
+<rect x="1425.0" y="1010.0" width="1027.5" height="557.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+<rect x="1425.0" y="1010.0" width="777.5" height="37.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="1812.5" y="1037.5" font-size="8.4" font-weight="700" fill="#475569" text-anchor="middle">15 cm takforing til 223 cm takhøyde (over hele L-kjøkkenet)</text>
+<rect x="1425.0" y="1047.5" width="87.5" height="175.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+<text x="1468.8" y="1140.0" font-size="7.4" font-weight="700" fill="#0369a1" text-anchor="middle" transform="rotate(-90 1468.8 1140.0)">Nord #1</text>
+<rect x="1512.5" y="1047.5" width="32.5" height="175.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.0"/>
+<rect x="1545.0" y="1047.5" width="200.0" height="175.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1645.0" y1="1052.5" x2="1645.0" y2="1217.5" stroke="#0284c7" stroke-width="1.1" opacity="0.4"/>
+<line x1="1632.5" y1="1177.5" x2="1632.5" y2="1202.5" stroke="#475569" stroke-width="2.0"/>
+<line x1="1657.5" y1="1177.5" x2="1657.5" y2="1202.5" stroke="#475569" stroke-width="2.0"/>
+<text x="1645.0" y="1122.5" font-size="8.6" font-weight="800" fill="#0369a1" text-anchor="middle">80 OVERSKAP #2</text>
+<text x="1645.0" y="1155.0" font-size="7.6" font-weight="600" fill="#0284c7" text-anchor="middle">2 dører</text>
+<rect x="1745.0" y="1047.5" width="150.0" height="175.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1875.0" y1="1124.5" x2="1875.0" y2="1145.5" stroke="#475569" stroke-width="2.0"/>
+<text x="1820.0" y="1122.5" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">60 #3</text>
+<text x="1820.0" y="1155.0" font-size="7.6" font-weight="600" fill="#0284c7" text-anchor="middle">(glass)</text>
+<rect x="1895.0" y="1047.5" width="150.0" height="175.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="2025.0" y1="1124.5" x2="2025.0" y2="1145.5" stroke="#475569" stroke-width="2.0"/>
+<text x="1970.0" y="1122.5" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">60 #4</text>
+<text x="1970.0" y="1155.0" font-size="7.6" font-weight="600" fill="#0284c7" text-anchor="middle">(servise)</text>
+<rect x="2045.0" y="1047.5" width="150.0" height="175.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<rect x="2055.0" y="1137.5" width="130.0" height="75.0" fill="#1e293b" stroke="#0f172a" stroke-width="1.2" rx="2"/>
+<text x="2120.0" y="1185.0" font-size="8.0" font-weight="800" fill="#ffffff" text-anchor="middle">MIKRO</text>
+<text x="2120.0" y="1097.5" font-size="8.4" font-weight="800" fill="#0369a1" text-anchor="middle">60 #5</text>
+<rect x="2195.0" y="1047.5" width="7.5" height="175.0" fill="#e2e8f0" stroke="#64748b" stroke-width="0.8"/>
+<rect x="1425.0" y="1355.0" width="150.0" height="192.5" fill="#fef9c3" stroke="#64748b" stroke-width="1.4" opacity="0.75"/>
+<rect x="1430.0" y="1360.0" width="145.0" height="182.5" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="1500.0" y="1430.0" font-size="8.2" font-weight="800" fill="#92400e" text-anchor="middle">Hjørne</text>
+<text x="1500.0" y="1460.0" font-size="7.6" font-weight="700" fill="#b45309" text-anchor="middle">blinddel</text>
+<text x="1500.0" y="1495.0" font-size="6.6" font-weight="600" fill="#64748b" text-anchor="middle">(bak nordbenk)</text>
+<rect x="1575.0" y="1355.0" width="20.0" height="192.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.0"/>
+<rect x="1595.0" y="1355.0" width="150.0" height="192.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<line x1="1725.0" y1="1439.7" x2="1725.0" y2="1462.8" stroke="#475569" stroke-width="2.0"/>
+<text x="1670.0" y="1440.0" font-size="8.8" font-weight="800" fill="#92400e" text-anchor="middle">128×68</text>
+<text x="1670.0" y="1475.0" font-size="8.0" font-weight="700" fill="#b45309" text-anchor="middle">60 dør</text>
+<rect x="1745.0" y="1355.0" width="150.0" height="192.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1875.0" y1="1439.7" x2="1875.0" y2="1462.8" stroke="#475569" stroke-width="2.0"/>
+<line x1="1820.0" y1="1347.5" x2="1820.0" y2="1292.5" stroke="#334155" stroke-width="2.6"/>
+<line x1="1820.0" y1="1292.5" x2="1847.5" y2="1302.5" stroke="#334155" stroke-width="2.2"/>
+<text x="1820.0" y="1440.0" font-size="9.0" font-weight="800" fill="#0369a1" text-anchor="middle">60 VASK</text>
+<text x="1820.0" y="1475.0" font-size="7.6" font-weight="600" fill="#0284c7" text-anchor="middle">(avfall/rør)</text>
+<rect x="1895.0" y="1355.0" width="150.0" height="192.5" fill="#dcfce7" stroke="#047857" stroke-width="1.8"/>
+<line x1="2025.0" y1="1439.7" x2="2025.0" y2="1462.8" stroke="#475569" stroke-width="2.0"/>
+<text x="1970.0" y="1440.0" font-size="9.0" font-weight="800" fill="#065f46" text-anchor="middle">60 OPPV.</text>
+<text x="1970.0" y="1475.0" font-size="7.6" font-weight="600" fill="#059669" text-anchor="middle">(full-size)</text>
+<rect x="2045.0" y="1355.0" width="150.0" height="192.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="2050.0" y1="1397.3" x2="2190.0" y2="1397.3" stroke="#0284c7" stroke-width="1.2"/>
+<line x1="2050.0" y1="1472.4" x2="2190.0" y2="1472.4" stroke="#0284c7" stroke-width="1.2"/>
+<line x1="2099.0" y1="1376.2" x2="2141.0" y2="1376.2" stroke="#475569" stroke-width="2.0"/>
+<line x1="2099.0" y1="1413.9" x2="2141.0" y2="1413.9" stroke="#475569" stroke-width="2.0"/>
+<line x1="2099.0" y1="1488.9" x2="2141.0" y2="1488.9" stroke="#475569" stroke-width="2.0"/>
+<text x="2120.0" y="1445.0" font-size="8.8" font-weight="800" fill="#0369a1" text-anchor="middle">60 Skuff</text>
+<text x="2120.0" y="1510.0" font-size="7.6" font-weight="600" fill="#0284c7" text-anchor="middle">(3 skuffer)</text>
+<rect x="2195.0" y="1355.0" width="7.5" height="192.5" fill="#e2e8f0" stroke="#64748b" stroke-width="0.8"/>
+<rect x="1425.0" y="1347.5" width="777.5" height="8.8" fill="#334155" stroke="#0f172a" stroke-width="1.2"/>
+<rect x="1425.0" y="1547.5" width="777.5" height="20.0" fill="#334155" stroke="#0f172a" stroke-width="1.3"/>
+<rect x="2202.5" y="1067.5" width="215.0" height="500.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
+<rect x="2215.0" y="1080.0" width="190.0" height="487.5" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<circle cx="2235.0" cy="1330.0" r="6.2" fill="#334155" stroke="none" stroke-width="1.5"/>
+<text x="2310.0" y="1305.0" font-size="9.2" font-weight="800" fill="#0f172a" text-anchor="middle">M9×20 DØR</text>
+<text x="2310.0" y="1340.0" font-size="8.4" font-weight="700" fill="#0369a1" text-anchor="middle">→ U.04 Bad</text>
+<text x="2310.0" y="1375.0" font-size="7.4" font-weight="600" fill="#64748b" text-anchor="middle">(slår inn i bad)</text>
+<line x1="1370.0" y1="1010.0" x2="1370.0" y2="1567.5" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="1355.0" y1="1010.0" x2="1385.0" y2="1010.0" stroke="#0f172a" stroke-width="1.4"/>
+<line x1="1355.0" y1="1567.5" x2="1385.0" y2="1567.5" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1342.5" y="1288.8" font-size="12.0" font-weight="800" fill="#0f172a" text-anchor="middle" transform="rotate(-90 1342.5 1288.8)">223 cm</text>
+<line x1="1425.0" y1="1627.5" x2="1575.0" y2="1627.5" stroke="#b45309" stroke-width="1.4"/>
+<line x1="1425.0" y1="1612.5" x2="1425.0" y2="1642.5" stroke="#b45309" stroke-width="1.4"/>
+<line x1="1575.0" y1="1612.5" x2="1575.0" y2="1642.5" stroke="#b45309" stroke-width="1.4"/>
+<text x="1500.0" y="1665.0" font-size="11.0" font-weight="700" fill="#b45309" text-anchor="middle">60 (blind)</text>
+<line x1="1575.0" y1="1627.5" x2="1745.0" y2="1627.5" stroke="#b45309" stroke-width="1.4"/>
+<line x1="1575.0" y1="1612.5" x2="1575.0" y2="1642.5" stroke="#b45309" stroke-width="1.4"/>
+<line x1="1745.0" y1="1612.5" x2="1745.0" y2="1642.5" stroke="#b45309" stroke-width="1.4"/>
+<text x="1660.0" y="1665.0" font-size="11.0" font-weight="700" fill="#b45309" text-anchor="middle">60 dør+8</text>
+<line x1="1745.0" y1="1627.5" x2="1895.0" y2="1627.5" stroke="#0369a1" stroke-width="1.4"/>
+<line x1="1745.0" y1="1612.5" x2="1745.0" y2="1642.5" stroke="#0369a1" stroke-width="1.4"/>
+<line x1="1895.0" y1="1612.5" x2="1895.0" y2="1642.5" stroke="#0369a1" stroke-width="1.4"/>
+<text x="1820.0" y="1665.0" font-size="12.0" font-weight="800" fill="#0369a1" text-anchor="middle">60 Vask</text>
+<line x1="1895.0" y1="1627.5" x2="2045.0" y2="1627.5" stroke="#047857" stroke-width="1.4"/>
+<line x1="1895.0" y1="1612.5" x2="1895.0" y2="1642.5" stroke="#047857" stroke-width="1.4"/>
+<line x1="2045.0" y1="1612.5" x2="2045.0" y2="1642.5" stroke="#047857" stroke-width="1.4"/>
+<text x="1970.0" y="1665.0" font-size="11.0" font-weight="700" fill="#047857" text-anchor="middle">60 Oppv.</text>
+<line x1="2045.0" y1="1627.5" x2="2202.5" y2="1627.5" stroke="#0369a1" stroke-width="1.4"/>
+<line x1="2045.0" y1="1612.5" x2="2045.0" y2="1642.5" stroke="#0369a1" stroke-width="1.4"/>
+<line x1="2202.5" y1="1612.5" x2="2202.5" y2="1642.5" stroke="#0369a1" stroke-width="1.4"/>
+<text x="2123.8" y="1665.0" font-size="11.0" font-weight="700" fill="#0369a1" text-anchor="middle">60+3</text>
+<line x1="2202.5" y1="1627.5" x2="2417.5" y2="1627.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="2202.5" y1="1612.5" x2="2202.5" y2="1642.5" stroke="#334155" stroke-width="1.4"/>
+<line x1="2417.5" y1="1612.5" x2="2417.5" y2="1642.5" stroke="#334155" stroke-width="1.4"/>
+<text x="2310.0" y="1665.0" font-size="11.0" font-weight="700" fill="#334155" text-anchor="middle">M9 (86)</text>
+<rect x="54" y="1670" width="2532" height="142" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
+<text x="82" y="1700" font-size="14.8" font-weight="800" fill="#0f172a">MODULOPPSETT (100 % standard IKEA METOD 208 cm høyde m/ 8 cm sokkel → 15 cm takforing til 223 cm kjellertak!):</text>
+<text x="82" y="1728" font-size="14.2" font-weight="700" fill="#0369a1">• Nordvegg (205 cm): 3 foring + 60 Kjøl/Frys høyskap + 60 Induksjon/Stekeovn + 15 åpen bretthylle + 7 foring • Over: 60 Vifte + 80 Overskap #1.</text>
+<text x="82" y="1756" font-size="14.2" font-weight="700" fill="#047857">• Østvegg / 15 cm Leca våtvegg (311 cm før M9 baddør): 128×68 hjørneskap (60 blind + 8 for. + 60 dør) + 60 Vask (rett på S3/soil!) + 60 Oppvask + 60 Skuff (3 skuffer) + 3 foring.</text>
+<text x="82" y="1784" font-size="14.2" font-weight="700" fill="#92400e">• Overskap øst (260 cm): 80 + 60 + 60 + 60 (Mikro) i 100 % linje • 145 cm fri gulvbredde gir plass til 110×55 spisebord vest • Estimat IKEA METOD komplett m/ hvitevarer: ~55–85 k!</text>
+</svg>
