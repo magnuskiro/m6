@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="2640" height="128" fill="#0f172a"/>
 <rect x="0" y="122" width="2640" height="6" fill="#059669"/>
 <text x="54" y="54" font-size="34" font-weight="800" fill="#ffffff">MYRTEVEIEN 6 — DETALJPLAN KJØKKEN 1. ETG (100 % GJENBRUK AV 2020 SIGDAL-KJØKKEN)</text>
-<text x="54" y="96" font-size="18.0" font-weight="500" fill="#a7f3d0">Gulli ordre #19542 (14/14 deler: 13 Sigdal Scala-skap + Røros VEGA 60 + sokkel gjenbrukes 100 %) • Låst Alt 1: 125×60 LeMans + 60 Frys + 80 Skuff + 20 Uttrekk • M ≈ 1:25</text>
+<text x="54" y="96" font-size="18.0" font-weight="500" fill="#a7f3d0">2020 Sigdal Scala Klassisk Hvit (14/14 deler: 13 skap + Røros VEGA 60 + sokkel gjenbrukes 100 %) • Låst Alt 1: 125×60 LeMans + 60 Frys + 80 Skuff + 20 Uttrekk • M ≈ 1:25</text>
 <text x="660" y="180" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">1. PLANTEGNING KJØKKEN (~16,8 m² • 410 × 413 cm)</text>
 <text x="1985" y="180" font-size="21" font-weight="800" fill="#0f172a" text-anchor="middle">2. OPPRISS NORDVEGG (410 × 245 cm) — 2×80 Overskap + 60 Mikro + 60 Kjøl</text>
 <text x="1985" y="948" font-size="21" font-weight="800" fill="#0f172a" text-anchor="middle">3. OPPRISS ØSTVEGG (413 × 245 cm) — 80 Vask senter vindu + 30 Vin + 80 Overskap #3</text>
@@ -318,9 +318,9 @@
 <text x="2455.0" y="1657.4" font-size="11.0" font-weight="700" fill="#334155" text-anchor="middle">9</text>
 <rect x="54" y="1670" width="2532" height="142" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
 <rect x="82" y="1690" width="22" height="16" fill="#dcfce7" stroke="#047857" stroke-width="2"/>
-<text x="114" y="1703" font-size="14.5" font-weight="800" fill="#065f46">GRØNN = 100 % GJENBRUK 2020 (Gulli ordre #19542 • 14/14 deler: 13 Sigdal Scala-skap + Røros Hette VEGA 60 Stål + ~6,1 lm sokkel!)</text>
+<text x="114" y="1703" font-size="14.5" font-weight="800" fill="#065f46">GRØNN = 100 % GJENBRUK 2020 (lev. 11.09.2020 • 14/14 deler: 13 Sigdal Scala-skap + Røros Hette VEGA 60 Stål + ~6,1 lm sokkel!)</text>
 <rect x="82" y="1722" width="22" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="5,2"/>
 <text x="114" y="1735" font-size="14.5" font-weight="800" fill="#92400e">GUL* = LÅST ALT 1 KOMPLETTERING: 60 Høyskap (frys/apparat) + 125×60 LeMans hjørneskap (NØ) + 80 Skuffeskap + 20 Uttrekk (SØ)</text>
 <text x="82" y="1768" font-size="14.2" font-weight="700" fill="#1e293b">• Røros Hette VEGA 60 (fra 2020!) kobles rett på Ø160 ut østveggen over overskap (ta ut kullfilter!) • Eksist. ~6,1 lm sokkel gjenbrukes (kun 3 nye lengder) + 2 eikehyller.</text>
-<text x="82" y="1796" font-size="14.5" font-weight="800" fill="#047857">• Referer til Gulli Trevarefabrikk AS — Tilbud 12152/1/2 (04.08.2020) / Ordre 19542 for 100 % eksakt skroghøyde, Blum-skuffer &amp; Scala Klassisk Hvit • ~210–250 k spart!</text>
+<text x="82" y="1796" font-size="14.5" font-weight="800" fill="#047857">• Komplettering via Studio Sigdal Tønsberg (Halfdan Wilhelmsens allé 46) el. snekker (oppr. lev. 11.09.2020 / ref. Gulli 19542) • Kontrollmål skroghøyde før bestilling • ~200–250 k spart!</text>
 </svg>

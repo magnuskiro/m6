@@ -1,14 +1,19 @@
 # Bestillings- og Tilbudsgrunnlag — Komplettering Sigdal Scala (Klassisk Hvit)
 
 **Prosjekt:** Myrteveien 6, 3152 Tolvsrød (1. etasje kjøkken, `~16,8 m²`, `410 × 413 cm`, takhøyde `245 cm`)  
-**Eksisterende 2020-leveranse (100 % gjenbruk!):**
-- **Leverandør:** **Gulli Trevarefabrikk AS** · Undrumveien 21, 3157 Barkåker · tlf. `33 00 32 80` · `gullipost@gulli.no`
-- **Ordrebekreftelse:** **`19542`** (dato `03.09.2020`, lev. `11.09.2020`, kundenr. `24977`, ref. **Tordis Volden**)
-- **Tilbudsgrunnlag (inneholder ALLE 2020 varenumre, skroghøyder & fargekode!):** **`12152/1/2` av `04.08.2020`** (`150 456 kr` inkl. mva)
+**Ny bestillingskanal (oppr. forhandler Gulli Trevarefabrikk AS er avviklet):**
+- **Direkte forhandler:** **Studio Sigdal Tønsberg** · Halfdan Wilhelmsens allé 46, 3117 Tønsberg · tlf. `41 42 22 33` · `post@studiosigdal-tonsberg.no` *(eller via **tømrer/snekker** med proffavtale på Sigdal/Nobia)*
+- **Opprinnelig 2020-leveranse (for fabrikkoppslag hos Sigdal):** Gulli Trevarefabrikk AS (avviklet) · Ordrebekreftelse **`19542`** (dato `03.09.2020`, lev. **`11.09.2020`**) · Tilbud **`12152/1/2` av `04.08.2020`** (`150 456 kr` inkl. mva)
 - **Modell & farge:** **Sigdal Scala Klassisk Hvit** (`NCS S 0500-N`)
 - **Ventilator inkludert i 2020-ordre:** **`Røros Hette VEGA 60 Stål m/ kullfilter`** → **100 % GJENBRUK!** *(Ta ut kullfilteret og koble stussen rett på `Ø160` utluftingskanal over overskap ut østveggen — sparer `~8–12 k`!)*
 
 **Tegningsgrunnlag (Låst Alt 1):** [plan_kjokken_sigdal_gjenbruk.pdf](../assets/images/drawings/plan_kjokken_sigdal_gjenbruk.pdf) · [PNG](../assets/images/drawings/plan_kjokken_sigdal_gjenbruk.png)
+
+> **2-minutters målesjekk på eksisterende 2020-kjøkken før bestilling** *(siden Gulli er avviklet og Studio Sigdal Tønsberg/snekker ikke nødvendigvis har Gullis lokale tilbud `12152/1/2`)*:
+> 1. **Skroghøyde benkeskap + sokkelhøyde** (f.eks. `70,4` / `72 cm` skrog + `15–16 cm` sokkel)
+> 2. **Total skroghøyde på `60` kjøleskap-høyskap** (uten sokkel) + **høyde på `80` overskap**
+> 3. **Frontdeling på eksisterende `80` skuff-i-skuffen** (høyde på hver synlig skuffefront)
+> 4. **Foto av håndtak + evt. hvit Sigdal/Nobia-produksjonsetikett** (sitter ofte på toppen/innsiden av skrog eller under en skuff — gir eksakt fabrikk-ordrenr.!)
 
 ---
 
@@ -28,32 +33,32 @@
 12. **`80 cm` Overskap #2 (2 dører)** → Nordvegg over Skuff #2 (`X = 263..343`)
 13. **`80 cm` Overskap #3 (2 dører)** → Østvegg sør for vindu over nytt `80` skap (`Y = 304..384`)
 14. **`Røros Hette VEGA 60 Stål`** → Nordvegg over `60` platetopp (konverteres fra kullfilter til direkte utlufting `Ø160` ut øst!)
-15. **Eksisterende sokkel (`~6,1 lm`) + ev. eksisterende høyskap-/endedekksider fra 2020!** *(Gulli sjekker eksakt hvilke dekksider som var med i tilbud `12152/1/2` — sparer enda `~3–6 k` hvis høyskap-dekksiden allerede finnes!)*
+15. **Eksisterende sokkel (`~6,1 lm`) + ev. eksisterende høyskap-/endedekksider fra 2020!** *(Sjekk fysisk på dagens 2. etg-kjøkken om kjøleskapet har en `60×225` endeside som kan gjenbrukes — sparer enda `~3–4 k`!)*
 
 ---
 
-## 2. Komplett Bestillingsliste — Låst Alt 1 (Gulli Trevarefabrikk AS)
+## 2. Komplett Bestillingsliste — Låst Alt 1 (Studio Sigdal Tønsberg / Snekker)
 
-*Prisestimater er realistiske 2026-nivåer for Sigdal Scala inkl. 25 % mva. Gulli fyller inn eksakte Sigdal-varenumre direkte fra tilbud `12152/1/2`.*
+*Prisestimater er realistiske 2026-nivåer for Sigdal Scala inkl. 25 % mva. Studio Sigdal Tønsberg (eller snekkeren) legger inn eksakte Sigdal-varenumre i Winner basert på de 4 fysiske kontrollmålene over.*
 
-### A. Nye skapstammer & fronter (Sigdal Scala Klassisk Hvit — match tilbud `12152/1/2`)
+### A. Nye skapstammer & fronter (Sigdal Scala Klassisk Hvit — 2020-match)
 
-| # | Komponent | Eksakt spesifikasjon / plassering | Ant. | Varenr. (fra Gulli) | Est. pris inkl. mva |
+| # | Komponent | Eksakt spesifikasjon / plassering | Ant. | Varenr. (Sigdal) | Est. pris inkl. mva |
 | :-: | :--- | :--- | :-: | :--- | ---: |
-| **1** | **Høyskap `60 cm` (Frys + Apparat)** | Lik skroghøyde som eksist. 2020 kjøleskap! Plass for integrert frys nede + skjult frokost-/apparatskap (vanlig dør eller lommedør) oppe. Nordvegg `X=63..123`. | 1 | *(Gulli / Winner)* | `14 000 – 22 000 kr` |
-| **2** | **Hjørnebenkeskap `125 × 60` (Alt 1 — LeMans)** | Blindhjørneskap `125 × 60 cm` med **2× utsvingbare LeMans-nyrehyller** (`60 cm` dør på østbenken `Y=64..124`, utnytter hele det `67 cm` dype NØ-hjørnet!). | 1 | *(Gulli / Winner)* | `8 500 – 13 500 kr` |
-| **3** | **Benkeskap `80 cm` m/ skuffer** | **Skuff-i-skuffen** (identisk frontdeling og Blum-skuffeserie som 2020 `4×80`). Østvegg sør `Y=304..384` rett under Overskap #3. | 1 | *(Gulli / Winner)* | `11 000 – 15 000 kr` |
-| **4** | **Uttrekksskap `20 cm` (SØ-hjørnet)** | `20 cm` smalt uttrekksskap (stekebrett, skjærefjøler, oljer) `Y=384..404` + `9 cm` foring mot sørvegg (`0 cm` dødt rom, `4 cm` klar av sørvinduet!). | 1 | *(Gulli / Winner)* | `4 500 – 6 500 kr` |
+| **1** | **Høyskap `60 cm` (Frys + Apparat)** | Lik skroghøyde som eksist. 2020 kjøleskap! Plass for integrert frys nede + skjult frokost-/apparatskap (vanlig dør eller lommedør) oppe. Nordvegg `X=63..123`. | 1 | *(Winner)* | `14 000 – 22 000 kr` |
+| **2** | **Hjørnebenkeskap `125 × 60` (Alt 1 — LeMans)** | Blindhjørneskap `125 × 60 cm` med **2× utsvingbare LeMans-nyrehyller** (`60 cm` dør på østbenken `Y=64..124`, utnytter hele det `67 cm` dype NØ-hjørnet!). | 1 | *(Winner)* | `8 500 – 13 500 kr` |
+| **3** | **Benkeskap `80 cm` m/ skuffer** | **Skuff-i-skuffen** (identisk frontdeling og Blum-skuffeserie som 2020 `4×80`). Østvegg sør `Y=304..384` rett under Overskap #3. | 1 | *(Winner)* | `11 000 – 15 000 kr` |
+| **4** | **Uttrekksskap `20 cm` (SØ-hjørnet)** | `20 cm` smalt uttrekksskap (stekebrett, skjærefjøler, oljer) `Y=384..404` + `9 cm` foring mot sørvegg (`0 cm` dødt rom, `4 cm` klar av sørvinduet!). | 1 | *(Winner)* | `4 500 – 6 500 kr` |
 
 ### B. Dekksider, sokkel & listverk (fratrukket eksisterende 2020-sokkel & ev. 2020-dekkside!)
 
-| # | Komponent | Eksakt spesifikasjon / plassering | Ant. | Varenr. (fra Gulli) | Est. pris inkl. mva |
+| # | Komponent | Eksakt spesifikasjon / plassering | Ant. | Varenr. (Sigdal) | Est. pris inkl. mva |
 | :-: | :--- | :--- | :-: | :--- | ---: |
-| **5** | **Dekksider kjøkkenøy (`100 × 90` & `160 × 90`)** | `2 stk` ende-dekksider (`100×90`) nord/sør + **`1 stk` ryggplate (`160×90`)** synlig under `40 cm` sitteoverheng vest. | 3 | *(Gulli / Winner)* | `7 500 – 11 500 kr` |
-| **6** | **Dekkside høyskap & overskap** | `1×` høyskap-dekkside vest (`60×225`, **sjekk om denne kan gjenbrukes fra 2020-kjøleskapet!**) + `1×` synlig side Overskap #3 mot Østvindu #4. | 1–2 | *(Gulli / Winner)* | `1 500 – 5 500 kr` |
-| **7** | **Sokkelbord komplettering** *(gjenbruker ~6,1 lm!)* | Totalt behov `~12,0 lm` minus `~6,1 lm` eksist. 2020-sokkel = **kun `3` nye lengder à `240 cm` (`7,2 lm`)** + ekstra sokkelklips & hjørneskjøter! | 3 | *(Gulli / Winner)* | `2 200 – 3 500 kr` |
-| **8** | **Takforing / topplist opp til `245 cm`** | Klassisk hvit foring + profilert taklist over nordvegg (`4,1 m`) & Overskap #3 (`0,8 m`) — skjuler `Ø160` avtrekk fra **Røros VEGA 60**! | 3 | *(Gulli / Winner)* | `4 500 – 7 000 kr` |
-| **9** | **Passlister / hjørneforinger & håndtak** | Vertikale foringer (`3 cm` NV, `7 cm` NØ, `9 cm` SØ) + matchende håndtak/knotter fra tilbud `12152/1/2` til de 4 nye skapene. | 1 pk | *(Gulli / Winner)* | `2 500 – 4 500 kr` |
+| **5** | **Dekksider kjøkkenøy (`100 × 90` & `160 × 90`)** | `2 stk` ende-dekksider (`100×90`) nord/sør + **`1 stk` ryggplate (`160×90`)** synlig under `40 cm` sitteoverheng vest. | 3 | *(Winner)* | `7 500 – 11 500 kr` |
+| **6** | **Dekkside høyskap & overskap** | `1×` høyskap-dekkside vest (`60×225`, **sjekk om denne allerede sitter på 2020-kjøleskapet!**) + `1×` synlig side Overskap #3 mot Østvindu #4. | 1–2 | *(Winner)* | `1 500 – 5 500 kr` |
+| **7** | **Sokkelbord komplettering** *(gjenbruker ~6,1 lm!)* | Totalt behov `~12,0 lm` minus `~6,1 lm` eksist. 2020-sokkel = **kun `3` nye lengder à `240 cm` (`7,2 lm`)** + ekstra sokkelklips & hjørneskjøter! | 3 | *(Winner)* | `2 200 – 3 500 kr` |
+| **8** | **Takforing / topplist opp til `245 cm`** | Klassisk hvit foring + profilert taklist over nordvegg (`4,1 m`) & Overskap #3 (`0,8 m`) — skjuler `Ø160` avtrekk fra **Røros VEGA 60**! | 3 | *(Winner)* | `4 500 – 7 000 kr` |
+| **9** | **Passlister / hjørneforinger & håndtak** | Vertikale foringer (`3 cm` NV, `7 cm` NØ, `9 cm` SØ) + matchende håndtak/knotter (ta med 1 stk. fra 2020-kjøkkenet som prøve!). | 1 pk | *(Winner)* | `2 500 – 4 500 kr` |
 
 ### C. Benkeplater, hyller & evt. fryseskap
 
@@ -70,7 +75,7 @@
 
 | Pakke | Lav (Laminat • gjenbruk høyskap-dekkside • frys i kjeller) | **Forventet (Eik/kompositt)** | Høy (Komposittstein + ny integrert frys) |
 |---|---:|---:|---:|
-| **Sigdal Scala deler via Gulli (Del A + B)** | `56 200 kr` | **`70 000 kr`** | `89 000 kr` |
+| **Sigdal Scala deler via Studio Sigdal / snekker (Del A + B)** | `56 200 kr` | **`70 000 kr`** | `89 000 kr` |
 | **Benkeplater, 2 eikehyller & evt. frys (Del C — `0 kr` vifte!)** | `23 500 kr` | **`38 000 kr`** | `80 000 kr` |
 | **SUM KOMPLETT KJØKKEN 1. ETG (14/14 deler gjenbrukt!)** | **`~79 700 kr`** | **`~108 000 kr`** | **`~169 000 kr`** |
 | *Til sammenligning: Helt nytt Sigdal Scala kjøkken (`16,8 m²`)* | *~280 000 kr* | ***~330 000 kr*** | *~420 000 kr* |
@@ -78,27 +83,25 @@
 
 ---
 
-## 4. Ferdig e-post klar til utsendelse (Gulli Trevarefabrikk AS)
+## 4. Ferdig e-post klar til utsendelse (Studio Sigdal Tønsberg — eller via snekkeren)
 
-> **Til:** `gullipost@gulli.no`  
-> **Emne:** Komplettering av Sigdal Scala Klassisk Hvit — ref. Ordre 19542 / Tilbud 12152/1/2 (04.08.2020)
+> **Til:** `post@studiosigdal-tonsberg.no` *(Halfdan Wilhelmsens allé 46, 3117 Tønsberg · tlf. `41 42 22 33` — eller send listen til tømrer/snekker for proffpris!)*  
+> **Emne:** Komplettering av Sigdal Scala Klassisk Hvit (2020-kjøkken) — Myrteveien 6, Tolvsrød
 >
-> Hei Tordis / kjøkkenavdelingen hos Gulli,  
-> Vi kjøpte et **Sigdal Scala kjøkken i Klassisk Hvit** (+ Røros Hette VEGA 60 Stål) av dere i september 2020 (**Ordrebekreftelse 19542 / Tilbud 12152/1/2 av 04.08.2020**, kundenr. `24977`, Myrteveien 6, Tolvsrød).
+> Hei Studio Sigdal Tønsberg,  
+> Vi har et **Sigdal Scala kjøkken i Klassisk Hvit** (+ Røros Hette VEGA 60 Stål) fra september 2020 (opprinnelig kjøpt via nå avviklede Gulli Trevarefabrikk AS, lev. `11.09.2020`, ordre `19542` / tilbud `12152/1/2`).
 >
-> Nå skal vi rehabilitere huset og ønsker å gjenbruke **samtlige 13 skap + Røros VEGA 60-viften + eksisterende sokler (~6,1 lm)** i et nytt `16,8 m²` kjøkken i 1. etasje (`410 × 413 cm`, takhøyde `245 cm`). Komplett 1:25-tegning ligger her:  
+> Nå skal vi rehabilitere huset (Myrteveien 6, Tolvsrød) og ønsker å gjenbruke **samtlige 13 skap + Røros VEGA 60-viften + eksisterende sokler (~6,1 lm)** i et nytt `16,8 m²` kjøkken i 1. etasje (`410 × 413 cm`, takhøyde `245 cm`). Komplett målsatt 1:25-tegning ligger her:  
 > https://myrteveien.no/assets/images/drawings/plan_kjokken_sigdal_gjenbruk.pdf
 >
-> Kan dere slå opp **Tilbud 12152/1/2** og sende oss et spesifisert pristilbud med varenumre (eksakt match på 2020 skroghøyde, Blum-skuffer, håndtak og Scala Klassisk Hvit) på følgende komplettering?
+> Kan dere gi oss et spesifisert pristilbud med varenumre (og evt. sjekke om Sigdal-fabrikken har arkiv på leveransen `11.09.2020` til Gulli / Kirø for 100 % match på skroghøyde og Blum-skuffer — vi måler også gjerne skroghøydene hjemme og tar med ett håndtak innom butikken!) på følgende komplettering i **Scala Klassisk Hvit**:
 > 1. `1 stk` 60 cm høyskap (samme høyde som vårt 2020 kjøleskap) — innredet for integrert fryseskap nede + apparatskap oppe (gjerne pris m/ vanlig dør og evt. lommedør).
 > 2. `1 stk` 125 × 60 cm hjørnebenkeskap (blindhjørne m/ 2× utsvingbare LeMans-nyrehyller) til NØ-hjørnet (`74 cm` øst-åpning).
 > 3. `1 stk` 80 cm benkeskap med skuff-i-skuffen (identisk med våre eksisterende 4×80).
 > 4. `1 stk` 20 cm uttrekksskap (stekebrett/oljer) til SØ-hjørnet.
-> 5. Dekksider i Klassisk Hvit: 2× kjøkkenøy-ender (`100×90`), 1× kjøkkenøy-rygg (`160×90`), 1× synlig side overskap, samt 1× høyskap-dekkside (dersom vi ikke kan gjenbruke den fra 2020-tilbudet — sjekk gjerne hva vi fikk i 2020!).
+> 5. Dekksider i Klassisk Hvit: 2× kjøkkenøy-ender (`100×90`), 1× kjøkkenøy-rygg (`160×90`), 1× synlig side overskap, samt pris på 1× høyskap-dekkside (dersom vi ikke kan gjenbruke den fra dagens kjøleskap).
 > 6. Komplettering sokkelbord: kun `3` lengder à `240 cm` (+ ekstra klips/hjørner, da vi gjenbruker ~6,1 lm fra 2020), takforing/topplist opp til `245 cm` takhøyde (~5 lm), passlister og matchende håndtak.
 > 7. Separat pris på nye benkeplater (L-benk `287×62` + `353×62` + kjøkkenøy `162×102` med 40 cm overheng) i laminat og komposittstein.
->
-> **Bonusspørsmål:** Kan dere også sende over kopi av selve delelisten fra **Tilbud 12152/1/2**, så ser vi nøyaktig hvilke dekksider og mål vi har fra før?
 >
 > På forhånd takk!  
 > Mvh. Magnus Kirø (tlf. 917 48 566)

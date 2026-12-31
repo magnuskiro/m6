@@ -462,7 +462,7 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="128" fill="#0f172a"/>',
         f'<rect x="0" y="122" width="{W}" height="6" fill="#059669"/>',
         f'<text x="54" y="54" font-size="34" font-weight="800" fill="#ffffff">{esc("MYRTEVEIEN 6 — DETALJPLAN KJØKKEN 1. ETG (100 % GJENBRUK AV 2020 SIGDAL-KJØKKEN)")}</text>',
-        f'<text x="54" y="96" font-size="18.0" font-weight="500" fill="#a7f3d0">{esc("Gulli ordre #19542 (14/14 deler: 13 Sigdal Scala-skap + Røros VEGA 60 + sokkel gjenbrukes 100 %) • Låst Alt 1: 125×60 LeMans + 60 Frys + 80 Skuff + 20 Uttrekk • M ≈ 1:25")}</text>',
+        f'<text x="54" y="96" font-size="18.0" font-weight="500" fill="#a7f3d0">{esc("2020 Sigdal Scala Klassisk Hvit (14/14 deler: 13 skap + Røros VEGA 60 + sokkel gjenbrukes 100 %) • Låst Alt 1: 125×60 LeMans + 60 Frys + 80 Skuff + 20 Uttrekk • M ≈ 1:25")}</text>',
 
         # Section headers
         f'<text x="660" y="180" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("1. PLANTEGNING KJØKKEN (~16,8 m² • 410 × 413 cm)")}</text>',
@@ -480,11 +480,11 @@ def main():
     svg.append(f'<rect x="54" y="{by}" width="{W - 108}" height="142" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     # Legend pills
     svg.append(f'<rect x="82" y="{by + 20}" width="22" height="16" fill="#dcfce7" stroke="#047857" stroke-width="2"/>')
-    svg.append(f'<text x="114" y="{by + 33}" font-size="14.5" font-weight="800" fill="#065f46">{esc("GRØNN = 100 % GJENBRUK 2020 (Gulli ordre #19542 • 14/14 deler: 13 Sigdal Scala-skap + Røros Hette VEGA 60 Stål + ~6,1 lm sokkel!)")}</text>')
+    svg.append(f'<text x="114" y="{by + 33}" font-size="14.5" font-weight="800" fill="#065f46">{esc("GRØNN = 100 % GJENBRUK 2020 (lev. 11.09.2020 • 14/14 deler: 13 Sigdal Scala-skap + Røros Hette VEGA 60 Stål + ~6,1 lm sokkel!)")}</text>')
     svg.append(f'<rect x="82" y="{by + 52}" width="22" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="5,2"/>')
     svg.append(f'<text x="114" y="{by + 65}" font-size="14.5" font-weight="800" fill="#92400e">{esc("GUL* = LÅST ALT 1 KOMPLETTERING: 60 Høyskap (frys/apparat) + 125×60 LeMans hjørneskap (NØ) + 80 Skuffeskap + 20 Uttrekk (SØ)")}</text>')
     svg.append(f'<text x="82" y="{by + 98}" font-size="14.2" font-weight="700" fill="#1e293b">{esc("• Røros Hette VEGA 60 (fra 2020!) kobles rett på Ø160 ut østveggen over overskap (ta ut kullfilter!) • Eksist. ~6,1 lm sokkel gjenbrukes (kun 3 nye lengder) + 2 eikehyller.")}</text>')
-    svg.append(f'<text x="82" y="{by + 126}" font-size="14.5" font-weight="800" fill="#047857">{esc("• Referer til Gulli Trevarefabrikk AS — Tilbud 12152/1/2 (04.08.2020) / Ordre 19542 for 100 % eksakt skroghøyde, Blum-skuffer & Scala Klassisk Hvit • ~210–250 k spart!")}</text>')
+    svg.append(f'<text x="82" y="{by + 126}" font-size="14.5" font-weight="800" fill="#047857">{esc("• Komplettering via Studio Sigdal Tønsberg (Halfdan Wilhelmsens allé 46) el. snekker (oppr. lev. 11.09.2020 / ref. Gulli 19542) • Kontrollmål skroghøyde før bestilling • ~200–250 k spart!")}</text>')
     svg.append("</svg>")
 
     out_svg = os.path.join(OUT_DIR, "plan_kjokken_sigdal_gjenbruk.svg")
