@@ -168,26 +168,22 @@ def build_plan_panel(d: Draw):
     d.text(376.5, 52, "(67×60)", size=8.4, weight="600", fill="#64748b")
 
     # DASHED BLUE OVERHEAD: UPPER CABINETS ON NORTH WALL (35 cm deep, Y = 0..35 cm!)
-    # 123..203: Overskap #1 (80) | 203..263: Ventilator (60) | 263..343: Overskap #2 (80) | 347..407: Mikrohylle (60)
-    for ox1, ow, olbl in [
-        (123, 80, "↑ Overskap #1 (80 • 2 dører)"),
-        (203, 60, "↑ Vifte 60 (Ø160 → Ø)"),
-        (263, 80, "↑ Overskap #2 (80 • 2 dører)"),
-        (347, 60, "↑ Mikro 60"),
-    ]:
+    # 123..203: Overskap #1 (80) | 203..263: Røros VEGA 60 (GJENBRUK!) | 263..343: Overskap #2 (80) | 347..407: Mikrohylle (60)
+    for ox1, ow in [(123, 80), (203, 60), (263, 80), (347, 60)]:
         d.rect(ox1, 0, ow, 35, fill="none", stroke="#0284c7", sw=2.0, dash="6,4")
     d.text(163, -24, "Overskap #1 (80)", size=10.0, weight="800", fill="#0284c7")
-    d.text(233, -24, "Vifte 60", size=10.0, weight="800", fill="#0284c7")
+    d.text(233, -24, "Røros VEGA 60", size=9.6, weight="800", fill="#047857")
     d.text(303, -24, "Overskap #2 (80)", size=10.0, weight="800", fill="#0284c7")
     d.text(377, -24, "Mikro 60", size=10.0, weight="800", fill="#0284c7")
 
     # =========================================================================
-    # 2. EAST WALL BASE CABINETS (X = 350..410 cm, Y = 60..384 cm)
+    # 2. EAST WALL BASE CABINETS (X = 350..410 cm, Y = 60..413 cm — 0 cm dødt rom!)
     # =========================================================================
-    # 60..134 (74 cm): Blindhjørne / karusell
-    d.rect(350, 60, 60, 74, fill="#f1f5f9", stroke="#475569", sw=1.8)
-    d.text(380, 94, "Hjørne", size=9.8, weight="800", fill="#334155")
-    d.text(380, 108, "74 cm", size=8.6, weight="600", fill="#64748b")
+    # 60..134 (74 cm): ALT 1 — 125×60 Hjørneskap m/ 2× utsvingbare LeMans-nyrehyller (60 dør + foring)!
+    d.rect(350, 60, 60, 74, fill="#fef3c7", stroke="#d97706", sw=2.0, dash="6,3")
+    d.text(380, 88, "LeMans", size=9.8, weight="800", fill="#92400e")
+    d.text(380, 102, "125×60*", size=8.8, weight="800", fill="#b45309")
+    d.text(380, 115, "(Alt 1)", size=8.0, weight="700", fill="#b45309")
 
     # 134..194 (60 cm): Oppvaskmaskin (Sigdal #2)
     d.rect(350, 134, 60, 60, fill="#dcfce7", stroke="#047857", sw=2.0)
@@ -207,10 +203,14 @@ def build_plan_panel(d: Draw):
     d.rect(350, 274, 60, 30, fill="#fce7f3", stroke="#be185d", sw=2.0)
     d.text(380, 293, "30 VIN (#9)", size=9.2, weight="800", fill="#9d174d")
 
-    # 304..384 (80 cm): 80 Benkeskap (NYTT* #B) — + 29 cm fri mot sørvegg/gardin!
+    # 304..384 (80 cm): 80 Benkeskap (NYTT* #B)
     d.rect(350, 304, 60, 80, fill="#fef3c7", stroke="#d97706", sw=2.0, dash="6,3")
-    d.text(380, 338, "80 SKAP*", size=10.5, weight="800", fill="#92400e")
-    d.text(380, 353, "(Nytt #B)", size=8.6, weight="700", fill="#b45309")
+    d.text(392, 338, "80 SKAP*", size=9.5, weight="800", fill="#92400e")
+    d.text(392, 353, "(Nytt #B)", size=8.0, weight="700", fill="#b45309")
+    # 384..404 (20 cm): 20 cm uttrekksskap for stekebrett/fjøler/olje + 9 cm foring mot sørvegg!
+    d.rect(350, 384, 60, 20, fill="#fef3c7", stroke="#d97706", sw=1.8, dash="5,3")
+    d.text(380, 397, "20 UTTREKK*", size=7.6, weight="800", fill="#92400e")
+    d.rect(350, 404, 60, 9, fill="#e2e8f0", stroke="#64748b", sw=1.2)
     # Overhead dashed: Overskap #3 (80 • 2 dører) directly over 80 Benkeskap (Y=304..384, X=375..410)!
     d.rect(375, 304, 35, 80, fill="none", stroke="#0284c7", sw=2.0, dash="6,4")
     d.text(444, 344, "↑ Overskap #3 (80 • Sigdal #13)", size=9.5, weight="800", fill="#0284c7", rotate=-90)
@@ -331,11 +331,12 @@ def build_north_elevation(d: Draw):
     d.text(163, 52, "80 OVERSKAP #1", size=9.4, weight="800", fill="#065f46")
     d.text(163, 66, "2 dører (Sigdal #11)", size=8.2, weight="600", fill="#059669")
 
-    # 60 Ventilator / Gruvehette
-    d.rect(203, y_top_hi, 60, y_up_bot - y_top_hi - 8, fill="#f8fafc", stroke="#334155", sw=1.8)
+    # Røros Hette VEGA 60 Stål (100 % GJENBRUK fra 2020-ordre #19542! Kan kobles rett på Ø160 ut øst!)
+    d.rect(203, y_top_hi, 60, y_up_bot - y_top_hi - 8, fill="#dcfce7", stroke="#047857", sw=1.8)
     d.line(212, y_up_bot - 14, 254, y_up_bot - 14, stroke="#0f172a", sw=2.4)
-    d.text(233, 52, "60 VIFTE", size=9.6, weight="800", fill="#1e293b")
-    d.text(233, 66, "(Ø160 → Ø)", size=8.2, weight="700", fill="#0284c7")
+    d.text(233, 46, "RØROS VEGA 60", size=8.4, weight="800", fill="#065f46")
+    d.text(233, 59, "(Gjenbruk #14!)", size=7.8, weight="700", fill="#047857")
+    d.text(233, 71, "Ø160 → øst", size=7.6, weight="700", fill="#0284c7")
 
     draw_cabinet_doors(d, 263, y_top_hi, 80, y_up_bot - y_top_hi, n_doors=2, fill="#dcfce7", stroke="#047857")
     d.text(303, 52, "80 OVERSKAP #2", size=9.4, weight="800", fill="#065f46")
@@ -389,9 +390,10 @@ def build_east_elevation(d: Draw):
     d.text(115, 86, "2 åpne eikehyller", size=8.4, weight="700", fill="#78350f")
     d.text(115, 120, "(kopper/glass over oppv.)", size=7.6, weight="600", fill="#64748b")
 
-    # Base cabinets along East wall (Y = 60..384)
-    d.rect(60, y_cnt + 3, 74, y_sok - (y_cnt + 3), fill="#f1f5f9", stroke="#64748b", sw=1.6)
-    d.text(97, 196, "Hjørne 74", size=9.0, weight="700", fill="#475569")
+    # Base cabinets along East wall (Y = 60..413 — 0 cm dødt rom!)
+    d.rect(60, y_cnt + 3, 74, y_sok - (y_cnt + 3), fill="#fef3c7", stroke="#d97706", sw=1.8, dash="5,3")
+    d.text(97, 190, "LeMans*", size=9.2, weight="800", fill="#92400e")
+    d.text(97, 204, "125×60", size=8.2, weight="700", fill="#b45309")
 
     draw_cabinet_doors(d, 134, y_cnt + 3, 60, y_sok - (y_cnt + 3), n_doors=1, fill="#dcfce7", stroke="#047857")
     d.text(164, 190, "60 OPPV.", size=9.2, weight="800", fill="#065f46")
@@ -408,12 +410,16 @@ def build_east_elevation(d: Draw):
     d.rect(274, y_cnt + 3, 30, y_sok - (y_cnt + 3), fill="#1e293b", stroke="#be185d", sw=1.8)
     for wy_r in range(int(y_cnt + 16), int(y_sok - 8), 11):
         d.line(278, wy_r, 300, wy_r, stroke="#f472b6", sw=1.0)
-    d.text(289, 146, "30 Vin", size=8.2, weight="800", fill="#be185d")
+    d.text(289, 196, "30 Vin", size=8.0, weight="800", fill="#fbcfe8", rotate=-90)
 
-    # 80 cm Benkeskap (NYTT* #B) at Y = 304..384 + 29 cm clear to south wall
+    # 80 cm Benkeskap (NYTT* #B) at Y = 304..384 + 20 cm uttrekksskap (384..404) + 9 cm foring mot sørvegg!
     draw_cabinet_doors(d, 304, y_cnt + 3, 80, y_sok - (y_cnt + 3), drawers=True, fill="#fef3c7", stroke="#d97706")
     d.text(344, 186, "80 Skap*", size=9.6, weight="800", fill="#92400e")
     d.text(344, 214, "(Nytt #B)", size=8.2, weight="600", fill="#b45309")
+
+    d.rect(384, y_cnt + 3, 20, y_sok - (y_cnt + 3), fill="#fef3c7", stroke="#d97706", sw=1.6, dash="4,2")
+    d.text(394, 196, "20*", size=8.2, weight="800", fill="#92400e")
+    d.rect(404, y_cnt + 3, 9, y_sok - (y_cnt + 3), fill="#e2e8f0", stroke="#64748b", sw=1.2)
 
     # 80 cm OVERSKAP #3 (Sigdal #13 — 2 doors!) directly above 80 Skap* (Y=304..384)!
     d.rect(304, 0, 80, 20, fill="#f1f5f9", stroke="#94a3b8", sw=1.2, dash="5,3")
@@ -421,18 +427,19 @@ def build_east_elevation(d: Draw):
     d.text(344, 52, "80 OVERSKAP #3", size=9.2, weight="800", fill="#065f46")
     d.text(344, 66, "2 dører (Sigdal #13)", size=8.0, weight="600", fill="#059669")
 
-    # Countertop + sokkel
-    d.rect(0, y_cnt, 384, 3.5, fill="#334155", stroke="#0f172a", sw=1.2)
-    d.rect(0, y_sok, 384, 15, fill="#334155", stroke="#0f172a", sw=1.4)
+    # Countertop + sokkel (all the way to Y=413!)
+    d.rect(0, y_cnt, 413, 3.5, fill="#334155", stroke="#0f172a", sw=1.2)
+    d.rect(0, y_sok, 413, 15, fill="#334155", stroke="#0f172a", sw=1.4)
 
     d.dim_v(-22, 0, H_CEIL, "245 cm", color="#0f172a", bold=True, left=True)
     d.dim_h(0, 60, H_CEIL + 24, "60", above=False)
-    d.dim_h(60, 134, H_CEIL + 24, "74", above=False)
+    d.dim_h(60, 134, H_CEIL + 24, "74*", color="#b45309", above=False)
     d.dim_h(134, 194, H_CEIL + 24, "60", color="#047857", above=False)
     d.dim_h(194, 274, H_CEIL + 24, "80 (senter)", color="#0369a1", bold=True, above=False)
     d.dim_h(274, 304, H_CEIL + 24, "30", color="#be185d", above=False)
     d.dim_h(304, 384, H_CEIL + 24, "80*", color="#b45309", above=False)
-    d.dim_h(384, 413, H_CEIL + 24, "29", above=False)
+    d.dim_h(384, 404, H_CEIL + 24, "20*", color="#b45309", above=False)
+    d.dim_h(404, 413, H_CEIL + 24, "9", above=False)
 
 
 def main():
@@ -455,7 +462,7 @@ def main():
         f'<rect x="0" y="0" width="{W}" height="128" fill="#0f172a"/>',
         f'<rect x="0" y="122" width="{W}" height="6" fill="#059669"/>',
         f'<text x="54" y="54" font-size="34" font-weight="800" fill="#ffffff">{esc("MYRTEVEIEN 6 — DETALJPLAN KJØKKEN 1. ETG (100 % GJENBRUK AV 2020 SIGDAL-KJØKKEN)")}</text>',
-        f'<text x="54" y="96" font-size="18.5" font-weight="500" fill="#a7f3d0">{esc("Samtlige 13 eksisterende Sigdal-moduler (9 benk/høy + 4 overskap = 910 cm) gjenbrukes 100 % • Kun 2 nye kompletteringsskap + benkeplater • M ≈ 1:25")}</text>',
+        f'<text x="54" y="96" font-size="18.0" font-weight="500" fill="#a7f3d0">{esc("Gulli ordre #19542 (14/14 deler: 13 Sigdal Scala-skap + Røros VEGA 60 + sokkel gjenbrukes 100 %) • Låst Alt 1: 125×60 LeMans + 60 Frys + 80 Skuff + 20 Uttrekk • M ≈ 1:25")}</text>',
 
         # Section headers
         f'<text x="660" y="180" font-size="22" font-weight="800" fill="#0f172a" text-anchor="middle">{esc("1. PLANTEGNING KJØKKEN (~16,8 m² • 410 × 413 cm)")}</text>',
@@ -473,11 +480,11 @@ def main():
     svg.append(f'<rect x="54" y="{by}" width="{W - 108}" height="142" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
     # Legend pills
     svg.append(f'<rect x="82" y="{by + 20}" width="22" height="16" fill="#dcfce7" stroke="#047857" stroke-width="2"/>')
-    svg.append(f'<text x="114" y="{by + 33}" font-size="14.5" font-weight="800" fill="#065f46">{esc("GRØNN = 100 % GJENBRUK SIGDAL 2020 (13/13 moduler: 60 Kjøl, 60 Oppv., 80 Vask, 60 Platetopp+Ovn, 30 Vin, 4×80 Skuff-i-skuff, 3×80 Overskap [2 dører], 60 Mikrohylle)")}</text>')
+    svg.append(f'<text x="114" y="{by + 33}" font-size="14.5" font-weight="800" fill="#065f46">{esc("GRØNN = 100 % GJENBRUK 2020 (Gulli ordre #19542 • 14/14 deler: 13 Sigdal Scala-skap + Røros Hette VEGA 60 Stål + ~6,1 lm sokkel!)")}</text>')
     svg.append(f'<rect x="82" y="{by + 52}" width="22" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="5,2"/>')
-    svg.append(f'<text x="114" y="{by + 65}" font-size="14.5" font-weight="800" fill="#92400e">{esc("GUL* = KUN 2 NYE KOMPLETTERINGSSKAP: (A) 60 cm Høyskap (integrert frys nede + skjult frokost-/apparatskap m/ lommedør oppe) + (B) 80 cm Benkeskap øst sør (under Overskap #3)")}</text>')
-    svg.append(f'<text x="82" y="{by + 98}" font-size="14.2" font-weight="700" fill="#1e293b">{esc("• Øvrig komplettering: Blindhjørneskap/foringer (74 cm), dekksider/sokkel til 160×100 cm øy, 60 cm ventilator (Ø160 ut øst over overskap), 2 åpne eikehyller over oppvask og nye benkeplater (L-benk + øy).")}</text>')
-    svg.append(f'<text x="82" y="{by + 126}" font-size="14.5" font-weight="800" fill="#047857">{esc("• Estimert besparelse vs. nytt herskapelig kjøkken: ~180 000 – 240 000 kr spart (kun ~90–135 k for komplettering + nye benkeplater!) • 0 moduler kastet!")}</text>')
+    svg.append(f'<text x="114" y="{by + 65}" font-size="14.5" font-weight="800" fill="#92400e">{esc("GUL* = LÅST ALT 1 KOMPLETTERING: 60 Høyskap (frys/apparat) + 125×60 LeMans hjørneskap (NØ) + 80 Skuffeskap + 20 Uttrekk (SØ)")}</text>')
+    svg.append(f'<text x="82" y="{by + 98}" font-size="14.2" font-weight="700" fill="#1e293b">{esc("• Røros Hette VEGA 60 (fra 2020!) kobles rett på Ø160 ut østveggen over overskap (ta ut kullfilter!) • Eksist. ~6,1 lm sokkel gjenbrukes (kun 3 nye lengder) + 2 eikehyller.")}</text>')
+    svg.append(f'<text x="82" y="{by + 126}" font-size="14.5" font-weight="800" fill="#047857">{esc("• Referer til Gulli Trevarefabrikk AS — Tilbud 12152/1/2 (04.08.2020) / Ordre 19542 for 100 % eksakt skroghøyde, Blum-skuffer & Scala Klassisk Hvit • ~210–250 k spart!")}</text>')
     svg.append("</svg>")
 
     out_svg = os.path.join(OUT_DIR, "plan_kjokken_sigdal_gjenbruk.svg")
