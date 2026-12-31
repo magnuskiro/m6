@@ -492,7 +492,7 @@ def main():
         lx += 330 if "Hvitevarer" in lbl else (310 if "Benk" in lbl else 285)
     svg.append(f'<text x="82" y="{by + 58}" font-size="14.0" font-weight="700" fill="#0369a1">{esc("• Høyder (~213 cm ferdig tak): 8 sokkel + 80 skrog + 3 benk (= 91 cm) + 57 cm fri sprutsone + 60 cm overskap (= 208 cm, flukter m/ kjøl!) + kun 5 cm slank taklist opp til 213 cm!")}</text>')
     svg.append(f'<text x="82" y="{by + 86}" font-size="14.0" font-weight="700" fill="#047857">{esc("• Østvegg / 15 cm Leca (311 cm): 128×68 hjørneskap (60 blind + 8 for. + 60 dør) + 60 Vask (rett på S3/soil!) + 60 Oppvask + 60 Skuff + 3 foring • Over: 68×68 + 4×60 (100 % linjert!).")}</text>')
-    svg.append(f'<text x="82" y="{by + 116}" font-size="14.2" font-weight="800" fill="#b91c1c">{esc("• VIKTIG KONTROLLMÅL FØR BESTILLING: Mål eksakt ferdig pusset vegg nord → M9 baddør-karm (~311 cm) etter murerarbeid! (Under 308 cm → bruk 45 cm oppvask el. 40 cm skuff • Estimat IKEA: ~55–85 k)")}</text>')
+    svg.append(f'<text x="82" y="{by + 116}" font-size="14.2" font-weight="800" fill="#b91c1c">{esc("• KONTROLLMÅL etter muring: Mål nordvegg → M9 baddør (~311 cm; < 308 → 45 oppvask el. 40 skuff) • EKSTRA OPSJON DP07 (utenfor hovedbudsjett): Finn.no/brukt ~25 k (nytt ~55–85 k)")}</text>')
     svg.append("</svg>")
 
     out_svg = os.path.join(OUT_DIR, "plan_kjokken_kjeller.svg")
