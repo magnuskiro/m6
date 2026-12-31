@@ -174,9 +174,10 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
         gs.add_stor_house(sc, v_house)
         # Also show 0-post South Veranda peeking cleanly from Vest view!
         if view in ("nv", "vest", "trollheggveien"):
-            sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
-            sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
-            g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=1.9)
+            sc.add_poly([(238, -304, 300), (628, -304, 300), (628, -304, 320), (238, -304, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
+            sc.add_poly([(238, 0, 300), (238, -304, 300), (238, -304, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
+            sc.add_poly([(244, -298, 22), (244, -284, 22), (244, -284, 300), (244, -298, 300)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.85)
+            g3.add_picket_segment(sc, (242, 0), (242, -300), z_floor=320, h=102, step=16.0, layer=1.9)
     else:
         v_house = "n" if view in ("nord", "innkjoring") else ("nv" if view in ("nv", "vest", "trollheggveien") else "no")
         g3.add_main_house_shell(sc, v_house)
@@ -184,9 +185,10 @@ def render_context_view(variant: str, view: str, out_png: str, PW=1400, PH=900):
         g3.add_west_wing_and_veranda(sc, v_house)
         g3.add_chimney(sc, v_house, layer=7.2 if v_house == "nv" else 1.5)
         if view in ("nv", "vest", "trollheggveien"):
-            sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
-            sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
-            g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=1.9)
+            sc.add_poly([(238, -304, 300), (628, -304, 300), (628, -304, 320), (238, -304, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
+            sc.add_poly([(238, 0, 300), (238, -304, 300), (238, -304, 320), (238, 0, 320)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.8)
+            sc.add_poly([(244, -298, 22), (244, -284, 22), (244, -284, 300), (244, -298, 300)], "#ffffff", stroke="#1e293b", sw=1.3, layer=1.85)
+            g3.add_picket_segment(sc, (242, 0), (242, -300), z_floor=320, h=102, step=16.0, layer=1.9)
 
     els = sc.render()
     svg = [
