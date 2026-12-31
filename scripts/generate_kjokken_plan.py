@@ -220,9 +220,10 @@ def build_plan_panel(d: Draw):
     d.rect(350, 384, 60, 20, fill="#fef3c7", stroke="#d97706", sw=1.8, dash="5,3")
     d.text(380, 397, "20 UTTREKK*", size=7.6, weight="800", fill="#92400e")
     d.rect(350, 404, 60, 9, fill="#e2e8f0", stroke="#64748b", sw=1.2)
-    # Overhead dashed: Overskap #3 (80 • 2 dører) directly over 80 Benkeskap (Y=304..384, X=375..410)!
+    # Overhead dashed: Overskap #3 (80 • 2 dører, Y=304..384) + 20 cm åpen flaskehylle (Y=384..404) + 9 cm foring!
     d.rect(375, 304, 35, 80, fill="none", stroke="#0284c7", sw=2.0, dash="6,4")
-    d.text(444, 344, "↑ Overskap #3 (80 • Sigdal #13)", size=9.5, weight="800", fill="#0284c7", rotate=-90)
+    d.rect(375, 384, 35, 20, fill="none", stroke="#d97706", sw=1.8, dash="5,3")
+    d.text(444, 354, "↑ Overskap #3 (80) + 20 hylle*", size=9.2, weight="800", fill="#0284c7", rotate=-90)
 
     # =========================================================================
     # 3. KITCHEN ISLAND (160 × 100 cm: X = 120..220, Y = 163..323)
@@ -438,11 +439,17 @@ def build_east_elevation(d: Draw):
     d.text(394, 196, "20*", size=8.2, weight="800", fill="#92400e")
     d.rect(404, y_cnt + 3, 9, y_sok - (y_cnt + 3), fill="#e2e8f0", stroke="#64748b", sw=1.2)
 
-    # 80 cm OVERSKAP #3 (Sigdal #13 — 2 doors!) directly above 80 Skap* (Y=304..384)!
-    d.rect(304, 0, 80, 20, fill="#f1f5f9", stroke="#94a3b8", sw=1.2, dash="5,3")
+    # 80 cm OVERSKAP #3 (Sigdal #13 — 2 doors!) + 20 cm åpen flaskehylle* (Y=384..404) + 9 cm foring (Y=404..413)!
+    d.rect(304, 0, 109, 20, fill="#f1f5f9", stroke="#94a3b8", sw=1.2, dash="5,3")
     draw_cabinet_doors(d, 304, y_top_hi, 80, y_up_bot - y_top_hi, n_doors=2, fill="#dcfce7", stroke="#047857")
     d.text(344, 52, "80 OVERSKAP #3", size=9.2, weight="800", fill="#065f46")
     d.text(344, 66, "2 dører (Sigdal #13)", size=8.0, weight="600", fill="#059669")
+    # 20 cm open bottle/spice shelf directly aligned over 20 cm pull-out base cabinet!
+    d.rect(384, y_top_hi, 20, y_up_bot - y_top_hi, fill="#fef3c7", stroke="#d97706", sw=1.6, dash="4,2")
+    for hy_f in [y_top_hi + 15, y_top_hi + 30, y_top_hi + 45, y_top_hi + 60]:
+        d.line(385, hy_f, 403, hy_f, stroke="#b45309", sw=1.3)
+    d.text(394, 58, "20 hylle*", size=7.2, weight="800", fill="#92400e", rotate=-90)
+    d.rect(404, y_top_hi, 9, y_up_bot - y_top_hi, fill="#e2e8f0", stroke="#64748b", sw=1.2)
 
     # Countertop + sokkel (all the way to Y=413!)
     d.rect(0, y_cnt, 413, 3.5, fill="#334155", stroke="#0f172a", sw=1.2)
@@ -499,7 +506,7 @@ def main():
     svg.append(f'<rect x="82" y="{by + 20}" width="22" height="16" fill="#dcfce7" stroke="#047857" stroke-width="2"/>')
     svg.append(f'<text x="114" y="{by + 33}" font-size="14.5" font-weight="800" fill="#065f46">{esc("GRØNN = 100 % GJENBRUK 2020 (lev. 11.09.2020 • 14/14 deler: 13 Sigdal Scala-skap + Røros Hette VEGA 60 Stål + ~6,1 lm sokkel!)")}</text>')
     svg.append(f'<rect x="82" y="{by + 52}" width="22" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="5,2"/>')
-    svg.append(f'<text x="114" y="{by + 65}" font-size="14.5" font-weight="800" fill="#92400e">{esc("GUL* = LÅST ALT 1 KOMPLETTERING: 60 Høyskap (frys/apparat) + 125×60 LeMans hjørneskap (NØ) + 80 Skuffeskap + 20 Uttrekk (SØ)")}</text>')
+    svg.append(f'<text x="114" y="{by + 65}" font-size="14.5" font-weight="800" fill="#92400e">{esc("GUL* = LÅST ALT 1 KOMPLETTERING: 60 Høyskap (frys/apparat) + 125×60 LeMans (NØ) + 80 Skuff + 20 Uttrekk + 20 Flaskehylle overskap (SØ)")}</text>')
     svg.append(f'<text x="82" y="{by + 98}" font-size="14.2" font-weight="700" fill="#1e293b">{esc("• Røros Hette VEGA 60 (fra 2020!) kobles rett på Ø160 ut østveggen over overskap (ta ut kullfilter!) • Eksist. ~6,1 lm sokkel gjenbrukes (kun 3 nye lengder) + 2 eikehyller.")}</text>')
     svg.append(f'<text x="82" y="{by + 126}" font-size="14.5" font-weight="800" fill="#047857">{esc("• Komplettering via Studio Sigdal Tønsberg (Halfdan Wilhelmsens allé 46) el. snekker (oppr. lev. 11.09.2020 / ref. Gulli 19542) • Kontrollmål skroghøyde før bestilling • ~200–250 k spart!")}</text>')
     svg.append("</svg>")

@@ -49,6 +49,7 @@
 | **2** | **Hjørnebenkeskap `125 × 60` (Alt 1 — LeMans)** | Blindhjørneskap `125 × 60 cm` med **2× utsvingbare LeMans-nyrehyller** (`60 cm` dør på østbenken `Y=64..124`, utnytter hele det `67 cm` dype NØ-hjørnet!). | 1 | *(Winner)* | `8 500 – 13 500 kr` |
 | **3** | **Benkeskap `80 cm` m/ skuffer** | **Skuff-i-skuffen** (identisk frontdeling og Blum-skuffeserie som 2020 `4×80`). Østvegg sør `Y=304..384` rett under Overskap #3. | 1 | *(Winner)* | `11 000 – 15 000 kr` |
 | **4** | **Uttrekksskap `20 cm` (SØ-hjørnet)** | `20 cm` smalt uttrekksskap (stekebrett, skjærefjøler, oljer) `Y=384..404` + `9 cm` foring mot sørvegg (`0 cm` dødt rom, `4 cm` klar av sørvinduet!). | 1 | *(Winner)* | `4 500 – 6 500 kr` |
+| **4b** | **Åpen flaske-/vinreol `20 cm` (overskap SØ)** | `20 cm` åpen hylle/vinreol (samme høyde og dybde som `80` Overskap #3) på `Y=384..404` rett over `20`-uttrekksskapet + `9 cm` foring mot sørvegg (Klassisk Hvit eller eik som matcher hyllene nord for vinduet!). | 1 | *(Winner / eik)* | `2 500 – 4 500 kr` |
 
 ### B. Dekksider, sokkel & listverk (fratrukket eksisterende 2020-sokkel & ev. 2020-dekkside!)
 
@@ -75,9 +76,9 @@
 
 | Pakke | Lav (Laminat • gjenbruk høyskap-dekkside • frys i kjeller) | **Forventet (Eik/kompositt)** | Høy (Komposittstein + ny integrert frys) |
 |---|---:|---:|---:|
-| **Sigdal Scala deler via Studio Sigdal / snekker (Del A + B)** | `56 200 kr` | **`70 000 kr`** | `89 000 kr` |
+| **Sigdal Scala deler via Studio Sigdal / snekker (Del A + B)** | `58 700 kr` | **`73 500 kr`** | `93 500 kr` |
 | **Benkeplater, 2 eikehyller & evt. frys (Del C — `0 kr` vifte!)** | `23 500 kr` | **`38 000 kr`** | `80 000 kr` |
-| **SUM KOMPLETT KJØKKEN 1. ETG (14/14 deler gjenbrukt!)** | **`~79 700 kr`** | **`~108 000 kr`** | **`~169 000 kr`** |
+| **SUM KOMPLETT KJØKKEN 1. ETG (14/14 deler gjenbrukt!)** | **`~82 200 kr`** | **`~111 500 kr`** | **`~173 500 kr`** |
 | *Til sammenligning: Helt nytt Sigdal Scala kjøkken (`16,8 m²`)* | *~280 000 kr* | ***~330 000 kr*** | *~420 000 kr* |
 | **Netto besparelse ved gjenbruk** | **`~200 000 kr`** | **`~222 000 kr`** | **`~250 000 kr`** |
 
@@ -98,7 +99,7 @@
 > 1. `1 stk` 60 cm høyskap (samme høyde som vårt 2020 kjøleskap) — innredet for integrert fryseskap nede + apparatskap oppe (gjerne pris m/ vanlig dør og evt. lommedør).
 > 2. `1 stk` 125 × 60 cm hjørnebenkeskap (blindhjørne m/ 2× utsvingbare LeMans-nyrehyller) til NØ-hjørnet (`74 cm` øst-åpning).
 > 3. `1 stk` 80 cm benkeskap med skuff-i-skuffen (identisk med våre eksisterende 4×80).
-> 4. `1 stk` 20 cm uttrekksskap (stekebrett/oljer) til SØ-hjørnet.
+> 4. `1 stk` 20 cm uttrekksskap (stekebrett/oljer) + `1 stk` 20 cm åpen hylle/flaskereol i overskapshøyde (Klassisk Hvit eller eik) til SØ-hjørnet (linjerer rett under/over hverandre helt til sørvegg).
 > 5. Dekksider i Klassisk Hvit: 2× kjøkkenøy-ender (`100×90`), 1× kjøkkenøy-rygg (`160×90`), 1× synlig side overskap, samt pris på 1× høyskap-dekkside (dersom vi ikke kan gjenbruke den fra dagens kjøleskap).
 > 6. Komplettering sokkelbord: kun `3` lengder à `240 cm` (+ ekstra klips/hjørner, da vi gjenbruker ~6,1 lm fra 2020), takforing/topplist opp til `245 cm` takhøyde (~5 lm), passlister og matchende håndtak.
 > 7. Separat pris på nye benkeplater (L-benk `287×62` + `353×62` + kjøkkenøy `162×102` med 40 cm overheng) i laminat og komposittstein.
