@@ -161,11 +161,24 @@ def build_plan_panel(d: Draw):
     d.text(303, 39, "skuff-i-skuff", size=9.2, weight="600", fill="#047857")
     d.text(303, 52, "(Sigdal #5)", size=8.5, weight="600", fill="#059669")
 
-    # 343..410: 67 cm Kaffehjørne / benkeplate i vinkel
-    d.rect(343, 0, 67, 60, fill="#f1f5f9", stroke="#475569", sw=1.8)
-    d.text(376.5, 25, "KAFFE-", size=10.0, weight="800", fill="#334155")
-    d.text(376.5, 39, "HJØRNE", size=10.0, weight="800", fill="#334155")
-    d.text(376.5, 52, "(67×60)", size=8.4, weight="600", fill="#64748b")
+    # 343..410: NØ-hjørne — 7 cm foring (343..350) + LeMans 125×60 blinddel (350..410, Y=0..60) under kaffehjørnet!
+    d.rect(343, 0, 7, 60, fill="#e2e8f0", stroke="#64748b", sw=1.0)
+    # Unified 125×60 LeMans corner cabinet running ALL THE WAY to north wall (Y = 0..127)!
+    # Blind section inside corner: X=350..410, Y=0..60 (under kaffehjørne countertop)
+    # Corner filler: Y=60..67 (7 cm) + 60 cm LeMans door: Y=67..127 + 7 cm filler: Y=127..134
+    d.rect(350, 0, 60, 127, fill="#fef3c7", stroke="#d97706", sw=2.0, dash="6,3")
+    d.line(350, 60, 410, 60, stroke="#b45309", sw=1.3, dash="4,3")
+    d.line(350, 67, 410, 67, stroke="#d97706", sw=1.3)
+    # Schematic kidney/LeMans shelf curve inside blind corner Y=6..56
+    d.circle(380, 30, 18, fill="none", stroke="#d97706", sw=1.2, dash="3,2")
+    d.text(380, 26, "LeMans", size=9.2, weight="800", fill="#92400e")
+    d.text(380, 39, "blinddel", size=8.0, weight="700", fill="#b45309")
+    d.text(380, 51, "(kaffehjørne)", size=7.2, weight="600", fill="#64748b")
+    d.text(380, 88, "LeMans", size=9.8, weight="800", fill="#92400e")
+    d.text(380, 102, "60 dør*", size=9.0, weight="800", fill="#b45309")
+    d.text(380, 115, "(125×60)", size=7.8, weight="700", fill="#b45309")
+    # 7 cm filler Y=127..134 before dishwasher
+    d.rect(350, 127, 60, 7, fill="#e2e8f0", stroke="#64748b", sw=1.0)
 
     # DASHED BLUE OVERHEAD: UPPER CABINETS ON NORTH WALL (35 cm deep, Y = 0..35 cm!)
     # 123..203: Overskap #1 (80) | 203..263: Røros VEGA 60 (GJENBRUK!) | 263..343: Overskap #2 (80) | 347..407: Mikrohylle (60)
@@ -177,13 +190,9 @@ def build_plan_panel(d: Draw):
     d.text(377, -24, "Mikro 60", size=10.0, weight="800", fill="#0284c7")
 
     # =========================================================================
-    # 2. EAST WALL BASE CABINETS (X = 350..410 cm, Y = 60..413 cm — 0 cm dødt rom!)
+    # 2. EAST WALL BASE CABINETS (X = 350..410 cm, Y = 0..413 cm — 0 cm dødt rom!)
+    #    (Y = 0..134 drawn above as unified 125×60 LeMans corner cabinet + fillers!)
     # =========================================================================
-    # 60..134 (74 cm): ALT 1 — 125×60 Hjørneskap m/ 2× utsvingbare LeMans-nyrehyller (60 dør + foring)!
-    d.rect(350, 60, 60, 74, fill="#fef3c7", stroke="#d97706", sw=2.0, dash="6,3")
-    d.text(380, 88, "LeMans", size=9.8, weight="800", fill="#92400e")
-    d.text(380, 102, "125×60*", size=8.8, weight="800", fill="#b45309")
-    d.text(380, 115, "(Alt 1)", size=8.0, weight="700", fill="#b45309")
 
     # 134..194 (60 cm): Oppvaskmaskin (Sigdal #2)
     d.rect(350, 134, 60, 60, fill="#dcfce7", stroke="#047857", sw=2.0)
@@ -371,11 +380,9 @@ def build_east_elevation(d: Draw):
     y_cnt = 155.0
     y_sok = 230.0
 
-    # North bench & upper cab side profile (Y = 0..60)
+    # North upper cab side profile (Y = 0..35)
     d.rect(0, y_top_hi, 35, y_up_bot - y_top_hi, fill="#dcfce7", stroke="#047857", sw=1.6)
     d.text(17.5, 58, "Mikro", size=7.8, weight="700", fill="#065f46", rotate=-90)
-    d.rect(0, y_cnt, 60, y_sok - y_cnt, fill="#f1f5f9", stroke="#64748b", sw=1.6)
-    d.text(30, 196, "Nordbenk", size=8.4, weight="700", fill="#475569")
 
     # EAST WINDOW #4 (Y = 174..294 = 120 cm wide, Z = 90..230 cm -> y = 15..155!)
     d.rect(174, 15, 120, 140, fill="#e0f2fe", stroke="#0f172a", sw=2.2)
@@ -390,10 +397,20 @@ def build_east_elevation(d: Draw):
     d.text(115, 86, "2 åpne eikehyller", size=8.4, weight="700", fill="#78350f")
     d.text(115, 120, "(kopper/glass over oppv.)", size=7.6, weight="600", fill="#64748b")
 
-    # Base cabinets along East wall (Y = 60..413 — 0 cm dødt rom!)
-    d.rect(60, y_cnt + 3, 74, y_sok - (y_cnt + 3), fill="#fef3c7", stroke="#d97706", sw=1.8, dash="5,3")
-    d.text(97, 190, "LeMans*", size=9.2, weight="800", fill="#92400e")
-    d.text(97, 204, "125×60", size=8.2, weight="700", fill="#b45309")
+    # Base cabinets along East wall (Y = 0..413 — 0 cm dødt rom!)
+    # UNIFIED 125×60 LeMans corner cabinet: runs ALL THE WAY to north wall (Y = 0..127)!
+    # Y = 0..60: blind section behind North bench (dashed amber inside light snitt!)
+    d.rect(0, y_cnt + 3, 60, y_sok - (y_cnt + 3), fill="#fef9c3", stroke="#64748b", sw=1.4, opacity=0.75)
+    d.rect(2, y_cnt + 5, 58, y_sok - (y_cnt + 7), fill="none", stroke="#d97706", sw=1.6, dash="5,3")
+    d.text(30, 186, "LeMans", size=8.2, weight="800", fill="#92400e")
+    d.text(30, 198, "blinddel", size=7.6, weight="700", fill="#b45309")
+    d.text(30, 212, "(bak nordbenk)", size=6.8, weight="600", fill="#64748b")
+    # Y = 60..67: 7 cm corner filler + Y = 67..127: 60 cm LeMans door + Y = 127..134: 7 cm filler
+    d.rect(60, y_cnt + 3, 7, y_sok - (y_cnt + 3), fill="#e2e8f0", stroke="#64748b", sw=1.0)
+    draw_cabinet_doors(d, 67, y_cnt + 3, 60, y_sok - (y_cnt + 3), n_doors=1, fill="#fef3c7", stroke="#d97706")
+    d.text(97, 190, "LeMans*", size=9.0, weight="800", fill="#92400e")
+    d.text(97, 204, "60 dør", size=8.2, weight="700", fill="#b45309")
+    d.rect(127, y_cnt + 3, 7, y_sok - (y_cnt + 3), fill="#e2e8f0", stroke="#64748b", sw=1.0)
 
     draw_cabinet_doors(d, 134, y_cnt + 3, 60, y_sok - (y_cnt + 3), n_doors=1, fill="#dcfce7", stroke="#047857")
     d.text(164, 190, "60 OPPV.", size=9.2, weight="800", fill="#065f46")
@@ -432,8 +449,8 @@ def build_east_elevation(d: Draw):
     d.rect(0, y_sok, 413, 15, fill="#334155", stroke="#0f172a", sw=1.4)
 
     d.dim_v(-22, 0, H_CEIL, "245 cm", color="#0f172a", bold=True, left=True)
-    d.dim_h(0, 60, H_CEIL + 24, "60", above=False)
-    d.dim_h(60, 134, H_CEIL + 24, "74*", color="#b45309", above=False)
+    d.dim_h(0, 60, H_CEIL + 24, "60 (blind)", color="#b45309", above=False)
+    d.dim_h(60, 134, H_CEIL + 24, "60 dør + for.", color="#b45309", above=False)
     d.dim_h(134, 194, H_CEIL + 24, "60", color="#047857", above=False)
     d.dim_h(194, 274, H_CEIL + 24, "80 (senter)", color="#0369a1", bold=True, above=False)
     d.dim_h(274, 304, H_CEIL + 24, "30", color="#be185d", above=False)
