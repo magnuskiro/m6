@@ -142,7 +142,10 @@
 <text x="1314.2" y="874.7" font-size="12.0" font-weight="800" fill="#0f172a" text-anchor="middle" transform="rotate(-90 1314.2 874.7)">413 cm innvendig østvegg (Y=7,32–11,45 m)</text>
 <rect x="1495.0" y="245.0" width="963.5" height="575.8" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
 <rect x="1502.0" y="245.0" width="949.4" height="47.0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,3"/>
-<text x="1976.8" y="277.9" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">Foring / taklist opp til 245 cm takhøyde (ingen støvsamler + plass til Ø160 ventilatorkanal → øst!)</text>
+<text x="1976.8" y="277.9" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">Foring / taklist til 245 cm (null støvsamler • rør lagt SKJULT I TAKET for fremtidige takhøye skap!)</text>
+<line x1="2042.6" y1="292.0" x2="2042.6" y2="216.8" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="5,3"/>
+<line x1="2042.6" y1="216.8" x2="2458.5" y2="216.8" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="6,3"/>
+<text x="2251.7" y="202.7" font-size="8.4" font-weight="800" fill="#0284c7" text-anchor="middle">Ø160 / flatt avtrekksrør i bjelkelag (Ø–V) → ut østvegg</text>
 <rect x="1502.0" y="292.0" width="141.0" height="493.5" fill="#dcfce7" stroke="#047857" stroke-width="1.8"/>
 <line x1="1624.2" y1="509.1" x2="1624.2" y2="568.4" stroke="#475569" stroke-width="2.0"/>
 <text x="1572.5" y="498.8" font-size="10.5" font-weight="800" fill="#065f46" text-anchor="middle">60 KJØL</text>
@@ -186,7 +189,7 @@
 <line x1="1993.2" y1="435.4" x2="2091.9" y2="435.4" stroke="#0f172a" stroke-width="2.4"/>
 <text x="2042.6" y="353.1" font-size="8.4" font-weight="800" fill="#065f46" text-anchor="middle">RØROS VEGA 60</text>
 <text x="2042.6" y="383.6" font-size="7.8" font-weight="700" fill="#047857" text-anchor="middle">(Gjenbruk #14!)</text>
-<text x="2042.6" y="411.9" font-size="7.6" font-weight="700" fill="#0284c7" text-anchor="middle">Ø160 → øst</text>
+<text x="2042.6" y="411.9" font-size="7.4" font-weight="700" fill="#0284c7" text-anchor="middle">Ø160 i tak → øst</text>
 <rect x="2113.1" y="292.0" width="188.0" height="176.2" fill="#dcfce7" stroke="#047857" stroke-width="1.8"/>
 <line x1="2207.1" y1="296.7" x2="2207.1" y2="463.6" stroke="#047857" stroke-width="1.3"/>
 <line x1="2192.9" y1="426.0" x2="2192.9" y2="449.5" stroke="#475569" stroke-width="2.0"/>
@@ -339,6 +342,6 @@
 <text x="114" y="1703" font-size="14.5" font-weight="800" fill="#065f46">GRØNN = 100 % GJENBRUK 2020 (lev. 11.09.2020 • 14/14 deler: 13 Sigdal Scala-skap + Røros Hette VEGA 60 Stål + ~6,1 lm sokkel!)</text>
 <rect x="82" y="1722" width="22" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="5,2"/>
 <text x="114" y="1735" font-size="14.5" font-weight="800" fill="#92400e">GUL* = LÅST ALT 1 KOMPLETTERING: 60 Høyskap (frys/apparat) + 125×60 LeMans (NØ) + 80 Skuff + 20 Uttrekk + 20 Flaskehylle overskap (SØ)</text>
-<text x="82" y="1768" font-size="14.2" font-weight="700" fill="#1e293b">• Røros Hette VEGA 60 (fra 2020!) kobles rett på Ø160 ut østveggen over overskap (ta ut kullfilter!) • Eksist. ~6,1 lm sokkel gjenbrukes (kun 3 nye lengder) + 2 eikehyller.</text>
+<text x="82" y="1768" font-size="14.2" font-weight="700" fill="#1e293b">• Røros Hette VEGA 60 (fra 2020!) kobles på Ø160/flatt rør SKJULT I TAKET (bjelkelag Ø–V → ut østvegg) — klargjort for fremtidige takhøye skap! • Eksist. ~6,1 lm sokkel gjenbrukes.</text>
 <text x="82" y="1796" font-size="14.5" font-weight="800" fill="#047857">• Komplettering via Studio Sigdal Tønsberg (Halfdan Wilhelmsens allé 46) el. snekker (oppr. lev. 11.09.2020 / ref. Gulli 19542) • Kontrollmål skroghøyde før bestilling • ~200–250 k spart!</text>
 </svg>

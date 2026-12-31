@@ -5,7 +5,7 @@
 - **Direkte forhandler:** **Studio Sigdal Tønsberg** · Halfdan Wilhelmsens allé 46, 3117 Tønsberg · tlf. `41 42 22 33` · `post@studiosigdal-tonsberg.no` *(eller via **tømrer/snekker** med proffavtale på Sigdal/Nobia)*
 - **Opprinnelig 2020-leveranse (for fabrikkoppslag hos Sigdal):** Gulli Trevarefabrikk AS (avviklet) · Ordrebekreftelse **`19542`** (dato `03.09.2020`, lev. **`11.09.2020`**) · Tilbud **`12152/1/2` av `04.08.2020`** (`150 456 kr` inkl. mva)
 - **Modell & farge:** **Sigdal Scala Klassisk Hvit** (`NCS S 0500-N`)
-- **Ventilator inkludert i 2020-ordre:** **`Røros Hette VEGA 60 Stål m/ kullfilter`** → **100 % GJENBRUK!** *(Ta ut kullfilteret og koble stussen rett på `Ø160` utluftingskanal over overskap ut østveggen — sparer `~8–12 k`!)*
+- **Ventilator inkludert i 2020-ordre:** **`Røros Hette VEGA 60 Stål m/ kullfilter`** → **100 % GJENBRUK!** *(Ta ut kullfilteret og koble stussen rett opp i **himlingen/bjelkelaget** på `Ø160`/flatt rør i bjelkeretningen Ø–V ut østveggen — sparer `~8–12 k` og klargjør for takhøye skap ved fremtidig oppussing!)*
 
 **Tegningsgrunnlag (Låst Alt 1):** [plan_kjokken_sigdal_gjenbruk.pdf](../assets/images/drawings/plan_kjokken_sigdal_gjenbruk.pdf) · [PNG](../assets/images/drawings/plan_kjokken_sigdal_gjenbruk.png)
 
@@ -32,7 +32,7 @@
 11. **`80 cm` Overskap #1 (2 dører)** → Nordvegg over Skuff #1 (`X = 123..203`)
 12. **`80 cm` Overskap #2 (2 dører)** → Nordvegg over Skuff #2 (`X = 263..343`)
 13. **`80 cm` Overskap #3 (2 dører)** → Østvegg sør for vindu over nytt `80` skap (`Y = 304..384`)
-14. **`Røros Hette VEGA 60 Stål`** → Nordvegg over `60` platetopp (konverteres fra kullfilter til direkte utlufting `Ø160` ut øst!)
+14. **`Røros Hette VEGA 60 Stål`** → Nordvegg over `60` platetopp (konverteres fra kullfilter til direkte utlufting `Ø160`/flatt rør **skjult i himling/bjelkelag Ø–V** ut østveggen!)
 15. **Eksisterende sokkel (`~6,1 lm`) + ev. eksisterende høyskap-/endedekksider fra 2020!** *(Sjekk fysisk på dagens 2. etg-kjøkken om kjøleskapet har en `60×225` endeside som kan gjenbrukes — sparer enda `~3–4 k`!)*
 
 ---
@@ -58,7 +58,7 @@
 | **5** | **Dekksider kjøkkenøy (`100 × 90` & `160 × 90`)** | `2 stk` ende-dekksider (`100×90`) nord/sør + **`1 stk` ryggplate (`160×90`)** synlig under `40 cm` sitteoverheng vest. | 3 | *(Winner)* | `7 500 – 11 500 kr` |
 | **6** | **Dekkside høyskap & overskap** | `1×` høyskap-dekkside vest (`60×225`, **sjekk om denne allerede sitter på 2020-kjøleskapet!**) + `1×` synlig side Overskap #3 mot Østvindu #4. | 1–2 | *(Winner)* | `1 500 – 5 500 kr` |
 | **7** | **Sokkelbord komplettering** *(gjenbruker ~6,1 lm!)* | Totalt behov `~12,0 lm` minus `~6,1 lm` eksist. 2020-sokkel = **kun `3` nye lengder à `240 cm` (`7,2 lm`)** + ekstra sokkelklips & hjørneskjøter! | 3 | *(Winner)* | `2 200 – 3 500 kr` |
-| **8** | **Takforing / topplist opp til `245 cm`** | Klassisk hvit foring + profilert taklist over nordvegg (`4,1 m`) & Overskap #3 (`0,8 m`) — skjuler `Ø160` avtrekk fra **Røros VEGA 60**! | 3 | *(Winner)* | `4 500 – 7 000 kr` |
+| **8** | **Takforing / topplist opp til `245 cm`** | Klassisk hvit foring + profilert taklist over nordvegg (`4,1 m`) & Overskap #3 + 20-hylle (`1,1 m`) — ren avslutning uten støvsamler *(avtrekksrør legges skjult i tak/bjelkelag for fremtidige takhøye skap!)*. | 3 | *(Winner)* | `4 500 – 7 000 kr` |
 | **9** | **Passlister / hjørneforinger & håndtak** | Vertikale foringer (`3 cm` NV, `7 cm` NØ, `9 cm` SØ) + matchende håndtak/knotter (ta med 1 stk. fra 2020-kjøkkenet som prøve!). | 1 pk | *(Winner)* | `2 500 – 4 500 kr` |
 
 ### C. Benkeplater, hyller & evt. fryseskap
@@ -66,7 +66,7 @@
 | # | Komponent | Eksakt spesifikasjon | Est. pris inkl. mva |
 | :-: | :--- | :--- | ---: |
 | **10** | **Nye benkeplater (L-benk + Øy)** | **Nordbenk:** `287 × 62 cm` (utsparing `60` platetopp) · **Østbenk:** `353 × 62 cm` (utsparing eksist. `80` vask, senter `Y=234`) · **Kjøkkenøy:** `162 × 102 cm` (`40 cm` overheng vest, 4 pene kanter).<br>*Laminat `~18–26 k` · Heltre eik `~26–38 k` · Komposittstein `~48–75 k`.* | `22 000 – 65 000 kr` |
-| **11** | **Ventilator — `Røros Hette VEGA 60 Stål`** | **100 % GJENBRUK fra ordre `19542`!** Kun avtrekksrør `Ø160` + ytterveggsrist (tas av ventilasjon/tømrer). | **`0 kr` (spart ~10 k!)** |
+| **11** | **Ventilator — `Røros Hette VEGA 60 Stål`** | **100 % GJENBRUK fra ordre `19542`!** Kun `Ø160`/flatt avtrekksrør lagt **skjult i bjelkelag/tak** (Ø–V, parallelt m/ bjelkene!) ut østvegg + ytterveggsrist (tas av ventilasjon/tømrer). | **`0 kr` (spart ~10 k!)** |
 | **12** | **Integrert fryseskap (`60 cm`)** *(valgfritt)* | Hvis fryseskap ønskes oppe i det nye `60`-høyskapet (ellers frys kun i `U.10` kjeller). | `0 – 12 000 kr` |
 | **13** | **2 åpne eikehyller (`95 × 25 cm`)** | Over oppvaskmaskin nord for Østvindu #4 (kjøpes lokalt/snekker). | `1 500 – 3 000 kr` |
 

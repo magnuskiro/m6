@@ -291,7 +291,11 @@ def build_north_elevation(d: Draw):
     d.rect(0, 0, W_K, H_CEIL, fill="#ffffff", stroke="#0f172a", sw=2.2)
     # Ceiling filler/crown molding zone (Z = 225..245 = 20 cm foring til tak -> null støvsamling!)
     d.rect(3, 0, 404, 20, fill="#f1f5f9", stroke="#94a3b8", sw=1.2, dash="5,3")
-    d.text(205, 14, "Foring / taklist opp til 245 cm takhøyde (ingen støvsamler + plass til Ø160 ventilatorkanal → øst!)", size=9.2, weight="700", fill="#475569")
+    d.text(205, 14, "Foring / taklist til 245 cm (null støvsamler • rør lagt SKJULT I TAKET for fremtidige takhøye skap!)", size=8.8, weight="700", fill="#475569")
+    # Hidden exhaust duct ABOVE ceiling (in 20 cm floor joists running E-W -> zero joist cutting!)
+    d.line(233, 20, 233, -12, stroke="#0284c7", sw=2.6, dash="5,3")
+    d.line(233, -12, 410, -12, stroke="#0284c7", sw=2.6, dash="6,3")
+    d.text(322, -18, "Ø160 / flatt avtrekksrør i bjelkelag (Ø–V) → ut østvegg", size=8.4, weight="800", fill="#0284c7")
 
     # Plinth (sokkel Z = 0..15 cm -> y = 230..245) & Countertop (Z = 87..90 cm -> y = 155..158)
     y_top_hi = 20.0     # Z = 225 cm
@@ -346,7 +350,7 @@ def build_north_elevation(d: Draw):
     d.line(212, y_up_bot - 14, 254, y_up_bot - 14, stroke="#0f172a", sw=2.4)
     d.text(233, 46, "RØROS VEGA 60", size=8.4, weight="800", fill="#065f46")
     d.text(233, 59, "(Gjenbruk #14!)", size=7.8, weight="700", fill="#047857")
-    d.text(233, 71, "Ø160 → øst", size=7.6, weight="700", fill="#0284c7")
+    d.text(233, 71, "Ø160 i tak → øst", size=7.4, weight="700", fill="#0284c7")
 
     draw_cabinet_doors(d, 263, y_top_hi, 80, y_up_bot - y_top_hi, n_doors=2, fill="#dcfce7", stroke="#047857")
     d.text(303, 52, "80 OVERSKAP #2", size=9.4, weight="800", fill="#065f46")
@@ -507,7 +511,7 @@ def main():
     svg.append(f'<text x="114" y="{by + 33}" font-size="14.5" font-weight="800" fill="#065f46">{esc("GRØNN = 100 % GJENBRUK 2020 (lev. 11.09.2020 • 14/14 deler: 13 Sigdal Scala-skap + Røros Hette VEGA 60 Stål + ~6,1 lm sokkel!)")}</text>')
     svg.append(f'<rect x="82" y="{by + 52}" width="22" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="5,2"/>')
     svg.append(f'<text x="114" y="{by + 65}" font-size="14.5" font-weight="800" fill="#92400e">{esc("GUL* = LÅST ALT 1 KOMPLETTERING: 60 Høyskap (frys/apparat) + 125×60 LeMans (NØ) + 80 Skuff + 20 Uttrekk + 20 Flaskehylle overskap (SØ)")}</text>')
-    svg.append(f'<text x="82" y="{by + 98}" font-size="14.2" font-weight="700" fill="#1e293b">{esc("• Røros Hette VEGA 60 (fra 2020!) kobles rett på Ø160 ut østveggen over overskap (ta ut kullfilter!) • Eksist. ~6,1 lm sokkel gjenbrukes (kun 3 nye lengder) + 2 eikehyller.")}</text>')
+    svg.append(f'<text x="82" y="{by + 98}" font-size="14.2" font-weight="700" fill="#1e293b">{esc("• Røros Hette VEGA 60 (fra 2020!) kobles på Ø160/flatt rør SKJULT I TAKET (bjelkelag Ø–V → ut østvegg) — klargjort for fremtidige takhøye skap! • Eksist. ~6,1 lm sokkel gjenbrukes.")}</text>')
     svg.append(f'<text x="82" y="{by + 126}" font-size="14.5" font-weight="800" fill="#047857">{esc("• Komplettering via Studio Sigdal Tønsberg (Halfdan Wilhelmsens allé 46) el. snekker (oppr. lev. 11.09.2020 / ref. Gulli 19542) • Kontrollmål skroghøyde før bestilling • ~200–250 k spart!")}</text>')
     svg.append("</svg>")
 
