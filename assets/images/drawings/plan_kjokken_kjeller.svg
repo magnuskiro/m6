@@ -268,8 +268,16 @@
 <line x1="2417.5" y1="1612.5" x2="2417.5" y2="1642.5" stroke="#334155" stroke-width="1.4"/>
 <text x="2310.0" y="1665.0" font-size="11.0" font-weight="700" fill="#334155" text-anchor="middle">M9 (86)</text>
 <rect x="54" y="1670" width="2532" height="142" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>
-<text x="82" y="1700" font-size="14.8" font-weight="800" fill="#0f172a">MODULOPPSETT (100 % standard IKEA METOD 208 cm høyde m/ 8 cm sokkel → 15 cm takforing til 223 cm kjellertak!):</text>
-<text x="82" y="1728" font-size="14.2" font-weight="700" fill="#0369a1">• Nordvegg (205 cm): 3 foring + 60 Kjøl/Frys + 60 Komfyr + 15 brett + 7 foring • Over: 60 Vifte + 14 krydderhylle + 68×68 Hjørneoverskap i NØ.</text>
-<text x="82" y="1756" font-size="14.2" font-weight="700" fill="#047857">• Østvegg / 15 cm Leca våtvegg (311 cm før M9 baddør): 128×68 hjørneskap (60 blind + 8 for. + 60 dør) + 60 Vask (rett på S3/soil!) + 60 Oppvask + 60 Skuff (3 skuffer) + 3 foring.</text>
-<text x="82" y="1784" font-size="14.2" font-weight="700" fill="#92400e">• Overskap øst (311 cm): 68×68 Hjørne + 4×60 (60 #2 + 60 #3 + 60 #4 + 60 Mikro) = 100 % vertikal linjeføring gulv→tak! • Estimat IKEA METOD komplett m/ hvitevarer: ~55–85 k.</text>
+<text x="82" y="1698" font-size="14.2" font-weight="800" fill="#0f172a">FARGEKODE (alt i kjeller er NYTT — 100 % standard IKEA METOD / Sigdal):</text>
+<rect x="690" y="1685" width="18" height="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+<text x="716" y="1697" font-size="13.2" font-weight="700" fill="#1e293b">BLÅ = Benk-/overskap &amp; vask</text>
+<rect x="1000" y="1685" width="18" height="14" fill="#dcfce7" stroke="#047857" stroke-width="1.8"/>
+<text x="1026" y="1697" font-size="13.2" font-weight="700" fill="#1e293b">GRØNN = Hvitevarer (kjøl/oppv.)</text>
+<rect x="1330" y="1685" width="18" height="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+<text x="1356" y="1697" font-size="13.2" font-weight="700" fill="#1e293b">GUL = Hjørneskap / brett</text>
+<rect x="1615" y="1685" width="18" height="14" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+<text x="1641" y="1697" font-size="13.2" font-weight="700" fill="#1e293b">RØD = Ny 15 cm Leca-våtvegg</text>
+<text x="82" y="1728" font-size="14.0" font-weight="700" fill="#0369a1">• Nordvegg (205 cm): 3 foring + 60 Kjøl/Frys (208 cm + 15 cm takforing til 223 cm) + 60 Komfyr + 15 brett + 7 foring • Over: 60 Vifte + 14 krydderhylle + 68×68 Hjørneoverskap.</text>
+<text x="82" y="1756" font-size="14.0" font-weight="700" fill="#047857">• Østvegg / 15 cm Leca (311 cm): 128×68 hjørneskap (60 blind + 8 for. + 60 dør) + 60 Vask (rett på S3/soil!) + 60 Oppvask + 60 Skuff + 3 foring • Over: 68×68 + 4×60 (100 % linjert!).</text>
+<text x="82" y="1786" font-size="14.2" font-weight="800" fill="#b91c1c">• VIKTIG KONTROLLMÅL FØR BESTILLING: Mål eksakt ferdig pusset vegg nord → M9 baddør-karm (~311 cm) etter murerarbeid! (Under 308 cm → bruk 45 cm oppvask el. 40 cm skuff • Estimat IKEA: ~55–85 k)</text>
 </svg>

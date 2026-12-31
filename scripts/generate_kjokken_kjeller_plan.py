@@ -474,13 +474,24 @@ def main():
     svg.extend(d_nord.els)
     svg.extend(d_ost.els)
 
-    # Bottom summary & specification box
+    # Bottom summary, explicit color legend & site-measurement warning!
     by = H - 170
     svg.append(f'<rect x="54" y="{by}" width="{W - 108}" height="142" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10"/>')
-    svg.append(f'<text x="82" y="{by + 30}" font-size="14.8" font-weight="800" fill="#0f172a">{esc("MODULOPPSETT (100 % standard IKEA METOD 208 cm høyde m/ 8 cm sokkel → 15 cm takforing til 223 cm kjellertak!):")}</text>')
-    svg.append(f'<text x="82" y="{by + 58}" font-size="14.2" font-weight="700" fill="#0369a1">{esc("• Nordvegg (205 cm): 3 foring + 60 Kjøl/Frys + 60 Komfyr + 15 brett + 7 foring • Over: 60 Vifte + 14 krydderhylle + 68×68 Hjørneoverskap i NØ.")}</text>')
-    svg.append(f'<text x="82" y="{by + 86}" font-size="14.2" font-weight="700" fill="#047857">{esc("• Østvegg / 15 cm Leca våtvegg (311 cm før M9 baddør): 128×68 hjørneskap (60 blind + 8 for. + 60 dør) + 60 Vask (rett på S3/soil!) + 60 Oppvask + 60 Skuff (3 skuffer) + 3 foring.")}</text>')
-    svg.append(f'<text x="82" y="{by + 114}" font-size="14.2" font-weight="700" fill="#92400e">{esc("• Overskap øst (311 cm): 68×68 Hjørne + 4×60 (60 #2 + 60 #3 + 60 #4 + 60 Mikro) = 100 % vertikal linjeføring gulv→tak! • Estimat IKEA METOD komplett m/ hvitevarer: ~55–85 k.")}</text>')
+    # Color legend row (clear pills — everything in basement is NEW!)
+    svg.append(f'<text x="82" y="{by + 28}" font-size="14.2" font-weight="800" fill="#0f172a">{esc("FARGEKODE (alt i kjeller er NYTT — 100 % standard IKEA METOD / Sigdal):")}</text>')
+    lx = 690
+    for fill_c, strk_c, lbl in [
+        ("#e0f2fe", "#0284c7", "BLÅ = Benk-/overskap & vask"),
+        ("#dcfce7", "#047857", "GRØNN = Hvitevarer (kjøl/oppv.)"),
+        ("#fef3c7", "#d97706", "GUL = Hjørneskap / brett"),
+        ("#dc2626", "#7f1d1d", "RØD = Ny 15 cm Leca-våtvegg"),
+    ]:
+        svg.append(f'<rect x="{lx}" y="{by + 15}" width="18" height="14" fill="{fill_c}" stroke="{strk_c}" stroke-width="1.8"/>')
+        svg.append(f'<text x="{lx + 26}" y="{by + 27}" font-size="13.2" font-weight="700" fill="#1e293b">{esc(lbl)}</text>')
+        lx += 330 if "Hvitevarer" in lbl else (310 if "Benk" in lbl else 285)
+    svg.append(f'<text x="82" y="{by + 58}" font-size="14.0" font-weight="700" fill="#0369a1">{esc("• Nordvegg (205 cm): 3 foring + 60 Kjøl/Frys (208 cm + 15 cm takforing til 223 cm) + 60 Komfyr + 15 brett + 7 foring • Over: 60 Vifte + 14 krydderhylle + 68×68 Hjørneoverskap.")}</text>')
+    svg.append(f'<text x="82" y="{by + 86}" font-size="14.0" font-weight="700" fill="#047857">{esc("• Østvegg / 15 cm Leca (311 cm): 128×68 hjørneskap (60 blind + 8 for. + 60 dør) + 60 Vask (rett på S3/soil!) + 60 Oppvask + 60 Skuff + 3 foring • Over: 68×68 + 4×60 (100 % linjert!).")}</text>')
+    svg.append(f'<text x="82" y="{by + 116}" font-size="14.2" font-weight="800" fill="#b91c1c">{esc("• VIKTIG KONTROLLMÅL FØR BESTILLING: Mål eksakt ferdig pusset vegg nord → M9 baddør-karm (~311 cm) etter murerarbeid! (Under 308 cm → bruk 45 cm oppvask el. 40 cm skuff • Estimat IKEA: ~55–85 k)")}</text>')
     svg.append("</svg>")
 
     out_svg = os.path.join(OUT_DIR, "plan_kjokken_kjeller.svg")
