@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entreprise 1: Grunnarbeid, Drenering, Vann & Kjeller (DP02) | M6 Fornyelse</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Komplett anbudsgrunnlag, arbeidsplan, prisskjema og tegninger for Entreprise 1 (DP02): Grunnarbeid, drenering, ny 32 mm vannledning, støttemurer, U.13 sør-kjeller og ALT 4 nord-kjeller ved Myrteveien 6.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .ground-actions {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.6rem;
+    }
+    .btn-primary-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gradient-brand);
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 1.45rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-glow);
+      text-decoration: none;
+    }
+    .btn-primary-action:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .btn-outline-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text-heading);
+      border: 1px solid var(--border-color);
+      padding: 0.85rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .btn-outline-action:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.5rem;
+    }
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-cyan);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .phase-card.p-green { border-top-color: #10b981; }
+    .phase-card.p-amber { border-top-color: #f59e0b; }
+    .phase-card.p-purple { border-top-color: #8b5cf6; }
+    .phase-step {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 0.35rem;
+    }
+    .phase-card.p-green .phase-step { color: #10b981; }
+    .phase-card.p-amber .phase-step { color: #f59e0b; }
+    .phase-card.p-purple .phase-step { color: #a78bfa; }
+    .phase-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.05rem;
+      color: var(--text-heading);
+    }
+    .phase-card p, .phase-card li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .phase-card ul {
+      margin: 0.5rem 0 0 0;
+      padding-left: 1.1rem;
+    }
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.45rem;
+      transition: var(--transition);
+    }
+    .post-card:hover {
+      border-color: var(--border-glow);
+    }
+    .post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+    .post-badges {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+    .p-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .pb-code { background: rgba(56,189,248,0.16); color: var(--accent-cyan); border: 1px solid rgba(56,189,248,0.35); }
+    .pb-a { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.35); }
+    .pb-b { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.35); }
+    .pb-split { background: rgba(139,92,246,0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.35); }
+    .pb-permit { background: rgba(239,68,68,0.14); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+    .pb-free { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+    .post-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin: 0;
+    }
+    .post-est {
+      text-align: right;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+    .post-est small {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .post-bullets {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .post-bullets strong {
+      color: var(--text-heading);
+    }
+    .alert-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-left: 4px solid #ef4444;
+      border-radius: 10px;
+      padding: 1.1rem 1.35rem;
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .alert-box strong { color: var(--text-heading); }
+    .alert-box.info {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.35);
+      border-left-color: #10b981;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1.2rem;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+    }
+    table.tender-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 720px;
+    }
+    table.tender-table th, table.tender-table td {
+      padding: 0.72rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.tender-table th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text-heading);
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table.tender-table tr:last-child td { border-bottom: none; }
+    table.tender-table tr.sum-row td {
+      background: rgba(16, 185, 129, 0.1);
+      font-weight: 800;
+      color: var(--text-heading);
+      font-size: 0.92rem;
+    }
+    table.tender-table tr.opt-row td {
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .bid-input {
+      width: 105px;
+      padding: 0.42rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-heading);
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-align: right;
+    }
+    .bid-input:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+    .bid-name-input {
+      width: 105px;
+      padding: 0.3rem 0.45rem;
+      border-radius: 6px;
+      border: 1px dashed var(--border-color);
+      background: transparent;
+      color: var(--text-heading);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-align: right;
+    }
+    .best-bid {
+      color: #10b981 !important;
+      font-weight: 800;
+    }
+    .drawings-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .mini-drawing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .mini-drawing-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-3px);
+    }
+    .mini-drawing-img {
+      width: 100%;
+      height: 225px;
+      background: #0f172a;
+      object-fit: contain;
+      cursor: pointer;
+      display: block;
+    }
+    .mini-drawing-body {
+      padding: 1rem 1.15rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .mini-drawing-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text-heading);
+    }
+    .mini-drawing-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .mini-drawing-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .mini-drawing-links a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+    .mini-drawing-links a:hover { text-decoration: underline; }
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1.15rem;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      cursor: pointer;
+    }
+    .check-item input {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: #10b981;
+      flex-shrink: 0;
+    }
+    .check-item strong { color: var(--text-heading); }
+    .check-item span { font-size: 0.89rem; color: var(--text-muted); line-height: 1.45; }
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-modal img {
+      max-width: 95vw;
+      max-height: 84vh;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .lightbox-caption {
+      color: #f8fafc;
+      margin-top: 0.8rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 26px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    @media print {
+      header, .ground-actions, .lightbox-modal, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .card, .post-card, .phase-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #111 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header Nav -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand">
+        <i data-lucide="home"></i> M6 FORNYELSE
+      </a>
+      <nav>
+        <a href="index.html#drawings" class="nav-link">Tegninger</a>
+        <a href="grunnarbeider.html" class="nav-link subpage-link active" style="color:var(--accent-cyan);">
+          <i data-lucide="hard-hat" style="width:14px; vertical-align:-1px;"></i> Grunn / Anbud
+        </a>
+        <a href="sequence.html" class="nav-link subpage-link">
+          <i data-lucide="layers" style="width:14px; vertical-align:-1px;"></i> Plan
+        </a>
+        <a href="byggesoknad.html" class="nav-link subpage-link">
+          <i data-lucide="file-check-2" style="width:14px; vertical-align:-1px;"></i> Byggesøknad
+        </a>
+        <a href="disciplines.html" class="nav-link subpage-link">
+          <i data-lucide="wrench" style="width:14px; vertical-align:-1px;"></i> Teknisk
+        </a>
+        <a href="financing.html" class="nav-link subpage-link">
+          <i data-lucide="wallet" style="width:14px; vertical-align:-1px;"></i> Økonomi
+        </a>
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()"></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); padding:0.32rem 0.9rem; border-radius:20px; font-size:0.84rem; color:#34d399; font-weight:700; margin-bottom:1rem;">
+        <i data-lucide="hard-hat" style="width:14px;"></i> ENTREPRISE 1 (DP02) • TILBUDSGRUNNLAG &amp; ARBEIDSPLAN
+      </div>
+      <h1>Grunnarbeid, Drenering, Ny Vannledning &amp; Kjellere</h1>
+      <p class="hero-subtitle">
+        Første store entreprise for Myrteveien 6 (Gnr 140 / Bnr 371, 3152 Tolvsrød): Fullføre drenering, ny 32 mm vannledning, støttemurer, <strong>U.13 sør-kjeller (+3,04 m)</strong>, <strong>ALT 4 nord-kjeller (6,00 × 3,30 m)</strong>, ringmur vest og 3 like lysgraver — <strong>prises nå parallelt med byggesøknad!</strong>
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">~1,08 mill.</div>
+          <div class="stat-label">Estimert hovedpakke DP02 (inkl. mva)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">7 Poster + 2 Opsj.</div>
+          <div class="stat-label">Splittet Faktura A (vedl.) / B (nybygg)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">~400 k Faktura A</div>
+          <div class="stat-label">Vedlikeholdsgrunnlag (~88 k skatt spart)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">5–6 uker</div>
+          <div class="stat-label">Utføres utvendig m/ leieboere boende!</div>
+        </div>
+      </div>
+
+      <div class="ground-actions">
+        <button class="btn-primary-action" id="btnCopyRfq" onclick="copyFullRfq()">
+          <i data-lucide="copy" style="width:17px;"></i> Kopier komplett tilbudsforespørsel til e-post
+        </button>
+        <a class="btn-outline-action" href="#prisskjema">
+          <i data-lucide="calculator" style="width:17px;"></i> Gå til prisskjema &amp; sammenligning
+        </a>
+        <a class="btn-outline-action" href="#tegninger">
+          <i data-lucide="images" style="width:17px;"></i> Tegninger &amp; PDF-vedlegg
+        </a>
+        <button class="btn-outline-action" onclick="window.print()">
+          <i data-lucide="printer" style="width:17px;"></i> Skriv ut / PDF
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- Section 1: Parallell Gjennomføringsplan -->
+    <section class="card" style="margin-bottom: 3rem; padding: 2.2rem;">
+      <span style="font-size:0.78rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.1em;">
+        1. PARALLELL ARBEIDSPLAN — INNHENT TILBUD NÅ MENS BYGGESØKNAD FULLFØRES
+      </span>
+      <h2 class="section-title" style="font-size:1.85rem; margin-top:0.3rem;">Slik kjører vi Entreprise 1 uten å miste tid</h2>
+      <p class="section-desc">
+        Vi deler grunnentreprisen tydelig i <strong>søknadsfrie vedlikeholdsarbeider</strong> (drenering, ny vannledning, riving utlutte støttemurer, bærelag) og <strong>søknadspliktige betongkonstruksjoner</strong> (ALT 4 nord-kjeller, U.13 sør-kjeller, ringmur vest, 3 lysgraver). Alt prises <strong>samlet i én anbudsrunde nå</strong> for best riggpris — og bestilles straks IG foreligger!
+      </p>
+
+      <div class="phase-grid">
+        <div class="phase-card p-green">
+          <div class="phase-step">STEG 1 • NÅ (SØKNADSFRITT)</div>
+          <h3>Påvisning &amp; Befaring</h3>
+          <ul>
+            <li>Gratis kabelpåvisning (<code>Geomatikk</code>: 400V, fiber, gammel vannledning).</li>
+            <li>Lokalisere <strong>2× bergvarmebrønner (2018)</strong>: <code>BH1</code> (nord) &amp; <code>BH2</code> (NØ) + kollektorslanger på cm-nivå!</li>
+            <li>Fysisk befaring på tomta med 3–4 lokale maskin-/betongentreprenører.</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-step">STEG 2 • PARALLELT M/ SØKNAD</div>
+          <h3>Anbud &amp; Prissammenligning</h3>
+          <ul>
+            <li>Send lenken til denne siden + kopier e-postteksten i toppen.</li>
+            <li>Krev splitt på <strong>Faktura A (Vedlikehold)</strong> og <strong>Faktura B (Påkostning)</strong> i hvert tilbud.</li>
+            <li>Legg inn mottatte priser i <a href="#prisskjema" style="color:var(--accent-cyan);">sammenligningstabellen under</a> mens <code>DP01</code> byggesøknad sendes inn.</li>
+          </ul>
+        </div>
+        <div class="phase-card p-amber">
+          <div class="phase-step">STEG 3 • FORBEREDELSER / IG</div>
+          <h3>Kontrakt &amp; Rør-koordinering</h3>
+          <ul>
+            <li>Avklar endelig valg på <strong>Opsjon G (garasjekjeller i NØ)</strong> — sparer ~90 k rigg hvis tatt samtidig!</li>
+            <li>Samkjør rørlegger (Del 1) for <strong>ny 32 mm PE100 vannledning</strong> rett inn i <code>U.11</code> Teknisk rom gjennom Doyma-hylse.</li>
+            <li>Fysisk inngjerding av gammel bøk (<strong>R = 6,0 m</strong> gravefri rotsone).</li>
+          </ul>
+        </div>
+        <div class="phase-card p-purple">
+          <div class="phase-step">STEG 4 • UTFØRELSE (5–6 UKER)</div>
+          <h3>Graving, VA &amp; Betongstøp</h3>
+          <ul>
+            <li>Utføres <strong>utvendig mens leieboere bor i 1.+2. etg</strong> (helst koordinert med ferie / sikker adkomst).</li>
+            <li>Ferdigstiller drenering, ny vannledning, <code>U.13</code> sør-kjeller, <code>ALT 4</code> nord-kjeller, ringmur vest, 3 lysgraver &amp; 32-tonns bærelag.</li>
+            <li>Huset står 100 % klart for tømrer (<code>DP03A</code>)!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <strong>KRITISK SIKKERHETSJEKK FØR FØRSTE SKUFFETAK:</strong>
+        (1) <strong>2018 Bergvarme-borehull:</strong> <code>BH1?</code> ligger ~2–3 m nord for nordveggen og <strong>innlemmes inne i ny ALT 4 nord-kjeller med egen Ø700 radon-/gasstett brønnkum i gulvnivå</strong> — kollektorslanger og eksakt rørtopp MÅ graves frem for hånd / påvises på cm-nivå! <code>BH2</code> ligger ~15 m NØ (ved fremtidig garasje).
+        (2) <strong>Kjent fjell i NV-hjørnet:</strong> Alle anbud må inkludere kontrollert fjellpigging / hydraulisk kiling langs nord-kjeller mot NV og ved +76 cm ringmur vest.
+        (3) <strong>Gammel bøk (R = 6,0 m no-dig):</strong> ALL dyp graving (nord-kjeller, drensrør, trekkerør) holdes 100 % utenfor 6 m-sirkelen!
+      </div>
+    </section>
+
+    <!-- Section 2: Detaljert Arbeidsbeskrivelse (Post 1–7 + 2 Opsjoner) -->
+    <section class="card" style="margin-bottom: 3rem; padding: 2.2rem;">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+        2. ARBEIDSBESKRIVELSE PER POST (OPPDATERT MED LÅST ALT 4 + U.13 + NY VANNLEDNING)
+      </span>
+      <h2 class="section-title" style="font-size:1.85rem; margin-top:0.3rem;">Omfang for prising — Post 1 til 7 + Opsjoner</h2>
+      <p class="section-desc">
+        Hver post er merket med søknadsstatus og skatteklassifisering (<strong>Faktura A = Vedlikehold / 22 % skattefradrag</strong> vs. <strong>Faktura B = Nybygg/Påkostning</strong>). Entreprenør bes prise hver post separat i prisskjemaet.
+      </p>
+
+      <div class="post-list">
+
+        <!-- POST 1 -->
+        <div class="post-card">
+          <div class="post-head">
+            <div>
+              <div class="post-badges">
+                <span class="p-badge pb-code">POST 1</span>
+                <span class="p-badge pb-free">✅ Søknadsfritt</span>
+                <span class="p-badge pb-split">🧾 Splittes A / B</span>
+              </div>
+              <h3 class="post-title">Rigg, Drift, Kabel-/Brønnsikring &amp; Bøk-vern (R = 6,0 m)</h3>
+            </div>
+            <div class="post-est">~65 000 kr <small>Estimat inkl. mva</small></div>
+          </div>
+          <ul class="post-bullets">
+            <li>Etablering av 8–15 tonns beltegraver (tiltrotator), sikker midlertidig gangadkomst for leieboere i 1.+2. etg, og fysisk <strong>inngjerding av R = 6,0 m gravefri rotsone</strong> rundt gammel bøk ved garasjens SØ-hjørne.</li>
+            <li>Kontroll mot påviste kabler/rør: <code>400V</code> hovedkabel (2018), garasjekabel, fiber, gammel vannledning og <strong>2× bergvarme-borehull (<code>BH1</code> &amp; <code>BH2</code> + kollektorslanger)</strong>.</li>
+            <li>Laste, transportere og deponere uegnede overskuddsmasser (leire/torv); egnede steinmasser gjenbrukes på tomta.</li>
+          </ul>
+        </div>
+
+        <!-- POST 2 -->
+        <div class="post-card">
+          <div class="post-head">
+            <div>
+              <div class="post-badges">
+                <span class="p-badge pb-code">POST 2</span>
+                <span class="p-badge pb-free">✅ Søknadsfritt</span>
+                <span class="p-badge pb-a">🧾 Faktura A — Vedlikehold!</span>
+              </div>
+              <h3 class="post-title">Fullføre Drenering Eksisterende 1946-Grunnmur &amp; Separate Vannløp (TEK17 § 13-14)</h3>
+            </div>
+            <div class="post-est">~145 000 kr <small>Estimat inkl. mva</small></div>
+          </div>
+          <ul class="post-bullets">
+            <li><strong>Fullføre utvendig drenering &amp; fuktsikring</strong> rundt eksisterende 1946-grunnmur på nord- og vestsiden, samt sammenkobling med eksisterende 2023-drenering øst/sør: Platon knotteplast + <code>100–150 mm</code> XPS, <code>Ø110</code> perforert drensrør i fiberduk N2 og <code>11–16 mm</code> drenerende pukk.</li>
+            <li><strong>Løp 1 — Rent drensvann (senking av drenskum nord -15 cm):</strong> Eksisterende dreneringskum nord senkes <code>15 cm</code> (bunn ~<code>+23,3</code> NN2000 / <code>C+24,0</code>) og forbeholdes <strong>KUN rent grunnmursdren</strong> med eget fritt gravitasjonsutløp videre ned i østskråningen. Det graves IKKE ned til kommunal hovedkum.</li>
+            <li><strong>Løp 2 — Separat tett overvannsløp (SINTEF 514.221):</strong> Alle taknedløp og fremtidig port-drensrenne føres i <strong>egne tette <code>Ø110</code> overvannsrør m/ sandfang</strong> direkte ut til <strong>egen separat steinkiste / LOD-magasin</strong> på østplenen (null tilbakeslag inn i kjellerdreneringen!).</li>
+            <li><em>Sjekk 1989-synkekum (jf. arkivskisse):</em> Hvis eksisterende steinsatt synkekum i østskråningen er hel og 100 % frakoblet kloakk, kan den gjenbrukes som OV-steinkiste (sparer ny kassett).</li>
+          </ul>
+        </div>
+
+        <!-- POST 3 -->
+        <div class="post-card" style="border-color: rgba(56,189,248,0.45);">
+          <div class="post-head">
+            <div>
+              <div class="post-badges">
+                <span class="p-badge pb-code">POST 3</span>
+                <span class="p-badge pb-free">✅ Søknadsfritt (VA-anm.)</span>
+                <span class="p-badge pb-a">🧾 Faktura A — Vedlikehold!</span>
+              </div>
+              <h3 class="post-title">Ny Vannledning (32 mm PE100) fra Stoppekran til Teknisk Rom U.11</h3>
+            </div>
+            <div class="post-est">~55 000 kr <small>Graving + rør/hylse (koordineres m/ rørlegger)</small></div>
+          </div>
+          <ul class="post-bullets">
+            <li><strong>Utskifting av gammel 1946-stikkledning (100 % vedlikehold!):</strong> Ny <strong><code>32 mm</code> PE100 (SDR11 / PN16) vannledning</strong> fra eksisterende stoppekran mot vest/NV (ved <code>13,3 m</code>-linjen) og rett inn i teknisk rom <strong><code>U.11</code></strong>.</li>
+            <li>Graves i frostfri dybde (<code>≥ 1,6 m</code> — eller med godkjent <strong>XPS markisolasjonskasse</strong> dersom man treffer på det kjente fjellet i NV-hjørnet!). Sandpute rundt rør + varselbånd over grøft.</li>
+            <li>Kjerneboring / tett gjennomføring med <strong>vanntett Doyma-hylse</strong> i grunnmur inn til <code>U.11</code> (innvendig hovedstoppekran, vannmåler og sammenkobling tas av rørlegger i Del 1).</li>
+            <li><strong>Legges i samme grøft/fase som drenering vest</strong> for å unngå dobbeltgraving!</li>
+          </ul>
+        </div>
+
+        <!-- POST 4 -->
+        <div class="post-card" style="border-color: rgba(139,92,246,0.45);">
+          <div class="post-head">
+            <div>
+              <div class="post-badges">
+                <span class="p-badge pb-code">POST 4</span>
+                <span class="p-badge pb-permit">📄 Krever IG (U.13)</span>
+                <span class="p-badge pb-split">🧾 Splitt: ~160 k A + ~140 k B</span>
+              </div>
+              <h3 class="post-title">Støttemurer Vest/Sør &amp; Forberedt Sør-kjeller U.13 (+3,04 m • ~21,6 m²)</h3>
+            </div>
+            <div class="post-est">~300 000 kr <small>Inkl. riving gl. murer &amp; isolert dekke</small></div>
+          </div>
+          <ul class="post-bullets">
+            <li><strong>Riving av sprukket støttemur vest (Faktura A):</strong> Fjerning av eksisterende sprukket støttemur vest for huset for å gi fri drenering og pen terrengovergang rundt vestfasaden.</li>
+            <li><strong>Riving av utlutt gammel U-støttemur sør (4,0 × 8,66 m, ~16,7 lm — Faktura A referanse ~160 k!):</strong> Dagens frostsprengte betongmurer i sør lener seg synlig utover og må fjernes/bortkjøres. <em>Entreprenør bes oppgi referansepris på ren ny U-støttemur + plant børstet betongdekke (~35 m²) som skattemessig dokumentasjon for tenkt vedlikehold (Faktura A)!</em></li>
+            <li><strong>Låst hovedutførelse — Forberedt Sør-kjeller U.13 (+3,04 m utv. × 8,50 m = ~21,6 m² netto):</strong> Utgraving, drenering, pukksåle, <code>200 mm</code> EPS, radonmembran, armert gulvstøp (<code>C+24,4</code>), vanntette isolerte betongvegger og <strong>isolert bærende betongdekke</strong> som bærer <strong>begge hvite søylene til den låste 11,9 m² (3,90 × 3,04 m) Syd-verandaen</strong>.</li>
+            <li><strong>Klargjort for fremtidig Stor-utvidelse (0 utgravd lysgrav nå!):</strong> Innstøpt overdekning/utsparing i mur for (1) fremtidig <code>120×80</code> østvindu (linjert m/ Stor #4) og (2) fremtidig <code>M11</code> (<code>110×210</code>) kjellerdør i SØ-hjørnet (<code>70 cm</code> klar øst for østre verandasøyle) — gir 100 % symmetrisk 3-lysgravs østfasade i dag!</li>
+          </ul>
+        </div>
+
+        <!-- POST 5 -->
+        <div class="post-card" style="border-color: rgba(245,158,11,0.45);">
+          <div class="post-head">
+            <div>
+              <div class="post-badges">
+                <span class="p-badge pb-code">POST 5</span>
+                <span class="p-badge pb-permit">📄 Krever IG</span>
+                <span class="p-badge pb-b">🧾 Faktura B — Tilbygg</span>
+              </div>
+              <h3 class="post-title">Kjeller Tilbygg Nord — Låst ALT 4 (6,00 × 3,30 m utv. / ~3,00 m innv.)</h3>
+            </div>
+            <div class="post-est">~295 000 kr <small>Inkl. fjellpigging NV &amp; Ø700 brønnkum</small></div>
+          </div>
+          <ul class="post-bullets">
+            <li><strong>Full kjeller under nytt <code>6,00 × 3,30 m</code> nord-tilbygg (~14,5 m² netto + trappeløp):</strong> Utgraving inkl. kontrollert fjellpigging / hydraulisk kiling mot NV-fjell, komprimert pukksåle (<code>15–20 cm</code> <code>11–16 mm</code> i duk N2), <code>200 mm</code> EPS, radonmembran, armert gulvstøp (<code>C+24,4</code> / <code>+23,7</code> NN2000) og <code>30 cm</code> isolerte kjellervegger.</li>
+            <li><strong>Innvendig <code>Ø700 mm</code> brønnkum i gulvnivå (<code>U.01</code> NV):</strong> Eksisterende 2018 bergvarme-borehull (<code>BH1?</code>) innlemmes inne i ny nord-kjeller med vanntett og <strong>radon-/gasstett Ø700 kum + inspeksjonslokk i gulvnivå</strong> (full fremtidig servicetilgang!).</li>
+            <li><strong>Flat bakkenivå-adkomst øst (<code>Z = 0,00</code> / <code>C+26,4</code> — 0 grop, 0 utetrinn, 0 snøsmelting!):</strong> Utsparing for <code>M11</code> (<code>110×210</code>) ytterdør rett på bakkenivå øst inn til flatt repos + bærende/skillende trappevegg langs nordre stripe for <code>10</code> innvendige trinn ned (Ø→V, 20/24 cm) til <code>U.01</code> kjellerentré og <code>M10</code> åpning inn i eksisterende <code>U.02 Gang</code>.</li>
+          </ul>
+        </div>
+
+        <!-- POST 6 -->
+        <div class="post-card">
+          <div class="post-head">
+            <div>
+              <div class="post-badges">
+                <span class="p-badge pb-code">POST 6</span>
+                <span class="p-badge pb-permit">📄 Krever IG</span>
+                <span class="p-badge pb-b">🧾 Faktura B — Tilbygg</span>
+              </div>
+              <h3 class="post-title">Ringmur Vest (+76 cm) &amp; Betongsaging for 3 Helt Like Lysgraver Øst</h3>
+            </div>
+            <div class="post-est">~155 000 kr <small>~55 k ringmur + ~100 k 3× lysgraver</small></div>
+          </div>
+          <ul class="post-bullets">
+            <li><strong>Frostsikker såle/ringmur vest (<code>+76 cm</code> vest for eksist. <code>U.10</code>):</strong> Armert såle og ringmur under ny <code>4,77 × 3,00 m</code> to-etasjes vestfløy (inkl. kontrollert tilpasning mot NV-fjell).</li>
+            <li><strong>Betongsaging &amp; 3 helt like drenerte betong-lysgraver øst:</strong> Saging av <code>3</code> stk. <code>120 × 80 cm</code> åpninger i eksisterende østgrunnmur (<code>U.04 Bad</code>, <code>U.05 Stue</code>, <code>U.06/U.07 Sov</code> — TEK17 rømningsvinduer), montering av 3 like <code>75 cm</code> dype betong-lysgraver tilkoblet 2023-drenering og jevn terrengplanering til <code>C+26,4</code>.</li>
+          </ul>
+        </div>
+
+        <!-- POST 7 -->
+        <div class="post-card">
+          <div class="post-head">
+            <div>
+              <div class="post-badges">
+                <span class="p-badge pb-code">POST 7</span>
+                <span class="p-badge pb-free">✅ Søknadsfritt</span>
+                <span class="p-badge pb-split">🧾 Splittes A (eksist./stillas) / B (utv.)</span>
+              </div>
+              <h3 class="post-title">Innkjøring, Tun (~235 m²), Øst-trompet (R = 6 m), Trekkerør &amp; Stillas-planering</h3>
+            </div>
+            <div class="post-est">~65 000 kr <small>Bærelag 32t + stillasunderlag</small></div>
+          </div>
+          <ul class="post-bullets">
+            <li><strong>Flat, vintertrygg kotelinje (<code>+25,45</code>–<code>+25,60</code> NN2000):</strong> Fiberduk N3 + <code>30–40 cm</code> komprimert <code>0–63 mm</code> pukk dimensjonert for 32-tonns betong-/kranbil. <strong>+7 cm vei-avskjæringsrygg</strong> rett innenfor Myrteveien (<code>+25,72</code>) + kontinuerlig <code>2,5–3 %</code> fall mot østplenen (LOD).</li>
+            <li><strong>Avkjørsel &amp; henger-ryggelomme:</strong> <code>5,5–6,0 m</code> hals + <strong>øst-trompet R = 6,0 m</strong> ned bakken foran lyktestolpe (<code>≥ 0,5–0,8 m</code> gravefri sone mot stolpefundament!) + <code>4–5 m</code> slakt planert ryggelomme øst i 4 m-gapet mot fremtidig garasje.</li>
+            <li><strong>Trekkerør før komprimering:</strong> <code>Ø110 mm</code> strøm-/elbilrør til fremtidig garasje SV-hjørne + <code>Ø50 mm</code> til utelys/styring.</li>
+            <li><strong>Stillas-planering rundt hele 1946-huset (Faktura A):</strong> Enkel rydding/avretting av fast underlag rundt eksisterende fasader slik at tømrer får godkjent fasadestillas i <code>DP03A</code>.</li>
+          </ul>
+        </div>
+
+        <!-- OPSJON G -->
+        <div class="post-card" style="border-style: dashed; border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.04);">
+          <div class="post-head">
+            <div>
+              <div class="post-badges">
+                <span class="p-badge pb-b">🏗️ SEPARAT OPSJON G (DP11A)</span>
+                <span class="p-badge pb-permit">📄 Krever IG + BH2-sjekk</span>
+              </div>
+              <h3 class="post-title">Samkjørt Garasjekjeller i NØ (6,9 × 9,9 m m/ Hulldekke)</h3>
+            </div>
+            <div class="post-est">~490 000 kr <small>Sparer ~90 k i rigg/masse hvis tatt nå!</small></div>
+          </div>
+          <ul class="post-bullets">
+            <li>Utgraving/fjelluttak NØ (<code>1,2–1,8 m</code>), gravitasjonsdren (<code>&lt; +23,0</code>), skrå NØ-utkjøring (<code>3,0 m</code> port i kjeller NØ), armert betongkjeller (<code>+23,25</code>, <code>H = 2,35 m</code>), bærende <code>25 cm</code> hulldekke (<code>+25,8</code> / <code>C+26,5</code>) m/ midlertidig tetting og port-drensrenne.</li>
+            <li><strong>Prises på egen linje</strong> slik at tiltakshaver fritt kan beslutte samkjøring etter at tilbud og <code>BH2</code>-posisjon er avklart (tre-overbygg tas senere som egeninnsats i <code>DP11B</code>).</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 3: Interaktivt Prisskjema & Sammenligning (3 entreprenører) -->
+    <section class="card" id="prisskjema" style="margin-bottom: 3rem; padding: 2.2rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <span style="font-size:0.78rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.1em;">
+            3. PRISSKJEMA &amp; INTERAKTIV TILBUDSSAMMENLIGNING (LAGRES LOKALT)
+          </span>
+          <h2 class="section-title" style="font-size:1.85rem; margin-top:0.3rem;">Sammenlign opptil 3 grunnentreprenører (eks. mva)</h2>
+          <p class="section-desc" style="margin-bottom:0;">Skriv inn priser <strong>eks. mva</strong> fra innkomne tilbud — tabellen regner automatisk ut <strong>Faktura A (vedlikehold)</strong>, <strong>Faktura B</strong>, <strong>Sum eks. mva</strong> og <strong>Total inkl. 25 % mva</strong>!</p>
+        </div>
+        <button class="btn-outline-action no-print" onclick="resetBids()" style="padding:0.55rem 0.95rem; font-size:0.82rem;">
+          <i data-lucide="rotate-ccw" style="width:14px;"></i> Nullstill priser
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tender-table" id="bidTable">
+          <thead>
+            <tr>
+              <th>Post</th>
+              <th>Beskrivelse</th>
+              <th>Faktura</th>
+              <th style="text-align:right;">Vårt est. (inkl. mva)</th>
+              <th style="text-align:right;"><input class="bid-name-input" id="name-0" value="Tilbyder 1" oninput="saveBids()"></th>
+              <th style="text-align:right;"><input class="bid-name-input" id="name-1" value="Tilbyder 2" oninput="saveBids()"></th>
+              <th style="text-align:right;"><input class="bid-name-input" id="name-2" value="Tilbyder 3" oninput="saveBids()"></th>
+            </tr>
+          </thead>
+          <tbody id="bidBody"></tbody>
+        </table>
+      </div>
+
+      <div class="alert-box info">
+        <strong>Regulerbare enhetspriser som ALLTID bes oppgitt i tilbudet (ved eventuelle tillegg):</strong>
+        Gravemaskin 8–15 t inkl. fører (kr/t) • Kontrollert fjellpigging / hydraulisk kiling utover anslått NV-fjell (kr/m³ eller kr/t) • 3-/4-akslet tippbil (kr/t) • Pukk / grus levert (kr/tonn) • Deponiavgift leire/stein (kr/tonn).
+      </div>
+    </section>
+
+    <!-- Section 4: Kritiske Koter & Befaringssjekkliste -->
+    <section class="card" style="margin-bottom: 3rem; padding: 2.2rem;">
+      <span style="font-size:0.78rem; font-weight:800; color:#f59e0b; text-transform:uppercase; letter-spacing:0.1em;">
+        4. KRITISKE KOTER &amp; SJEKKLISTE FOR BEFARING PÅ TOMTA
+      </span>
+      <h2 class="section-title" style="font-size:1.85rem; margin-top:0.3rem;">Koter (Kartverket DTM1 NN2000 / Byggesak C-kote)</h2>
+
+      <div class="table-wrap">
+        <table class="tender-table" style="min-width:580px;">
+          <thead>
+            <tr>
+              <th>Punkt / nivå</th>
+              <th>DTM1 (NN2000)</th>
+              <th>Byggesak C-kote</th>
+              <th>Teknisk krav for utførelse</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Gulv 1. etasje / ny inngangsportal</strong></td><td>+26,10</td><td><strong>C+26,80</strong></td><td>2 lave trinn (0,40 m) fra nordre gangplass</td></tr>
+            <tr><td><strong>Flat øst-inngang ALT 4 / terreng ved hus</strong></td><td>+25,70</td><td><strong>C+26,40</strong></td><td>M11 dør Z=0,00 (0 grop!) • fall ≥ 2 % vekk fra vegg</td></tr>
+            <tr><td><strong>Myrteveien ved avkjørsel → avskjæringsrygg</strong></td><td>+25,65 → +25,72</td><td>C+26,35 → C+26,42</td><td>+7 cm diskret rygg hindrer veivann inn på tunet</td></tr>
+            <tr><td><strong>Tun / snusone (midt) → østplen LOD</strong></td><td><strong>+25,45–+25,55</strong></td><td><strong>C+26,15–C+26,25</strong></td><td>Flatt (1,5–2 % N–S), 2,5–3 % fall ut på østplen (LOD)</td></tr>
+            <tr><td><strong>Nytt kjellergulv (ALT 4 nord &amp; U.13 sør)</strong></td><td>+23,70</td><td><strong>C+24,40</strong></td><td>200 mm EPS + radonmembran + armert betongplate</td></tr>
+            <tr><td><strong>Senket drenskum nord (-15 cm, KUN drens)</strong></td><td>+23,30–+23,40</td><td><strong>C+24,00–C+24,10</strong></td><td>Eget gravitasjonsutløp øst (ingen tak-/overvann hit!)</td></tr>
+            <tr><td><strong>Separat Ø110 OV-rør → egen steinkiste (LOD)</strong></td><td>+24,10 → +23,20</td><td>C+24,80 → C+23,90</td><td>Taknedløp + portrenne (100 % adskilt fra drenskum)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:2rem; margin-bottom:0.4rem; color:var(--text-heading);">Befaringssjekkliste (kryss av under befaring — lagres lokalt)</h3>
+      <div class="check-list" id="siteChecklist"></div>
+    </section>
+
+    <!-- Section 5: Klikkbart Tegningsgrunnlag -->
+    <section class="card" id="tegninger" style="margin-bottom: 4rem; padding: 2.2rem;">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+        5. TEGNINGSGRUNNLAG FOR ENTREPRENØR (KLIKK FOR FULL SKJERM / PDF)
+      </span>
+      <h2 class="section-title" style="font-size:1.85rem; margin-top:0.3rem;">Alle relevante tegninger samlet på ett sted</h2>
+      <p class="section-desc">Alle lenker nedenfor fungerer direkte når du deler <code>https://myrteveien.no/grunnarbeider.html</code> med entreprenører.</p>
+
+      <div class="drawings-mini-grid">
+        <div class="mini-drawing-card">
+          <img src="assets/images/drawings/plan_konsolidering_kjeller.png" alt="Kjellerplan ALT 4 + U.13" class="mini-drawing-img" onclick="openLightbox(this.src, 'Kjellerplan (ALT 4 6,00×3,30 m nord + U.13 +3,04 m sør + 3 lysgraver + Ø700 BH1?-kum)')">
+          <div class="mini-drawing-body">
+            <div>
+              <div class="mini-drawing-title">1. Kjellerplan — ALT 4 Nord + U.13 Sør + 3 Lysgraver</div>
+              <div class="mini-drawing-desc">Eksakte mål på 6,00×3,30 m nord-kjeller m/ Ø700 brønnkum &amp; flat Z=0,00 øst-inngang, +3,04 m forberedt sør-kjeller U.13, +76 cm ringmur vest og 3 like øst-lysgraver.</div>
+            </div>
+            <div class="mini-drawing-links">
+              <a href="assets/images/drawings/plan_konsolidering_kjeller.png" target="_blank" rel="noopener">Åpne PNG ↗</a>
+              <a href="assets/images/drawings/byggesak_plan_kjeller_1_100.pdf" target="_blank" rel="noopener">Byggesak 1:100 PDF ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-drawing-card">
+          <img src="assets/images/drawings/modell_innkjoring_nord.png" alt="Modell Innkjøring, Koter & Vannhåndtering" class="mini-drawing-img" onclick="openLightbox(this.src, 'Kalibrert Innkjørings-, Kote-, Bøk-vern (R=6 m) & Overvannsmodell Nord')">
+          <div class="mini-drawing-body">
+            <div>
+              <div class="mini-drawing-title">2. Innkjøring, Koter, Bøk-vern (R=6 m) &amp; Overvann (LOD)</div>
+              <div class="mini-drawing-desc">DTM1/C-koter på tunet (+25,45–+25,60), +7 cm vei-avskjæringsrygg, NØ-fall til østplen LOD, gravefri bøk-sone og trekkerør til fremtidig garasje.</div>
+            </div>
+            <div class="mini-drawing-links">
+              <a href="assets/images/drawings/modell_innkjoring_nord.png" target="_blank" rel="noopener">Åpne PNG ↗</a>
+              <a href="assets/images/drawings/modell_innkjoring_nord.pdf" target="_blank" rel="noopener">Last ned PDF ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-drawing-card">
+          <img src="assets/images/drawings/skisse_avkjorsel_varetransport_1_100.png" alt="Avkjørsel og sporing 1:100" class="mini-drawing-img" onclick="openLightbox(this.src, 'Avkjørsel mot Myrteveien & Sporing 1:100 (Øst-trompet R=6,0 m foran lyktestolpe)')">
+          <div class="mini-drawing-body">
+            <div>
+              <div class="mini-drawing-title">3. Avkjørsel &amp; Sporing 1:100 (Øst-trompet R = 6,0 m)</div>
+              <div class="mini-drawing-desc">Viser 6,0 m avkjørselshals, R=6 m øst-trompet foran lyktestolpen (for 10 m kran-/betongbil) og 4–5 m henger-ryggelomme øst.</div>
+            </div>
+            <div class="mini-drawing-links">
+              <a href="assets/images/drawings/skisse_avkjorsel_varetransport_1_100.png" target="_blank" rel="noopener">Åpne PNG ↗</a>
+              <a href="assets/images/drawings/byggesak_situasjonsplan_1_500.pdf" target="_blank" rel="noopener">Situasjonsplan 1:500 PDF ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-drawing-card">
+          <img src="assets/images/drawings/plan_teknisk_kjeller.png" alt="Tekniske føringer kjeller" class="mini-drawing-img" onclick="openLightbox(this.src, 'Teknisk Kjellerplan — Ny 32 mm vannledning til U.11, 4&quot; soil, S3 og drenering')">
+          <div class="mini-drawing-body">
+            <div>
+              <div class="mini-drawing-title">4. Teknisk Kjellerplan — Vann (32 mm), Soil &amp; Sjakter</div>
+              <div class="mini-drawing-desc">Viser inntak ny 32 mm PE100 vannledning til U.11 teknisk rom, eksisterende 4" hovedsoil ut øst og S3 våtsjakt i 15 cm Leca-veggen.</div>
+            </div>
+            <div class="mini-drawing-links">
+              <a href="assets/images/drawings/plan_teknisk_kjeller.png" target="_blank" rel="noopener">Åpne PNG ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-drawing-card">
+          <img src="assets/images/drawings/arkiv_1989_kloakk_synkekum.jpg" alt="Arkiv 1989 Kloakk & Synkekum" class="mini-drawing-img" onclick="openLightbox(this.src, 'Arkivskisse 1989 — Steinsatt synkekum (mulig OV-steinkiste) & tørrkum øst/NØ')">
+          <div class="mini-drawing-body">
+            <div>
+              <div class="mini-drawing-title">5. Arkiv 1989 — Synkekum &amp; Tørrkum i Østskråning</div>
+              <div class="mini-drawing-desc">Historisk plassering av gammel steinsatt synkekum (50×50 luke) og tørrkum som kontrolleres under graving for mulig gjenbruk som OV-steinkiste.</div>
+            </div>
+            <div class="mini-drawing-links">
+              <a href="assets/images/drawings/arkiv_1989_kloakk_synkekum.jpg" target="_blank" rel="noopener">Åpne JPG ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-drawing-card">
+          <img src="assets/images/drawings/perspektiv_3d_konsolidering_so.png" alt="3D Sør-Øst U.13 og 3 lysgraver" class="mini-drawing-img" onclick="openLightbox(this.src, '3D Sør-Øst — U.13 forberedt sør-kjeller under 11,9 m² Syd-veranda + 3 like øst-lysgraver')">
+          <div class="mini-drawing-body">
+            <div>
+              <div class="mini-drawing-title">6. 3D Sør-Øst — U.13 Sør-kjeller &amp; 3 Like Lysgraver</div>
+              <div class="mini-drawing-desc">Viser hvordan U.13 sør-kjeller bærer søylene til 3,04 m Syd-veranda og hvordan østfasaden får 3 symmetriske 120×80 lysgraver (ingen lysgrav på U.13 nå).</div>
+            </div>
+            <div class="mini-drawing-links">
+              <a href="assets/images/drawings/perspektiv_3d_konsolidering_so.png" target="_blank" rel="noopener">3D Sør-Øst ↗</a>
+              <a href="assets/images/drawings/perspektiv_3d_konsolidering_no.png" target="_blank" rel="noopener">3D Nord-Øst ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <img id="lightboxImg" src="" alt="Tegning i full størrelse">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const BID_POSTS = [
+      { id: "p1", code: "1.0", name: "Rigg, drift, kabel-/brønnsikring (BH1/BH2), massetransport & bøk-vern (R=6 m)", tax: "A/B", est: 65000, opt: false },
+      { id: "p2", code: "2.0", name: "Fullføre drenering 1946-mur (Platon/XPS), senke drenskum -15 cm + separat Ø110 OV-rør/steinkiste", tax: "A", est: 145000, opt: false },
+      { id: "p3", code: "3.0", name: "Ny 32 mm PE100 vannledning fra stoppekran vest (13,3 m) frostfritt + Doyma-hylse inn i U.11", tax: "A", est: 55000, opt: false },
+      { id: "p4a", code: "4.1", name: "Riving sprukket mur vest + utlutt U-støttemur sør (4×8,66 m) [Ref. tenkt vedlikehold Faktura A]", tax: "A", est: 160000, opt: false },
+      { id: "p4b", code: "4.2", name: "Sør-kjeller U.13 (+3,04 m, ~21,6 m²): netto tillegg utgraving, betongvegger, isolert dekke & klargjorte utsparinger", tax: "B", est: 140000, opt: false },
+      { id: "p5", code: "5.0", name: "ALT 4 Nord-kjeller (6,00×3,30 m): utgraving/fjellpigging NV, 200 EPS, radon, gulv/vegger, Ø700 BH1?-kum & flat Z=0,00 øst", tax: "B", est: 295000, opt: false },
+      { id: "p6", code: "6.0", name: "Ringmur vest (+76 cm) + betongsaging & 3 helt like 75 cm drenerte betong-lysgraver øst (120×80)", tax: "B", est: 155000, opt: false },
+      { id: "p7", code: "7.0", name: "Innkjøring/tun (~235 m²), 0–63 pukk (32t), +7 cm rygg, Ø-trompet R=6 m, trekkerør & stillas-planering", tax: "A/B", est: 65000, opt: false },
+      { id: "optG", code: "OPSJ G", name: "SEPARAT OPSJON (DP11A): Samkjørt 6,9×9,9 m garasjekjeller NØ (+23,25) m/ 25 cm hulldekke (+25,8)", tax: "B", est: 490000, opt: true }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: "c1", title: "Kabelpåvisning (Geomatikk / Ledningsportalen)", desc: "Påvise 400V hovedkabel (2018), fiber, garasjekabel og eksisterende 1946 vannledning/stoppekran vest." },
+      { id: "c2", title: "Nøyaktig lokalisering av bergvarmebrønner BH1 & BH2 (2018)", desc: "Finne 2018-rapport / NGU GRANADA og lokalisere kollektorslanger + rørtopp BH1 (skal inn i Ø700 kum i U.01!)." },
+      { id: "c3", title: "Fjellsjekk i NV-hjørnet & ved +76 cm ringmur vest", desc: "Vise entreprenør kjent fjell ved NV-hjørnet slik at fjellpigging/kiling prises realistisk uten overraskelser." },
+      { id: "c4", title: "Merke opp R = 6,0 m gravefri rotsone rundt gammel bøk", desc: "Avtale fysisk inngjerding og anleggsvei øst for bøka før første maskin ankommer." },
+      { id: "c5", title: "Sjekke nordre drenskum (-15 cm) + 1989-synkekum øst", desc: "Verifisere fall til gravitasjonsutløp og om gammel synkekum kan brukes som separat OV-steinkiste." },
+      { id: "c6", title: "Koordinere rørlegger (Del 1) på ny 32 mm PE100 vannledning", desc: "Sørge for at rørlegger og graver samkjører Doyma-hylse og innvendig hovedstoppekran i U.11." },
+      { id: "c7", title: "Avklare søknadsstatus (IG for ALT 4 / U.13 / lysgraver / Opsjon G)", desc: "Bekrefte at alt søknadspliktig betongarbeid starter først etter godkjent IG fra Tønsberg kommune." }
+    ];
+
+    const BID_KEY = "m6_grunn_bids_v1";
+    const CHK_KEY = "m6_grunn_chk_v1";
+
+    function fmtKr(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " kr";
+    }
+
+    function loadState(key, def) {
+      try { return JSON.parse(localStorage.getItem(key)) || def; } catch { return def; }
+    }
+
+    function renderBidTable() {
+      const st = loadState(BID_KEY, { names: ["Tilbyder 1", "Tilbyder 2", "Tilbyder 3"], vals: {} });
+      [0, 1, 2].forEach(i => {
+        const el = document.getElementById("name-" + i);
+        if (el && st.names && st.names[i]) el.value = st.names[i];
+      });
+
+      const tbody = document.getElementById("bidBody");
+      const rows = BID_POSTS.map(p => {
+        const badge = p.tax === "A"
+          ? `<span class="p-badge pb-a">Faktura A</span>`
+          : p.tax === "B"
+            ? `<span class="p-badge pb-b">Faktura B</span>`
+            : `<span class="p-badge pb-split">Splitt A/B</span>`;
+        const inputs = [0, 1, 2].map(i => {
+          const v = (st.vals[p.id] && st.vals[p.id][i]) || "";
+          return `<td style="text-align:right;"><input class="bid-input" type="number" step="1000" min="0" placeholder="eks. mva" id="b-${p.id}-${i}" value="${v}" oninput="saveBids()"></td>`;
+        }).join("");
+        return `<tr class="${p.opt ? "opt-row" : ""}">
+          <td><strong>${p.code}</strong></td>
+          <td>${p.name}</td>
+          <td>${badge}</td>
+          <td style="text-align:right; white-space:nowrap;">${fmtKr(p.est)}</td>
+          ${inputs}
+        </tr>`;
+      }).join("");
+
+      tbody.innerHTML = rows + `
+        <tr class="sum-row">
+          <td colspan="3">SUM HOVEDPAKKE (Post 1–7, ekskl. Opsjon G) — EKS. MVA</td>
+          <td style="text-align:right;">864 000 kr</td>
+          <td style="text-align:right;" id="sum-ex-0">–</td>
+          <td style="text-align:right;" id="sum-ex-1">–</td>
+          <td style="text-align:right;" id="sum-ex-2">–</td>
+        </tr>
+        <tr class="sum-row">
+          <td colspan="3">SUM HOVEDPAKKE (Post 1–7) — INKL. 25 % MVA</td>
+          <td style="text-align:right;">1 080 000 kr</td>
+          <td style="text-align:right;" id="sum-inc-0">–</td>
+          <td style="text-align:right;" id="sum-inc-1">–</td>
+          <td style="text-align:right;" id="sum-inc-2">–</td>
+        </tr>
+        <tr class="opt-row">
+          <td colspan="3"><strong>SUM INKL. OPSJON G (Garasjekjeller NØ) — INKL. 25 % MVA</strong></td>
+          <td style="text-align:right;"><strong>1 570 000 kr</strong></td>
+          <td style="text-align:right; font-weight:800;" id="sum-opt-0">–</td>
+          <td style="text-align:right; font-weight:800;" id="sum-opt-1">–</td>
+          <td style="text-align:right; font-weight:800;" id="sum-opt-2">–</td>
+        </tr>`;
+      recalcBids();
+    }
+
+    function saveBids() {
+      const names = [0, 1, 2].map(i => document.getElementById("name-" + i).value || ("Tilbyder " + (i + 1)));
+      const vals = {};
+      BID_POSTS.forEach(p => {
+        vals[p.id] = [0, 1, 2].map(i => {
+          const v = document.getElementById(`b-${p.id}-${i}`).value;
+          return v === "" ? "" : Number(v);
+        });
+      });
+      localStorage.setItem(BID_KEY, JSON.stringify({ names, vals }));
+      recalcBids();
+    }
+
+    function recalcBids() {
+      const totals = [0, 0, 0];
+      const hasAny = [false, false, false];
+      const optTotals = [0, 0, 0];
+      BID_POSTS.forEach(p => {
+        [0, 1, 2].forEach(i => {
+          const el = document.getElementById(`b-${p.id}-${i}`);
+          const v = el && el.value !== "" ? Number(el.value) : 0;
+          if (el && el.value !== "") hasAny[i] = true;
+          if (!p.opt) totals[i] += v;
+          optTotals[i] += v;
+        });
+      });
+      const validTotals = totals.map((t, i) => hasAny[i] ? t : Infinity);
+      const minVal = Math.min(...validTotals);
+      [0, 1, 2].forEach(i => {
+        const exEl = document.getElementById("sum-ex-" + i);
+        const incEl = document.getElementById("sum-inc-" + i);
+        const optEl = document.getElementById("sum-opt-" + i);
+        exEl.classList.remove("best-bid");
+        incEl.classList.remove("best-bid");
+        if (!hasAny[i]) {
+          exEl.textContent = "–";
+          incEl.textContent = "–";
+          optEl.textContent = "–";
+        } else {
+          exEl.textContent = fmtKr(totals[i]);
+          incEl.textContent = fmtKr(totals[i] * 1.25);
+          optEl.textContent = fmtKr(optTotals[i] * 1.25);
+          if (totals[i] === minVal && minVal > 0 && validTotals.filter(x => x < Infinity).length > 1) {
+            exEl.classList.add("best-bid");
+            incEl.classList.add("best-bid");
+          }
+        }
+      });
+    }
+
+    function resetBids() {
+      localStorage.removeItem(BID_KEY);
+      renderBidTable();
+    }
+
+    function renderChecklist() {
+      const saved = loadState(CHK_KEY, {});
+      const wrap = document.getElementById("siteChecklist");
+      wrap.innerHTML = CHECKLIST_ITEMS.map(item => `
+        <label class="check-item">
+          <input type="checkbox" ${saved[item.id] ? "checked" : ""} onchange="toggleChk('${item.id}', this.checked)">
+          <div>
+            <strong>${item.title}</strong><br>
+            <span>${item.desc}</span>
+          </div>
+        </label>`).join("");
+    }
+
+    function toggleChk(id, val) {
+      const saved = loadState(CHK_KEY, {});
+      saved[id] = val;
+      localStorage.setItem(CHK_KEY, JSON.stringify(saved));
+    }
+
+    function copyFullRfq() {
+      const text = [
+        "TILBUDSFORESPØRSEL — ENTREPRISE 1: GRUNNARBEID, DRENERING, NY VANNLEDNING & KJELLERE (DP02)",
+        "Prosjekt: Myrteveien 6, 3152 Tolvsrød (Gnr 140 / Bnr 371, Tønsberg kommune)",
+        "Komplett anbudsside m/ tegninger, koter og prisskjema: https://myrteveien.no/grunnarbeider.html",
+        "",
+        "Hei,",
+        "Vi skal gjennomføre en totalrehabilitering av enebolig (1946) i Myrteveien 6 på Tolvsrød, og ønsker tilbud og befaring på første entreprise — grunnarbeid, VA/drenering, støttemurer og betongkjellere — mens byggesøknad (IG) og øvrige planer fullføres parallelt.",
+        "",
+        "HOVEDOMFANG (bes priset per post ekskl. mva, med splitt på Faktura A: Vedlikehold og Faktura B: Nybygg/tilbygg):",
+        "1. Rigg, drift, kabel-/brønnsikring (2018 bergvarmebrønner BH1 & BH2) og fysisk inngjerding av gammel bøk (R = 6,0 m gravefri rotsone).",
+        "2. Fullføre drenering & fuktsikring (Platon + 100–150 mm XPS) på nord-/vestvegg av 1946-grunnmur + senke eksist. drenskum nord -15 cm (KUN drensvann) + separat tett Ø110 overvannsrør/sandfang til egen steinkiste på østplenen (TEK17 § 13-14). [Faktura A]",
+        "3. Ny 32 mm PE100 vannledning fra eksisterende stoppekran vest (13,3 m-linjen) frostsikkert i grøft (evt. XPS over NV-fjell) + vanntett Doyma-hylse inn i teknisk rom U.11. [Faktura A]",
+        "4. Støttemurer & Forberedt Sør-kjeller U.13 (+3,04 m × 8,50 m = ~21,6 m²): Riving sprukket mur vest + riving utlutt gammel U-støttemur sør (4,0×8,66 m) + støping av vanntett sør-kjeller med isolert bærende betongdekke (bærer begge søylene til 3,04 m Syd-veranda) + klargjorte utsparinger i mur for fremtidig 120×80 østvindu og M11 kjellerdør SØ. (Oppgi gjerne referansepris for ren ny U-støttemur + dekke for skattemessig vedlikeholdsdokumentasjon!). [Splitt A/B]",
+        "5. Full Kjeller under nytt ALT 4 Nord-tilbygg (6,00 × 3,30 m utv. / ~3,00 m innv.): Utgraving inkl. kontrollert fjellpigging ved kjent NV-fjell, pukksåle, 200 mm EPS, radonmembran, gulvstøp (C+24,4), 30 cm isolerte vegger, innvendig Ø700 radon-/gasstett brønnkum over BH1? i U.01, flat bakkenivå-adkomst øst (Z=0,00 / M11 — ingen utvendig grop/trapp!) og M10 åpning inn i U.02. [Faktura B]",
+        "6. Frostsikker såle/ringmur vest (+76 cm) + betongsaging og montering av 3 helt like 75 cm drenerte betong-lysgraver øst (120×80 rømningsvinduer, koblet til 2023-dren). [Faktura B]",
+        "7. Innkjøring & tun (~235 m²): Flatt bærelag 0–63 pukk for 32-tonns kranbil (+25,45–+25,60 NN2000), +7 cm avskjæringsrygg mot Myrteveien, R=6 m øst-trompet foran lyktestolpe, Ø110 trekkerør til fremtidig garasje og enkel stillas-planering rundt eksisterende fasader. [Splitt A/B]",
+        "",
+        "SEPARAT PRISET OPSJON:",
+        "- Opsjon G (DP11A): Samkjørt graving/fjelluttak og betongkjeller for ny 6,9 × 9,9 m garasje i NØ (+23,25, H=2,35 m, NØ-port 3,0 m) med bærende 25 cm hulldekke (+25,8).",
+        "",
+        "TEGNINGER & DOKUMENTASJON:",
+        "- Komplett anbudsside: https://myrteveien.no/grunnarbeider.html",
+        "- Kjellerplan (ALT 4 + U.13 + 3 lysgraver): https://myrteveien.no/assets/images/drawings/plan_konsolidering_kjeller.png",
+        "- Innkjøring, koter & vannhåndtering: https://myrteveien.no/assets/images/drawings/modell_innkjoring_nord.pdf",
+        "- Sporing avkjørsel 1:100: https://myrteveien.no/assets/images/drawings/skisse_avkjorsel_varetransport_1_100.png",
+        "- Teknisk kjellerplan (32 mm vann / soil): https://myrteveien.no/assets/images/drawings/plan_teknisk_kjeller.png",
+        "",
+        "Ta gjerne kontakt for å avtale befaring på tomta — oppgi også regulerbare timepriser for gravemaskin, fjellpigging/kiling og tippbil.",
+        "",
+        "Mvh. Magnus Kirø (tlf. 917 48 566)"
+      ].join("\n");
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("btnCopyRfq");
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<i data-lucide="check" style="width:17px;"></i> Kopiert til utklippstavle — lim rett inn i e-post!`;
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => { btn.innerHTML = orig; if (window.lucide) lucide.createIcons(); }, 2800);
+      });
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption || "";
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+    function closeLightbox(e) {
+      if (e.target.id === "lightboxModal" || e.target.classList.contains("lightbox-close")) {
+        document.getElementById("lightboxModal").classList.remove("open");
+      }
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") document.getElementById("lightboxModal").classList.remove("open");
+    });
+
+    renderBidTable();
+    renderChecklist();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
