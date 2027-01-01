@@ -10,9 +10,9 @@
 - **5-årsdato for sammenhengende regnskapsligning:** **1. oktober 2027**.
 - **Planlagt gjennomføring:**
   - **Vår–Sommer 2027:** Søknadsfri tomterydding og kjellerklargjøring (med leieboere i boligen).
-  - **September 2027 (mens 1. etg-leieboere er på ferie):** Drenering av eksisterende grunnmur + utvendig grunnarbeid (`DP02`), samt evt. Del 1 rør/el i kjeller.
-  - **1. desember 2027 – juni 2028:** Hovedbygging etter at leieboerne har flyttet ut (tett bygg, takomlegging, kledning, erstatningsvinduer, rør, innvendig oppussing 1.+2. etg + moderate tilbygg nord og vest).
-  - **Juli 2028 (ideelt, senest jul 2028):** Eiers offisielle tilbakeflytting og folkeregistrerte adresseendring.
+  - **September–Oktober 2027 (koordinert med leieboer-ferie & 5-årsdato 1. okt 2027):** Drenering av eksisterende grunnmur + utvendig grunnarbeid (`DP02`), samt evt. Del 1 rør/el i kjeller.
+  - **1. april 2028 – okt/nov 2028 (Vår 2028 oppstart):** Hovedbygging etter at leieboerne har flyttet ut 31. mars 2028 (tett bygg i tørt vårvær, takomlegging, kledning, erstatningsvinduer, rør, innvendig oppussing 1.+2. etg + moderate tilbygg nord og vest).
+  - **Høst 2028 (oktober/november 2028, senest jul 2028):** Eiers offisielle tilbakeflytting og folkeregistrerte adresseendring *(trygt etter 1. juli 2028!)*.
 
 ## 2. Estimert vedlikeholdsgrunnlag (Kjerne `DP00–DP06`)
 Samtlige leverandører bes splitte både tilbud og faktura i:
@@ -33,8 +33,8 @@ Samtlige leverandører bes splitte både tilbud og faktura i:
 ## 3. Fire konkrete spørsmål til advokaten
 1. **5-års avkortningsregelen (`Skatteloven § 7-10`):** Bekreft om tidligere egen botid før 01.10.2022 utløser 5-års avkortning, og om vedlikehold som utføres **etter 1. oktober 2027** (over 5 år sammenhengende utleid) gir **100 % uavkortet fradrag** — samt hvordan drenering i september 2027 (rett før 5-årsdagen) behandles.
 2. **Overgang fra regnskapsligning til fritaksligning i innflyttingsåret (2028):**
-   - Når leieboerne flytter ut **1. desember 2027** og vedlikeholdet pågår **desember 2027 – juni 2028** før eier flytter inn **juli 2028**: Står retten til vedlikeholdsfradrag seg fullt ut for både 2027 og 1. halvår 2028 («sette huset tilbake i stand etter utleie før tilbakeflytting»), eller bør mest mulig rent vedlikehold (tak, kledning, drenering, rør) ferdigstilles og faktureres i **2027** (eller mens leieboerne bor der)?
-   - Spiller skjæringsdatoen **1. juli 2028** (halvårsregelen for regnskapsligning vs. fritaksligning i 2028!) en avgjørende rolle for fradragsretten i 2028? *(Dvs. bør innflytting registreres **etter 1. juli 2028** så boligen er regnskapslignet mer enn halvparten av 2028?)*
+   - Med planlagt oppstart **vår 2028 (1. april 2028)** er boligen faktisk utleid og genererer leieinntekt i **Q1 2028 (jan–mar)**, deretter pågår vedlikehold og ombygging **april – okt/nov 2028** før eier flytter inn **høst 2028 (okt/nov, trygt etter 1. juli 2028)**: Bekreft at boligen dermed forblir **regnskapslignet hele 2028** (under halvparten av året som egen bolig) og at retten til uavkortet vedlikeholdsfradrag står seg fullt ut for både høst 2027 og hele 2028 («sette huset tilbake i stand etter utleie før tilbakeflytting»).
+   - Bekreft eventuelle formkrav rundt eksakt innflyttingsdato og folkeregistrert melding høsten 2028 (samt om enkelte vedlikeholdsposter som drenering/grunnarbeid i 2027 bør faktureres etter 1. oktober 2027).
 3. **Dokumentasjonskrav for «tenkt vedlikehold» & `Faktura A/B`-splitt:** Er komplett før-fotodokumentasjon av dagens 1946-tilstand + tydelig splittede tilbud og fakturaer fra hver leverandør (`Faktura A: Vedlikehold` / `Faktura B: Påkostning`) tilstrekkelig dokumentasjon overfor Skatteetaten?
 4. **Samspill med Enova-støtte (`~57 000 kr` Pri 1 / `~77 000 kr` med valgfri H2O-peis):** Bekreft at når Enova-støtten søkes utelukkende på **rene påkostninger** (utvendig etterisolering, balansert ventilasjon, samt ev. valgfri H2O vannkappe-peis), reduserer ikke Enova-tilskuddet vedlikeholdsfradraget på Faktura A.
 5. **Overvannsanlegg, utvendige støttemurer, stillas-planering, veggisolasjon & «ett tak for ett tak»:**
