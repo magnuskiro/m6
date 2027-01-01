@@ -65,10 +65,10 @@ Første store entreprise for Myrteveien 6 dekker komplett grunnarbeid, drenering
 
 ## 3. Arbeidsbeskrivelse per post
 
-### Post 1: Rigg, Drift, Kabelsikring & Bøk-vern (`R = 6,0 m`)
-* Etablering av 8–15 tonns beltegraver (tiltrotator), sikker midlertidig gangadkomst for leieboere, og fysisk **inngjerding av `R = 6,0 m` rotsone** rundt gammel bøk ved garasjens SØ-hjørne (streng *no-dig / no-traffic*-sone).
-* Kontroll mot påviste kabler/rør (`400V`, garasjekabel, fiber, energibrønner, vann).
-* Laste, transportere og deponere overskuddsmasser (leire/torv); egnede steinmasser gjenbrukes.
+### Post 1: Basisrigg, Drift, Kabelsikring & Bøk-vern (`R = 6,0 m`) *(Faktura A — nødvendig for vedlikehold!)*
+* Etablering og inn-/uttransport av 8–15 tonns beltegraver (tiltrotator), sikker midlertidig gangadkomst for leieboere, og fysisk **inngjerding av `R = 6,0 m` rotsone** rundt gammel bøk ved garasjens SØ-hjørne (streng *no-dig / no-traffic*-sone). Denne basisriggen må uansett på plass for drenering, ny vannledning og utskifting av støttemurer (`Faktura A`).
+* Kontroll mot påviste kabler/rør (`400V`, garasjekabel, fiber, energibrønner `BH1`/`BH2`, vann).
+* Massetransport/deponi & betongpumpe som *utelukkende* skyldes nybygg/påkostning (`U.13`, `ALT 4`, ringmur vest, opsjoner) føres under de respektive `Faktura B`-postene.
 
 ### Post 2: Utgraving, Kontrollert Fjelluttak & Senking av Overvannskum
 * Utgraving for full nord-kjeller (`5,95 × 2,10 m`), senket øst-kjellertrapp (`1,30 × 2,10 m`, repos `-0,54 m`) og `+76 cm` frostsikker ringmur vest (inkl. kontrollert fjellpigging/sprekking ved kjent fjell i NV-hjørnet).
