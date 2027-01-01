@@ -65,8 +65,9 @@ Første store entreprise for Myrteveien 6 dekker komplett grunnarbeid, drenering
 
 ## 3. Arbeidsbeskrivelse per post
 
-### Post 1: Basisrigg, Drift, Kabelsikring & Bøk-vern (`R = 6,0 m`) *(Faktura A — nødvendig for vedlikehold!)*
-* Etablering og inn-/uttransport av 8–15 tonns beltegraver (tiltrotator), sikker midlertidig gangadkomst for leieboere, og fysisk **inngjerding av `R = 6,0 m` rotsone** rundt gammel bøk ved garasjens SØ-hjørne (streng *no-dig / no-traffic*-sone). Denne basisriggen må uansett på plass for drenering, ny vannledning og utskifting av støttemurer (`Faktura A`).
+### Post 1: Basisrigg, Drift & Kabelsikring *(Faktura A — nødvendig for vedlikehold!)*
+* Etablering og inn-/uttransport av 8–15 tonns beltegraver (tiltrotator) og sikker midlertidig gangadkomst for leieboere. Denne basisriggen må uansett på plass for drenering, ny vannledning og utskifting av støttemurer (`Faktura A`).
+* **Bøk-vern (`R = 6,0 m` gravefri rotsone):** Fysisk inngjerding/sperring rundt bøka **utføres av tiltakshaver selv** før oppstart og skal **ikke** kalkuleres inn i tilbudet — entreprenør respekterer kun den oppmerkede grensen.
 * Kontroll mot påviste kabler/rør (`400V`, garasjekabel, fiber, energibrønner `BH1`/`BH2`, vann).
 * Massetransport/deponi & betongpumpe som *utelukkende* skyldes nybygg/påkostning (`U.13`, `ALT 4`, ringmur vest, opsjoner) føres under de respektive `Faktura B`-postene.
 

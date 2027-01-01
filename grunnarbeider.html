@@ -427,7 +427,7 @@
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-value">~980 k</div>
+          <div class="stat-value">~970 k</div>
           <div class="stat-label">Estimert hovedpakke DP02 (inkl. mva)</div>
         </div>
         <div class="stat-card">
@@ -498,7 +498,7 @@
           <ul>
             <li>Avklar endelig valg på <strong>Opsjon G (garasjekjeller i NØ)</strong> — sparer ~90 k rigg hvis tatt samtidig!</li>
             <li>Samkjør rørlegger (Del 1) for <strong>ny 32 mm PE100 vannledning</strong> rett inn i <code>U.11</code> Teknisk rom gjennom Doyma-hylse.</li>
-            <li>Fysisk inngjerding av gammel bøk (<strong>R = 6,0 m</strong> gravefri rotsone).</li>
+            <li>Fysisk inngjerding av gammel bøk (<strong>R = 6,0 m</strong> gravefri rotsone) <strong>settes opp av tiltakshaver selv</strong> før oppstart!</li>
           </ul>
         </div>
         <div class="phase-card p-purple">
@@ -541,13 +541,14 @@
                 <span class="p-badge pb-free">✅ Søknadsfritt</span>
                 <span class="p-badge pb-a">🧾 Faktura A — Nødvendig basisrigg for vedlikehold!</span>
               </div>
-              <h3 class="post-title">Basisrigg, Drift, Kabel-/Brønnsikring &amp; Bøk-vern (R = 6,0 m)</h3>
+              <h3 class="post-title">Basisrigg, Drift &amp; Kabel-/Brønnsikring</h3>
             </div>
-            <div class="post-est">~65 000 kr <small>Nødvendig for drenering, vann &amp; murer</small></div>
+            <div class="post-est">~55 000 kr <small>Nødvendig for drenering, vann &amp; murer</small></div>
           </div>
           <ul class="post-bullets">
-            <li><strong>100 % nødvendig for vedlikeholdet (Faktura A — kvalitetssikres m/ advokat):</strong> Inn-/uttransport og etablering av 8–15 tonns beltegraver (tiltrotator), sikker midlertidig gangadkomst for leieboere i 1.+2. etg, og fysisk <strong>inngjerding av R = 6,0 m gravefri rotsone</strong> rundt gammel bøk — alt dette må uansett på plass for å fullføre drenering (Post 2), bytte 1946-vannledning (Post 3) og rive/utbedre støttemurer (Post 4.1).</li>
+            <li><strong>100 % nødvendig for vedlikeholdet (Faktura A — kvalitetssikres m/ advokat):</strong> Inn-/uttransport og etablering av 8–15 tonns beltegraver (tiltrotator) og sikker midlertidig gangadkomst for leieboere i 1.+2. etg — alt dette må uansett på plass for å fullføre drenering (Post 2), bytte 1946-vannledning (Post 3) og rive/utbedre støttemurer (Post 4.1).</li>
             <li>Kontroll mot påviste kabler/rør: <code>400V</code> hovedkabel (2018), garasjekabel, fiber, gammel vannledning og <strong>2× bergvarme-borehull (<code>BH1</code> &amp; <code>BH2</code> + kollektorslanger)</strong>.</li>
+            <li><strong>Bøk-vern (R = 6,0 m — utføres av tiltakshaver selv, IKKE med i pris!):</strong> Tiltakshaver gjerder inn den 6 m gravefrie rotsonen rundt bøka før maskin ankommer; entreprenør skal kun respektere sonen (ingen graving/kjøring innenfor gjerdet).</li>
             <li><strong>Ren kostnadsfordeling:</strong> Eventuell ekstra riggtid, betongpumpe og massetransport/deponi som <em>utelukkende</em> skyldes nybygg/påkostning (<code>U.13</code> sør-kjeller, <code>ALT 4</code> nord-kjeller, ringmur vest, <code>Opsjon L/G</code>) prises inn i de respektive <strong>Faktura B</strong>-postene — slik at Post 1 forblir ren vedlikeholdsrigg!</li>
           </ul>
         </div>
@@ -891,7 +892,7 @@
   <script src="app.js"></script>
   <script>
     const BID_POSTS = [
-      { id: "p1", code: "1.0", name: "Basisrigg, drift, kabel-/brønnsikring (BH1/BH2) & bøk-vern (R=6 m) — nødvendig for vedlikehold [Faktura A]", tax: "A", est: 65000, opt: false },
+      { id: "p1", code: "1.0", name: "Basisrigg, drift & kabel-/brønnsikring (BH1/BH2) — nødvendig for vedlikehold [Faktura A] (trevern tas av tiltakshaver selv!)", tax: "A", est: 55000, opt: false },
       { id: "p2", code: "2.0", name: "Fullføre drenering 1946-mur (Platon/XPS), senke drenskum -15 cm + separat Ø110 OV-rør/steinkiste", tax: "A", est: 145000, opt: false },
       { id: "p3", code: "3.0", name: "Ny 32 mm PE100 vannledning fra stoppekran vest (13,3 m) frostfritt + Doyma-hylse inn i U.11", tax: "A", est: 55000, opt: false },
       { id: "p4a", code: "4.1", name: "Riving sprukket mur vest + utlutt U-støttemur sør (4×8,66 m) [Ref. tenkt vedlikehold Faktura A]", tax: "A", est: 160000, opt: false },
@@ -907,7 +908,7 @@
       { id: "c1", title: "Kabelpåvisning (Geomatikk / Ledningsportalen)", desc: "Påvise 400V hovedkabel (2018), fiber, garasjekabel og eksisterende 1946 vannledning/stoppekran vest." },
       { id: "c2", title: "Nøyaktig lokalisering av bergvarmebrønner BH1 & BH2 (2018)", desc: "Finne 2018-rapport / NGU GRANADA og lokalisere kollektorslanger + rørtopp BH1 (skal inn i Ø700 kum i U.01!)." },
       { id: "c3", title: "Fjellsjekk i NV-hjørnet & ved +76 cm ringmur vest", desc: "Vise entreprenør kjent fjell ved NV-hjørnet slik at fjellpigging/kiling prises realistisk uten overraskelser." },
-      { id: "c4", title: "Merke opp R = 6,0 m gravefri rotsone rundt gammel bøk", desc: "Avtale fysisk inngjerding og anleggsvei øst for bøka før første maskin ankommer." },
+      { id: "c4", title: "Sette opp R = 6,0 m fysisk sperring rundt gammel bøk (egeninnsats!)", desc: "Tiltakshaver setter selv opp merking/gjerde på 6 m rotsone før maskin ankommer (ikke priset i anbudet — entreprenør respekterer kun grensen)." },
       { id: "c5", title: "Sjekke nordre drenskum (-15 cm) + 1989-synkekum øst", desc: "Verifisere fall til gravitasjonsutløp og om gammel synkekum kan brukes som separat OV-steinkiste." },
       { id: "c6", title: "Koordinere rørlegger (Del 1) på ny 32 mm PE100 vannledning", desc: "Sørge for at rørlegger og graver samkjører Doyma-hylse og innvendig hovedstoppekran i U.11." },
       { id: "c7", title: "Avklare søknadsstatus (IG for ALT 4 / U.13 / lysgraver / Opsjon G)", desc: "Bekrefte at alt søknadspliktig betongarbeid starter først etter godkjent IG fra Tønsberg kommune." }
@@ -954,28 +955,28 @@
       tbody.innerHTML = rows + `
         <tr class="sum-row">
           <td colspan="3">SUM HOVEDPAKKE (Post 1–7, ekskl. opsjoner) — EKS. MVA</td>
-          <td style="text-align:right;">784 000 kr</td>
+          <td style="text-align:right;">776 000 kr</td>
           <td style="text-align:right;" id="sum-ex-0">–</td>
           <td style="text-align:right;" id="sum-ex-1">–</td>
           <td style="text-align:right;" id="sum-ex-2">–</td>
         </tr>
         <tr class="sum-row">
           <td colspan="3">SUM HOVEDPAKKE (Post 1–7) — INKL. 25 % MVA</td>
-          <td style="text-align:right;">980 000 kr</td>
+          <td style="text-align:right;">970 000 kr</td>
           <td style="text-align:right;" id="sum-inc-0">–</td>
           <td style="text-align:right;" id="sum-inc-1">–</td>
           <td style="text-align:right;" id="sum-inc-2">–</td>
         </tr>
         <tr class="opt-row">
           <td colspan="3"><strong>SUM INKL. OPSJON L (3× Lysgraver øst) — INKL. 25 % MVA</strong></td>
-          <td style="text-align:right;"><strong>1 080 000 kr</strong></td>
+          <td style="text-align:right;"><strong>1 070 000 kr</strong></td>
           <td style="text-align:right; font-weight:800;" id="sum-optl-0">–</td>
           <td style="text-align:right; font-weight:800;" id="sum-optl-1">–</td>
           <td style="text-align:right; font-weight:800;" id="sum-optl-2">–</td>
         </tr>
         <tr class="opt-row">
           <td colspan="3"><strong>SUM INKL. OPSJON L + OPSJON G (Garasjekjeller NØ) — INKL. 25 % MVA</strong></td>
-          <td style="text-align:right;"><strong>1 570 000 kr</strong></td>
+          <td style="text-align:right;"><strong>1 560 000 kr</strong></td>
           <td style="text-align:right; font-weight:800;" id="sum-opt-0">–</td>
           <td style="text-align:right; font-weight:800;" id="sum-opt-1">–</td>
           <td style="text-align:right; font-weight:800;" id="sum-opt-2">–</td>
@@ -1076,7 +1077,7 @@
         "Vi skal gjennomføre en totalrehabilitering av enebolig (1946) i Myrteveien 6 på Tolvsrød, og ønsker tilbud og befaring på første entreprise — grunnarbeid, VA/drenering, støttemurer og betongkjellere — mens byggesøknad (IG) og øvrige planer fullføres parallelt.",
         "",
         "HOVEDOMFANG (bes priset per post ekskl. mva, med splitt på Faktura A: Vedlikehold og Faktura B: Nybygg/tilbygg):",
-        "1. Basisrigg, drift, kabel-/brønnsikring (2018 bergvarmebrønner BH1 & BH2) og fysisk inngjerding av gammel bøk (R = 6,0 m gravefri rotsone) — nødvendig rigg for vedlikeholdsarbeidene under [Faktura A]. (Ekstra massetransport/deponi & betongpumpe for nybygg/tilbygg inkluderes i Post 4.2, 5 og 6 under Faktura B!)",
+        "1. Basisrigg, drift og kabel-/brønnsikring (2018 bergvarmebrønner BH1 & BH2) — nødvendig rigg for vedlikeholdsarbeidene under [Faktura A]. (Fysisk sperring/vern rundt gammel bøk R = 6,0 m setter jeg opp selv før oppstart og skal IKKE prises inn; ekstra massetransport/deponi & betongpumpe for nybygg/tilbygg inkluderes i Post 4.2, 5 og 6 under Faktura B!)",
         "2. Fullføre drenering & fuktsikring (Platon + 100–150 mm XPS) på nord-/vestvegg av 1946-grunnmur + senke eksist. drenskum nord -15 cm (KUN drensvann) + separat tett Ø110 overvannsrør/sandfang til egen steinkiste på østplenen (TEK17 § 13-14). [Faktura A]",
         "3. Ny 32 mm PE100 vannledning fra eksisterende stoppekran vest (13,3 m-linjen) frostsikkert i grøft (evt. XPS over NV-fjell) + vanntett Doyma-hylse inn i teknisk rom U.11. [Faktura A]",
         "4. Støttemurer & Forberedt Sør-kjeller U.13 (+3,04 m × 8,50 m = ~21,6 m²): Riving sprukket mur vest + riving utlutt gammel U-støttemur sør (4,0×8,66 m) + støping av vanntett sør-kjeller med isolert bærende betongdekke (bærer begge søylene til 3,04 m Syd-veranda) + klargjorte utsparinger i mur for fremtidig 120×80 østvindu og M11 kjellerdør SØ. (Oppgi gjerne referansepris for ren ny U-støttemur + dekke for skattemessig vedlikeholdsdokumentasjon!). [Splitt A/B]",

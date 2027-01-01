@@ -40,7 +40,7 @@
 |---|---|---|---|---|---:|---:|---:|
 | **DP00** | Søknadsfri oppstart, prøvegraving, påvisning & Leca-retting | ✅ Bor der | ❌ Søknadsfritt | 2–3 uker | 55 000 | **75 000** | 100 000 |
 | **DP01** | Prosjektering, Byggesøknad (ARK/SØK), RIB & Kontroll | ✅ Bor der | 📄 Søknad | 8–12 uker | 190 000 | **240 000** | 300 000 |
-| **DP02** | Grunnarbeid, Drenering, Ny 32 mm Vannledning, ALT 4 Nord-kjeller (`6×3 m`), U.13 Sør-kjeller (`+3,04 m`), Ringmur Vest & Tun *(3 lysgraver øst flyttet til valgfri Opsjon L!)* | ✅ Bor der | ✅ Krever IG | 5–6 uker | 840 000 | **980 000** | 1 150 000 |
+| **DP02** | Grunnarbeid, Drenering, Ny 32 mm Vannledning, ALT 4 Nord-kjeller (`6×3 m`), U.13 Sør-kjeller (`+3,04 m`), Ringmur Vest & Tun *(trevern selv • 3 lysgraver øst i valgfri Opsjon L!)* | ✅ Bor der | ✅ Krever IG | 5–6 uker | 830 000 | **970 000** | 1 140 000 |
 | **DP03A** | Tømrer: Ribbing, Råbygg ALT 4 + ALT B, NV glassbalkong, `3,04 m` Syd-veranda (2 søyler) & `HEB 220` | 🚧 Ute | ✅ Krever IG | 9–11 uker | 1 320 000 | **1 490 000** | 1 680 000 |
 | **DP03B** | Vindus-, Dør- & Velux-leveranse (ALT B, direkte innkjøp • 2 i trapp / 3 Ø valgfri) | 🚧 Ute | *(Bestilles tidlig)* | 6–8 u lev.tid | 400 000 | **455 000** | 520 000 |
 | **DP03C** | Taktekking (`32,7°`), Blikkenslager & Svart 2-løps Pipebeslag | 🚧 Ute | ✅ Krever IG | 2–3 uker | 240 000 | **290 000** | 350 000 |
@@ -49,7 +49,7 @@
 | **DP04-VENT** | Balansert Ventilasjon (Aggregat U.12 + alle 4 etg) | 🚧 Ute | ✅ | 2–3 uker | 145 000 | **170 000** | 200 000 |
 | **DP05** | 1. Etasje Innvendig (Tømrer, Bad/WC flis, **100 % gjenbruk 2020 Sigdal-kjøkken Alt 1 ~111 k**, Mal — Peis i DP12) | 🚧 Ute | ✅ | 7–9 uker | 730 000 | **880 000** | 1 070 000 |
 | **DP06** | 2. Etasje Innvendig (Tømrer, Bad/Vask flis, Mal & Trapper inkl. Loftstrapp A) | 🚧 Ute | ✅ | 5–7 uker | 480 000 | **575 000** | 690 000 |
-| | **SUM KJERNEPROSJEKT / HOVEDBUDSJETT (DP00–DP06 — uten lysgraver & kjellerinnredning!)** | | | **~7–8 mnd uten leieboer** | **5 320 000** | **6 245 000** | **7 350 000** |
+| | **SUM KJERNEPROSJEKT / HOVEDBUDSJETT (DP00–DP06 — uten lysgraver & kjellerinnredning!)** | | | **~7–8 mnd uten leieboer** | **5 310 000** | **6 235 000** | **7 340 000** |
 | **Opsjon L** | **Betongsaging & 3 helt like drenerte lysgraver øst (`120 × 80`)** *(valgfri kostnadsventil i DP02!)* | ✅ I DP02 | ✅ Krever IG | *(i DP02)* | 85 000 | **100 000** | 120 000 |
 | **DP07** | **EKSTRA OPSJON (utenfor hovedbudsjett):** Kjeller Innredning & Utrustning (`U.03` **Finn.no-kjøkken ~25 k**, `U.04` Bad, `U.05`–`U.10`, inkl. Rør/El Opsjon A) | 🌿 Ekstra opsjon | ✅ Bruksendring | 6–8 uker | 440 000 | **555 000** | 690 000 |
 | **DP08** | Loft Innredning (`~37,5 m²` BRA, inkl. El-opsjon loft) | 🌿 Valgfritt | ✅ | 3–4 uker | 190 000 | **240 000** | 300 000 |
