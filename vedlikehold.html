@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vedlikeholdskartlegging & Tilstandsvurdering (1946/47) | M6 Fornyelse</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Interaktiv kartlegging av akutt/nødvendig vedlikehold, preventivt vedlikehold og påkostningsgrense (Faktura A/B) for Myrteveien 6 (1946/47) til befaring med snekker, fagfolk og skatteadvokat.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .action-bar {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .btn-primary-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gradient-brand);
+      color: #ffffff;
+      border: none;
+      padding: 0.82rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-glow);
+      text-decoration: none;
+    }
+    .btn-primary-action:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .btn-outline-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text-heading);
+      border: 1px solid var(--border-color);
+      padding: 0.82rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .btn-outline-action:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.35rem;
+    }
+    .rule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid #10b981;
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .rule-card.r-amber { border-top-color: #f59e0b; }
+    .rule-card.r-blue { border-top-color: #38bdf8; }
+    .rule-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #10b981;
+      margin-bottom: 0.3rem;
+    }
+    .rule-card.r-amber .rule-tag { color: #f59e0b; }
+    .rule-card.r-blue .rule-tag { color: #38bdf8; }
+    .rule-card h3 {
+      margin: 0 0 0.45rem 0;
+      font-size: 1.03rem;
+      color: var(--text-heading);
+    }
+    .rule-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.52;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0 1.4rem 0;
+    }
+    .filter-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--gradient-brand);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .maint-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+    .maint-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #10b981;
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      transition: var(--transition);
+    }
+    .maint-card.cat-prev { border-left-color: #f59e0b; }
+    .maint-card.cat-upgrade { border-left-color: #64748b; opacity: 0.92; }
+    .maint-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+    .maint-badges {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+    .m-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .mb-a { background: rgba(16,185,129,0.16); color: #10b981; border: 1px solid rgba(16,185,129,0.35); }
+    .mb-p { background: rgba(245,158,11,0.16); color: #f59e0b; border: 1px solid rgba(245,158,11,0.35); }
+    .mb-b { background: rgba(100,116,139,0.18); color: #94a3b8; border: 1px solid rgba(148,163,184,0.35); }
+    .mb-dp { background: rgba(56,189,248,0.14); color: var(--accent-cyan); border: 1px solid rgba(56,189,248,0.3); }
+    .mb-tg3 { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+    .mb-tg2 { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .maint-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-heading);
+    }
+    .maint-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.52;
+      margin: 0.35rem 0 0.9rem 0;
+    }
+    .maint-desc strong { color: var(--text-heading); }
+    .maint-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.7rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-color);
+      align-items: end;
+    }
+    .ctrl-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+    .ctrl-select, .ctrl-input {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-sizing: border-box;
+    }
+    .ctrl-input:focus, .ctrl-select:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+    .photo-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.44rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      cursor: pointer;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .photo-toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: #10b981;
+    }
+    .note-row {
+      margin-top: 0.65rem;
+    }
+    .note-input {
+      width: 100%;
+      padding: 0.48rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-heading);
+      font-size: 0.85rem;
+      box-sizing: border-box;
+    }
+    .adv-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 1.2rem 1.35rem;
+      margin-top: 1.2rem;
+    }
+    .adv-box ol {
+      margin: 0.6rem 0 0 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .adv-box strong { color: var(--text-heading); }
+    .custom-add-bar {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr auto;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      align-items: end;
+    }
+    @media (max-width: 760px) {
+      .custom-add-bar { grid-template-columns: 1fr; }
+    }
+    @media print {
+      header, .action-bar, .filter-pills, .custom-add-bar, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .card, .maint-card, .rule-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #111 !important; }
+      .ctrl-input, .ctrl-select, .note-input { border: 1px solid #94a3b8 !important; color: #111 !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header Nav -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand">
+        <i data-lucide="home"></i> M6 FORNYELSE
+      </a>
+      <nav>
+        <a href="index.html#drawings" class="nav-link">Tegninger</a>
+        <a href="grunnarbeider.html" class="nav-link subpage-link">
+          <i data-lucide="hard-hat" style="width:14px; vertical-align:-1px;"></i> Grunn / Anbud
+        </a>
+        <a href="vedlikehold.html" class="nav-link subpage-link active" style="color:var(--accent-cyan);">
+          <i data-lucide="clipboard-check" style="width:14px; vertical-align:-1px;"></i> Vedlikehold
+        </a>
+        <a href="sequence.html" class="nav-link subpage-link">
+          <i data-lucide="layers" style="width:14px; vertical-align:-1px;"></i> Plan
+        </a>
+        <a href="byggesoknad.html" class="nav-link subpage-link">
+          <i data-lucide="file-check-2" style="width:14px; vertical-align:-1px;"></i> Byggesøknad
+        </a>
+        <a href="disciplines.html" class="nav-link subpage-link">
+          <i data-lucide="wrench" style="width:14px; vertical-align:-1px;"></i> Teknisk
+        </a>
+        <a href="financing.html" class="nav-link subpage-link">
+          <i data-lucide="wallet" style="width:14px; vertical-align:-1px;"></i> Økonomi
+        </a>
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()"></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); padding:0.32rem 0.9rem; border-radius:20px; font-size:0.84rem; color:#34d399; font-weight:700; margin-bottom:1rem;">
+        <i data-lucide="clipboard-check" style="width:14px;"></i> TILSTANDS- &amp; VEDLIKEHOLDSKARTLEGGING • SNEKKER &amp; ADVOKAT
+      </div>
+      <h1>Vedlikeholdsbehov — Tilbake til Dagens Standard</h1>
+      <p class="hero-subtitle">
+        Systematisk befaringsskjema for <strong>Myrteveien 6 (1946/1947-villa, høy opprinnelig standard)</strong>: Hva som <strong>må tas</strong> (akutt/nødvendig vedlikehold), hva som er <strong>preventivt / grensesoner</strong> (avklares med snekker &amp; skatteadvokat), og hva som er <strong>ren påkostning (Faktura B)</strong>.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="kpiMaintA" style="color:#10b981;">0 kr</div>
+          <div class="stat-label" id="kpiMaintASub">Nødvendig vedlikehold (Faktura A)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="kpiPrev" style="color:#f59e0b;">0 kr</div>
+          <div class="stat-label" id="kpiPrevSub">Preventivt / til advokatavklaring</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="kpiTax" style="color:var(--accent-cyan);">0 kr</div>
+          <div class="stat-label" id="kpiTaxSub">Est. 22 % skatteverdi (A + evt. prev.)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="kpiPhotos">0 / 17</div>
+          <div class="stat-label">Punkter m/ før-fotodokumentasjon</div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-primary-action" id="btnCopyReport" onclick="copyReport('snekker')">
+          <i data-lucide="copy" style="width:17px;"></i> Kopier befaringsliste til Snekker / Advokat
+        </button>
+        <button class="btn-outline-action" onclick="window.print()">
+          <i data-lucide="printer" style="width:17px;"></i> Skriv ut / Lagre som PDF
+        </button>
+        <button class="btn-outline-action no-print" onclick="resetMaint()">
+          <i data-lucide="rotate-ccw" style="width:16px;"></i> Nullstill til standardestimater
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- Section 1: 3-delt metodikk for befaring med snekker & advokat -->
+    <section class="card" style="margin-bottom: 2.8rem; padding: 2.2rem;">
+      <span style="font-size:0.78rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.1em;">
+        1. METODIKK FOR BEFARING &amp; SKATTEMESSIG DOKUMENTASJON (1946/47 → 2026-STANDARD)
+      </span>
+      <h2 class="section-title" style="font-size:1.8rem; margin-top:0.3rem;">Utgangspunktet: Høy 1947-standard gir sterkt vedlikeholdsgrunnlag</h2>
+      <p class="section-desc">
+        Myrteveien 6 ble bygget i <strong>1946/1947 med høy datidens standard</strong> (vannbåren sentralvarme m/ radiatorer, doble vinduer m/ indre varevinduer, 15 cm stubbeloftsleire og svært sunn bærende trekonstruksjon). Etter Skatte-ABC kan en utleiebolig (regnskapslignet siden <strong>01.10.2022</strong>) vedlikeholdes tilbake til <strong>tilsvarende god moderne standard</strong> — inkludert <em>tenkt vedlikehold</em> når man samtidig bygger om.
+      </p>
+
+      <div class="rule-grid">
+        <div class="rule-card">
+          <div class="rule-tag">KATEGORI A • AKUTT / NØDVENDIG VEDLIKEHOLD</div>
+          <h3>Må tas for tilbakeføring til dagens standard</h3>
+          <p>Bygningsdeler som har nådd/passert teknisk levetid (~80 år) eller har påvist skade/lekkasjerisiko: drenering, 1946-vannledning, utlutt sør-støttemur, takomlegging, 23 gamle vinduer + 4 dører, 1947 rør/sentralvarme, utdaterte bad, slitt trapp og nødvendig basisrigg/stillas.</p>
+        </div>
+        <div class="rule-card r-amber">
+          <div class="rule-tag">KATEGORI B • PREVENTIVT / GRENSESONER</div>
+          <h3>Vurderes av snekker &amp; bekreftes av advokat</h3>
+          <p>Tiltak som ikke har akutt råte/brudd i dag, men som må tas for å sikre konstruksjonen for de neste 100 årene eller hindre følgeskader: <strong>80 år gammel kledning uten påvist råte</strong> (for kontroll av bindingsverk/brannstopp), oppretting av bærevegg/svill, el-følgearbeid i åpne vegger og overvannssikring.</p>
+        </div>
+        <div class="rule-card r-blue">
+          <div class="rule-tag">KATEGORI C • REN PÅKOSTNING (FAKTURA B)</div>
+          <h3>Holdes 100 % adskilt (0 % fradrag → Enova!)</h3>
+          <p>Førstegangs varmeisolasjon (240 mm trefiber → Enova!), balansert ventilasjon (→ Enova!), nye tilbygg (ALT 4 nord, vestfløy, merverdi U.13 sør-kjeller, Syd-veranda, NV-balkong), 400V hovedskap, akustikkhimling og ekstra vinduer/Velux. Tydelig skille øker troverdigheten på Faktura A!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interaktiv Vedlikeholdskartlegging -->
+    <section class="card" style="margin-bottom: 2.8rem; padding: 2.2rem;">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em;">
+        2. INTERAKTIV BEFARINGSLISTE — FYLL INN SNEKKERENS VURDERING &amp; PRIS (LAGRES LOKALT)
+      </span>
+      <h2 class="section-title" style="font-size:1.8rem; margin-top:0.3rem;">Bygningsdel for bygningsdel (1946/47)</h2>
+      <p class="section-desc">
+        Gå gjennom listen sammen med snekker, rørlegger eller takstmann. Juster <strong>Tilstandsgrad (TG)</strong>, <strong>Kategori</strong>, <strong>anslått kostnad for «tilbake til god 2026-standard»</strong> og skriv inn fagpersonens konkrete begrunnelse i notatfeltet. Huk av <strong>Før-foto tatt</strong> etter hvert som du fotograferer hvert punkt!
+      </p>
+
+      <div class="filter-pills no-print">
+        <button class="filter-pill active" onclick="setFilter('all', this)">Alle punkter</button>
+        <button class="filter-pill" onclick="setFilter('akutt', this)">🟢 Akutt / Nødvendig vedlikehold (A)</button>
+        <button class="filter-pill" onclick="setFilter('prev', this)">🟡 Preventivt / Advokatsjekk (B)</button>
+        <button class="filter-pill" onclick="setFilter('upgrade', this)">🔵 Ren påkostning (referanse C)</button>
+      </div>
+
+      <div class="maint-list" id="maintList"></div>
+
+      <!-- Add custom finding discovered during walkthrough -->
+      <div class="custom-add-bar no-print">
+        <div class="ctrl-group">
+          <label for="newTitle">Legg til nytt funn oppdaget på befaring</label>
+          <input id="newTitle" class="ctrl-input" type="text" placeholder="F.eks. Råteskade svill ved gammel kjellerdør...">
+        </div>
+        <div class="ctrl-group">
+          <label for="newCat">Kategori</label>
+          <select id="newCat" class="ctrl-select">
+            <option value="akutt">Akutt / Nødvendig (Faktura A)</option>
+            <option value="prev">Preventivt / Advokatsjekk</option>
+            <option value="upgrade">Ren påkostning (Faktura B)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="newCost">Anslått pris (kr inkl. mva)</label>
+          <input id="newCost" class="ctrl-input" type="number" step="5000" min="0" placeholder="25000">
+        </div>
+        <button class="btn-primary-action" style="padding:0.55rem 1rem; font-size:0.86rem;" onclick="addCustomItem()">
+          <i data-lucide="plus" style="width:15px;"></i> Legg til
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: De 5 nøkkelspørsmålene til Snekker & Skatteadvokat -->
+    <section class="card" style="margin-bottom: 4rem; padding: 2.2rem;">
+      <span style="font-size:0.78rem; font-weight:800; color:#f59e0b; text-transform:uppercase; letter-spacing:0.1em;">
+        3. SJEKKPUNKTER TIL MØTET MED SNEKKER &amp; SKATTEADVOKAT
+      </span>
+      <h2 class="section-title" style="font-size:1.8rem; margin-top:0.3rem;">Slik sikrer vi 100 % vanntett dokumentasjon</h2>
+
+      <div class="adv-box">
+        <strong>De 5 avgjørende avklaringene (knyttet til befaringen over):</strong>
+        <ol>
+          <li><strong>80 år gammel kledning uten råte (Preventivt vs. Påkostning):</strong> Få snekkerens skriftlige fagvurdering på at kledningen fra 1947 (langt over 50–60 års levetid) må av for kontroll av bindingsverk/svill, brannstopp/tverrblokkering og vindtetting — og la advokaten avklare om full utskifting eller <em>tenkt vedlikehold</em> (skraping/maling/delutskifting) skal inn på Faktura A.</li>
+          <li><strong>«Ett tak for ett tak» (`DP03A + DP03C`):</strong> Be snekkeren prise en egen referanselinje for hva det koster å legge tilbake et tilsvarende nytt standard tak over eksisterende 1946-fotavtrykk (Faktura A), slik at kun merkostnaden for nye høyere takstoler, Velux og tilbygg havner på Faktura B.</li>
+          <li><strong>Utlutt sør-støttemur &amp; skiferveranda mot drenering (`DP02`):</strong> Få graver/snekker til å bekrefte at gammel skifer-veranda/U-støttemur i sør <em>uansett må rives</em> for å få drenert sørveggen → gir sterkt grunnlag for å motregne riving + ny standard U-støttemur/dekke (Faktura A) opp mot den underbygde <code>U.13</code> sør-kjelleren!</li>
+          <li><strong>Nødvendig basisrigg &amp; stillas (Differanseprinsippet):</strong> Avklar med advokat at 100 % av nødvendig basis-graverigg (`DP02 Post 1`) og fasadestillas (`DP03A`) som uansett må opp for drenering, ny vannledning, tak og vinduer føres på Faktura A — mens nybygg-ekstrautstyr (betongpumpe, ekstra deponi, ekstra stillasuker for tilbygg) føres på Faktura B.</li>
+          <li><strong>Timing &amp; Før-fotodokumentasjon:</strong> Ta datostemplede bilder av <em>samtlige</em> punkter over før én eneste vegg rives! Husk også skjæringsdatoene med advokaten: <strong>1. oktober 2027</strong> (5 år sammenhengende regnskapsligning) og <strong>1. juli 2028</strong> (halvårsregelen ved tilbakeflytting).</li>
+        </ol>
+      </div>
+
+      <div style="margin-top:1.4rem; display:flex; gap:1rem; flex-wrap:wrap;">
+        <a class="btn-outline-action" href="grunnarbeider.html">
+          <i data-lucide="hard-hat" style="width:16px;"></i> Til Entreprise 1: Grunn / Anbud
+        </a>
+        <a class="btn-outline-action" href="sequence.html">
+          <i data-lucide="layers" style="width:16px;"></i> Til Økonomi- &amp; Fremdriftsplan
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const DEFAULT_ITEMS = [
+      // KATEGORI A — AKUTT / NØDVENDIG VEDLIKEHOLD (TILBAKE TIL GOD 2026-STANDARD)
+      {
+        id: "m1",
+        dp: "DP02",
+        cat: "akutt",
+        tg: "TG3",
+        title: "Fullføre drenering & fuktsikring av eksisterende 1946-grunnmur (nord/vest) + senke drenskum",
+        desc: "Gjenstående 80 år gammel, u-drenert betonggrunnmur på nord- og vestsiden + senking av eksist. nordre drenskum (-15 cm) og sammenkobling mot 2023-dren øst/sør. Kritisk for å hindre fuktinntrengning i kjeller.",
+        est: 145000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "m2",
+        dp: "DP02",
+        cat: "akutt",
+        tg: "TG3",
+        title: "Utskifting av gammel 1946 kobber-vannledning (SV) til ny 32 mm PE100",
+        desc: "Eksisterende kobber-stikkledning i SV-hjørnet har passert normal levetid med høy lekkasjerisiko. Skiftes ut i eksisterende SV-trasé (inn i SV-grop U.08 → U.11) samtidig som grøft er åpen.",
+        est: 40000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "m3",
+        dp: "DP02",
+        cat: "akutt",
+        tg: "TG3",
+        title: "Riving av utlutt U-støttemur & skiferveranda i sør (4,0 × 8,66 m) + sprukket mur vest",
+        desc: "Gamle frostsprengte betongmurer i sør lener seg synlig utover og MÅ uansett rives for å drenere sørveggen (sprukket mur vest hindrer drenering vest). Referansepris på ny armert U-støttemur + børstet betongdekke uten skifer (motregnes mot U.13!).",
+        est: 160000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "m4",
+        dp: "DP02",
+        cat: "akutt",
+        tg: "TG2",
+        title: "Nødvendig basisrigg (graver), vedlikehold eksist. grusinnkjøring & stillas-planering",
+        desc: "Basisrigg for gravemaskin (nødvendig for drenering, vannledning og støttemurer — differanseprinsippet), oppretting av vannavrenning på eksist. innkjøring og planering for fasadestillas rundt 1946-huset.",
+        est: 80000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "m5",
+        dp: "DP03A+C",
+        cat: "akutt",
+        tg: "TG3",
+        title: "Komplett takomlegging eksisterende 1946-hovedtak («ett tak for ett tak») + pipevedlikehold",
+        desc: "80 år gammelt tak, takstein, undertak, lekter, renner, nedløp og 2-løps skorsteinsbeslag. Inkl. nødvendig fasadestillas rundt hovedhuset (merkostnad nye høyere takstoler & tilbygg = Faktura B).",
+        est: 620000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "m6",
+        dp: "DP03B+A",
+        cat: "akutt",
+        tg: "TG3",
+        title: "Utskifting av 23 eksisterende 1947-vinduer & 4 ytter-/balkongdører til 3-lags korspost",
+        desc: "Dokumenterte 23 gamle doble 1947-vinduer m/ varevinduer (1 loft, 7 kjeller, 2 store stuevinduer, 8 vanlige 1F/2F, 3 vest 2F, 2 smale inngang) + 4 ytter-/balkongdører erstattes med tilsvarende god 2026-standard inkl. montering.",
+        est: 385000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "m7",
+        dp: "DP04-RØR",
+        cat: "akutt",
+        tg: "TG3",
+        title: "Utskifting av gamle 1947 vann-/avløpsrør, VVB & fornyelse av opprinnelig vannbåren varme",
+        desc: "Huset hadde vannbåren sentralvarme m/ radiatorer fra 1947 (høy datidens standard). Fornyelse av rørstammer, VVB, sanitærutstyr og vannbåren varme i eksisterende rom til god 2026-standard.",
+        est: 330000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "m8",
+        dp: "DP05+06",
+        cat: "akutt",
+        tg: "TG3",
+        title: "Rehabilitering av eksisterende Bad 1F & Bad 2F (membran, støp, flis — byggdel)",
+        desc: "Utdaterte våtrom i 1. og 2. etg har passert levetid på membran/sluk og må rehabiliteres til dagens BVN/TEK17-standard (rør/WC ligger i DP04-RØR — ingen dobbeltelling).",
+        est: 310000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "m9",
+        dp: "DP05+06",
+        cat: "akutt",
+        tg: "TG2",
+        title: "Innvendige slitte overflater 1F/2F (gulv, vegger, himling, maling) & slitt hovedtrapp",
+        desc: "Tenkt vedlikehold av nedslitte gulv, veggoverflater, maling og slitt hovedtrapp 1F→2F i eksisterende rom (2020 Sigdal-kjøkken gjenbrukes og regnes IKKE som nytt vedlikehold).",
+        est: 380000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "m10",
+        dp: "DP00+01",
+        cat: "akutt",
+        tg: "TG2",
+        title: "Rådgivning, teknisk/juridisk kartlegging, miljøkartlegging & Leca-retting kjeller",
+        desc: "Asbest/PCB-kartlegging av 1946-materialer, RIB-kontroll av eksisterende 1947-konstruksjon og nødvendig puss/oppretting av mur i eksisterende kjeller.",
+        est: 85000,
+        photo: false,
+        note: ""
+      },
+
+      // KATEGORI B — PREVENTIVT VEDLIKEHOLD / GRENSESONER (AVKLARES M/ SNEKKER & ADVOKAT!)
+      {
+        id: "p1",
+        dp: "DP03A",
+        cat: "prev",
+        tg: "TG2",
+        title: "80 år gammel utvendig trekledning uten påvist råte (kontroll bindingsverk/brannstopp)",
+        desc: "Kledningen fra 1947 er langt over 50–60 års normal teknisk levetid. Selv uten synlig råte må den av for å kontrollere 1947-svill/bindingsverk, legge tverrblokkering (brannstopp/stabilitet) og ny vindtetting for neste 100 år. Advokat avklarer full utskifting vs. tenkt skraping/maling/delutskifting!",
+        est: 195000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "p2",
+        dp: "DP02",
+        cat: "prev",
+        tg: "TG2",
+        title: "Separat tett overvannsløp (TEK17 § 13-14) & kontroll/gjenåpning av 1989 synkekum",
+        desc: "Preventiv adskillelse av taknedløp/overvann fra grunnmursdreneringen (SINTEF 514.221) til egen steinkiste på østplenen slik at styrtregn aldri gir tilbakeslag inn i kjelleren.",
+        est: 45000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "p3",
+        dp: "DP03A",
+        cat: "prev",
+        tg: "TG2",
+        title: "Preventiv oppretting av 2 cm skjevhet på bærevegg / kontroll av 1947-svill & bjelkelag",
+        desc: "Innmat/bærekonstruksjon i 1947-huset er sunn (kun 2 cm skjevhet målt på midten), men bør sjekkes og forsterkes/rettes opp mens bjelkelag og vegger likevel er åpne — for å sikre 100 års levetid.",
+        est: 35000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "p4",
+        dp: "DP04-EL",
+        cat: "prev",
+        tg: "TG2",
+        title: "El-følgearbeid & preventiv utskifting av eldre skjulte kabler i åpnede 1947-vegger",
+        desc: "Selv om deler av el-anlegget er nyere, kreves nødvendig demontering/re-installasjon og brannsikring av eldre skjulte føringer når vegger, bad og kjøkken åpnes for vedlikehold.",
+        est: 50000,
+        photo: false,
+        note: ""
+      },
+      {
+        id: "p5",
+        dp: "DP07 (opsj)",
+        cat: "prev",
+        tg: "TG2",
+        title: "Preventiv fukt-/radonsikring & puss av eksisterende kjellervegger og kjellergulv",
+        desc: "Utbedring av puss/sprekker i eksisterende 1946-kjellerrom og radon-/fuktsikring for tørr konstruksjon (NB: må utføres før innflytting dersom skattefradrag skal kreves!).",
+        est: 120000,
+        photo: false,
+        note: ""
+      },
+
+      // KATEGORI C — RENE PÅKOSTNINGER (FAKTURA B — HOLDES 100 % ADSKILT!)
+      {
+        id: "u1",
+        dp: "DP03A / 04-VENT",
+        cat: "upgrade",
+        tg: "Nytt",
+        title: "Førstegangs 240 mm krysslektet trefiber-etterisolering + Balansert ventilasjon (Enova!)",
+        desc: "Huset er helt uisolert i dag. Førstegangs varmeisolasjon (100+70+70 mm trefiber, Intello Plus) og balansert ventilasjon er 100 % påkostning (Faktura B) — og dokumenteres rent mot Enova (~57 000 kr skattefri støtte!).",
+        est: 0,
+        photo: false,
+        note: "100 % Faktura B — gir ~57 k Enova-støtte (Mesterregisteret/DiBK-krav!)"
+      },
+      {
+        id: "u2",
+        dp: "DP02–DP06",
+        cat: "upgrade",
+        tg: "Nytt",
+        title: "Alle tilbygg & ny standard (ALT 4 nord, Vestfløy, U.13 merverdi, 11,9 m² Syd-veranda, 400V, akustikkhimling)",
+        desc: "Alt av nytt areal (nord-kjeller/groventré, 2-etg vestfløy, merverdi U.13 over ren støttemur, veranda/balkong, nye Velux, nytt 400V skap, skjult akustikkhimling og komplettering 1F-kjøkken) føres rent på Faktura B.",
+        est: 0,
+        photo: false,
+        note: "100 % Faktura B — legges til skattemessig inngangsverdi"
+      }
+    ];
+
+    const STORE_KEY = "m6_vedlikehold_v1";
+    let currentFilter = "all";
+
+    function fmtKr(n) {
+      return Math.round(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " kr";
+    }
+
+    function loadItems() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (saved && Array.isArray(saved) && saved.length > 0) return saved;
+      } catch {}
+      return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    }
+
+    function saveItems(items) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(items));
+    }
+
+    function updateField(id, field, value) {
+      const items = loadItems();
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      it[field] = field === "est" ? (value === "" ? 0 : Number(value)) : value;
+      saveItems(items);
+      if (field === "cat" || field === "tg") renderList();
+      else updateKpis();
+    }
+
+    function addCustomItem() {
+      const title = document.getElementById("newTitle").value.trim();
+      if (!title) return;
+      const cat = document.getElementById("newCat").value;
+      const est = Number(document.getElementById("newCost").value || 0);
+      const items = loadItems();
+      items.unshift({
+        id: "c_" + Date.now(),
+        dp: "Befaring",
+        cat,
+        tg: cat === "upgrade" ? "Nytt" : "TG2",
+        title,
+        desc: "Nytt punkt lagt til under befaring på Myrteveien 6.",
+        est,
+        photo: false,
+        note: ""
+      });
+      saveItems(items);
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newCost").value = "";
+      renderList();
+    }
+
+    function deleteCustom(id) {
+      const items = loadItems().filter(x => x.id !== id);
+      saveItems(items);
+      renderList();
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderList();
+    }
+
+    function updateKpis() {
+      const items = loadItems();
+      const sumA = items.filter(x => x.cat === "akutt").reduce((a, b) => a + (Number(b.est) || 0), 0);
+      const sumP = items.filter(x => x.cat === "prev").reduce((a, b) => a + (Number(b.est) || 0), 0);
+      const taxA = Math.round(sumA * 0.22);
+      const taxAll = Math.round((sumA + sumP) * 0.22);
+      const photos = items.filter(x => x.photo).length;
+
+      document.getElementById("kpiMaintA").textContent = fmtKr(sumA);
+      document.getElementById("kpiMaintASub").textContent = `22 % fradrag alene: ~${fmtKr(taxA)}`;
+      document.getElementById("kpiPrev").textContent = fmtKr(sumP);
+      document.getElementById("kpiPrevSub").textContent = `Potensielt +${fmtKr(Math.round(sumP * 0.22))} ved godkjenning`;
+      document.getElementById("kpiTax").textContent = `${fmtKr(taxA)} – ${fmtKr(taxAll)}`;
+      document.getElementById("kpiTaxSub").textContent = `22 % av ${fmtKr(sumA)} (kun A) til ${fmtKr(sumA + sumP)} (A+B)`;
+      document.getElementById("kpiPhotos").textContent = `${photos} / ${items.length}`;
+    }
+
+    function renderList() {
+      const items = loadItems();
+      const shown = currentFilter === "all" ? items : items.filter(x => x.cat === currentFilter);
+      const wrap = document.getElementById("maintList");
+
+      wrap.innerHTML = shown.map(it => {
+        const cardCls = it.cat === "prev" ? "cat-prev" : (it.cat === "upgrade" ? "cat-upgrade" : "");
+        const catBadge = it.cat === "akutt"
+          ? `<span class="m-badge mb-a">🟢 Akutt / Nødvendig (Faktura A)</span>`
+          : it.cat === "prev"
+            ? `<span class="m-badge mb-p">🟡 Preventivt / Advokatsjekk</span>`
+            : `<span class="m-badge mb-b">🔵 Ren påkostning (Faktura B)</span>`;
+        const tgBadge = it.tg === "TG3"
+          ? `<span class="m-badge mb-tg3">TG3 • Alvorlig/endt levetid</span>`
+          : it.tg === "TG2"
+            ? `<span class="m-badge mb-tg2">TG2 • Avvik/alder</span>`
+            : `<span class="m-badge mb-b">${it.tg}</span>`;
+        const delBtn = it.id.startsWith("c_")
+          ? `<button class="no-print" onclick="deleteCustom('${it.id}')" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:0.8rem;font-weight:700;">Slett</button>`
+          : "";
+
+        return `
+        <article class="maint-card ${cardCls}">
+          <div class="maint-top">
+            <div>
+              <div class="maint-badges">
+                <span class="m-badge mb-dp">${it.dp}</span>
+                ${catBadge}
+                ${tgBadge}
+              </div>
+              <h3 class="maint-title">${it.title}</h3>
+            </div>
+            ${delBtn}
+          </div>
+          <p class="maint-desc">${it.desc}</p>
+          <div class="maint-controls">
+            <div class="ctrl-group">
+              <label>Tilstandsgrad</label>
+              <select class="ctrl-select" onchange="updateField('${it.id}', 'tg', this.value)">
+                <option value="TG3" ${it.tg === "TG3" ? "selected" : ""}>TG3 (Alvorlig / må tas)</option>
+                <option value="TG2" ${it.tg === "TG2" ? "selected" : ""}>TG2 (Alder / preventivt)</option>
+                <option value="TG1" ${it.tg === "TG1" ? "selected" : ""}>TG1 (OK / kun mindre)</option>
+                <option value="Nytt" ${it.tg === "Nytt" ? "selected" : ""}>Nytt / Påkostning</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label>Klassifisering</label>
+              <select class="ctrl-select" onchange="updateField('${it.id}', 'cat', this.value)">
+                <option value="akutt" ${it.cat === "akutt" ? "selected" : ""}>Akutt / Nødvendig (A)</option>
+                <option value="prev" ${it.cat === "prev" ? "selected" : ""}>Preventivt / Sjekk advokat</option>
+                <option value="upgrade" ${it.cat === "upgrade" ? "selected" : ""}>Ren påkostning (B)</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label>Snekker / fag-estimat (inkl. mva)</label>
+              <input class="ctrl-input" type="number" step="5000" min="0" value="${it.est || ""}" placeholder="0" oninput="updateField('${it.id}', 'est', this.value)">
+            </div>
+            <div class="ctrl-group">
+              <label>Dokumentasjon</label>
+              <label class="photo-toggle">
+                <input type="checkbox" ${it.photo ? "checked" : ""} onchange="updateField('${it.id}', 'photo', this.checked)">
+                Før-foto tatt
+              </label>
+            </div>
+          </div>
+          <div class="note-row">
+            <input class="note-input" type="text" value="${(it.note || "").replace(/"/g, "&quot;")}" placeholder="Snekkerens / fagmannens vurdering & begrunnelse (lagres automatisk)..." oninput="updateField('${it.id}', 'note', this.value)">
+          </div>
+        </article>`;
+      }).join("");
+
+      updateKpis();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetMaint() {
+      localStorage.removeItem(STORE_KEY);
+      renderList();
+    }
+
+    function copyReport() {
+      const items = loadItems();
+      const listA = items.filter(x => x.cat === "akutt");
+      const listP = items.filter(x => x.cat === "prev");
+      const listB = items.filter(x => x.cat === "upgrade");
+      const sumA = listA.reduce((a, b) => a + (Number(b.est) || 0), 0);
+      const sumP = listP.reduce((a, b) => a + (Number(b.est) || 0), 0);
+
+      const fmtList = arr => arr.map((x, i) =>
+        `${i + 1}. [${x.tg} | ${x.dp}] ${x.title} — Estimat: ${fmtKr(x.est)} (Før-foto: ${x.photo ? "Ja" : "Nei"})` +
+        (x.note ? `\n   Notat: ${x.note}` : "")
+      ).join("\n");
+
+      const text = [
+        "TILSTANDS- & VEDLIKEHOLDSKARTLEGGING — MYRTEVEIEN 6 (Gnr 140 / Bnr 371, 3152 Tolvsrød)",
+        "Byggeår: 1946/1947 (høy opprinnelig standard: vannbåren sentralvarme, doble vinduer m/ varevinduer, 15 cm stubbeloftsleire)",
+        "Utleiehistorikk: Regnskapslignet sammenhengende siden 01.10.2022 (5-årsdato: 01.10.2027)",
+        "Digital oversikt: https://myrteveien.no/vedlikehold.html",
+        "",
+        `A. AKUTT / NØDVENDIG VEDLIKEHOLD — TILBAKE TIL GOD 2026-STANDARD (Sum: ${fmtKr(sumA)} → 22 % skatt: ~${fmtKr(sumA * 0.22)}):`,
+        fmtList(listA),
+        "",
+        `B. PREVENTIVT VEDLIKEHOLD / GRENSESONER — TIL FAGLIG & JURIDISK AVKLARING (Sum: ${fmtKr(sumP)} → ev. +${fmtKr(sumP * 0.22)}):`,
+        fmtList(listP),
+        "",
+        "C. RENE PÅKOSTNINGER (HOLDES 100 % PÅ FAKTURA B — 0 % FRADRAG / ENOVA):",
+        fmtList(listB),
+        "",
+        "SPØRSMÅL TIL SNEKKER / ADVOKAT:",
+        "- Ønsker skriftlig fagvurdering på punktene i A og B (særlig 80 år gammel kledning uten råte, 'ett tak for ett tak'-pris, riving av sør-veranda/U-støttemur for drenering, samt nødvendig basisrigg/stillas).",
+        "- Ønsker advokatens bekreftelse på 5-årsregelen (01.10.2027), halvårsregelen i 2028 (01.07.2028) og dokumentasjonskrav for Faktura A / B-splitt.",
+        "",
+        "Mvh. Magnus Kirø (tlf. 917 48 566)"
+      ].join("\n");
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("btnCopyReport");
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<i data-lucide="check" style="width:17px;"></i> Kopiert komplett rapport til utklippstavle!`;
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => { btn.innerHTML = orig; if (window.lucide) lucide.createIcons(); }, 2600);
+      });
+    }
+
+    renderList();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
