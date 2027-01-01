@@ -45,11 +45,11 @@
 | **DP03B** | Vindus-, Dør- & 2× Velux-leveranse (ryddet: 3 doble verandadører • 3× kjellervinduer i Opsjon L • NV balkongdør i Opsjon NV) | 🚧 Ute | *(Bestilles tidlig)* | 6–8 u lev.tid | 340 000 | **390 000** | 450 000 |
 | **DP03C** | Taktekking (`32,7°`), Blikkenslager & Svart 2-løps Pipebeslag | 🚧 Ute | ✅ Krever IG | 2–3 uker | 240 000 | **290 000** | 350 000 |
 | **DP04-RØR** | Samlet Rørlegger (U.11 base + Kjerne 1F/2F: VVS, VBV, VP, VVB) | ✅ Del 1 / 🚧 Del 2 | ✅/❌ | Løpende | 560 000 | **660 000** | 780 000 |
-| **DP04-EL** | Samlet Elektriker + UniFi (ryddet: 0 doble el-kabler på VBV-bad, realistisk UniFi 3–4 inne + 1 ute) | ✅ Del 1 / 🚧 Del 2 | ❌ NEK 400 | Løpende | 325 000 | **385 000** | 455 000 |
+| **DP04-EL** | Samlet Elektriker (ryddet: 0 doble el-kabler på VBV-bad • kun K-rør/Cat6A — UniFi-utstyr kjøpes/fikses selv!) | ✅ Del 1 / 🚧 Del 2 | ❌ NEK 400 | Løpende | 295 000 | **350 000** | 415 000 |
 | **DP04-VENT** | Balansert Ventilasjon (Aggregat U.12 + alle 4 etg) | 🚧 Ute | ✅ | 2–3 uker | 145 000 | **170 000** | 200 000 |
 | **DP05** | 1. Etasje Innvendig (Tømrer, **skjult akustikkhimling stue/kjøk**, **135 cm fransk glassdør**, Bad/WC flis, **2020 Sigdal Alt 1 ~111 k**, Mal) | 🚧 Ute | ✅ | 7–9 uker | 755 000 | **905 000** | 1 095 000 |
 | **DP06** | 2. Etasje Innvendig (Tømrer, **skjult akustikkhimling 2F stuer**, Bad/Vask flis, Mal & Trapper inkl. Loftstrapp A) | 🚧 Ute | ✅ | 5–7 uker | 495 000 | **590 000** | 705 000 |
-| | **SUM KJERNEPROSJEKT / HOVEDBUDSJETT (DP00–DP06 — uten NV-balkong, lysgraver & kjellerinnredning!)** | | | **~7–8 mnd uten leieboer** | **5 120 000** | **6 015 000** | **7 090 000** |
+| | **SUM KJERNEPROSJEKT / HOVEDBUDSJETT (DP00–DP06 — uten NV-balkong, lysgraver & kjellerinnredning!)** | | | **~7–8 mnd uten leieboer** | **5 090 000** | **5 980 000** | **7 050 000** |
 | **Opsjon NV** | **Fritthengende NV glassbalkong (`3,00 × 1,59 m` m/ `M12×23` dør)** *(valgfri i DP03A/B — søkes i DP01!)* | 🚧 I DP03 | ✅ I DP01 | *(i DP03)* | 130 000 | **150 000** | 180 000 |
 | **Opsjon L** | **Betongsaging, 3 helt like drenerte lysgraver øst + 3× `120×80` rømningsvinduer** *(valgfri i DP02+03B!)* | ✅ I DP02 | ✅ Krever IG | *(i DP02)* | 105 000 | **125 000** | 145 000 |
 | **DP07** | **EKSTRA OPSJON (utenfor hovedbudsjett):** Kjeller Innredning & Utrustning (`U.03` **Finn.no-kjøkken ~25 k**, `U.04` Bad, `U.05`–`U.10`, inkl. Rør/El Opsjon A) | 🌿 Ekstra opsjon | ✅ Bruksendring | 6–8 uker | 440 000 | **555 000** | 690 000 |

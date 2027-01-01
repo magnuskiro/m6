@@ -434,7 +434,7 @@
         </div>
         <div class="strategy-box s-cyan">
           <span class="s-head">🎯 Pri 1 GODT UNDER 5,0 mill. (Ryddet for dobbeltelling • NV-balkong, Lysgraver &amp; Kjeller som opsjoner!)</span>
-          Realistisk kjerne DP00–DP06 (full 240 mm krysslekting, ALT 4 nord-kjeller, forberedt U.13 sør-kjeller, akustikkhimling 1F+2F, fransk glassdør &amp; 2020 Sigdal-kjøkken ~110 k): <strong>5,695 mill.</strong> − egeninnsats (<strong>-230 k</strong>) − direkte innkjøp (<strong>-60 k</strong>) = <strong>5,405 mill. kontant</strong>. Med <strong>22 % vedlikeholdsfradrag (~-594 k)</strong> og <strong>Enova (-57 k)</strong> blir netto <strong>~4,75 mill. kr</strong> (selv med NV-balkong +150 k: <strong>~4,90 mill. kr</strong>)!
+          Realistisk kjerne DP00–DP06 (full 240 mm krysslekting, ALT 4 nord-kjeller, forberedt U.13 sør-kjeller, akustikkhimling 1F+2F, fransk glassdør &amp; 2020 Sigdal-kjøkken ~110 k; UniFi-utstyr kjøpes/fikses selv): <strong>5,660 mill.</strong> − egeninnsats (<strong>-230 k</strong>) − direkte innkjøp (<strong>-45 k</strong>) = <strong>5,385 mill. kontant</strong>. Med <strong>22 % vedlikeholdsfradrag (~-594 k)</strong> og <strong>Enova (-57 k)</strong> blir netto <strong>~4,73 mill. kr</strong> (selv med NV-balkong +150 k: <strong>~4,88 mill. kr</strong>)!
         </div>
       </div>
 
@@ -500,10 +500,10 @@
             </span>
           </label>
           <label class="scope-toggle saving checked" id="lbl-innkjop">
-            <input type="checkbox" checked onchange="recalcScope()" id="chk-innkjop" data-cost="-60000">
+            <input type="checkbox" checked onchange="recalcScope()" id="chk-innkjop" data-cost="-45000">
             <span>
-              <span class="scope-toggle-title">📦 Direkte innkjøp (Flis/bad, pipebeslag, UniFi)</span>
-              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-60 000 kr (uten dobbeltregning av DP03B!)</span>
+              <span class="scope-toggle-title">📦 Direkte innkjøp (Flis/bad &amp; pipebeslag)</span>
+              <span class="scope-toggle-meta" style="color:var(--p-emerald); font-weight:700;">-45 000 kr (UniFi-utstyr tatt helt ut av DP04-EL!)</span>
             </span>
           </label>
           <label class="scope-toggle saving checked" id="lbl-skatt">
@@ -682,8 +682,8 @@
             <strong style="white-space:nowrap; color:var(--p-cyan);">-10 000 kr</strong>
           </div>
           <div class="cost-row">
-            <span><strong>UniFi Wi-Fi 7 utstyr direkte</strong> <span class="plan-muted">(DP04-EL • el trekker Cat6A)</span></span>
-            <strong style="white-space:nowrap; color:var(--p-cyan);">-15 000 kr</strong>
+            <span><strong>UniFi-utstyr:</strong> <span class="plan-muted">Tatt helt ut av DP04-EL (el trekker kun K-rør/Cat6A — kjøpes/fikses selv ved behov!)</span></span>
+            <strong style="white-space:nowrap; color:var(--p-muted);">(ute av DP04)</strong>
           </div>
           <div class="cost-row">
             <span><strong>Allerede bakt inn i pakkene:</strong> <span class="plan-muted">DP03B direkte (-70 k), gjenbruk 2020 Sigdal-kjøkken 14/14 deler (-200–250 k), kun 2 Velux (-115 k), bergvarme (-100 k), peis i Pri 2</span></span>
@@ -691,7 +691,7 @@
           </div>
           <div class="cost-row" style="padding-top:0.55rem; font-weight:800; color:var(--p-cyan);">
             <span>Sum ekstra direkte innkjøpsbesparelse</span>
-            <span>-60 000 kr</span>
+            <span>-45 000 kr</span>
           </div>
         </div>
       </div>
@@ -1093,24 +1093,23 @@
         code: "DP04-EL",
         maint: 50000,
         taxNote: "Faktura A (Vedlikehold): Kun nødvendig el-følgearbeid (demontering/re-installasjon i vegger, bad og kjøkken for å utføre øvrig vedlikehold — eksist. el er allerede mye oppgradert). Faktura B (Påkostning): Nytt 400V hovedskap/kurser, UniFi Wi-Fi 7, Solskifer-rør, elbil & el i tilbygg.",
-        title: "Samlet Elektro- & UniFi-entreprise (Én elektriker — Hele huset m/ opsjoner)",
+        title: "Samlet Elektro-entreprise (Én elektriker — Hele huset m/ opsjoner • Kun rør/Cat6A for UniFi)",
         group: "tech",
         isCore: true,
         noPermit: true,
         tenantBadge: { cls: "b-tenant-split", text: "✅ Del 1 m/ leieboer • 🚧 Del 2 ute" },
         permitBadge: { cls: "b-permit-no", text: "NEK 400 samlet" },
-        price: 385000,
-        range: "325 000 – 455 000 kr (kjerne)",
+        price: 350000,
+        range: "295 000 – 415 000 kr (kjerne)",
         duration: "Del 1: 1 u (400V kjeller) • Del 2: løpende DP03–DP06",
         gantt: { start: 2.2, span: 9.6, cls: "bar-tech", text: "Sep 27 Del 1 400V → Jun 28 Del 2 ferdig" },
-        deps: "Ryddet for dobbeltelling! Ingen doble el-varmekabler på VBV-bad (-30 k) & realistisk UniFi 3–4 inne + 1 ute AP (-25 k)!",
-        disciplines: ["EL (Hoved — samlet kontrakt)", "Nettverk/UniFi (#109)"],
+        deps: "Ryddet! Ingen doble el-varmekabler på VBV-bad (-30 k) • UniFi-utstyr tatt helt ut (fikses selv ved behov — el trekker kun rør/Cat6A)!",
+        disciplines: ["EL (Hoved — samlet kontrakt)"],
         matrix: { el:"H" },
         breakdown: [
-          ["Del 1 (Med leieboere, søknadsfritt!): Nytt 400V hovedskap + byggestrøm + UniFi rack i U.12", "115 000 kr"],
-          ["Del 2 (Kjerne 1F+2F): Komplett NEK 400 1F+2F, spotter (bad/gang/kjøk), ev. matte i 1,4 m² WC/sluse (bad har VBV!), 50 mm Solskifer-rør", "235 000 kr"],
-          ["UniFi Wi-Fi 7 (realistisk: 3–4 inne-AP + 1 ute-AP + Cat6A-trekkerør; monteres/konfigureres av byggherre)", "35 000 kr"],
-          ["[Opsjoner A–D — i DP07–DP10] Kjeller øst / Loft / Solskifer inverter / Ute+Elbil", "(se DP07–10)"]
+          ["Del 1 (Med leieboere, søknadsfritt!): Nytt 400V hovedskap + byggestrøm i U.12", "115 000 kr"],
+          ["Del 2 (Kjerne 1F+2F): Komplett NEK 400 1F+2F, spotter (bad/gang/kjøk), ev. matte 1,4 m² WC/sluse, K-rør/Cat6A-trekk & 50 mm Solskifer-rør", "235 000 kr"],
+          ["[Opsjoner A–D — i DP07–DP10] Kjeller øst / Loft / Solskifer inverter / Ute+Elbil • UniFi-utstyr kjøpes/settes opp selv ved behov!", "(se DP07–10)"]
         ],
         specs: [
           "DEL 1 (UTFØRES SØKNADSFRITT NÅ MENS LEIEBOERE BOR DER): Nytt 400V hovedskap (koblet til 2018-inntakskabel) + byggestrøm-uttak + UniFi nettverksrack kompakt i U.12 (68 cm under trapp). Klargjøres slik at 1F+2F trygt kan kobles helt fra ved riving mens kjelleren har full strøm og nett.",
@@ -1504,7 +1503,7 @@
         sum -= 230000;
         maintBase = Math.max(0, maintBase - 30000);
       }
-      if (document.getElementById("chk-innkjop").checked) sum -= 60000;
+      if (document.getElementById("chk-innkjop").checked) sum -= 45000;
 
       const timeEl = document.getElementById("kpiTime");
       const timeSub = document.getElementById("kpiTimeSub");
