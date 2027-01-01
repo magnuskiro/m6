@@ -129,17 +129,36 @@ def draw_tech_kjeller(pb: PlanBuilder):
     pb.text(1010, -220, "Overvann (2014) ↑", size=7.0, weight="800", fill="#0369a1")
     pb.text(786, 700, "75 mm fra 1F kjøkken (S4)", size=6.6, weight="800", fill=C_SOIL, rotate=-90)
 
-    # --- B. TAPPEVANN (KV/VV) fra 1" inntak vest -> U.11 Ford. Vann -> S2, S3 (Bad/Kjøkken), S4 & utekran ---
-    add_poly_line(pb, [(-320, 880), (46, 880), (160, 880), (160, 740), (395, 538)], C_WATER, sw=3.2)
-    pb.text(-260, 868, "1\" vanninntak vest →", size=7.4, weight="800", fill=C_WATER)
+    # --- B. FELLES INNVENDIG GULVGRØFT SV -> U.11 & U.13 (klar av sluket 325,895!) ---
+    # 1) Pigget inntaksgrop i SV-hjørnet av U.08 (X=48..106, Y=1038..1106) + felles 35 cm gulvgrøft langs X=248 (77 cm vest for sluket!)
+    pb.rect(48, 1038, 58, 68, fill="#dbeafe", stroke="#0284c7", sw=1.8, dash="4,2", rx=3)
+    pb.text(112, 1046, "SV-grop (Doyma + kveil)", size=6.6, weight="800", fill="#0369a1", anchor="start")
+    # Shaded 35 cm trench corridor through U.08 (clear of chimney 135..230 & 77 cm west of U.08 drain 325,895!)
+    pb.rect(72, 1054, 192, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.0, dash="5,3", opacity=0.45)
+    pb.rect(232, 720, 32, 366, fill="#e0f2fe", stroke="#0284c7", sw=1.0, dash="5,3", opacity=0.45)
+    pb.rect(62, 1106, 28, 110, fill="#e0f2fe", stroke="#0284c7", sw=1.0, dash="5,3", opacity=0.45)
+    pb.text(262, 1100, "Felles gulvgrøft ~35 cm (77 cm klar av sluk): 32mm vann INN + 2× vann/utekran + 2× VBV → U.13", size=6.2, weight="800", fill="#0369a1", anchor="middle")
+
+    # 2) Ny 32 mm PE100 vannledning INN fra eksist. SV-trasé -> SV-grop -> felles grøft (X=248) -> U.11 Ford. Vann (395, 538)!
+    add_poly_line(pb, [(-150, 1070), (76, 1070), (248, 1070), (248, 690), (395, 538)], C_WATER, sw=3.2)
+    pb.text(-75, 1056, "Ny 32 mm PE100 vann INN (SV) →", size=7.2, weight="800", fill=C_WATER)
+
+    # 3) 2× Tappevann / frostfri utekran sør UT fra U.11 -> felles gulvgrøft (X=256) -> SV-grop -> U.13 Sør-kjeller!
+    add_poly_line(pb, [(395, 538), (256, 690), (256, 1078), (82, 1078), (82, 1235), (150, 1235)], C_WATER, sw=2.2, dash="6,3")
+    pb.text(165, 1245, "2× Vann / utekran sør (U.13)", size=6.5, weight="800", fill=C_WATER, anchor="start")
+
+    # 4) Øvrige tappevannskurser fra U.11 -> S2, S3 (Bad/Kjøkken) & S4
     add_poly_line(pb, [(395, 538), (410, 466)], C_WATER, sw=2.8)
     add_poly_line(pb, [(395, 538), (460, 415), (674, 415), (674, 56)], C_WATER, sw=2.6)
     add_poly_line(pb, [(395, 538), (460, 480), (805, 480), (805, 960)], C_WATER, sw=2.2, dash="7,4")
 
-    # --- C. VANNBÅREN VARME (VBV) + H2O PEIS (S5) ---
+    # --- C. VANNBÅREN VARME (VBV) + H2O PEIS (S5) + VBV TUR/RETUR TIL U.13 SØR-KJELLER! ---
     # H2O Peis (S5) fra 1.etg rett ned til Akkumulatortank (184, 650) -> VP (186, 472) -> Ford. VBV (401, 646) -> S2 & sløyfer!
     add_poly_line(pb, [(182, 730), (184, 650), (186, 472), (256, 472)], C_VBV, sw=3.4)
     add_poly_line(pb, [(184, 650), (401, 646), (410, 466)], C_VBV, sw=3.0)
+    # 2× VBV tur/retur varmerør UT via felles gulvgrøft (X=240) -> SV-grop -> gjennom sørvegg til U.13 Sør-kjeller!
+    add_poly_line(pb, [(401, 646), (240, 690), (240, 1062), (70, 1062), (70, 1265), (150, 1265)], C_VBV, sw=2.4, dash="7,3")
+    pb.text(165, 1272, "2× Varmerør VBV tur/retur (U.13)", size=6.5, weight="800", fill=C_VBV, anchor="start")
     # Gulvvarmesløyfer i kjeller (U.03/U.04/U.05/U.06/U.02)
     add_poly_line(pb, [(401, 646), (510, 646), (510, 880), (620, 880)], C_VBV, sw=2.0, dash="6,4")
     add_poly_line(pb, [(401, 646), (510, 415), (750, 415)], C_VBV, sw=2.0, dash="6,4")
