@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interiørplan, Fargepalett & Romskjema (1946/47) | M6 Fornyelse</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Komplett interiørplan for Myrteveien 6 (1946/47 herskapelig Vestfold-villa): fargekjemi mot Sigdal Scala Klassisk Hvit S 0500-N, 2 komplette Jotun-paletter, materialbrett, belysningsplan DP04-EL og komplett Romskjema.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Dedicated high-contrast tokens (avoids styles.css body:not([data-theme="dark"]) .card white-on-white bug!) */
+    :root {
+      --i-card: #111827;
+      --i-surface: #1a2438;
+      --i-surface-2: #0f172a;
+      --i-border: rgba(148, 163, 184, 0.24);
+      --i-text: #f8fafc;
+      --i-muted: #cbd5e1;
+      --i-dim: #94a3b8;
+      --i-cyan: #38bdf8;
+      --i-emerald: #34d399;
+      --i-amber: #fbbf24;
+      --i-warm: #d4b483;
+      --i-rose: #fb7185;
+    }
+    html[data-theme="light"] {
+      --i-card: #ffffff;
+      --i-surface: #f8fafc;
+      --i-surface-2: #f1f5f9;
+      --i-border: rgba(15, 23, 42, 0.14);
+      --i-text: #0f172a;
+      --i-muted: #334155;
+      --i-dim: #475569;
+      --i-cyan: #0284c7;
+      --i-emerald: #047857;
+      --i-amber: #b45309;
+      --i-warm: #9a6b2f;
+      --i-rose: #be123c;
+    }
+
+    .int-section {
+      background: var(--i-card);
+      color: var(--i-text);
+      border: 1px solid var(--i-border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    html[data-theme="light"] .int-section {
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    html body .container .int-section h1,
+    html body .container .int-section h2,
+    html body .container .int-section h3,
+    html body .container .int-section h4,
+    html body .container .int-section strong {
+      color: var(--i-text) !important;
+    }
+    html body .container .int-section p,
+    html body .container .int-section li {
+      color: var(--i-text) !important;
+    }
+    html body .container .int-section .int-muted,
+    html body .container .int-section p.int-muted {
+      color: var(--i-muted) !important;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--i-warm);
+      display: inline-block;
+      margin-bottom: 0.35rem;
+    }
+    .eyebrow.cyan { color: var(--i-cyan); }
+    .eyebrow.emerald { color: var(--i-emerald); }
+    .eyebrow.amber { color: var(--i-amber); }
+
+    /* Hero */
+    .int-hero-wrap {
+      max-width: 1300px;
+      margin: 2.2rem auto 2rem;
+      padding: 0 2rem;
+    }
+    .int-hero-card {
+      background: var(--i-card);
+      border: 1px solid var(--i-border);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    }
+    html[data-theme="light"] .int-hero-card {
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+    }
+    .int-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(212, 180, 131, 0.14);
+      border: 1px solid rgba(212, 180, 131, 0.42);
+      color: var(--i-warm);
+      padding: 0.32rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.9rem;
+    }
+    .int-hero-card h1 {
+      font-size: 2.35rem;
+      line-height: 1.15;
+      margin: 0 0 0.8rem 0;
+      color: var(--i-text) !important;
+    }
+    .int-hero-sub {
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--i-muted) !important;
+      max-width: 920px;
+      margin-bottom: 1.5rem;
+    }
+    .int-hero-sub strong { color: var(--i-text) !important; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.95rem;
+      margin-bottom: 1.45rem;
+    }
+    .kpi-box {
+      background: var(--i-surface);
+      border: 1px solid var(--i-border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .kpi-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--i-cyan);
+      line-height: 1.15;
+    }
+    .kpi-val.warm { color: var(--i-warm); }
+    .kpi-val.emerald { color: var(--i-emerald); }
+    .kpi-lbl {
+      font-size: 0.8rem;
+      color: var(--i-muted);
+      margin-top: 0.22rem;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    .btn-primary-int {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--gradient-brand);
+      color: #ffffff !important;
+      border: none;
+      padding: 0.68rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .btn-primary-int:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-outline-int {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      background: var(--i-surface);
+      color: var(--i-text) !important;
+      border: 1px solid var(--i-border);
+      padding: 0.66rem 1.05rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .btn-outline-int:hover {
+      border-color: var(--i-cyan);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Palette Selector */
+    .palette-switch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin: 1.3rem 0 1.6rem 0;
+    }
+    .palette-option {
+      background: var(--i-surface);
+      border: 2px solid var(--i-border);
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      width: 100%;
+      position: relative;
+    }
+    .palette-option:hover { border-color: var(--i-cyan); transform: translateY(-2px); }
+    .palette-option.active {
+      border-color: var(--i-emerald);
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+    .po-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .po-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--i-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .po-tag.alt {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--i-cyan);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .po-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--i-text);
+      margin: 0.25rem 0 0.35rem 0;
+    }
+    .po-desc {
+      font-size: 0.87rem;
+      color: var(--i-muted);
+      line-height: 1.5;
+      margin: 0 0 0.9rem 0;
+    }
+    .mini-swatch-strip {
+      display: flex;
+      gap: 0.35rem;
+      height: 26px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+    }
+    .mini-swatch-strip span { flex: 1; display: block; }
+    .po-meta {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--i-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+
+    /* Color Swatch Cards */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1.05rem;
+      margin-top: 1.2rem;
+    }
+    .swatch-card {
+      background: var(--i-surface);
+      border: 1px solid var(--i-border);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .swatch-card:hover { transform: translateY(-3px); border-color: var(--i-cyan); }
+    .swatch-color-bar {
+      height: 108px;
+      position: relative;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0.6rem 0.75rem;
+    }
+    .swatch-hex-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+    .swatch-role-chip {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+    }
+    .swatch-body {
+      padding: 0.95rem 1.05rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+    .swatch-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--i-text);
+    }
+    .swatch-ncs {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--i-cyan);
+    }
+    .swatch-product {
+      font-size: 0.79rem;
+      color: var(--i-emerald);
+      font-weight: 700;
+    }
+    .swatch-rooms {
+      font-size: 0.82rem;
+      color: var(--i-muted);
+      line-height: 1.45;
+      margin-top: 0.25rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--i-border);
+    }
+
+    /* Color Chemistry Warning Box */
+    .chem-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.25rem;
+      margin-top: 1.4rem;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 4px solid #f59e0b;
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      align-items: center;
+    }
+    .white-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .white-chip-box {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(128, 128, 128, 0.3);
+      background: var(--i-card);
+    }
+    .white-chip-top { height: 64px; }
+    .white-chip-lbl {
+      padding: 0.55rem 0.65rem;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      color: var(--i-text);
+    }
+
+    /* Material Board */
+    .material-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.2rem;
+    }
+    .mat-card {
+      background: var(--i-surface);
+      border: 1px solid var(--i-border);
+      border-radius: 13px;
+      padding: 1.3rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .mat-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .mat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--i-cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mat-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .mat-list {
+      margin: 0.1rem 0 0 1.1rem;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+    .mat-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--i-border);
+    }
+    .mat-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--i-card);
+      border: 1px solid var(--i-border);
+      color: var(--i-muted);
+    }
+    .mat-pill.accent {
+      background: rgba(56, 189, 248, 0.13);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--i-cyan);
+      cursor: pointer;
+    }
+    .mat-pill.accent:hover { background: rgba(56, 189, 248, 0.24); }
+
+    /* Floor Tabs & Room Guide */
+    .floor-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1.1rem 0 1.35rem 0;
+    }
+    .floor-tab {
+      background: var(--i-surface);
+      border: 1px solid var(--i-border);
+      color: var(--i-text);
+      padding: 0.58rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .floor-tab:hover, .floor-tab.active {
+      background: var(--gradient-brand);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .plan-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+    .plan-thumb-card {
+      background: var(--i-surface);
+      border: 1px solid var(--i-border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .plan-thumb-card:hover { border-color: var(--i-cyan); transform: translateY(-2px); }
+    .plan-thumb-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      object-position: top center;
+      background: #ffffff;
+      display: block;
+    }
+    .plan-thumb-cap {
+      padding: 0.6rem 0.85rem;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--i-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .room-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+    .room-card {
+      background: var(--i-surface);
+      border: 1px solid var(--i-border);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .rc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .rc-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--i-text);
+      margin: 0;
+    }
+    .rc-area {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--i-cyan);
+      white-space: nowrap;
+    }
+    .rc-swatch-line {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      background: var(--i-card);
+      border: 1px solid var(--i-border);
+      font-size: 0.81rem;
+    }
+    .color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .rc-meta {
+      font-size: 0.82rem;
+      color: var(--i-muted);
+      line-height: 1.48;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    /* Tables (Lighting & Finish Schedule) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 11px;
+      border: 1px solid var(--i-border);
+    }
+    .spec-table {
+      width: 100%;
+      min-width: 840px;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    .spec-table th {
+      background: var(--i-surface-2);
+      color: var(--i-dim);
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 0.72rem 0.75rem;
+      border-bottom: 1px solid var(--i-border);
+    }
+    .spec-table td {
+      padding: 0.68rem 0.75rem;
+      border-bottom: 1px solid var(--i-border);
+      color: var(--i-text);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+    .floor-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 0.16rem 0.48rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--i-cyan);
+    }
+    .floor-badge.f2 { background: rgba(16, 185, 129, 0.15); color: var(--i-emerald); }
+    .floor-badge.fl { background: rgba(245, 158, 11, 0.15); color: var(--i-amber); }
+    .floor-badge.fu { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+    .inline-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+    .inline-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Lighting Standards Strip */
+    .el-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.2rem 0;
+    }
+    .el-rule-card {
+      background: var(--i-surface);
+      border: 1px solid var(--i-border);
+      border-top: 3px solid var(--i-amber);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .el-rule-card strong { display: block; font-size: 0.9rem; margin-bottom: 0.25rem; }
+
+    /* Budget Discipline Grid */
+    .budget-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 1.15rem;
+    }
+    .budget-col {
+      background: var(--i-surface);
+      border: 1px solid var(--i-border);
+      border-top: 4px solid #10b981;
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+    }
+    .budget-col.save { border-top-color: #38bdf8; }
+    .budget-col h3 { margin: 0 0 0.75rem 0; font-size: 1.06rem; }
+    .budget-col ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.58rem;
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    /* Lightbox */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 8, 16, 0.94);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-modal img {
+      max-width: 94vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .lightbox-caption {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 0.8rem;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9998;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #10b981;
+      padding: 0.85rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast-msg.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .kpi-row, .el-rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .palette-switch-grid, .chem-grid, .budget-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .int-hero-wrap { padding: 0 1rem; }
+      .container { padding: 0 1rem; }
+      .int-section, .int-hero-card { padding: 1.25rem; }
+      .int-hero-card h1 { font-size: 1.75rem; }
+      .kpi-row, .el-rules-grid { grid-template-columns: 1fr; }
+      .material-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      header, .action-bar, .floor-tabs, .no-print, .lightbox-modal, .toast-msg { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .int-section, .int-hero-card, .swatch-card, .mat-card, .room-card, .budget-col {
+        break-inside: avoid;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .swatch-color-bar, .inline-dot, .color-dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header Nav -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="brand">
+        <i data-lucide="home"></i> M6 FORNYELSE
+      </a>
+      <nav>
+        <a href="index.html#drawings" class="nav-link">Tegninger</a>
+        <a href="grunnarbeider.html" class="nav-link subpage-link">
+          <i data-lucide="hard-hat" style="width:14px; vertical-align:-1px;"></i> Grunn / Anbud
+        </a>
+        <a href="vedlikehold.html" class="nav-link subpage-link">
+          <i data-lucide="clipboard-check" style="width:14px; vertical-align:-1px;"></i> Vedlikehold
+        </a>
+        <a href="sequence.html" class="nav-link subpage-link">
+          <i data-lucide="layers" style="width:14px; vertical-align:-1px;"></i> Plan
+        </a>
+        <a href="interior.html" class="nav-link subpage-link active" style="color:var(--accent-cyan);">
+          <i data-lucide="palette" style="width:14px; vertical-align:-1px;"></i> Interiør
+        </a>
+        <a href="byggesoknad.html" class="nav-link subpage-link">
+          <i data-lucide="file-check-2" style="width:14px; vertical-align:-1px;"></i> Byggesøknad
+        </a>
+        <a href="disciplines.html" class="nav-link subpage-link">
+          <i data-lucide="wrench" style="width:14px; vertical-align:-1px;"></i> Teknisk
+        </a>
+        <a href="financing.html" class="nav-link subpage-link">
+          <i data-lucide="wallet" style="width:14px; vertical-align:-1px;"></i> Økonomi
+        </a>
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()"></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="int-hero-wrap">
+    <section class="int-hero-card">
+      <div class="int-hero-badge">
+        <i data-lucide="sparkles" style="width:14px;"></i> INTERIØRARKITEKTUR • MYRTEVEIEN 6 (1946/47 VESTFOLD-VILLA • LÅST ALT 4)
+      </div>
+      <h1>Interiørplan, Fargepalett &amp; Komplett Romskjema</h1>
+      <p class="int-hero-sub">
+        Gjennomarbeidet, bestillingsklart interiørkonsept for <strong>Myrteveien 6, Tolvsrød</strong> — forankret i husets 1946/47-sjel, <strong>100 % gjenbruk av 2020 Sigdal Scala Klassisk Hvit (`NCS S 0500-N`)</strong>, den ubrutte <strong>lyslinjen Nord → Sør</strong>, <strong>~89 m² skjulte akustikkhimlinger</strong>, vannbåren gulvvarme og stram <strong>5,0 mill.-budsjettdisiplin</strong>.
+      </p>
+
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <div class="kpi-val warm">NCS S 0500-N</div>
+          <div class="kpi-lbl">Låst hvit base (Sigdal Scala, lister, dører, tak)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val emerald" id="kpiActiveDir">Retning A (Anbefalt)</div>
+          <div class="kpi-lbl" id="kpiActiveSub">Lys Vestfold-Herregård • Varm eik &amp; messing</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">~89 m²</div>
+          <div class="kpi-lbl">Skjult akustikkhimling (1F 58 m² + 2F 31 m²)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">23 rom</div>
+          <div class="kpi-lbl">Komplett Romskjema over 4 etasjer (inkl. DP07/08)</div>
+        </div>
+      </div>
+
+      <div class="action-bar no-print">
+        <button class="btn-primary-int" onclick="copySpec('maler')">
+          <i data-lucide="paintbrush" style="width:15px;"></i> Kopier Maler-bestilling (valgt palett)
+        </button>
+        <button class="btn-outline-int" onclick="copySpec('elektriker')">
+          <i data-lucide="lightbulb" style="width:15px;"></i> Kopier Belysningsplan (DP04-EL)
+        </button>
+        <button class="btn-outline-int" onclick="copySpec('flis')">
+          <i data-lucide="grid" style="width:15px;"></i> Kopier Flis- &amp; Badspesifikasjon
+        </button>
+        <button class="btn-outline-int" onclick="copySpec('romskjema')">
+          <i data-lucide="clipboard-list" style="width:15px;"></i> Kopier Komplett Romskjema
+        </button>
+        <button class="btn-outline-int" onclick="window.print()">
+          <i data-lucide="printer" style="width:15px;"></i> Skriv ut / PDF
+        </button>
+        <a class="btn-outline-int" href="docs/INTERIORPLAN_M6.md" target="_blank" rel="noopener">
+          <i data-lucide="file-text" style="width:15px;"></i> Full MD-rapport
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
+
+    <!-- SECTION 1: INTERAKTIV FARGEVELGER & FARGEKJEMI -->
+    <section class="int-section" id="fargepalett">
+      <span class="eyebrow">1. INTERAKTIV FARGEVELGER &amp; FARGEKJEMI MOT SIGDAL SCALA S 0500-N</span>
+      <h2 style="font-size:1.75rem; margin:0 0 0.45rem 0;">Velg Fargeretning (Oppdaterer hele siden &amp; Romskjemaet live!)</h2>
+      <p class="int-muted" style="font-size:0.92rem; line-height:1.58; margin:0;">
+        Begge fargeretningene er kjemisk bygget rundt eksisterende <strong>2020 Sigdal Scala Klassisk Hvit (`NCS S 0500-N`)</strong> og Tønsbergs skarpe kystdagslys. Klikk mellom <strong>Retning A</strong> og <strong>Retning B</strong> for å sammenligne ekte Jotun Lady fargeprøver, NCS-koder, glansgrader, metallvalg og romfordeling.
+      </p>
+
+      <div class="palette-switch-grid no-print">
+        <button class="palette-option active" id="btnDirA" onclick="selectDirection('A')">
+          <div class="po-head">
+            <span class="po-tag">★ ANBEFALT HOVEDPALETT</span>
+            <span id="checkDirA" style="color:var(--i-emerald); font-weight:800; font-size:0.82rem;">✓ Aktiv</span>
+          </div>
+          <div class="po-title">Retning A: «Lys Vestfold-Herregård»</div>
+          <p class="po-desc">Varme, dempede sand-/kalk- og salvie-/laurbærtoner som løfter Klassisk Hvit `S 0500-N` til et lunt, tidløst og innbydende familiehjem.</p>
+          <div class="mini-swatch-strip">
+            <span style="background:#F7F7F5;" title="9918 Klassisk Hvit"></span>
+            <span style="background:#EBE6DF;" title="1376 Frostrøyk"></span>
+            <span style="background:#DFD6C7;" title="10678 Space"></span>
+            <span style="background:#D1C5B4;" title="12075 Soothing Beige"></span>
+            <span style="background:#CFD3C5;" title="8281 Pale Linden"></span>
+            <span style="background:#B2B8A1;" title="8302 Laurbær"></span>
+            <span style="background:#D9BEAC;" title="12083 Devine"></span>
+            <span style="background:#7B816B;" title="8469 Green Leaf"></span>
+          </div>
+          <div class="po-meta">
+            <span>🪵 <strong>Gulv:</strong> Varm natur-eik (ultramatt)</span>
+            <span>✨ <strong>Metall:</strong> Børstet messing / antikk bronse</span>
+            <span>🪨 <strong>Bad:</strong> Varm kalkstein `60×60`</span>
+          </div>
+        </button>
+
+        <button class="palette-option" id="btnDirB" onclick="selectDirection('B')">
+          <div class="po-head">
+            <span class="po-tag alt">ALTERNATIV VARIANT</span>
+            <span id="checkDirB" style="color:var(--i-dim); font-weight:800; font-size:0.82rem;">Klikk for å velge</span>
+          </div>
+          <div class="po-title">Retning B: «Kyst-Klassisk &amp; Dempet Blågrå»</div>
+          <p class="po-desc">Sprø, luftig kystvilla-eleganse med kalk- og linbase, dempede nordiske blågrå/sjøgrønne romtoner og perfekt metallmatch til `VEGA 60 Stål`.</p>
+          <div class="mini-swatch-strip">
+            <span style="background:#F7F7F5;" title="9918 Klassisk Hvit"></span>
+            <span style="background:#EAE6DF;" title="1928 Sommersne"></span>
+            <span style="background:#DED8D0;" title="10341 Kalk"></span>
+            <span style="background:#BEB6AD;" title="10342 Kalkgrå"></span>
+            <span style="background:#BFCAC4;" title="7163 Minty Breeze"></span>
+            <span style="background:#A8BBC5;" title="5200 Dusky Blue"></span>
+            <span style="background:#5F7078;" title="5030 St. Pauls Blue"></span>
+            <span style="background:#3B4D54;" title="5180 Oslo"></span>
+          </div>
+          <div class="po-meta">
+            <span>🪵 <strong>Gulv:</strong> Lys hvitpigmentert eik</span>
+            <span>✨ <strong>Metall:</strong> Børstet nikkel / stål / krom</span>
+            <span>🪨 <strong>Bad:</strong> Lys kalk / terrazzo `60×60`</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Swatch Cards Rendered Live -->
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem;">
+        <h3 id="paletteHeading" style="margin:0; font-size:1.22rem;">Fargekort — Retning A: «Lys Vestfold-Herregård»</h3>
+        <span class="int-muted" style="font-size:0.81rem;">* Mal alltid opp A3-prøver (2 strøk) og test mot eksisterende 2020 Sigdal Scala-front i dagslys &amp; 2700K kveldslys!</span>
+      </div>
+      <div class="swatch-grid" id="swatchGrid"></div>
+
+      <!-- Critical Color Chemistry Callout -->
+      <div class="chem-grid">
+        <div>
+          <strong style="font-size:0.98rem; color:var(--i-amber) !important; display:block; margin-bottom:0.35rem;">
+            ⚠️ KRITISK FARGEKJEMI: Hvorfor 100 % av lister, vinduer &amp; dører MÅ være `NCS S 0500-N` (ALDRI Bomull!)
+          </strong>
+          <p style="font-size:0.86rem; line-height:1.56; margin:0;">
+            Eksisterende <strong>2020 Sigdal Scala-kjøkken</strong> er lakkert i <strong>Klassisk Hvit (`NCS S 0500-N`)</strong> med 0 % gult. Dersom vinduer (`DP03B`), innerdører, lister eller himlinger leveres i standard byggevare-hvit (<strong>Bomull `S 0502-Y`</strong>), vil disse øyeblikkelig se <strong>nikotingule og skitne ut</strong> inntil kjøkkenet! Samtidig trenger ren `S 0500-N` veggfarger med varme/dempede undertoner (5–12 % sorthet) — slik at hvitfargen oppleves som sprøtt, herskapelig lin-hvitt rammeverk og <em>aldri</em> «sykehushvit».
+          </p>
+        </div>
+        <div class="white-compare">
+          <div class="white-chip-box">
+            <div class="white-chip-top" style="background:#F7F7F5;"></div>
+            <div class="white-chip-lbl">
+              <strong style="color:var(--i-emerald) !important;">✅ LÅST: Klassisk Hvit</strong><br>
+              <code>NCS S 0500-N</code><br>
+              <span class="int-muted">Ren nøytral hvit — 100 % match med Sigdal Scala!</span>
+            </div>
+          </div>
+          <div class="white-chip-box">
+            <div class="white-chip-top" style="background:#F2EFE4;"></div>
+            <div class="white-chip-lbl">
+              <strong style="color:var(--i-rose) !important;">❌ FORBUDT: Bomull</strong><br>
+              <code>NCS S 0502-Y</code><br>
+              <span class="int-muted">Gult stikk — ser skitten ut inntil S 0500-N!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MATERIAL- & OVERFLATEBRETT -->
+    <section class="int-section" id="materialbrett">
+      <span class="eyebrow cyan">2. MATERIAL- &amp; OVERFLATEBRETT (VBV, KJØKKEN 1F, VÅTROM &amp; LISTVERK)</span>
+      <h2 style="font-size:1.75rem; margin:0 0 0.45rem 0;">Taktile, 100-års Slitesterke Materialer for Aktiv Småbarnsfamilie</h2>
+      <p class="int-muted" style="font-size:0.91rem; margin:0;">
+        Konkrete, bestillingsklare spesifikasjoner tilpasset vannbåren gulvvarme (VBV), `245 cm` takhøyde i 1F og gjenbruk av 2020-kjøkkenet. Materialanbefalingene under oppdateres automatisk etter valgt fargeretning (<strong id="matDirLabel">Retning A</strong>).
+      </p>
+
+      <div class="material-grid" id="materialGrid"></div>
+    </section>
+
+    <!-- SECTION 3: ROM-FOR-ROM-GUIDE MED ETASJE-FANER + LIGHTBOX -->
+    <section class="int-section" id="romguide">
+      <span class="eyebrow emerald">3. ROM-FOR-ROM-KONSEPT &amp; KLIKKBARE PLANTEGNINGER</span>
+      <h2 style="font-size:1.75rem; margin:0 0 0.45rem 0;">Detaljplan per Etasje (Dagslys, Farger, Gulv, Akustikk &amp; Møblering)</h2>
+      <p class="int-muted" style="font-size:0.91rem; margin:0;">
+        Velg etasje under for å inspisere plantegninger/møbleringsplaner i fullskjerm og se eksakt interiøroppskrift for hvert enkelt rom. Fargeprøvene følger live valgt retning (<strong id="roomDirLabel">Retning A</strong>).
+      </p>
+
+      <div class="floor-tabs no-print">
+        <button class="floor-tab active" onclick="selectFloor('1F', this)">🏠 1. Etasje (11 rom • 245 cm)</button>
+        <button class="floor-tab" onclick="selectFloor('2F', this)">🛏️ 2. Etasje (9 rom • 0 cm nedf.)</button>
+        <button class="floor-tab" onclick="selectFloor('LOFT', this)">📐 Loft — DP08 (3 soner • 37,5 m²)</button>
+        <button class="floor-tab" onclick="selectFloor('KJELLER', this)">🧱 Kjeller — DP07 (U.01–U.13 • 213 cm)</button>
+      </div>
+
+      <div class="plan-strip" id="planStrip"></div>
+      <div class="room-cards-grid" id="roomCardsGrid"></div>
+    </section>
+
+    <!-- SECTION 4: BELYSNINGSPLAN FOR ELEKTRIKER (DP04-EL) -->
+    <section class="int-section" id="belysning">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.8rem;">
+        <div>
+          <span class="eyebrow amber">4. BELYSNINGSPLAN FOR ELEKTRIKER (DP04-EL)</span>
+          <h2 style="font-size:1.75rem; margin:0 0 0.35rem 0;">3-Lags Lysdesign: Grunnbelysning, Arbeidslys &amp; Stemningslys</h2>
+        </div>
+        <button class="btn-outline-int no-print" onclick="copySpec('elektriker')">
+          <i data-lucide="copy" style="width:14px;"></i> Kopier hele belysningsplanen til DP04-EL
+        </button>
+      </div>
+      <p class="int-muted" style="font-size:0.9rem; margin:0.35rem 0 0 0;">
+        God belysning er det som får `NCS S 0500-N`, eikeparkett og kalktoner til å gløde gjennom norsk vintermørke. Koordineres med tømrer <strong>før</strong> de ~89 m² skjulte akustikkhimlingene lukkes!
+      </p>
+
+      <div class="el-rules-grid">
+        <div class="el-rule-card">
+          <strong>🌡️ 2700K &amp; Dim-to-Warm</strong>
+          2700 K standard i hele huset. <strong>Dim-to-Warm (2700K→2000K)</strong> i Stue 1F, Spisestue, Kjøkken, Bad 1F/2F og 2F Stuer/Hagestue.
+        </div>
+        <div class="el-rule-card">
+          <strong>🎨 CRI / Ra ≥ 90 (Bad/Kjøk ≥ 95)</strong>
+          Høy fargegjengivelse er helt avgjørende for at Klassisk Hvit (`S 0500-N`), hudtoner og natur-eik aldri får kaldt grønnstikk.
+        </div>
+        <div class="el-rule-card">
+          <strong>👁️ Blendefritt (UGR &lt; 19)</strong>
+          Inntrukne spotter med matt hvit kant (`S 0500-N`). Kun langs arbeids-/gangsoner og bokhyller — unngå «rullebane» rett over sofa/seng!
+        </div>
+        <div class="el-rule-card">
+          <strong>🔌 ELKO Plus/One Pure White</strong>
+          Bestill brytere, dimmere og stikk i <strong>Pure / Polar White (`RAL 9003`)</strong> — matcher `S 0500-N` (aldri gulhvit `RAL 9010`!). Plejd/SG Smart «Alt av».
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width:65px;">Etg</th>
+              <th style="width:170px;">Rom (Areal)</th>
+              <th>Grunnbelysning / Takpunkt</th>
+              <th>Arbeids- &amp; Stemningslys</th>
+              <th style="width:130px;">Kelvin / CRI</th>
+              <th style="width:205px;">Styring &amp; Spesialkrav</th>
+            </tr>
+          </thead>
+          <tbody id="lightingTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KOMPLETT ROMSKJEMA (FINISH SCHEDULE) -->
+    <section class="int-section" id="romskjema">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.8rem;">
+        <div>
+          <span class="eyebrow">5. KOMPLETT ROMSKJEMA (FINISH SCHEDULE) — SNEKKER, MALER &amp; FLISLEGGER</span>
+          <h2 style="font-size:1.75rem; margin:0 0 0.35rem 0;">Bestillingsgrunnlag per Rom (<span id="schedDirBadge">Retning A: Lys Vestfold-Herregård</span>)</h2>
+        </div>
+        <button class="btn-outline-int no-print" onclick="copySpec('romskjema')">
+          <i data-lucide="copy" style="width:14px;"></i> Kopier Romskjema
+        </button>
+      </div>
+
+      <div class="floor-tabs no-print" style="margin-bottom:0.9rem;">
+        <button class="floor-tab active" onclick="filterSchedule('ALL', this)">Alle 23 rom</button>
+        <button class="floor-tab" onclick="filterSchedule('1F', this)">1. Etasje</button>
+        <button class="floor-tab" onclick="filterSchedule('2F', this)">2. Etasje</button>
+        <button class="floor-tab" onclick="filterSchedule('LOFT', this)">Loft (DP08)</button>
+        <button class="floor-tab" onclick="filterSchedule('KJELLER', this)">Kjeller (DP07)</button>
+        <button class="floor-tab" onclick="filterSchedule('WET', this)">Kun Våtrom / Flis</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width:60px;">Etg</th>
+              <th style="width:160px;">Rom (Areal)</th>
+              <th style="width:190px;">Gulv (inkl. VBV)</th>
+              <th style="width:230px;">Vegg (Valgt palett + produkt)</th>
+              <th style="width:155px;">Himling (`S 0500-N`)</th>
+              <th style="width:170px;">Listverk / Dører</th>
+              <th>Nøkkeldetalj for håndverker</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 5,0 MILL.-DISIPLIN -->
+    <section class="int-section" id="budsjettdisiplin" style="margin-bottom:4rem;">
+      <span class="eyebrow emerald">6. 5,0 MILL.-DISIPLIN • INTERIØRARKITEKTENS PRIORITERINGSMATRISE</span>
+      <h2 style="font-size:1.75rem; margin:0 0 0.45rem 0;">Hvor Bruke Penger vs. Hvor Spare Smart (Utseende = Herskapelig!)</h2>
+      <p class="int-muted" style="font-size:0.91rem; margin:0;">
+        Hemmeligheten bak et herskapelig 1947-hjem innenfor 5,0 mill.-målet er å investere i de faste arkitektoniske overflatene som møter øyet og hånden hver dag — og spare flere hundre tusen på smarte hybrider og gjenbruk der ingen gjester ser forskjell.
+      </p>
+
+      <div class="budget-split">
+        <div class="budget-col">
+          <h3>✅ Invester her (80 % av den herskapelige sjelen!)</h3>
+          <ul>
+            <li><strong>Profilerte `120–145 mm` gulvlister, `95 mm` karmlister &amp; fotklosser i `NCS S 0500-N`:</strong> Koster kun ~1–2 % ekstra over flate standardlister, men gir øyeblikkelig 1947-herregårdskarakter i hvert rom!</li>
+            <li><strong>Massive 3-/4-speils innerdører m/ dempelist + `135 cm` dobbel sprosset fransk glassdør:</strong> Tung, lydtett mekanikk og en helt unik lyslinje rett gjennom 1. etasje.</li>
+            <li><strong>1-stavs eikeparkett (`14–15 mm`, ultramatt lakk) + eiketrinn på hvite trapper:</strong> Naturlig slitesjikt som tåler aktiv småbarnsfamilie og kan slipes flere ganger over 50+ år.</li>
+            <li><strong>Skjulte akustikkhimlinger (`~89 m²` i 1F + 2F):</strong> «Usynlig luksus» som fjerner all skrangling og klang i åpne familierom.</li>
+            <li><strong>God belysning (`CRI ≥ 90`, `Dim-to-Warm`, takmonterte lingardiner):</strong> Riktig lys løfter en fornuftig overflate til eksklusivt hotellnivå!</li>
+          </ul>
+        </div>
+        <div class="budget-col save">
+          <h3>💡 Spar smart her (Ingen gjester ser forskjell!)</h3>
+          <ul>
+            <li><strong>100 % gjenbruk av 2020 Sigdal Scala (`14/14` deler + `VEGA 60`):</strong> Med nye benkeplater, klassiske håndtak og takforing opp til `245 cm` ser kjøkkenet splitter nytt ut — <strong>sparer ~200–250 000 kr</strong>!</li>
+            <li><strong>Plassbygde bokhyller &amp; garderober som IKEA/snekker-hybrid:</strong> `BILLY`/`BESTÅ`/`PAX` (totalt `~32 lm` i 1F+2F!) løftet på sokkel med husets gulv- og taklist, malt i `Supreme Finish 05` — <strong>sparer ~120–180 000 kr</strong>!</li>
+            <li><strong>Jotun Lady Aqua (`10`) i tørrsone på Bad 2F (`7,6 m²`):</strong> Helflis kun gulv og dusjnisje — varmere uttrykk, bedre akustikk og <strong>sparer ~25–35 000 kr</strong>!</li>
+            <li><strong>Brukt IKEA METOD på Finn.no + ny `EKBACKEN`-plate i Kjeller `U.03` (`DP07`):</strong> Perfekt tilpasset `~213 cm` takhøyde (`60 cm` overskap) til ~25 k — <strong>sparer ~85 000 kr</strong>!</li>
+            <li><strong>Høytrykkslaminat / SPC-klikkvinyl i eik på Loft (`DP08`) &amp; Kjeller (`DP07`):</strong> Halv pris av parkett, bygger kun `6–8 mm` i kjelleren og tåler både kjellerklima og gaming-stoler.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:1.4rem; display:flex; gap:0.8rem; flex-wrap:wrap;" class="no-print">
+        <a class="btn-outline-int" href="sequence.html#dp05">
+          <i data-lucide="layers" style="width:15px;"></i> Se DP05 / DP06 i Gjennomføringsplan
+        </a>
+        <a class="btn-outline-int" href="docs/BESTILLINGSLISTE_SIGDAL_SCALA.md" target="_blank" rel="noopener">
+          <i data-lucide="utensils" style="width:15px;"></i> Bestillingsliste 1F Sigdal Scala
+        </a>
+        <a class="btn-outline-int" href="docs/BESTILLINGSLISTE_KJOKKEN_KJELLER.md" target="_blank" rel="noopener">
+          <i data-lucide="shopping-bag" style="width:15px;"></i> Finn.no-liste Kjeller U.03
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Lukk">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script src="app.js"></script>
+  <script>
+    const PALETTE_STORE_KEY = "m6_interior_palette_v1";
+    let activeDir = localStorage.getItem(PALETTE_STORE_KEY) === "B" ? "B" : "A";
+    let activeFloor = "1F";
+    let activeSchedFilter = "ALL";
+
+    const DIRECTIONS = {
+      A: {
+        short: "Retning A (Anbefalt)",
+        name: "Retning A: «Lys Vestfold-Herregård»",
+        subtitle: "Lys Vestfold-Herregård • Varm eik & messing",
+        wood: "Varm natur-eik 1-stavs parkett (ultramatt lakk 5–7 glans, Boen Andante Live Pure / Kährs Sand)",
+        metal: "Børstet messing eller antikk bronse (vridere, knotter, bad-armatur; evt. børstet stål på kjøkkenkran mot VEGA 60)",
+        stone: "Varm lys kalkstein 60×60 (Limestone Sand / Taj Mahal-inspirert kompositt på kjøkken)",
+        swatches: [
+          { id: "hvit", role: "Låst Base", name: "9918 Klassisk Hvit", ncs: "NCS S 0500-N", hex: "#F7F7F5", product: "Tak 02 / Supreme Finish 15 (40 vindusbrett)", rooms: "100 % av lister, vinduer, innerdører, fransk dør, trapper, akustikkhimlinger & 2020 Sigdal Scala." },
+          { id: "hoved", role: "Allrom & Lys", name: "1376 Frostrøyk", ncs: "NCS 1002-Y24R", hex: "#EBE6DF", product: "Wonderwall 05 (Kjøk/Trapp) / Pure Color 01 (Spis)", rooms: "Kjøkken 1F, Spisestue 1F, Trapp 1F→2F, Hall/Repos 2F & Bad 2F tørrsone (Lady Aqua 10)." },
+          { id: "stue", role: "Stuetone", name: "10678 Space", ncs: "NCS 1704-Y19R", hex: "#DFD6C7", product: "Lady Pure Color 01 (Supermatt)", rooms: "Stue 1F (~27,5 m²) & TV-stue 2F (~18,4 m²) — lun sandgreige mot varm eik og kveldssol." },
+          { id: "hall", role: "Ankomst & Ro", name: "12075 Soothing Beige", ncs: "NCS 2305-Y22R", hex: "#D1C5B4", product: "Wonderwall 05 (Hall/Hobby) / Pure Color 01 (Hage)", rooms: "Privat Hall 1F (9,3 m²), Sluse (2,3 m²), 2F Hagestue (12,1 m²) & 2F Hobbyrom (~12,9 m²)." },
+          { id: "gronn1", role: "Morgensol Ø", name: "8281 Pale Linden", ncs: "NCS S 2005-G70Y", hex: "#CFD3C5", product: "Pure Color 01 (Sov 1F) / Wonderwall 05 (Sov 2)", rooms: "Sov/Kontor 1F (13,0 m²), Barnerom Sov 2 (9,8 m²) & Bod/Vask 2F (4,3 m² — Lady Aqua 10)." },
+          { id: "gronn2", role: "Master & Grov", name: "8302 Laurbær", ncs: "NCS S 3010-G70Y", hex: "#B2B8A1", product: "Pure Color 01 (Master) / Wonderwall 05 (Grov)", rooms: "Hovedsoverom 2F (13,0 m²) & Barne-Groventré (~5,8 m² — vaskbar + brystningspanel!)." },
+          { id: "barn", role: "Lun Barnerom", name: "12083 Devine", ncs: "NCS 2108-Y37R", hex: "#D9BEAC", product: "Lady Wonderwall 05 (Vaskbar matt)", rooms: "Soverom 3 (9,8 m²) — varm, pudret leire/sandtone som vokser med barnet (alt: 10678 Space)." },
+          { id: "wc", role: "Smykkeskrin", name: "8469 Green Leaf", ncs: "NCS S 5010-G70Y", hex: "#7B816B", product: "Lady Aqua 10 (Silkematt våtrom)", rooms: "WC 1F (1,4 m²) — dyp, sofistikert kontrast til messing, rundt speil og hvit porselen." },
+          { id: "lys", role: "Lav Takhøyde", name: "1622 Refleksjon", ncs: "NCS 0801-Y25R", hex: "#F1EFEA", product: "Lady Wonderwall 05", rooms: "Kjeller U.01–U.07 (~213 cm takhøyde) & Loft DP08 (inkl. 5 skottdører malt i veggfarge)." }
+        ]
+      },
+      B: {
+        short: "Retning B (Alternativ)",
+        name: "Retning B: «Kyst-Klassisk & Dempet Blågrå»",
+        subtitle: "Kyst-Klassisk • Hvitpigmentert eik & børstet stål",
+        wood: "Lys, svakt hvitpigmentert 1-stavs eikeparkett (ultramatt lakk 5–7 glans, Boen White Live Pure / Kährs Dew)",
+        metal: "Børstet nikkel, børstet rustfritt stål eller blank krom (100 % sømløs match med Røros VEGA 60 Stål!)",
+        stone: "Lys nøytral kalkstein / fin terrazzo 60×60 (Carrara- eller ljus sand-kompositt på kjøkken)",
+        swatches: [
+          { id: "hvit", role: "Låst Base", name: "9918 Klassisk Hvit", ncs: "NCS S 0500-N", hex: "#F7F7F5", product: "Tak 02 / Supreme Finish 15 (40 vindusbrett)", rooms: "100 % av lister, vinduer, innerdører, fransk dør, trapper, akustikkhimlinger & 2020 Sigdal Scala." },
+          { id: "hoved", role: "Kysthvit Base", name: "1928 Sommersne", ncs: "NCS 1102-Y10R", hex: "#EAE6DF", product: "Wonderwall 05 (Kjøk/Trapp) / Pure Color 01 (Spis)", rooms: "Kjøkken 1F, Spisestue 1F, Trapp 1F→2F, Hall/Repos 2F & Bad 2F tørrsone (Lady Aqua 10)." },
+          { id: "stue", role: "Lun Kalkbase", name: "10341 Kalk", ncs: "NCS 1603-Y31R", hex: "#DED8D0", product: "Lady Pure Color 01 (Supermatt)", rooms: "Stue 1F (~27,5 m²), TV-stue 2F (~18,4 m²) & 2F Hagestue (12,1 m²) — Jotuns beste partner til S 0500-N." },
+          { id: "hall", role: "Ankomst & Dybde", name: "10342 Kalkgrå", ncs: "NCS 2903-Y30R", hex: "#BEB6AD", product: "Wonderwall 05 (Hall/Hobby)", rooms: "Privat Hall 1F (9,3 m²), Sluse (2,3 m²) & 2F Hobbyrom (~12,9 m²) — rammer inn glassdøren!" },
+          { id: "gronn1", role: "Sjøgrå Øst", name: "7163 Minty Breeze", ncs: "NCS S 3005-G20Y", hex: "#BFCAC4", product: "Pure Color 01 (Sov 1F) / Wonderwall 05 (Sov 2)", rooms: "Sov/Kontor 1F (13,0 m²) & Barnerom Sov 2 (9,8 m²) — frisk pudret sjøgrå i morgensol." },
+          { id: "gronn2", role: "Fjordblå Master", name: "5030 St. Pauls Blue", ncs: "NCS 6108-B08G", hex: "#5F7078", product: "Pure Color 01 (Master) / Wonderwall 05 (Grov)", rooms: "Hovedsoverom 2F (13,0 m²) & Barne-Groventré (~5,8 m² — skjuler søle/merker på strak arm!)." },
+          { id: "barn", role: "Klassisk Kystblå", name: "5200 Dusky Blue", ncs: "NCS 3010-B", hex: "#A8BBC5", product: "Wonderwall 05 (Sov 3) / Lady Aqua 10 (Vask)", rooms: "Soverom 3 (9,8 m²) & Bod/Vask 2F (4,3 m²) — rolig, sval og tidløs skandinavisk blå." },
+          { id: "wc", role: "Smykkeskrin", name: "5180 Oslo", ncs: "NCS S 7010-B10G", hex: "#3B4D54", product: "Lady Aqua 10 (Silkematt våtrom)", rooms: "WC 1F (1,4 m²) — dramatisk fjordblå-grønn mot blank krom/børstet stål og hvit porselen." },
+          { id: "lys", role: "Lav Takhøyde", name: "1622 Refleksjon", ncs: "NCS 0801-Y25R", hex: "#F1EFEA", product: "Lady Wonderwall 05", rooms: "Kjeller U.01–U.07 (~213 cm takhøyde) & Loft DP08 (inkl. 5 skottdører malt i veggfarge)." }
+        ]
+      }
+    };
+
+    const FLOOR_PLANS = {
+      "1F": [
+        { label: "Plan 1. etasje (Låst ALT 4)", src: "assets/images/drawings/plan_konsolidering_1etg.png" },
+        { label: "Møblering & Bokhyller 1. etg (~13,6 lm)", src: "assets/images/drawings/plan_moblering_bokhyller_1etg.png" },
+        { label: "Detaljplan 1:25 Kjøkken 1F (Sigdal Scala)", src: "assets/images/drawings/plan_kjokken_sigdal_gjenbruk.png" }
+      ],
+      "2F": [
+        { label: "Plan 2. etasje (ALT B + 11,9 m² Syd-veranda)", src: "assets/images/drawings/plan_konsolidering_2etg.png" },
+        { label: "Møblering & Bokhyller 2. etg (~18,8 lm)", src: "assets/images/drawings/plan_moblering_bokhyller_2etg.png" }
+      ],
+      "LOFT": [
+        { label: "Loftsplan DP08 (~37,5 m² BRA • 3 soner)", src: "assets/images/drawings/plan_konsolidering_loft.png" }
+      ],
+      "KJELLER": [
+        { label: "Kjellerplan ALT 4 (U.01–U.13)", src: "assets/images/drawings/plan_konsolidering_kjeller.png" },
+        { label: "Detaljplan 1:25 Kjellerkjøkken U.03 (IKEA METOD)", src: "assets/images/drawings/plan_kjokken_kjeller.png" }
+      ]
+    };
+
+    const ROOMS = [
+      // 1. ETASJE
+      {
+        floor: "1F", wet: true, name: "Vindfang / Glass-Bislag", area: "~5,0 m²", dir: "Nord / Vest",
+        floorMat: "60×60 sklisikker kalksteinsflis (R10) · VBV",
+        wallA: { name: "1376 Frostrøyk", ncs: "1002-Y24R", hex: "#EBE6DF", prod: "Wonderwall 05" },
+        wallB: { name: "1928 Sommersne", ncs: "1102-Y10R", hex: "#EAE6DF", prod: "Wonderwall 05" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "120 mm gulvlist · M11 hoveddør Ø + 54 cm helglass V",
+        note: "Starten på lyslinjen Nord → Sør! Hold 54 cm vest-sidefelt 100 % fritt; kompakt benk/skohylle vest + vognplass nord."
+      },
+      {
+        floor: "1F", wet: true, name: "Barne-Groventré", area: "~5,8 m²", dir: "Nord / Øst",
+        floorMat: "30×60 / 60×60 mørk sand-/skiferflis (R10) + flissokkel · VBV",
+        wallA: { name: "8302 Laurbær", ncs: "S 3010-G70Y", hex: "#B2B8A1", prod: "Wonderwall 05 + brystningspanel" },
+        wallB: { name: "5030 St. Pauls Blue", ncs: "6108-B08G", hex: "#5F7078", prod: "Wonderwall 05 + brystningspanel" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "Flat M11 øst (Z=0,00) · Låsbar M9 til kjellertrapp",
+        note: "120 cm stående perlestaff-brystningspanel (Supreme Finish 15) langs hel 3,0 m knagg-/skotørkvegg sør + 60 cm vask/tørk/spyl nord."
+      },
+      {
+        floor: "1F", wet: true, name: "Sluse / Flis", area: "2,3 m²", dir: "Indre (N-lys)",
+        floorMat: "60×60 kalkstein (el. klassisk 20×20 oktagon) · VBV",
+        wallA: { name: "12075 Soothing Beige", ncs: "2305-Y22R", hex: "#D1C5B4", prod: "Wonderwall 05" },
+        wallB: { name: "10342 Kalkgrå", ncs: "2903-Y30R", hex: "#BEB6AD", prod: "Wonderwall 05" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "140 cm profilert portal m/ fotkloss (klargj. EI60-nisje)",
+        note: "Skjermvegg X=4,70 bryter siktlinje til Sov 1F; samme gulvflis løper sømløst inn i WC 1F."
+      },
+      {
+        floor: "1F", wet: true, name: "WC 1. etg («Smykkeskrin»)", area: "1,4 m²", dir: "Indre",
+        floorMat: "Samme flis som Sluse (VBV + ev. liten el-matte)",
+        wallA: { name: "8469 Green Leaf", ncs: "S 5010-G70Y", hex: "#7B816B", prod: "Lady Aqua 10" },
+        wallB: { name: "5180 Oslo", ncs: "S 7010-B10G", hex: "#3B4D54", prod: "Lady Aqua 10" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "Massiv speildør S 0500-N · Messing (A) / Krom (B)",
+        note: "Lite gjestetoalett med WOW-faktor: mørk, lun vegg, liten 40×27 servant, rundt speil og varm vegglampe/liten pendel."
+      },
+      {
+        floor: "1F", wet: false, name: "Privat Hall", area: "9,3 m²", dir: "Nord → Sør",
+        floorMat: "1-stavs eikeparkett 14–15 mm (lagt N→S!) · VBV",
+        wallA: { name: "12075 Soothing Beige", ncs: "2305-Y22R", hex: "#D1C5B4", prod: "Wonderwall 05" },
+        wallB: { name: "10342 Kalkgrå", ncs: "2903-Y30R", hex: "#BEB6AD", prod: "Wonderwall 05" },
+        ceiling: "Nedforet glatt gips S 0500-N (skjuler N–S vent.)",
+        trim: "120 mm gulvlist · 95 mm karm + fotkloss · 135 cm fransk glassdør!",
+        note: "Innhyllende velkomst! 210×60 skyvedørsgarderobe vest (fronter i veggfarge eller S 0500-N) + klassisk overstykke over fransk dør."
+      },
+      {
+        floor: "1F", wet: false, name: "Trapp 1F→2F (+ Bøttekott)", area: "4,8 m²", dir: "Vest (2×120×140)",
+        floorMat: "Klar-/mattlakkert eik inntrinn · Vanger/stusstrinn S 0500-N",
+        wallA: { name: "1376 Frostrøyk", ncs: "1002-Y24R", hex: "#EBE6DF", prod: "Wonderwall 05" },
+        wallB: { name: "1928 Sommersne", ncs: "1102-Y10R", hex: "#EAE6DF", prod: "Wonderwall 05" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "Eik håndløper · Rette/dreide spiler S 0500-N",
+        note: "Lukket trapp gir lydro og 1,4 m² bøttekott under. Skulpturell pendel hengende fra 2F-taket + diskrete trinnlys."
+      },
+      {
+        floor: "1F", wet: true, name: "Bad 1. etg (Frigjort Spa/UU)", area: "9,1 m²", dir: "Øst",
+        floorMat: "60×60 varm kalkstein (R10) + linjesluk i 90×120 dusj · VBV",
+        wallA: { name: "60×60 Varm Kalkstein + Frostrøyk", ncs: "1002-Y24R (tørr)", hex: "#E5DDD1", prod: "Flis + Lady Aqua 10" },
+        wallB: { name: "60×60 Lys Kalk/Terrazzo + Kalk", ncs: "1603-Y31R (tørr)", hex: "#DFDCD6", prod: "Flis + Lady Aqua 10" },
+        ceiling: "Glatt gips våtrom S 0500-N (02)",
+        trim: "Utadslående M10 speildør S 0500-N",
+        note: "V/T flyttet til groventré! Gir innbygd 168×74 fliskledd badekar øst, 90×120 walk-in dusj, 98 cm UU-plass WC og 1,0 m møbel sør."
+      },
+      {
+        floor: "1F", wet: false, name: "Sov / Kontor 1F", area: "13,0 m²", dir: "Øst (morgensol)",
+        floorMat: "1-stavs eikeparkett 14–15 mm · VBV",
+        wallA: { name: "8281 Pale Linden", ncs: "S 2005-G70Y", hex: "#CFD3C5", prod: "Pure Color 01" },
+        wallB: { name: "7163 Minty Breeze", ncs: "S 3005-G20Y", hex: "#BFCAC4", prod: "Pure Color 01" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "120 mm gulvlist · 70 mm karm · Speildør m/ dempelist",
+        note: "Perfekt gjesterom / hjemmekontor / livsløpssoverom! 2,7 m skyvedørsgarderobe vest + lys kontornisje nord (Pult 116×52)."
+      },
+      {
+        floor: "1F", wet: false, name: "Kjøkken 1F (Sigdal Scala)", area: "16,8 m²", dir: "Øst + Sør",
+        floorMat: "1-stavs eikeparkett ultramatt lakk (N→S) · VBV",
+        wallA: { name: "1376 Frostrøyk", ncs: "1002-Y24R", hex: "#EBE6DF", prod: "Wonderwall 05 + steinoppbrett/flis" },
+        wallB: { name: "1928 Sommersne", ncs: "1102-Y10R", hex: "#EAE6DF", prod: "Wonderwall 05 + steinoppbrett/flis" },
+        ceiling: "SKJULT AKUSTIKKGIPS S 0500-N (02 tynn rull!)",
+        trim: "Slank 45–58 mm taklist + Sigdal toppforing til 245 cm",
+        note: "100 % gjenbruk av 2020 Sigdal Scala (S 0500-N) + VEGA 60 skjult i tak + nye benkeplater (287×62 / 353×62 / 162×102 øy) + 2 eikehyller."
+      },
+      {
+        floor: "1F", wet: false, name: "Spisestue", area: "~14,0 m²", dir: "Sør + Vest",
+        floorMat: "1-stavs eikeparkett (lagt N→S mot M20×23!) · VBV",
+        wallA: { name: "1376 Frostrøyk", ncs: "1002-Y24R", hex: "#EBE6DF", prod: "Pure Color 01" },
+        wallB: { name: "1928 Sommersne", ncs: "1102-Y10R", hex: "#EAE6DF", prod: "Pure Color 01" },
+        ceiling: "SKJULT AKUSTIKKGIPS S 0500-N (02 tynn rull!)",
+        trim: "120–145 mm gulvlist · 95 mm karm · M20×23 verandadør S",
+        note: "Sentrert pendel over 12-pers langbord, 1,9 m skjenk vest, takmonterte hvite skinner m/ lingardiner som ikke blokkerer M20×23."
+      },
+      {
+        floor: "1F", wet: false, name: "Stue (Vestfløy ALT B)", area: "~27,5 m²", dir: "Vest / Nord / Sør",
+        floorMat: "1-stavs eikeparkett (lagt N→S) · VBV",
+        wallA: { name: "10678 Space", ncs: "1704-Y19R", hex: "#DFD6C7", prod: "Pure Color 01" },
+        wallB: { name: "10341 Kalk", ncs: "1603-Y31R", hex: "#DED8D0", prod: "Pure Color 01" },
+        ceiling: "SKJULT AKUSTIKKGIPS S 0500-N (02 tynn rull!)",
+        trim: "120–145 mm gulvlist · 135 cm fransk dør · M16×23 vest",
+        note: "Smal 18 cm plassbygd bokhylle øst (bevarer 120 cm fri passasje!), TV-vegg nord, klargjort 95×55 pipe/S5 for fremtidig DP12 peis."
+      },
+
+      // 2. ETASJE
+      {
+        floor: "2F", wet: false, name: "Hall / Repos 2F", area: "4,4 m²", dir: "Ovenlys (2× Velux)",
+        floorMat: "1-stavs eikeparkett 14–15 mm · VBV",
+        wallA: { name: "1376 Frostrøyk", ncs: "1002-Y24R", hex: "#EBE6DF", prod: "Wonderwall 05" },
+        wallB: { name: "1928 Sommersne", ncs: "1102-Y10R", hex: "#EAE6DF", prod: "Wonderwall 05" },
+        ceiling: "Glatt gips S 0500-N (0 cm nedforing!)",
+        trim: "120 mm gulvlist · Loftstrapp A i eik & S 0500-N",
+        note: "Dobbelt 120 cm Velux over Loftstrapp A gir fantastisk overlys! Plass til ~3,2 lm bokhyller langs øst- og nordvegg."
+      },
+      {
+        floor: "2F", wet: false, name: "Hovedsoverom (+ 17 m² Kott N)", area: "13,0 m²", dir: "Nord / Øst",
+        floorMat: "1-stavs eikeparkett · VBV",
+        wallA: { name: "8302 Laurbær", ncs: "S 3010-G70Y", hex: "#B2B8A1", prod: "Pure Color 01" },
+        wallB: { name: "5030 St. Pauls Blue", ncs: "6108-B08G", hex: "#5F7078", prod: "Pure Color 01" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "120 mm gulvlist · 70×140 kottdør til 17,0 m² Kott Nord",
+        note: "Rolig boutique-hotell-stemning! 2,5 m PAX-garderobe vest kledd inn til tak m/ husets listverk + lystette plisségardiner + lingardin."
+      },
+      {
+        floor: "2F", wet: true, name: "Bad 2. etg (Familiebad)", area: "7,6 m²", dir: "Øst (120×140)",
+        floorMat: "60×60 lys kalkstein/terrazzo (R10) · VBV",
+        wallA: { name: "Flis dusj + 1376 Frostrøyk", ncs: "1002-Y24R (tørr)", hex: "#EBE6DF", prod: "Flis + Lady Aqua 10" },
+        wallB: { name: "Flis dusj + 1928 Sommersne", ncs: "1102-Y10R (tørr)", hex: "#EAE6DF", prod: "Flis + Lady Aqua 10" },
+        ceiling: "Glatt gips våtrom S 0500-N (02)",
+        trim: "Massiv speildør S 0500-N",
+        note: "Smart sparegrep (-30 k): Helflis kun gulv + dusjsone NØ, mal resten i Lady Aqua 10! 1,60 m dobbel servant + 1,75 m linskap sør."
+      },
+      {
+        floor: "2F", wet: false, name: "Sov 2 (Barnerom Øst)", area: "9,8 m²", dir: "Øst (morgensol)",
+        floorMat: "1-stavs eikeparkett · VBV",
+        wallA: { name: "8281 Pale Linden", ncs: "S 2005-G70Y", hex: "#CFD3C5", prod: "Wonderwall 05" },
+        wallB: { name: "7163 Minty Breeze", ncs: "S 3005-G20Y", hex: "#BFCAC4", prod: "Wonderwall 05" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "120 mm gulvlist · Massiv speildør m/ dempelist",
+        note: "Vaskbar Wonderwall 05, garderobe vest, pult + bokhylle mot nordvegg (blindet rørstikk bak gips mot Bad 2F for fremtidig fleksibilitet)."
+      },
+      {
+        floor: "2F", wet: false, name: "Soverom 3 (Barnerom SØ)", area: "9,8 m²", dir: "Øst (morgensol)",
+        floorMat: "1-stavs eikeparkett · VBV",
+        wallA: { name: "12083 Devine", ncs: "2108-Y37R", hex: "#D9BEAC", prod: "Wonderwall 05" },
+        wallB: { name: "5200 Dusky Blue", ncs: "3010-B", hex: "#A8BBC5", prod: "Wonderwall 05" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "120 mm gulvlist · Massiv speildør m/ dempelist",
+        note: "Full 9,8 m² bevart (9 cm klar av M16×23 verandadør sør!). Vaskbar, tidløs farge som fungerer fra barnehagealder til tenåring."
+      },
+      {
+        floor: "2F", wet: true, name: "Bod / Vask 2F", area: "4,3 m²", dir: "Indre",
+        floorMat: "30×60 / 60×60 sklisikker kalkstein m/ sluk · VBV",
+        wallA: { name: "8281 Pale Linden", ncs: "S 2005-G70Y", hex: "#CFD3C5", prod: "Lady Aqua 10" },
+        wallB: { name: "5200 Dusky Blue", ncs: "3010-B", hex: "#A8BBC5", prod: "Lady Aqua 10" },
+        ceiling: "Glatt gips S 0500-N (02)",
+        trim: "Massiv speildør S 0500-N",
+        note: "Hverdags-vaskerom rett ved alle soverom! V/T + 1,8 m laminat brettebenk + overskap. Bevegelsessensor på taklys!"
+      },
+      {
+        floor: "2F", wet: false, name: "Hobbyrom / Spisestue 2F", area: "~12,9 m²", dir: "Gjennomlys V/S",
+        floorMat: "1-stavs eikeparkett · VBV",
+        wallA: { name: "12075 Soothing Beige", ncs: "2305-Y22R", hex: "#D1C5B4", prod: "Wonderwall 05" },
+        wallB: { name: "10342 Kalkgrå", ncs: "2903-Y30R", hex: "#BEB6AD", prod: "Wonderwall 05" },
+        ceiling: "SKJULT AKUSTIKKGIPS S 0500-N (02 tynn rull!)",
+        trim: "120 mm gulvlist · Slank 45 mm taklist",
+        note: "Hjerterom for lekser, brettspill og senere bibliotek/kontor! 286 cm IKEA/snekker-hybrid bokhylle langs nordvegg."
+      },
+      {
+        floor: "2F", wet: false, name: "Hagestue / Vestfløy 2F", area: "12,1 m²", dir: "Vest (3×100×140) + Sør",
+        floorMat: "1-stavs eikeparkett · VBV",
+        wallA: { name: "12075 Soothing Beige", ncs: "2305-Y22R", hex: "#D1C5B4", prod: "Pure Color 01" },
+        wallB: { name: "10341 Kalk", ncs: "1603-Y31R", hex: "#DED8D0", prod: "Pure Color 01" },
+        ceiling: "SKJULT AKUSTIKKGIPS S 0500-N (02 tynn rull!)",
+        trim: "3× 100×140 + 1× 120×140 korspost S 0500-N",
+        note: "Husets fineste kveldssol-rom! Slanke hvite takskinner med transparente lingardiner, komfortable lenestoler og grønne planter."
+      },
+      {
+        floor: "2F", wet: false, name: "TV-stue / Sofa 2F", area: "~18,4 m²", dir: "Sør (M16×23) + Vest",
+        floorMat: "1-stavs eikeparkett · VBV",
+        wallA: { name: "10678 Space", ncs: "1704-Y19R", hex: "#DFD6C7", prod: "Pure Color 01" },
+        wallB: { name: "10341 Kalk", ncs: "1603-Y31R", hex: "#DED8D0", prod: "Pure Color 01" },
+        ceiling: "SKJULT AKUSTIKKGIPS S 0500-N (02 tynn rull!)",
+        trim: "120 mm gulvlist · M16×23 ut til 11,9 m² Syd-veranda",
+        note: "TV på romdeler ved original pipe (ingen peis oppe) gir helt fri akse rett ut mot 11,9 m² Syd-veranda! Bokhyller øst/vest."
+      },
+
+      // LOFT (DP08)
+      {
+        floor: "LOFT", wet: false, name: "Loft DP08 (3 Soner: Kontor / Loftsstue / Privat Sør)", area: "~37,5 m² BRA (~48 m² gulv)", dir: "Nord + Sør gavl + 2× Velux",
+        floorMat: "1-stavs høytrykkslaminat / klikkparkett i varm/lys eik",
+        wallA: { name: "1622 Refleksjon", ncs: "0801-Y25R", hex: "#F1EFEA", prod: "Wonderwall 05" },
+        wallB: { name: "1622 Refleksjon", ncs: "0801-Y25R", hex: "#F1EFEA", prod: "Wonderwall 05" },
+        ceiling: "Glatt gips i 32,7° skråtak & 2,38 m hanebjelke (S 0500-N)",
+        trim: "70 mm gulvlist · 5× 60 cm skottdører malt i veggfarge!",
+        note: "Maling av alle 5 skottdører i eksakt samme veggfarge (1622 Refleksjon) gjør at de forsvinner og gir maks romfølelse i alle 3 soner!"
+      },
+
+      // KJELLER (DP07)
+      {
+        floor: "KJELLER", wet: true, name: "U.01 Kjellerentré & Sykkelbod", area: "7,8 + 5,5 m²", dir: "Flat øst-adkomst",
+        floorMat: "Mørk sand-/grå sklisikker flis R10 (el. 2K epoxy)",
+        wallA: { name: "1622 Refleksjon / Hvit DryTech", ncs: "0801-Y25R", hex: "#F1EFEA", prod: "Wonderwall 05 / DryTech" },
+        wallB: { name: "1622 Refleksjon / Hvit DryTech", ncs: "0801-Y25R", hex: "#F1EFEA", prod: "Wonderwall 05 / DryTech" },
+        ceiling: "Glatt gips S 0500-N (02, listefritt)",
+        trim: "M10 inn til U.02 · Arbeidsklær-skap vest",
+        note: "Hverdagssluse for arbeidsklær og sykler! Ø700 radon-/gasstett BH1?-kum legges helt plant med gulvet."
+      },
+      {
+        floor: "KJELLER", wet: false, name: "U.02 Gang · U.03 Kjøkken · U.05 Stue · U.06/07 Sov", area: "~45,6 m²", dir: "Øst (120×80 lysgraver)",
+        floorMat: "Lys eik SPC-klikkvinyl / fuktbestandig laminat (kun 6–8 mm!)",
+        wallA: { name: "1622 Refleksjon", ncs: "0801-Y25R", hex: "#F1EFEA", prod: "Wonderwall 05" },
+        wallB: { name: "1622 Refleksjon", ncs: "0801-Y25R", hex: "#F1EFEA", prod: "Wonderwall 05" },
+        ceiling: "Glatt gips S 0500-N (02, 0 taklist!)",
+        trim: "Smal 70 mm gulvlist · 5 cm toppforing over METOD",
+        note: "Takhøyde ~213 cm løftes med 1622 Refleksjon, listefritt tak, 6–8 mm gulv og brukt IKEA METOD (60 cm overskap) + NY EKBACKEN-plate!"
+      },
+      {
+        floor: "KJELLER", wet: true, name: "U.04 Bad Kjeller", area: "5,7 m² (138×411 cm)", dir: "Øst (120×80)",
+        floorMat: "30×30 lys varm kalksteinsflis · El-varme/VBV",
+        wallA: { name: "30×60 Lys Matt Flis (horisontalt!)", ncs: "Varm lys kalk", hex: "#ECE8E1", prod: "Granittkeramikk" },
+        wallB: { name: "30×60 Lys Matt Flis (horisontalt!)", ncs: "Lys nøytral kalk", hex: "#E8EAEB", prod: "Granittkeramikk" },
+        ceiling: "Glatt gips våtrom S 0500-N (02)",
+        trim: "M9 speildør S 0500-N",
+        note: "Horisontal 30×60 veggflis utvider den 138 cm smale bredden optisk! 90×138 dusj nord, 68 cm benplass WC, servant på 15 cm Leca."
+      },
+      {
+        floor: "KJELLER", wet: false, name: "U.08 Verksted · U.10 Matbod · U.11–12 Teknisk · U.13 Sør", area: "~52 m²", dir: "Teknisk / Lager",
+        floorMat: "Støvbundet / 2K lys betonggrå epoxy (NCS S 2500-N)",
+        wallA: { name: "Hvit Diffusjonsåpen Murmaling", ncs: "NCS S 0500-N", hex: "#F7F7F5", prod: "Jotun DryTech Mur" },
+        wallB: { name: "Hvit Diffusjonsåpen Murmaling", ncs: "NCS S 0500-N", hex: "#F7F7F5", prod: "Jotun DryTech Mur" },
+        ceiling: "Malt betong / gips S 0500-N",
+        trim: "Enkle tekniske dører (125 cm fri gang til U.08!)",
+        note: "Lyst, støvfritt og 100 % pustende for 1946-betong. U.11 Våt-teknisk + U.12 400V/UniFi/Ventilasjon + U.13 21,6 m² tørr sør-kjeller."
+      }
+    ];
+
+    const LIGHTING_PLAN = [
+      { floor: "1F", room: "Portal N + Bislag (~5,0 m²)", base: "2× utvendig klassisk vegglampe (IP44) + 2× downlights i bislag", accent: "1× vindusstikk i M6×14 vestvindu", kelvin: "2700K / Ra≥90", ctrl: "Astro-ur ute · Valgfri sensor i bislag" },
+      { floor: "1F", room: "Barne-Groventré (~5,8 m²)", base: "4× inntrukne downlights (2 over benk, 2 langs 3 m knaggvegg)", accent: "LED-list under hylle over 60 cm vaskebenk", kelvin: "2700–3000K / Ra≥90", ctrl: "Bevegelsessensor + «Alt av» ved M11 øst" },
+      { floor: "1F", room: "Sluse (2,3) + WC (1,4 m²)", base: "Sluse: 2× downlights · WC: 1× sentrert spot (el. kun speil/pendel)", accent: "WC: 1× klassisk vegglampe/pendel ved speil", kelvin: "2700K / Ra≥90", ctrl: "Separat dimmer WC · Sensor/vender Sluse" },
+      { floor: "1F", room: "Privat Hall (9,3 m²)", base: "4–5× inntrukne downlights i nedforet himling (linjert N→S + garderobe)", accent: "1× bilde-/veggpunkt øst", kelvin: "2700K D2W / Ra≥90", ctrl: "Endevender + dimmer ved inngang & fransk dør" },
+      { floor: "1F", room: "Trapp 1F→2F (4,8 m²)", base: "1× skulpturell pendel hengende fra 2F-taket ned i trappesjakten", accent: "3–4× innfelte trinnlys i vegg", kelvin: "2700K / Ra≥90", ctrl: "Trappevender 1F/2F · Trinnlys lav natt-dimming" },
+      { floor: "1F", room: "Kjøkken (16,8 m²)", base: "6× inntrukne downlights i akustikkhimling langs L-benk & høyskap", accent: "2–3× pendler over 160×100 øy + skjult LED-list under overskap #1–3 & eikehylle", kelvin: "2700K D2W / Ra≥95", ctrl: "3 dimmesoner · Stikk i apparatskap + stikk på øy" },
+      { floor: "1F", room: "Spisestue (~14,0 m²)", base: "2× diskrete spotter mot 1,9 m skjenk vest (0 spotter rett i hodet!)", accent: "1–2× hovedpendel sentrert over 12-pers bord (55–65 cm over plate)", kelvin: "2700K D2W / Ra≥90", ctrl: "Egen dimmer spisebord · Styrt vindusstikk sør" },
+      { floor: "1F", room: "Stue (~27,5 m²)", base: "4× blendefrie spotter i ytterkant (2 mot 18 cm bokhylle + 2 ved TV/pipe)", accent: "Gulv-/leselampe-stikk ved sofa + styrte vindusstikk i vestfløy", kelvin: "2700K D2W / Ra≥90", ctrl: "2 dimmesoner · Skjult TV-rør i vegg nord" },
+      { floor: "1F", room: "Bad 1. etg (9,1 m²)", base: "5× IP44 downlights (dusj, WC, 2 senter, 1 dempet ikke-blendende ved kar)", accent: "2× IP44 vegglamper ved 1,0 m speil + integrert speillys", kelvin: "2700K D2W / Ra≥95", ctrl: "2 soner (spa-dimming + speil) · Stikk i skap" },
+      { floor: "1F", room: "Sov / Kontor (13,0 m²)", base: "1× sentrert takpunkt + 2× skapspotter foran 2,7 m garderobe", accent: "2× nattlamper ved seng + pultlys i kontornisje nord", kelvin: "2700K / Ra≥90", ctrl: "Dimmer dør/seng · Dobbel stikk + Cat6A pult" },
+      { floor: "2F", room: "Hall / Repos (4,4 m²)", base: "2× inntrukne downlights (0 cm nedforing i bjelkelag!)", accent: "1× bokhylle-/veggpunkt øst + trinnlys loftstrapp", kelvin: "2700K / Ra≥90", ctrl: "Endevender 1F/2F/Loft" },
+      { floor: "2F", room: "Hovedsoverom (13,0 m²)", base: "1× myk tekstilpendel over seng + 2× spotter foran 2,5 m PAX", accent: "2× faste vegglamper ved seng (H≈115 cm) + LED i 17 m² Kott N", kelvin: "2700K D2W / Ra≥90", ctrl: "Dimmer dør & seng · Bryter rett innenfor kottdør" },
+      { floor: "2F", room: "Bad 2. etg (7,6 m²)", base: "4× IP44 downlights (1 dusj NØ, 1 WC, 2 senter)", accent: "Integrert lys i 1,60 m speilskap + 2× IP44 vegglamper", kelvin: "2700K / Ra≥95", ctrl: "2 dimmesoner · Dobbel stikk inne i speilskap" },
+      { floor: "2F", room: "Sov 2 & Soverom 3 (9,8 m² × 2)", base: "1× takpunkt (barnevennlig plafond/pendel) + 1–2× skapspotter", accent: "Veggpunkt/stikk ved seng og ved skrivepult", kelvin: "2700K / Ra≥90", ctrl: "Dimmer ved dør (perfekt ved legging!)" },
+      { floor: "2F", room: "Bod / Vask 2F (4,3 m²)", base: "1× kraftig flat LED-plafond (el. 3× spotter over 1,8 m benk)", accent: "LED-list under overskap over V/T", kelvin: "3000K / Ra≥90", ctrl: "Bevegelsessensor (hender fulle av klesvask!)" },
+      { floor: "2F", room: "Hobbyrom (~12,9 m²)", base: "2× diskrete spotter mot 286 cm bokhylle nord", accent: "1× god arbeidspendel sentrert over 8-pers hobbybord", kelvin: "2700K D2W / Ra≥90", ctrl: "Dimmer (100 % lekser/lego → kos på kvelden)" },
+      { floor: "2F", room: "Hagestue (12,1 m²)", base: "2–4× inntrukne spotter i akustikkhimling langs sidene", accent: "1× vakker takpendel i senter + stikk ved 3× vestvinduer", kelvin: "2700K D2W / Ra≥90", ctrl: "Egen dimmesone · Utestikk ev. NV glassbalkong" },
+      { floor: "2F", room: "TV-stue (~18,4 m²)", base: "3–4× spotter langs bokhyller øst/vest (hold tak over sofa rolig)", accent: "Gulvlampestikk ved sofa + utelampe/stikk på 11,9 m² Syd-veranda", kelvin: "2700K D2W / Ra≥90", ctrl: "Dimmer · Skjult TV-rør i romdeler ved pipe" },
+      { floor: "LOFT", room: "Loft DP08 (3 soner, ~37,5 m²)", base: "Vippbare skråtaks-spotter langs 2,38 m hanebjelke + 1× punkt Sør", accent: "Pultlys hjemmekontor N + enkelt lys i kneveggskott", kelvin: "2700K / Ra≥90", ctrl: "3 dimmesoner (Kontor / Loftsstue / Privat S)" },
+      { floor: "KJELLER", room: "Kjeller DP07 (U.01–U.13, ~213 cm)", base: "KUN lavtbyggende ≤35 mm LED-spotter/flate plafonder (0 cm høydetap!)", accent: "Benkelys under METOD i U.03 + speillys U.04 + 4000K i Verksted/Teknisk", kelvin: "2700–3000K / Ra≥90", ctrl: "Sensor i U.01/U.02 gang · Egne soner U.03–U.07" }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function selectDirection(dir) {
+      activeDir = dir;
+      localStorage.setItem(PALETTE_STORE_KEY, dir);
+      renderAll();
+      showToast(`Byttet til ${DIRECTIONS[dir].name} — alle fargekort & Romskjema oppdatert!`);
+    }
+
+    function selectFloor(fl, btn) {
+      activeFloor = fl;
+      document.querySelectorAll("#romguide .floor-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderFloorGuide();
+    }
+
+    function filterSchedule(fl, btn) {
+      activeSchedFilter = fl;
+      document.querySelectorAll("#romskjema .floor-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderSchedule();
+    }
+
+    function floorBadgeClass(fl) {
+      if (fl === "2F") return "floor-badge f2";
+      if (fl === "LOFT") return "floor-badge fl";
+      if (fl === "KJELLER") return "floor-badge fu";
+      return "floor-badge";
+    }
+    function floorShort(fl) {
+      if (fl === "KJELLER") return "U.etg";
+      if (fl === "LOFT") return "Loft";
+      return fl;
+    }
+
+    function renderPalette() {
+      const d = DIRECTIONS[activeDir];
+      document.getElementById("btnDirA").classList.toggle("active", activeDir === "A");
+      document.getElementById("btnDirB").classList.toggle("active", activeDir === "B");
+      document.getElementById("checkDirA").textContent = activeDir === "A" ? "✓ Aktiv" : "Klikk for å velge";
+      document.getElementById("checkDirA").style.color = activeDir === "A" ? "var(--i-emerald)" : "var(--i-dim)";
+      document.getElementById("checkDirB").textContent = activeDir === "B" ? "✓ Aktiv" : "Klikk for å velge";
+      document.getElementById("checkDirB").style.color = activeDir === "B" ? "var(--i-emerald)" : "var(--i-dim)";
+
+      document.getElementById("kpiActiveDir").textContent = d.short;
+      document.getElementById("kpiActiveSub").textContent = d.subtitle;
+      document.getElementById("paletteHeading").textContent = `Fargekort — ${d.name}`;
+      document.getElementById("matDirLabel").textContent = d.short;
+      document.getElementById("roomDirLabel").textContent = d.short;
+      document.getElementById("schedDirBadge").textContent = d.name;
+
+      document.getElementById("swatchGrid").innerHTML = d.swatches.map(s => `
+        <article class="swatch-card">
+          <div class="swatch-color-bar" style="background:${s.hex};">
+            <span class="swatch-role-chip">${s.role}</span>
+            <span class="swatch-hex-chip">${s.hex}</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-name">${s.name}</div>
+            <div class="swatch-ncs">${s.ncs}</div>
+            <div class="swatch-product">${s.product}</div>
+            <div class="swatch-rooms"><strong>Brukes i:</strong> ${s.rooms}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderMaterials() {
+      const d = DIRECTIONS[activeDir];
+      const isA = activeDir === "A";
+      const cards = [
+        {
+          icon: "layers",
+          title: "1. Gulv 1F & 2F (Over Vannbåren Gulvvarme)",
+          items: [
+            `<strong>Valgt uttrykk (${d.short}):</strong> ${d.wood}.`,
+            "<strong>Konstruksjon:</strong> 1-stavs 3-sjikts lamellparkett, <strong>14–15 mm tykkelse</strong> (3,0–3,5 mm slitesjikt), plankebredde <strong>180–210 mm</strong> m/ mikrofas (Natur/Select-sortering).",
+            "<strong>Småbarns-overflate:</strong> Børstet <strong>ultramatt lakk (glans 5–7)</strong> — silkematt som olje, men 100 % søl- og barnevennlig uten årlig oljing!",
+            "<strong>VBV-krav & leggeretning:</strong> Total varmemotstand <strong>R ≤ 0,15 m²K/W</strong>, maks 27 °C gulvtemp. <strong>Legges NORD → SØR</strong> langs lyslinjen mot M20×23!"
+          ],
+          pills: ["14–15 mm Eik", "R ≤ 0,15 m²K/W", "Leggeretning N → S"]
+        },
+        {
+          icon: "utensils",
+          title: "2. Kjøkken 1F (16,8 m² • 100 % Sigdal Scala Gjenbruk)",
+          items: [
+            "<strong>Fronter (LÅST):</strong> 14/14 deler 2020 Sigdal Scala i <strong>Klassisk Hvit (`S 0500-N`)</strong> + Låst Alt 1 komplettering (60 frys/apparatskap, 125×60 LeMans, 80 skuff, 20 uttrekk/vinreol).",
+            `<strong>Nye benkeplater (287×62 · 353×62 · 162×102 øy m/ 40 cm overheng):</strong> ${isA ? "Varm lys kalkstein/Taj Mahal-look komposittstein (20 mm matt) — eller 30 mm rettkantet kalk-laminat (~24 k)." : "Lys Carrara/sand-komposittstein (20 mm matt) — eller 30 mm rettkantet lys stein-laminat (~24 k)."}`,
+            "<strong>Sprutsone & hyller:</strong> 10–15 cm steinoppbrett (el. håndlaget 7,5×15 krem/hvit flis) + <strong>2 åpne eikehyller (95×25 cm)</strong> nord for Østvindu #4.",
+            `<strong>Beslag & vifte:</strong> ${isA ? "Klassiske skålhåndtak/knotter i antikk messing (alt. match eksist. 2020)" : "Skålhåndtak/knotter i børstet nikkel/stål (matcher VEGA 60 Stål 100 %!)"} · Røros VEGA 60 skjult i tak Ø–V.`
+          ],
+          pills: ["14/14 deler gjenbrukt", "Takforing til 245 cm"],
+          drawing: { label: "Åpne 1:25 Kjøkkentegning ↗", src: "assets/images/drawings/plan_kjokken_sigdal_gjenbruk.png" }
+        },
+        {
+          icon: "droplets",
+          title: "3. Bad 1F (9,1 m²), Bad 2F (7,6 m²) & WC 1F (1,4 m²)",
+          items: [
+            `<strong>Flis & metall (${d.short}):</strong> ${d.stone} · Armaturer & beslag i <strong>${isA ? "børstet messing / champagne" : "børstet stål / blank krom"}</strong>.`,
+            "<strong>Bad 1F (Frigjort spa/UU):</strong> 60×60 flis + linjesluk i 90×120 dusjnisje, innbygd fliskledd 168×74 badekar øst, 98 cm UU-plass ved WC, 1,0 m møbel sør.",
+            "<strong>Bad 2F (Smart sparegrep -30 k):</strong> Helflis kun gulv + dusjsone NØ; mal øvrige vegger i BVN-godkjent <strong>Jotun Lady Aqua 10</strong> + 1,60 m dobbel servant & 1,75 m linskap!",
+            `<strong>WC 1F («Smykkeskrin»):</strong> Dyp <strong>${isA ? "8469 Green Leaf" : "5180 Oslo"}</strong> (Lady Aqua 10) + 40×27 servant + rundt speil.`
+          ],
+          pills: ["60×60 R10 Flis", "Linjesluk", "Lady Aqua 10 Bad 2F"]
+        },
+        {
+          icon: "footprints",
+          title: "4. Barne-Groventré (~5,8 m²) & Bod/Vask 2F (4,3 m²)",
+          items: [
+            "<strong>Sklisikkert hverdagsgulv:</strong> Mellom-mørk varm sand-/skiferfarget <strong>30×60 eller 60×60 granittkeramikk (R10)</strong> med 8 cm flissokkel — skjuler grus, søle og slaps!",
+            `<strong>Vaskbare vegger:</strong> <strong>${isA ? "8302 Laurbær" : "5030 St. Pauls Blue"}</strong> (Wonderwall 05) + <strong>120 cm stående perlestaff-brystningspanel</strong> (Supreme Finish 15) bak hele 3,0 m knagg-/skotørkveggen.`,
+            "<strong>Funksjon:</strong> 60 cm vaskebenk nord (Vask/Tørk/Spyl m/ høy spylekran) + flat Z=0,00 M11 øst-inngang + låsbar M9 til kjeller.",
+            "<strong>Bod/Vask 2F:</strong> Flis m/ sluk, 1,8 m laminat brettebenk, overskap og bevegelsessensor på lyset."
+          ],
+          pills: ["R10 Sklisikker", "Brystningspanel 120 cm", "Flissokkel"]
+        },
+        {
+          icon: "frame",
+          title: "5. Listverk, Innerdører, Fransk Dør, Trapper & Akustikk",
+          items: [
+            "<strong>245 cm-trikset (100 % `NCS S 0500-N`):</strong> Kraftige profilerte <strong>120–145 mm gulvlister</strong>, <strong>95 mm karmlist + fotkloss</strong>, og <strong>SLANK 45–58 mm taklist</strong> (aldri tung barokklist!).",
+            "<strong>Innerdører & Fransk dør:</strong> Massive 3-/4-speils fyllingsdører m/ dempelist (Swedoor Craft / Scanflex). <strong>135 cm dobbel sprosset fransk glassdør</strong> i solid tre m/ klart herdet glass på lyslinjen!",
+            "<strong>Trapper (DP06):</strong> Hvite vanger, stusstrinn og rette/dreide spiler (`S 0500-N`) + mattlakkerte <strong>eiketrinn & håndløper</strong> som matcher parketten.",
+            "<strong>Skjult akustikkgips (~89 m²):</strong> Sparklet Q3/Q4 plan. <strong>KRITISK til maler:</strong> Rulles tynt m/ korthåret rull (`02` helmatt `S 0500-N`) — ALDRI tykk sprøytemaling!"
+          ],
+          pills: ["120 mm Gulvlist + Fotkloss", "Slank 45 mm Taklist", "Tynn rull på akustikk!"]
+        }
+      ];
+
+      document.getElementById("materialGrid").innerHTML = cards.map(c => `
+        <article class="mat-card">
+          <div class="mat-head">
+            <span class="mat-icon"><i data-lucide="${c.icon}" style="width:18px;"></i></span>
+            <h3>${c.title}</h3>
+          </div>
+          <ul class="mat-list">
+            ${c.items.map(it => `<li>${it}</li>`).join("")}
+          </ul>
+          <div class="mat-pill-row">
+            ${c.pills.map(p => `<span class="mat-pill">${p}</span>`).join("")}
+            ${c.drawing ? `<button class="mat-pill accent" onclick="openLightbox('${c.drawing.src}', '${c.drawing.label}')">${c.drawing.label}</button>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderFloorGuide() {
+      const plans = FLOOR_PLANS[activeFloor] || [];
+      document.getElementById("planStrip").innerHTML = plans.map(p => `
+        <div class="plan-thumb-card" onclick="openLightbox('${p.src}', '${p.label}')">
+          <img src="${p.src}" alt="${p.label}" loading="lazy">
+          <div class="plan-thumb-cap">
+            <span>${p.label}</span>
+            <i data-lucide="maximize-2" style="width:14px; flex-shrink:0;"></i>
+          </div>
+        </div>
+      `).join("");
+
+      const rooms = ROOMS.filter(r => r.floor === activeFloor);
+      document.getElementById("roomCardsGrid").innerHTML = rooms.map(r => {
+        const w = activeDir === "A" ? r.wallA : r.wallB;
+        return `
+          <article class="room-card">
+            <div class="rc-top">
+              <h3 class="rc-title">${r.name}</h3>
+              <span class="rc-area">${r.area}</span>
+            </div>
+            <div class="rc-swatch-line">
+              <span class="color-dot" style="background:${w.hex};"></span>
+              <div>
+                <strong>${w.name}</strong> <code style="font-size:0.77rem; color:var(--i-cyan);">${w.ncs}</code>
+                <div class="int-muted" style="font-size:0.75rem;">${w.prod} • Dagslys: ${r.dir}</div>
+              </div>
+            </div>
+            <div class="rc-meta">
+              <div><strong>Gulv:</strong> ${r.floorMat}</div>
+              <div><strong>Himling:</strong> ${r.ceiling}</div>
+              <div><strong>List/Dør:</strong> ${r.trim}</div>
+              <div style="margin-top:0.15rem; padding-top:0.4rem; border-top:1px dashed var(--i-border);"><strong>Interiørgrep:</strong> ${r.note}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderLighting() {
+      document.getElementById("lightingTableBody").innerHTML = LIGHTING_PLAN.map(l => `
+        <tr>
+          <td><span class="${floorBadgeClass(l.floor)}">${floorShort(l.floor)}</span></td>
+          <td><strong>${l.room}</strong></td>
+          <td>${l.base}</td>
+          <td>${l.accent}</td>
+          <td><code style="color:var(--i-amber); font-weight:700;">${l.kelvin}</code></td>
+          <td>${l.ctrl}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderSchedule() {
+      const list = ROOMS.filter(r => {
+        if (activeSchedFilter === "ALL") return true;
+        if (activeSchedFilter === "WET") return r.wet;
+        return r.floor === activeSchedFilter;
+      });
+
+      document.getElementById("scheduleTableBody").innerHTML = list.map(r => {
+        const w = activeDir === "A" ? r.wallA : r.wallB;
+        return `
+          <tr>
+            <td><span class="${floorBadgeClass(r.floor)}">${floorShort(r.floor)}</span></td>
+            <td><strong>${r.name}</strong><div class="int-muted" style="font-size:0.76rem;">${r.area}</div></td>
+            <td>${r.floorMat}</td>
+            <td>
+              <span class="inline-swatch">
+                <span class="inline-dot" style="background:${w.hex};"></span>
+                <span><strong>${w.name}</strong><br><code style="font-size:0.75rem; color:var(--i-cyan);">${w.ncs}</code> · ${w.prod}</span>
+              </span>
+            </td>
+            <td>${r.ceiling}</td>
+            <td>${r.trim}</td>
+            <td>${r.note}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function copySpec(kind) {
+      const d = DIRECTIONS[activeDir];
+      let lines = [];
+      if (kind === "maler") {
+        lines = [
+          `MALER- & FARGESPESIFIKASJON — MYRTEVEIEN 6 (3152 Tolvsrød, Tønsberg)`,
+          `Valgt fargeretning: ${d.name}`,
+          `KRITISK BASEKRAV: 100 % av lister, karmer, innerdører, vinduer, trapper og himlinger SKAL ha farge 9918 Klassisk Hvit (NCS S 0500-N) — ALDRI Bomull (S 0502-Y)!`,
+          `SKJULT AKUSTIKKHIMLING (~89 m² i 1F allrom + 2F stuer/hagestue): Males i tynne lag med korthåret rull (helmatt 02, S 0500-N) — IKKE tykk sprøytemaling!`,
+          ``,
+          `FARGEPALETT (Jotun Lady):`,
+          ...d.swatches.map(s => `- ${s.name} (${s.ncs}) | ${s.product} | Brukes i: ${s.rooms}`),
+          ``,
+          `ROM-FOR-ROM VEGGFARGER:`
+        ];
+        ROOMS.forEach(r => {
+          const w = activeDir === "A" ? r.wallA : r.wallB;
+          lines.push(`- [${floorShort(r.floor)}] ${r.name} (${r.area}): ${w.name} (${w.ncs}) — ${w.prod} | Himling: ${r.ceiling}`);
+        });
+      } else if (kind === "elektriker") {
+        lines = [
+          `BELYSNINGSPLAN FOR ELEKTRIKER (DP04-EL) — MYRTEVEIEN 6, TOLVSRØD`,
+          `Standardkrav: 2700K varmhvit (Dim-to-Warm 2700K->2000K i stuer/spis/kjøk/bad), CRI/Ra >= 90 (>=95 bad/kjøk), inntrukne spotter UGR < 19 m/ matt hvit kant S 0500-N.`,
+          `Brytere/stikk: ELKO Plus / ELKO One Pure White (RAL 9003) — matcher S 0500-N. Smart dimming (Plejd/SG Smart) m/ «Alt av» ved hoveddør og groventré.`,
+          `OBS: Koordiner alle takpunkt/downlights i ~89 m² skjult akustikkhimling (1F allrom + 2F stuer/hagestue) FØR lukking!`,
+          ``,
+          `ROM-FOR-ROM BELYSNING:`
+        ];
+        LIGHTING_PLAN.forEach(l => {
+          lines.push(`- [${floorShort(l.floor)}] ${l.room}: Tak: ${l.base} | Arbeid/Dekor: ${l.accent} | ${l.kelvin} | Styring: ${l.ctrl}`);
+        });
+      } else if (kind === "flis") {
+        lines = [
+          `FLISLEGGER- & VÅTROMSPESIFIKASJON (BVN/TEK17 + VBV) — MYRTEVEIEN 6`,
+          `Valgt uttrykk: ${d.name} (${d.stone} | Metall: ${d.metal})`,
+          ``,
+          `VÅTROM & FLISSONER:`
+        ];
+        ROOMS.filter(r => r.wet).forEach(r => {
+          const w = activeDir === "A" ? r.wallA : r.wallB;
+          lines.push(`- [${floorShort(r.floor)}] ${r.name} (${r.area}): Gulv: ${r.floorMat} | Vegg: ${w.name} (${w.prod}) | Merknad: ${r.note}`);
+        });
+      } else {
+        lines = [
+          `KOMPLETT ROMSKJEMA (FINISH SCHEDULE) — MYRTEVEIEN 6, TOLVSRØD`,
+          `Valgt retning: ${d.name} | Gulv: ${d.wood} | Metall: ${d.metal}`,
+          `LÅST HVIT BASE: NCS S 0500-N (9918 Klassisk Hvit) på alle vinduer, dører, lister og himlinger.`,
+          ``
+        ];
+        ROOMS.forEach(r => {
+          const w = activeDir === "A" ? r.wallA : r.wallB;
+          lines.push(`[${floorShort(r.floor)}] ${r.name} (${r.area}) | Gulv: ${r.floorMat} | Vegg: ${w.name} (${w.ncs}, ${w.prod}) | Himling: ${r.ceiling} | List/Dør: ${r.trim} | NB: ${r.note}`);
+        });
+      }
+
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        showToast("Kopiert til utklippstavle — klar til å limes rett inn i e-post!");
+      }).catch(() => {
+        showToast("Kunne ikke kopiere automatisk — bruk utskrift/PDF.");
+      });
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption || "";
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target.id === "lightboxModal" || e.target.classList.contains("lightbox-close")) {
+        document.getElementById("lightboxModal").classList.remove("open");
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") document.getElementById("lightboxModal").classList.remove("open");
+    });
+
+    function renderAll() {
+      renderPalette();
+      renderMaterials();
+      renderFloorGuide();
+      renderLighting();
+      renderSchedule();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
