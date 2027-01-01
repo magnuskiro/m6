@@ -133,11 +133,11 @@ def draw_tech_kjeller(pb: PlanBuilder):
     # 1) Pigget inntaksgrop i SV-hjørnet av U.08 (X=48..106, Y=1038..1106) + felles 35 cm gulvgrøft langs X=248 (77 cm vest for sluket!)
     pb.rect(48, 1038, 58, 68, fill="#dbeafe", stroke="#0284c7", sw=1.8, dash="4,2", rx=3)
     pb.text(112, 1046, "SV-grop (Doyma + kveil)", size=6.6, weight="800", fill="#0369a1", anchor="start")
-    # Shaded 35 cm trench corridor through U.08 (clear of chimney 135..230 & 77 cm west of U.08 drain 325,895!)
-    pb.rect(72, 1054, 192, 32, fill="#e0f2fe", stroke="#0284c7", sw=1.0, dash="5,3", opacity=0.45)
-    pb.rect(232, 720, 32, 366, fill="#e0f2fe", stroke="#0284c7", sw=1.0, dash="5,3", opacity=0.45)
-    pb.rect(62, 1106, 28, 110, fill="#e0f2fe", stroke="#0284c7", sw=1.0, dash="5,3", opacity=0.45)
-    pb.text(262, 1100, "Felles gulvgrøft ~35 cm (77 cm klar av sluk): 32mm vann INN + 2× vann/utekran + 2× VBV → U.13", size=6.2, weight="800", fill="#0369a1", anchor="middle")
+    # Shaded ~40 cm trench corridor through U.08 (clear of chimney 135..230 & >70 cm west of U.08 drain 325,895!)
+    pb.rect(72, 1052, 196, 38, fill="#e0f2fe", stroke="#0284c7", sw=1.0, dash="5,3", opacity=0.45)
+    pb.rect(230, 720, 38, 370, fill="#e0f2fe", stroke="#0284c7", sw=1.0, dash="5,3", opacity=0.45)
+    pb.rect(60, 1106, 34, 114, fill="#e0f2fe", stroke="#0284c7", sw=1.0, dash="5,3", opacity=0.45)
+    pb.text(262, 1102, "Felles gulvgrøft ~40 cm (klar av sluk): 32mm vann INN + 2× vann + 2× VBV + 2× strøm + 2× nett → U.13", size=5.9, weight="800", fill="#0369a1", anchor="middle")
 
     # 2) Ny 32 mm PE100 vannledning INN fra eksist. SV-trasé -> SV-grop -> felles grøft (X=248) -> U.11 Ford. Vann (395, 538)!
     add_poly_line(pb, [(-150, 1070), (76, 1070), (248, 1070), (248, 690), (395, 538)], C_WATER, sw=3.2)
@@ -169,13 +169,15 @@ def draw_tech_kjeller(pb: PlanBuilder):
     add_poly_line(pb, [(495, 560), (495, 830), (640, 830)], C_SUPPLY, sw=2.4)
     add_vent_valve(pb, 610, 560, "supply", "Tilluft U.05")
     add_vent_valve(pb, 640, 830, "supply", "Tilluft U.06")
-    # Avtrekk (lilla) fra U.04 Bad, U.03 Kjøkken og U.11 Våt-teknisk
+    # Avtrekk (lilla) fra U.04 Bad, U.03 Kjøkken, U.11 Våt-teknisk, U.08 Verksted & U.13 Sør-kjeller!
     add_poly_line(pb, [(89, 315), (320, 382), (755, 382), (755, 220)], C_EXH, sw=2.4)
     add_poly_line(pb, [(580, 382), (580, 145)], C_EXH, sw=2.0)
-    add_poly_line(pb, [(320, 382), (320, 515)], C_EXH, sw=2.0)
+    add_poly_line(pb, [(320, 382), (320, 515), (320, 825), (320, 1210)], C_EXH, sw=2.2)
     add_vent_valve(pb, 755, 220, "exhaust", "Avtrekk Bad")
     add_vent_valve(pb, 580, 145, "exhaust", "Avtrekk Kjøk.")
     add_vent_valve(pb, 320, 515, "exhaust", "Avtrekk Tekn.")
+    add_vent_valve(pb, 320, 825, "exhaust", "Avtrekk U.08")
+    add_vent_valve(pb, 320, 1210, "exhaust", "Avtrekk U.13")
 
     # --- E. STRØM 400V (inntak nord 2018 -> El-tavle U.12 -> S1 opp + elbillader-trekkerør nord) + UNIFI STACK (2 AP-er i kjeller pga. betongvegg!) ---
     add_poly_line(pb, [(161, -240), (161, 47), (161, 266)], C_EL, sw=3.2, dash="10,4")
@@ -185,6 +187,10 @@ def draw_tech_kjeller(pb: PlanBuilder):
     # Cat6A PoE+ til 2 kjeller-AP-er (på hver sin side av 26,5 cm betongvegg: øst U.05 + vest U.08!)
     add_poly_line(pb, [(161, 330), (480, 410), (575, 620)], C_NET, sw=2.0, dash="5,3")
     add_poly_line(pb, [(161, 330), (230, 440), (230, 820)], C_NET, sw=2.0, dash="5,3")
+    # 2× Strømrør (gull) + 2× Nettverksrør Cat6A (cyan) fra U.12 via felles SV-grøft (X=262/266) -> U.13 Sør-kjeller!
+    add_poly_line(pb, [(161, 285), (262, 430), (262, 1084), (88, 1084), (88, 1295), (150, 1295)], C_EL, sw=2.0, dash="6,3")
+    add_poly_line(pb, [(161, 330), (266, 445), (266, 1088), (94, 1088), (94, 1318), (150, 1318)], C_NET, sw=1.9, dash="4,3")
+    pb.text(165, 1300, "2× Strømrør (400V/16A) + 2× Nettverk Cat6A (U.13)", size=6.3, weight="800", fill="#a16207", anchor="start")
     add_ap(pb, 575, 620, "AP-K1 (Øst)")
     add_ap(pb, 230, 820, "AP-K2 (Vest)")
 

@@ -338,10 +338,10 @@
 <text x="1306.0" y="1320.0" font-size="6.6" font-weight="800" fill="#92400e" text-anchor="middle" transform="rotate(-90 1306.0 1320.0)">75 mm fra 1F kjøkken (S4)</text>
 <rect x="568.0" y="1658.0" width="58.0" height="68.0" fill="#dbeafe" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,2" rx="3"/>
 <text x="632.0" y="1666.0" font-size="6.6" font-weight="800" fill="#0369a1" text-anchor="start">SV-grop (Doyma + kveil)</text>
-<rect x="592.0" y="1674.0" width="192.0" height="32.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.0" stroke-dasharray="5,3" opacity="0.45"/>
-<rect x="752.0" y="1340.0" width="32.0" height="366.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.0" stroke-dasharray="5,3" opacity="0.45"/>
-<rect x="582.0" y="1726.0" width="28.0" height="110.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.0" stroke-dasharray="5,3" opacity="0.45"/>
-<text x="782.0" y="1720.0" font-size="6.2" font-weight="800" fill="#0369a1" text-anchor="middle">Felles gulvgrøft ~35 cm (77 cm klar av sluk): 32mm vann INN + 2× vann/utekran + 2× VBV → U.13</text>
+<rect x="592.0" y="1672.0" width="196.0" height="38.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.0" stroke-dasharray="5,3" opacity="0.45"/>
+<rect x="750.0" y="1340.0" width="38.0" height="370.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.0" stroke-dasharray="5,3" opacity="0.45"/>
+<rect x="580.0" y="1726.0" width="34.0" height="114.0" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.0" stroke-dasharray="5,3" opacity="0.45"/>
+<text x="782.0" y="1722.0" font-size="5.9" font-weight="800" fill="#0369a1" text-anchor="middle">Felles gulvgrøft ~40 cm (klar av sluk): 32mm vann INN + 2× vann + 2× VBV + 2× strøm + 2× nett → U.13</text>
 <path d="M 370.0 1690.0 L 596.0 1690.0 L 768.0 1690.0 L 768.0 1310.0 L 915.0 1158.0" fill="none" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
 <text x="445.0" y="1676.0" font-size="7.2" font-weight="800" fill="#0284c7" text-anchor="middle">Ny 32 mm PE100 vann INN (SV) →</text>
 <path d="M 915.0 1158.0 L 776.0 1310.0 L 776.0 1698.0 L 602.0 1698.0 L 602.0 1855.0 L 670.0 1855.0" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="6,3"/>
@@ -365,7 +365,7 @@
 <text x="1160.0" y="1437.0" font-size="6.6" font-weight="800" fill="#059669" text-anchor="middle">Tilluft U.06</text>
 <path d="M 609.0 935.0 L 840.0 1002.0 L 1275.0 1002.0 L 1275.0 840.0" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
 <path d="M 1100.0 1002.0 L 1100.0 765.0" fill="none" stroke="#7c3aed" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
-<path d="M 840.0 1002.0 L 840.0 1135.0" fill="none" stroke="#7c3aed" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+<path d="M 840.0 1002.0 L 840.0 1135.0 L 840.0 1445.0 L 840.0 1830.0" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
 <circle cx="1275.0" cy="840.0" r="7.5" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
 <line x1="1270.5" y1="835.5" x2="1279.5" y2="844.5" stroke="#7c3aed" stroke-width="1.8"/>
 <line x1="1270.5" y1="844.5" x2="1279.5" y2="835.5" stroke="#7c3aed" stroke-width="1.8"/>
@@ -378,12 +378,23 @@
 <line x1="835.5" y1="1130.5" x2="844.5" y2="1139.5" stroke="#7c3aed" stroke-width="1.8"/>
 <line x1="835.5" y1="1139.5" x2="844.5" y2="1130.5" stroke="#7c3aed" stroke-width="1.8"/>
 <text x="840.0" y="1122.0" font-size="6.6" font-weight="800" fill="#7c3aed" text-anchor="middle">Avtrekk Tekn.</text>
+<circle cx="840.0" cy="1445.0" r="7.5" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="835.5" y1="1440.5" x2="844.5" y2="1449.5" stroke="#7c3aed" stroke-width="1.8"/>
+<line x1="835.5" y1="1449.5" x2="844.5" y2="1440.5" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="840.0" y="1432.0" font-size="6.6" font-weight="800" fill="#7c3aed" text-anchor="middle">Avtrekk U.08</text>
+<circle cx="840.0" cy="1830.0" r="7.5" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="835.5" y1="1825.5" x2="844.5" y2="1834.5" stroke="#7c3aed" stroke-width="1.8"/>
+<line x1="835.5" y1="1834.5" x2="844.5" y2="1825.5" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="840.0" y="1817.0" font-size="6.6" font-weight="800" fill="#7c3aed" text-anchor="middle">Avtrekk U.13</text>
 <path d="M 681.0 380.0 L 681.0 667.0 L 681.0 886.0" fill="none" stroke="#ca8a04" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="10,4"/>
 <text x="681.0" y="368.0" font-size="7.4" font-weight="800" fill="#ca8a04" text-anchor="middle">400V inntak (2018) + Elbillader ↑</text>
 <path d="M 681.0 905.0 L 601.0 892.0" fill="none" stroke="#ca8a04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
 <path d="M 681.0 950.0 L 601.0 892.0" fill="none" stroke="#0891b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
 <path d="M 681.0 950.0 L 1000.0 1030.0 L 1095.0 1240.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
 <path d="M 681.0 950.0 L 750.0 1060.0 L 750.0 1440.0" fill="none" stroke="#0891b2" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="5,3"/>
+<path d="M 681.0 905.0 L 782.0 1050.0 L 782.0 1704.0 L 608.0 1704.0 L 608.0 1915.0 L 670.0 1915.0" fill="none" stroke="#ca8a04" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="6,3"/>
+<path d="M 681.0 950.0 L 786.0 1065.0 L 786.0 1708.0 L 614.0 1708.0 L 614.0 1938.0 L 670.0 1938.0" fill="none" stroke="#0891b2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" stroke-dasharray="4,3"/>
+<text x="685.0" y="1920.0" font-size="6.3" font-weight="800" fill="#a16207" text-anchor="start">2× Strømrør (400V/16A) + 2× Nettverk Cat6A (U.13)</text>
 <circle cx="1095.0" cy="1240.0" r="11" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="3,2"/>
 <circle cx="1095.0" cy="1240.0" r="4.5" fill="#0891b2"/>
 <text x="1095.0" y="1260.0" font-size="6.8" font-weight="800" fill="#0891b2" text-anchor="middle">AP-K1 (Øst)</text>
