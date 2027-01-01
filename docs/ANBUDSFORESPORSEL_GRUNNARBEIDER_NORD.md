@@ -23,9 +23,11 @@ Første store entreprise for Myrteveien 6 dekker komplett grunnarbeid, drenering
 4. **Støttemurer Vest/Sør & Låst Forberedt Sør-kjeller `U.13` (`+3,04 m × 8,50 m = ~21,6 m²` netto) *(Splitt Faktura A ~160 k + Faktura B ~140 k)*:**
    - **Riving sprukket støttemur vest (`Faktura A`):** Fjerning av eksisterende sprukket støttemur vest for huset for fri drenering og pen terrengplanering.
    - **Riving utlutt U-støttemur sør (`4,0 × 8,66 m`, ~`16,7 lm`) & bygging av `U.13` sør-kjeller:** Erstatter de gamle skjeve sør-støttemurene med fullt underbygd, vanntett betongkjeller + **isolert bærende betongdekke** som bærer begge søylene til låst `11,9 m²` (`3,90 × 3,04 m`) Syd-veranda. **Klargjorte overdekninger/utsparinger i mur** (ingen utgravd lysgrav nå!) for fremtidig `120×80` østvindu og `M11` (`110×210`) kjellerdør SØ (`70 cm` klar øst for østre verandasøyle). *Entreprenør bes også oppgi referansepris for ren ny U-støttemur + plant dekke som dokumentasjon for tenkt vedlikehold (Faktura A)!*
-5. **Frostsikker ringmur vest (`+76 cm` vest for eksisterende `U.10`) & 3 helt like drenerte lysgraver øst:** Armert såle/ringmur under ny `4,77 × 3,00 m` 2-etg vestfløy + betongsaging og montering av **3 helt like `75 cm` dype** betong-lysgraver (`120 × 80 cm` TEK17 rømningsvinduer, tilkoblet 2023-drenering).
+5. **Frostsikker ringmur vest (`+76 cm` vest for eksisterende `U.10`):** Armert såle/ringmur under ny `4,77 × 3,00 m` 2-etg vestfløy.
 6. **Innkjøring, tun (`~235 m²`), bøk-vern (`R = 6,0 m`), stillas-planering & trekkerør:** Flatt tun på `+25,45`–`+25,60` NN2000, `+7 cm` vei-avskjæringsrygg mot Myrteveien, `2,5–3 %` fall mot østplen LOD, `R = 6,0 m` øst-trompet foran lyktestolpen, `4–5 m` henger-ryggelomme øst, `0–63` pukk bærelag (32-tonns kranbil), `Ø110` trekkerør til fremtidig garasje SV og enkel stillas-planering rundt hele 1946-huset.
-7. **Separat priset Opsjon G (`DP11A` — Samkjørt `6,9 × 9,9 m` garasjekjeller i NØ):** Graving/fjelluttak, gravitasjonsdren, betongkjeller (`+23,25`, `H=2,35 m`, `3,0 m` NØ-port) og `25 cm` hulldekke (`+25,8`) — sparer `~90 k` i rigg hvis tatt samtidig!
+7. **Separat prisede opsjoner (kan velges inn/ut etter pris!):**
+   - **Opsjon L (Lysgraver øst):** Betongsaging i østgrunnmur og montering av **3 helt like `75 cm` dype** drenerte betong-lysgraver (`120 × 80 cm` TEK17 rømningsvinduer, tilkoblet 2023-drenering).
+   - **Opsjon G (`DP11A` — Samkjørt `6,9 × 9,9 m` garasjekjeller i NØ):** Graving/fjelluttak, gravitasjonsdren, betongkjeller (`+23,25`, `H=2,35 m`, `3,0 m` NØ-port) og `25 cm` hulldekke (`+25,8`) — sparer `~90 k` i rigg hvis tatt samtidig!
 
 ---
 
