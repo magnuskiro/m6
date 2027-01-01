@@ -47,9 +47,9 @@
 | **DP04-RØR** | Samlet Rørlegger (U.11 base + Kjerne 1F/2F: VVS, VBV, VP, VVB) | ✅ Del 1 / 🚧 Del 2 | ✅/❌ | Løpende | 560 000 | **660 000** | 780 000 |
 | **DP04-EL** | Samlet Elektriker + UniFi (U.12 400V base + Kjerne 1F/2F) | ✅ Del 1 / 🚧 Del 2 | ❌ NEK 400 | Løpende | 360 000 | **430 000** | 510 000 |
 | **DP04-VENT** | Balansert Ventilasjon (Aggregat U.12 + alle 4 etg) | 🚧 Ute | ✅ | 2–3 uker | 145 000 | **170 000** | 200 000 |
-| **DP05** | 1. Etasje Innvendig (Tømrer, Bad/WC flis, **100 % gjenbruk 2020 Sigdal-kjøkken Alt 1 ~111 k**, Mal — Peis i DP12) | 🚧 Ute | ✅ | 7–9 uker | 730 000 | **880 000** | 1 070 000 |
-| **DP06** | 2. Etasje Innvendig (Tømrer, Bad/Vask flis, Mal & Trapper inkl. Loftstrapp A) | 🚧 Ute | ✅ | 5–7 uker | 480 000 | **575 000** | 690 000 |
-| | **SUM KJERNEPROSJEKT / HOVEDBUDSJETT (DP00–DP06 — uten lysgraver & kjellerinnredning!)** | | | **~7–8 mnd uten leieboer** | **5 295 000** | **6 220 000** | **7 325 000** |
+| **DP05** | 1. Etasje Innvendig (Tømrer, **skjult akustikkhimling stue/kjøk**, **135 cm fransk glassdør**, Bad/WC flis, **2020 Sigdal Alt 1 ~111 k**, Mal) | 🚧 Ute | ✅ | 7–9 uker | 755 000 | **905 000** | 1 095 000 |
+| **DP06** | 2. Etasje Innvendig (Tømrer, **skjult akustikkhimling 2F stuer**, Bad/Vask flis, Mal & Trapper inkl. Loftstrapp A) | 🚧 Ute | ✅ | 5–7 uker | 495 000 | **590 000** | 705 000 |
+| | **SUM KJERNEPROSJEKT / HOVEDBUDSJETT (DP00–DP06 — uten lysgraver & kjellerinnredning!)** | | | **~7–8 mnd uten leieboer** | **5 335 000** | **6 260 000** | **7 365 000** |
 | **Opsjon L** | **Betongsaging & 3 helt like drenerte lysgraver øst (`120 × 80`)** *(valgfri kostnadsventil i DP02!)* | ✅ I DP02 | ✅ Krever IG | *(i DP02)* | 85 000 | **100 000** | 120 000 |
 | **DP07** | **EKSTRA OPSJON (utenfor hovedbudsjett):** Kjeller Innredning & Utrustning (`U.03` **Finn.no-kjøkken ~25 k**, `U.04` Bad, `U.05`–`U.10`, inkl. Rør/El Opsjon A) | 🌿 Ekstra opsjon | ✅ Bruksendring | 6–8 uker | 440 000 | **555 000** | 690 000 |
 | **DP08** | Loft Innredning (`~37,5 m²` BRA, inkl. El-opsjon loft) | 🌿 Valgfritt | ✅ | 3–4 uker | 190 000 | **240 000** | 300 000 |
