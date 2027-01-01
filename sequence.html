@@ -433,8 +433,8 @@
           Alle leverandører bes splitte faktura i <strong>A: Vedlikehold / tenkt vedlikehold 1946-bolig</strong> (drenering gammel mur, tak, pipe, kledning, erstatningsvinduer, gammelt rør/el, overflater) og <strong>B: Tilbygg & påkostning</strong>. Alt vedlikehold ferdigstilles før offisiell innflytting (kvalitetssikres av advokat).
         </div>
         <div class="strategy-box s-cyan">
-          <span class="s-head">🎯 Pri 1 UNDER 5,0 mill. (Hovedbudsjett DP00–DP06 • Lysgraver &amp; Kjeller som opsjoner!)</span>
-          Realistisk kjerne DP00–DP06 (inkl. ALT 4 nord + forberedt U.13 sør, <strong>100 % gjenbruk 2020 Sigdal-kjøkken ~110 k</strong>, 2 Velux i trapp, <strong>lysgraver øst som Opsjon L</strong>, H2O-peis i DP12 &amp; kjellerinnredning i DP07): <strong>5,935 mill.</strong> − egeninnsats (<strong>-230 k</strong>) − direkte innkjøp (<strong>-60 k</strong>) = <strong>5,645 mill. kontant</strong>. Med <strong>22 % vedlikeholdsfradrag (~-594 k inkl. basisrigg!)</strong> og <strong>Enova (-57 k)</strong> blir netto <strong>~4,99 mill. kr</strong>!
+          <span class="s-head">🎯 Pri 1 GODT UNDER 5,0 mill. (Ryddet for dobbeltelling • NV-balkong, Lysgraver &amp; Kjeller som opsjoner!)</span>
+          Realistisk kjerne DP00–DP06 (full 240 mm krysslekting, ALT 4 nord-kjeller, forberedt U.13 sør-kjeller, akustikkhimling 1F+2F, fransk glassdør &amp; 2020 Sigdal-kjøkken ~110 k): <strong>5,695 mill.</strong> − egeninnsats (<strong>-230 k</strong>) − direkte innkjøp (<strong>-60 k</strong>) = <strong>5,405 mill. kontant</strong>. Med <strong>22 % vedlikeholdsfradrag (~-594 k)</strong> og <strong>Enova (-57 k)</strong> blir netto <strong>~4,75 mill. kr</strong> (selv med NV-balkong +150 k: <strong>~4,90 mill. kr</strong>)!
         </div>
       </div>
 
@@ -527,11 +527,18 @@
               <span class="scope-toggle-meta">Slå på for å se inkl. sikkerhetsmargin</span>
             </span>
           </label>
-          <label class="scope-toggle" id="lbl-dp02l">
-            <input type="checkbox" onchange="recalcScope()" id="chk-dp02l" data-cost="100000">
+          <label class="scope-toggle" id="lbl-dp03nv">
+            <input type="checkbox" onchange="recalcScope()" id="chk-dp03nv" data-cost="150000">
             <span>
-              <span class="scope-toggle-title">🪟 Opsjon L (DP02): Betongsaging &amp; 3× lysgraver øst</span>
-              <span class="scope-toggle-meta">+100 000 kr (valgfri kostnadsventil i grunnentreprisen!)</span>
+              <span class="scope-toggle-title">🪟 Opsjon NV (DP03): Fritthengende NV glassbalkong (3,00×1,59 m)</span>
+              <span class="scope-toggle-meta">+150 000 kr (100 % Faktura B • søkes i DP01, velges fritt ved anbud!)</span>
+            </span>
+          </label>
+          <label class="scope-toggle" id="lbl-dp02l">
+            <input type="checkbox" onchange="recalcScope()" id="chk-dp02l" data-cost="125000">
+            <span>
+              <span class="scope-toggle-title">🪟 Opsjon L (DP02+03B): Betongsaging, 3× lysgraver &amp; 3× kjellervinduer øst</span>
+              <span class="scope-toggle-meta">+125 000 kr (100 k lysgraver + 25 k vinduer • valgfri kostnadsventil!)</span>
             </span>
           </label>
           <label class="scope-toggle" id="lbl-dp07">
@@ -948,22 +955,22 @@
         code: "DP03A",
         maint: 620000,
         taxNote: "Faktura A (Vedlikehold / tenkt vedlikehold ~620 k — avklares m/ advokat): Stillas, «ett tak for ett tak» (komplett omlegging av eksist. 1947-tak i god 2026-standard), vindusmontering i eksist. åpninger (erstatter doble 1947-varevinduer) og avklart andel på riving/bytte av 80 år gammel kledning (nødvendig for kontroll av 1947-bindingsverk/svill, tverrblokkering/brannstopp, fukt- og lufttetthet for neste 100 år — avklares m/ advokat!). Faktura B (Påkostning): Førstegangs trefiber-etterisolering (100 mm eksist. vertikal + 70 mm horisontal + 70 mm vertikal krysslekting = 240 mm, 12 mm Hunton Vindtett & Intello Plus — grunnlag for Enova! KRAV: Utføres av foretak i Mesterregisteret eller Sentral godkjenning DiBK), merkostnad nye høyere takstoler, 2 Velux i trapp, vestfløy, nord-overbygg, NV-balkong & syd-veranda.",
-        title: "Tømrer: Ribbing, Råbygg, Takkonstruksjon, NV-balkong, Kledning & Montering",
+        title: "Tømrer: Ribbing, Råbygg, Takkonstruksjon, 240 mm Krysslekting, Kledning & Montering",
         group: "shell",
         isCore: true,
         noPermit: false,
         tenantBadge: { cls: "b-tenant-out", text: "🚧 Leieboere ute" },
         permitBadge: { cls: "b-permit-yes", text: "✅ Krever IG" },
-        price: 1490000,
-        range: "1 320 000 – 1 680 000 kr",
+        price: 1355000,
+        range: "1 200 000 – 1 530 000 kr",
         duration: "9–11 uker (Kritisk linje)",
         gantt: { start: 5.0, span: 2.7, cls: "bar-core", text: "Des 27–Feb 28: Tett bygg" },
-        deps: "Realistisk 2027/28-estimat (HEB 220 i 20 cm gulv • 0 dyr kuldebrobryter!) • Ventil: utsett NV glassbalkong (-110–150 k) ved behov",
+        deps: "Full 240 mm dobbel krysslekting inkludert! Fritthengende NV glassbalkong er skilt ut som valgfri Opsjon NV (+150 k m/ balkongdør)!",
         disciplines: ["TØM (Hovedentreprenør tett bygg)", "STILLAS"],
         matrix: { tom:"H" },
         breakdown: [
           ["Stillas (~3 mnd), full innvendig ribbing 1F+2F, riving tak/kledning, HEB 220 i 20 cm gulv & trappehull", "320 000 kr"],
-          ["Råbygg ALT B vestfløy 2-etg, fritthengende NV glassbalkong (0 stolper), 11,9 m² (3,90×3,04 m) Syd-veranda (2 søyler) & 6×3 m ALT 4 nord", "510 000 kr"],
+          ["Råbygg ALT B vestfløy 2-etg, 11,9 m² (3,90×3,04 m) Syd-veranda (2 søyler) & 6×3 m ALT 4 nord (NV glassbalkong i Opsjon NV!)", "375 000 kr"],
           ["Nytt 32,7° tak (takstoler/sperrer/undertak/350 mm isol.) + innsetting av Velux (2 i trapp • opsjon 3 symm. øst)", "210 000 kr"],
           ["Krysslektet trefiber 100+70+70 mm (240 mm, U≈0,14), 12 mm Hunton Vindtett, Intello Plus, brannstopp, kledning & vinduer", "450 000 kr"]
         ],
@@ -988,22 +995,22 @@
         noPermit: false,
         tenantBadge: { cls: "b-tenant-ok", text: "📦 Bestilles tidlig!" },
         permitBadge: { cls: "b-permit-yes", text: "6–8 u lev.tid" },
-        price: 455000,
-        range: "400 000 – 520 000 kr",
+        price: 390000,
+        range: "340 000 – 450 000 kr",
         duration: "6–8 ukers produksjonstid (bestilles straks IG!)",
         gantt: { start: 3.2, span: 2.0, cls: "bar-core", text: "Okt–Nov 27: Bestill vindu/dør" },
-        deps: "Bestilles rett etter IG • Realistisk direktepris inkl. mva/frakt (spart 5 Velux → kun 2 stk i trapp!)",
+        deps: "Ryddet for dobbeltelling! 3× kjellervinduer i Opsjon L • NV balkongdør i Opsjon NV • Kun 3 reelle doble verandadører + 2 Velux i trapp!",
         disciplines: ["Vindus-/dørleverandør (direkte)", "TØM (montering i DP03A)"],
         matrix: { tom:"●" },
         breakdown: [
-          ["27 stk vinduer + 3 stk 120×80 kjeller rømningsvinduer (3-lags U≤0,80, låste 1:2 sprosser)", "275 000 kr"],
-          ["4 like 160×230 doble verandadører + 1,5-ytterdør nord + senket kjellerdør + NV balkongdør", "150 000 kr"],
+          ["28 stk vinduer 1F/2F/loft (3-lags U≤0,80, låste 1:2 sprosser • inkl. 120×140 NV ved opsjon uten balkong; 3× kjellervinduer i Opsjon L!)", "250 000 kr"],
+          ["3 doble verandadører (M20 Syd 1F + M16 Syd 2F + M16 Vest 1F) + M11/helglass hoveddør nord + M11 øst-biinngang", "110 000 kr"],
           ["KUN 2 stk Velux 120 cm (dobbelt stablet kombi over vest-trapp — spart 5 Velux!)", "30 000 kr"]
         ],
         specs: [
           "LÅSTE SPROSSEREGLER (hvit malt tre/alu, 3-lags lavenergi U ≤ 0,80, 230 cm overkant): Alle 2-rammers vinduer og doble dører har KUN ren 4-ruts '+' korspost (horisontal tverrsprosse i øvre 1/3, ALDRI ekstra småruter i toppglasset). Alle smale 1-rammers halvvinduer (60×140, 80×140) har KUN én øvre 1:2 horisontal sprosse (2 felt totalt, ALDRI vertikal sprosse).",
-          "Vinduer: 19 stk 120×140 (2 stk trappevinduer vest i fastkarm m/ sikkerhetsglass), 3 stk 100×140 vestgavl 2F (4-ruts '+' korspost), 6 stk 60×140 / 80×140, 2 stk 120×110 loftsgavler, 3 stk 120×80 innadslående sidehengslet/dreie-vipp TEK17 rømningsvinduer (fri åpning ≥ 90×60 cm).",
-          "Dører (ALLE ytterdører ≥ M11!): 1 stk bred dobbel verandadør Syd 1F M20×23 (200×230 cm for 100 % ubrutt lyslinje Nord→Sør!), 3 stk doble verandadører M16×23 (160×230: Syd 2F [bevarer Sov 3!] + Vest 1F + ev. 2F, 4-ruts '+'), 1 stk hovedytterdør nord (M11 110 cm hovedblad øst som slår ut østover + 54 cm helglass sidefelt vest i én hvit karm = 164×228 cm), 1 stk M11 (110×210) øst-biinngang/kjellerdør (1:2 4-ruts glass), 1 stk M12×23 (120×228) balkongdør NV ('+' korspost).",
+          "Vinduer (kjerne): 20 stk 120×140 (inkl. 2 stk trappevinduer vest i fastkarm m/ sikkerhetsglass + 120×140 i NV hvis Opsjon NV ikke velges), 3 stk 100×140 vestgavl 2F (4-ruts '+' korspost), 3–5 stk 60×140 / 80×140, 2 stk 120×110 loftsgavler. [Separat Opsjon L: 3 stk 120×80 kjeller rømningsvinduer ~25 k!]",
+          "Dører (ALLE ytterdører ≥ M11!): 1 stk bred dobbel verandadør Syd 1F M20×23 (200×230 cm for 100 % ubrutt lyslinje Nord→Sør!), 2 stk doble verandadører M16×23 (160×230: Syd 2F [bevarer Sov 3!] + Vest 1F, 4-ruts '+'), 1 stk hovedytterdør nord (M11 110 cm hovedblad øst som slår ut østover + 54 cm helglass sidefelt vest i én hvit karm = 164×228 cm), 1 stk M11 (110×210) øst-biinngang/kjellerdør. [Separat Opsjon NV: M12×23 balkongdør NV +15 k vs. vindu!]",
           "SPART NED TIL 2 STK VELUX (120 cm brede): Kun 1 dobbelt stablet Velux kombi over loftstrapp vest (X=0,60–3,25 m) for ståhøyde og dagslys i trapp (de 5 øvrige loftsvinduene droppes — sparer ~115 k samlet i DP03A/B/C!)."
         ],
         drawings: [
@@ -1092,23 +1099,23 @@
         noPermit: true,
         tenantBadge: { cls: "b-tenant-split", text: "✅ Del 1 m/ leieboer • 🚧 Del 2 ute" },
         permitBadge: { cls: "b-permit-no", text: "NEK 400 samlet" },
-        price: 440000,
-        range: "380 000 – 510 000 kr (kjerne)",
+        price: 385000,
+        range: "325 000 – 455 000 kr (kjerne)",
         duration: "Del 1: 1 u (400V kjeller) • Del 2: løpende DP03–DP06",
         gantt: { start: 2.2, span: 9.6, cls: "bar-tech", text: "Sep 27 Del 1 400V → Jun 28 Del 2 ferdig" },
-        deps: "Én ansvarlig elektriker for hele NEK 400 • Be om priset splitt: Del 1, Del 2 og Opsjoner A–D!",
+        deps: "Ryddet for dobbeltelling! Ingen doble el-varmekabler på VBV-bad (-30 k) & realistisk UniFi 3–4 inne + 1 ute AP (-25 k)!",
         disciplines: ["EL (Hoved — samlet kontrakt)", "Nettverk/UniFi (#109)"],
         matrix: { el:"H" },
         breakdown: [
           ["Del 1 (Med leieboere, søknadsfritt!): Nytt 400V hovedskap + byggestrøm + UniFi rack i U.12", "115 000 kr"],
-          ["Del 2 (Kjerne 1F+2F): Komplett NEK 400 1F+2F, spotter, varme bad, 50 mm Solskifer-rør i S1", "265 000 kr"],
-          ["UniFi Wi-Fi 7 stack (UCG-Fiber/Pro Max 24 PoE + 6 inne-AP + 2 U7 Outdoor + Cat6A)", "60 000 kr"],
+          ["Del 2 (Kjerne 1F+2F): Komplett NEK 400 1F+2F, spotter (bad/gang/kjøk), ev. matte i 1,4 m² WC/sluse (bad har VBV!), 50 mm Solskifer-rør", "235 000 kr"],
+          ["UniFi Wi-Fi 7 (realistisk: 3–4 inne-AP + 1 ute-AP + Cat6A-trekkerør; monteres/konfigureres av byggherre)", "35 000 kr"],
           ["[Opsjoner A–D — i DP07–DP10] Kjeller øst / Loft / Solskifer inverter / Ute+Elbil", "(se DP07–10)"]
         ],
         specs: [
           "DEL 1 (UTFØRES SØKNADSFRITT NÅ MENS LEIEBOERE BOR DER): Nytt 400V hovedskap (koblet til 2018-inntakskabel) + byggestrøm-uttak + UniFi nettverksrack kompakt i U.12 (68 cm under trapp). Klargjøres slik at 1F+2F trygt kan kobles helt fra ved riving mens kjelleren har full strøm og nett.",
-          "DEL 2 (KJERNE 1F+2F): Komplett el-anlegg i 1. og 2. etasje + U.11/U.12 via tørr-sjakt S1 (81,272), varmekabler i Bad 1F, WC/sluse, Bad 2F og Bod/Vask, 90 cm komfyrkurs, elbillader-trekkerør nord og 50 mm Solskifer-trekkerør i S1 helt opp til loftet (#106).",
-          "Overlappende UniFi Wi-Fi 7 kabling (Cat6A PoE+ fra U.12): Elektriker legger kun trekkerør/Cat6A til punktene (AP-K1, AP-K2, AP-1S, AP-1V, AP-UTE-N, AP-UTE-S, AP-2N + trekkerør AP-2S, AP-L1) og strøm til VBV-fordelerskap — byggherre (IT-konsulent) står selv for all UniFi-montering/konfig og all smart varmestyring (24V/trådløs sonestyring)!",
+          "DEL 2 (KJERNE 1F+2F): Komplett el-anlegg i 1. og 2. etasje + U.11/U.12 via tørr-sjakt S1 (81,272), kun VBV i Bad 1F/Bad 2F/Bod (ingen doble el-varmekabler! Ev. liten matte kun i 1,4 m² WC/sluse), komfyrkurs, elbillader-trekkerør nord og 50 mm Solskifer-trekkerør i S1 helt opp til loftet (#106).",
+          "Realistisk UniFi Wi-Fi 7 kabling (Cat6A PoE+ fra U.12): Elektriker legger kun trekkerør/Cat6A til punktene (3–4 inne-AP + 1 ute-AP + 2× trekkerør til U.13) og strøm til VBV-fordelerskap — byggherre (IT-konsulent) står selv for all UniFi-montering/konfig og smart varmestyring!",
           "PRISES SOM SEPARATE OPSJONER: Opsjon A (Kjeller øst DP07) • Opsjon B (Loft DP08) • Opsjon C (Solskifer inverter/Lede DP09) • Opsjon D (Utebelysning & montering elbillader DP10)."
         ],
         drawings: [
@@ -1479,12 +1486,13 @@
         }
       });
 
-      ["egen1", "egen2", "innkjop", "skatt", "enova", "dp02l", "dp07", "dp08", "dp09", "dp10", "dp11a", "dp11b", "dp12", "buf"].forEach(id => {
+      ["egen1", "egen2", "innkjop", "skatt", "enova", "dp03nv", "dp02l", "dp07", "dp08", "dp09", "dp10", "dp11a", "dp11b", "dp12", "buf"].forEach(id => {
         const el = document.getElementById("chk-" + id);
         if (el) document.getElementById("lbl-" + id).classList.toggle("checked", el.checked);
       });
 
-      if (document.getElementById("chk-dp02l") && document.getElementById("chk-dp02l").checked) sum += 100000;
+      if (document.getElementById("chk-dp03nv") && document.getElementById("chk-dp03nv").checked) sum += 150000;
+      if (document.getElementById("chk-dp02l") && document.getElementById("chk-dp02l").checked) sum += 125000;
 
       const egen1On = document.getElementById("chk-egen1").checked;
       const egen2On = document.getElementById("chk-egen2").checked;
