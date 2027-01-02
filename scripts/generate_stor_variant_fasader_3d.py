@@ -29,27 +29,27 @@ from generate_fasader_alle4 import ElevDraw, esc
 
 OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 
-# STOR VARIANT DIMENSIONS (cm)
-S_TOTAL_L = 1470.0         # 4,30 + 6,10 + 4,30 = 14,70 m (+3,04 m south!)
+# STOR VARIANT DIMENSIONS (cm — VERIFISERT PIPE Y=717..772 + VESTFLØY Y=405..1015 • 2 SØYLER + GLASS SYD!)
+S_TOTAL_L = 1470.0         # 4,05 + 6,10 + 4,55 = 14,70 m (+3,04 m south!)
 S_W_MAIN = 866.0
-S_WY1 = 430.0              # Existing 4,30 m north west wall reused 100 %!
-S_WY2 = 1040.0             # 6,10 m wide west cross-gable wing!
+S_WY1 = 405.0              # Flukter eksist. 1947 vest-kjellermur (U.10)!
+S_WY2 = 1015.0             # 6,10 m wide west cross-gable wing!
 S_W_CW = S_WY2 - S_WY1     # 610,0 cm
-S_WMID = (S_WY1 + S_WY2) / 2.0  # 735,0 cm
+S_WMID = (S_WY1 + S_WY2) / 2.0  # 710,0 cm (+7 cm nord for uflyttet 1947-pipe!)
 S_WEST_D = 300.0
-S_NORTH_D = 330.0          # ALT 4: 6,00 × 3,30 m utv. (~3,00 m innv. nordover + kledning!)
-S_BALC_N = 246.0           # Starts right at south edge of 2F stair window (126..246) -> 1,84 m deep (100 % clear of window!)
+S_NORTH_D = 330.0          # LÅST ALT 4 mot øst: 6,00 × 3,30 m utv. (~3,00 m innv.!)
+S_BALC_N = 246.0           # Starts right at south edge of 2F stair window (126..246) -> 1,59 m deep (100 % clear!)
 S_Z_EAVES = 610.0
 S_T = math.tan(math.radians(32.7))
 S_Z_RIDGE_MAIN = S_Z_EAVES + 433.0 * S_T          # 888,0 cm
-S_Z_RIDGE_WING = S_Z_RIDGE_MAIN - 50.0            # 838,0 cm (KUN 50 cm lavere enn hovedmøne 8,88 m -> 36,8° tverrgavl!)
-S_T_WING = (S_Z_RIDGE_WING - S_Z_EAVES) / (S_W_CW / 2.0)  # 228 / 305 = 0.74754 (36,78°!)
+S_Z_RIDGE_WING = S_Z_RIDGE_MAIN - 50.0            # 838,0 cm (-50 cm -> 36,8° tverrgavl!)
+S_T_WING = (S_Z_RIDGE_WING - S_Z_EAVES) / (S_W_CW / 2.0)
 S_Z_N_EAVES = 320.0
-S_Z_N_RIDGE = S_Z_N_EAVES + ((S_W_MAIN - 266.0) / 2.0) * S_T  # 512,6 cm (6,00 m bredde!)
-# UNMOVED EXISTING 1947 CHIMNEY: X=135..230, Y_plan=735..790 cm (med +15 cm utv. nord-isol. -> 100 % på SYD-TAKET av vestfløyen!)
-S_CHIM_Y1, S_CHIM_Y2 = 735.0, 790.0
-S_CHIM_Z_S = S_Z_RIDGE_WING - (S_CHIM_Y2 - S_WMID) * S_T_WING  # 796,9 cm (base på syd-taket av vestfløyen, +52 cm klar av sør-gradrenne!)
-S_CHIM_TOP = 928.0                                # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,88 m hovedmøne, TEK17 OK!)
+S_Z_N_RIDGE = S_Z_N_EAVES + ((S_W_MAIN - 266.0) / 2.0) * S_T
+# EXACT LASER-VERIFIED UNMOVED 1947 CHIMNEY: X=135..230, Y_plan=717..772 cm (+7 cm klar møne 710, +46 cm klar gradrenne!)
+S_CHIM_Y1, S_CHIM_Y2 = 717.0, 772.0
+S_CHIM_Z_S = S_Z_RIDGE_WING - (S_CHIM_Y2 - S_WMID) * S_T_WING
+S_CHIM_TOP = 928.0
 
 
 def draw_west_stor(d: ElevDraw):
@@ -68,7 +68,7 @@ def draw_west_stor(d: ElevDraw):
     d.rect(-150, -S_Z_N_EAVES, 150, S_Z_N_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.4)
     d.siding(-150, -S_Z_N_EAVES, 150, S_Z_N_EAVES - 40)
     d.rect(-150, -40, 150, 40, fill="#475569", stroke="#1e293b", sw=1.5)
-    fk.draw_kors_win_12(d, -105, -270, 60, 140, single=True)
+    # Hel vestvegg i Vindfang (uten vestvindu -> gjestegarderobe & sittebenk!)
     d.rect(-S_NORTH_D + 4, -S_Z_N_EAVES, 14, S_Z_N_EAVES - 22, fill="#ffffff", stroke="#1e293b", sw=1.6)
     d.rect(-S_NORTH_D, -22, S_NORTH_D - 150, 22, fill="#64748b", stroke="#334155", sw=1.4)
     # 32,7° north roof over full 3,10 m
@@ -109,10 +109,11 @@ def draw_west_stor(d: ElevDraw):
     fk.draw_glass_balcony_front(d, S_BALC_N, S_WY1, 320, 104)
     d.text((S_BALC_N + S_WY1) / 2.0, -440, "NV glassbalkong 1,84 m (0 søyler!)", size=8.4, weight="800", fill="#0284c7")
 
-    # Cantilevered South Veranda on RIGHT (0 POSTS — steel beam in 2F floor!)
+    # 2-POST South Veranda on RIGHT (ALLTID 2 søyler + GLASSREKKVERK som matcher NV!)
+    d.rect(S_TOTAL_L + 214, -298, 14, 298, fill="#ffffff", stroke="#0f172a", sw=1.8)
     d.rect(S_TOTAL_L, -320, 230, 22, fill="#ffffff", stroke="#334155", sw=1.8)
-    fk.draw_picket_railing(d, S_TOTAL_L, S_TOTAL_L + 230, 320, 102)
-    d.text(S_TOTAL_L + 115, -438, "Syd-veranda 2,30 m (0 stolper)", size=8.8, weight="800", fill="#047857")
+    fk.draw_glass_balcony_front(d, S_TOTAL_L, S_TOTAL_L + 230, 320, 104)
+    d.text(S_TOTAL_L + 115, -438, "Syd-veranda 2,30 m (2 søyler + glass!)", size=8.4, weight="800", fill="#0284c7")
 
     # GRAND 6,10 m × 3,00 m WEST CROSS-GABLE WING (y = 430..1040, Z = 0..610..806!)
     d.rect(S_WY2, -605, 18, 605, fill="#94a3b8", opacity=0.28)
@@ -156,10 +157,11 @@ def draw_east_stor(d: ElevDraw):
     d.rect(-340, -1040, S_TOTAL_L + 740, 1040, fill="#f0f9ff", opacity=0.40)
     fk.draw_terrain_lines(d, -340, S_TOTAL_L + 380)
 
-    # Cantilevered South Veranda on LEFT (0 POSTS!)
+    # 2-POST South Veranda on LEFT (2 søyler + GLASSREKKVERK!)
+    d.rect(-228, -298, 14, 298, fill="#ffffff", stroke="#0f172a", sw=1.8)
     d.rect(-230, -320, 230, 22, fill="#ffffff", stroke="#334155", sw=1.8)
-    fk.draw_picket_railing(d, -230, 0, 320, 102)
-    d.text(-115, -438, "Syd-veranda 2,30 m (0 stolper)", size=8.8, weight="800", fill="#047857")
+    fk.draw_glass_balcony_front(d, -230, 0, 320, 104)
+    d.text(-115, -438, "Syd-veranda 2,30 m (2 søyler + glass)", size=8.4, weight="800", fill="#0284c7")
 
     # Main 14,70 m east wall
     d.rect(0, -S_Z_EAVES, S_TOTAL_L, S_Z_EAVES, fill="#ffffff", stroke="#0f172a", sw=2.6)
@@ -264,15 +266,17 @@ def draw_south_stor(d: ElevDraw):
     fk.draw_french_door_12(d, 353, -550, 160, 228)
     fk.draw_kors_win_12(d, 661, -550, 120, 140, single=False)
     fk.draw_kors_win_12(d, 373, -768, 120, 110, single=False)
-    # 0-POST Cantilevered South Veranda (X=238..628, Z=320)
+    # 2-POST South Veranda (X=238..628, Z=320 — ALLTID 2 søyler + GLASSREKKVERK!)
+    d.rect(244, -298, 14, 298, fill="#ffffff", stroke="#0f172a", sw=1.8)
+    d.rect(608, -298, 14, 298, fill="#ffffff", stroke="#0f172a", sw=1.8)
     d.rect(238, -320, 390, 22, fill="#ffffff", stroke="#334155", sw=2.0)
-    fk.draw_picket_railing(d, 238, 628, 320, 102)
-    d.text(433, -438, "Utkraget Syd-veranda 9,0 m² (0 stolper — stålbjelke i gulv)", size=9.2, weight="800", fill="#047857")
+    fk.draw_glass_balcony_front(d, 238, 628, 320, 104)
+    d.text(433, -438, "Syd-veranda 9,0 m² (ALLTID 2 søyler + glassrekkverk!)", size=9.0, weight="800", fill="#0284c7")
 
     d.dim_h(-S_WEST_D, 0, 75, "3,00 m vest", color="#059669", bold=True)
-    d.dim_h(0, S_W_MAIN, 75, "8,66 m (100 % symmetrisk sørgavl • 0-stolper veranda)", bold=True)
-    d.text(283, -1060, "STOR VARIANT — FASADE SØR (MØNE VEST 8,38 m + 0-STOLPER SYD • 1:100)", size=20.0, weight="800", fill="#0f172a")
-    d.text(283, -1028, "Maksimert vestfløy (+8,38 m = -50 cm) • Uflyttet 1947-pipe (+9,28 m) • Utkraget 9,0 m² Syd-veranda uten stolper", size=11.2, weight="600", fill="#059669")
+    d.dim_h(0, S_W_MAIN, 75, "8,66 m (100 % symmetrisk sørgavl • 2 søyler + glass)", bold=True)
+    d.text(283, -1060, "STOR VARIANT — FASADE SØR (2 SØYLER + GLASSREKKVERK • 1:100)", size=20.0, weight="800", fill="#0f172a")
+    d.text(283, -1028, "Maksimert vestfløy (+8,38 m = -50 cm) • Uflyttet 1947-pipe (+7 cm klar møne!) • 9,0 m² Syd-veranda (2 søyler + glass)", size=11.0, weight="600", fill="#059669")
 
 
 def draw_north_stor(d: ElevDraw):

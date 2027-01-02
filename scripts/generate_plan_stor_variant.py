@@ -109,68 +109,68 @@ def draw_roof_overlay(pb: PlanBuilder, show_north_loft=False):
     pb.line(-ov, WEST_Y2 + ovy, X_VALLEY_TOP, WMID, stroke="#0284c7", sw=1.8, dash="8,5", opacity=0.82)
     pb.text(-160, WMID - 12, "Møne vest Y=7,10 (8,36 m • +7 cm klar pipe!)", size=8.4, weight="800", fill="#0369a1")
     pb.text(286, WMID - 12, "Gradrenne X=3,55", size=7.8, weight="800", fill="#0369a1")
-    # ALT 4 north addition roof (shown centered X=133..733 — see Studie A for comparison vs. east X=266..866!)
-    pb.rect(133 - 22, -330 - 30, (733 + 22) - (133 - 22), 360, fill="none", stroke="#0284c7", sw=1.8, dash="10,5", opacity=0.80)
-    pb.line(433.0, -360, 433.0, 0, stroke="#0284c7", sw=2.0, dash="10,5", opacity=0.85)
+    # ALT 4 north addition roof — LÅST MOT ØST (X=2,66..8,66 • 6,00 × 3,30 m • maks portrom & bøk-margin!)
+    pb.rect(266 - 22, -330 - 30, (W_MAIN + 22) - (266 - 22), 360, fill="none", stroke="#0284c7", sw=1.8, dash="10,5", opacity=0.80)
+    pb.line(566.0, -360, 566.0, 0, stroke="#0284c7", sw=2.0, dash="10,5", opacity=0.85)
     if not show_north_loft:
-        pb.text(433.0, -372, "ALT 4 Nord (vist sentrert X=4,33 — se Studie A for sammenligning mot øst!)", size=8.4, weight="800", fill="#0369a1")
+        pb.text(566.0, -372, "LÅST ALT 4 Nord mot øst (6,00 × 3,30 m • møne X=5,66 • maks portrom & bøk-margin!)", size=8.4, weight="800", fill="#0369a1")
 
 
 def draw_alt4_north_1etg(pb: PlanBuilder):
-    """6,00 × 3,30 m ALT 4 north addition (X=133..733, solid west Vindfang wall = guest wardrobe + bench)."""
+    """LÅST ALT 4 6,00 × 3,30 m utv. MOT ØST (X=266..866): 1,80 m portal + Vindfang (UTEN vestvindu -> gjestegarderobe!) + ~6,2 m² Groventré."""
     ann_t = 22
-    NX1, NX2, NMID = 133, 733, 415
-    # 1) Open Portal (west)
+    NX1, NX2, NMID = 266, W_MAIN, 526
+    # 1) Open Portal (west: X=266..526)
     pb.rect(NX1, -330, NMID - NX1, 180, fill="#f1f5f9", stroke="#334155", sw=2.2)
     pb.rect(NX1 + 6, -324, 16, 16, fill="#ffffff", stroke="#0f172a", sw=1.8)
     pb.rect(NX1 + 18, -298, 54, 96, fill="#ffffff", stroke="#0284c7", sw=1.3, rx=8)
     pb.text(NX1 + 45, -248, "Vogn", size=8.2, weight="800", fill="#0369a1", rotate=-90)
-    draw_circle(pb, 295, -240, 72, fill="none", stroke="#0284c7", sw=1.2, dash="5,4")
-    pb.text(295, -236, "Ø 1,50 m", size=9.2, weight="800", fill="#0284c7")
-    pb.text(274, -312, "HOVEDPORTAL (2,82 × 1,80 m)", size=8.2, weight="800", fill="#0369a1")
+    draw_circle(pb, 420, -240, 70, fill="none", stroke="#0284c7", sw=1.2, dash="5,4")
+    pb.text(420, -236, "Ø 1,50 m", size=9.0, weight="800", fill="#0284c7")
+    pb.text(396, -312, "HOVEDPORTAL (2,60 × 1,80 m)", size=8.2, weight="800", fill="#0369a1")
 
-    # 2) Warm Vindfang (NO west window -> full guest wardrobe + bench!)
+    # 2) Warm Vindfang (NO west window -> hel vestvegg for gjestegarderobe & benk!)
     pb.rect(NX1, -150, NMID - NX1, 150, fill="#334155", stroke="#0f172a", sw=2.4)
     pb.rect(NX1 + ann_t, -128, (NMID - NX1) - ann_t - 12, 128, fill="#ffedd5", stroke="none")
-    pb.rect(260, -2, 140, 25, fill="#ffedd5", stroke="none")
-    pb.rect(NX1 + ann_t + 2, -124, 52, 120, fill="#ffffff", stroke="#d97706", sw=1.7, rx=3)
-    pb.text(NX1 + ann_t + 28, -64, "Gjestegard./Benk", size=7.2, weight="800", fill="#92400e", rotate=-90)
-    # Main M11 door (east-swing) + 54 cm full-glass sidelight WEST aligned on Lyslinje X=340!
-    pb.door(395, -139, 96, "h_left_up", wall_t=ann_t)
-    pb.rect(245, -150, 54, ann_t, fill="#bae6fd", stroke="#0284c7", sw=1.6)
-    pb.text(320, -68, "VINDFANG", size=9.6, weight="800", fill="#c2410c")
-    pb.text(320, -53, "(hel vegg vest)", size=7.6, weight="700", fill="#9a3412")
+    pb.rect(345, -2, 125, 25, fill="#ffedd5", stroke="none")
+    pb.rect(NX1 + ann_t + 2, -124, 48, 120, fill="#ffffff", stroke="#d97706", sw=1.7, rx=3)
+    pb.text(NX1 + ann_t + 26, -64, "Gjestegard./Benk", size=7.1, weight="800", fill="#92400e", rotate=-90)
+    # Main M11 door (east-swing) + 54 cm full-glass sidelight WEST aligned on Lyslinje!
+    pb.door(496, -139, 96, "h_left_up", wall_t=ann_t)
+    pb.rect(346, -150, 54, ann_t, fill="#bae6fd", stroke="#0284c7", sw=1.6)
+    pb.text(422, -68, "VINDFANG", size=9.4, weight="800", fill="#c2410c")
+    pb.text(422, -53, "(hel vegg vest)", size=7.5, weight="700", fill="#9a3412")
 
-    # 3) East: Groventré (~6,0 m²) + Flat Z=0,00 east entrance + basement stair
+    # 3) East: Groventré (~6,2 m²) + Flat Z=0,00 east entrance + basement stair (flukter østvegg X=8,66!)
     pb.rect(NMID, -330, NX2 - NMID, 330, fill="#334155", stroke="#0f172a", sw=2.5)
     pb.rect(NMID + 16, -308, (NX2 - NMID) - 38, 94, fill="#e2e8f0", stroke="none")
-    pb.rect(625, -308, 86, 94, fill="#dbeafe", stroke="none")
-    pb.rect(625, -214, 86, 50, fill="#e0f2fe", stroke="none")
-    pb.rect(NMID + 16, -208, 192, 208, fill="#dcfce7", stroke="none")
-    pb.rect(623, -164, 88, 164, fill="#dcfce7", stroke="none")
-    pb.rect(NMID, -216, 218, 12, fill="#334155", stroke="#0f172a", sw=1.4)
-    pb.rect(618, -216, 10, 54, fill="#334155", stroke="#0f172a", sw=1.4)
-    pb.rect(618, -168, 115, 12, fill="#334155", stroke="#0f172a", sw=1.4)
-    pb.basement_stairs_h(NMID + 16, -306, 194, 88)
-    pb.text(528, -260, "10 trinn ned (Ø→V)", size=7.6, weight="800", fill="#334155")
-    pb.text(668, -266, "Z=0,00", size=7.8, weight="800", fill="#15803d")
-    pb.line(625, -189, 711, -189, stroke="#0284c7", sw=1.4)
-    pb.text(668, -195, "2 trinn↑", size=7.2, weight="800", fill="#0369a1")
-    pb.window_h(500, 610, -330 + ann_t / 2, ann_t)
+    pb.rect(756, -308, 88, 94, fill="#dbeafe", stroke="none")
+    pb.rect(756, -214, 88, 50, fill="#e0f2fe", stroke="none")
+    pb.rect(NMID + 16, -208, 206, 208, fill="#dcfce7", stroke="none")
+    pb.rect(748, -164, 96, 164, fill="#dcfce7", stroke="none")
+    pb.rect(NMID, -216, 230, 12, fill="#334155", stroke="#0f172a", sw=1.4)
+    pb.rect(746, -216, 10, 54, fill="#334155", stroke="#0f172a", sw=1.4)
+    pb.rect(746, -168, 100, 12, fill="#334155", stroke="#0f172a", sw=1.4)
+    pb.basement_stairs_h(NMID + 16, -306, 208, 88)
+    pb.text(648, -260, "10 trinn ned (Ø→V)", size=7.6, weight="800", fill="#334155")
+    pb.text(800, -266, "Z=0,00", size=7.8, weight="800", fill="#15803d")
+    pb.line(756, -189, 844, -189, stroke="#0284c7", sw=1.4)
+    pb.text(800, -195, "2 trinn↑", size=7.2, weight="800", fill="#0369a1")
+    pb.window_h(620, 740, -330 + ann_t / 2, ann_t)
     pb.window_v(NX2 - ann_t / 2, -135, -75, ann_t)
     pb.door(NX2 - ann_t / 2, -210, 100, "v_up_right", wall_t=ann_t)
-    pb.door(630, -162, 80, "h_right_down", wall_t=12)
+    pb.door(758, -162, 80, "h_right_down", wall_t=12)
     pb.rect(NMID - 8, -118, 16, 86, fill="#ffffff", stroke="#059669", sw=1.5)
     pb.line(NMID, -118, NMID, -32, stroke="#059669", sw=2.6, dash="6,3")
-    pb.rect(NMID + 22, -200, 180, 52, fill="#ffffff", stroke="#059669", sw=1.5, rx=3)
-    pb.text(NMID + 112, -170, "Benk / Tørkeskap", size=7.6, weight="800", fill="#047857")
-    pb.rect(NMID + 22, -40, 265, 34, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)
-    pb.text(NMID + 154, -19, "Knagg-/hyllevegg (2,6 m)", size=7.6, weight="700", fill="#334155")
-    pb.text(535, -104, "GROVENTRÉ", size=10.5, weight="800", fill="#047857")
-    pb.text(535, -88, "~6,0 m² (full kjeller!)", size=8.2, weight="700", fill="#059669")
-    pb.rect(NX2, -310, 105, 110, fill="#f0fdf4", stroke="#15803d", sw=1.5, dash="5,4")
-    pb.text(NX2 + 52, -258, "Flat Z=0,00", size=7.8, weight="800", fill="#15803d")
-    pb.text(NX2 + 52, -244, "M11 dør øst", size=7.4, weight="700", fill="#047857")
+    pb.rect(NMID + 22, -200, 192, 52, fill="#ffffff", stroke="#059669", sw=1.5, rx=3)
+    pb.text(NMID + 118, -170, "Benk / Tørkeskap", size=7.6, weight="800", fill="#047857")
+    pb.rect(NMID + 22, -40, 280, 34, fill="#ffffff", stroke="#475569", sw=1.4, rx=3)
+    pb.text(NMID + 162, -19, "Knagg-/hyllevegg (2,8 m)", size=7.6, weight="700", fill="#334155")
+    pb.text(648, -104, "GROVENTRÉ", size=10.5, weight="800", fill="#047857")
+    pb.text(648, -88, "~6,2 m² (full kjeller!)", size=8.2, weight="700", fill="#059669")
+    pb.rect(NX2, -310, 95, 110, fill="#f0fdf4", stroke="#15803d", sw=1.5, dash="5,4")
+    pb.text(NX2 + 48, -258, "Flat Z=0,00", size=7.8, weight="800", fill="#15803d")
+    pb.text(NX2 + 48, -244, "M11 dør øst", size=7.4, weight="700", fill="#047857")
 
 
 def draw_stor_floor1(pb: PlanBuilder):
@@ -408,32 +408,32 @@ def draw_stor_floor1(pb: PlanBuilder):
     pb.text(620, 1028, "ØY 160×100", size=8.4, weight="800", fill="#166534")
     pb.text(620, 1043, "2×80 (2020)", size=7.4, weight="700", fill="#15803d")
 
-    # Arkitektens spisebord på kjøkkenet / SØ-hjørnet (under Østvindu #4 + Sørvindu SØ! Y=1235..1410, X=575..810!)
-    pb.dining_table(575, 1250, 220, 100, seats=8)
-    pb.text(685, 1235, "Spisebord på kjøkkenet (SØ-lys!)", size=8.4, weight="800", fill="#854d0e")
+    # Arkitektens spisebord på kjøkkenet / SØ-hjørnet (GOD margin til både østvegg, sørvegg & 1947-linje!)
+    pb.dining_table(570, 1270, 200, 92, seats=8)
+    pb.text(670, 1222, "Spisebord på kjøkkenet (SØ-lys)", size=8.2, weight="800", fill="#854d0e")
 
     # =========================================================================
-    # 9. UNMOVED 1947 CHIMNEY (EXACT Y=717..772!) + CLEAN STUE FURNITURE
+    # 9. UNMOVED 1947 CHIMNEY (EXACT Y=717..772!) + CLEAN STUE FURNITURE (0 OVERLAP!)
     # =========================================================================
     pb.chimney_and_fireplace(CHIM_X, CHIM_Y, CHIM_W, CHIM_H, mode="west_insert")
     pb.rect(CHIM_X, CHIM_Y, CHIM_W, CHIM_H, fill="#b45309", stroke="#78350f", sw=2.6)
     pb.rect(CHIM_X + 12, CHIM_Y + 12, 28, 31, fill="#fef3c7", stroke="#78350f", sw=1.6)
     pb.rect(CHIM_X + 54, CHIM_Y + 12, 28, 31, fill="#fef3c7", stroke="#78350f", sw=1.6)
-    pb.text(CHIM_X + CHIM_W / 2, CHIM_Y + CHIM_H + 16, "1947-PIPE (Y=7,17..7,72)", size=8.2, weight="900", fill="#9a3412")
+    pb.text(CHIM_X + CHIM_W / 2, CHIM_Y + CHIM_H + 16, "1947-PIPE (Y=7,17..7,72)", size=8.0, weight="900", fill="#9a3412")
 
-    # Clean Veststue furniture (ZERO collision with beams, walls or Lyslinje X=340!)
-    pb.tv_bench(-215, 434, 185, 34)
-    pb.rect(-238, 578, 215, 74, fill="#ffffff", stroke="#475569", sw=1.8, rx=6)
-    pb.rect(-238, 494, 72, 158, fill="#ffffff", stroke="#475569", sw=1.8, rx=6)
-    pb.coffee_table(-148, 510, 108, 54)
-    # Two armchairs south-west in vestfløy (Y=825..955)
-    pb.rect(-225, 835, 68, 68, fill="#ffffff", stroke="#475569", sw=1.6, rx=8)
-    pb.rect(-122, 882, 68, 68, fill="#ffffff", stroke="#475569", sw=1.6, rx=8)
+    # Clean Veststue furniture (ZERO collision with walls, steel beam X=0, roof lines or Lyslinje X=340!)
+    pb.tv_bench(-220, 434, 175, 32)
+    pb.rect(-238, 578, 195, 70, fill="#ffffff", stroke="#475569", sw=1.7, rx=6)
+    pb.rect(-238, 496, 68, 152, fill="#ffffff", stroke="#475569", sw=1.7, rx=6)
+    pb.coffee_table(-152, 512, 98, 50)
+    # Two armchairs south-west in vestfløy (100 % inside wing X=-279..-10, Y=825..970!)
+    pb.rect(-235, 835, 64, 64, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
+    pb.rect(-132, 878, 64, 64, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
     # Bookcase east wall of Stue (clear of Lyslinje X=340!)
     pb.wardrobe(382, 480, 34, 215, "Bokhylle 2,2m")
 
-    # Langbord / Sørstue SV (X=45..295, Y=1215..1385 — 100 % klar av Lyslinje X=340 & vannledning!)
-    pb.dining_table(48, 1235, 240, 96, seats=10)
+    # Langbord / Sørstue SV (X=88..268, Y=1275..1360 — rikelig luft mot ALLE vegger, 1947-linje & Lyslinje X=340!)
+    pb.dining_table(88, 1275, 180, 86, seats=6)
 
     # NY 32 mm PE100 VANNLEDNING SV (cleanly placed, zero furniture collision!)
     wcol = "#0284c7"
@@ -528,15 +528,15 @@ def draw_stor_floor2(pb: PlanBuilder):
     pb.rect(363, tl + 84, 140, 72, fill="#ffffff", stroke="#475569", sw=1.4, rx=4)
     pb.text(rx, tl + 30, "SYD-VERANDA — 9,0 m² (ALLTID 2 SØYLER!)", size=11.4, weight="800", fill="#047857")
 
-    # KOTT / LOFT NORD (shown centered X=133..733 -> Kottdør fra Hall!)
-    pb.rect(133, -330, 600, 330, fill="#334155", stroke="#0f172a", sw=2.2)
-    pb.rect(155, -308, 556, 308, fill="#fefce8", stroke="#475569", sw=1.4, opacity=0.92)
-    pb.line(331, -308, 331, 0, stroke="#d97706", sw=1.4, dash="5,4")
-    pb.line(535, -308, 535, 0, stroke="#d97706", sw=1.4, dash="5,4")
-    pb.door(378, wo / 2, 76, "h_right_up", wall_t=wo)
-    pb.text(416, -12, "Kottdør Hall", size=8.0, weight="900", fill="#c2410c")
-    pb.text(433.0, -175, "KOTT / LOFT NORD (~17,0 m²)", size=10.2, weight="800", fill="#0f172a")
-    pb.text(433.0, -155, "(Se Studie A: Sentrert X=4,33 vs. Øst ALT 4)", size=8.2, weight="700", fill="#0369a1")
+    # KOTT / LOFT NORD OVER LÅST ALT 4 MOT ØST (X=266..866 = 6,00 × 3,30 m, møne X=5,66!)
+    pb.rect(266, -330, W_MAIN - 266, 330, fill="#334155", stroke="#0f172a", sw=2.2)
+    pb.rect(288, -308, (W_MAIN - 22) - 288, 308, fill="#fefce8", stroke="#475569", sw=1.4, opacity=0.92)
+    pb.line(464, -308, 464, 0, stroke="#d97706", sw=1.4, dash="5,4")
+    pb.line(668, -308, 668, 0, stroke="#d97706", sw=1.4, dash="5,4")
+    pb.door(395, wo / 2, 70, "h_right_up", wall_t=wo)
+    pb.text(430, -12, "Kottluke Hall", size=7.8, weight="800", fill="#c2410c")
+    pb.text(566.0, -175, "KOTT / LOFT NORD (~17,0 m²)", size=10.2, weight="800", fill="#0f172a")
+    pb.text(566.0, -155, "LÅST ALT 4 mot øst (X=2,66..8,66 • maks portrom!)", size=8.2, weight="700", fill="#0369a1")
 
     # =========================================================================
     # 3. ROOM ZONE TINTS — LUKKEDE ROM MED SKIKKELIGE VEGGER & DØRER!
@@ -585,8 +585,9 @@ def draw_stor_floor2(pb: PlanBuilder):
     pb.door(330, SOV2_Y, 90, "h_right_down", wall_t=12)       # DØR (ev. dobbel glassdør) inn til lukkbar TV-stue / Sørstue!
 
     # =========================================================================
-    # 5. EXTERIOR WINDOWS & BALCONY DOORS
+    # 5. EXTERIOR WINDOWS & BALCONY DOORS (2F Nord Trapp 120×140 BEHOLDT med ALT 4 mot øst!)
     # =========================================================================
+    pb.window_h(110, 230, wo / 2, wo)                         # 2F Nord Trapp 120×140 (100 % fri med ALT 4 mot øst!)
     pb.window_v(wo / 2, 126, 246, wo)
     pb.window_v(wo / 2, 300, 390, wo)                         # Bad 2F vestvindu
     pb.window_v(wo / 2, 1224, 1344, wo)
@@ -642,17 +643,17 @@ def draw_stor_floor2(pb: PlanBuilder):
     pb.rect(CHIM_X + 54, CHIM_Y + 12, 28, 31, fill="#fef3c7", stroke="#78350f", sw=1.6)
     pb.text(CHIM_X + CHIM_W / 2, CHIM_Y + CHIM_H + 15, "1947-PIPE (+7 cm klar møne!)", size=7.8, weight="900", fill="#9a3412")
 
-    # Lukkbar Hobbyrom / Bibliotek / Kontor (~19,5 m², Y=492..855): Desk/table + bookcase!
-    pb.dining_table(-210, 565, 200, 92, seats=6)
+    # Lukkbar Hobbyrom / Bibliotek / Kontor (~19,5 m², Y=492..855): Rent plassert bord (0 vegg-/linjekrasj!) + bokhylle!
+    pb.dining_table(-215, 555, 165, 86, seats=6)
     pb.wardrobe(24, 502, 240, 34, "Bokhylle 2,4 m")
 
-    # Lukkbar TV-stue / Sørstue (~24,5 m², Y=855..1449): TV on Y=865 wall + L-sofa facing TV + reading corner in SW wing!
-    pb.tv_bench(38, 868, 195, 34)
-    pb.rect(52, 1185, 230, 74, fill="#ffffff", stroke="#475569", sw=1.8, rx=6)
-    pb.rect(52, 1105, 72, 154, fill="#ffffff", stroke="#475569", sw=1.8, rx=6)
-    pb.coffee_table(142, 1122, 108, 52)
-    pb.rect(-225, 895, 68, 68, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
-    pb.rect(-122, 912, 68, 68, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
+    # Lukkbar TV-stue / Sørstue (~24,5 m², Y=855..1449): TV på Y=868 vegg + L-sofa klar av 1947-linje Y=1166 + lesekrok vest!
+    pb.tv_bench(38, 868, 190, 32)
+    pb.rect(52, 1245, 220, 72, fill="#ffffff", stroke="#475569", sw=1.7, rx=6)
+    pb.rect(52, 1175, 70, 142, fill="#ffffff", stroke="#475569", sw=1.7, rx=6)
+    pb.coffee_table(140, 1185, 102, 48)
+    pb.rect(-235, 892, 64, 64, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
+    pb.rect(-132, 912, 64, 64, fill="#ffffff", stroke="#475569", sw=1.5, rx=8)
 
     # =========================================================================
     # 7. OVERLAYS & CLEAN ROOM LABELS

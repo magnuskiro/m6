@@ -34,8 +34,8 @@ OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 L = 1470.0                  # Y_3d = 0 (South) .. 1470 (North)
 W = 866.0                   # X = 0 (West) .. 866 (East)
 RX = 433.0
-WY1, WY2 = 430.0, 1040.0    # 4,30 | 6,10 | 4,30 m!
-WMID = 735.0
+WY1, WY2 = 455.0, 1065.0    # Plan Y=405..1015 (flukter eksist. 1947 kjellermur!) -> Y_3d=455..1065!
+WMID = 760.0                # +7 cm NORTH of unmoved 1947 chimney (Y_3d=698..753)!
 WD = 300.0
 OV = 55.0
 Z2 = 320.0
@@ -48,10 +48,10 @@ XV = (ZRW - ZE) / T         # 355,1 cm (78 cm vest for hovedmøne 433!)
 ZOV = ZE - OV * T
 OV_Y = OV * (T / T_WING)    # 47,2 cm (eksakt møte i takfot-høyde ZOV!)
 
-# UNMOVED EXISTING 1947 CHIMNEY (X = 135..230, Y_plan = 735..790 med +15 cm utv. nord-isol. -> Y_3d = 680..735!)
-# Sits 100 % ON THE SOUTH ROOF SLOPE (syd-taket) of the 6,10 m west cross-gable (+52,4 cm clear of south valley!)
+# EXACT LASER-VERIFIED UNMOVED 1947 CHIMNEY (X = 135..230, Y_plan = 717..772 -> Y_3d = 698..753!)
+# Sits 100 % ON THE SOUTH ROOF SLOPE (syd-taket) of the 6,10 m west cross-gable (+7 cm clear of ridge 760, +46 cm clear of valley!)
 CH_X1, CH_X2 = 135.0, 230.0
-CH_Y1, CH_Y2 = 680.0, 735.0
+CH_Y1, CH_Y2 = 698.0, 753.0
 CH_TOP = 928.0              # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,88 m hovedmøne!)
 
 # ALT 4 North Addition (6,00 × 3,30 m utv. = ~3,00 m innv.: Y = 1470 .. 1800)
@@ -177,12 +177,19 @@ def add_stor_house(sc: Scene3D, view: str):
         # Cantilevered 0-post South Veranda (X=238..628, Y=-230..0, Z=300..320 — ZERO COLUMNS UNDER!)
         sc.add_poly([(238, 0, 300), (628, 0, 300), (628, -230, 300), (238, -230, 300)], "#94a3b8", stroke="#334155", sw=1.1, layer=3.0)
         sc.add_poly([(238, 0, 320), (628, 0, 320), (628, -230, 320), (238, -230, 320)], "#d6b084", stroke="#78350f", sw=1.1, layer=3.1)
+        # LOCKED 2 WHITE 14×14 POSTS UNDER SOUTH VERANDA + GLASS RAILING (MATCHES NV GLASS BALCONY!)
+        g3.add_column(sc, 248.0, -220.0, 0.0, 300.0, w=14.0, layer=3.1)
+        g3.add_column(sc, 618.0, -220.0, 0.0, 300.0, w=14.0, layer=3.1)
         sc.add_poly([(238, -230, 300), (628, -230, 300), (628, -230, 320), (238, -230, 320)], "#ffffff", stroke="#1e293b", sw=1.4, layer=3.2)
         sc.add_poly([(238, 0, 300), (238, -230, 300), (238, -230, 320), (238, 0, 320)], "#f1f5f9", stroke="#1e293b", sw=1.4, layer=3.2)
         sc.add_poly([(628, 0, 300), (628, -230, 300), (628, -230, 320), (628, 0, 320)], "#f1f5f9", stroke="#1e293b", sw=1.4, layer=3.2)
-        g3.add_picket_segment(sc, (242, -226), (624, -226), z_floor=320, h=102, step=16.0, layer=3.5)
-        g3.add_picket_segment(sc, (242, 0), (242, -226), z_floor=320, h=102, step=16.0, layer=3.5)
-        g3.add_picket_segment(sc, (624, 0), (624, -226), z_floor=320, h=102, step=16.0, layer=3.5)
+        # Glass railing on South Veranda (3 sides, matching NV glass balcony!)
+        sc.add_poly([(242, -226, 320), (624, -226, 320), (624, -226, 424), (242, -226, 424)], "#bae6fd", stroke="#0284c7", sw=1.2, layer=3.5, auto_shade=False, opacity=0.38)
+        sc.add_poly([(242, 0, 320), (242, -226, 320), (242, -226, 424), (242, 0, 424)], "#bae6fd", stroke="#0284c7", sw=1.2, layer=3.5, auto_shade=False, opacity=0.38)
+        sc.add_poly([(624, 0, 320), (624, -226, 320), (624, -226, 424), (624, 0, 424)], "#bae6fd", stroke="#0284c7", sw=1.2, layer=3.5, auto_shade=False, opacity=0.38)
+        sc.add_line((242, -226, 424), (624, -226, 424), stroke="#1e293b", sw=2.3, layer=3.6)
+        sc.add_line((242, 0, 424), (242, -226, 424), stroke="#1e293b", sw=2.3, layer=3.6)
+        sc.add_line((624, 0, 424), (624, -226, 424), stroke="#1e293b", sw=2.3, layer=3.6)
 
     # 2. NORTH GABLE (Y=L) + COMPLETE WATERTIGHT 6,00 × 3,30 m ALT 4 NORTH ADDITION!
     if view in ("nv", "no"):
@@ -202,7 +209,7 @@ def add_stor_house(sc: Scene3D, view: str):
             sc.add_poly([(PX1, L, 0), (PX1, BISLAG_Y, 0), (PX1, BISLAG_Y, 40), (PX1, L, 40)], "#64748b", stroke="#334155", sw=1.2, layer=3.4)
             sc.add_poly([(PX1, L, 40), (PX1, BISLAG_Y, 40), (PX1, BISLAG_Y, NZE), (PX1, L, NZE)], "#ffffff", stroke="#0f172a", sw=1.7, layer=3.4)
             sc.add_siding_west(PX1, L, BISLAG_Y, 40, NZE, step=28, layer=3.45)
-            add_kors_west(sc, PX1, L + 45, L + 105, 130, 270, single=True, layer=3.7)
+            # Hel vestvegg i Vindfang (ingen vestvindu -> gjestegarderobe & sittebenk!)
 
         # 2b) Front 1,80 m open covered portal (X=PX1..PX2, Y=BISLAG_Y..PYN): slate floor + risers + corner column + header beams!
         sc.add_poly([(PX1, BISLAG_Y, 22), (PX2, BISLAG_Y, 22), (PX2, PYN, 22), (PX1, PYN, 22)], "#94a3b8", stroke="#334155", sw=1.3, layer=3.15)
@@ -332,13 +339,13 @@ def add_stor_house(sc: Scene3D, view: str):
 def build_stor_3d(view: str, PW=1400, PH=900):
     configs = {
         "nv": ((-2950.0, 3950.0, 1040.0), (160.0, 880.0, 320.0), (-0.68, 0.50, 0.53),
-               "NORDVEST (NV) — STOR 14,70 m • 6×3 m ALT 4 + 1,84 m NV glass + Møne 8,38 m"),
+               "NORDVEST (NV) — STOR 14,70 m • LÅST ALT 4 øst (hel vegg Vindfang) + 1,59 m NV glass + Møne 8,38 m"),
         "no": ((3550.0, 4050.0, 1040.0), (420.0, 840.0, 320.0), (0.72, 0.46, 0.52),
-               "NORDØST (NØ) — STOR 14,70 m • 4-deling øst (4 vinduer/etg + 4 Velux) + 6×3 m ALT 4"),
+               "NORDØST (NØ) — STOR 14,70 m • 4-deling øst (4 vinduer/etg + 4 Velux) + LÅST ALT 4 øst"),
         "sv": ((-2950.0, -2450.0, 1040.0), (200.0, 560.0, 320.0), (-0.72, -0.50, 0.48),
-               "SØRVEST (SV) — STOR 14,70 m • Uflyttet pipe på syd-tak vestfløy + 0-stolper Syd"),
+               "SØRVEST (SV) — STOR 14,70 m • Uflyttet 1947-pipe (+7 cm klar møne!) + 2 søyler Syd m/ GLASS!"),
         "so": ((3550.0, -2550.0, 1040.0), (380.0, 560.0, 320.0), (0.58, -0.62, 0.53),
-               "SØRØST (SØ) — STOR 14,70 m • 0-stolper Syd-veranda + 4-deling øst + 4 Velux"),
+               "SØRØST (SØ) — STOR 14,70 m • 2 søyler Syd-veranda m/ GLASS + 4-deling øst + 4 Velux"),
     }
     pos, tgt, sun, title = configs[view]
     cam = Camera3D(pos=pos, target=tgt, fov_deg=37.0, cx=PW / 2.0, cy=PH * 0.53, width=PW)
