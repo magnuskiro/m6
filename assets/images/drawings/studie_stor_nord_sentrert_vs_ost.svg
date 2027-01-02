@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2420 1740" width="2420" height="1740" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+<rect width="2420" height="1740" fill="#f1f5f9"/>
+<rect x="0" y="0" width="2420" height="122" fill="#0f172a"/>
+<rect x="0" y="115" width="2420" height="7" fill="#0284c7"/>
+<text x="54" y="54" font-size="34" font-weight="800" fill="#ffffff">STUDIE A — NORD-TILBYGG (6,00 × 3,30 m): MOT ØST (ALT 4) VS. SENTRERT (X=4,33)</text>
+<text x="54" y="94" font-size="18.5" font-weight="500" fill="#cbd5e1">Avveiing mellom Portrom/Ankomst ute + Bøk-margin (R=6,0 m) vs. Kottdør fra Hall 2. etg &amp; symmetrisk nordfasade</text>
+<rect x="54" y="152" width="1140" height="1480" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.2" rx="14"/>
+<rect x="54" y="152" width="1140" height="62" fill="#0284c7" rx="14"/>
+<rect x="54" y="194" width="1140" height="20" fill="#0284c7"/>
+<text x="82" y="193" font-size="23" font-weight="800" fill="#ffffff">ALT A: MOT ØST (X=2,66..8,66 — DAGENS ALT 4)</text>
+<text x="82" y="246" font-size="16" font-weight="800" fill="#0f172a">1. Portrom ute, Bøk (R=6,0 m), Ny Garasje (4,0 m gap) &amp; 2F Kottdør</text>
+<rect x="82.0" y="260.0" width="1084.0" height="577.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" rx="8"/>
+<defs><clipPath id="clip_east"><rect x="82.0" y="260.0" width="1084.0" height="577.0" rx="8"/></clipPath></defs>
+<g clip-path="url(#clip_east)">
+<circle cx="99.0" cy="254.0" r="300.0" fill="#dcfce7" fill-opacity="0.55" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="8,5"/>
+<text x="264.0" y="384.0" font-size="13" font-weight="800" fill="#15803d" text-anchor="middle">BØK R=6,0 m</text>
+<text x="264.0" y="400.0" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">(gravefri rotsone)</text>
+<rect x="570.5" y="174.0" width="345.0" height="90.0" fill="#e2e8f0" stroke="#334155" stroke-width="2.4"/>
+<text x="743.0" y="242.0" font-size="14" font-weight="800" fill="#1e293b" text-anchor="middle">NY GARASJE 6,9 × 9,9 m (boddør sør)</text>
+<rect x="377.0" y="289.0" width="240.0" height="167.5" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6,4" rx="8"/>
+<text x="497.0" y="368.8" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">PORTROM / PIAZZA</text>
+<text x="497.0" y="386.8" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">Bredt, lunt ankomsttun!</text>
+<line x1="654.0" y1="264.0" x2="654.0" y2="464.0" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5,3"/>
+<text x="662.0" y="369.0" font-size="12.5" font-weight="800" fill="#dc2626">4,00 m gap</text>
+<rect x="354.0" y="629.0" width="433.0" height="210.0" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
+<rect x="354.0" y="629.0" width="119.5" height="129.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+<text x="413.8" y="698.5" font-size="13" font-weight="800" fill="#334155" text-anchor="middle">Trapp</text>
+<rect x="473.5" y="629.0" width="115.5" height="129.0" fill="#dbeafe" stroke="#0284c7" stroke-width="1.8"/>
+<text x="531.2" y="698.5" font-size="13.5" font-weight="800" fill="#0369a1" text-anchor="middle">HALL 2F</text>
+<rect x="589.0" y="629.0" width="198.0" height="210.0" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="688.0" y="734.0" font-size="14" font-weight="800" fill="#166534" text-anchor="middle">HOVEDSOVEROM</text>
+<text x="688.0" y="752.0" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">15,4 m²</text>
+<line x1="570.5" y1="439.0" x2="570.5" y2="839.0" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="10,5" opacity="0.6"/>
+<rect x="487.0" y="464.0" width="300.0" height="165.0" fill="#fefce8" stroke="#0f172a" stroke-width="2.6"/>
+<line x1="617.0" y1="464.0" x2="617.0" y2="629.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="552.0" y="496.0" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">PORTAL</text>
+<text x="552.0" y="601.0" font-size="12" font-weight="800" fill="#c2410c" text-anchor="middle">VINDFANG</text>
+<text x="702.0" y="546.5" font-size="12.5" font-weight="800" fill="#047857" text-anchor="middle">GROVENTRÉ</text>
+<text x="702.0" y="562.5" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">17 m² Kott over</text>
+<line x1="637.0" y1="449.0" x2="637.0" y2="629.0" stroke="#0284c7" stroke-width="2.8" stroke-dasharray="8,4"/>
+<text x="637.0" y="442.0" font-size="12" font-weight="800" fill="#0284c7" text-anchor="middle">Møne X=5.66 m</text>
+<rect x="621.5" y="623.0" width="35.0" height="12" fill="#f43f5e" stroke="#9f1239" stroke-width="1.5"/>
+<text x="643.5" y="653.0" font-size="11.5" font-weight="800" fill="#be123c" text-anchor="middle">Full høyde (1,68 m) i Sov!</text>
+<rect x="551.5" y="623.0" width="34.0" height="12" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+<text x="571.5" y="615.0" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">Lav luke Hall (~1,05 m)</text>
+<rect x="352.5" y="450.0" width="184" height="24" fill="#ffffff" stroke="#15803d" stroke-width="1.4" rx="4"/>
+<text x="444.5" y="466.0" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">2,82 m klar av R=6 m!</text>
+</g>
+<text x="82" y="872" font-size="16" font-weight="800" fill="#0f172a">2. Nordfasade (sett rett fra innkjøringen / gårdsplassen)</text>
+<line x1="94" y1="1262" x2="1154" y2="1262" stroke="#64748b" stroke-width="2.0"/>
+<polygon points="701.7,1262.0 818.7,1262.0 818.7,1024.9 818.7,936.0 701.7,936.0" fill="#f1f5f9" stroke="#334155" stroke-width="2.0"/>
+<polygon points="364.0,1262.0 701.7,1262.0 701.7,1024.9 532.9,916.5 364.0,1024.9" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+<polyline points="344.5,1037.4 532.9,916.5 721.2,1037.4" fill="none" stroke="#1e293b" stroke-width="5.5"/>
+<rect x="509.5" y="971.5" width="46.8" height="42.9" fill="#bae6fd" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="420.9" y="1055.3" width="46.8" height="54.6" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="612.0" y="1055.3" width="46.8" height="54.6" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
+<polygon points="364.0,1262.0 598.0,1262.0 598.0,1141.1 481.0,1066.2 364.0,1141.1" fill="#fefce8" stroke="#0f172a" stroke-width="2.4"/>
+<polyline points="354.2,1147.3 481.0,1066.2 607.8,1147.3" fill="none" stroke="#0284c7" stroke-width="5.0"/>
+<rect x="500.5" y="1160.6" width="90.5" height="101.4" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+<text x="545.7" y="1215.3" font-size="11.5" font-weight="800" fill="#0369a1" text-anchor="middle">PORTAL</text>
+<line x1="532.9" y1="907.1" x2="532.9" y2="1262.0" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.7"/>
+<circle cx="481.0" cy="1066.2" r="6" fill="#0284c7"/>
+<text x="624" y="1294" font-size="13.5" font-weight="800" fill="#0284c7" text-anchor="middle">Møne forskjøvet 1,33 m øst (flukter østvegg!)</text>
+<rect x="82" y="1314" width="1084" height="300" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" rx="10"/>
+<circle cx="108" cy="1345" r="11" fill="#059669"/>
+<text x="108" y="1350" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">+</text>
+<text x="128" y="1350" font-size="14" font-weight="800" fill="#0f172a">BEST PORTROM &amp; ANKOMST UTE:</text>
+<text x="128" y="1371" font-size="12.6" font-weight="500" fill="#475569">1,33 m bredere, mer åpent gårdsrom mot vest og bøk (2,82 m klar av R=6 m!).</text>
+<circle cx="108" cy="1413" r="11" fill="#059669"/>
+<text x="108" y="1418" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">+</text>
+<text x="128" y="1418" font-size="14" font-weight="800" fill="#0f172a">FLUKTER ØSTVEGGEN (X=8,66):</text>
+<text x="128" y="1439" font-size="12.6" font-weight="500" fill="#475569">Ren, ubrutt østfasade uten innrykk; 100 % rett linje inn i Privat Hall 1F.</text>
+<circle cx="108" cy="1481" r="11" fill="#059669"/>
+<text x="108" y="1486" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">+</text>
+<text x="128" y="1486" font-size="14" font-weight="800" fill="#0f172a">BEHOLDER NORDVINDU I TRAPP:</text>
+<text x="128" y="1507" font-size="12.6" font-weight="500" fill="#475569">2F trappevindu nord forblir 100 % fritt og lyst.</text>
+<circle cx="108" cy="1549" r="11" fill="#d97706"/>
+<text x="108" y="1554" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">!</text>
+<text x="128" y="1554" font-size="14" font-weight="800" fill="#0f172a">ULEMPE — KOTTDØR I 2. ETG:</text>
+<text x="128" y="1575" font-size="12.6" font-weight="500" fill="#475569">Full høyde (1,68 m) treffer Hovedsoverom. Dør fra Hall 2F gir bare ~1,05 m lav luke — med mindre portalen utvides +65 cm vestover!</text>
+<rect x="1226" y="152" width="1140" height="1480" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.2" rx="14"/>
+<rect x="1226" y="152" width="1140" height="62" fill="#059669" rx="14"/>
+<rect x="1226" y="194" width="1140" height="20" fill="#059669"/>
+<text x="1254" y="193" font-size="23" font-weight="800" fill="#ffffff">ALT B: SENTRERT (X=1,33..7,33 — MØNE X=4,33)</text>
+<text x="1254" y="246" font-size="16" font-weight="800" fill="#0f172a">1. Portrom ute, Bøk (R=6,0 m), Ny Garasje (4,0 m gap) &amp; 2F Kottdør</text>
+<rect x="1254.0" y="260.0" width="1084.0" height="577.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" rx="8"/>
+<defs><clipPath id="clip_center"><rect x="1254.0" y="260.0" width="1084.0" height="577.0" rx="8"/></clipPath></defs>
+<g clip-path="url(#clip_center)">
+<circle cx="1271.0" cy="254.0" r="300.0" fill="#dcfce7" fill-opacity="0.55" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="8,5"/>
+<text x="1436.0" y="384.0" font-size="13" font-weight="800" fill="#15803d" text-anchor="middle">BØK R=6,0 m</text>
+<text x="1436.0" y="400.0" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">(gravefri rotsone)</text>
+<rect x="1742.5" y="174.0" width="345.0" height="90.0" fill="#e2e8f0" stroke="#334155" stroke-width="2.4"/>
+<text x="1915.0" y="242.0" font-size="14" font-weight="800" fill="#1e293b" text-anchor="middle">NY GARASJE 6,9 × 9,9 m (boddør sør)</text>
+<rect x="1482.5" y="289.0" width="240.0" height="167.5" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6,4" rx="8"/>
+<text x="1602.5" y="368.8" font-size="13.5" font-weight="800" fill="#92400e" text-anchor="middle">PORTROM / PIAZZA</text>
+<text x="1602.5" y="386.8" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">1,33 m smalere mot vest/bøk</text>
+<line x1="1826.0" y1="264.0" x2="1826.0" y2="464.0" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5,3"/>
+<text x="1834.0" y="369.0" font-size="12.5" font-weight="800" fill="#dc2626">4,00 m gap</text>
+<rect x="1526.0" y="629.0" width="433.0" height="210.0" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
+<rect x="1526.0" y="629.0" width="119.5" height="129.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+<text x="1585.8" y="698.5" font-size="13" font-weight="800" fill="#334155" text-anchor="middle">Trapp</text>
+<rect x="1645.5" y="629.0" width="115.5" height="129.0" fill="#dbeafe" stroke="#0284c7" stroke-width="1.8"/>
+<text x="1703.2" y="698.5" font-size="13.5" font-weight="800" fill="#0369a1" text-anchor="middle">HALL 2F</text>
+<rect x="1761.0" y="629.0" width="198.0" height="210.0" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+<text x="1860.0" y="734.0" font-size="14" font-weight="800" fill="#166534" text-anchor="middle">HOVEDSOVEROM</text>
+<text x="1860.0" y="752.0" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">15,4 m²</text>
+<line x1="1742.5" y1="439.0" x2="1742.5" y2="839.0" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="10,5" opacity="0.6"/>
+<rect x="1592.5" y="464.0" width="300.0" height="165.0" fill="#fefce8" stroke="#0f172a" stroke-width="2.6"/>
+<line x1="1722.5" y1="464.0" x2="1722.5" y2="629.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="1657.5" y="496.0" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">PORTAL</text>
+<text x="1657.5" y="601.0" font-size="12" font-weight="800" fill="#c2410c" text-anchor="middle">VINDFANG</text>
+<text x="1807.5" y="546.5" font-size="12.5" font-weight="800" fill="#047857" text-anchor="middle">GROVENTRÉ</text>
+<text x="1807.5" y="562.5" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">17 m² Kott over</text>
+<line x1="1742.5" y1="449.0" x2="1742.5" y2="629.0" stroke="#059669" stroke-width="2.8" stroke-dasharray="8,4"/>
+<text x="1742.5" y="442.0" font-size="12" font-weight="800" fill="#059669" text-anchor="middle">Møne X=4.33 m</text>
+<rect x="1723.5" y="623.0" width="37.5" height="12" fill="#10b981" stroke="#065f46" stroke-width="1.5"/>
+<text x="1745.5" y="615.0" font-size="11.5" font-weight="900" fill="#047857" text-anchor="middle">FULL Kottdør (1,68 m) rett fra Hall!</text>
+<rect x="1458.0" y="450.0" width="184" height="24" fill="#ffffff" stroke="#d97706" stroke-width="1.4" rx="4"/>
+<text x="1550.0" y="466.0" font-size="11" font-weight="800" fill="#d97706" text-anchor="middle">1,68 m klar av R=6 m (strammere!)</text>
+</g>
+<text x="1254" y="872" font-size="16" font-weight="800" fill="#0f172a">2. Nordfasade (sett rett fra innkjøringen / gårdsplassen)</text>
+<line x1="1266" y1="1262" x2="2326" y2="1262" stroke="#64748b" stroke-width="2.0"/>
+<polygon points="1873.7,1262.0 1990.7,1262.0 1990.7,1024.9 1990.7,936.0 1873.7,936.0" fill="#f1f5f9" stroke="#334155" stroke-width="2.0"/>
+<polygon points="1536.0,1262.0 1873.7,1262.0 1873.7,1024.9 1704.9,916.5 1536.0,1024.9" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+<polyline points="1516.5,1037.4 1704.9,916.5 1893.2,1037.4" fill="none" stroke="#1e293b" stroke-width="5.5"/>
+<rect x="1681.5" y="971.5" width="46.8" height="42.9" fill="#bae6fd" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="1592.9" y="1055.3" width="46.8" height="54.6" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
+<rect x="1784.0" y="1055.3" width="46.8" height="54.6" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
+<polygon points="1587.9,1262.0 1821.9,1262.0 1821.9,1141.1 1704.9,1066.2 1587.9,1141.1" fill="#fefce8" stroke="#0f172a" stroke-width="2.4"/>
+<polyline points="1578.1,1147.3 1704.9,1066.2 1831.6,1147.3" fill="none" stroke="#059669" stroke-width="5.0"/>
+<rect x="1724.4" y="1160.6" width="90.5" height="101.4" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+<text x="1769.6" y="1215.3" font-size="11.5" font-weight="800" fill="#0369a1" text-anchor="middle">PORTAL</text>
+<line x1="1704.9" y1="907.1" x2="1704.9" y2="1262.0" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.7"/>
+<circle cx="1704.9" cy="1066.2" r="6" fill="#059669"/>
+<text x="1796" y="1294" font-size="13.5" font-weight="800" fill="#059669" text-anchor="middle">Møne 100 % på hovedmøne X=4,33 (symmetri!)</text>
+<rect x="1254" y="1314" width="1084" height="300" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" rx="10"/>
+<circle cx="1280" cy="1345" r="11" fill="#059669"/>
+<text x="1280" y="1350" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">+</text>
+<text x="1300" y="1350" font-size="14" font-weight="800" fill="#0f172a">FULL KOTTDØR RETT FRA HALL 2F:</text>
+<text x="1300" y="1371" font-size="12.6" font-weight="500" fill="#475569">Mønehøyde 1,68 m rett ut fra Hall 2F → Hovedsoverom får 100 % hel nordvegg!</text>
+<circle cx="1280" cy="1413" r="11" fill="#059669"/>
+<text x="1280" y="1418" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">+</text>
+<text x="1300" y="1418" font-size="14" font-weight="800" fill="#0f172a">100 % SYMMETRISK NORDFASADE:</text>
+<text x="1300" y="1439" font-size="12.6" font-weight="500" fill="#475569">Tilbyggets møne sitter rett under hovedmønet (X=4,33) — svært klassisk!</text>
+<circle cx="1280" cy="1481" r="11" fill="#059669"/>
+<text x="1280" y="1486" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">+</text>
+<text x="1300" y="1486" font-size="14" font-weight="800" fill="#0f172a">ØST-BIINNGANG 1,33 m LENGER FRA NABO:</text>
+<text x="1300" y="1507" font-size="12.6" font-weight="500" fill="#475569">Mer skjermet Z=0,00 biinngang mot øst.</text>
+<circle cx="1280" cy="1549" r="11" fill="#d97706"/>
+<text x="1280" y="1554" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">!</text>
+<text x="1300" y="1554" font-size="14" font-weight="800" fill="#0f172a">ULEMPE — PORTROM &amp; BØK:</text>
+<text x="1300" y="1575" font-size="12.6" font-weight="500" fill="#475569">Skyver NV-hjørnet 1,33 m nærmere bøkens rotsone (1,68 m klar av R=6 m), smalere portrom vest, og avtrapping mot østvegg.</text>
+<rect x="54" y="1658" width="2312" height="56" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" rx="10"/>
+<text x="1210.0" y="1693" font-size="16" font-weight="800" fill="#0f172a" text-anchor="middle">TIPS / KOMPROMISS: Hvis portrom &amp; fluktende østvegg (ALT A) er viktigst, gir en +65 cm bredere portal mot vest (X=2,00..8,66 = 6,66 m) ca. 1,35 m kottdør-høyde fra Hall 2F + fortsatt &gt;2,2 m klar av Bøk R=6 m!</text>
+</svg>

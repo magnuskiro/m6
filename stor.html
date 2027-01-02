@@ -356,17 +356,17 @@
           </span>
         </label>
         <label class="toggle-item">
-          <input type="checkbox" id="chk-0post" onchange="recalcStor()">
+          <input type="checkbox" id="chk-west240" onchange="recalcStor()">
           <span>
-            <span class="toggle-title">0-stolper utkraget Syd-veranda (stålbjelke)</span>
-            <span class="toggle-meta">+65 000 kr vs. 2 hvite søyler + hvitt tre-spilerekkverk (anbefalt!)</span>
+            <span class="toggle-title">Vestfløy `2,40 m` dybde (rett på eksist. `2,32 m` kjellermur!)</span>
+            <span class="toggle-meta">-145 000 kr vs. `3,00 m` (0 ny fjellpigging/ringmur langs nordre 3,94 m vest • 6,39 m bred stue!)</span>
           </span>
         </label>
         <label class="toggle-item">
           <input type="checkbox" id="chk-nv" onchange="recalcStor()">
           <span>
-            <span class="toggle-title">Opsjon Vest: Overbygd veranda 1F (`6×1,65 m`, +50 k) / Balkong 2F (+150 k)</span>
-            <span class="toggle-meta">+150 000 kr for 2F balkong (NB: anbefales å bruke likt tre-rekkverk — eller enkel overbygd 1F-veranda!)</span>
+            <span class="toggle-title">Opsjon NV-balkong (Liten `1,59 m` — likt rekkverk som Syd!)</span>
+            <span class="toggle-meta">+150 000 kr (100 % Faktura B • se Studie B for Ingen / Liten / Stor + Glass vs. Tre!)</span>
           </span>
         </label>
         <label class="toggle-item">
@@ -598,11 +598,25 @@
       </span>
       <h2 style="margin:0.3rem 0 0.5rem; font-size:1.5rem;">Oppdaterte tegninger for Det Store Alternativet</h2>
       <div class="gallery-grid">
-        <div class="gallery-card" onclick="openLb('assets/images/drawings/plan_stor_variant_1etg_2etg.png', 'Stor Variant 1. og 2. etasje (281 m²) — m/ 100 % gjenbruk 2020 Sigdal Scala, midlertidig kjøkken i Sov 2 og ny 32 mm SV vannledning')">
-          <img src="assets/images/drawings/plan_stor_variant_1etg_2etg.png" alt="Plantegning Stor Variant">
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/plan_stor_variant_1etg_2etg.png', 'Stor Variant Rev 3 (281 m²) — Verifisert 1947-pipe (+7 cm klar møne!), 2 søyler Syd, ALT 4 L-kjøkken + spisebord SØ, lukkbare rom i 2F')">
+          <img src="assets/images/drawings/plan_stor_variant_1etg_2etg.png" alt="Plantegning Stor Variant Rev 3">
           <div class="gallery-cap">
-            <strong>Oppdatert Plantegning 1F + 2F (`281 m²`)</strong>
-            <span>Med 100 % gjenbruk 2020 Sigdal Scala, midl. 2F-kjøkken &amp; SV vannledning</span>
+            <strong>Plantegning Stor Rev 3 (`281 m²`)</strong>
+            <span>Verifisert pipe • ALT 4 L-kjøkken • 2F lukkbare rom &amp; dører</span>
+          </div>
+        </div>
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/studie_stor_nord_sentrert_vs_ost.png', 'Studie A — Nord-tilbygg: Mot Øst (ALT 4) vs. Sentrert (X=4,33) — Portrom, Bøk R=6m & Kottdør Hall 2F')">
+          <img src="assets/images/drawings/studie_stor_nord_sentrert_vs_ost.png" alt="Studie A Nord-tilbygg">
+          <div class="gallery-cap">
+            <strong>Studie A: Nord Mot Øst vs. Sentrert</strong>
+            <span>Portrom ute, bøk-margin &amp; kottdør fra Hall 2F</span>
+          </div>
+        </div>
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.png', 'Studie B — Rekkverk (Glass vs. Tre), NV-balkong (Ingen / Liten / Stor) & Vestfløy 2,40 vs. 3,00 m')">
+          <img src="assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.png" alt="Studie B Balkong Rekkverk Vestdybde">
+          <div class="gallery-cap">
+            <strong>Studie B: Rekkverk, NV &amp; `2,40 m` Vest</strong>
+            <span>Glass vs. Tre • 0/Liten/Stor NV • `2,40` vs. `3,00 m`</span>
           </div>
         </div>
         <div class="gallery-card" onclick="openLb('assets/images/drawings/fasader_stor_variant_alle4.png', 'Fasader Stor Variant — 4-deling øst, speilsymmetrisk 4,30 | 6,10 | 4,30 vest, uflyttet 1947-pipe')">
@@ -711,8 +725,7 @@
       const stage2Base = STOR_PACKAGES.reduce((a, p) => a + p.e2, 0);
 
       const incStage2 = document.getElementById("chk-stage2").checked;
-      const fullKj = document.getElementById("chk-fullkjeller").checked;
-      const zeroPost = document.getElementById("chk-0post").checked;
+      const west240 = document.getElementById("chk-west240").checked;
       const nvOn = document.getElementById("chk-nv").checked;
       const optLOn = document.getElementById("chk-optl").checked;
       const egen1On = document.getElementById("chk-egen1").checked;
@@ -721,7 +734,7 @@
       const bufOn = document.getElementById("chk-buf").checked;
 
       let brutto = baseE1 + (incStage2 ? stage2Base : 0);
-      if (zeroPost) brutto += 65000;
+      if (west240) brutto -= 145000;
       if (nvOn) brutto += 150000;
       if (optLOn) brutto += 125000;
 

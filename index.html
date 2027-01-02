@@ -242,17 +242,20 @@
         </div>
       </div>
 
-      <!-- Category Filter Tabs -->
+      <!-- Category Filter Tabs — Tydelig delt i LITEN UTGAVE vs. STOR UTGAVE + Studier! -->
       <div class="drawings-category-tabs">
-        <button class="drawing-tab-btn active" onclick="filterDrawings('gemini', this)"><svg class="ag-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert</button>
+        <button class="drawing-tab-btn active" onclick="filterDrawings('liten', this)">🏠 Liten Utgave (11,66 m • 218 m²)</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('stor', this)">🏰 Stor Utgave (14,70 m • 281 m²)</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('studie', this)">⚖️ Sammenligninger &amp; Studier</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('liten', this)"><svg class="ag-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Alle Gemini</button>
         <button class="drawing-tab-btn" onclick="filterDrawings('render', this)">📸 Realistiske Perspektiver</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('plan-ny', this)">🗺️ Nye Plantegninger (4 etg)</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('modell3d', this)">🧊 3D-modeller & Fasader</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('kb-arkiv', this)">📁 Tidligere KB-utkast (2026-04)</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('arbeidsarkiv', this)">🗂️ Arbeidsarkiv & Underlag</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('plan-ny', this)">🗺️ Plantegninger</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('modell3d', this)">🧊 3D &amp; Fasader</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('kb-arkiv', this)">📁 Tidligere KB-utkast</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('arbeidsarkiv', this)">🗂️ Arbeidsarkiv</button>
         <button class="drawing-tab-btn" onclick="filterDrawings('eksisterende', this)">🏛️ Eksisterende (1947)</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('kommune', this)">📜 Byggearkiv (1946–1965)</button>
-        <button class="drawing-tab-btn" onclick="filterDrawings('all', this)">Alle Tegninger</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('kommune', this)">📜 Byggearkiv (1946–65)</button>
+        <button class="drawing-tab-btn" onclick="filterDrawings('all', this)">Alle</button>
       </div>
 
       <!-- Drawings Grid -->
@@ -263,7 +266,7 @@
         <!-- =============================================================== -->
 
         <!-- Komplett 8-Retningers Kompassoversikt (ALT 4 + NV Glassrekkverk) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini render">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_alle8_kompass.jpg', 'ALT 4 — Komplett 8-retningers kompassoversikt: 4 himmelretninger (N, Ø, S, V) + 4 hjørner imellom (NV, NØ, SØ, SV)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> ALT 4 (Primær) • Alle 8 kompassretninger</span>
             <img src="assets/images/drawings/render_alt4_alle8_kompass.jpg" alt="Komplett 8-retningers fotorealistisk kompassoversikt for ALT 4" class="drawing-img">
@@ -275,7 +278,7 @@
         </div>
 
         <!-- Realistisk Innkjøring fra Myrteveien (ALT 4 — Garasjer, Bøk & Piazza) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini render">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_innkjoring_myrteveien.jpg', 'ALT 4 — Fotorealistisk innkjøring fra Myrteveien (begge garasjer, gammel bøk, 3,10 m nord-tilbygg og NV glassbalkong)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> ALT 4 • Innkjøring fra Myrteveien</span>
             <img src="assets/images/drawings/render_alt4_innkjoring_myrteveien.jpg" alt="Fotorealistisk perspektiv fra innkjøringen ved Myrteveien for ALT 4 med garasjer, bøk og NV glassbalkong" class="drawing-img photo" loading="lazy">
@@ -287,7 +290,7 @@
         </div>
 
         <!-- Realistisk Perspektiv fra Trollheggveien (ALT 4 • Ekte DTM1) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini render">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_studie_trollheggveien_eye_tun_alt4_glass.jpg', 'ALT 4 — Øyehøyde fra Trollheggveien ned over tunet, begge garasjer, bøk og NV glassbalkong (ekte Kartverket DTM1)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> ALT 4 • Trollheggveien (øyehøyde • DTM1)</span>
             <img src="assets/images/drawings/render_studie_trollheggveien_eye_tun_alt4_glass.jpg" alt="Fotorealistisk perspektiv i øyehøyde fra Trollheggveien ned mot huset og garasjene (ALT 4 med glassrekkverk)" class="drawing-img photo" loading="lazy">
@@ -299,7 +302,7 @@
         </div>
 
         <!-- 1. Nord (N) -->
-        <div class="drawing-card" data-cat="gemini render">
+        <div class="drawing-card" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_nord.jpg', 'ALT 4 — 1. Nord (N, rett på nordfasaden • øyehøyde)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 1 / 8 • Nord (N)</span>
             <img src="assets/images/drawings/render_alt4_nord.jpg" alt="Fotorealistisk perspektiv rett på Nordfasaden (N) for ALT 4" class="drawing-img photo" loading="lazy">
@@ -311,7 +314,7 @@
         </div>
 
         <!-- 2. Nordøst (NØ) -->
-        <div class="drawing-card" data-cat="gemini render">
+        <div class="drawing-card" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_no.jpg', 'ALT 4 — 2. Nordøst (NØ • 3,10 m tilbygg m/ M6×14 østvindu og flat øst-inngang)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 2 / 8 • Nordøst (NØ)</span>
             <img src="assets/images/drawings/render_alt4_no.jpg" alt="Fotorealistisk perspektiv Nordøst (NØ) for ALT 4" class="drawing-img photo" loading="lazy">
@@ -323,7 +326,7 @@
         </div>
 
         <!-- 3. Øst (Ø) -->
-        <div class="drawing-card" data-cat="gemini render">
+        <div class="drawing-card" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_ost.jpg', 'ALT 4 — 3. Øst (Ø, rett på østfasaden • 3 Velux + 3,04 m Syd-veranda på 2 søyler)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 3 / 8 • Øst (Ø)</span>
             <img src="assets/images/drawings/render_alt4_ost.jpg" alt="Fotorealistisk perspektiv rett på Østfasaden (Ø) for ALT 4" class="drawing-img photo" loading="lazy">
@@ -335,7 +338,7 @@
         </div>
 
         <!-- 4. Sørøst (SØ) -->
-        <div class="drawing-card" data-cat="gemini render">
+        <div class="drawing-card" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_so.jpg', 'ALT 4 — 4. Sørøst (SØ • 11,9 m² Syd-veranda 3,04 m på 2 søyler + 3 symmetriske Velux øst)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 4 / 8 • Sørøst (SØ)</span>
             <img src="assets/images/drawings/render_alt4_so.jpg" alt="Fotorealistisk perspektiv Sørøst (SØ)" class="drawing-img photo" loading="lazy">
@@ -347,7 +350,7 @@
         </div>
 
         <!-- 5. Sør (S) -->
-        <div class="drawing-card" data-cat="gemini render">
+        <div class="drawing-card" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_sor.jpg', 'ALT 4 — 5. Sør (S, rett på sørgavlen • låst 11,9 m² Syd-veranda 3,04 m på 2 søyler)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 5 / 8 • Sør (S)</span>
             <img src="assets/images/drawings/render_alt4_sor.jpg" alt="Fotorealistisk perspektiv rett på Sørgavlen (S)" class="drawing-img photo" loading="lazy">
@@ -359,7 +362,7 @@
         </div>
 
         <!-- 6. Sørvest (SV) -->
-        <div class="drawing-card" data-cat="gemini render">
+        <div class="drawing-card" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_sv.jpg', 'ALT 4 — 6. Sørvest (SV • solrik hageside med vestfløy og låst 11,9 m² Syd-veranda på 2 søyler)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 6 / 8 • Sørvest (SV)</span>
             <img src="assets/images/drawings/render_alt4_sv.jpg" alt="Fotorealistisk perspektiv Sørvest (SV)" class="drawing-img photo" loading="lazy">
@@ -371,7 +374,7 @@
         </div>
 
         <!-- 7. Vest (V) -->
-        <div class="drawing-card" data-cat="gemini render">
+        <div class="drawing-card" data-cat="gemini render liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_vest.jpg', 'ALT 4 — 7. Vest (V, rett på vestfasaden • 6×3 m ALT 4, NV glassbalkong og 3,04 m Syd-veranda på 2 søyler)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 7 / 8 • Vest (V)</span>
             <img src="assets/images/drawings/render_alt4_vest.jpg" alt="Fotorealistisk perspektiv rett på Vestfasaden (V) for ALT 4 med glassrekkverk" class="drawing-img photo" loading="lazy">
@@ -383,7 +386,7 @@
         </div>
 
         <!-- 8. Nordvest (NV — med begge garasjer & bøk) -->
-        <div class="drawing-card" data-cat="gemini render">
+        <div class="drawing-card" data-cat="gemini render studie">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_alt4_nv.jpg', 'ALT 4 — 8. Nordvest (NV • med eksisterende G1, gammel bøk, ny 6,9×9,9 garasje med 4,00 m gap og 6×3 m ALT 4)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 8 / 8 • Nordvest (NV • m/ garasjer)</span>
             <img src="assets/images/drawings/render_alt4_nv.jpg" alt="Fotorealistisk perspektiv Nordvest (NV) for ALT 4 med begge garasjer, bøk og NV glassbalkong" class="drawing-img photo" loading="lazy">
@@ -399,7 +402,7 @@
         <!-- =============================================================== -->
 
         <!-- Sammenligning Liten vs. Stor — NV med begge garasjer & bøk -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini render">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini render studie">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_sammenligning_liten_vs_stor_nv.jpg', 'Fotorealistisk sammenligning Nordvest (NV) med begge garasjer (G1 + ny 6,9×9,9) og bøk: Liten (11,66 m) vs. Stor (14,70 m)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Liten vs. Stor • NV med Begge Garasjer &amp; Bøk</span>
             <img src="assets/images/drawings/render_sammenligning_liten_vs_stor_nv.jpg" alt="Fotorealistisk sammenligning av Liten og Stor variant fra Nordvest med begge garasjer og bøk" class="drawing-img">
@@ -410,20 +413,44 @@
           </div>
         </div>
 
-        <!-- Stor Variant — Komplett Plantegning 1. og 2. etasje (14,70 × 8,66 m) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
-          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_stor_variant_1etg_2etg.png', 'STOR VARIANT (14,70 × 8,66 m) — Komplett plantegning 1. og 2. etasje (~281 m² BRA • 5 soverom • uflyttet 1947-pipe • møne vestfløy 8,38 m)')">
-            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> NY PLANTEGNING • STOR VARIANT (14,70 m • 1. &amp; 2. etg)</span>
-            <img src="assets/images/drawings/plan_stor_variant_1etg_2etg.png" alt="Komplett plantegning 1. og 2. etasje for Stor variant (14,70 × 8,66 m)" class="drawing-img">
+        <!-- Stor Variant — Komplett Plantegning 1. og 2. etasje (REV 3 • 14,70 × 8,66 m) -->
+        <div class="drawing-card drawing-card-wide" data-cat="gemini stor plan-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_stor_variant_1etg_2etg.png', 'STOR VARIANT REV 3 (14,70 × 8,66 m) — Verifisert 1947-pipe (+7 cm klar møne!) • 2 søyler Syd • ALT 4 L-kjøkken + spisebord SØ • Lukkbare rom i 2. etg')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> STOR UTGAVE • REV 3 PLANTEGNING (1. &amp; 2. etg • 281 m²)</span>
+            <img src="assets/images/drawings/plan_stor_variant_1etg_2etg.png" alt="Komplett plantegning Rev 3 1. og 2. etasje for Stor variant (14,70 × 8,66 m)" class="drawing-img">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Plantegning Stor Variant (14,70 m) — 1. og 2. Etasje (~281 m² BRA • 4-deling Øst) <a href="assets/images/drawings/plan_stor_variant_1etg_2etg.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">Last ned PDF ↗</a></div>
-            <div class="drawing-desc">Komplett 1. etasje (~146 m² BRA) og 2. etasje (~135 m² BRA + 17,0 m² Kott/Loft Nord) for <strong>Stor variant (4,30 | 6,10 | 4,30 m = 14,70 × 8,66 m)</strong>: <strong>4-deling på østveggen (4 like 120×140 vinduer per etasje)</strong> gir ekstra store, herskapelige rom inne — Hovedsoverom 15,4 m², Walk-in 4,6 m², Bad 7,0 m², Sov 2 14,6 m², Sov 3 11,5 m² (+ Sov/Kontor 14,4 m² i 1. etg og opsjon Sov 5 i Sørstue), 24,5 m² kjøkken + spiskammer, 37,5 m² Grand Veststue rundt <strong>100 % uflyttet 1947-pipe</strong>, <strong>maksimert 8,38 m vest-møne (−50 cm)</strong>, <strong>6,00 × 3,30 m ALT 4</strong>, 5,52 m² NV glassbalkong og <strong>0-stolper Syd-veranda</strong>.</div>
+            <div class="drawing-title">Plantegning Stor Variant — Rev 3 (14,70 m • ~281 m² BRA) <a href="assets/images/drawings/plan_stor_variant_1etg_2etg.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">Last ned PDF ↗</a> • <a href="stor.html" style="font-size:0.85rem; color:#059669; text-decoration:underline;">Økonomi- &amp; Etappeplan Stor ↗</a></div>
+            <div class="drawing-desc">Ryddig <strong>Rev 3</strong> med <strong>laser-verifisert uflyttet 1947-pipe (`Y=7,17..7,72`) + vestfløy `Y=4,05..10,15` (`+7 cm` klar vest-mønet, `+46 cm` klar gradrennen!)</strong>, full kjeller nord &amp; sør (`U.13 21,6 m²`), <strong>alltid 2 søyler under Syd-veranda</strong>, <strong>100 % ubrutt lyslinje Nord→Sør</strong> (frostet 135 fransk glassdør → `M20×23` Syd), <strong>Vaskerom 1F vest</strong> + Privat Hall m/ kommode &amp; benk, <strong>ALT 4 L-kjøkken (14/14 2020 Sigdal) + spisebord SØ</strong>, diskret Spiskammer-dør vest vis-à-vis pipa, ny `32 mm` SV vannledning, og i 2F: <strong>Bad 2F Vest (`6,5 m²`) + urørt 2020-kjøkken → 4 sov øst + 2 lukkbare stuer/hobbyrom vest med egne dører!</strong></div>
+          </div>
+        </div>
+
+        <!-- STUDIE A — Nord-tilbygg Sentrert vs. Mot Øst (Portrom + Bøk + Kottdør) -->
+        <div class="drawing-card drawing-card-wide" data-cat="gemini stor studie plan-ny fasade-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/studie_stor_nord_sentrert_vs_ost.png', 'STUDIE A — Nord-tilbygg (6,00 × 3,30 m): Mot Øst (ALT 4) vs. Sentrert på hovedmønet (X=4,33)')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> STUDIE A • Nord-tilbygg: Mot Øst vs. Sentrert</span>
+            <img src="assets/images/drawings/studie_stor_nord_sentrert_vs_ost.png" alt="Studie A sammenligning av nord-tilbygg mot øst kontra sentrert på hovedmønet" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Studie A — Nord-tilbygg: Mot Øst (ALT 4) vs. Sentrert på hovedmønet (`X=4,33`) <a href="assets/images/drawings/studie_stor_nord_sentrert_vs_ost.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">PDF ↗</a></div>
+            <div class="drawing-desc">Direkte sammenligning av <strong>Portrom/Piazza ute, Bøk-margin (`R=6,0 m`), ny garasje (`4,0 m` gap), 2F kottdør og nordfasade</strong>: Mot øst (`X=2,66..8,66`) gir `1,33 m` bredere portrom og `2,82 m` klaring til bøk; Sentrert (`X=1,33..7,33`) gir full `1,68 m` kottdør rett fra Hall 2F og 100 % symmetrisk møne. Inkluderer hybrid-kompromiss (`X=2,00..8,66`)!</div>
+          </div>
+        </div>
+
+        <!-- STUDIE B — Glass vs. Tre rekkverk, NV-balkong (Ingen/Liten/Stor) & Vestfløy 2,40 vs. 3,00 m -->
+        <div class="drawing-card drawing-card-wide" data-cat="gemini stor studie fasade-ny">
+          <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.png', 'STUDIE B — Glass vs. Tre rekkverk (begge balkonger), NV-balkong (Ingen / Liten / Stor) & Vestfløy-dybde 2,40 vs. 3,00 m')">
+            <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> STUDIE B • Rekkverk, NV-balkong (0/Liten/Stor) &amp; Vestfløy 2,4 vs. 3,0 m</span>
+            <img src="assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.png" alt="Studie B sammenligning av glass og tre rekkverk, ingen liten stor NV balkong og vestfløy dybde 2,40 mot 3,00 m" class="drawing-img" loading="lazy">
+          </div>
+          <div class="drawing-body">
+            <div class="drawing-title">Studie B — Rekkverk (Glass vs. Tre), NV-balkong (Ingen / Liten / Stor) &amp; Vestfløy `2,40` vs. `3,00 m` <a href="assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">PDF ↗</a></div>
+            <div class="drawing-desc">Sammenstiller (1) <strong>Ingen NV</strong> vs. <strong>Liten NV (`1,59 m`)</strong> vs. <strong>Stor NV (`4,05 m` helt til nordvegg — viser eksakt konflikt med 1F trappevindu)</strong>, (2) <strong>Glassrekkverk på BEGGE balkonger</strong> vs. <strong>Hvitt tre-spilerekkverk på begge</strong> (alltid 2 søyler Syd!), og (3) <strong>`2,40 m` vestfløy rett på eksisterende `2,32 m` 1947-kjellermur (sparer `~130–170 k`!)</strong> vs. `3,00 m`.</div>
           </div>
         </div>
 
         <!-- Sammenligning Liten (11,66 m) vs. Stor (14,70 m) — Fasade Vest -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini render">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini render studie">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_sammenligning_liten_vs_stor_vest.jpg', 'Fotorealistisk sammenligning: Liten variant (11,66 m) vs. Stor variant (4,30 | 6,10 | 4,30 m = 14,70 m) med 0-stolper Syd-veranda')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Liten (11,66 m) vs. Stor (14,70 m) • Fasade Vest</span>
             <img src="assets/images/drawings/render_sammenligning_liten_vs_stor_vest.jpg" alt="Fotorealistisk sammenligning av Liten variant (11,66 m) mot Stor variant (14,70 m) på vestfasaden" class="drawing-img">
@@ -435,7 +462,7 @@
         </div>
 
         <!-- Stor Variant — Fotorealistisk 3-Vinkels Oversikt (Vest, NV, SV) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini render">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini render stor">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/render_stor_oversikt.jpg', 'STOR VARIANT (14,70 m) — Fotorealistisk oversikt Vest, Nordvest og Sørvest med 0-stolper Syd-veranda')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> STOR VARIANT (14,70 m) • Vest, NV &amp; SV</span>
             <img src="assets/images/drawings/render_stor_oversikt.jpg" alt="Fotorealistisk 3-vinkels oversikt for Stor variant (14,70 m)" class="drawing-img">
@@ -447,7 +474,7 @@
         </div>
 
         <!-- Stor Variant — 1:100 Fasader & 3D Alle 4 Hjørner -->
-        <div class="drawing-card" data-cat="gemini fasade-ny">
+        <div class="drawing-card" data-cat="gemini fasade-ny studie stor">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/sammenligning_liten_vs_stor_fasader.png', '1:100 Fasadesammenligning — Liten (11,66 m) vs. Stor Variant (14,70 m • møne 8,38 m • uflyttet pipe)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 1:100 • Liten vs. Stor (Møne 8,38 m • Uflyttet pipe)</span>
             <img src="assets/images/drawings/sammenligning_liten_vs_stor_fasader.png" alt="1:100 målsatt fasadesammenligning av Liten og Stor variant" class="drawing-img" loading="lazy">
@@ -458,7 +485,7 @@
           </div>
         </div>
 
-        <div class="drawing-card" data-cat="gemini modell3d perspektiv">
+        <div class="drawing-card" data-cat="gemini modell3d perspektiv stor">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_stor_variant_alle4.png', 'STOR VARIANT (14,70 m) — Eksakt 3D-modell fra alle 4 hjørner (møne 8,38 m • uflyttet 1947-pipe)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> STOR VARIANT (14,70 m) • 3D Alle 4 Hjørner</span>
             <img src="assets/images/drawings/perspektiv_3d_stor_variant_alle4.png" alt="Eksakt 3D-modell fra alle 4 hjørner for Stor variant (14,70 m)" class="drawing-img" loading="lazy">
@@ -474,7 +501,7 @@
         <!-- =============================================================== -->
 
         <!-- Ingeniørmodell: Innkjøring, Tun, Bilflyt, Koter & Vannhåndtering (Nord) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny liten stor">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/modell_innkjoring_nord.png', 'Ingeniørmodell Nord: Innkjøring, Tun, Bilflyt, Garasje, Treet, Koter &amp; Vannhåndtering (M ~1:200 + Snitt A–A / B–B)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Ny Modell • Innkjøring, Koter &amp; Vann (Nord)</span>
             <img src="assets/images/drawings/modell_innkjoring_nord.png" alt="Modell over innkjøring, tun, bilflyt, koter og vannhåndtering nord" class="drawing-img" loading="lazy">
@@ -486,7 +513,7 @@
         </div>
 
         <!-- Samlet Planoversikt ALLE 4 ETASJER (Kjeller, 1. etg, 2. etg & Loft — Låst ALT 4) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_alle4_etasjer.png', 'LÅST ALT 4 — Samlet Planoversikt ALLE 4 ETASJER (Kjeller + U.13, 1. etg, 2. etg & Loft)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> LÅST ALT 4 • Alle 4 Etasjer Samlet (2×2 Evaluering)</span>
             <img src="assets/images/drawings/plan_konsolidering_alle4_etasjer.png" alt="Samlet plantegning for alle 4 etasjer: Kjeller, 1. etasje, 2. etasje og Loft" class="drawing-img" loading="lazy">
@@ -498,7 +525,7 @@
         </div>
 
         <!-- Plantegning 1. + 2. Etasje (Samlet — LÅST ALT 4 + ALT B) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/alt_innglasset_plan_1etg_2etg.svg', 'Gemini - generert — Låst ALT 4 + ALT B: Samlet plantegning 1. og 2. etasje (SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Låst ALT 4 + ALT B • SVG</span>
             <img src="assets/images/drawings/alt_innglasset_plan_1etg_2etg.svg" alt="Plantegning 1. og 2. etasje (ALT 4 + ALT B)" class="drawing-img" loading="lazy">
@@ -510,7 +537,7 @@
         </div>
 
         <!-- Detaljplan Kjøkken 1. etg — 100 % Gjenbruk 2020 Sigdal Scala + Røros VEGA 60 (Låst Alt 1) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny liten stor">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_kjokken_sigdal_gjenbruk.png', 'Detaljplan Kjøkken 1. etg (1:25) — Låst Alt 1 • 100 % Gjenbruk 2020 Sigdal Scala + Røros VEGA 60')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Detaljplan 1:25 • Låst Alt 1 • 14/14 gjenbruk (Sigdal + Røros)</span>
             <img src="assets/images/drawings/plan_kjokken_sigdal_gjenbruk.png" alt="Detaljplan kjøkken 1. etg låst Alt 1 med 100 % gjenbruk av 2020 Sigdal Scala og Røros VEGA 60 inkl. oppriss nordvegg og østvegg" class="drawing-img" loading="lazy">
@@ -522,7 +549,7 @@
         </div>
 
         <!-- Detaljplan Hybelkjøkken Kjeller (U.03 • ~8,4 m² • 205 × 411 cm • 223 cm takhøyde) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny liten stor">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_kjokken_kjeller.png', 'Detaljplan Hybelkjøkken Kjeller U.03 (1:25) — Komplett L-kjøkken langs ny 15 cm Leca-våtvegg + Oppriss Nord & Øst')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Detaljplan 1:25 • Kjeller U.03 Hybelkjøkken (~8,4 m²)</span>
             <img src="assets/images/drawings/plan_kjokken_kjeller.png" alt="Detaljplan hybelkjøkken i kjeller U.03 med L-kjøkken langs nordvegg og 15 cm Leca våtvegg inkl. oppriss" class="drawing-img" loading="lazy">
@@ -534,7 +561,7 @@
         </div>
 
         <!-- Komplett Møblerings-, Kjøkken-, Bad- & Bokhylleplan (IKEA-moduler) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_moblering_bokhyller_oversikt.svg', 'Gemini - generert — Komplett møblerings-, kjøkken-, bad- og bokhylleplan (IKEA-moduler • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Møblering &amp; IKEA • SVG</span>
             <img src="assets/images/drawings/plan_moblering_bokhyller_oversikt.svg" alt="Komplett møblerings- og bokhylleplan" class="drawing-img" loading="lazy">
@@ -546,7 +573,7 @@
         </div>
 
         <!-- Møbleringsplan 1. etg -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_moblering_bokhyller_1etg.svg', 'Gemini - generert — 1. etasje: Møblering, kjøkken, bad og bokhyller (IKEA-mål • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Møblering 1. etg • SVG</span>
             <img src="assets/images/drawings/plan_moblering_bokhyller_1etg.svg" alt="Møbleringsplan 1. etasje" class="drawing-img" loading="lazy">
@@ -558,7 +585,7 @@
         </div>
 
         <!-- Møbleringsplan 2. etg -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_moblering_bokhyller_2etg.svg', 'Gemini - generert — 2. etasje (ALT B): Møblering, bad, vask og bokhyller (IKEA-mål • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Møblering 2. etg • SVG</span>
             <img src="assets/images/drawings/plan_moblering_bokhyller_2etg.svg" alt="Møbleringsplan 2. etasje" class="drawing-img" loading="lazy">
@@ -570,7 +597,7 @@
         </div>
 
         <!-- Plantegning 1. Etasje -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_1etg.svg', 'Gemini - generert — Plantegning 1. etasje (SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan 1. etg • SVG</span>
             <img src="assets/images/drawings/plan_konsolidering_1etg.svg" alt="Plantegning 1. etasje" class="drawing-img" loading="lazy">
@@ -582,7 +609,7 @@
         </div>
 
         <!-- Plantegning 2. Etasje (m/ NV glassbalkong) -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/alt_nv_liten_balkong_2etg_plan.svg', 'Gemini - generert — Plantegning 2. etasje (ALT B + NV glassbalkong + 11,9 m² Syd-veranda på ny grunnmur • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan 2. etg + 11,9 m² Syd • SVG</span>
             <img src="assets/images/drawings/alt_nv_liten_balkong_2etg_plan.svg" alt="Plantegning 2. etasje med NV glassbalkong og 11,9 m² Syd-veranda" class="drawing-img" loading="lazy">
@@ -594,7 +621,7 @@
         </div>
 
         <!-- Plantegning Kjeller + Loft (Samlet) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller_og_loft.svg', 'Gemini - generert — Samlet plantegning Kjeller (U.etg) og Loftsetasje (SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan Kjeller + Loft • SVG</span>
             <img src="assets/images/drawings/plan_konsolidering_kjeller_og_loft.svg" alt="Plantegning Kjeller og Loft" class="drawing-img" loading="lazy">
@@ -606,7 +633,7 @@
         </div>
 
         <!-- Plantegning Kjeller (U.etg) -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_kjeller.svg', 'Gemini - generert — Plantegning Kjeller ALT 4 + U.13 Sør-kjeller (SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan Kjeller ALT 4 + Sør • SVG</span>
             <img src="assets/images/drawings/plan_konsolidering_kjeller.svg" alt="Plantegning Kjeller ALT 4 med U.13 Sør-kjeller" class="drawing-img" loading="lazy">
@@ -618,7 +645,7 @@
         </div>
 
         <!-- Plantegning Loft -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_konsolidering_loft.svg', 'Gemini - generert — Plantegning Loftsetasje (SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Plan Loft • SVG</span>
             <img src="assets/images/drawings/plan_konsolidering_loft.svg" alt="Plantegning Loft" class="drawing-img" loading="lazy">
@@ -634,7 +661,7 @@
         <!-- =============================================================== -->
 
         <!-- Teknisk Føringsplan — Alle 4 Etasjer -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_teknisk_alle4.svg', 'Gemini - generert — Teknisk føringsplan alle 4 etasjer (VVS, Avløp, VBV, Ventilasjon, 400V El & Nettverk • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Teknisk Føring • Alle 4 etg • SVG</span>
             <img src="assets/images/drawings/plan_teknisk_alle4.svg" alt="Teknisk føringsplan alle 4 etasjer" class="drawing-img" loading="lazy">
@@ -646,7 +673,7 @@
         </div>
 
         <!-- Teknisk Føring Kjeller -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_teknisk_kjeller.svg', 'Teknisk føringsplan — Kjeller (U. etg • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Teknisk • Kjeller • SVG</span>
             <img src="assets/images/drawings/plan_teknisk_kjeller.svg" alt="Teknisk føringsplan Kjeller" class="drawing-img" loading="lazy">
@@ -658,7 +685,7 @@
         </div>
 
         <!-- Teknisk Føring 1. etg -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_teknisk_1etg.svg', 'Teknisk føringsplan — 1. etasje (SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Teknisk • 1. etasje • SVG</span>
             <img src="assets/images/drawings/plan_teknisk_1etg.svg" alt="Teknisk føringsplan 1. etasje" class="drawing-img" loading="lazy">
@@ -670,7 +697,7 @@
         </div>
 
         <!-- Teknisk Føring 2. etg -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_teknisk_2etg.svg', 'Teknisk føringsplan — 2. etasje (SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Teknisk • 2. etasje • SVG</span>
             <img src="assets/images/drawings/plan_teknisk_2etg.svg" alt="Teknisk føringsplan 2. etasje" class="drawing-img" loading="lazy">
@@ -682,7 +709,7 @@
         </div>
 
         <!-- Teknisk Føring Loft -->
-        <div class="drawing-card" data-cat="gemini plan-ny">
+        <div class="drawing-card" data-cat="gemini plan-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/plan_teknisk_loft.svg', 'Teknisk føringsplan — Loftsetasje (SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Teknisk • Loft • SVG</span>
             <img src="assets/images/drawings/plan_teknisk_loft.svg" alt="Teknisk føringsplan Loft" class="drawing-img" loading="lazy">
@@ -698,7 +725,7 @@
         <!-- =============================================================== -->
 
         <!-- Alle 4 Fasader — Liten Variant (11,66 m • 6×3 m ALT 4 • 1:100) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini fasade fasade-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini fasade fasade-ny liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/fasader_konsolidering_alle4.png', 'BYGGESAKSTEGNING 1:100 — Liten Variant (11,66 m • 6×3 m ALT 4 • NV Glass • 3,04 m Syd m/ 2 søyler • Alle 4 fasader)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 1:100 Byggesak • Alle 4 Fasader (Liten 11,66 m • 6×3 m ALT 4)</span>
             <img src="assets/images/drawings/fasader_konsolidering_alle4.png" alt="Målsatte 1:100 fasadetegninger alle 4 fasader for Liten variant (11,66 m)" class="drawing-img" loading="lazy">
@@ -710,7 +737,7 @@
         </div>
 
         <!-- Alle 4 Fasader — Stor Variant (14,70 m • 6×3 m ALT 4 • Møne 8,38 m • 4-deling Øst • 1:100) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini fasade fasade-ny">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini fasade fasade-ny studie stor">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/fasader_stor_variant_alle4.png', 'BYGGESAKSTEGNING 1:100 — Stor Variant (14,70 m • 6×3 m ALT 4 • 4-deling Øst • Møne 8,38 m • Uflyttet pipe)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 1:100 Byggesak • Alle 4 Fasader (Stor 14,70 m • 4-deling Øst)</span>
             <img src="assets/images/drawings/fasader_stor_variant_alle4.png" alt="Målsatte 1:100 fasadetegninger alle 4 fasader for Stor variant (14,70 m)" class="drawing-img" loading="lazy">
@@ -722,7 +749,7 @@
         </div>
 
         <!-- 3D-modell Tomt & Tun med Garasjer (Liten vs. Stor) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini modell3d perspektiv">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini modell3d perspektiv studie">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/modell_3d_tun_med_garasjer.png', '3D Tomt & Tun — Eksist. G1 + Bøk + Ny 6,9×9,9 Garasje (boddør mot sør) • Liten (11,66 m) vs. Stor (14,70 m)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> 3D Tomt &amp; Tun • Liten vs. Stor + Garasjer</span>
             <img src="assets/images/drawings/modell_3d_tun_med_garasjer.png" alt="3D-modell av tomt og tun med begge garasjer og bøk for Liten og Stor variant" class="drawing-img" loading="lazy">
@@ -734,7 +761,7 @@
         </div>
 
         <!-- 3D-modell Adkomst Nord (N) -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini modell3d perspektiv">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini modell3d perspektiv liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_nord.svg', 'Gemini - generert — 3D-modell Adkomst Nord (N • øyehøyde • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • Adkomst Nord (N) • SVG</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_nord.svg" alt="3D-modell Adkomst Nord" class="drawing-img" loading="lazy">
@@ -746,7 +773,7 @@
         </div>
 
         <!-- 3D-perspektiver — Alle 4 Hjørner -->
-        <div class="drawing-card drawing-card-wide" data-cat="gemini modell3d perspektiv">
+        <div class="drawing-card drawing-card-wide" data-cat="gemini modell3d perspektiv liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_alle4.svg', 'Gemini - generert — Eksakte 3D-modeller fra alle 4 hjørner (SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D Alle 4 hjørner • SVG</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_alle4.svg" alt="3D-modeller alle 4 hjørner" class="drawing-img" loading="lazy">
@@ -758,7 +785,7 @@
         </div>
 
         <!-- 3D Nordvest -->
-        <div class="drawing-card" data-cat="gemini modell3d perspektiv">
+        <div class="drawing-card" data-cat="gemini modell3d perspektiv liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_nv.svg', 'Gemini - generert — 3D-modell Nordvest (NV • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D NV • SVG</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_nv.svg" alt="3D-modell Nordvest" class="drawing-img" loading="lazy">
@@ -770,7 +797,7 @@
         </div>
 
         <!-- 3D Nordøst -->
-        <div class="drawing-card" data-cat="gemini modell3d perspektiv">
+        <div class="drawing-card" data-cat="gemini modell3d perspektiv liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_no.svg', 'Gemini - generert — 3D-modell Nordøst (NØ • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D NØ • SVG</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_no.svg" alt="3D-modell Nordøst" class="drawing-img" loading="lazy">
@@ -782,7 +809,7 @@
         </div>
 
         <!-- 3D Sørvest -->
-        <div class="drawing-card" data-cat="gemini modell3d perspektiv">
+        <div class="drawing-card" data-cat="gemini modell3d perspektiv liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_sv.svg', 'Gemini - generert — 3D-modell Sørvest (SV • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D SV • SVG</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_sv.svg" alt="3D-modell Sørvest" class="drawing-img" loading="lazy">
@@ -794,7 +821,7 @@
         </div>
 
         <!-- 3D Sørøst -->
-        <div class="drawing-card" data-cat="gemini modell3d perspektiv">
+        <div class="drawing-card" data-cat="gemini modell3d perspektiv liten">
           <div class="drawing-img-wrapper" onclick="openLightbox('assets/images/drawings/perspektiv_3d_konsolidering_so.svg', 'Gemini - generert — 3D-modell Sørøst (SØ • SVG)')">
             <span class="drawing-badge badge-new"><svg class="ag-icon ag-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#antigravity-icon"/></svg> Gemini - generert • 3D SØ • SVG</span>
             <img src="assets/images/drawings/perspektiv_3d_konsolidering_so.svg" alt="3D-modell Sørøst" class="drawing-img" loading="lazy">
@@ -1447,7 +1474,7 @@
     }
 
     // Vis Gemini - generert utkast som standard ved sidelasting
-    filterDrawings('gemini');
+    filterDrawings('liten');
 
     let lbScale = 1, lbTx = 0, lbTy = 0, lbDrag = false, lbSx = 0, lbSy = 0;
 
