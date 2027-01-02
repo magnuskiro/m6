@@ -9,11 +9,11 @@
 
 ## 1. Hovedkonklusjon: Er det mulig å bygge Det Store Alternativet?
 
-* **Nøkkelferdig `STOR` på én gang (`~6 990 000 kr` brutto / `~6 339 000 kr` netto uten buffer):** **NEI** — sprenger 5,0 mill.-målet med `+1,3 til +2,0 mill. kr` (inkl. buffer). Alle `+63 m²` merareal (`218 → 281 m²`) er 100 % nybygg/påkostning (`Faktura B`, `0 %` skattefradrag).
+* **Nøkkelferdig `STOR` på én gang (`~6 990 000 kr` brutto / `~6 090 400 kr` netto uten buffer):** **NEI** — sprenger 5,0 mill.-målet med `+1,1 til +1,8 mill. kr` (inkl. buffer). Alle `+63 m²` merareal (`218 → 281 m²`) er 100 % nybygg/påkostning (`Faktura B`, `0 %` skattefradrag).
 * **Etappe-delt `STOR` Rev 2 — «Full kjeller nord/sør + Tett bygg + Ferdig 2. etg (`135 m²` m/ Bad VEST & urørt 2020-kjøkken i `2.06`) → Bo oppe mens 1. etg fullføres selv»:** **JA — TEKNISK OG ØKONOMISK MULIG**, med **full kjeller både i nord (`ALT 4`) og sør (`U.13` `21,6 m²`) LÅST inne**:
-  1. **Etappe 1 (til innflytting i `135 m²` 2. etg høst 2028):** `5 875 000 kr` brutto → `5 540 000 kr` kontant (etter `-280 k` egeninnsats & `-55 k` direkte) → **`4 966 000 kr` netto** etter `-517 k` (22 % skatt før innflytting) og `-57 k` Enova *(med 10 % buffer: `~5,52 mill. kr` netto)*.
-  2. **Etappe 2 (egeninnsats 1. etg `~115 m²` i 2028–2030 + flytte 2020 Sigdal-kjøkken ned i vinkelkjøkkenet m/ `220×120` Ø–V øy + fagfolk på Bad 1F/rør/el):** **`~860 000 kr`** (hvorav skatte-/Enova-tilbakebetalingen på `~574 k` våren 2029 dekker ca. to tredjedeler!).
-  3. **Total ferdig `281 m²` drømmevilla (med 5 soverom + full kjeller nord/sør!):** **`~5 826 000 kr` netto** (spart `~500–600 000 kr` skattefritt vs. nøkkelferdig!).
+  1. **Etappe 1 (til innflytting i `135 m²` 2. etg høst 2028):** `5 875 000 kr` brutto → `5 540 000 kr` kontant (etter `-280 k` egeninnsats & `-55 k` direkte) → **`4 992 400 kr` netto** etter `-490 600 kr` (22 % skatt på `2 230 000 kr` konservativ kjerne før innflytting) og `-57 000 kr` Enova *(med 10 % buffer: `~5,55 mill. kr` netto)*.
+  2. **Etappe 2 (egeninnsats 1. etg `~115 m²` i 2028–2030 + flytte 2020 Sigdal-kjøkken ned i vinkelkjøkkenet m/ `220×120` Ø–V øy + fagfolk på Bad 1F/rør/el):** **`~860 000 kr`** (hvorav skatte-/Enova-tilbakebetalingen på `~548 k` våren 2029 dekker nærmere to tredjedeler!).
+  3. **Total ferdig `281 m²` drømmevilla (med 5 soverom + full kjeller nord/sør!):** **`~5 852 400 kr` netto** (spart `~500–600 000 kr` skattefritt vs. nøkkelferdig!).
 
 ---
 
@@ -22,35 +22,34 @@
 | Nøkkeltall (inkl. 25 % mva) | Liten `ALT 4` (`218 m²`) | Stor Nøkkelferdig (`281 m²`) | **Stor Etappe-delt — Etappe 1** | **+ Etappe 2 (1F selv)** |
 |---|---:|---:|---:|---:|
 | **Ferdig boligareal ved innflytting** | `218 m²` (1F + 2F) | `281 m²` (1F + 2F) | **`135 m²` (hele 2F + Hall/Groventré 1F)** | **`+115 m²` (1F ferdig → `281 m²`)** |
-| **Brutto entreprenører** | `5 660 000 kr` | `6 990 000 kr` | **`5 885 000 kr`** | `~860 000 kr` *(mat. + våtrom/rør/el)* |
+| **Brutto entreprenører** | `5 660 000 kr` | `6 990 000 kr` | **`5 875 000 kr`** | `~860 000 kr` *(mat. + våtrom/rør/el)* |
 | **Egeninnsats & direkte innkjøp** | `-275 000 kr` (~205 t) | `-275 000 kr` (~205 t) | **`-335 000 kr`** *(~280 t)* | *~400 t (spart ~350 k i arbeid!)* |
-| **Kontantutlegg før skatt/Enova** | `5 385 000 kr` | `6 715 000 kr` | **`5 550 000 kr`** | `~860 000 kr` |
-| **22 % skatt (utført FØR innflytting!) + Enova** | `-651 000 kr` | `-651 000 kr` | **`-574 000 kr`** | `0 kr` *(etter innflytting)* |
-| **NETTO (eks. 10 % buffer)** | **`4 734 000 kr`** | `6 064 000 kr` | **`4 976 000 kr`** | **`→ Totalt 5 836 000 kr`** |
-| **NETTO (inkl. 10 % buffer)** | `5 273 000 kr` | `6 736 000 kr` | **`5 531 000 kr`** | **`→ Totalt ~6,39 mill. kr`** |
+| **Kontantutlegg før skatt/Enova** | `5 385 000 kr` | `6 715 000 kr` | **`5 540 000 kr`** | `~860 000 kr` |
+| **22 % skatt (utført FØR innflytting!) + Enova** | `-624 600 kr` | `-624 600 kr` | **`-547 600 kr`** | `0 kr` *(etter innflytting)* |
+| **NETTO (eks. 10 % buffer)** | **`4 760 400 kr`** | `6 090 400 kr` | **`4 992 400 kr`** | **`→ Totalt 5 852 400 kr`** |
+| **NETTO (inkl. 10 % buffer)** | `5 298 900 kr` | `6 761 900 kr` | **`5 546 400 kr`** | **`→ Totalt ~6,41 mill. kr`** |
 
 ---
 
 ## 3. Pakke-for-pakke budsjett for `STOR` (Etappe 1 vs. Etappe 2)
 
-Forutsetninger som holder `STOR` nede på `5,885M` brutto i Etappe 1:
-- **Isolert plate på mark / ringmur under `+3,04 m` sør-tilbygg og `6,10 m` vestfløy** *(sparer `~140 000 kr` vs. full utgravd betongkjeller under hele `8,66 × 3,04 m` sør)*.
-- **2 hvite søyler under `9,0 m²` Syd-veranda** *(sparer `~65 000 kr` vs. utkraget 0-stolper stålbjelke + kuldebrobrytere — kan evt. velges som tilvalg!)*.
+Forutsetninger som holder `STOR` nede på `5,875M` brutto i Etappe 1 (Rev 2 — med **FULL KJELLER både i nord `ALT 4` og sør `U.13` `21,6 m²` LÅST inne**, 2 hvite søyler under Syd-veranda, og **urørt 2020-kjøkken i `2.06`** i Etappe 1):
 - **NV glassbalkong (`+150 k`) og 3× øst-lysgraver (`Opsjon L +125 k`)** holdes som valgfrie opsjoner.
+- **Konservativt vedlikeholdsgrunnlag (`2 230 000 kr` i Etappe 1):** Utvendig VA (fornyet 2023), 2020 Sigdal-kjøkken 2F (`0 kr`), 2017+ el-anlegg (kun rent el-følge `50 k`) og >2017 gulvvarme 2F holdes 100 % utenfor! *I tillegg avklares `~95 k` for teknisk rom `U.11` & 2009 rør-i-rør/radiator-omlegging med advokat!*
 
 | Pakke | Omfang i `STOR` Etappe 1 (til innflytting 2F høst 2028) | Etappe 1 (Brutto) | Faktura A (Før innfl.) | Etappe 2 (1F 2029–30) |
 |---|---|---:|---:|---:|
 | **`DP00+01`** | Søknad + tyngre RIB (`6,1 m` ståldrager `X=0`, mønedrager `X=4,33`, 36,8° vest-tverrgavl ved pipe) | `265 000 kr` | `85 000 kr` | `0 kr` |
-| **`DP02`** | Basisrigg, drenering, **ny `32 mm` PE100 vannledning SV (`U.08` grop m/ 6–8 m kveil → `U.11` + `2×Ø110` sør)**, `ALT 4` nord-kjeller, riving utlutt sør-mur + isolert plate/ringmur sør & vest | `1 075 000 kr` | `425 000 kr` | `0 kr` |
+| **`DP02`** | **LÅST FULL KJELLER NORD & SØR:** Basisrigg, drenering, **gjenværende 1946 kobber-vannledning SV → `32 mm` PE100 (`U.08` → `U.11` + `2×Ø110`; øvrig VA fornyet 2023 holdes utenfor!)**, `ALT 4` nord-kjeller, full `21,6 m²` `U.13` sør-kjeller m/ `M11` dør SØ + `6,1 m` vest-fundament | `1 095 000 kr` | `425 000 kr` | `0 kr` |
 | **`DP03A`** | Tømrer `STOR` komplett råbygg (`+63 m²`), 32,7° + 36,8° tak (uflyttet pipe), `240 mm` krysslektet trefiber, kledning, Syd-veranda m/ 2 søyler *(0-stolper `+65 k` • NV-balkong `+150 k`)* | `1 755 000 kr` | `620 000 kr` | `0 kr` |
-| **`DP03B`** | Alle vinduer & dører `STOR` (4-deling øst, speilet vest, 6,1 m vestfløy, `M11` dører, `2×` Velux i trapp) | `500 000 kr` | `295 000 kr` | `0 kr` |
+| **`DP03B`** | Alle vinduer & dører `STOR` Rev 2 (4-deling øst, speilet vest, 6,1 m vestfløy, `M11` dører, `2×` Velux i trapp • uten vindu over Vindfang-benk) | `490 000 kr` | `295 000 kr` | `0 kr` |
 | **`DP03C`** | Taktekking `~240 m²` (32,7° + 36,8°), gradrenner, svarte renner & 2-løps pipebeslag på syd-tak vestfløy | `375 000 kr` | `235 000 kr` | `0 kr` |
-| **`DP04-RØR`** | Del 1 kjeller + alle stammer + komplett Bad 2F + **midlertidig kjøkkenstikk i `Sov 2` (vegg mot Bad 2F!)** + VBV 2F + klargjorte rør/stikk 1F | `460 000 kr` | `330 000 kr` | `150 000 kr` *(sluttmont. Bad 1F/WC/kjøk)* |
-| **`DP04-EL`** | Del 1 `400V` + komplett 2F + Hall/Groventré 1F + skjulte trekkerør/Cat6A 1F | `320 000 kr` | `50 000 kr` | `95 000 kr` *(sluttmont. 1F)* |
+| **`DP04-RØR`** | Del 1 kjeller + **fornyelse av ALLE originale 1947 varme-tilførselsrør (80 år!)** + Bad/Vask 2F VEST + urørt 2020-kjøkken i `2.06` + klargjort 1F *(2023 VA & >2017 gulvvarme 2F holdes utenfor; teknisk rom `U.11` & 2009 rør-i-rør/radiatorer i Kat. B advokatsjekk!)* | `440 000 kr` | `210 000 kr` | `150 000 kr` *(sluttmont. Bad 1F/WC/kjøk)* |
+| **`DP04-EL`** | Del 1 `400V` + komplett 2F + Hall/Groventré 1F + skjulte trekkerør/Cat6A 1F *(alt el oppgradert siden 2017 → kun rent el-følgearbeid `~50 k` i Faktura A!)* | `320 000 kr` | `50 000 kr` | `95 000 kr` *(sluttmont. 1F)* |
 | **`DP04-VENT`** | Aggregat `U.12` + stammer + komplett 2F + klargjorte stikk 1F | `195 000 kr` | `0 kr` | `40 000 kr` *(ventiler/innreg. 1F)* |
-| **`DP06`** | **Komplett ferdig 2. etg (`135 m²`) + alle 3 trapper:** Hovedsov `15,4`, Walk-in `4,6`, Bad 2F `7,0`, Sov 2 `14,6` (midl. kjøkken), Sov 3 `11,5`, Vestfløy `32`, Sørstue `22` | `795 000 kr` | `310 000 kr` | `15 000 kr` *(flikk `Sov 2` etter kjøkkenflytt)* |
-| **`DP05`** | **Etappe 1:** Kun Hall (`9,4`), Sluse (`2,3`), Groventré (`6,2`) & Trapp 1F + støvskille mot 1F råbygg.<br>**Etappe 2 (1F selv):** Materialer 1F (`~185 k`) + **100 % gjenbruk 2020 Sigdal Scala (`~115 k`)** + Bad 1F/WC bygg/flis (`~260 k`) | `145 000 kr` | `0 kr` *(utsettes)* | `560 000 kr` |
-| **SUM** | | **`5 885 000 kr`** | **`2 350 000 kr`** | **`860 000 kr`** |
+| **`DP06`** | **Komplett ferdig 2. etg (`135 m²`) + alle 3 trapper:** Hovedsov `15,4`, nedslitt 2009-utleiebad (~19 år) → Bad/Vask `6,5` VEST, urørt 2020-kjøkken i `2.06` (`0 kr` vedl.) → Sov 2, Sov 3 `14,6`, Sov 4 `11,5` + alle nedslitte 2F-overflater | `795 000 kr` | `310 000 kr` | `15 000 kr` *(flikk `Sov 2` etter kjøkkenflytt)* |
+| **`DP05`** | **Etappe 1:** Kun Hall (`9,4`), Sluse (`2,3`), Groventré (`6,0`) & Trapp 1F + støvskille mot 1F råbygg.<br>**Etappe 2 (1F selv):** Materialer 1F (`~185 k`) + **100 % gjenbruk 2020 Sigdal Scala (`~115 k`)** + Bad 1F/WC bygg/flis (`~260 k`) | `145 000 kr` | `0 kr` *(utsettes)* | `560 000 kr` |
+| **SUM** | | **`5 875 000 kr`** | **`2 230 000 kr`** | **`860 000 kr`** |
 
 ---
 
@@ -72,6 +71,6 @@ Forutsetninger som holder `STOR` nede på `5,885M` brutto i Etappe 1:
 ## 5. Kritiske sjekkpunkter & Go / No-Go før beslutning
 
 1. **Midlertidig brukstillatelse (`PBL § 21-10`):** Helt uproblematisk høsten 2028 så lenge 2. etg har godkjent rømning, ferdig Bad 2F, midlertidig kjøkken i `Sov 2` og ferdig trapp/inngang 1F med brann-/støvskille (`EI60`-klar dør i 2. etg hall). Ferdigattest tas når 1. etg er ferdig.
-2. **Skatt på vedlikehold (`Faktura A`):** Ca. `86 %` av vedlikeholdsgrunnlaget (`~2,35 mill. kr` av `2,73 mill. kr`) gjennomføres **før innflytting høsten 2028** (og gir `~517 000 kr` i 22 % fradrag). Kun Bad 1F bygg/flis og 1F overflater utsettes (`~75 k` tapt skattefradrag mot `~550–650 k` spart i arbeidspenger/kontantbehov!).
+2. **Skatt på vedlikehold (`Faktura A`):** Ca. `85 %` av vedlikeholdsgrunnlaget (`~2,23 mill. kr` av `2,61 mill. kr` konservativ kjerne) gjennomføres **før innflytting høsten 2028** (og gir `~490 600 kr` i 22 % fradrag + `57 000 kr` Enova = `~547 600 kr`). Kun Bad 1F bygg/flis og 1F overflater utsettes (`~77 k` tapt skattefradrag mot `~550–650 k` spart i arbeidspenger/kontantbehov!). *(I tillegg avklares `~95 k` for teknisk rom `U.11` & 2009 rør-i-rør/radiator-omlegging m/ advokat!)*
 3. **Tidskostnad for familien:** Regn nøkternt med **`~280 t` før innflytting** + **`~350–450 t` i 1. etg over 12–18 mnd etter innflytting** (`6–8 timer/uke`). Det er fullt overkommelig fordi hele 2. etg (`135 m²`) er ferdig, ryddig og støvfri!
 4. **Anbuds-test (Go / No-Go):** Hent inn **parallelle priser** fra tømrer (`DP03A`) og graver (`DP02`) på både `Liten ALT 4` og `STOR` (samme grunnmodell!). Dersom `STOR` Etappe 1 brutto lander **under `~6,0 mill. kr`** (før egeninnsats/skatt), er `STOR` gjennomførbart — lander det over `~6,3 mill. kr`, er `Liten ALT 4` (forberedt for fremtidig utvidelse i sør) det tryggeste valget.
