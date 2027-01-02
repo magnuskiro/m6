@@ -34,8 +34,8 @@ OUT_DIR = "/home/kiro/repos/m6/assets/images/drawings"
 L = 1470.0                  # Y_3d = 0 (South) .. 1470 (North)
 W = 866.0                   # X = 0 (West) .. 866 (East)
 RX = 433.0
-WY1, WY2 = 455.0, 1065.0    # Plan Y=405..1015 (flukter eksist. 1947 kjellermur!) -> Y_3d=455..1065!
-WMID = 760.0                # +7 cm NORTH of unmoved 1947 chimney (Y_3d=698..753)!
+WY1, WY2 = 505.0, 1045.0    # Plan Y=425..965 (flukter eksist. U.10 nord, forkortet -75 cm sør -> 5,40 m!) -> Y_3d=505..1045!
+WMID = 775.0                # +7 cm NORTH of laser 1947 chimney (Y_3d=713..768)!
 WD = 300.0
 OV = 55.0
 Z2 = 320.0
@@ -43,15 +43,15 @@ ZE = 610.0
 T = math.tan(math.radians(32.7))
 ZR = ZE + 433.0 * T         # 888,0 cm
 ZRW = ZR - 50.0             # 838,0 cm (KUN 50 cm lavere enn hovedmøne 8,88 m!)
-T_WING = (ZRW - ZE) / 305.0 # 228 / 305 = 0.74754 (36,78° maksimert vest-tverrgavl!)
+T_WING = (ZRW - ZE) / 270.0 # 228 / 270 = 0.84444 (40,2° maksimert 5,40 m vest-tverrgavl!)
 XV = (ZRW - ZE) / T         # 355,1 cm (78 cm vest for hovedmøne 433!)
 ZOV = ZE - OV * T
-OV_Y = OV * (T / T_WING)    # 47,2 cm (eksakt møte i takfot-høyde ZOV!)
+OV_Y = OV * (T / T_WING)    # 41,8 cm (eksakt møte i takfot-høyde ZOV!)
 
-# EXACT LASER-VERIFIED UNMOVED 1947 CHIMNEY (X = 135..230, Y_plan = 717..772 -> Y_3d = 698..753!)
-# Sits 100 % ON THE SOUTH ROOF SLOPE (syd-taket) of the 6,10 m west cross-gable (+7 cm clear of ridge 760, +46 cm clear of valley!)
+# EXACT LASER-VERIFIED UNMOVED 1947 CHIMNEY (X = 135..230 incl. 17 cm tilluft øst, Y_plan = 702..757 -> Y_3d = 713..768!)
+# Sits 100 % ON THE SOUTH ROOF SLOPE (syd-taket) of the 5,40 m west cross-gable (+7 cm clear of ridge 775, +26,4 cm perp clear of valley!)
 CH_X1, CH_X2 = 135.0, 230.0
-CH_Y1, CH_Y2 = 698.0, 753.0
+CH_Y1, CH_Y2 = 713.0, 768.0
 CH_TOP = 928.0              # +90 cm over 8,38 m tverrgavl-møne (+40 cm over 8,88 m hovedmøne!)
 
 # ALT 4 North Addition (6,00 × 3,30 m utv. = ~3,00 m innv.: Y = 1470 .. 1800)
@@ -146,6 +146,8 @@ def add_stor_house(sc: Scene3D, view: str):
         for ya, yb in [(126, 246), (1224, 1344)]:
             add_kors_west(sc, 0, ya, yb, 130, 270, single=False, layer=2.4)
             add_kors_west(sc, 0, ya, yb, 410, 550, single=False, layer=2.4)
+        # Master Bad 2F 90×140 west window (Y_plan=298..388 -> Y_3d=1082..1172, 100 % free north of 5,40 m wing!)
+        add_kors_west(sc, 0, 1082, 1172, 410, 550, single=False, layer=2.4)
 
     # East wall (X=W, Y=0..L) — 4 EQUAL SYMMETRICAL WINDOW AXES + 4 BASEMENT LIGHTWELLS!
     if view in ("no", "so"):
@@ -314,17 +316,17 @@ def add_stor_house(sc: Scene3D, view: str):
             sc.add_line((-WD + 2, by_n - 2, 424), (0, by_n - 2, 424), stroke="#1e293b", sw=2.3, layer=6.9)
             sc.add_line((-WD + 2, WY2, 424), (-WD + 2, by_n - 2, 424), stroke="#1e293b", sw=2.3, layer=6.9)
 
-        # Cross-wing West Gable Wall (X=-300, Y=430..1040)
+        # Cross-wing West Gable Wall (X=-300, Y_3d=505..1045 = 5,40 m!)
         sc.add_poly([(-WD, WY1, 0), (-WD, WY2, 0), (-WD, WY2, 40), (-WD, WY1, 40)], "#64748b", stroke="#334155", sw=1.2, layer=7.6)
         sc.add_poly([(-WD, WY1, 40), (-WD, WY2, 40), (-WD, WY2, ZE), (-WD, WMID, ZRW), (-WD, WY1, ZE)],
                     "#ffffff", stroke="#0f172a", sw=1.8, layer=7.6)
         sc.add_siding_west(-WD, WY1, WY2, 40, ZE, step=28, layer=7.62)
-        add_kors_west(sc, -WD, WY1 + 79, WY1 + 199, 130, 270, single=False, layer=8.0)
-        g3.add_kors_west_door(sc, -WD, WY1 + 225, WY1 + 385, 42, 270, layer=8.0)
-        add_kors_west(sc, -WD, WY1 + 411, WY1 + 531, 130, 270, single=False, layer=8.0)
-        for wy in [WY1 + 79, WY1 + 245, WY1 + 411]:
+        add_kors_west(sc, -WD, WY1 + 45, WY1 + 165, 130, 270, single=False, layer=8.0)
+        g3.add_kors_west_door(sc, -WD, WY1 + 190, WY1 + 350, 42, 270, layer=8.0)
+        add_kors_west(sc, -WD, WY1 + 375, WY1 + 495, 130, 270, single=False, layer=8.0)
+        for wy in [WY1 + 45, WY1 + 210, WY1 + 375]:
             add_kors_west(sc, -WD, wy, wy + 120, 410, 550, single=False, layer=8.0)
-        # Cross-wing roof slopes (36,8° maximized ridge +8,38 m = ONLY 50 cm below main ridge +8,88 m!)
+        # Cross-wing roof slopes (40,2° maximized ridge +8,38 m = ONLY 50 cm below main ridge +8,88 m!)
         s_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY1 - OV_Y, ZOV), (-WD - OV, WY1 - OV_Y, ZOV)]
         n_sl = [(-WD - OV, WMID, ZRW), (XV, WMID, ZRW), (-OV, WY2 + OV_Y, ZOV), (-WD - OV, WY2 + OV_Y, ZOV)]
         far_sl, near_sl = (n_sl, s_sl) if view == "sv" else (s_sl, n_sl)
@@ -332,18 +334,18 @@ def add_stor_house(sc: Scene3D, view: str):
         sc.add_poly(near_sl, "#1e293b", stroke="#0f172a", sw=1.8, layer=8.6)
         sc.add_line((-WD - OV, WMID, ZRW), (XV, WMID, ZRW), stroke="#475569", sw=2.0, layer=8.7)
 
-    # 5. UNMOVED EXISTING 1947 CHIMNEY (X=135..230, Y_3d=695..750, Z_top=928)
+    # 5. UNMOVED EXISTING 1947 CHIMNEY (X=135..230, Y_3d=713..768, Z_top=928)
     add_stor_chimney(sc, view)
 
 
 def build_stor_3d(view: str, PW=1400, PH=900):
     configs = {
         "nv": ((-2950.0, 3950.0, 1040.0), (160.0, 880.0, 320.0), (-0.68, 0.50, 0.53),
-               "NORDVEST (NV) — STOR 14,70 m • LÅST ALT 4 øst (hel vegg Vindfang) + 1,59 m NV glass + Møne 8,38 m"),
+               "NORDVEST (NV) — STOR 14,70 m • LÅST ALT 4 øst + 5,40 m vestfløy + 1,79 m NV glass"),
         "no": ((3550.0, 4050.0, 1040.0), (420.0, 840.0, 320.0), (0.72, 0.46, 0.52),
                "NORDØST (NØ) — STOR 14,70 m • 4-deling øst (4 vinduer/etg + 4 Velux) + LÅST ALT 4 øst"),
         "sv": ((-2950.0, -2450.0, 1040.0), (200.0, 560.0, 320.0), (-0.72, -0.50, 0.48),
-               "SØRVEST (SV) — STOR 14,70 m • Uflyttet 1947-pipe (+7 cm klar møne!) + 2 søyler Syd m/ GLASS!"),
+               "SØRVEST (SV) — STOR 14,70 m • 5,40 m vestfløy + Laser-pipe (+7 cm møne / +26,4 cm renne) + 2 søyler GLASS!"),
         "so": ((3550.0, -2550.0, 1040.0), (380.0, 560.0, 320.0), (0.58, -0.62, 0.53),
                "SØRØST (SØ) — STOR 14,70 m • 2 søyler Syd-veranda m/ GLASS + 4-deling øst + 4 Velux"),
     }
@@ -375,8 +377,8 @@ def main():
         f'<rect width="{CW}" height="{CH}" fill="#faf9f6"/>',
         f'<rect x="0" y="0" width="{CW}" height="110" fill="#0f172a"/>',
         f'<rect x="0" y="104" width="{CW}" height="6" fill="#059669"/>',
-        f'<text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">{esc("STOR VARIANT (ALT 4 6×3 m) — 3D-PERSPEKTIVER ALLE 4 HJØRNER (4,30 | 6,10 | 4,30 m = 14,70 m)")}</text>',
-        f'<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("Komplett 6,00×3,30 m ALT 4 nord • 4-deling øst (4 vinduer/etg + 4 Velux) • Møne vest 8,38 m (-50 cm) • Uflyttet 1947-pipe på syd-tak • 1,84 m NV glass • 0-stolper Syd")}</text>',
+        f'<text x="48" y="48" font-size="34" font-weight="800" fill="#ffffff">{esc("STOR VARIANT REV 4 (ALT 4 6×3 m) — 3D-PERSPEKTIVER ALLE 4 HJØRNER (4,25 | 5,40 | 5,05 = 14,70 m)")}</text>',
+        f'<text x="48" y="88" font-size="18.5" font-weight="500" fill="#cbd5e1">{esc("LÅST ALT 4 øst • 5,40 m vestfløy (40,2°, møne 8,38 m) • Laser-pipe (2 løp + tilluft øst: +7 cm møne / +26,4 cm gradrenne!) • 2 søyler + glass Syd • 1,79 m NV glass")}</text>',
     ]
     positions = [("nv", 28, 132), ("no", 1452, 132), ("sv", 28, 1056), ("so", 1452, 1056)]
     for v, tx, ty in positions:

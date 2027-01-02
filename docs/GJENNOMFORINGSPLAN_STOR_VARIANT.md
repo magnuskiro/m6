@@ -1,9 +1,11 @@
-# Økonomi- & Gjennomføringsplan — Det Store Alternativet (`STOR VARIANT • 281 m² BRA`)
+# Økonomi- & Gjennomføringsplan — Det Store Alternativet (`STOR VARIANT REV 4 • ~277 m² BRA`)
 
 **Prosjekt:** Myrteveien 6, 3152 Tolvsrød (Gnr. 140 / Bnr. 371)  
-**Modell:** `STOR VARIANT (ALT 4 • 4,30 | 6,10 | 4,30 m = 14,70 × 8,66 m + 6,10 × 3,00 m vestfløy i 2 etg)`  
+**Modell:** `STOR VARIANT REV 4 (LÅST ALT 4 øst • 4,25 | 5,40 | 5,05 m = 14,70 × 8,66 m + 5,40 × 3,00 m vestfløy i 2 etg)`  
+**Pipe & tak:** Laser-oppmålt 1947-pipe (`X=1,35..2,30`, `Y=7,02..7,57`, 2 løp + 17 cm tilluft øst 100 % gjenbrukt!) → vestfløy forkortet i syd til `5,40 m` (`Y=4,25..9,65`, flukter `U.10` i nord, `40,2°`, møne `8,38 m` = `-50 cm`) → **`+7 cm` klar møne (`Y=6,95`) og `+26,4 cm` vinkelrett klar sør-gradrenna**!  
+**2. etasje:** Issue #50 **Master Bad (`10,6 m²` + `2,0 m` innfelt gangskap)**, urørt 2020-kjøkken i `2.06` → 4 soverom øst, og 2 helt lukkbare stuer (`19,5 m²` Veststue/Bibliotek + `25,5 m²` TV-stue/Sørstue) med rett skillevegg `Y=9,65` og egne dører!  
 **Interaktiv kalkulator & tegninger:** [myrteveien.no/stor.html](https://myrteveien.no/stor.html)  
-**Oppdatert plantegning (m/ 100 % gjenbruk 2020 Sigdal-kjøkken & ny SV vannledning):** [plan_stor_variant_1etg_2etg.pdf](../assets/images/drawings/plan_stor_variant_1etg_2etg.pdf)
+**Oppdatert plantegning Rev 4:** [plan_stor_variant_1etg_2etg.pdf](../assets/images/drawings/plan_stor_variant_1etg_2etg.pdf)
 
 ---
 
@@ -39,15 +41,15 @@ Forutsetninger som holder `STOR` nede på `5,875M` brutto i Etappe 1 (Rev 2 — 
 
 | Pakke | Omfang i `STOR` Etappe 1 (til innflytting 2F høst 2028) | Etappe 1 (Brutto) | Faktura A (Før innfl.) | Etappe 2 (1F 2029–30) |
 |---|---|---:|---:|---:|
-| **`DP00+01`** | Søknad + tyngre RIB (`6,1 m` ståldrager `X=0`, mønedrager `X=4,33`, 36,8° vest-tverrgavl ved pipe) | `265 000 kr` | `85 000 kr` | `0 kr` |
-| **`DP02`** | **LÅST FULL KJELLER NORD & SØR:** Basisrigg, drenering, **gjenværende 1946 kobber-vannledning SV → `32 mm` PE100 (`U.08` → `U.11` + `2×Ø110`; øvrig VA fornyet 2023 holdes utenfor!)**, `ALT 4` nord-kjeller, full `21,6 m²` `U.13` sør-kjeller m/ `M11` dør SØ + `6,1 m` vest-fundament | `1 095 000 kr` | `425 000 kr` | `0 kr` |
-| **`DP03A`** | Tømrer `STOR` komplett råbygg (`+63 m²`), 32,7° + 36,8° tak (uflyttet pipe), `240 mm` krysslektet trefiber, kledning, Syd-veranda m/ 2 søyler *(0-stolper `+65 k` • NV-balkong `+150 k`)* | `1 755 000 kr` | `620 000 kr` | `0 kr` |
-| **`DP03B`** | Alle vinduer & dører `STOR` Rev 2 (4-deling øst, speilet vest, 6,1 m vestfløy, `M11` dører, `2×` Velux i trapp • uten vindu over Vindfang-benk) | `490 000 kr` | `295 000 kr` | `0 kr` |
-| **`DP03C`** | Taktekking `~240 m²` (32,7° + 36,8°), gradrenner, svarte renner & 2-løps pipebeslag på syd-tak vestfløy | `375 000 kr` | `235 000 kr` | `0 kr` |
-| **`DP04-RØR`** | Del 1 kjeller + **fornyelse av ALLE originale 1947 varme-tilførselsrør (80 år!)** + Bad/Vask 2F VEST + urørt 2020-kjøkken i `2.06` + klargjort 1F *(2023 VA & >2017 gulvvarme 2F holdes utenfor; teknisk rom `U.11` & 2009 rør-i-rør/radiatorer i Kat. B advokatsjekk!)* | `440 000 kr` | `210 000 kr` | `150 000 kr` *(sluttmont. Bad 1F/WC/kjøk)* |
+| **`DP00+01`** | Søknad + tyngre RIB (`5,4 m` ståldrager `X=0`, mønedrager `X=4,33`, `40,2°` vest-tverrgavl klar av laser-pipe) | `265 000 kr` | `85 000 kr` | `0 kr` |
+| **`DP02`** | **LÅST FULL KJELLER NORD & SØR:** Basisrigg, drenering, **gjenværende 1946 kobber-vannledning SV → `32 mm` PE100 (`U.08` → `U.11` + `2×Ø110`; øvrig VA fornyet 2023 holdes utenfor!)**, LÅST `ALT 4` nord-kjeller mot øst, full `21,6 m²` `U.13` sør-kjeller m/ `M11` dør SØ + `5,4 m` vest-fundament (`Y=4,25..9,65`, flukter `U.10` i nord!) | `1 095 000 kr` | `425 000 kr` | `0 kr` |
+| **`DP03A`** | Tømrer `STOR` komplett råbygg (`~277 m²`), `32,7°` + `40,2°` tak (laser-pipe `+7 cm` klar møne), `240 mm` krysslektet trefiber, kledning, Syd-veranda m/ 2 søyler + glass *(NV-balkong `+150 k`)* | `1 755 000 kr` | `620 000 kr` | `0 kr` |
+| **`DP03B`** | Alle vinduer & dører `STOR` Rev 4 (4-deling øst, `45|120|45|120|45|120|45` 5,40 m vestfløy, Bad 2F `90×140`, `M11` dører, `2×` Velux i trapp • hel vestvegg i Vindfang) | `490 000 kr` | `295 000 kr` | `0 kr` |
+| **`DP03C`** | Taktekking `~236 m²` (`32,7°` + `40,2°`), gradrenner, svarte renner & pipebeslag for full 2-løps + tilluft 1947-pipe (`+26,4 cm` klar sør-gradrenne!) | `375 000 kr` | `235 000 kr` | `0 kr` |
+| **`DP04-RØR`** | Del 1 kjeller + **fornyelse av ALLE originale 1947 varme-tilførselsrør (80 år!)** + Master Bad 2F (`10,6 m²`, rett over 1F Vaskerom/`U.11`!) + urørt 2020-kjøkken i `2.06` + klargjort 1F *(2023 VA & >2017 gulvvarme 2F holdes utenfor; teknisk rom `U.11` & 2009 rør-i-rør/radiatorer i Kat. B advokatsjekk!)* | `440 000 kr` | `210 000 kr` | `150 000 kr` *(sluttmont. Bad 1F/WC/kjøk)* |
 | **`DP04-EL`** | Del 1 `400V` + komplett 2F + Hall/Groventré 1F + skjulte trekkerør/Cat6A 1F *(alt el oppgradert siden 2017 → kun rent el-følgearbeid `~50 k` i Faktura A!)* | `320 000 kr` | `50 000 kr` | `95 000 kr` *(sluttmont. 1F)* |
 | **`DP04-VENT`** | Aggregat `U.12` + stammer + komplett 2F + klargjorte stikk 1F | `195 000 kr` | `0 kr` | `40 000 kr` *(ventiler/innreg. 1F)* |
-| **`DP06`** | **Komplett ferdig 2. etg (`135 m²`) + alle 3 trapper:** Hovedsov `15,4`, nedslitt 2009-utleiebad (~19 år) → Bad/Vask `6,5` VEST, urørt 2020-kjøkken i `2.06` (`0 kr` vedl.) → Sov 2, Sov 3 `14,6`, Sov 4 `11,5` + alle nedslitte 2F-overflater | `795 000 kr` | `310 000 kr` | `15 000 kr` *(flikk `Sov 2` etter kjøkkenflytt)* |
+| **`DP06`** | **Komplett ferdig 2. etg (`133 m²`) + alle 3 trapper:** Hovedsov `15,4`, nedslitt 2009-utleiebad (~19 år) → **Master Bad `10,6 m²` (Issue #50) + `2,0 m` gangskap**, urørt 2020-kjøkken i `2.06` (`0 kr` vedl.) → Sov 2, Sov 3 `13,8`, Sov 4 `12,3`, 2 lukkbare stuer + alle nedslitte 2F-overflater | `795 000 kr` | `310 000 kr` | `15 000 kr` *(flikk `Sov 2` etter kjøkkenflytt)* |
 | **`DP05`** | **Etappe 1:** Kun Hall (`9,4`), Sluse (`2,3`), Groventré (`6,0`) & Trapp 1F + støvskille mot 1F råbygg.<br>**Etappe 2 (1F selv):** Materialer 1F (`~185 k`) + **100 % gjenbruk 2020 Sigdal Scala (`~115 k`)** + Bad 1F/WC bygg/flis (`~260 k`) | `145 000 kr` | `0 kr` *(utsettes)* | `560 000 kr` |
 | **SUM** | | **`5 875 000 kr`** | **`2 230 000 kr`** | **`860 000 kr`** |
 
