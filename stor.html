@@ -596,36 +596,36 @@
       </span>
       <h2 style="margin:0.3rem 0 0.5rem; font-size:1.5rem;">Oppdaterte tegninger for Det Store Alternativet</h2>
       <div class="gallery-grid">
-        <div class="gallery-card" onclick="openLb('assets/images/drawings/plan_stor_variant_1etg_2etg.png', 'Stor Variant Rev 4 (277 m²) — 5,40 m vestfløy + Laser-pipe (+7 cm møne / +26,4 cm gradrenne) • Master Bad 2F 10,6 m² + 2m gangskap • 2 søyler + glass Syd')">
-          <img src="assets/images/drawings/plan_stor_variant_1etg_2etg.png" alt="Plantegning Stor Variant Rev 4">
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/plan_stor_variant_1etg_2etg.svg', 'Stor Variant Rev 4 (277 m²) — 5,40 m vestfløy + Laser-pipe (+7 cm møne / +26,4 cm gradrenne) • Master Bad 2F 10,6 m² + 2m gangskap • 2 søyler + glass Syd')">
+          <img src="assets/images/drawings/plan_stor_variant_1etg_2etg.svg" alt="Plantegning Stor Variant Rev 4">
           <div class="gallery-cap">
             <strong>Plantegning Stor Rev 4 (`277 m²`)</strong>
             <span>5,40 m vestfløy • Laser-pipe • Master Bad 2F `10,6 m²` + 2F oppryddet</span>
           </div>
         </div>
-        <div class="gallery-card" onclick="openLb('assets/images/drawings/studie_stor_nord_sentrert_vs_ost.png', 'Studie A — Nord-tilbygg: Mot Øst (ALT 4) vs. Sentrert (X=4,33) — Portrom, Bøk R=6m & Kottdør Hall 2F')">
-          <img src="assets/images/drawings/studie_stor_nord_sentrert_vs_ost.png" alt="Studie A Nord-tilbygg">
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/studie_stor_nord_sentrert_vs_ost.svg', 'Studie A — Nord-tilbygg: Mot Øst (ALT 4) vs. Sentrert (X=4,33) — Portrom, Bøk R=6m & Kottdør Hall 2F')">
+          <img src="assets/images/drawings/studie_stor_nord_sentrert_vs_ost.svg" alt="Studie A Nord-tilbygg">
           <div class="gallery-cap">
             <strong>Studie A: Nord Mot Øst vs. Sentrert</strong>
             <span>Portrom ute, bøk-margin &amp; kottdør fra Hall 2F</span>
           </div>
         </div>
-        <div class="gallery-card" onclick="openLb('assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.png', 'Studie B — Rekkverk (Glass vs. Tre), NV-balkong (Ingen / Liten / Stor) & Vestfløy 2,40 vs. 3,00 m')">
-          <img src="assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.png" alt="Studie B Balkong Rekkverk Vestdybde">
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.svg', 'Studie B — Rekkverk (Glass vs. Tre), NV-balkong (Ingen / Liten / Stor) & Vestfløy 2,40 vs. 3,00 m')">
+          <img src="assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.svg" alt="Studie B Balkong Rekkverk Vestdybde">
           <div class="gallery-cap">
             <strong>Studie B: Rekkverk, NV &amp; `2,40 m` Vest</strong>
             <span>Glass vs. Tre • 0/Liten/Stor NV • `2,40` vs. `3,00 m`</span>
           </div>
         </div>
-        <div class="gallery-card" onclick="openLb('assets/images/drawings/fasader_stor_variant_alle4.png', 'Fasader Stor Variant Rev 4 — 4,25 | 5,40 | 5,05 vest (40,2°, møne 8,38 m), 4-deling øst, laser-pipe 1947, 2 søyler + glass Syd')">
-          <img src="assets/images/drawings/fasader_stor_variant_alle4.png" alt="Fasader Stor Variant Rev 4">
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/fasader_stor_variant_alle4.svg', 'Fasader Stor Variant Rev 4 — 4,25 | 5,40 | 5,05 vest (40,2°, møne 8,38 m), 4-deling øst, laser-pipe 1947, 2 søyler + glass Syd')">
+          <img src="assets/images/drawings/fasader_stor_variant_alle4.svg" alt="Fasader Stor Variant Rev 4">
           <div class="gallery-cap">
             <strong>Alle 4 Fasader (`STOR REV 4`)</strong>
             <span>5,40 m vestfløy (møne 8,38 m) • Laser-pipe • 2 søyler + glass</span>
           </div>
         </div>
-        <div class="gallery-card" onclick="openLb('assets/images/drawings/sammenligning_liten_vs_stor_fasader.png', 'Sammenligning Liten ALT 4 (218 m²) vs. Stor Variant (281 m²)')">
-          <img src="assets/images/drawings/sammenligning_liten_vs_stor_fasader.png" alt="Sammenligning Liten vs Stor">
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/sammenligning_liten_vs_stor_fasader.svg', 'Sammenligning Liten ALT 4 (218 m²) vs. Stor Variant (281 m²)')">
+          <img src="assets/images/drawings/sammenligning_liten_vs_stor_fasader.svg" alt="Sammenligning Liten vs Stor">
           <div class="gallery-cap">
             <strong>Liten (`218 m²`) vs. Stor (`281 m²`)</strong>
             <span>Direkte fasadesammenligning</span>
@@ -681,7 +681,10 @@
   <div class="lb-overlay" id="lightbox" onclick="closeLb()">
     <button class="lb-close" onclick="closeLb()" aria-label="Lukk">&times;</button>
     <img id="lbImg" src="" alt="" onclick="event.stopPropagation()">
-    <div class="lb-caption" id="lbCap"></div>
+    <div class="lb-caption" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0.85rem;" onclick="event.stopPropagation()">
+      <span id="lbCap"></span>
+      <a id="lbOpenTab" href="#" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:700; text-decoration:underline; white-space:nowrap;">Åpne original (full vektor-zoom) ↗</a>
+    </div>
   </div>
 
   <script src="app.js"></script>
@@ -787,6 +790,8 @@
     function openLb(src, cap) {
       document.getElementById("lbImg").src = src;
       document.getElementById("lbCap").textContent = cap;
+      const tab = document.getElementById("lbOpenTab");
+      if (tab) tab.href = src;
       document.getElementById("lightbox").classList.add("open");
     }
     function closeLb() {
