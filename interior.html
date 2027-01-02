@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    /* Dedicated high-contrast tokens (avoids styles.css body:not([data-theme="dark"]) .card white-on-white bug!) */
+    /* Dedicated high-contrast tokens (synced with styles.css WCAG 2.1 AA palette) */
     :root {
-      --i-card: #111827;
+      --i-card: #131c31;
       --i-surface: #1a2438;
       --i-surface-2: #0f172a;
       --i-border: rgba(148, 163, 184, 0.24);
@@ -24,18 +24,19 @@
       --i-warm: #d4b483;
       --i-rose: #fb7185;
     }
-    html[data-theme="light"] {
+    html[data-theme="light"],
+    body.light-mode {
       --i-card: #ffffff;
       --i-surface: #f8fafc;
       --i-surface-2: #f1f5f9;
-      --i-border: rgba(15, 23, 42, 0.14);
+      --i-border: #cbd5e1;
       --i-text: #0f172a;
       --i-muted: #334155;
       --i-dim: #475569;
-      --i-cyan: #0284c7;
+      --i-cyan: #0369a1;
       --i-emerald: #047857;
-      --i-amber: #b45309;
-      --i-warm: #9a6b2f;
+      --i-amber: #92400e;
+      --i-warm: #7c4d12;
       --i-rose: #be123c;
     }
 
@@ -233,14 +234,14 @@
       letter-spacing: 0.06em;
       padding: 0.22rem 0.6rem;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-      color: var(--i-emerald);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--badge-emerald-bg);
+      color: var(--badge-emerald-text);
+      border: 1px solid rgba(4, 120, 87, 0.35);
     }
     .po-tag.alt {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--i-cyan);
-      border-color: rgba(56, 189, 248, 0.35);
+      background: var(--badge-cyan-bg);
+      color: var(--badge-cyan-text);
+      border-color: rgba(3, 105, 161, 0.35);
     }
     .po-title {
       font-family: 'Outfit', sans-serif;
@@ -305,7 +306,7 @@
       font-weight: 700;
       padding: 0.2rem 0.5rem;
       border-radius: 6px;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.88);
       color: #ffffff;
       backdrop-filter: blur(4px);
     }
@@ -316,7 +317,7 @@
       letter-spacing: 0.04em;
       padding: 0.2rem 0.55rem;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.94);
       color: #0f172a;
     }
     .swatch-body {
@@ -448,12 +449,12 @@
       color: var(--i-muted);
     }
     .mat-pill.accent {
-      background: rgba(56, 189, 248, 0.13);
-      border-color: rgba(56, 189, 248, 0.35);
-      color: var(--i-cyan);
+      background: var(--badge-cyan-bg);
+      border-color: rgba(3, 105, 161, 0.35);
+      color: var(--badge-cyan-text);
       cursor: pointer;
     }
-    .mat-pill.accent:hover { background: rgba(56, 189, 248, 0.24); }
+    .mat-pill.accent:hover { filter: brightness(0.95); }
 
     /* Floor Tabs & Room Guide */
     .floor-tabs {
@@ -546,8 +547,8 @@
       font-weight: 800;
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--i-cyan);
+      background: var(--badge-cyan-bg);
+      color: var(--badge-cyan-text);
       white-space: nowrap;
     }
     .rc-swatch-line {
@@ -616,12 +617,12 @@
       font-weight: 800;
       padding: 0.16rem 0.48rem;
       border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--i-cyan);
+      background: var(--badge-cyan-bg);
+      color: var(--badge-cyan-text);
     }
-    .floor-badge.f2 { background: rgba(16, 185, 129, 0.15); color: var(--i-emerald); }
-    .floor-badge.fl { background: rgba(245, 158, 11, 0.15); color: var(--i-amber); }
-    .floor-badge.fu { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+    .floor-badge.f2 { background: var(--badge-emerald-bg); color: var(--badge-emerald-text); }
+    .floor-badge.fl { background: var(--badge-amber-bg); color: var(--badge-amber-text); }
+    .floor-badge.fu { background: var(--badge-purple-bg); color: var(--badge-purple-text); }
     .inline-swatch {
       display: inline-flex;
       align-items: center;
@@ -800,7 +801,7 @@
         <a href="financing.html" class="nav-link subpage-link">
           <i data-lucide="wallet" style="width:14px; vertical-align:-1px;"></i> Økonomi
         </a>
-        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()"></button>
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Bytt mellom mørk og lys modus"></button>
       </nav>
     </div>
   </header>

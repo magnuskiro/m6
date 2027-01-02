@@ -68,9 +68,9 @@
       border-radius: 12px;
       padding: 1.25rem;
     }
-    .phase-card.p-green { border-top-color: #10b981; }
-    .phase-card.p-amber { border-top-color: #f59e0b; }
-    .phase-card.p-purple { border-top-color: #8b5cf6; }
+    .phase-card.p-green { border-top-color: var(--accent-emerald); }
+    .phase-card.p-amber { border-top-color: var(--accent-amber); }
+    .phase-card.p-purple { border-top-color: var(--accent-purple); }
     .phase-step {
       font-size: 0.75rem;
       font-weight: 800;
@@ -79,9 +79,9 @@
       color: var(--accent-cyan);
       margin-bottom: 0.35rem;
     }
-    .phase-card.p-green .phase-step { color: #10b981; }
-    .phase-card.p-amber .phase-step { color: #f59e0b; }
-    .phase-card.p-purple .phase-step { color: #a78bfa; }
+    .phase-card.p-green .phase-step { color: var(--accent-emerald); }
+    .phase-card.p-amber .phase-step { color: var(--accent-amber); }
+    .phase-card.p-purple .phase-step { color: var(--accent-purple); }
     .phase-card h3 {
       margin: 0 0 0.5rem 0;
       font-size: 1.05rem;
@@ -136,12 +136,12 @@
       border-radius: 999px;
       letter-spacing: 0.03em;
     }
-    .pb-code { background: rgba(56,189,248,0.16); color: var(--accent-cyan); border: 1px solid rgba(56,189,248,0.35); }
-    .pb-a { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.35); }
-    .pb-b { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.35); }
-    .pb-split { background: rgba(139,92,246,0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.35); }
-    .pb-permit { background: rgba(239,68,68,0.14); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
-    .pb-free { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+    .pb-code { background: var(--badge-cyan-bg); color: var(--badge-cyan-text); border: 1px solid rgba(3,105,161,0.35); }
+    .pb-a { background: var(--badge-emerald-bg); color: var(--badge-emerald-text); border: 1px solid rgba(4,120,87,0.35); }
+    .pb-b { background: var(--badge-amber-bg); color: var(--badge-amber-text); border: 1px solid rgba(180,83,9,0.35); }
+    .pb-split { background: var(--badge-purple-bg); color: var(--badge-purple-text); border: 1px solid rgba(109,40,217,0.35); }
+    .pb-permit { background: var(--badge-rose-bg); color: var(--badge-rose-text); border: 1px solid rgba(190,18,60,0.35); }
+    .pb-free { background: var(--badge-emerald-bg); color: var(--badge-emerald-text); border: 1px solid rgba(4,120,87,0.4); }
     .post-title {
       font-size: 1.18rem;
       font-weight: 800;
@@ -231,30 +231,29 @@
       width: 105px;
       padding: 0.42rem 0.55rem;
       border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-main);
-      color: var(--text-heading);
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--input-text);
       font-weight: 700;
       font-size: 0.86rem;
       text-align: right;
     }
     .bid-input:focus {
-      outline: none;
       border-color: var(--accent-cyan);
     }
     .bid-name-input {
       width: 105px;
       padding: 0.3rem 0.45rem;
       border-radius: 6px;
-      border: 1px dashed var(--border-color);
-      background: transparent;
-      color: var(--text-heading);
+      border: 1px dashed var(--input-border);
+      background: var(--input-bg);
+      color: var(--input-text);
       font-weight: 800;
       font-size: 0.78rem;
       text-align: right;
     }
     .best-bid {
-      color: #10b981 !important;
+      color: var(--accent-emerald) !important;
       font-weight: 800;
     }
     .drawings-mini-grid {
@@ -279,7 +278,7 @@
     .mini-drawing-img {
       width: 100%;
       height: 225px;
-      background: #0f172a;
+      background: #ffffff;
       object-fit: contain;
       cursor: pointer;
       display: block;
@@ -415,7 +414,7 @@
         <a href="financing.html" class="nav-link subpage-link">
           <i data-lucide="wallet" style="width:14px; vertical-align:-1px;"></i> Økonomi
         </a>
-        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()"></button>
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Bytt mellom mørk og lys modus"></button>
       </nav>
     </div>
   </header>
@@ -423,7 +422,7 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
-      <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); padding:0.32rem 0.9rem; border-radius:20px; font-size:0.84rem; color:#34d399; font-weight:700; margin-bottom:1rem;">
+      <div style="display:inline-flex; align-items:center; gap:0.5rem; background:var(--badge-emerald-bg); border:1px solid rgba(4,120,87,0.35); padding:0.32rem 0.9rem; border-radius:20px; font-size:0.84rem; color:var(--badge-emerald-text); font-weight:700; margin-bottom:1rem;">
         <i data-lucide="hard-hat" style="width:14px;"></i> ENTREPRISE 1 (DP02) • TILBUDSGRUNNLAG &amp; ARBEIDSPLAN
       </div>
       <h1>Grunnarbeid, Drenering, Ny Vannledning &amp; Kjellere</h1>
@@ -471,7 +470,7 @@
 
     <!-- Section 1: Parallell Gjennomføringsplan -->
     <section class="card" style="margin-bottom: 3rem; padding: 2.2rem;">
-      <span style="font-size:0.78rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.1em;">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--accent-emerald); text-transform:uppercase; letter-spacing:0.1em;">
         1. PARALLELL ARBEIDSPLAN — INNHENT TILBUD NÅ MENS BYGGESØKNAD FULLFØRES
       </span>
       <h2 class="section-title" style="font-size:1.85rem; margin-top:0.3rem;">Slik kjører vi Entreprise 1 uten å miste tid</h2>
@@ -727,7 +726,7 @@
     <section class="card" id="prisskjema" style="margin-bottom: 3rem; padding: 2.2rem;">
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
         <div>
-          <span style="font-size:0.78rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.1em;">
+          <span style="font-size:0.78rem; font-weight:800; color:var(--accent-emerald); text-transform:uppercase; letter-spacing:0.1em;">
             3. PRISSKJEMA &amp; INTERAKTIV TILBUDSSAMMENLIGNING (LAGRES LOKALT)
           </span>
           <h2 class="section-title" style="font-size:1.85rem; margin-top:0.3rem;">Sammenlign opptil 3 grunnentreprenører (eks. mva)</h2>
@@ -763,7 +762,7 @@
 
     <!-- Section 4: Kritiske Koter & Befaringssjekkliste -->
     <section class="card" style="margin-bottom: 3rem; padding: 2.2rem;">
-      <span style="font-size:0.78rem; font-weight:800; color:#f59e0b; text-transform:uppercase; letter-spacing:0.1em;">
+      <span style="font-size:0.78rem; font-weight:800; color:var(--accent-amber); text-transform:uppercase; letter-spacing:0.1em;">
         4. KRITISKE KOTER &amp; SJEKKLISTE FOR BEFARING PÅ TOMTA
       </span>
       <h2 class="section-title" style="font-size:1.85rem; margin-top:0.3rem;">Koter (Kartverket DTM1 NN2000 / Byggesak C-kote)</h2>
@@ -891,7 +890,7 @@
 
   <!-- Lightbox Modal -->
   <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Lukk fullskjermsvisning">&times;</button>
     <img id="lightboxImg" src="" alt="Tegning i full størrelse">
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>

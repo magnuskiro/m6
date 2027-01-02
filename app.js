@@ -92,52 +92,74 @@ function showToast(message) {
 }
 
 // Tema Håndtering (Dark / Light mode som følger maskin/bruker innstilling)
+function getEffectiveTheme() {
+  const savedTheme = localStorage.getItem('m6_theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    return savedTheme;
+  }
+  const attrTheme = document.documentElement.getAttribute('data-theme');
+  if (attrTheme === 'light' || attrTheme === 'dark') {
+    return attrTheme;
+  }
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+
+function applyTheme(theme) {
+  const normalized = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', normalized);
+  if (document.body) {
+    document.body.classList.toggle('light-mode', normalized === 'light');
+    document.body.setAttribute('data-theme', normalized);
+  }
+}
+
 function initTheme() {
   const savedTheme = localStorage.getItem('m6_theme');
-  if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    applyTheme(savedTheme);
+  } else {
+    applyTheme(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   }
   updateThemeButtonUI();
 
   // Lytt til maskinens/systemets endring i fargetema
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
     if (!localStorage.getItem('m6_theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
       updateThemeButtonUI();
     }
   });
 }
 
 function toggleTheme() {
-  const current = document.documentElement.getAttribute('data-theme');
-  let newTheme = 'dark';
+  const current = getEffectiveTheme();
+  const newTheme = current === 'dark' ? 'light' : 'dark';
 
-  if (!current) {
-    const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    newTheme = isSystemDark ? 'light' : 'dark';
-  } else if (current === 'dark') {
-    newTheme = 'light';
-  } else {
-    newTheme = 'dark';
-  }
-
-  document.documentElement.setAttribute('data-theme', newTheme);
+  applyTheme(newTheme);
   localStorage.setItem('m6_theme', newTheme);
   updateThemeButtonUI();
 }
 
 function updateThemeButtonUI() {
-  const btn = document.getElementById('themeToggleBtn');
-  if (!btn) return;
+  const btns = [
+    document.getElementById('themeToggleBtn'),
+    document.getElementById('themeToggle')
+  ].filter(Boolean);
+  if (!btns.length) return;
 
-  const currentTheme = document.documentElement.getAttribute('data-theme');
-  const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const isDark = currentTheme === 'dark' || (!currentTheme && isSystemDark);
+  const isDark = getEffectiveTheme() === 'dark';
 
-  if (isDark) {
-    btn.innerHTML = `<i data-lucide="sun" style="width:14px; vertical-align:-1px;"></i> Lys Modus`;
-  } else {
-    btn.innerHTML = `<i data-lucide="moon" style="width:14px; vertical-align:-1px;"></i> Mørk Modus`;
-  }
+  btns.forEach((btn) => {
+    if (isDark) {
+      btn.innerHTML = `<i data-lucide="sun" style="width:14px; height:14px; vertical-align:-1px;" aria-hidden="true"></i> Lys Modus`;
+      btn.setAttribute('aria-label', 'Bytt til lys modus');
+      btn.setAttribute('aria-pressed', 'false');
+    } else {
+      btn.innerHTML = `<i data-lucide="moon" style="width:14px; height:14px; vertical-align:-1px;" aria-hidden="true"></i> Mørk Modus`;
+      btn.setAttribute('aria-label', 'Bytt til mørk modus');
+      btn.setAttribute('aria-pressed', 'true');
+    }
+  });
   if (window.lucide) lucide.createIcons();
 }
 
@@ -158,6 +180,7 @@ document.addEventListener('keydown', (e) => {
 
 // Ved Sidelasting
 document.addEventListener('DOMContentLoaded', () => {
+  applyTheme(getEffectiveTheme());
   initSlider();
   updateThemeButtonUI();
 });

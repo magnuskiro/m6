@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    /* Dedicated high-contrast tokens (avoids styles.css body:not([data-theme="dark"]) .card white-on-white bug!) */
+    /* Dedicated high-contrast tokens (synced with styles.css WCAG 2.1 AA palette) */
     :root {
-      --p-card: #111827;
+      --p-card: #131c31;
       --p-surface: #1a2438;
       --p-surface-2: #0f172a;
       --p-border: rgba(148, 163, 184, 0.24);
@@ -23,15 +23,16 @@
       --p-amber: #fbbf24;
       --p-rose: #fb7185;
     }
-    html[data-theme="light"] {
+    html[data-theme="light"],
+    body.light-mode {
       --p-card: #ffffff;
       --p-surface: #f8fafc;
       --p-surface-2: #f1f5f9;
-      --p-border: rgba(15, 23, 42, 0.16);
+      --p-border: #cbd5e1;
       --p-text: #0f172a;
       --p-muted: #334155;
       --p-dim: #475569;
-      --p-cyan: #0284c7;
+      --p-cyan: #0369a1;
       --p-emerald: #047857;
       --p-amber: #b45309;
       --p-rose: #be123c;
@@ -203,12 +204,12 @@
       display: flex; align-items: center; justify-content: center; padding: 0 6px; white-space: nowrap; overflow: hidden;
       text-overflow: ellipsis;
     }
-    .bar-tenant { background: linear-gradient(90deg, #0d9488, #14b8a6); }
-    .bar-core { background: linear-gradient(90deg, #dc2626, #ea580c); }
-    .bar-tech { background: linear-gradient(90deg, #d97706, #f59e0b); }
-    .bar-interior { background: linear-gradient(90deg, #0284c7, #2563eb); }
-    .bar-modular { background: linear-gradient(90deg, #059669, #10b981); }
-    .bar-option { background: linear-gradient(90deg, #7c3aed, #a855f7); }
+    .bar-tenant { background: linear-gradient(90deg, #0f766e, #115e59); }
+    .bar-core { background: linear-gradient(90deg, #b91c1c, #c2410c); }
+    .bar-tech { background: linear-gradient(90deg, #92400e, #b45309); }
+    .bar-interior { background: linear-gradient(90deg, #0369a1, #1d4ed8); }
+    .bar-modular { background: linear-gradient(90deg, #065f46, #047857); }
+    .bar-option { background: linear-gradient(90deg, #5b21b6, #6d28d9); }
     .gantt-divider { position: absolute; top: 0; bottom: 0; width: 2px; background: #ef4444; z-index: 3; }
     .gantt-legend { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: 1rem; font-size: 0.82rem; color: var(--p-muted); }
     .gantt-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -221,8 +222,8 @@
     .matrix-table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--p-dim); }
     .matrix-table td:first-child, .matrix-table th:first-child { text-align: left; font-weight: 700; padding-left: 0.6rem; }
     .m-dot { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; border-radius: 50%; font-size: 0.72rem; font-weight: 800; }
-    .m-lead { background: rgba(56, 189, 248, 0.22); color: var(--p-cyan); border: 1px solid var(--p-cyan); }
-    .m-sub { background: rgba(16, 185, 129, 0.18); color: var(--p-emerald); border: 1px solid var(--p-emerald); }
+    .m-lead { background: var(--badge-cyan-bg); color: var(--badge-cyan-text); border: 1px solid var(--accent-cyan); }
+    .m-sub { background: var(--badge-emerald-bg); color: var(--badge-emerald-text); border: 1px solid var(--accent-emerald); }
 
     /* Filter & Cards */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; align-items: center; justify-content: space-between; }
@@ -238,14 +239,14 @@
     .dp-card:hover { border-color: var(--p-cyan); }
     .dp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--p-border); margin-bottom: 1.1rem; }
     .dp-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.4rem; }
-    .dp-code { font-size: 0.78rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 6px; background: rgba(56, 189, 248, 0.18); color: var(--p-cyan); letter-spacing: 0.05em; }
+    .dp-code { font-size: 0.78rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 6px; background: var(--badge-cyan-bg); color: var(--badge-cyan-text); letter-spacing: 0.05em; }
     .badge-pill { font-size: 0.72rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 20px; }
-    .b-tenant-ok { background: rgba(20, 184, 166, 0.16); color: #14b8a6; border: 1px solid rgba(20, 184, 166, 0.45); }
-    .b-tenant-out { background: rgba(239, 68, 68, 0.15); color: var(--p-rose); border: 1px solid rgba(239, 68, 68, 0.4); }
-    .b-tenant-split { background: rgba(245, 158, 11, 0.16); color: var(--p-amber); border: 1px solid rgba(245, 158, 11, 0.45); }
-    .b-permit-no { background: rgba(16, 185, 129, 0.16); color: var(--p-emerald); border: 1px solid rgba(16, 185, 129, 0.45); }
+    .b-tenant-ok { background: var(--badge-teal-bg); color: var(--badge-teal-text); border: 1px solid rgba(15, 118, 110, 0.45); }
+    .b-tenant-out { background: var(--badge-rose-bg); color: var(--badge-rose-text); border: 1px solid rgba(190, 18, 60, 0.4); }
+    .b-tenant-split { background: var(--badge-amber-bg); color: var(--badge-amber-text); border: 1px solid rgba(180, 83, 9, 0.45); }
+    .b-permit-no { background: var(--badge-emerald-bg); color: var(--badge-emerald-text); border: 1px solid rgba(4, 120, 87, 0.45); }
     .b-permit-yes { background: var(--p-surface); color: var(--p-muted); border: 1px solid var(--p-border); }
-    .b-option { background: rgba(168, 85, 247, 0.18); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.45); }
+    .b-option { background: var(--badge-purple-bg); color: var(--badge-purple-text); border: 1px solid rgba(109, 40, 217, 0.45); }
 
     .dp-title { font-size: 1.3rem; font-weight: 800; color: var(--p-text); margin: 0; }
     .dp-cost-box { text-align: right; min-width: 200px; }
@@ -319,16 +320,16 @@
     .drawing-links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
     .drawing-chip {
       display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 700;
-      padding: 0.35rem 0.7rem; border-radius: 8px; background: rgba(56, 189, 248, 0.12);
-      color: var(--p-cyan); border: 1px solid rgba(56, 189, 248, 0.38); cursor: pointer; transition: var(--transition);
+      padding: 0.35rem 0.7rem; border-radius: 8px; background: var(--badge-cyan-bg);
+      color: var(--badge-cyan-text); border: 1px solid rgba(3, 105, 161, 0.38); cursor: pointer; transition: var(--transition);
     }
-    .drawing-chip:hover { background: rgba(56, 189, 248, 0.25); }
+    .drawing-chip:hover { filter: brightness(0.95); }
     .btn-copy-tender {
       display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1.05rem; border-radius: 8px;
-      border: 1px solid #10b981; background: rgba(16, 185, 129, 0.16); color: var(--p-emerald);
+      border: 1px solid var(--accent-emerald); background: var(--badge-emerald-bg); color: var(--badge-emerald-text);
       font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: var(--transition);
     }
-    .btn-copy-tender:hover { background: #10b981; color: #0f172a; }
+    .btn-copy-tender:hover { background: var(--btn-emerald-bg); color: #ffffff; }
     .btn-secondary {
       display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1rem; border-radius: 8px;
       border: 1px solid var(--p-border); background: var(--p-surface); color: var(--p-text);
@@ -388,7 +389,7 @@
         <a href="financing.html" class="nav-link subpage-link">
           <i data-lucide="wallet" style="width:14px; vertical-align:-1px;"></i> Økonomi
         </a>
-        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()"></button>
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Bytt mellom mørk og lys modus"></button>
       </nav>
     </div>
   </header>
@@ -819,7 +820,7 @@
 
   <!-- Lightbox -->
   <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Lukk fullskjermsvisning">&times;</button>
     <img id="lightboxImg" src="" alt="">
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>

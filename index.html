@@ -19,9 +19,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--surface-subtle);
       border: 1px solid var(--border-color);
-      color: var(--text-muted);
+      color: var(--text-secondary);
       padding: 0.6rem 1.4rem;
       border-radius: 30px;
       font-weight: 600;
@@ -97,7 +97,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      color: var(--accent-emerald, #34d399);
+      color: #6ee7b7;
       border-color: rgba(52, 211, 153, 0.55);
     }
     .drawing-card:hover .drawing-img {
@@ -112,9 +112,9 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      background: rgba(10, 13, 20, 0.85);
-      border: 1px solid var(--border-glow);
-      color: var(--accent-cyan);
+      background: rgba(10, 13, 20, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #7dd3fc;
       font-size: 0.75rem;
       font-weight: 700;
       padding: 0.3rem 0.7rem;
@@ -223,7 +223,7 @@
         <a href="financing.html" class="nav-link subpage-link">
           <i data-lucide="wallet" style="width:14px; vertical-align:-1px;"></i> Økonomi
         </a>
-        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()"></button>
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Bytt mellom mørk og lys modus"></button>
       </nav>
     </div>
   </header>
@@ -420,7 +420,7 @@
             <img src="assets/images/drawings/plan_stor_variant_1etg_2etg.png" alt="Komplett plantegning Rev 3 1. og 2. etasje for Stor variant (14,70 × 8,66 m)" class="drawing-img">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Plantegning Stor Variant — Rev 3 (14,70 m • ~281 m² BRA) <a href="assets/images/drawings/plan_stor_variant_1etg_2etg.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">Last ned PDF ↗</a> • <a href="stor.html" style="font-size:0.85rem; color:#059669; text-decoration:underline;">Økonomi- &amp; Etappeplan Stor ↗</a></div>
+            <div class="drawing-title">Plantegning Stor Variant — Rev 3 (14,70 m • ~281 m² BRA) <a href="assets/images/drawings/plan_stor_variant_1etg_2etg.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:var(--accent-cyan); text-decoration:underline;">Last ned PDF ↗</a> • <a href="stor.html" style="font-size:0.85rem; color:var(--accent-emerald); text-decoration:underline;">Økonomi- &amp; Etappeplan Stor ↗</a></div>
             <div class="drawing-desc">Ryddig <strong>Rev 3</strong> med <strong>laser-verifisert uflyttet 1947-pipe (`Y=7,17..7,72`) + vestfløy `Y=4,05..10,15` (`+7 cm` klar vest-mønet, `+46 cm` klar gradrennen!)</strong>, full kjeller nord &amp; sør (`U.13 21,6 m²`), <strong>alltid 2 søyler under Syd-veranda</strong>, <strong>100 % ubrutt lyslinje Nord→Sør</strong> (frostet 135 fransk glassdør → `M20×23` Syd), <strong>Vaskerom 1F vest</strong> + Privat Hall m/ kommode &amp; benk, <strong>ALT 4 L-kjøkken (14/14 2020 Sigdal) + spisebord SØ</strong>, diskret Spiskammer-dør vest vis-à-vis pipa, ny `32 mm` SV vannledning, og i 2F: <strong>Bad 2F Vest (`6,5 m²`) + urørt 2020-kjøkken → 4 sov øst + 2 lukkbare stuer/hobbyrom vest med egne dører!</strong></div>
           </div>
         </div>
@@ -432,7 +432,7 @@
             <img src="assets/images/drawings/studie_stor_nord_sentrert_vs_ost.png" alt="Studie A sammenligning av nord-tilbygg mot øst kontra sentrert på hovedmønet" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Studie A — Nord-tilbygg: Mot Øst (ALT 4) vs. Sentrert på hovedmønet (`X=4,33`) <a href="assets/images/drawings/studie_stor_nord_sentrert_vs_ost.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">PDF ↗</a></div>
+            <div class="drawing-title">Studie A — Nord-tilbygg: Mot Øst (ALT 4) vs. Sentrert på hovedmønet (`X=4,33`) <a href="assets/images/drawings/studie_stor_nord_sentrert_vs_ost.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:var(--accent-cyan); text-decoration:underline;">PDF ↗</a></div>
             <div class="drawing-desc">Direkte sammenligning av <strong>Portrom/Piazza ute, Bøk-margin (`R=6,0 m`), ny garasje (`4,0 m` gap), 2F kottdør og nordfasade</strong>: Mot øst (`X=2,66..8,66`) gir `1,33 m` bredere portrom og `2,82 m` klaring til bøk; Sentrert (`X=1,33..7,33`) gir full `1,68 m` kottdør rett fra Hall 2F og 100 % symmetrisk møne. Inkluderer hybrid-kompromiss (`X=2,00..8,66`)!</div>
           </div>
         </div>
@@ -444,7 +444,7 @@
             <img src="assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.png" alt="Studie B sammenligning av glass og tre rekkverk, ingen liten stor NV balkong og vestfløy dybde 2,40 mot 3,00 m" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Studie B — Rekkverk (Glass vs. Tre), NV-balkong (Ingen / Liten / Stor) &amp; Vestfløy `2,40` vs. `3,00 m` <a href="assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">PDF ↗</a></div>
+            <div class="drawing-title">Studie B — Rekkverk (Glass vs. Tre), NV-balkong (Ingen / Liten / Stor) &amp; Vestfløy `2,40` vs. `3,00 m` <a href="assets/images/drawings/studie_stor_balkong_rekkverk_vestdybde.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:var(--accent-cyan); text-decoration:underline;">PDF ↗</a></div>
             <div class="drawing-desc">Sammenstiller (1) <strong>Ingen NV</strong> vs. <strong>Liten NV (`1,59 m`)</strong> vs. <strong>Stor NV (`4,05 m` helt til nordvegg — viser eksakt konflikt med 1F trappevindu)</strong>, (2) <strong>Glassrekkverk på BEGGE balkonger</strong> vs. <strong>Hvitt tre-spilerekkverk på begge</strong> (alltid 2 søyler Syd!), og (3) <strong>`2,40 m` vestfløy rett på eksisterende `2,32 m` 1947-kjellermur (sparer `~130–170 k`!)</strong> vs. `3,00 m`.</div>
           </div>
         </div>
@@ -507,7 +507,7 @@
             <img src="assets/images/drawings/modell_innkjoring_nord.png" alt="Modell over innkjøring, tun, bilflyt, koter og vannhåndtering nord" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Innkjøring, Tun, Bilflyt, Koter &amp; Vannhåndtering — Nord <a href="assets/images/drawings/modell_innkjoring_nord.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">Last ned PDF ↗</a> • <a href="assets/images/drawings/skisse_avkjorsel_varetransport_1_100.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; color:#ea580c; text-decoration:underline;">Avkjørsel &amp; sporing 1:100 (Varetransport/Kommune) PDF ↗</a></div>
+            <div class="drawing-title">Innkjøring, Tun, Bilflyt, Koter &amp; Vannhåndtering — Nord <a href="assets/images/drawings/modell_innkjoring_nord.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:var(--accent-cyan); text-decoration:underline;">Last ned PDF ↗</a> • <a href="assets/images/drawings/skisse_avkjorsel_varetransport_1_100.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; color:var(--accent-amber); text-decoration:underline;">Avkjørsel &amp; sporing 1:100 (Varetransport/Kommune) PDF ↗</a></div>
             <div class="drawing-desc">Kalibrert modell direkte på Vestfoldkart (19/12-2026) + Kartverket DTM1 (NN2000) og KB A-001: Viser 6,0 m innkjøringshals + primær ØST-trompet R=6,0 m ned bakken (1,8 m fra vareleverings-kjørespor til lyktestolpe, R=4 m vest), 5+5 m bil+henger ryggelomme i 4,1 m gap mellom ny kjellertrapp og fremtidig garasjevegg, lunt portrom/«italiensk piazza» (6,7–9,5 m) mellom gammel bøk (R=6 m gravefri, no-dig brostein Ø), nord-portal og fremtidig 7×10 garasje m/ kjeller NØ (+23,25, H=2,35 m), samt Snitt A–A/B–B og separate vannløp (TEK17 § 13-14).</div>
           </div>
         </div>
@@ -543,7 +543,7 @@
             <img src="assets/images/drawings/plan_kjokken_sigdal_gjenbruk.png" alt="Detaljplan kjøkken 1. etg låst Alt 1 med 100 % gjenbruk av 2020 Sigdal Scala og Røros VEGA 60 inkl. oppriss nordvegg og østvegg" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Detaljplan Kjøkken 1. etg (1:25) — Låst Alt 1 • 100 % Gjenbruk 2020 Sigdal Scala <a href="assets/images/drawings/plan_kjokken_sigdal_gjenbruk.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">Last ned A3 PDF ↗</a></div>
+            <div class="drawing-title">Detaljplan Kjøkken 1. etg (1:25) — Låst Alt 1 • 100 % Gjenbruk 2020 Sigdal Scala <a href="assets/images/drawings/plan_kjokken_sigdal_gjenbruk.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:var(--accent-cyan); text-decoration:underline;">Last ned A3 PDF ↗</a></div>
             <div class="drawing-desc">Komplett målsatt plan + oppriss av nord- og østvegg (~16,8 m², 410 × 413 cm) som gjenbruker <strong>samtlige 14 eksisterende 2020-deler (lev. 11.09.2020)</strong>: 13 Sigdal Scala Klassisk Hvit-moduler (60 Kjøl, 60 Oppvask, 80 Vask 0,0 cm senter under Østvindu #4, 60 Platetopp+Ovn, 30 Vinskap, 4×80 Skuff-i-skuffen inkl. 160×100 cm kjøkkenøy, 3×80 Overskap, 60 Mikrohylle), <strong>Røros Hette VEGA 60</strong> (konvertert til Ø160 skjult i tak/bjelkelag ut øst — klar for fremtidige takhøye skap!) og ~6,1 lm sokkel. <strong>Låst Alt 1 komplettering (Studio Sigdal Tønsberg / snekker):</strong> 60 høyskap frys/apparat + <strong>125×60 LeMans hjørneskap (NØ)</strong> + 80 skuff + <strong>20 uttrekk + 20 åpen flaskehylle i overskap (SØ)</strong> — estimert ~111 k (~200–250 k spart!).</div>
           </div>
         </div>
@@ -555,7 +555,7 @@
             <img src="assets/images/drawings/plan_kjokken_kjeller.png" alt="Detaljplan hybelkjøkken i kjeller U.03 med L-kjøkken langs nordvegg og 15 cm Leca våtvegg inkl. oppriss" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Detaljplan Hybelkjøkken Kjeller U.03 (1:25) — L-kjøkken m/ 15 cm Leca våtvegg <a href="assets/images/drawings/plan_kjokken_kjeller.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">Last ned A3 PDF ↗</a></div>
+            <div class="drawing-title">Detaljplan Hybelkjøkken Kjeller U.03 (1:25) — L-kjøkken m/ 15 cm Leca våtvegg <a href="assets/images/drawings/plan_kjokken_kjeller.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:var(--accent-cyan); text-decoration:underline;">Last ned A3 PDF ↗</a></div>
             <div class="drawing-desc"><strong>EKSTRA OPSJON (DP07 — utenfor hovedbudsjett):</strong> Målsatt 1:25 plan + oppriss nord- og østvegg for hybelkjøkkenet i <strong>U.03 (~8,4 m², 205 × 411 cm, ~213 cm ferdig takhøyde)</strong> med 100 % standard moduler (IKEA METOD 208 cm høyskap + 60 cm overskap + <strong>57 cm fri sprutsone + kun 5 cm taklist!</strong>): 60 Kjøl/Frys + 60 Komfyr + 15 brett langs nordvegg, <strong>68×68 hjørneoverskap i NØ + 4×60 overskap</strong> i 100 % vertikal linjeføring over <strong>128×68 hjørnebenkeskap + 60 Vask (rett på S3/soil i Leca-våtveggen!) + 60 full-size Oppvask + 60 Skuff</strong> på eksakt 311 cm før M9-baddøren. <strong>Finn.no / brukt-strategi: ~25 000 kr</strong> inkl. ny laminat benkeplate (sparer ~85 k!).</div>
           </div>
         </div>
@@ -731,7 +731,7 @@
             <img src="assets/images/drawings/fasader_konsolidering_alle4.png" alt="Målsatte 1:100 fasadetegninger alle 4 fasader for Liten variant (11,66 m)" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Fasadetegninger 1:100 — Alle 4 Fasader (Liten 11,66 m • ALT 4 6×3 m) <a href="assets/images/drawings/byggesak_fasader_1_100.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">Last ned A3 PDF ↗</a></div>
+            <div class="drawing-title">Fasadetegninger 1:100 — Alle 4 Fasader (Liten 11,66 m • ALT 4 6×3 m) <a href="assets/images/drawings/byggesak_fasader_1_100.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:var(--accent-cyan); text-decoration:underline;">Last ned A3 PDF ↗</a></div>
             <div class="drawing-desc">Oppdaterte målsatte 1:100-oppriss av Vest-, Øst-, Sør- og Nordfasade med NN2000-koter: <strong>6,00 × 3,30 m utv. (~3,00 m innv.) ALT 4 nord-tilbygg</strong>, <strong>3 symmetriske Velux på østtaket</strong> (underordnet 4 vinduer i 1F/2F og i harmoni med 3 like 120×80 kjellerlysgraver), fritthengende <strong>NV glassbalkong (0 søyler)</strong>, 2-etg vestfløy (ALT B, møne 7,63 m) og <strong>låst 11,9 m² (3,90 × 3,04 m) Syd-veranda på 2 hvite 14×14 søyler</strong> rett på forberedt +3,04 m sør-grunnmur (U.13).</div>
           </div>
         </div>
@@ -743,7 +743,7 @@
             <img src="assets/images/drawings/fasader_stor_variant_alle4.png" alt="Målsatte 1:100 fasadetegninger alle 4 fasader for Stor variant (14,70 m)" class="drawing-img" loading="lazy">
           </div>
           <div class="drawing-body">
-            <div class="drawing-title">Fasadetegninger 1:100 — Alle 4 Fasader (Stor Variant 14,70 m) <a href="assets/images/drawings/byggesak_stor_fasader_1_100.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:#0284c7; text-decoration:underline;">Last ned A3 PDF ↗</a></div>
+            <div class="drawing-title">Fasadetegninger 1:100 — Alle 4 Fasader (Stor Variant 14,70 m) <a href="assets/images/drawings/byggesak_stor_fasader_1_100.pdf" target="_blank" rel="noopener" style="font-size:0.85rem; margin-left:0.5rem; color:var(--accent-cyan); text-decoration:underline;">Last ned A3 PDF ↗</a></div>
             <div class="drawing-desc">Komplette 1:100-oppriss av alle 4 fasader (Vest, Øst, Sør og Nord) for <strong>Stor variant (4,30 | 6,10 | 4,30 m = 14,70 m)</strong>: <strong>4-deling på østveggen (4 like vinduer per etasje + 4 lysgraver + 4 symmetriske Velux)</strong>, <strong>maksimert vest-tverrgavl-møne 8,38 m (−50 cm • 36,8°)</strong>, <strong>100 % uflyttet 1947-pipe (+9,28 m)</strong>, <strong>6,00 × 3,30 m ALT 4</strong>, 1,84 m NV glassbalkong (0 søyler) og <strong>0-stolper Syd-veranda</strong>.</div>
           </div>
         </div>
@@ -1408,19 +1408,19 @@
     </section>
 
     <!-- Subpage Callout Card: Plan & Sequence -->
-    <section class="card" style="background: linear-gradient(135deg, rgba(20,27,41,0.95) 0%, rgba(30,41,59,0.95) 100%); border: 1px solid var(--border-glow); margin-bottom: 4rem; padding: 2.5rem;">
+    <section class="card" style="background: var(--bg-card); border: 1px solid var(--border-glow); margin-bottom: 4rem; padding: 2.5rem;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;">
         <div style="max-width:750px;">
           <div style="font-size:0.8rem; font-weight:700; color:var(--accent-cyan); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem;">
             DEDIKERT UNDERSIDE OG TEKNISK GUIDE
           </div>
           <h2 style="font-size:2rem; margin-bottom:0.6rem;">Prosjektets Fasematrise & Plan</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem;">
+          <p style="color:var(--text-secondary); font-size:0.95rem;">
             Utforsk den 6-fases byggeplanen og de 10 delprosjektene. Lær om kritiske avhengigheter, EI 60 brannkrav og Tønsberg rammebetingelser (PBL / TEK17).
           </p>
         </div>
         <div>
-          <a href="sequence.html" class="nav-link subpage-link" style="padding:0.8rem 1.8rem; font-size:1rem; background:var(--gradient-brand); color:white; border-radius:30px; display:inline-flex; align-items:center; gap:0.5rem; text-decoration:none; font-weight:700;">
+          <a href="sequence.html" class="nav-link" style="padding:0.8rem 1.8rem; font-size:1rem; background:var(--gradient-brand); color:#ffffff; border-radius:30px; display:inline-flex; align-items:center; gap:0.5rem; text-decoration:none; font-weight:700;">
             <i data-lucide="layers"></i> Utforsk Plan →
           </a>
         </div>
@@ -1438,14 +1438,14 @@
       <span id="lightboxZoomPct" style="color:#e2e8f0; font-weight:700; font-size:0.9rem; min-width:52px; text-align:center;">100 %</span>
       <button onclick="zoomLightbox(0.35)" style="background:#1e293b; color:#fff; border:1px solid #475569; border-radius:8px; padding:0.45rem 0.9rem; font-weight:700; cursor:pointer; font-size:0.95rem;">+ Zoom inn</button>
       <button onclick="resetLightboxZoom()" style="background:#1e293b; color:#fff; border:1px solid #475569; border-radius:8px; padding:0.45rem 0.9rem; font-weight:600; cursor:pointer; font-size:0.9rem;">Tilpass</button>
-      <a id="lightboxOpenTab" href="#" target="_blank" rel="noopener" style="background:#0284c7; color:#fff; border:none; border-radius:8px; padding:0.45rem 1rem; font-weight:700; text-decoration:none; font-size:0.9rem;">Åpne i ny fane ↗</a>
-      <button onclick="closeLightbox()" style="background:#dc2626; color:#fff; border:none; border-radius:8px; padding:0.45rem 0.9rem; font-weight:700; cursor:pointer; font-size:0.95rem;" aria-label="Lukk fullskjermsvisning">✕ Lukk</button>
+      <a id="lightboxOpenTab" href="#" target="_blank" rel="noopener" style="background:#0369a1; color:#fff; border:none; border-radius:8px; padding:0.45rem 1rem; font-weight:700; text-decoration:none; font-size:0.9rem;">Åpne i ny fane ↗</a>
+      <button onclick="closeLightbox()" style="background:#be123c; color:#fff; border:none; border-radius:8px; padding:0.45rem 0.9rem; font-weight:700; cursor:pointer; font-size:0.95rem;" aria-label="Lukk fullskjermsvisning">✕ Lukk</button>
     </div>
     <div id="lightboxViewport" style="width:94vw; height:78vh; overflow:hidden; display:flex; justify-content:center; align-items:center; border-radius:10px; background:#0f172a; cursor:grab;" onclick="event.stopPropagation()">
       <img id="lightboxImg" src="" draggable="false" style="max-width:98%; max-height:98%; object-fit:contain; border-radius:6px; transform-origin:center center; transition:transform 0.08s ease-out;">
     </div>
     <div id="lightboxCaption" style="color:#ffffff; font-size:1.05rem; font-weight:600; margin-top:0.75rem; text-align:center;"></div>
-    <div style="color:var(--text-muted); font-size:0.82rem; margin-top:0.2rem;">Scroll / +/- for å zoome • Dra bildet for å panorere • Dobbeltklikk for 220 % • <strong>ESC</strong> lukker</div>
+    <div style="color:#cbd5e1; font-size:0.82rem; margin-top:0.2rem;">Scroll / +/- for å zoome • Dra bildet for å panorere • Dobbeltklikk for 220 % • <strong>ESC</strong> lukker</div>
   </div>
 
   <footer>

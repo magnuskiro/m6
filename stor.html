@@ -4,28 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stor Variant (281 m²) — Økonomi &amp; Gjennomføringsplan | Myrteveien 6</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --s-bg: var(--bg-dark);
+      --s-bg: var(--bg-primary);
       --s-card: var(--bg-card);
-      --s-surface: rgba(255, 255, 255, 0.03);
-      --s-border: var(--glass-border);
-      --s-text: var(--text-primary);
+      --s-surface: var(--surface-subtle);
+      --s-border: var(--border-color);
+      --s-text: var(--text-main);
       --s-muted: var(--text-secondary);
       --s-cyan: var(--accent-cyan);
-      --s-emerald: #10b981;
-      --s-amber: #f59e0b;
-      --s-rose: #f43f5e;
-      --s-purple: #a855f7;
-    }
-    body.light-mode {
-      --s-surface: rgba(15, 23, 42, 0.03);
+      --s-emerald: var(--accent-emerald);
+      --s-amber: var(--accent-amber);
+      --s-rose: var(--accent-rose);
+      --s-purple: var(--accent-purple);
     }
 
     .stor-hero {
-      padding: 8.5rem 5% 2.8rem;
+      padding: 3rem 5% 2.5rem;
       max-width: 1380px;
       margin: 0 auto;
     }
@@ -153,10 +150,10 @@
       font-size: 0.74rem;
       font-weight: 700;
     }
-    .b-e1 { background: rgba(56, 189, 248, 0.14); color: var(--s-cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
-    .b-e2 { background: rgba(16, 185, 129, 0.14); color: var(--s-emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .b-warn { background: rgba(245, 158, 11, 0.14); color: var(--s-amber); border: 1px solid rgba(245, 158, 11, 0.35); }
-    .b-opt { background: rgba(168, 85, 247, 0.14); color: var(--s-purple); border: 1px solid rgba(168, 85, 247, 0.35); }
+    .b-e1 { background: var(--badge-cyan-bg); color: var(--badge-cyan-text); border: 1px solid rgba(3, 105, 161, 0.35); }
+    .b-e2 { background: var(--badge-emerald-bg); color: var(--badge-emerald-text); border: 1px solid rgba(4, 120, 87, 0.35); }
+    .b-warn { background: var(--badge-amber-bg); color: var(--badge-amber-text); border: 1px solid rgba(180, 83, 9, 0.35); }
+    .b-opt { background: var(--badge-purple-bg); color: var(--badge-purple-text); border: 1px solid rgba(109, 40, 217, 0.35); }
 
     /* Phase timeline cards */
     .phase-grid {
@@ -195,7 +192,7 @@
       transition: var(--transition);
     }
     .gallery-card:hover { transform: translateY(-3px); border-color: var(--s-cyan); }
-    .gallery-card img { width: 100%; height: 215px; object-fit: cover; display: block; background: #0f172a; }
+    .gallery-card img { width: 100%; height: 215px; object-fit: cover; display: block; background: #ffffff; }
     .gallery-cap { padding: 0.75rem 1rem; font-size: 0.85rem; }
     .gallery-cap strong { display: block; color: var(--s-text); margin-bottom: 0.15rem; }
     .gallery-cap span { color: var(--s-muted); font-size: 0.78rem; }
@@ -208,12 +205,12 @@
       padding: 1.5rem;
     }
     .lb-overlay.open { display: flex; }
-    .lb-overlay img { max-width: 95vw; max-height: 82vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-    .lb-caption { color: #e2e8f0; margin-top: 0.85rem; font-size: 0.92rem; text-align: center; }
+    .lb-overlay img { max-width: 95vw; max-height: 82vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); background: #ffffff; }
+    .lb-caption { color: #f8fafc; margin-top: 0.85rem; font-size: 0.92rem; text-align: center; }
     .lb-close {
       position: absolute; top: 1.2rem; right: 1.5rem;
-      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 999px; width: 40px; height: 40px; font-size: 1.3rem; cursor: pointer;
+      background: rgba(15, 23, 42, 0.85); color: #ffffff; border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 999px; width: 42px; height: 42px; font-size: 1.4rem; cursor: pointer;
     }
 
     .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
@@ -223,9 +220,9 @@
       text-decoration: none; cursor: pointer; border: 1px solid var(--s-border);
       background: var(--s-surface); color: var(--s-text); transition: var(--transition);
     }
-    .btn-action:hover { border-color: var(--s-cyan); color: var(--s-cyan); }
-    .btn-action.primary { background: var(--s-cyan); color: #0b1120; border-color: var(--s-cyan); }
-    .btn-action.primary:hover { filter: brightness(1.08); color: #0b1120; }
+    .btn-action:hover { border-color: var(--s-cyan); color: var(--s-cyan); text-decoration: none; }
+    .btn-action.primary { background: var(--btn-primary-bg); color: #ffffff; border-color: var(--btn-primary-bg); }
+    .btn-action.primary:hover { filter: brightness(1.08); color: #ffffff; text-decoration: none; }
 
     @media print {
       header, .btn-row, .lb-overlay { display: none !important; }
@@ -236,11 +233,11 @@
 </head>
 <body>
   <header>
-    <div class="nav-container">
-      <a href="index.html" class="logo">
+    <div class="header-container">
+      <a href="index.html" class="brand">
         <i data-lucide="home" style="color:var(--accent-cyan);"></i> Myrteveien 6
       </a>
-      <nav class="nav-links" id="navLinks">
+      <nav id="navLinks">
         <a href="index.html" class="nav-link subpage-link">
           <i data-lucide="compass" style="width:14px; vertical-align:-1px;"></i> Oversikt
         </a>
@@ -252,6 +249,9 @@
         </a>
         <a href="sequence.html" class="nav-link subpage-link">
           <i data-lucide="layers" style="width:14px; vertical-align:-1px;"></i> Plan
+        </a>
+        <a href="stor.html" class="nav-link subpage-link active">
+          <i data-lucide="maximize-2" style="width:14px; vertical-align:-1px;"></i> Stor (281 m²)
         </a>
         <a href="interior.html" class="nav-link subpage-link">
           <i data-lucide="palette" style="width:14px; vertical-align:-1px;"></i> Interiør
@@ -265,10 +265,8 @@
         <a href="financing.html" class="nav-link subpage-link">
           <i data-lucide="banknote" style="width:14px; vertical-align:-1px;"></i> Finans
         </a>
-        <button id="themeToggle" class="theme-toggle" aria-label="Bytt tema">
-          <i data-lucide="sun" id="themeIcon" style="width:18px;"></i>
-        </button>
       </nav>
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Bytt mellom mørk og lys modus"></button>
     </div>
   </header>
 
