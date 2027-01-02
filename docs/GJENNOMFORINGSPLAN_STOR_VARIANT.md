@@ -10,10 +10,10 @@
 ## 1. Hovedkonklusjon: Er det mulig å bygge Det Store Alternativet?
 
 * **Nøkkelferdig `STOR` på én gang (`~6 990 000 kr` brutto / `~6 339 000 kr` netto uten buffer):** **NEI** — sprenger 5,0 mill.-målet med `+1,3 til +2,0 mill. kr` (inkl. buffer). Alle `+63 m²` merareal (`218 → 281 m²`) er 100 % nybygg/påkostning (`Faktura B`, `0 %` skattefradrag).
-* **Etappe-delt `STOR` — «Tett bygg + Ferdig 2. etg (`135 m²`) → Bo oppe mens 1. etg fullføres selv»:** **JA — TEKNISK OG ØKONOMISK MULIG**, men med **stram margin i Etappe 1** og krav om betydelig egeninnsats (`~650–750 timer` fordelt over 2028–2030) samt disiplinerte valg:
-  1. **Etappe 1 (til innflytting i `135 m²` 2. etg høst 2028):** `5 885 000 kr` brutto → `5 550 000 kr` kontant (etter `-280 k` egeninnsats & `-55 k` direkte) → **`4 976 000 kr` netto** etter `-517 k` (22 % skatt før innflytting) og `-57 k` Enova *(med 10 % buffer: `~5,53 mill. kr` netto)*.
-  2. **Etappe 2 (egeninnsats 1. etg `~115 m²` i 2028–2030 + flytte 2020 Sigdal-kjøkken ned + fagfolk på Bad 1F/rør/el):** **`~860 000 kr`** (hvorav skatte-/Enova-tilbakebetalingen på `~574 k` våren 2029 dekker ca. to tredjedeler!).
-  3. **Total ferdig `281 m²` drømmevilla:** **`~5 836 000 kr` netto** (spart `~500–600 000 kr` skattefritt vs. nøkkelferdig!).
+* **Etappe-delt `STOR` Rev 2 — «Full kjeller nord/sør + Tett bygg + Ferdig 2. etg (`135 m²` m/ Bad VEST & urørt 2020-kjøkken i `2.06`) → Bo oppe mens 1. etg fullføres selv»:** **JA — TEKNISK OG ØKONOMISK MULIG**, med **full kjeller både i nord (`ALT 4`) og sør (`U.13` `21,6 m²`) LÅST inne**:
+  1. **Etappe 1 (til innflytting i `135 m²` 2. etg høst 2028):** `5 875 000 kr` brutto → `5 540 000 kr` kontant (etter `-280 k` egeninnsats & `-55 k` direkte) → **`4 966 000 kr` netto** etter `-517 k` (22 % skatt før innflytting) og `-57 k` Enova *(med 10 % buffer: `~5,52 mill. kr` netto)*.
+  2. **Etappe 2 (egeninnsats 1. etg `~115 m²` i 2028–2030 + flytte 2020 Sigdal-kjøkken ned i vinkelkjøkkenet m/ `220×120` Ø–V øy + fagfolk på Bad 1F/rør/el):** **`~860 000 kr`** (hvorav skatte-/Enova-tilbakebetalingen på `~574 k` våren 2029 dekker ca. to tredjedeler!).
+  3. **Total ferdig `281 m²` drømmevilla (med 5 soverom + full kjeller nord/sør!):** **`~5 826 000 kr` netto** (spart `~500–600 000 kr` skattefritt vs. nøkkelferdig!).
 
 ---
 
