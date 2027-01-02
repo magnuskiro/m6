@@ -1,0 +1,77 @@
+# Økonomi- & Gjennomføringsplan — Det Store Alternativet (`STOR VARIANT • 281 m² BRA`)
+
+**Prosjekt:** Myrteveien 6, 3152 Tolvsrød (Gnr. 140 / Bnr. 371)  
+**Modell:** `STOR VARIANT (ALT 4 • 4,30 | 6,10 | 4,30 m = 14,70 × 8,66 m + 6,10 × 3,00 m vestfløy i 2 etg)`  
+**Interaktiv kalkulator & tegninger:** [myrteveien.no/stor.html](https://myrteveien.no/stor.html)  
+**Oppdatert plantegning (m/ 100 % gjenbruk 2020 Sigdal-kjøkken & ny SV vannledning):** [plan_stor_variant_1etg_2etg.pdf](../assets/images/drawings/plan_stor_variant_1etg_2etg.pdf)
+
+---
+
+## 1. Hovedkonklusjon: Er det mulig å bygge Det Store Alternativet?
+
+* **Nøkkelferdig `STOR` på én gang (`~6 990 000 kr` brutto / `~6 339 000 kr` netto uten buffer):** **NEI** — sprenger 5,0 mill.-målet med `+1,3 til +2,0 mill. kr` (inkl. buffer). Alle `+63 m²` merareal (`218 → 281 m²`) er 100 % nybygg/påkostning (`Faktura B`, `0 %` skattefradrag).
+* **Etappe-delt `STOR` — «Tett bygg + Ferdig 2. etg (`135 m²`) → Bo oppe mens 1. etg fullføres selv»:** **JA — TEKNISK OG ØKONOMISK MULIG**, men med **stram margin i Etappe 1** og krav om betydelig egeninnsats (`~650–750 timer` fordelt over 2028–2030) samt disiplinerte valg:
+  1. **Etappe 1 (til innflytting i `135 m²` 2. etg høst 2028):** `5 885 000 kr` brutto → `5 550 000 kr` kontant (etter `-280 k` egeninnsats & `-55 k` direkte) → **`4 976 000 kr` netto** etter `-517 k` (22 % skatt før innflytting) og `-57 k` Enova *(med 10 % buffer: `~5,53 mill. kr` netto)*.
+  2. **Etappe 2 (egeninnsats 1. etg `~115 m²` i 2028–2030 + flytte 2020 Sigdal-kjøkken ned + fagfolk på Bad 1F/rør/el):** **`~860 000 kr`** (hvorav skatte-/Enova-tilbakebetalingen på `~574 k` våren 2029 dekker ca. to tredjedeler!).
+  3. **Total ferdig `281 m²` drømmevilla:** **`~5 836 000 kr` netto** (spart `~500–600 000 kr` skattefritt vs. nøkkelferdig!).
+
+---
+
+## 2. Sammenligning: Liten (`218 m²`) vs. Stor Nøkkelferdig vs. Stor Etappe-delt
+
+| Nøkkeltall (inkl. 25 % mva) | Liten `ALT 4` (`218 m²`) | Stor Nøkkelferdig (`281 m²`) | **Stor Etappe-delt — Etappe 1** | **+ Etappe 2 (1F selv)** |
+|---|---:|---:|---:|---:|
+| **Ferdig boligareal ved innflytting** | `218 m²` (1F + 2F) | `281 m²` (1F + 2F) | **`135 m²` (hele 2F + Hall/Groventré 1F)** | **`+115 m²` (1F ferdig → `281 m²`)** |
+| **Brutto entreprenører** | `5 660 000 kr` | `6 990 000 kr` | **`5 885 000 kr`** | `~860 000 kr` *(mat. + våtrom/rør/el)* |
+| **Egeninnsats & direkte innkjøp** | `-275 000 kr` (~205 t) | `-275 000 kr` (~205 t) | **`-335 000 kr`** *(~280 t)* | *~400 t (spart ~350 k i arbeid!)* |
+| **Kontantutlegg før skatt/Enova** | `5 385 000 kr` | `6 715 000 kr` | **`5 550 000 kr`** | `~860 000 kr` |
+| **22 % skatt (utført FØR innflytting!) + Enova** | `-651 000 kr` | `-651 000 kr` | **`-574 000 kr`** | `0 kr` *(etter innflytting)* |
+| **NETTO (eks. 10 % buffer)** | **`4 734 000 kr`** | `6 064 000 kr` | **`4 976 000 kr`** | **`→ Totalt 5 836 000 kr`** |
+| **NETTO (inkl. 10 % buffer)** | `5 273 000 kr` | `6 736 000 kr` | **`5 531 000 kr`** | **`→ Totalt ~6,39 mill. kr`** |
+
+---
+
+## 3. Pakke-for-pakke budsjett for `STOR` (Etappe 1 vs. Etappe 2)
+
+Forutsetninger som holder `STOR` nede på `5,885M` brutto i Etappe 1:
+- **Isolert plate på mark / ringmur under `+3,04 m` sør-tilbygg og `6,10 m` vestfløy** *(sparer `~140 000 kr` vs. full utgravd betongkjeller under hele `8,66 × 3,04 m` sør)*.
+- **2 hvite søyler under `9,0 m²` Syd-veranda** *(sparer `~65 000 kr` vs. utkraget 0-stolper stålbjelke + kuldebrobrytere — kan evt. velges som tilvalg!)*.
+- **NV glassbalkong (`+150 k`) og 3× øst-lysgraver (`Opsjon L +125 k`)** holdes som valgfrie opsjoner.
+
+| Pakke | Omfang i `STOR` Etappe 1 (til innflytting 2F høst 2028) | Etappe 1 (Brutto) | Faktura A (Før innfl.) | Etappe 2 (1F 2029–30) |
+|---|---|---:|---:|---:|
+| **`DP00+01`** | Søknad + tyngre RIB (`6,1 m` ståldrager `X=0`, mønedrager `X=4,33`, 36,8° vest-tverrgavl ved pipe) | `265 000 kr` | `85 000 kr` | `0 kr` |
+| **`DP02`** | Basisrigg, drenering, **ny `32 mm` PE100 vannledning SV (`U.08` grop m/ 6–8 m kveil → `U.11` + `2×Ø110` sør)**, `ALT 4` nord-kjeller, riving utlutt sør-mur + isolert plate/ringmur sør & vest | `1 075 000 kr` | `425 000 kr` | `0 kr` |
+| **`DP03A`** | Tømrer `STOR` komplett råbygg (`+63 m²`), 32,7° + 36,8° tak (uflyttet pipe), `240 mm` krysslektet trefiber, kledning, Syd-veranda m/ 2 søyler *(0-stolper `+65 k` • NV-balkong `+150 k`)* | `1 755 000 kr` | `620 000 kr` | `0 kr` |
+| **`DP03B`** | Alle vinduer & dører `STOR` (4-deling øst, speilet vest, 6,1 m vestfløy, `M11` dører, `2×` Velux i trapp) | `500 000 kr` | `295 000 kr` | `0 kr` |
+| **`DP03C`** | Taktekking `~240 m²` (32,7° + 36,8°), gradrenner, svarte renner & 2-løps pipebeslag på syd-tak vestfløy | `375 000 kr` | `235 000 kr` | `0 kr` |
+| **`DP04-RØR`** | Del 1 kjeller + alle stammer + komplett Bad 2F + **midlertidig kjøkkenstikk i `Sov 2` (vegg mot Bad 2F!)** + VBV 2F + klargjorte rør/stikk 1F | `460 000 kr` | `330 000 kr` | `150 000 kr` *(sluttmont. Bad 1F/WC/kjøk)* |
+| **`DP04-EL`** | Del 1 `400V` + komplett 2F + Hall/Groventré 1F + skjulte trekkerør/Cat6A 1F | `320 000 kr` | `50 000 kr` | `95 000 kr` *(sluttmont. 1F)* |
+| **`DP04-VENT`** | Aggregat `U.12` + stammer + komplett 2F + klargjorte stikk 1F | `195 000 kr` | `0 kr` | `40 000 kr` *(ventiler/innreg. 1F)* |
+| **`DP06`** | **Komplett ferdig 2. etg (`135 m²`) + alle 3 trapper:** Hovedsov `15,4`, Walk-in `4,6`, Bad 2F `7,0`, Sov 2 `14,6` (midl. kjøkken), Sov 3 `11,5`, Vestfløy `32`, Sørstue `22` | `795 000 kr` | `310 000 kr` | `15 000 kr` *(flikk `Sov 2` etter kjøkkenflytt)* |
+| **`DP05`** | **Etappe 1:** Kun Hall (`9,4`), Sluse (`2,3`), Groventré (`6,2`) & Trapp 1F + støvskille mot 1F råbygg.<br>**Etappe 2 (1F selv):** Materialer 1F (`~185 k`) + **100 % gjenbruk 2020 Sigdal Scala (`~115 k`)** + Bad 1F/WC bygg/flis (`~260 k`) | `145 000 kr` | `0 kr` *(utsettes)* | `560 000 kr` |
+| **SUM** | | **`5 885 000 kr`** | **`2 350 000 kr`** | **`860 000 kr`** |
+
+---
+
+## 4. Kjøkkengjenbruk (100 % `14/14` deler) & Ny Vannledning i `STOR`
+
+### A. 100 % gjenbruk av 2020 Sigdal Scala (to-trinns «bo oppe → flytt ned»)
+1. **Under tett bygg (`Apr–Jun 2028`):** Dagens 2020 Sigdal Scala i 2. etg demonteres skånsomt og lagres tørt mens yttervegg/vindusakse 4-deling øst og nytt bjelkelag/VBV tas.
+2. **Etappe 1 (`Jul–Okt 2028` → Innflytting 2. etg):** Kjerne-modulene (`60` kjøl, `80` vask, `60` oppvask, `60` komfyr, `2×80` skuff) skrus opp **midlertidig langs nordveggen i `Soverom 2` (`14,6 m²`)** — rett på de allerede klargjorte rør-/avløpsstikkene gjennom veggen fra `Bad 2F` (`Y = 7,25`)! Tar 1 helg å montere og gir en fullverdig **`135 m²` familieleilighet i 2. etg** (Hovedsov `15,4 m²` + Sov 3 `11,5 m²` + Sørstue `22 m²` som ev. ekstra soverom + `32 m²` Vestfløy stue/spiseplass!).
+3. **Etappe 2 (`2029` → Flytt rett ned i `24,5 m²` Kjøkken 1F):**
+   - **Spiskammer-døren flyttes til vestveggen (`X = 5,80`)** → hele den `2,65 m` brede sørveggen (`Y = 8,40`) frigjøres til `60` 2020 Kjøleskap + nytt `60` Frys/Apparatskap + `125×60` LeMans hjørne m/ `60` 2020 Mikro-hylle over.
+   - **Østveggen (`Y = 8,46..14,46`, `6,00 m`):** På den **`237 cm` faste veggpillaren mellom Østvindu #3 (`853..973`) og #4 (`1210..1330`)** sitter `80` Skuff #1 + `60` Platetopp/Stekeovn + `Røros VEGA 60` (korteste avtrekk rett ut østvegg!) + `80` Skuff #2 (med `2×80` Overskap #1 & #2 over). Sør for dette: `30` Vinskap → **`80` Vask `0,0 cm` sentrert under Østvindu #4** → `60` Oppvask → nytt `60/80` skuff + `2020 Overskap #3` helt i SØ!
+   - **Kjøkkenøy (`160 × 100 cm`):** Bygget av `2×80` 2020 Skuff #3 & #4 med `40 cm` overheng vest *(klargjort for fremtidig `+80 cm` forlengelse til `240 × 100 cm`!)*.
+
+### B. Ny vannledning (`32 mm` PE100) i `STOR`
+- Identisk, velprøvd og fjell-smart løsning som i `DP02`: Eksisterende SV-grøft brukes → ny **`32 mm` PE100** gjennom Doyma-tetning inn i pigget grop i `U.08` SV (med **`6–8 m` kveil liggende klar inne**!) → innvendig `~40 cm` gulvgrøft (klar av sluk `U.08`) videre inn i `U.11` Teknisk + `2× Ø110` trekkerør fra SV-grop ut i sør-tilbygget (vann/utekran, VBV, strøm & Cat6A).
+
+---
+
+## 5. Kritiske sjekkpunkter & Go / No-Go før beslutning
+
+1. **Midlertidig brukstillatelse (`PBL § 21-10`):** Helt uproblematisk høsten 2028 så lenge 2. etg har godkjent rømning, ferdig Bad 2F, midlertidig kjøkken i `Sov 2` og ferdig trapp/inngang 1F med brann-/støvskille (`EI60`-klar dør i 2. etg hall). Ferdigattest tas når 1. etg er ferdig.
+2. **Skatt på vedlikehold (`Faktura A`):** Ca. `86 %` av vedlikeholdsgrunnlaget (`~2,35 mill. kr` av `2,73 mill. kr`) gjennomføres **før innflytting høsten 2028** (og gir `~517 000 kr` i 22 % fradrag). Kun Bad 1F bygg/flis og 1F overflater utsettes (`~75 k` tapt skattefradrag mot `~550–650 k` spart i arbeidspenger/kontantbehov!).
+3. **Tidskostnad for familien:** Regn nøkternt med **`~280 t` før innflytting** + **`~350–450 t` i 1. etg over 12–18 mnd etter innflytting** (`6–8 timer/uke`). Det er fullt overkommelig fordi hele 2. etg (`135 m²`) er ferdig, ryddig og støvfri!
+4. **Anbuds-test (Go / No-Go):** Hent inn **parallelle priser** fra tømrer (`DP03A`) og graver (`DP02`) på både `Liten ALT 4` og `STOR` (samme grunnmodell!). Dersom `STOR` Etappe 1 brutto lander **under `~6,0 mill. kr`** (før egeninnsats/skatt), er `STOR` gjennomførbart — lander det over `~6,3 mill. kr`, er `Liten ALT 4` (forberedt for fremtidig utvidelse i sør) det tryggeste valget.

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stor Variant (281 m²) — Økonomi &amp; Gjennomføringsplan | Myrteveien 6</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --s-bg: var(--bg-dark);
+      --s-card: var(--bg-card);
+      --s-surface: rgba(255, 255, 255, 0.03);
+      --s-border: var(--glass-border);
+      --s-text: var(--text-primary);
+      --s-muted: var(--text-secondary);
+      --s-cyan: var(--accent-cyan);
+      --s-emerald: #10b981;
+      --s-amber: #f59e0b;
+      --s-rose: #f43f5e;
+      --s-purple: #a855f7;
+    }
+    body.light-mode {
+      --s-surface: rgba(15, 23, 42, 0.03);
+    }
+
+    .stor-hero {
+      padding: 8.5rem 5% 2.8rem;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    .stor-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 5% 5rem;
+    }
+    .stor-card {
+      background: var(--s-card);
+      border: 1px solid var(--s-border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      margin-bottom: 1.8rem;
+    }
+    .verdict-banner {
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(56, 189, 248, 0.08));
+      margin-top: 1.2rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .kpi-box {
+      background: var(--s-card);
+      border: 1px solid var(--s-border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--s-muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0.35rem 0 0.2rem;
+      color: var(--s-text);
+    }
+    .kpi-val.emerald { color: var(--s-emerald); }
+    .kpi-val.amber { color: var(--s-amber); }
+    .kpi-val.rose { color: var(--s-rose); }
+    .kpi-val.cyan { color: var(--s-cyan); }
+    .kpi-sub { font-size: 0.82rem; color: var(--s-muted); line-height: 1.4; }
+
+    /* Interactive Calculator Controls */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.85rem 1rem;
+      border-radius: 11px;
+      background: var(--s-surface);
+      border: 1px solid var(--s-border);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .toggle-item:hover { border-color: var(--s-cyan); }
+    .toggle-item input { margin-top: 0.2rem; accent-color: var(--s-cyan); width: 17px; height: 17px; cursor: pointer; }
+    .toggle-title { font-weight: 700; font-size: 0.9rem; color: var(--s-text); display: block; }
+    .toggle-meta { font-size: 0.8rem; color: var(--s-muted); display: block; margin-top: 0.15rem; }
+
+    /* Budget progress bar */
+    .bar-wrap {
+      background: var(--s-surface);
+      border: 1px solid var(--s-border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+    }
+    .bar-track {
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      margin: 0.55rem 0 0.4rem;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.8rem;
+    }
+    .data-table th, .data-table td {
+      padding: 0.78rem 0.75rem;
+      border-bottom: 1px solid var(--s-border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--s-muted);
+      background: var(--s-surface);
+    }
+    .data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .b-e1 { background: rgba(56, 189, 248, 0.14); color: var(--s-cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .b-e2 { background: rgba(16, 185, 129, 0.14); color: var(--s-emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .b-warn { background: rgba(245, 158, 11, 0.14); color: var(--s-amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .b-opt { background: rgba(168, 85, 247, 0.14); color: var(--s-purple); border: 1px solid rgba(168, 85, 247, 0.35); }
+
+    /* Phase timeline cards */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1rem;
+    }
+    .phase-box {
+      background: var(--s-surface);
+      border: 1px solid var(--s-border);
+      border-top: 3px solid var(--s-cyan);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+    .phase-box.emerald { border-top-color: var(--s-emerald); }
+    .phase-box.amber { border-top-color: var(--s-amber); }
+    .phase-box.purple { border-top-color: var(--s-purple); }
+    .phase-box h4 { margin: 0.25rem 0 0.55rem; font-size: 1.02rem; }
+    .phase-box ul { margin: 0; padding-left: 1.1rem; font-size: 0.86rem; color: var(--s-muted); line-height: 1.55; }
+    .phase-box li { margin-bottom: 0.32rem; }
+
+    /* Drawings gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1rem;
+    }
+    .gallery-card {
+      background: var(--s-surface);
+      border: 1px solid var(--s-border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .gallery-card:hover { transform: translateY(-3px); border-color: var(--s-cyan); }
+    .gallery-card img { width: 100%; height: 215px; object-fit: cover; display: block; background: #0f172a; }
+    .gallery-cap { padding: 0.75rem 1rem; font-size: 0.85rem; }
+    .gallery-cap strong { display: block; color: var(--s-text); margin-bottom: 0.15rem; }
+    .gallery-cap span { color: var(--s-muted); font-size: 0.78rem; }
+
+    /* Lightbox */
+    .lb-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(2, 6, 23, 0.92);
+      display: none; align-items: center; justify-content: center; flex-direction: column;
+      padding: 1.5rem;
+    }
+    .lb-overlay.open { display: flex; }
+    .lb-overlay img { max-width: 95vw; max-height: 82vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    .lb-caption { color: #e2e8f0; margin-top: 0.85rem; font-size: 0.92rem; text-align: center; }
+    .lb-close {
+      position: absolute; top: 1.2rem; right: 1.5rem;
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px; width: 40px; height: 40px; font-size: 1.3rem; cursor: pointer;
+    }
+
+    .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+    .btn-action {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.65rem 1.1rem; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--s-border);
+      background: var(--s-surface); color: var(--s-text); transition: var(--transition);
+    }
+    .btn-action:hover { border-color: var(--s-cyan); color: var(--s-cyan); }
+    .btn-action.primary { background: var(--s-cyan); color: #0b1120; border-color: var(--s-cyan); }
+    .btn-action.primary:hover { filter: brightness(1.08); color: #0b1120; }
+
+    @media print {
+      header, .btn-row, .lb-overlay { display: none !important; }
+      .stor-hero { padding-top: 1rem; }
+      .stor-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i data-lucide="home" style="color:var(--accent-cyan);"></i> Myrteveien 6
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link subpage-link">
+          <i data-lucide="compass" style="width:14px; vertical-align:-1px;"></i> Oversikt
+        </a>
+        <a href="grunnarbeider.html" class="nav-link subpage-link">
+          <i data-lucide="hard-hat" style="width:14px; vertical-align:-1px;"></i> Grunn
+        </a>
+        <a href="vedlikehold.html" class="nav-link subpage-link">
+          <i data-lucide="clipboard-check" style="width:14px; vertical-align:-1px;"></i> Vedlikehold
+        </a>
+        <a href="sequence.html" class="nav-link subpage-link">
+          <i data-lucide="layers" style="width:14px; vertical-align:-1px;"></i> Plan
+        </a>
+        <a href="interior.html" class="nav-link subpage-link">
+          <i data-lucide="palette" style="width:14px; vertical-align:-1px;"></i> Interiør
+        </a>
+        <a href="byggesoknad.html" class="nav-link subpage-link">
+          <i data-lucide="file-check-2" style="width:14px; vertical-align:-1px;"></i> Byggesøknad
+        </a>
+        <a href="disciplines.html" class="nav-link subpage-link">
+          <i data-lucide="wrench" style="width:14px; vertical-align:-1px;"></i> Fag
+        </a>
+        <a href="financing.html" class="nav-link subpage-link">
+          <i data-lucide="banknote" style="width:14px; vertical-align:-1px;"></i> Finans
+        </a>
+        <button id="themeToggle" class="theme-toggle" aria-label="Bytt tema">
+          <i data-lucide="sun" id="themeIcon" style="width:18px;"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="stor-hero">
+    <span class="badge b-opt" style="margin-bottom:0.75rem;">STOR VARIANT • 14,70 × 8,66 m + 6,10 × 3,00 m VESTFLØY (~281 m² BRA)</span>
+    <h1 style="font-size:clamp(1.9rem, 3.6vw, 2.85rem); line-height:1.15; margin:0.2rem 0 0.7rem;">
+      Økonomi- &amp; Gjennomføringsplan:<br>
+      <span style="color:var(--s-cyan);">«Bo i 2. etasje (`135 m²`), bygg 1. etasje selv»</span>
+    </h1>
+    <p style="color:var(--s-muted); font-size:1.02rem; max-width:860px; line-height:1.6;">
+      Kan vi bygge <strong>Det Store Alternativet (+63 m² BRA, 4-deling øst, 24,5 m² kjøkken m/ 100 % gjenbruk av 2020 Sigdal Scala, og ny 32 mm SV vannledning)</strong> innenfor rammene — ved å ta tett bygg + komplett 2. etasje i <strong>Etappe 1 (Vår–Høst 2028)</strong> og fullføre 1. etasje selv i <strong>Etappe 2 (2028–2030)</strong>?
+    </p>
+
+    <div class="verdict-banner">
+      <strong style="color:var(--s-emerald); font-size:1.02rem;">✅ ÆRLIG HOVEDKONKLUSJON:</strong>
+      <p style="margin:0.4rem 0 0; font-size:0.93rem; line-height:1.58; color:var(--s-text);">
+        <strong>Nøkkelferdig Stor (`~7,0 mill.` brutto / `~6,06 mill.` netto) sprenger 5,0 mill.-målet.</strong>
+        Men med strategien <strong>«Tett bygg + ferdig 2. etg (`135 m²`) med midlertidig 2020-kjøkken i Soverom 2 + ferdig Hall/Groventré 1F»</strong> lander <strong>Etappe 1 på `~4,98 mill. kr` netto</strong> (`5,55 mill.` kontant før skatt/Enova, med plate på mark sør og 2 søyler på syd-veranda)!
+        Da bor familien støvfritt og romslig oppe fra <strong>høsten 2028</strong>, mens <strong>skatte-/Enova-tilbakebetalingen (`~574 k` våren 2029)</strong> dekker to tredjedeler av <strong>Etappe 2 (`~860 k`)</strong> når 1. etg bygges ferdig i egeninnsats og 2020-kjøkkenet flyttes én etasje rett ned!
+      </p>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn-action primary" href="assets/images/drawings/plan_stor_variant_1etg_2etg.pdf" target="_blank">
+        <i data-lucide="file-text" style="width:16px;"></i> Åpne Stor Plantegning (PDF)
+      </a>
+      <a class="btn-action" href="sequence.html">
+        <i data-lucide="arrow-left" style="width:16px;"></i> Sammenlign med Liten ALT 4 (`218 m²`)
+      </a>
+      <button class="btn-action" onclick="window.print()">
+        <i data-lucide="printer" style="width:16px;"></i> Skriv ut / Lagre PDF
+      </button>
+    </div>
+  </section>
+
+  <main class="stor-container">
+
+    <!-- LIVE KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">Valgt sum (Netto etter skatt/Enova)</div>
+        <div class="kpi-val emerald" id="kpiNetto">4 976 000 kr</div>
+        <div class="kpi-sub" id="kpiNettoSub">Etappe 1 til innflytting i 2. etg (høst 2028)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Kontantutlegg før skatt/Enova</div>
+        <div class="kpi-val cyan" id="kpiCash">5 550 000 kr</div>
+        <div class="kpi-sub" id="kpiCashSub">Brutto 5 885 000 kr minus egeninnsats/direkte</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">22 % Skatt + Enova (vår 2029)</div>
+        <div class="kpi-val" id="kpiTax">-574 000 kr</div>
+        <div class="kpi-sub" id="kpiTaxSub">22 % av 2 350 000 kr (utført før innflytting) + 57 k Enova</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Etappe 2 (1. etg selv 2028–30)</div>
+        <div class="kpi-val amber" id="kpiStage2">860 000 kr</div>
+        <div class="kpi-sub">Materialer 1F (~185 k) + 2020-kjøkken (~115 k) + Bad/Rør/El (~560 k)</div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE CALCULATOR -->
+    <section class="stor-card">
+      <span style="font-size:0.76rem; font-weight:800; color:var(--s-cyan); text-transform:uppercase; letter-spacing:0.09em;">
+        INTERAKTIV KALKULATOR — STOR VARIANT (281 m² BRA)
+      </span>
+      <h2 style="margin:0.3rem 0 0.45rem; font-size:1.55rem;">Test grepene som gjør Det Store Alternativet mulig</h2>
+      <p style="color:var(--s-muted); font-size:0.9rem; margin-bottom:1rem;">
+        Skru bryterne av og på for å se nøyaktig hva som skjer med kontantbehovet i <strong>Etappe 1</strong> (til innflytting i 2. etg høst 2028) vs. <strong>total ferdig villa</strong>.
+      </p>
+
+      <div class="toggle-grid">
+        <label class="toggle-item">
+          <input type="checkbox" id="chk-stage2" onchange="recalcStor()">
+          <span>
+            <span class="toggle-title">Inkluder Etappe 2 (1. etg ferdig 2029–30)</span>
+            <span class="toggle-meta">+860 000 kr (egeninnsats 1F + flytting 2020-kjøkken + Bad 1F/rør/el)</span>
+          </span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chk-fullkjeller" onchange="recalcStor()">
+          <span>
+            <span class="toggle-title">Full betongkjeller under hele sør-tilbygget</span>
+            <span class="toggle-meta">+140 000 kr vs. isolert plate på mark / ringmur sør (8,66×3,04 m)</span>
+          </span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chk-0post" onchange="recalcStor()">
+          <span>
+            <span class="toggle-title">0-stolper utkraget Syd-veranda (stålbjelke)</span>
+            <span class="toggle-meta">+65 000 kr vs. 2 hvite søyler (anbefalt sparegrep)</span>
+          </span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chk-nv" onchange="recalcStor()">
+          <span>
+            <span class="toggle-title">Opsjon NV: Fritthengende glassbalkong (5,5 m²)</span>
+            <span class="toggle-meta">+150 000 kr (100 % Faktura B — kan evt. utsettes/droppes)</span>
+          </span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chk-optl" onchange="recalcStor()">
+          <span>
+            <span class="toggle-title">Opsjon L: Betongsaging &amp; 3× øst-lysgraver</span>
+            <span class="toggle-meta">+125 000 kr (inkl. 3× kjellervinduer — kan tas i Etappe 2)</span>
+          </span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chk-egen1" checked onchange="recalcStor()">
+          <span>
+            <span class="toggle-title">Egeninnsats Etappe 1 (~280 timer)</span>
+            <span class="toggle-meta">-280 000 kr (riving, rydding, gulv &amp; maling i 2. etg + hall 1F)</span>
+          </span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chk-dir" checked onchange="recalcStor()">
+          <span>
+            <span class="toggle-title">Direkte innkjøp (gulv, bademøbel 2F, lister)</span>
+            <span class="toggle-meta">-55 000 kr (sparer påslag på materialer)</span>
+          </span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chk-tax" checked onchange="recalcStor()">
+          <span>
+            <span class="toggle-title">22 % skatt (utført FØR innflytting) + Enova</span>
+            <span class="toggle-meta" id="metaTax">-574 000 kr (517 k skatt + 57 k Enova — avklares m/ advokat!)</span>
+          </span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chk-buf" onchange="recalcStor()">
+          <span>
+            <span class="toggle-title">Legg på 10 % uforutsett buffer</span>
+            <span class="toggle-meta" id="metaBuf">+555 000 kr sikkerhetsmargin (anbefales i bank-kalkylen!)</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="bar-wrap">
+        <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700;">
+          <span>Målt mot 5,0 mill. kr innflyttingsmål</span>
+          <span id="barPct">100 % (4 976 000 kr)</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="barFill" style="width:99%; background:#10b981;"></div></div>
+        <div style="font-size:0.82rem; color:var(--s-muted);" id="barMsg">
+          Etappe 1 lander rett under 5,0 mill.-målet netto! Husk å beholde egen sikkerhetsbuffer mot anbudssvingninger.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-SCENARIO COMPARISON TABLE -->
+    <section class="stor-card">
+      <span style="font-size:0.76rem; font-weight:800; color:var(--s-cyan); text-transform:uppercase; letter-spacing:0.09em;">
+        SIDE-OM-SIDE SAMMENLIGNING
+      </span>
+      <h2 style="margin:0.3rem 0 0.5rem; font-size:1.5rem;">Liten ALT 4 vs. Stor Nøkkelferdig vs. Stor «Bo oppe, bygg nede»</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nøkkeltall (inkl. 25 % mva)</th>
+              <th class="num">Liten ALT 4 (`218 m²`)</th>
+              <th class="num">Stor Nøkkelferdig (`281 m²`)</th>
+              <th class="num">Stor Etappe 1 (Inn 2F)</th>
+              <th class="num">Stor Totalt (Etappe 1 + 2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ferdig boligareal ved innflytting (Høst 2028)</strong></td>
+              <td class="num">218 m² (1F + 2F)</td>
+              <td class="num">281 m² (1F + 2F)</td>
+              <td class="num"><strong>135 m² (hele 2F + Hall 1F)</strong></td>
+              <td class="num"><strong>281 m² (ferdig 2029/30)</strong></td>
+            </tr>
+            <tr>
+              <td>Brutto entreprenører (uten buffer/opsjoner)</td>
+              <td class="num">5 660 000 kr</td>
+              <td class="num">6 990 000 kr</td>
+              <td class="num"><strong>5 885 000 kr</strong></td>
+              <td class="num">6 745 000 kr</td>
+            </tr>
+            <tr>
+              <td>Egeninnsats &amp; direkte innkjøp</td>
+              <td class="num">-275 000 kr (~205 t)</td>
+              <td class="num">-275 000 kr (~205 t)</td>
+              <td class="num"><strong>-335 000 kr (~280 t)</strong></td>
+              <td class="num">-335 000 kr + ~400 t i 1F</td>
+            </tr>
+            <tr>
+              <td><strong>Kontantutlegg før skatt &amp; Enova</strong></td>
+              <td class="num"><strong>5 385 000 kr</strong></td>
+              <td class="num"><strong>6 715 000 kr</strong></td>
+              <td class="num"><strong style="color:var(--s-cyan);">5 550 000 kr</strong></td>
+              <td class="num"><strong>6 410 000 kr</strong></td>
+            </tr>
+            <tr>
+              <td>22 % Vedlikeholdsfradrag (utført FØR innfl.) + Enova</td>
+              <td class="num">-651 000 kr</td>
+              <td class="num">-651 000 kr</td>
+              <td class="num"><strong>-574 000 kr</strong></td>
+              <td class="num">-574 000 kr</td>
+            </tr>
+            <tr>
+              <td><strong>NETTO (uten 10 % buffer)</strong></td>
+              <td class="num"><strong style="color:var(--s-emerald);">4 734 000 kr</strong></td>
+              <td class="num"><strong style="color:var(--s-rose);">6 064 000 kr</strong></td>
+              <td class="num"><strong style="color:var(--s-emerald);">4 976 000 kr</strong></td>
+              <td class="num"><strong style="color:var(--s-amber);">5 836 000 kr</strong></td>
+            </tr>
+            <tr>
+              <td>NETTO (inkl. 10 % uforutsett buffer)</td>
+              <td class="num">5 273 000 kr</td>
+              <td class="num">6 736 000 kr</td>
+              <td class="num">5 531 000 kr</td>
+              <td class="num">6 391 000 kr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TWO-STAGE EXECUTION PLAN -->
+    <section class="stor-card">
+      <span style="font-size:0.76rem; font-weight:800; color:var(--s-emerald); text-transform:uppercase; letter-spacing:0.09em;">
+        GJENNOMFØRINGSPLAN 2027 – 2030
+      </span>
+      <h2 style="margin:0.3rem 0 0.5rem; font-size:1.5rem;">Slik fungerer «Bo oppe (`135 m²`), bygg nede» i praksis</h2>
+
+      <div class="phase-grid">
+        <div class="phase-box">
+          <span class="badge b-e1">FASE 1 • HØST 2027 (MED LEIEBOERE)</span>
+          <h4>Grunn, Drenering &amp; Ny SV Vannledning (`DP02`)</h4>
+          <ul>
+            <li><strong>Ny `32 mm` PE100 vannledning</strong> i eksist. SV-grøft inn i pigget grop i `U.08` SV (m/ `6–8 m` kveil klar inne!) → innvendig gulvgrøft klar av sluk til `U.11` Teknisk + `2× Ø110` rør ut til sør-tilbygget.</li>
+            <li>Fullfør drenering 1946-grunnmur + `ALT 4` nord-kjeller (`6,00×3,30 m`) + riv utlutt sør-mur og støp <strong>isolert plate/ringmur</strong> under `+3,04 m` sør og `6,10 m` vestfløy.</li>
+            <li>Koordineres mot 5-årsdagen <strong>1. oktober 2027</strong> for 100 % fradrag på Faktura A.</li>
+          </ul>
+        </div>
+
+        <div class="phase-box amber">
+          <span class="badge b-warn">FASE 2 • APR–JUN 2028 (LEIEBOERE UT 31. MAR)</span>
+          <h4>Tett Bygg `STOR` i tørt vårvær (`DP03A/B/C`)</h4>
+          <ul>
+            <li>Demonter <strong>2020 Sigdal Scala-kjøkkenet</strong> i 2. etg skånsomt og lagre tørt mens yttervegg (4-deling øst), ståldragere (`X=0` &amp; `X=4,33`), nytt 32,7°/36,8° tak (uflyttet 1947-pipe!) og `240 mm` trefiber tas.</li>
+            <li><strong>Alle vinduer/dører (`DP03B`)</strong> og komplett taktekking (`DP03C`) lukker hele det `281 m²` store skallet før sommerferien.</li>
+            <li>Rør-, el- og ventilasjonsstammer legges ferdig opp til 2. etg og blindes/klargjøres i 1. etg råbygg.</li>
+          </ul>
+        </div>
+
+        <div class="phase-box emerald">
+          <span class="badge b-e2">FASE 3 • JUL–OKT 2028 → INNFLYTTING HØST 2028!</span>
+          <h4>Ferdig `135 m²` 2. etg + Hall 1F + Midlertidig 2020-kjøkken</h4>
+          <ul>
+            <li>Komplett ferdig <strong>2. etasje (`135 m²`)</strong>: Hovedsov `15,4 m²`, Walk-in `4,6 m²`, Spa-Bad 2F `7,0 m²`, Sov 3 `11,5 m²`, `32 m²` Vestfløy stue/spis, `22 m²` Sørstue (ev. ekstra soverom!) og 3 nye trapper.</li>
+            <li><strong>Midlertidig 2020-kjøkken i `Soverom 2` (`14,6 m²`):</strong> Kjerne-modulene (`60` kjøl, `80` vask, `60` oppvask, `60` komfyr, `2×80` skuff) skrus enkelt opp på klargjort vann/avløp gjennom Bad 2F-veggen (`Y=7,25`) — tar 1 helg!</li>
+            <li>Kun <strong>Groventré (`6,2 m²`), Sluse (`2,3 m²`), Hall (`9,4 m²`) og Trapp</strong> gjøres ferdig i 1F. `EI60`-klar dør i 2. etg hall stenger 100 % for støv og støy!</li>
+            <li><strong>Midlertidig brukstillatelse (`PBL § 21-10`)</strong> og innflytting <strong>okt/nov 2028</strong> (trygt etter 1. juli 2028!).</li>
+          </ul>
+        </div>
+
+        <div class="phase-box purple">
+          <span class="badge b-opt">FASE 4 (ETAPPE 2) • VINTER 2028/29 – 2030</span>
+          <h4>Fullføre 1. etg (`~115 m²`) selv + Flytte kjøkkenet ned!</h4>
+          <ul>
+            <li><strong>~350–450 timer egeninnsats</strong> i eget tempo (`6–8 t/uke` uten tidsstress — familien bor ferdig og behagelig oppe!): Gips, skjult akustikkhimling, 1-stavs parkett, listverk og maling i `37,5 m²` Veststue, `19,5 m²` Spisestue, `24,5 m²` Kjøkken &amp; `14,4 m²` Sov 1F (`~185 k` materialer!).</li>
+            <li><strong>100 % gjenbruk 2020 Sigdal Scala (`14/14` deler):</strong> Flyttes rett ned én etasje + Alt 1 komplettering (`60` frys, `125×60` LeMans, nytt benkeskap &amp; nye benkeplater = `~115 k`, sparer `~280 k`!).</li>
+            <li><strong>Bad 1F (`9,2 m²`) + WC (`1,4 m²`) + Rør/El sluttmontering (`~545 k`):</strong> Tas til slutt når skatte-/Enova-pengene (`~574 k`) har kommet inn våren 2029!</li>
+            <li><strong>Sluttpuss `Sov 2` (`~15 k`):</strong> Ta ned midlertidig kjøkkenbenk, blinde rør i vegg, flikkmale → `14,6 m²` ferdig soverom + ferdigattest!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGE BREAKDOWN TABLE -->
+    <section class="stor-card">
+      <span style="font-size:0.76rem; font-weight:800; color:var(--s-cyan); text-transform:uppercase; letter-spacing:0.09em;">
+        DETALJERT PAKKEBUDSJETT (STOR VARIANT)
+      </span>
+      <h2 style="margin:0.3rem 0 0.5rem; font-size:1.5rem;">Fordeling per leverandørpakke: Etappe 1 vs. Etappe 2</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pakke</th>
+              <th>Omfang i Stor Variant (`281 m²`)</th>
+              <th class="num">Etappe 1 (Brutto)</th>
+              <th class="num">Faktura A (Før innfl.)</th>
+              <th class="num">Etappe 2 (1F 2029–30)</th>
+            </tr>
+          </thead>
+          <tbody id="pkgBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- KITCHEN REUSE & WATER LINE HIGHLIGHTS -->
+    <section class="stor-card">
+      <span style="font-size:0.76rem; font-weight:800; color:var(--s-emerald); text-transform:uppercase; letter-spacing:0.09em;">
+        INNLAGT I STOR-TEGNINGEN
+      </span>
+      <h2 style="margin:0.3rem 0 0.5rem; font-size:1.5rem;">100 % Kjøkkengjenbruk (`14/14` deler) &amp; Ny SV Vannledning</h2>
+      <div class="phase-grid">
+        <div class="phase-box emerald">
+          <h4>🍳 24,5 m² Kjøkken 1F — Eksakt plassering av 2020 Sigdal Scala</h4>
+          <ul>
+            <li><strong>Spiskammer-døren flyttet vest (`X=5,80`):</strong> Frigjør hele `2,65 m` sørvegg (`Y=8,40`) til <code>2020 60 Kjøl</code> + <code>NY 60 Frys/Apparat</code> + <code>LeMans 125×60</code> m/ <code>2020 60 Mikro-hylle</code> over!</li>
+            <li><strong>Østvegg mellom Vindu #3 (`853..973`) og #4 (`1210..1330` — `237 cm` fast vegg):</strong> <code>2020 80 Skuff #1</code> + <code>2020 60 Platetopp/Stekeovn</code> + <code>Røros VEGA 60</code> (korteste avtrekk rett ut østvegg!) + <code>2020 80 Skuff #2</code> + <code>2× 2020 80 Overskap</code>.</li>
+            <li><strong>Under Østvindu #4 (`1210..1330`):</strong> <code>2020 30 Vinskap</code> → <strong><code>2020 80 Vask</code> (`0,0 cm` sentrert under vinduet!)</strong> → <code>2020 60 Oppvask</code> → <code>NY 60/80 + 2020 Overskap #3</code> i SØ.</li>
+            <li><strong>Kjøkkenøy (`160 × 100 cm`):</strong> Bygget av <code>2020 2×80 Skuff #3 &amp; #4</code> med `40 cm` overheng vest *(klargjort for `+80 cm` forlengelse til `240 × 100 cm` senere!)*.</li>
+          </ul>
+        </div>
+        <div class="phase-box">
+          <h4>💧 Ny `32 mm` PE100 Vannledning (SV-løsning)</h4>
+          <ul>
+            <li>Følger eksisterende SV-trasé (unngår fjell i NV!) gjennom Doyma-tetning rett inn i <strong>pigget grop i `U.08` SV</strong> med <strong>`6–8 m` rørkveil klar inne</strong>.</li>
+            <li>Deles med <strong>innvendig `~40 cm` gulvgrøft</strong> (klar av `U.08`-sluk) videre inn til `U.11` Teknisk i kjeller senter.</li>
+            <li>Fra samme SV-grop legges <strong>`2× Ø110` trekkerør</strong> ut i sør-tilbygget for vann/utekran, VBV-varmerør, `2×` strøm og `2×` Cat6A nettverk!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAWINGS & RENDERS GALLERY -->
+    <section class="stor-card">
+      <span style="font-size:0.76rem; font-weight:800; color:var(--s-cyan); text-transform:uppercase; letter-spacing:0.09em;">
+        TEGNINGER &amp; VISUALISERINGER (KLIKK FOR FULLSKJERM)
+      </span>
+      <h2 style="margin:0.3rem 0 0.5rem; font-size:1.5rem;">Oppdaterte tegninger for Det Store Alternativet</h2>
+      <div class="gallery-grid">
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/plan_stor_variant_1etg_2etg.png', 'Stor Variant 1. og 2. etasje (281 m²) — m/ 100 % gjenbruk 2020 Sigdal Scala, midlertidig kjøkken i Sov 2 og ny 32 mm SV vannledning')">
+          <img src="assets/images/drawings/plan_stor_variant_1etg_2etg.png" alt="Plantegning Stor Variant">
+          <div class="gallery-cap">
+            <strong>Oppdatert Plantegning 1F + 2F (`281 m²`)</strong>
+            <span>Med 100 % gjenbruk 2020 Sigdal Scala, midl. 2F-kjøkken &amp; SV vannledning</span>
+          </div>
+        </div>
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/fasader_stor_variant_alle4.png', 'Fasader Stor Variant — 4-deling øst, speilsymmetrisk 4,30 | 6,10 | 4,30 vest, uflyttet 1947-pipe')">
+          <img src="assets/images/drawings/fasader_stor_variant_alle4.png" alt="Fasader Stor Variant">
+          <div class="gallery-cap">
+            <strong>Alle 4 Fasader (`STOR`)</strong>
+            <span>Speilsymmetrisk vestfløy (møne 8,38 m) &amp; 4-deling øst</span>
+          </div>
+        </div>
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/sammenligning_liten_vs_stor_fasader.png', 'Sammenligning Liten ALT 4 (218 m²) vs. Stor Variant (281 m²)')">
+          <img src="assets/images/drawings/sammenligning_liten_vs_stor_fasader.png" alt="Sammenligning Liten vs Stor">
+          <div class="gallery-cap">
+            <strong>Liten (`218 m²`) vs. Stor (`281 m²`)</strong>
+            <span>Direkte fasadesammenligning</span>
+          </div>
+        </div>
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/render_stor_nv.jpg', 'Fotorealistisk NV — Stor Variant')">
+          <img src="assets/images/drawings/render_stor_nv.jpg" alt="Render Stor NV">
+          <div class="gallery-cap">
+            <strong>Perspektiv Nord-Vest (`STOR`)</strong>
+            <span>6×3 m ALT 4 nord + 6,10 m vestfløy</span>
+          </div>
+        </div>
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/render_stor_sv.jpg', 'Fotorealistisk SV — Stor Variant')">
+          <img src="assets/images/drawings/render_stor_sv.jpg" alt="Render Stor SV">
+          <div class="gallery-cap">
+            <strong>Perspektiv Sør-Vest (`STOR`)</strong>
+            <span>Speilet 4,30 m sør-flanke + Syd-veranda</span>
+          </div>
+        </div>
+        <div class="gallery-card" onclick="openLb('assets/images/drawings/render_sammenligning_liten_vs_stor_nv.jpg', 'Fotorealistisk sammenligning NV: Liten vs. Stor')">
+          <img src="assets/images/drawings/render_sammenligning_liten_vs_stor_nv.jpg" alt="Sammenligning NV">
+          <div class="gallery-cap">
+            <strong>Visuell sammenligning NV</strong>
+            <span>Liten ALT 4 vs. Stor Variant i reelle proporsjoner</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST RISKS & GO / NO-GO -->
+    <section class="stor-card">
+      <span style="font-size:0.76rem; font-weight:800; color:var(--s-amber); text-transform:uppercase; letter-spacing:0.09em;">
+        RISIKO &amp; BESLUTNINGSKRITERIER
+      </span>
+      <h2 style="margin:0.3rem 0 0.5rem; font-size:1.5rem;">Ærlig Go / No-Go før kontraktsignering</h2>
+      <ol style="line-height:1.68; font-size:0.92rem; color:var(--s-text); padding-left:1.3rem;">
+        <li style="margin-bottom:0.55rem;"><strong>Skatte-advarsel på utsatt 1. etasje:</strong> Alt vedlikehold (`Faktura A`) som skal gi 22 % skattefradrag <strong>MÅ utføres før innflytting høsten 2028</strong>. Heldigvis ligger ~86 % av vedlikeholdsgrunnlaget (`2,35M` av `2,73M`) allerede i `DP02`, `DP03A/B/C`, `DP04-RØR` og `DP06` — du «taper» kun `~75 k` i fradrag på å utsette 1F, mens du sparer `~550–650 k` i arbeidspenger/kontantbehov!</li>
+        <li style="margin-bottom:0.55rem;"><strong>Arbeidsmengde (`~650–750 timer` totalt):</strong> `~280 t` i 2028 + `~350–450 t` i 1. etg over 12–18 mnd etter innflytting (`6–8 t/uke`). Det fungerer fordi 2. etg (`135 m²`) er helt ferdig, varm og lukket av — null støv i boligsonen!</li>
+        <li style="margin-bottom:0.55rem;"><strong>Stram likviditetsmargin før skatteoppgjøret:</strong> I Etappe 1 er kontantutlegget `~5,55M` (uten 10 % buffer) før skattepengene (`~574 k`) kommer våren 2029. Etappe 1 tåler derfor ikke store uforutsette sprekker uten reservebuffer eller fleksibilitet i banken.</li>
+        <li><strong>Den smarteste testen (Anbuds-splitt!):</strong> Send ut grunnarbeid (`DP02`) og tømrer (`DP03A`) med pris på <strong>Liten ALT 4 som grunnpris + opsjonslinje for `+3,04 m` sør og `6,10 m` vestfløy (`STOR`)</strong>! Lander `STOR` Etappe 1 brutto <strong>under `~6,0 mill. kr`</strong> (før egeninnsats/skatt), er det grønt lys for `STOR`. Lander det over `~6,3 mill. kr`, er <strong>Liten ALT 4</strong> (med forberedt `U.13` sør-grunnmur!) det klart tryggeste valget.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <div class="lb-overlay" id="lightbox" onclick="closeLb()">
+    <button class="lb-close" onclick="closeLb()" aria-label="Lukk">&times;</button>
+    <img id="lbImg" src="" alt="" onclick="event.stopPropagation()">
+    <div class="lb-caption" id="lbCap"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const STOR_PACKAGES = [
+      { code: "DP00+01", desc: "Søknad + tyngre RIB (6,1 m ståldrager X=0, mønedrager X=4,33, 36,8° vestgavl ved uflyttet pipe)", e1: 265000, maint: 85000, e2: 0 },
+      { code: "DP02", desc: "Basisrigg, drenering, ny 32 mm PE100 SV (U.08 grop → U.11 + 2×Ø110 sør), ALT 4 nord-kjeller, riv sør-mur + isolert plate/ringmur sør & vest", e1: 1075000, maint: 425000, e2: 0 },
+      { code: "DP03A", desc: "Tømrer STOR råbygg (+63 m²), 32,7°+36,8° tak, 240 mm trefiber, kledning & Syd-veranda m/ 2 søyler (0-stolper & NV som tilvalg!)", e1: 1755000, maint: 620000, e2: 0 },
+      { code: "DP03B", desc: "Vinduer & dører STOR (4-deling øst, speilet vest, 6,1 m vestfløy, M11 ytterdører, 2× Velux i trapp)", e1: 500000, maint: 295000, e2: 0 },
+      { code: "DP03C", desc: "Taktekking (~240 m²), gradrenner, svarte takrenner & 2-løps pipebeslag på syd-tak vestfløy", e1: 375000, maint: 235000, e2: 0 },
+      { code: "DP04-RØR", desc: "Del 1 kjeller + stammer + komplett Bad 2F + midlertidig kjøkkenstikk i Sov 2 + VBV 2F + klargjort 1F", e1: 460000, maint: 330000, e2: 150000 },
+      { code: "DP04-EL", desc: "Del 1 400V + komplett 2F + Hall/Groventré 1F + trekkerør/Cat6A klargjort 1F", e1: 320000, maint: 50000, e2: 95000 },
+      { code: "DP04-VENT", desc: "Aggregat U.12 + stammer + komplett 2F + klargjorte stikk 1F", e1: 195000, maint: 0, e2: 40000 },
+      { code: "DP06", desc: "Komplett ferdig 2. etg (135 m²: Hovedsov 15,4, Walk-in 4,6, Bad 7,0, Sov 2/3, 32 m² vestfløy, 22 m² sørstue) + 3 trapper", e1: 795000, maint: 310000, e2: 15000 },
+      { code: "DP05", desc: "Etappe 1: Kun Hall (9,4), Sluse (2,3), Groventré (6,2) & Trapp 1F • Etappe 2: Materialer 1F (185 k) + 2020 Sigdal-kjøkken (115 k) + Bad/WC bygg/flis (260 k)", e1: 145000, maint: 0, e2: 560000 }
+    ];
+
+    function fmtKr(n) {
+      return Math.round(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " kr";
+    }
+
+    function renderPkgTable() {
+      const tbody = document.getElementById("pkgBody");
+      let sumE1 = 0, sumM = 0, sumE2 = 0;
+      const rows = STOR_PACKAGES.map(p => {
+        sumE1 += p.e1; sumM += p.maint; sumE2 += p.e2;
+        return `<tr>
+          <td><strong>${p.code}</strong></td>
+          <td>${p.desc}</td>
+          <td class="num">${fmtKr(p.e1)}</td>
+          <td class="num" style="color:var(--s-emerald);">${p.maint ? fmtKr(p.maint) : "0 kr"}</td>
+          <td class="num" style="color:var(--s-amber);">${p.e2 ? fmtKr(p.e2) : "—"}</td>
+        </tr>`;
+      }).join("");
+      tbody.innerHTML = rows + `<tr style="font-weight:800; background:var(--s-surface);">
+        <td colspan="2">SUM GRUNNPAKKE STOR (uten opsjoner/buffer)</td>
+        <td class="num">${fmtKr(sumE1)}</td>
+        <td class="num" style="color:var(--s-emerald);">${fmtKr(sumM)}</td>
+        <td class="num" style="color:var(--s-amber);">${fmtKr(sumE2)}</td>
+      </tr>`;
+    }
+
+    function recalcStor() {
+      let baseE1 = STOR_PACKAGES.reduce((a, p) => a + p.e1, 0);
+      let maintBase = STOR_PACKAGES.reduce((a, p) => a + p.maint, 0);
+      const stage2Base = STOR_PACKAGES.reduce((a, p) => a + p.e2, 0);
+
+      const incStage2 = document.getElementById("chk-stage2").checked;
+      const fullKj = document.getElementById("chk-fullkjeller").checked;
+      const zeroPost = document.getElementById("chk-0post").checked;
+      const nvOn = document.getElementById("chk-nv").checked;
+      const optLOn = document.getElementById("chk-optl").checked;
+      const egen1On = document.getElementById("chk-egen1").checked;
+      const dirOn = document.getElementById("chk-dir").checked;
+      const taxOn = document.getElementById("chk-tax").checked;
+      const bufOn = document.getElementById("chk-buf").checked;
+
+      let brutto = baseE1 + (incStage2 ? stage2Base : 0);
+      if (fullKj) brutto += 140000;
+      if (zeroPost) brutto += 65000;
+      if (nvOn) brutto += 150000;
+      if (optLOn) brutto += 125000;
+
+      let cash = brutto;
+      if (egen1On) cash -= 280000;
+      if (dirOn) cash -= 55000;
+
+      const bufAmt = Math.round(cash * 0.10);
+      document.getElementById("metaBuf").textContent = `+${fmtKr(bufAmt)} sikkerhetsmargin (anbefales i bank-kalkylen!)`;
+      const cashWithBuf = cash + (bufOn ? bufAmt : 0);
+
+      const taxCredit = Math.round(maintBase * 0.22);
+      const enova = 57000;
+      const totalCredits = taxCredit + enova;
+      document.getElementById("metaTax").textContent = `-${fmtKr(totalCredits)} (${fmtKr(taxCredit)} skatt + 57 000 kr Enova — avklares m/ advokat!)`;
+
+      const netto = cashWithBuf - (taxOn ? totalCredits : 0);
+      const target = 5000000;
+      const pct = Math.round((netto / target) * 100);
+
+      const nettoEl = document.getElementById("kpiNetto");
+      nettoEl.textContent = fmtKr(netto);
+      nettoEl.className = "kpi-val " + (netto <= 5100000 ? "emerald" : (netto <= 5900000 ? "amber" : "rose"));
+      document.getElementById("kpiNettoSub").textContent = incStage2
+        ? `Total ferdig 281 m² villa (${bufOn ? "inkl. 10 % buffer" : "eks. buffer"})`
+        : `Etappe 1 til innflytting i 2. etg høst 2028 (${bufOn ? "inkl. 10 % buffer" : "eks. buffer"})`;
+
+      document.getElementById("kpiCash").textContent = fmtKr(cashWithBuf);
+      document.getElementById("kpiCashSub").textContent = `Brutto ${fmtKr(brutto)}${bufOn ? " + 10 % buffer" : ""} minus valg`;
+
+      document.getElementById("kpiTax").textContent = taxOn ? `-${fmtKr(totalCredits)}` : "0 kr (av)";
+      document.getElementById("kpiStage2").textContent = incStage2 ? "Inkludert over" : fmtKr(stage2Base);
+
+      document.getElementById("barPct").textContent = `${pct} % av 5,0 mill. (${fmtKr(netto)})`;
+      const fill = document.getElementById("barFill");
+      fill.style.width = Math.min(100, pct) + "%";
+      fill.style.background = netto <= 5100000 ? "#10b981" : (netto <= 5900000 ? "#f59e0b" : "#f43f5e");
+      document.getElementById("barMsg").textContent = netto <= 5100000
+        ? "Innenfor 5,0 mill.-målet netto! Husk likevel god sikkerhetsmargin mot anbudssvingninger."
+        : (incStage2
+            ? "Inkluderer både Etappe 1 og hele Etappe 2 (1. etg) — Etappe 2 finansieres løpende i 2029–2030!"
+            : "Over 5,0 mill.-målet i Etappe 1 — test å slå av full kjeller sør / 0-stolper / opsjoner, eller sammenlign med Liten ALT 4.");
+    }
+
+    function openLb(src, cap) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lbCap").textContent = cap;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLb() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+
+    renderPkgTable();
+    recalcStor();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

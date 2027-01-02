@@ -286,7 +286,7 @@ def draw_stor_floor1(pb: PlanBuilder):
     pb.door(EX_252, 248, 86, "v_up_right", wall_t=12)          # Kjellertrapp-dør under trapp
     pb.door(BAD_X, 348, 86, "v_up_right", wall_t=12)           # Bad 1.etg dør
     pb.door(502, EX_Y435, 86, "h_right_down", wall_t=14)       # Sov/Kontor 1.etg dør
-    pb.door(665, SPISK_Y, 80, "h_right_up", wall_t=12)         # Walk-in Spiskammer-dør fra Kjøkken!
+    pb.door(SPISK_X, 745, 78, "v_down_right", wall_t=12)       # Spiskammer-dør på VESTVEGG -> frigjør 2,65 m sørvegg til høyskap!
     # 135 cm glass double door from Hall to Grand Veststue (Y=435, X=270..405)
     pb.double_terrace_door_h(338, EX_Y435, 130, wall_t=14, swing_down=True)
 
@@ -345,23 +345,78 @@ def draw_stor_floor1(pb: PlanBuilder):
     pb.rect(624, 378, 165, 52, fill="#ffffff", stroke="#64748b", sw=1.4, rx=3)
     pb.text(706, 409, "Skrivebord", size=10.0, weight="600", fill="#475569")
 
-    # Walk-in Spiskammer / Grovkjøkken (3,3 m², Y=725..840 — klar nord for Øst-akse 3!)
-    pb.rect(590, 736, 246, 34, fill="#ffffff", stroke="#b45309", sw=1.3, rx=2)
-    pb.text(713, 758, "Hyller / Frys / Kaffe", size=8.4, weight="700", fill="#92400e")
+    # Walk-in Spiskammer / Grovkjøkken (3,3 m², Y=725..840 — dør vest -> 2,65 m hel kjøkkenvegg sør!)
+    pb.rect(658, 734, 178, 30, fill="#ffffff", stroke="#b45309", sw=1.3, rx=2)
+    pb.text(747, 753, "Hyller / Frys", size=7.8, weight="700", fill="#92400e")
 
-    # Herskapelig Kjøkken (24,5 m²): 5,8 m L-innredning langs øst & sør + 2,80 × 1,10 m Kjøkkenøy m/ 4 barstoler!
-    pb.rect(780, 852, 62, 586, fill="#ffffff", stroke="#475569", sw=1.8, rx=2)  # 5,8 m østbenk + høyskap
-    pb.rect(575, 1384, 205, 62, fill="#ffffff", stroke="#475569", sw=1.8, rx=2) # Sørbenk under vindu
-    pb.rect(788, 1068, 46, 86, fill="#1e293b", stroke="#0f172a", sw=1.4, rx=2)  # 90 cm komfyr
-    pb.text(811, 1114, "90cm", size=8.0, weight="800", fill="#ffffff", rotate=-90)
-    pb.rect(672, 1392, 74, 46, fill="#e0f2fe", stroke="#0284c7", sw=1.4, rx=4)  # Belfast-vask
-    # Huge 2,80 × 1,10 m Kitchen Island (X=550..660, Y=1010..1290) + 4 barstools!
-    pb.rect(552, 1005, 110, 280, fill="#ffffff", stroke="#334155", sw=2.0, rx=4)
-    for by_s in [1042, 1108, 1174, 1240]:
-        draw_circle(pb, 526, by_s, 15, fill="#ffffff", stroke="#475569", sw=1.4, dash=None)
-    pb.text(607, 1138, "Kjøkkenøy", size=11.0, weight="800", fill="#334155")
-    pb.text(607, 1156, "2,80 × 1,10 m", size=9.6, weight="700", fill="#64748b")
-    pb.text(607, 1172, "(4 barstoler)", size=8.6, weight="600", fill="#64748b")
+    # =========================================================================
+    # 100 % GJENBRUK 2020 SIGDAL SCALA (14/14 DELER + ALT 1 KOMPLETTERING!)
+    # =========================================================================
+    # Color code: Warm green = 2020 REUSE (#dcfce7 / #15803d), Amber = New Alt 1 (#fef3c7 / #b45309)
+    # 1) Spiskammer South Wall (Y=846..906, X=582..782): 60 Kjøl (2020) + 60 Frys/App (NY) + 80 Kaffe/Mikro (2020 Overskap!)
+    pb.rect(582, 846, 60, 62, fill="#dcfce7", stroke="#15803d", sw=1.7, rx=2)   # 2020 60 Kjøleskap (høyskap)
+    pb.text(612, 874, "Kjøl", size=7.6, weight="800", fill="#166534")
+    pb.text(612, 887, "60 (20)", size=6.8, weight="700", fill="#15803d")
+    pb.rect(642, 846, 60, 62, fill="#fef3c7", stroke="#b45309", sw=1.7, rx=2)   # NY 60 Frys / Apparat (høyskap)
+    pb.text(672, 874, "Frys", size=7.6, weight="800", fill="#92400e")
+    pb.text(672, 887, "60 (NY)", size=6.8, weight="700", fill="#b45309")
+    pb.rect(702, 846, 80, 62, fill="#fef3c7", stroke="#b45309", sw=1.5, rx=2)   # NY LeMans 125x60 hjørne + 2020 60 Mikro-hylle over!
+    pb.text(742, 873, "LeMans", size=7.2, weight="800", fill="#92400e")
+    pb.text(742, 886, "+Mikro(20)", size=6.4, weight="700", fill="#15803d")
+
+    # 2) East Wall Run (X=783..845, Y=846..1446 = 600 cm total!):
+    #    - Y=846..980 (under Østvindu #3 853..973 — ingen overskap!): LeMans blindhjørne + 60 benk/kaffe
+    pb.rect(783, 846, 62, 134, fill="#fef3c7", stroke="#b45309", sw=1.5, rx=2)
+    pb.text(814, 916, "LeMans/Kaffe", size=7.0, weight="700", fill="#92400e", rotate=-90)
+    #    - Y=980..1200 (220 cm på fast 237 cm vegg MELLOM Vindu #3 og #4!): 80 Skuff #1 (20) + 60 Komfyr/VEGA (20) + 80 Skuff #2 (20) + 2×80 Overskap!
+    pb.rect(783, 980, 62, 80, fill="#dcfce7", stroke="#15803d", sw=1.7, rx=2)
+    pb.text(814, 1022, "80(20)+OS", size=7.0, weight="800", fill="#166534", rotate=-90)
+    pb.rect(783, 1060, 62, 60, fill="#1e293b", stroke="#0f172a", sw=1.6, rx=2)  # 2020 60 Platetopp + Røros VEGA 60 (rett ut østvegg!)
+    pb.text(814, 1092, "60+VEGA", size=7.0, weight="800", fill="#ffffff", rotate=-90)
+    pb.rect(783, 1120, 62, 80, fill="#dcfce7", stroke="#15803d", sw=1.7, rx=2)
+    pb.text(814, 1162, "80(20)+OS", size=7.0, weight="800", fill="#166534", rotate=-90)
+    #    - Y=1200..1230 (30 cm): 2020 Vinskap!
+    pb.rect(783, 1200, 62, 30, fill="#dcfce7", stroke="#15803d", sw=1.6, rx=2)
+    pb.text(814, 1218, "Vin30", size=6.6, weight="800", fill="#166534")
+    #    - Y=1230..1310 (80 cm): 2020 Vaskeskap — 0,0 cm SENTRERT under Østvindu #4 (1210..1330)!
+    pb.rect(783, 1230, 62, 80, fill="#dcfce7", stroke="#0284c7", sw=1.8, rx=2)
+    pb.rect(792, 1244, 44, 52, fill="#e0f2fe", stroke="#0284c7", sw=1.3, rx=4)
+    pb.text(814, 1274, "Vask 80", size=7.0, weight="800", fill="#0369a1", rotate=-90)
+    #    - Y=1310..1370 (60 cm): 2020 Integrert Oppvaskmaskin!
+    pb.rect(783, 1310, 62, 60, fill="#dcfce7", stroke="#15803d", sw=1.7, rx=2)
+    pb.text(814, 1342, "Oppv(20)", size=7.0, weight="800", fill="#166534", rotate=-90)
+    #    - Y=1370..1446 (76 cm): NY 60/80 skuff + 20 uttrekk + 2020 Overskap #3 (80) sør for Vindu #4!
+    pb.rect(783, 1370, 62, 76, fill="#fef3c7", stroke="#b45309", sw=1.6, rx=2)
+    pb.text(814, 1410, "NY+OS3", size=7.0, weight="800", fill="#92400e", rotate=-90)
+
+    # 3) Kitchen Island built from 2020 2×80 Skuff #3 & #4 (160 × 100 cm core, dashed +80 cm future expansion to 240 × 100!)
+    pb.rect(552, 1050, 100, 160, fill="#dcfce7", stroke="#15803d", sw=2.0, rx=4) # 2020 2×80 Skuff #3 + #4 + 40 cm overheng vest
+    pb.line(592, 1050, 592, 1210, stroke="#15803d", sw=1.2, dash="5,3")          # 40 cm sitteoverheng
+    pb.line(592, 1130, 652, 1130, stroke="#15803d", sw=1.2)                      # Skille 80 #3 / 80 #4
+    pb.rect(552, 1210, 100, 80, fill="#fef3c7", stroke="#b45309", sw=1.5, dash="6,4", rx=3, opacity=0.75) # Valgfri +80 utvidelse
+    for by_s in [1082, 1135, 1188]:
+        draw_circle(pb, 528, by_s, 14, fill="#ffffff", stroke="#475569", sw=1.4, dash=None)
+    draw_circle(pb, 528, 1252, 14, fill="#ffffff", stroke="#b45309", sw=1.2, dash="4,3")
+    pb.text(602, 1110, "ØY 160×100", size=9.2, weight="800", fill="#166534")
+    pb.text(602, 1126, "2×80 (2020!)", size=8.0, weight="700", fill="#15803d")
+    pb.text(602, 1252, "+80 opsj.", size=7.6, weight="700", fill="#92400e")
+
+    # =========================================================================
+    # NY VANNLEDNING (32 mm PE100 SV -> U.08 SV GROP -> INNV. GRØFT -> U.11 + 2×Ø110 SØR!)
+    # =========================================================================
+    # Drawn in crisp cyan-blue dashed conduit overlay (kjeller-nivå under 1. etg)
+    wcol = "#0284c7"
+    pb.line(-190, 1140, 35, 1140, stroke=wcol, sw=3.2, dash="10,4")              # Eksist. SV-trasé inn gjennom 1946-grunnmur!
+    pb.rect(28, 1118, 44, 44, fill="#e0f2fe", stroke=wcol, sw=2.0, rx=5)         # Pigget grop i U.08 SV m/ 6-8 m kveil
+    pb.line(50, 1118, 50, 790, stroke=wcol, sw=2.8, dash="8,4")                  # Innv. ~40 cm gulvgrøft i kjeller (klar av sluk!)
+    pb.line(50, 790, 290, 790, stroke=wcol, sw=2.8, dash="8,4")                  # Inn i U.11 Teknisk (senter kjeller)
+    pb.line(50, 1162, 50, 1235, stroke=wcol, sw=2.4, dash="6,4")                 # 2×Ø110 trekkerør ut til sør-tilbygg (vann/VBV/el/nett)
+    pb.rect(-230, 1148, 195, 34, fill="#f0f9ff", stroke=wcol, sw=1.2, rx=4, opacity=0.95)
+    pb.text(-132, 1163, "NY 32 mm PE100 (SV-trasé)", size=7.8, weight="900", fill="#0369a1")
+    pb.text(-132, 1176, "→ Grop U.08 SV → U.11 + 2×Ø110", size=6.9, weight="700", fill="#0284c7")
+    pb.rect(80, 1106, 178, 30, fill="#f0f9ff", stroke=wcol, sw=1.1, rx=4, opacity=0.94)
+    pb.text(169, 1119, "Grop U.08 SV (6–8 m kveil)", size=7.4, weight="800", fill="#0369a1")
+    pb.text(169, 1131, "kjellergrøft → U.11 Teknisk", size=6.8, weight="700", fill="#0284c7")
 
     # UNMOVED EXISTING 1947 CHIMNEY (X=135..230, Y=720..775) + 2-sided H2O Fireplace!
     pb.chimney_and_fireplace(CHIM_X, CHIM_Y, CHIM_W, CHIM_H, mode="west_insert")
@@ -401,8 +456,9 @@ def draw_stor_floor1(pb: PlanBuilder):
     pb.room_label(346, 355, "Privat Hall", "9,4 m²")
     pb.room_label(704, 212, "Bad 1.etg", "9,2 m²")
     pb.room_label(658, 590, "Sov / Kontor", "14,4 m²")
-    pb.room_label(712, 800, "Spiskammer", "3,3 m²")
-    pb.text(650, 926, "HERSKAPELIG KJØKKEN ~24,5 m²", size=13.5, weight="800", fill="#854d0e")
+    pb.room_label(740, 796, "Spiskammer", "3,3 m²")
+    pb.text(632, 956, "KJØKKEN ~24,5 m² (100 % GJENBRUK 2020 SIGDAL!)", size=11.5, weight="800", fill="#166534")
+    pb.text(632, 972, "(Grønt = 14/14 deler fra 2020 • Gult = Alt 1 komplettering)", size=8.4, weight="700", fill="#92400e")
     pb.text(175, 512, "GRAND VESTSTUE ~37,5 m²", size=15.0, weight="800", fill="#059669")
     pb.text(175, 532, "(6,10 × 3,00 m vestfløy + peisstue rundt uflyttet 1947-pipe)", size=9.2, weight="700", fill="#047857")
     pb.text(226, 1072, "SPISESTUE SØR ~19,5 m²", size=15.0, weight="800", fill="#854d0e")
@@ -572,10 +628,11 @@ def draw_stor_floor2(pb: PlanBuilder):
     pb.rect(655, 668, 170, 48, fill="#ffffff", stroke="#475569", sw=1.5, rx=3)  # Dobbelservant 1,70 m
     pb.rect(616, 450, 44, 54, fill="#ffffff", stroke="#475569", sw=1.4, rx=8)   # WC
 
-    # Stort Soverom 2 (14,6 m² — dobbeltseng + skrivepult + stort skap + opsjon kjøkken!)
-    pb.double_bed(632, 835, w=200, h=160, head="right")
-    pb.rect(648, 740, 175, 50, fill="#ffffff", stroke="#64748b", sw=1.4, rx=3)
-    pb.text(735, 770, "Skrivepult", size=10.0, weight="600", fill="#475569")
+    # Stort Soverom 2 (14,6 m² — dobbeltseng + skrivepult + stort skap + ETAPPE 1 MIDLERTIDIG 2020-KJØKKEN langs Bad 2F-vegg Y=725!)
+    pb.rect(580, 734, 255, 58, fill="#dcfce7", stroke="#15803d", sw=1.8, dash="6,3", rx=3, opacity=0.92)
+    pb.text(708, 758, "ETAPPE 1: Midlertidig 2020-kjøkken", size=7.8, weight="800", fill="#166534")
+    pb.text(708, 773, "(koblet på klargjort vann/avløp Bad 2F!)", size=6.8, weight="700", fill="#15803d")
+    pb.double_bed(632, 855, w=200, h=160, head="right")
     pb.wardrobe(444, 865, 56, 200, "PAX 2,0m")
 
     # Stort Soverom 3 (11,5 m² — hjørnesoverom SØ m/ øst- og sørvindu!)
@@ -688,7 +745,7 @@ def main():
     svg.append(f'<text x="2378" y="{fy + 45}" font-size="18" font-weight="800" fill="#6d28d9">{esc("Innfelt ståldrager (X=0 & X=4,33) + 0-stolper Syd-veranda")}</text>')
     svg.append(
         f'<text x="100" y="{fy + 88}" font-size="18" font-weight="700" fill="#1e293b">'
-        f'{esc("SAMMENLIGNING LITEN (11,66 m) → STOR (14,70 m):   BRA 1F+2F: ~218 m² → ~281 m² (+63 m²)   •   4-deling øst: 4 store soverom (11,5–15,4 m² • opsjon 5.) + 4,6 m² Walk-in   •   Vestfløy: 4,77 m (7,63 m) → 6,10 m (8,38 m)   •   24,5 m² kjøkken + 37,5 m² stue")}'
+        f'{esc("SAMMENLIGNING LITEN → STOR:  BRA 1F+2F: ~218 → ~281 m² (+63 m²)  •  100 % GJENBRUK 2020 Sigdal Scala (14/14 deler!)  •  Ny 32 mm PE100 vannledning SV -> U.08 -> U.11  •  Etappe 1: Bo i 2F (midl. kjøkken i Sov 2!)")}'
         f'</text>'
     )
     svg.append("</svg>")
